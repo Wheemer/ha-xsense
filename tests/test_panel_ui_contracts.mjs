@@ -210,7 +210,9 @@ test("HLS script failure can be retried", async () => {
 test("attachment failure is visible and clears the prepared session", async () => {
   const { panel } = fixture();
   const key = panel.playbackKey(clip);
-  const video = { dataset: { playbackKey: key }, play() {} };
+  const video = { dataset: { playbackKey: key }, play() {}, addEventListener() {} };
+  panel.selectedClip = clip;
+  panel.attachPlaybackUI = async () => {};
   panel.shadowRoot.getElementById = () => video;
   panel.bindVideoDiagnostics = () => {};
   panel.attachVideoSource = async () => { throw new Error("HLS unavailable"); };

@@ -5,10 +5,9 @@ Run with Playwright and its Chromium browser installed. No HA or media access.
 
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
-
 from force_arm_browser_checks import check_force_arm_panel
-
+from player_browser_checks import check_recordings_player
+from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -226,6 +225,7 @@ def main():
         page.evaluate("window.syntheticVideo.getTracks().forEach(track=>track.stop())")
         check_paused_timezone_transition(context)
         force_arm_cases = check_force_arm_panel(context, ROOT)
+        check_recordings_player(context, ROOT)
         print(f"Passed {force_arm_cases} force-arm layout cases across all 41 backend locales")
         print(f"Passed {cases} layout cases ({len(languages)} locales), Enter/Space controls, server/local timezone grouping, and paused-media timezone/locale/reload/route transitions")
         browser.close()

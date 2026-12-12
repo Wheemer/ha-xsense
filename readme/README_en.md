@@ -1,4 +1,4 @@
-# ha-xsense-component_test
+# X-Sense Home Security
 
 [Changelog](../CHANGELOG.md) - linked release notes for every published version.
 
@@ -13,7 +13,7 @@ This integration for Home Assistant allows the use of X-Sense devices within a s
 This HACS integration is actively maintained for users who want broader X-Sense device support in Home Assistant. It is regularly updated with new functionality, device coverage, and fixes for reported issues.
 
 ## Compatibility and HACS Updates
-If you are still using an old `v1.2.6.x` build, update to `v1.3.14` or newer before upgrading Home Assistant Core to 2026.7 or newer. The old `v1.2.6.x` builds required `aiortc`, which is not compatible with Home Assistant's Python 3.14 runtime. Current `v1.4.x` builds no longer require `aiortc`.
+This repository requires Home Assistant Core 2026.4.0 or newer. Current releases do not require `aiortc`.
 
 This integration is installed as a HACS custom repository. If Home Assistant does not show the update immediately, open HACS, select the X-Sense repository, use the three-dot menu to run **Update information**, then update or redownload the integration and restart Home Assistant.
 
@@ -57,25 +57,17 @@ Before installing the integration, some preparations are necessary:
 ____________________________________________________________
 
 ## Installation via HACS
-1. **Open HACS in Home Assistant**:
-  HACS is an important extension for Home Assistant that allows you to easily install custom integrations.
 
-  ![HACS download screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/3220c686-f53f-4766-9523-e3272a6ff104)
+In Marketplace (or HACS on older installations), add
+`https://github.com/Wheemer/ha-xsense` as a custom repository of type
+**Integration**, then download X-Sense Home Security and restart Home Assistant.
+For a new installation, add **X-Sense Home Security** under
+**Settings > Devices & services** after restarting.
 
-2. **Go to custom repositories**:
-  Navigate to settings in the HACS dashboard and add the repository as a custom source.
-
-3. **Add the repository**:
-  Enter the repository URL: `https://github.com/Wheemer/ha-xsense`
-
-  ![HACS custom repository screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/48c23cf0-a212-4889-8d08-f995ff2fd5d7)
-
-4. **Download and install the integration**:
-  Find the integration in HACS, download it, and install it. After installation, configuration can be done through the Home Assistant interface.
-
-  ![HACS repository selection screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/5bd2d567-6568-47c5-a45e-6af7228ff30e)
-
-  ![HACS installation screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/33cd7bfa-eec2-44f5-af30-4f21269f0081)
+If X-Sense is already configured, keep that integration entry; do not add a
+second copy or delete its configuration. Back up Home Assistant before changing
+the repository that provides updates. See [Updating](../UPDATING.md) for
+compatibility and update notes.
 
 ____________________________________________________________
 

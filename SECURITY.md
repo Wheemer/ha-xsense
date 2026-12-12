@@ -15,12 +15,12 @@ For non-security bugs and feature requests, open a regular GitHub issue.
 
 ## Minimum-version compatibility tests
 
-Home Assistant 2025.3.0 requires exactly `aiohttp 3.11.13`. The Python 3.13
-test job retains that dependency to exercise the supported minimum as shipped.
+The supported minimum is Home Assistant 2026.4.0, tested on Python 3.14.
+The minimum-version job uses Home Assistant's own dependency requirements.
 The tests run as the runner user in a separate network namespace with only
-loopback enabled. This allows local test servers without exposing the old
-dependency to traffic from outside that namespace.
+loopback enabled. This allows local test servers without exposing test
+dependencies to traffic from outside that namespace.
 
-X-Sense does not package or pin this version at runtime. Home Assistant manages
+X-Sense does not package or pin `aiohttp` at runtime. Home Assistant manages
 the installed `aiohttp` version; users should keep Home Assistant up to date
 for security fixes.
