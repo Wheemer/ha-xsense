@@ -216,8 +216,9 @@ def test_migration_and_player_guides_remain_discoverable():
         assert topic in recordings
 
 
-def test_readme_and_update_guide_offer_the_correct_one_click_repository():
-    for path in (ROOT / "README.md", ROOT / "UPDATING.md"):
+def test_installation_and_update_guides_offer_the_correct_one_click_repository():
+    assert "marketplace_repository.svg" not in (ROOT / "README.md").read_text()
+    for path in (ROOT / "readme/README_en.md", ROOT / "UPDATING.md"):
         text = path.read_text(encoding="utf-8")
         assert "https://my.home-assistant.io/badges/marketplace_repository.svg" in text
         links = re.findall(r'https://my\.home-assistant\.io/redirect/marketplace_repository/\?[^\s"<>)]*', text)

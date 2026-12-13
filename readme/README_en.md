@@ -75,6 +75,8 @@ ____________________________________________________________
 
 ## Installation via HACS
 
+[![Open X-Sense in your Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=Wheemer&repository=ha-xsense&category=integration)
+
 In Marketplace (or HACS on older installations), add
 `https://github.com/Wheemer/ha-xsense` as a custom repository of type
 **Integration**, then download X-Sense Home Security and restart Home Assistant.
