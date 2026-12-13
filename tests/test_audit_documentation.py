@@ -6,7 +6,7 @@ import re
 import struct
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 
 import yaml
 
@@ -214,3 +214,18 @@ def test_migration_and_player_guides_remain_discoverable():
     recordings = (ROOT / "readme/RECORDINGS.md").read_text()
     for topic in ("Timeline", "Next Clip", "Storage", "retry", "same camera"):
         assert topic in recordings
+
+
+def test_readme_and_update_guide_offer_the_correct_one_click_repository():
+    for path in (ROOT / "README.md", ROOT / "UPDATING.md"):
+        text = path.read_text(encoding="utf-8")
+        assert "https://my.home-assistant.io/badges/marketplace_repository.svg" in text
+        links = re.findall(r'https://my\.home-assistant\.io/redirect/marketplace_repository/\?[^\s"<>)]*', text)
+        assert len(links) == 1, path.name
+        target = urlsplit(links[0].replace("&amp;", "&"))
+        assert parse_qs(target.query) == {
+            "owner": ["Wheemer"], "repository": ["ha-xsense"], "category": ["integration"]
+        }, path.name
+    updating = (ROOT / "UPDATING.md").read_text()
+    assert updating.index("Make a Home Assistant backup") < updating.index("marketplace_repository.svg")
+    assert "Do not delete X-Sense under Settings > Devices & services" in updating
