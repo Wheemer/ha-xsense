@@ -919,6 +919,20 @@
     }
   },
   "services": {
+    "start_fire_drill": {
+      "name": "Uruchom próbny alarm pożarowy",
+      "description": "Zażądaj próbnego alarmu dymowego SBS50 przez XS01-M. Wymaga chmury i może uruchomić inne połączone czujniki.",
+      "fields": {
+        "duration": {
+          "name": "Czas trwania w sekundach",
+          "description": "Czas trwania w sekundach: 30, 60, 90, 120, 180, 300."
+        }
+      }
+    },
+    "stop_fire_drill": {
+      "name": "Zatrzymaj próbny alarm pożarowy",
+      "description": "Zatrzymaj ćwiczenie SBS50, nie wyciszaj prawdziwego alarmu dymowego."
+    },
     "set_night_schedule": {
       "name": "Tryb nocny",
       "description": "Tryb nocny: Stan w\u0142\u0105czenia; Czas rozpocz\u0119cia (HH:MM lub HHMM); Czas zako\u0144czenia (HH:MM lub HHMM); Dni tygodnia (1 = niedziela, 7 = sobota).",

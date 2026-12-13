@@ -919,6 +919,20 @@
     }
   },
   "services": {
+    "start_fire_drill": {
+      "name": "开始火灾演习",
+      "description": "通过 XS01-M 请求 SBS50 烟雾演习。需要云端连接，也可能使其他关联探测器鸣响。",
+      "fields": {
+        "duration": {
+          "name": "持续时间（秒）",
+          "description": "持续时间（秒）: 30, 60, 90, 120, 180, 300."
+        }
+      }
+    },
+    "stop_fire_drill": {
+      "name": "停止火灾演习",
+      "description": "停止 SBS50 演习，而不是消除真实的烟雾报警。"
+    },
     "set_night_schedule": {
       "name": "\u591c\u95f4\u6a21\u5f0f",
       "description": "\u591c\u95f4\u6a21\u5f0f: \u542f\u7528\u72b6\u6001; \u5f00\u59cb\u65f6\u95f4\uff08HH:MM \u6216 HHMM\uff09; \u7ed3\u675f\u65f6\u95f4\uff08HH:MM \u6216 HHMM\uff09; \u661f\u671f\uff081 = \u661f\u671f\u65e5\uff0c7 = \u661f\u671f\u516d\uff09.",

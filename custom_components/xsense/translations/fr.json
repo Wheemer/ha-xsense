@@ -1,5 +1,19 @@
 {
   "services": {
+    "start_fire_drill": {
+      "name": "Démarrer l’exercice incendie",
+      "description": "Demander un exercice fumée SBS50 via XS01-M. Nécessite le cloud et peut faire sonner d’autres détecteurs liés.",
+      "fields": {
+        "duration": {
+          "name": "Durée en secondes",
+          "description": "Durée en secondes: 30, 60, 90, 120, 180, 300."
+        }
+      }
+    },
+    "stop_fire_drill": {
+      "name": "Arrêter l’exercice incendie",
+      "description": "Arrêter l’exercice SBS50, sans couper une véritable alarme incendie."
+    },
     "set_night_schedule": {
       "name": "Mode nuit",
       "description": "Mode nuit: \u00c9tat d\u2019activation; Heure de d\u00e9but (HH:MM ou HHMM); Heure de fin (HH:MM ou HHMM); Jours (1 = dimanche, 7 = samedi).",

@@ -25,6 +25,14 @@ from .station import Station
 from .webrtc_trace import trace_host, trace_id
 
 LOGGER = logging.getLogger(__name__)
+FIRE_DRILL_DURATIONS = (30, 60, 90, 120, 180, 300)
+
+
+def _sbs50_drill_firmware_supported(station: Station) -> bool:
+    firmware = str(station.data.get("sw") or "")
+    return bool(re.fullmatch(r"[vV]?\d+\.\d+\.\d+", firmware)) and (
+        int(firmware.lstrip("vV").replace(".", "")) >= 147
+    )
 
 
 async def _response_object(response, service: str) -> dict:
@@ -2885,6 +2893,37 @@ class AsyncXSense(XSenseBase):
             include_time=False,
         )
         return await self.do_thing(station, "alarmcancel", data)
+
+    async def request_xs01m_drill(self, entity: Entity, *, duration: int = 30, active: bool = True):
+        """Request the APK's station-scoped smoke drill, without fabricating state."""
+        station = getattr(entity, "station", None)
+        definition = self.action_definition(entity, "firedrill")
+        if entity.type != "XS01-M" or station is None or station.type != "SBS50" or not definition:
+            raise XSenseError("This drill command requires an XS01-M connected to an SBS50")
+        if getattr(entity, "local_mqtt_only", False):
+            raise XSenseError("Fire drill is a cloud command, unavailable in Local MQTT only mode")
+        if type(duration) is not int or duration not in FIRE_DRILL_DURATIONS:
+            raise XSenseError("Drill duration must be 30, 60, 90, 120, 180 or 300 seconds")
+        if type(active) is not bool:
+            raise XSenseError("Drill active must be a boolean")
+        if active:
+            if bool_state(station.data.get("isFireDrill")) is not True:
+                raise XSenseError("The SBS50 has not reported fire-drill support")
+            if not _sbs50_drill_firmware_supported(station):
+                # APK C3669h checks fresh station info before rejecting cached
+                # firmware that is missing or older than the drill threshold.
+                await self.get_station_state(station)
+            if getattr(entity, "local_mqtt_only", False):
+                raise XSenseError("Fire drill is unavailable in Local MQTT only mode")
+            if bool_state(station.data.get("isFireDrill")) is not True:
+                raise XSenseError("The SBS50 has not reported fire-drill support")
+            if not _sbs50_drill_firmware_supported(station):
+                raise XSenseError("Fire drill requires SBS50 firmware 1.4.7 or newer")
+        # Both the start page and its standalone stop action construct this bean.
+        # deviceSN is the station serial, not the selected detector serial.
+        values = dict(definition["data"](entity))
+        values.update(drillTime=str(duration), drill="1" if active else "0")
+        return await self.set_state(entity, "appFireDrill", "2nd_firedrill", {**definition, "data": values})
 
     async def set_fire_drill(
         self,

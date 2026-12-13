@@ -919,6 +919,20 @@
     }
   },
   "services": {
+    "start_fire_drill": {
+      "name": "Käynnistä paloharjoitus",
+      "description": "Pyydä SBS50-savuharjoitus XS01-M:n kautta. Vaatii pilven ja voi käynnistää muita yhdistettyjä ilmaisimia.",
+      "fields": {
+        "duration": {
+          "name": "Kesto sekunteina",
+          "description": "Kesto sekunteina: 30, 60, 90, 120, 180, 300."
+        }
+      }
+    },
+    "stop_fire_drill": {
+      "name": "Pysäytä paloharjoitus",
+      "description": "Pysäytä SBS50-harjoitus, älä vaimenna todellista savuhälytystä."
+    },
     "set_night_schedule": {
       "name": "Y\u00f6tila",
       "description": "Y\u00f6tila: K\u00e4yt\u00f6ss\u00e4-tila; Aloitusaika (HH:MM tai HHMM); Lopetusaika (HH:MM tai HHMM); Viikonp\u00e4iv\u00e4t (1 = sunnuntai, 7 = lauantai).",

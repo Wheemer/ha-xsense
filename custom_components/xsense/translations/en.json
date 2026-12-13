@@ -1,5 +1,19 @@
 {
   "services": {
+    "start_fire_drill": {
+      "name": "Start fire drill",
+      "description": "Request an SBS50 smoke drill through an XS01-M fire-drill button. Cloud access is required and other linked alarms may sound.",
+      "fields": {
+        "duration": {
+          "name": "Duration in seconds",
+          "description": "Choose 30, 60, 90, 120, 180 or 300 seconds."
+        }
+      }
+    },
+    "stop_fire_drill": {
+      "name": "Stop fire drill",
+      "description": "Request stop for the SBS50 drill, not silence for a real smoke alarm."
+    },
     "set_night_schedule": {
       "name": "Night mode",
       "description": "Night mode: Enabled state; Start time (HH:MM or HHMM); End time (HH:MM or HHMM); Weekdays (1 = Sunday, 7 = Saturday).",

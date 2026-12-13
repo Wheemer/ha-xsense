@@ -919,6 +919,20 @@
     }
   },
   "services": {
+    "start_fire_drill": {
+      "name": "Start brandøvelse",
+      "description": "Anmod om en SBS50-røgøvelse via XS01-M. Kræver cloud og kan aktivere andre tilsluttede detektorer.",
+      "fields": {
+        "duration": {
+          "name": "Varighed i sekunder",
+          "description": "Varighed i sekunder: 30, 60, 90, 120, 180, 300."
+        }
+      }
+    },
+    "stop_fire_drill": {
+      "name": "Stop brandøvelse",
+      "description": "Stop SBS50-øvelsen, ikke en rigtig røgalarm."
+    },
     "set_night_schedule": {
       "name": "Nattilstand",
       "description": "Nattilstand: Aktiveringstilstand; Starttidspunkt (HH:MM eller HHMM); Sluttidspunkt (HH:MM eller HHMM); Ugedage (1 = s\u00f8ndag, 7 = l\u00f8rdag).",

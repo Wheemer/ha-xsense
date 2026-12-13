@@ -919,6 +919,20 @@
     }
   },
   "services": {
+    "start_fire_drill": {
+      "name": "Spustiť požiarne cvičenie",
+      "description": "Vyžiadať dymové cvičenie SBS50 cez XS01-M. Vyžaduje cloud a môže spustiť ďalšie pripojené detektory.",
+      "fields": {
+        "duration": {
+          "name": "Trvanie v sekundách",
+          "description": "Trvanie v sekundách: 30, 60, 90, 120, 180, 300."
+        }
+      }
+    },
+    "stop_fire_drill": {
+      "name": "Zastaviť požiarne cvičenie",
+      "description": "Zastaviť cvičenie SBS50, nie stíšiť skutočný dymový alarm."
+    },
     "set_night_schedule": {
       "name": "No\u010dn\u00fd re\u017eim",
       "description": "No\u010dn\u00fd re\u017eim: Stav zapnutia; \u010cas za\u010diatku (HH:MM alebo HHMM); \u010cas konca (HH:MM alebo HHMM); Dni v t\u00fd\u017edni (1 = nede\u013ea, 7 = sobota).",

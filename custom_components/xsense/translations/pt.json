@@ -919,6 +919,20 @@
     }
   },
   "services": {
+    "start_fire_drill": {
+      "name": "Iniciar simulação de incêndio",
+      "description": "Pedir uma simulação de fumo SBS50 através do XS01-M. Requer a nuvem e pode fazer soar outros detetores ligados.",
+      "fields": {
+        "duration": {
+          "name": "Duração em segundos",
+          "description": "Duração em segundos: 30, 60, 90, 120, 180, 300."
+        }
+      }
+    },
+    "stop_fire_drill": {
+      "name": "Parar simulação de incêndio",
+      "description": "Parar a simulação SBS50, não silenciar um alarme de fumo real."
+    },
     "set_night_schedule": {
       "name": "Modo noturno",
       "description": "Modo noturno: Estado de ativa\u00e7\u00e3o; Hora de in\u00edcio (HH:MM ou HHMM); Hora de fim (HH:MM ou HHMM); Dias da semana (1 = domingo, 7 = s\u00e1bado).",

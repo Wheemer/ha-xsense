@@ -919,6 +919,20 @@
     }
   },
   "services": {
+    "start_fire_drill": {
+      "name": "火災訓練を開始",
+      "description": "XS01-M を通じて SBS50 の煙訓練を要求します。クラウド接続が必要で、他の連動する検知器も鳴る場合があります。",
+      "fields": {
+        "duration": {
+          "name": "継続時間（秒）",
+          "description": "継続時間（秒）: 30, 60, 90, 120, 180, 300."
+        }
+      }
+    },
+    "stop_fire_drill": {
+      "name": "火災訓練を停止",
+      "description": "SBS50 の訓練を停止します。実際の煙警報を消音する操作ではありません。"
+    },
     "set_night_schedule": {
       "name": "\u591c\u9593\u30e2\u30fc\u30c9",
       "description": "\u591c\u9593\u30e2\u30fc\u30c9: \u6709\u52b9\u72b6\u614b; \u958b\u59cb\u6642\u523b (HH:MM \u307e\u305f\u306f HHMM); \u7d42\u4e86\u6642\u523b (HH:MM \u307e\u305f\u306f HHMM); \u66dc\u65e5 (1 = \u65e5\u66dc\u65e5\u30017 = \u571f\u66dc\u65e5).",

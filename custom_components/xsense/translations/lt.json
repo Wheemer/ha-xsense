@@ -919,6 +919,20 @@
     }
   },
   "services": {
+    "start_fire_drill": {
+      "name": "Pradėti gaisro pratybas",
+      "description": "Prašyti SBS50 dūmų pratybų per XS01-M. Reikia debesies; gali suveikti kiti prijungti detektoriai.",
+      "fields": {
+        "duration": {
+          "name": "Trukmė sekundėmis",
+          "description": "Trukmė sekundėmis: 30, 60, 90, 120, 180, 300."
+        }
+      }
+    },
+    "stop_fire_drill": {
+      "name": "Sustabdyti gaisro pratybas",
+      "description": "Sustabdyti SBS50 pratybas, o ne nutildyti tikrą dūmų aliarmą."
+    },
     "set_night_schedule": {
       "name": "Naktinis re\u017eimas",
       "description": "Naktinis re\u017eimas: \u012ejungimo b\u016bsena; Prad\u017eios laikas (HH:MM arba HHMM); Pabaigos laikas (HH:MM arba HHMM); Savait\u0117s dienos (1 = sekmadienis, 7 = \u0161e\u0161tadienis).",

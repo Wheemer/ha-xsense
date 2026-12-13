@@ -919,6 +919,20 @@
     }
   },
   "services": {
+    "start_fire_drill": {
+      "name": "Tűzriadógyakorlat indítása",
+      "description": "SBS50 füstjelzési gyakorlat kérése XS01-M eszközön keresztül. Felhőt igényel, és más kapcsolt érzékelők is megszólalhatnak.",
+      "fields": {
+        "duration": {
+          "name": "Időtartam másodpercben",
+          "description": "Időtartam másodpercben: 30, 60, 90, 120, 180, 300."
+        }
+      }
+    },
+    "stop_fire_drill": {
+      "name": "Tűzriadógyakorlat leállítása",
+      "description": "Az SBS50 gyakorlat leállítása, nem valódi füstriasztás némítása."
+    },
     "set_night_schedule": {
       "name": "\u00c9jszakai m\u00f3d",
       "description": "\u00c9jszakai m\u00f3d: Enged\u00e9lyezett \u00e1llapot; Kezd\u00e9si id\u0151 (HH:MM vagy HHMM); Befejez\u00e9si id\u0151 (HH:MM vagy HHMM); A h\u00e9t napjai (1 = vas\u00e1rnap, 7 = szombat).",

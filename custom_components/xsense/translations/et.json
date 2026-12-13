@@ -919,6 +919,20 @@
     }
   },
   "services": {
+    "start_fire_drill": {
+      "name": "Käivita tulekahjuõppus",
+      "description": "Taotle SBS50 suitsuõppust XS01-M kaudu. Vajab pilve ja võib käivitada teisi ühendatud andureid.",
+      "fields": {
+        "duration": {
+          "name": "Kestus sekundites",
+          "description": "Kestus sekundites: 30, 60, 90, 120, 180, 300."
+        }
+      }
+    },
+    "stop_fire_drill": {
+      "name": "Peata tulekahjuõppus",
+      "description": "Peata SBS50 õppus, mitte tegelik suitsualarm."
+    },
     "set_night_schedule": {
       "name": "\u00d6\u00f6re\u017eiim",
       "description": "\u00d6\u00f6re\u017eiim: Lubatud olek; Algusaeg (HH:MM v\u00f5i HHMM); L\u00f5puaeg (HH:MM v\u00f5i HHMM); N\u00e4dalap\u00e4evad (1 = p\u00fchap\u00e4ev, 7 = laup\u00e4ev).",

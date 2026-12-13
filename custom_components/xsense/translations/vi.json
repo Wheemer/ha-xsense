@@ -919,6 +919,20 @@
     }
   },
   "services": {
+    "start_fire_drill": {
+      "name": "Bắt đầu diễn tập cháy",
+      "description": "Yêu cầu diễn tập khói SBS50 qua XS01-M. Cần đám mây và có thể làm các đầu báo liên kết khác phát còi.",
+      "fields": {
+        "duration": {
+          "name": "Thời lượng theo giây",
+          "description": "Thời lượng theo giây: 30, 60, 90, 120, 180, 300."
+        }
+      }
+    },
+    "stop_fire_drill": {
+      "name": "Dừng diễn tập cháy",
+      "description": "Dừng diễn tập SBS50, không tắt báo động khói thực sự."
+    },
     "set_night_schedule": {
       "name": "Ch\u1ebf \u0111\u1ed9 ban \u0111\u00eam",
       "description": "Ch\u1ebf \u0111\u1ed9 ban \u0111\u00eam: Tr\u1ea1ng th\u00e1i b\u1eadt; Gi\u1edd b\u1eaft \u0111\u1ea7u (HH:MM ho\u1eb7c HHMM); Gi\u1edd k\u1ebft th\u00fac (HH:MM ho\u1eb7c HHMM); Ng\u00e0y trong tu\u1ea7n (1 = Ch\u1ee7 nh\u1eadt, 7 = Th\u1ee9 b\u1ea3y).",

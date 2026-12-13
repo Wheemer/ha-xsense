@@ -251,3 +251,31 @@ firmware status, thumbnail/dormancy timestamps, `smokeEdition`, `checkType`,
 type/category fields. APK 1400 parses these values but does not provide a
 corresponding user-facing label, so they remain clearly diagnostic rather than
 being presented as official APK controls.
+
+## APK 7358: XS01-M Drill Duration and Start/Stop
+
+- `p122j3/C3669h.getTimeList` offers exactly 30, 60, 90, 120, 180 and 300
+  seconds. `isAlarmDrillDeviceSmoke` includes XS01-M; `isSupportSbs50` checks
+  the server's `isFireDrill` flag. The SBS50 firmware threshold is 147, using
+  `setting/helper/w0.getStationVersion` to remove version dots and v/V.
+- `C3669h.checkSupportDrillStation` queries station info when the cached
+  firmware does not establish support. The integration refreshes station info
+  before rejecting missing/old cached firmware, and rechecks local-only mode
+  before sending a start command.
+- `main/content/AlarmDrillActivity.w` sets both `stationSN` and `deviceSN` to
+  the station serial. It sends string fields `drillTime`, `drill`, `alarmType`,
+  `alarmVol=75` and `alarmTone=1`, with location 17 as the unspecified-location
+  fallback. Smoke type is 1. This is not a child-addressed siren command.
+- `main/content/C1923c.onRightClick` calls `w("1")` for start and `w("0")`
+  for the standalone stop. `AlarmDrillingActivity` also changes the drill bean
+  to `drill=0` when finishing a running drill. No mute or SOS command is needed.
+- `C3669h.setDrill` writes the station's `2nd_firedrill` shadow with
+  `shadow=appFireDrill`, account user-ID code and timestamp. The existing
+  integration UTC timestamp and signing path are retained.
+- `p135k3/C3710e` waits for reported drill notices before showing physical
+  start/stop success. Our actions submit the verified commands without
+  synthesizing a sounding state or claiming HTTP acceptance proves it rang.
+
+The added parameterized actions are scoped to SBS50-connected XS01-M devices.
+Other model actions and the existing 30-second button remain unchanged. This
+source trace does not constitute physical-device validation.

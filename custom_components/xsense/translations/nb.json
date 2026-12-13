@@ -919,6 +919,20 @@
     }
   },
   "services": {
+    "start_fire_drill": {
+      "name": "Start brannøvelse",
+      "description": "Be om en SBS50-røykøvelse via XS01-M. Krever skyen og kan aktivere andre tilkoblede detektorer.",
+      "fields": {
+        "duration": {
+          "name": "Varighet i sekunder",
+          "description": "Varighet i sekunder: 30, 60, 90, 120, 180, 300."
+        }
+      }
+    },
+    "stop_fire_drill": {
+      "name": "Stopp brannøvelse",
+      "description": "Stopp SBS50-øvelsen, ikke en virkelig røykalarm."
+    },
     "set_night_schedule": {
       "name": "Nattmodus",
       "description": "Nattmodus: Aktivert tilstand; Starttid (HH:MM eller HHMM); Sluttid (HH:MM eller HHMM); Ukedager (1 = s\u00f8ndag, 7 = l\u00f8rdag).",

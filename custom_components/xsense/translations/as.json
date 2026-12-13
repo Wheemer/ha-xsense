@@ -919,6 +919,20 @@
     }
   },
   "services": {
+    "start_fire_drill": {
+      "name": "অগ্নিকাণ্ডৰ অনুশীলন আৰম্ভ কৰক",
+      "description": "XS01-M-ৰ জৰিয়তে SBS50 ধোঁৱাৰ অনুশীলনৰ অনুৰোধ কৰক। cloud প্ৰয়োজন আৰু অন্য সংযুক্ত detector-ও বাজিব পাৰে।",
+      "fields": {
+        "duration": {
+          "name": "সময় ছেকেণ্ডত",
+          "description": "সময় ছেকেণ্ডত: 30, 60, 90, 120, 180, 300."
+        }
+      }
+    },
+    "stop_fire_drill": {
+      "name": "অগ্নিকাণ্ডৰ অনুশীলন বন্ধ কৰক",
+      "description": "SBS50 অনুশীলন বন্ধ কৰে, প্ৰকৃত ধোঁৱাৰ alarm নীৰৱ নকৰে।"
+    },
     "set_night_schedule": {
       "name": "\u09f0\u09be\u09a4\u09bf\u09f0 \u09ae\u09cb\u09a1",
       "description": "\u09f0\u09be\u09a4\u09bf\u09f0 \u09ae\u09cb\u09a1: \u09b8\u0995\u09cd\u09f0\u09bf\u09af\u09bc \u0985\u09f1\u09b8\u09cd\u09a5\u09be; \u0986\u09f0\u09ae\u09cd\u09ad\u09a3\u09bf\u09f0 \u09b8\u09ae\u09af\u09bc (HH:MM \u09ac\u09be HHMM); \u09b8\u09ae\u09be\u09aa\u09cd\u09a4\u09bf\u09f0 \u09b8\u09ae\u09af\u09bc (HH:MM \u09ac\u09be HHMM); \u09b8\u09aa\u09cd\u09a4\u09be\u09b9\u09f0 \u09a6\u09bf\u09a8 (1 = \u09a6\u09c7\u0993\u09ac\u09be\u09f0, 7 = \u09b6\u09a8\u09bf\u09ac\u09be\u09f0).",
