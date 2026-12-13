@@ -919,6 +919,20 @@
     }
   },
   "services": {
+    "start_fire_drill": {
+      "name": "Mulai latihan kebakaran",
+      "description": "Minta latihan asap SBS50 melalui XS01-M. Memerlukan cloud dan dapat membunyikan detektor terhubung lainnya.",
+      "fields": {
+        "duration": {
+          "name": "Durasi dalam detik",
+          "description": "Durasi dalam detik: 30, 60, 90, 120, 180, 300."
+        }
+      }
+    },
+    "stop_fire_drill": {
+      "name": "Hentikan latihan kebakaran",
+      "description": "Hentikan latihan SBS50, bukan membisukan alarm asap sungguhan."
+    },
     "set_night_schedule": {
       "name": "Mode malam",
       "description": "Mode malam: Status diaktifkan; Waktu mulai (HH:MM atau HHMM); Waktu selesai (HH:MM atau HHMM); Hari dalam seminggu (1 = Minggu, 7 = Sabtu).",

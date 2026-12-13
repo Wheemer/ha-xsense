@@ -919,6 +919,20 @@
     }
   },
   "services": {
+    "start_fire_drill": {
+      "name": "Pornește exercițiul de incendiu",
+      "description": "Solicită un exercițiu de fum SBS50 prin XS01-M. Necesită cloud și poate activa alte detectoare conectate.",
+      "fields": {
+        "duration": {
+          "name": "Durata în secunde",
+          "description": "Durata în secunde: 30, 60, 90, 120, 180, 300."
+        }
+      }
+    },
+    "stop_fire_drill": {
+      "name": "Oprește exercițiul de incendiu",
+      "description": "Oprește exercițiul SBS50, nu o alarmă de fum reală."
+    },
     "set_night_schedule": {
       "name": "Mod de noapte",
       "description": "Mod de noapte: Stare de activare; Ora de \u00eenceput (HH:MM sau HHMM); Ora de sf\u00e2r\u0219it (HH:MM sau HHMM); Zilele s\u0103pt\u0103m\u00e2nii (1 = duminic\u0103, 7 = s\u00e2mb\u0103t\u0103).",

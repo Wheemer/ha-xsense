@@ -30,6 +30,7 @@ Dieses Repository enthält die Home Assistant-Integration für X-Sense-Geräte. 
 | [English documentation](readme/README_en.md) | Full setup, installation, and usage guide. |
 | [Updating and HACS notes](UPDATING.md) | Upgrade notes, HACS update refresh steps, and Home Assistant compatibility notes. |
 | [Entity changes](ENTITY_CHANGES.md) | Entity changes that may affect dashboards or automations. |
+| [XS01-M fire drill](readme/FIRE_DRILL.md) | Supported drill durations and start/stop actions for SBS50-connected XS01-M detectors. |
 | [Changelog](CHANGELOG.md) | Release notes for published versions. |
 
 ### Recent Improvements / Aktuelle Verbesserungen

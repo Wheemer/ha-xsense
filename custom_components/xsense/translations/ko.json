@@ -919,6 +919,20 @@
     }
   },
   "services": {
+    "start_fire_drill": {
+      "name": "화재 훈련 시작",
+      "description": "XS01-M을 통해 SBS50 연기 훈련을 요청합니다. 클라우드가 필요하며 다른 연결된 감지기도 울릴 수 있습니다.",
+      "fields": {
+        "duration": {
+          "name": "지속 시간(초)",
+          "description": "지속 시간(초): 30, 60, 90, 120, 180, 300."
+        }
+      }
+    },
+    "stop_fire_drill": {
+      "name": "화재 훈련 중지",
+      "description": "SBS50 훈련을 중지합니다. 실제 연기 경보를 끄는 기능이 아닙니다."
+    },
     "set_night_schedule": {
       "name": "\uc57c\uac04 \ubaa8\ub4dc",
       "description": "\uc57c\uac04 \ubaa8\ub4dc: \ud65c\uc131\ud654 \uc0c1\ud0dc; \uc2dc\uc791 \uc2dc\uac04 (HH:MM \ub610\ub294 HHMM); \uc885\ub8cc \uc2dc\uac04 (HH:MM \ub610\ub294 HHMM); \uc694\uc77c (1 = \uc77c\uc694\uc77c, 7 = \ud1a0\uc694\uc77c).",

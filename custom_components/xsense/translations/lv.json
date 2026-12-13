@@ -919,6 +919,20 @@
     }
   },
   "services": {
+    "start_fire_drill": {
+      "name": "Sākt ugunsgrēka mācības",
+      "description": "Pieprasīt SBS50 dūmu mācības ar XS01-M. Nepieciešams mākonis; var ieslēgties citi savienotie detektori.",
+      "fields": {
+        "duration": {
+          "name": "Ilgums sekundēs",
+          "description": "Ilgums sekundēs: 30, 60, 90, 120, 180, 300."
+        }
+      }
+    },
+    "stop_fire_drill": {
+      "name": "Apturēt ugunsgrēka mācības",
+      "description": "Apturēt SBS50 mācības, nevis apklusināt īstu dūmu trauksmi."
+    },
     "set_night_schedule": {
       "name": "Nakts re\u017e\u012bms",
       "description": "Nakts re\u017e\u012bms: Iesp\u0113jo\u0161anas st\u0101voklis; S\u0101kuma laiks (HH:MM vai HHMM); Beigu laiks (HH:MM vai HHMM); Ned\u0113\u013cas dienas (1 = sv\u0113tdiena, 7 = sestdiena).",

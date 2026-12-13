@@ -919,6 +919,20 @@
     }
   },
   "services": {
+    "start_fire_drill": {
+      "name": "Spustit požární cvičení",
+      "description": "Vyžádat kouřové cvičení SBS50 přes XS01-M. Vyžaduje cloud a může spustit další připojené detektory.",
+      "fields": {
+        "duration": {
+          "name": "Doba v sekundách",
+          "description": "Doba v sekundách: 30, 60, 90, 120, 180, 300."
+        }
+      }
+    },
+    "stop_fire_drill": {
+      "name": "Zastavit požární cvičení",
+      "description": "Zastavit cvičení SBS50, nikoli ztišit skutečný kouřový alarm."
+    },
     "set_night_schedule": {
       "name": "No\u010dn\u00ed re\u017eim",
       "description": "No\u010dn\u00ed re\u017eim: Stav povolen\u00ed; \u010cas za\u010d\u00e1tku (HH:MM nebo HHMM); \u010cas konce (HH:MM nebo HHMM); Dny v t\u00fddnu (1 = ned\u011ble, 7 = sobota).",

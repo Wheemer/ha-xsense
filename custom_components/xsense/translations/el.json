@@ -919,6 +919,20 @@
     }
   },
   "services": {
+    "start_fire_drill": {
+      "name": "Έναρξη άσκησης πυρκαγιάς",
+      "description": "Αίτημα άσκησης καπνού SBS50 μέσω XS01-M. Απαιτεί cloud και μπορεί να ενεργοποιήσει άλλους συνδεδεμένους ανιχνευτές.",
+      "fields": {
+        "duration": {
+          "name": "Διάρκεια σε δευτερόλεπτα",
+          "description": "Διάρκεια σε δευτερόλεπτα: 30, 60, 90, 120, 180, 300."
+        }
+      }
+    },
+    "stop_fire_drill": {
+      "name": "Διακοπή άσκησης πυρκαγιάς",
+      "description": "Διακοπή της άσκησης SBS50, όχι σίγαση πραγματικού συναγερμού καπνού."
+    },
     "set_night_schedule": {
       "name": "\u039d\u03c5\u03c7\u03c4\u03b5\u03c1\u03b9\u03bd\u03ae \u03bb\u03b5\u03b9\u03c4\u03bf\u03c5\u03c1\u03b3\u03af\u03b1",
       "description": "\u039d\u03c5\u03c7\u03c4\u03b5\u03c1\u03b9\u03bd\u03ae \u03bb\u03b5\u03b9\u03c4\u03bf\u03c5\u03c1\u03b3\u03af\u03b1: \u039a\u03b1\u03c4\u03ac\u03c3\u03c4\u03b1\u03c3\u03b7 \u03b5\u03bd\u03b5\u03c1\u03b3\u03bf\u03c0\u03bf\u03af\u03b7\u03c3\u03b7\u03c2; \u038f\u03c1\u03b1 \u03ad\u03bd\u03b1\u03c1\u03be\u03b7\u03c2 (HH:MM \u03ae HHMM); \u038f\u03c1\u03b1 \u03bb\u03ae\u03be\u03b7\u03c2 (HH:MM \u03ae HHMM); \u0397\u03bc\u03ad\u03c1\u03b5\u03c2 \u03b5\u03b2\u03b4\u03bf\u03bc\u03ac\u03b4\u03b1\u03c2 (1 = \u039a\u03c5\u03c1\u03b9\u03b1\u03ba\u03ae, 7 = \u03a3\u03ac\u03b2\u03b2\u03b1\u03c4\u03bf).",

@@ -919,6 +919,20 @@
     }
   },
   "services": {
+    "start_fire_drill": {
+      "name": "Avvia esercitazione antincendio",
+      "description": "Richiede un’esercitazione fumo SBS50 tramite XS01-M. Serve il cloud e possono suonare altri rilevatori collegati.",
+      "fields": {
+        "duration": {
+          "name": "Durata in secondi",
+          "description": "Durata in secondi: 30, 60, 90, 120, 180, 300."
+        }
+      }
+    },
+    "stop_fire_drill": {
+      "name": "Ferma esercitazione antincendio",
+      "description": "Ferma l’esercitazione SBS50, senza silenziare un vero allarme fumo."
+    },
     "set_night_schedule": {
       "name": "Modalit\u00e0 notturna",
       "description": "Modalit\u00e0 notturna: Stato di abilitazione; Ora di inizio (HH:MM o HHMM); Ora di fine (HH:MM o HHMM); Giorni della settimana (1 = domenica, 7 = sabato).",

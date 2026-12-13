@@ -919,6 +919,20 @@
     }
   },
   "services": {
+    "start_fire_drill": {
+      "name": "Yangın tatbikatını başlat",
+      "description": "XS01-M üzerinden SBS50 duman tatbikatı isteyin. Bulut gerekir ve diğer bağlı dedektörler de çalabilir.",
+      "fields": {
+        "duration": {
+          "name": "Saniye cinsinden süre",
+          "description": "Saniye cinsinden süre: 30, 60, 90, 120, 180, 300."
+        }
+      }
+    },
+    "stop_fire_drill": {
+      "name": "Yangın tatbikatını durdur",
+      "description": "SBS50 tatbikatını durdurur; gerçek duman alarmını susturmaz."
+    },
     "set_night_schedule": {
       "name": "Gece modu",
       "description": "Gece modu: Etkinlik durumu; Ba\u015flang\u0131\u00e7 saati (HH:MM veya HHMM); Biti\u015f saati (HH:MM veya HHMM); Haftan\u0131n g\u00fcnleri (1 = Pazar, 7 = Cumartesi).",

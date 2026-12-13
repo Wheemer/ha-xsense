@@ -1,5 +1,19 @@
 {
   "services": {
+    "start_fire_drill": {
+      "name": "Brandübung starten",
+      "description": "SBS50-Rauchalarmübung über XS01-M starten. Benötigt die Cloud und kann weitere verbundene Melder auslösen.",
+      "fields": {
+        "duration": {
+          "name": "Dauer in Sekunden",
+          "description": "Dauer in Sekunden: 30, 60, 90, 120, 180, 300."
+        }
+      }
+    },
+    "stop_fire_drill": {
+      "name": "Brandübung stoppen",
+      "description": "Die SBS50-Übung stoppen, nicht einen echten Rauchalarm stummschalten."
+    },
     "set_night_schedule": {
       "name": "Nachtmodus",
       "description": "Nachtmodus: Aktivierungszustand; Startzeit (HH:MM oder HHMM); Endzeit (HH:MM oder HHMM); Wochentage (1 = Sonntag, 7 = Samstag).",

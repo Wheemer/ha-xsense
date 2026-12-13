@@ -919,6 +919,20 @@
     }
   },
   "services": {
+    "start_fire_drill": {
+      "name": "Starta brandövning",
+      "description": "Begär en SBS50-rökövning via XS01-M. Kräver molnet och kan aktivera andra anslutna detektorer.",
+      "fields": {
+        "duration": {
+          "name": "Varaktighet i sekunder",
+          "description": "Varaktighet i sekunder: 30, 60, 90, 120, 180, 300."
+        }
+      }
+    },
+    "stop_fire_drill": {
+      "name": "Stoppa brandövning",
+      "description": "Stoppa SBS50-övningen, inte ett verkligt röklarm."
+    },
     "set_night_schedule": {
       "name": "Nattl\u00e4ge",
       "description": "Nattl\u00e4ge: Aktiveringsstatus; Starttid (HH:MM eller HHMM); Sluttid (HH:MM eller HHMM); Veckodagar (1 = s\u00f6ndag, 7 = l\u00f6rdag).",

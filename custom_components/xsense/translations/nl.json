@@ -919,6 +919,20 @@
     }
   },
   "services": {
+    "start_fire_drill": {
+      "name": "Brandoefening starten",
+      "description": "Vraag een SBS50-rookoefening aan via XS01-M. Vereist de cloud en kan andere gekoppelde melders laten afgaan.",
+      "fields": {
+        "duration": {
+          "name": "Duur in seconden",
+          "description": "Duur in seconden: 30, 60, 90, 120, 180, 300."
+        }
+      }
+    },
+    "stop_fire_drill": {
+      "name": "Brandoefening stoppen",
+      "description": "Stop de SBS50-oefening, niet een echte rookmelding."
+    },
     "set_night_schedule": {
       "name": "Nachtmodus",
       "description": "Nachtmodus: Ingeschakelde status; Begintijd (HH:MM of HHMM); Eindtijd (HH:MM of HHMM); Weekdagen (1 = zondag, 7 = zaterdag).",

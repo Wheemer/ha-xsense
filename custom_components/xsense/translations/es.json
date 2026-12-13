@@ -1,5 +1,19 @@
 {
   "services": {
+    "start_fire_drill": {
+      "name": "Iniciar simulacro de incendio",
+      "description": "Solicitar un simulacro de humo SBS50 mediante XS01-M. Requiere la nube y puede activar otros detectores vinculados.",
+      "fields": {
+        "duration": {
+          "name": "Duración en segundos",
+          "description": "Duración en segundos: 30, 60, 90, 120, 180, 300."
+        }
+      }
+    },
+    "stop_fire_drill": {
+      "name": "Detener simulacro de incendio",
+      "description": "Detener el simulacro SBS50, no silenciar una alarma de humo real."
+    },
     "set_night_schedule": {
       "name": "Modo nocturno",
       "description": "Modo nocturno: Estado de activaci\u00f3n; Hora de inicio (HH:MM o HHMM); Hora de fin (HH:MM o HHMM); D\u00edas (1 = domingo, 7 = s\u00e1bado).",
