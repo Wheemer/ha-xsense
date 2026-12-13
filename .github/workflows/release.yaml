@@ -63,11 +63,11 @@ jobs:
               args+=(--notes-file "$notes_file")
             fi
             gh release edit "$tag" "${args[@]}"
-            exit 0
-          fi
-
-          if [[ -f "$notes_file" ]]; then
+          elif [[ -f "$notes_file" ]]; then
             gh release create "$tag" "${create_args[@]}" --notes-file "$notes_file"
           else
             gh release create "$tag" "${create_args[@]}" --generate-notes
           fi
+
+          python3 scripts/build-release-zip.py
+          gh release upload "$tag" dist/xsense.zip --clobber

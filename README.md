@@ -10,6 +10,7 @@
 
 <p align="center">
   <a href="https://github.com/Wheemer/ha-xsense/releases/latest"><img src="https://img.shields.io/github/v/release/Wheemer/ha-xsense?style=flat-square&amp;logo=github&amp;label=Release" alt="Latest release"></a>
+  <a href="https://github.com/Wheemer/ha-xsense/releases"><img src="https://img.shields.io/github/downloads/Wheemer/ha-xsense/total?style=flat-square&amp;logo=github&amp;label=Downloads" alt="Release asset downloads"></a>
   <a href="https://github.com/Wheemer/ha-xsense/issues"><img src="https://img.shields.io/github/issues/Wheemer/ha-xsense?style=flat-square&amp;logo=github&amp;label=Open%20issues" alt="Open GitHub issues"></a>
   <a href="https://github.com/Wheemer/ha-xsense"><img src="https://img.shields.io/github/stars/Wheemer/ha-xsense?style=flat-square&amp;logo=github&amp;label=Stars" alt="GitHub stars"></a>
   <a href="https://github.com/Wheemer/ha-xsense/commits/main/"><img src="https://img.shields.io/github/last-commit/Wheemer/ha-xsense/main?style=flat-square&amp;logo=github&amp;label=Last%20commit" alt="Last commit on main"></a>
