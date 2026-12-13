@@ -1,28 +1,44 @@
-# ha-xsense-component_test
+# X-Sense Home Security
+
+<p align="center">
+  <img src="../assets/home-assistant-wordmark-color-on-dark.png#gh-dark-mode-only" width="640" alt="Home Assistant">
+  <img src="../assets/home-assistant-wordmark-color-on-light.png#gh-light-mode-only" width="640" alt="Home Assistant">
+</p>
+
+<p align="center">
+  <img src="../custom_components/xsense/brand/dark_logo@2x.png#gh-dark-mode-only" width="426" alt="X-Sense">
+  <img src="../custom_components/xsense/brand/logo@2x.png#gh-light-mode-only" width="426" alt="X-Sense">
+</p>
 
 [Changelog](../CHANGELOG.md) - yayımlanan her sürüm için bağlantılı sürüm notları.
 
+<!-- xsense-current-setup -->
+## Kurulum ve kılavuzlar
 
-<p align="center">
-<img src="https://github.com/user-attachments/assets/8e05446e-bc14-4a21-9f6d-8e9f9defd630" alt="Image">
-</p>
+Home Assistant Core 2026.4.0 veya üzeri gerekir. `https://github.com/Wheemer/ha-xsense` adresini Marketplace (HACS) içine Integration türünde özel depo olarak ekleyin, indirin ve Home Assistant’ı yeniden başlatın.
+
+**Yeni kurulum:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
+
+Depo değiştirirken mevcut X-Sense kaydını ve varlıklarını koruyun. Önce yedek alın; ikinci bir kayıt oluşturmayın.
+
+Desteklenen SBS50 dedektörleri için yerel aracıyı yapılandırın ve **Cihaz bağlantısı → Yalnızca yerel MQTT kullan** seçeneğini seçin. Diğer cihazlar ve kameralar bulutu kullanmaya devam eder. MQTT kılavuzu modele göre kullanılabilirliği ve alarmları açıklar.
+
+Kamera ve tarih seçin, zaman çizelgesinde arayın ve hassasiyet için yakınlaştırın. Oynatma aynı kamera ve tarihin sonraki klibiyle sürer. Kılavuz boşlukları, yeniden denemeyi ve depolamayı açıklar.
+
+- [Güncelleme ve depo değiştirme](<../UPDATING.md>) · English
+- [Yerel MQTT](<LOCAL_MQTT.md>) · English
+- [İzinsiz giriş olayları](<SBS50_INTRUSION_EVENTS.md>) · English
+- [Kayıtlar](<RECORDINGS.md>) · English
+- [Varlık değişiklikleri](<../ENTITY_CHANGES.md>) · English
+
+- [Yangın tatbikatını başlat / Yangın tatbikatını durdur](FIRE_DRILL.md) · English
+
+<!-- /xsense-current-setup -->
 
 ## Genel Bakış
 Bu Home Assistant entegrasyonu, X-Sense cihazlarının akıllı ev sistemine entegre edilmesine olanak tanır. [Theo Snel](https://github.com/theosnel/homeassistant-core/tree/xsense/homeassistant/components/xsense) tarafından oluşturulan orijinal kod temel alınarak Theo'nun izni ve işbirliği ile yayımlanmıştır.
 
 Bu HACS entegrasyonu, Home Assistant içinde daha geniş X-Sense cihaz desteği isteyen kullanıcılar için aktif olarak sürdürülür. Yeni işlevler, ek cihaz kapsamı ve bildirilen sorunlara yönelik düzeltmelerle düzenli olarak güncellenir.
-
-## Uyumluluk ve HACS güncellemeleri
-Hâlâ eski bir `v1.2.6.x` sürümü kullanıyorsanız, Home Assistant Core’u 2026.7 veya daha yeni bir sürüme yükseltmeden önce `v1.3.14` veya daha yeni bir sürüme güncelleyin. Eski sürümler `aiortc` gerektiriyordu ve bu Home Assistant’ın Python 3.14 çalışma ortamıyla uyumlu değildir. Güncel `v1.4.x` sürümleri artık `aiortc` gerektirmez.
-
-Bu entegrasyon HACS özel deposu olarak kurulur. Güncelleme hemen görünmezse HACS’i açın, X-Sense deposunu seçin, üç nokta menüsünden **Update information** çalıştırın, ardından entegrasyonu güncelleyin veya yeniden indirin ve Home Assistant’ı yeniden başlatın.
-
-
-Entity changes: [X-Sense Entity Changes](../ENTITY_CHANGES.md).
-
-<p align="center">
- <img src="https://github.com/user-attachments/assets/fbe7e69b-9204-4de4-a245-e0e2bdbd7f73" alt="Image">
-</p>
 
 ## Özellikler
 - Çeşitli X-Sense cihazlarını Home Assistant'a entegre eder.
@@ -85,6 +101,7 @@ Kurulumdan sonra entegrasyonu doğru bir şekilde ayarlamak için temel bir yap�
 - **Cihaz görünümü**: Başarılı bir kurulumdan sonra paylaşılan cihazlar Home Assistant'ta kullanılabilir hale gelir ve otomasyonlar için kullanılabilir.
 
   ![Home Assistant device overview](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/42b33b6b-ecd9-45f6-99fc-314a0abd9bbe)
+
 ## Home Assistant'ta Görünüm
 Başarılı bir kurulum ve yapılandırma sonrasında entegrasyon Home Assistant'ta görünür olacaktır. Cihazlar kontrol panelinde görüntülenebilir ve otomasyonlar, bildirimler ve diğer uygulamalar için kullanılabilir.
 

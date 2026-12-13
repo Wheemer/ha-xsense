@@ -1,24 +1,51 @@
-# ha-xsense-component_test
+# X-Sense Home Security
+
+<p align="center">
+  <img src="../assets/home-assistant-wordmark-color-on-dark.png#gh-dark-mode-only" width="640" alt="Home Assistant">
+  <img src="../assets/home-assistant-wordmark-color-on-light.png#gh-light-mode-only" width="640" alt="Home Assistant">
+</p>
+
+<p align="center">
+  <img src="../custom_components/xsense/brand/dark_logo@2x.png#gh-dark-mode-only" width="426" alt="X-Sense">
+  <img src="../custom_components/xsense/brand/logo@2x.png#gh-light-mode-only" width="426" alt="X-Sense">
+</p>
 
 [Changelog](../CHANGELOG.md) - یادداشت‌های انتشار لینک‌شده برای هر نسخه منتشرشده.
 
+<div dir="rtl">
 
-<p align="center">
-<img src="https://github.com/user-attachments/assets/8e05446e-bc14-4a21-9f6d-8e9f9defd630" alt="Image">
-</p>
+<!-- xsense-current-setup -->
+## راه‌اندازی و راهنماها
+
+به Home Assistant Core 2026.4.0 یا جدیدتر نیاز است. <span dir="ltr">`https://github.com/Wheemer/ha-xsense`</span> را به‌عنوان مخزن سفارشی از نوع Integration در Marketplace (HACS) اضافه کنید، بارگیری کنید و Home Assistant را دوباره راه‌اندازی کنید.
+
+<div dir="ltr">
+
+**نصب جدید:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
+
+</div>
+
+هنگام تغییر مخزن ورودی فعلی X-Sense و موجودیت‌های آن را نگه دارید. ابتدا نسخهٔ پشتیبان بگیرید؛ ورودی دوم نسازید.
+
+برای آشکارسازهای پشتیبانی‌شدهٔ SBS50 کارگزار محلی را تنظیم کنید و **اتصال دستگاه → فقط از MQTT محلی استفاده شود** را انتخاب کنید. دستگاه‌های دیگر و دوربین‌ها همچنان از فضای ابری استفاده می‌کنند. راهنمای MQTT دسترس‌پذیری و هشدارهای هر مدل را توضیح می‌دهد.
+
+دوربین و تاریخ را انتخاب کنید، روی خط زمان جست‌وجو و برای دقت بزرگ‌نمایی کنید. پخش به کلیپ بعدی همان دوربین و تاریخ می‌رود. راهنما فاصله‌ها، تلاش دوباره و ذخیره‌سازی را توضیح می‌دهد.
+
+- [به‌روزرسانی و تغییر مخزن](<../UPDATING.md>) · English
+- [MQTT محلی](<LOCAL_MQTT.md>) · English
+- [رویدادهای نفوذ](<SBS50_INTRUSION_EVENTS.md>) · English
+- [ضبط‌ها](<RECORDINGS.md>) · English
+- [تغییرات موجودیت‌ها](<../ENTITY_CHANGES.md>) · English
+
+- [شروع تمرین آتش‌سوزی / توقف تمرین آتش‌سوزی](FIRE_DRILL.md) · English
+
+<!-- /xsense-current-setup -->
 
 ## نمای کلی
 این یکپارچه‌سازی Home Assistant امکان استفاده از دستگاه‌های X-Sense را در خانه هوشمند فراهم می‌کند. این پروژه بر پایه کد اصلی [Theo Snel](https://github.com/theosnel/homeassistant-core/tree/xsense/homeassistant/components/xsense) ساخته شده و با اجازه و همکاری او منتشر شده است.
 
 تا زمانی که یکپارچه‌سازی رسمی Home Assistant آماده شود، این نسخه HACS برای افزودن قابلیت‌ها و رفع مشکلات به‌روزرسانی می‌شود.
 
-## سازگاری و به‌روزرسانی‌های HACS
-اگر هنوز از نسخه قدیمی `v1.2.6.x` استفاده می‌کنید، قبل از ارتقای Home Assistant Core به 2026.7 یا جدیدتر، به `v1.3.14` یا جدیدتر بروزرسانی کنید. نسخه‌های قدیمی به `aiortc` نیاز داشتند که با Python 3.14 در Home Assistant سازگار نیست. نسخه‌های فعلی `v1.4.x` دیگر به `aiortc` نیاز ندارند.
-
-این یکپارچه‌سازی به‌عنوان مخزن سفارشی HACS نصب می‌شود. اگر بروزرسانی فوراً نمایش داده نشد، HACS را باز کنید، مخزن X-Sense را انتخاب کنید، **Update information** را اجرا کنید، سپس یکپارچه‌سازی را بروزرسانی یا دوباره دانلود کنید و Home Assistant را راه‌اندازی مجدد کنید.
-
-
-Entity changes: [X-Sense Entity Changes](../ENTITY_CHANGES.md).
 ## قابلیت‌ها
 - افزودن انواع دستگاه‌های X-Sense به Home Assistant.
 - پشتیبانی از اتوماسیون بر پایه داده‌های حسگرهای X-Sense.
@@ -50,7 +77,7 @@ ____________________________________________________________
   در تنظیمات HACS، این مخزن را به‌عنوان منبع سفارشی اضافه کنید.
 
 3. **مخزن را اضافه کنید**:
-  URL مخزن را وارد کنید: `https://github.com/Wheemer/ha-xsense`
+  URL مخزن را وارد کنید: <span dir="ltr">`https://github.com/Wheemer/ha-xsense`</span>
 
 4. **یکپارچه‌سازی را دانلود و نصب کنید**:
   یکپارچه‌سازی را در HACS پیدا کرده، دانلود و نصب کنید. پس از نصب، پیکربندی از رابط Home Assistant انجام می‌شود.
@@ -64,7 +91,6 @@ ____________________________________________________________
 
 ## نمایش در Home Assistant
 پس از نصب و پیکربندی موفق، یکپارچه‌سازی در Home Assistant دیده می‌شود. دستگاه‌ها در داشبورد در دسترس هستند و می‌توان از آن‌ها برای اتوماسیون، اعلان‌ها و کاربردهای دیگر استفاده کرد.
-
 
 ## راه‌اندازی گام‌به‌گام با تصویر
 
@@ -120,6 +146,8 @@ ____________________________________________________________
 ### نمونه ۱: هشدار دما
 وقتی دمای دماسنج X-Sense بیش از حد بالا باشد، اعلان ارسال می‌شود:
 
+<div dir="ltr">
+
 ```yaml
 automation:
   - alias: "X-Sense Temperature Alert"
@@ -133,8 +161,12 @@ automation:
         message: "دما از ۳۰ درجه بیشتر شده است!"
 ```
 
+</div>
+
 ### نمونه ۲: هشدار نشت آب
 وقتی آشکارساز نشت آب وجود آب را تشخیص دهد، هشدار فعال می‌شود:
+
+<div dir="ltr">
 
 ```yaml
 automation:
@@ -148,6 +180,8 @@ automation:
       data:
         message: "نشت آب تشخیص داده شد!"
 ```
+
+</div>
 
 ## به کمک شما نیاز داریم
 اگر دستگاه X-Sense تست‌نشده‌ای دارید، لطفاً بازخورد خود را در GitHub، Discord یا انجمن Home Assistant ارسال کنید.
@@ -203,7 +237,7 @@ automation:
 ____________________________________________________________
 
 ## نمای زنده دوربین و اعلان‌های AI
-ساده‌ترین راه، وارد کردن blueprint همراه با دکمه زیر، انتخاب `Motion` یا `AI Detection` موجود و تنظیم اقدام اعلان در صورت نیاز است.
+ساده‌ترین راه، وارد کردن blueprint همراه با دکمه زیر، انتخاب <span dir="ltr">`Motion`</span> یا <span dir="ltr">`AI Detection`</span> موجود و تنظیم اقدام اعلان در صورت نیاز است.
 
 هنگامی که یک رویداد Motion شامل فراداده پخش X-Sense باشد، ادغام یک URL پخش خصوصی Home Assistant را قبل از ارسال اعلان آماده می کند که کلیپ منطبق را در X-Sense Recordings باز می کند. برای اعلان حرکت ساده بدون ویدیو، پیوندهای ضبط را در طرح اولیه خاموش کنید. طرح‌های اولیه دوربین X-Sense وارد شده به‌طور خودکار به‌روزرسانی می‌شوند.
 
@@ -215,9 +249,11 @@ ____________________________________________________________
 
 [![وارد کردن blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
 
-حرکت دوربین هم به‌صورت حسگر دودویی شناسایی‌شده/آزاد و هم به‌صورت رویداد یک‌باره Motion برای هر تشخیص جدید در دسترس است. AI Detection یک رویداد یک‌باره است. برای `event.received` تعیین `options.event_type` الزامی است: `motion` برای حرکت یا نوع پشتیبانی‌شدهٔ هوش مصنوعی مانند `person`. بلوپرینت از `xsense_camera_event` با فیلتر موجودیت انتخاب‌شده استفاده می‌کند.
+حرکت دوربین هم به‌صورت حسگر دودویی شناسایی‌شده/آزاد و هم به‌صورت رویداد یک‌باره Motion برای هر تشخیص جدید در دسترس است. AI Detection یک رویداد یک‌باره است. برای <span dir="ltr">`event.received`</span> تعیین <span dir="ltr">`options.event_type`</span> الزامی است: <span dir="ltr">`motion`</span> برای حرکت یا نوع پشتیبانی‌شدهٔ هوش مصنوعی مانند <span dir="ltr">`person`</span>. بلوپرینت از <span dir="ltr">`xsense_camera_event`</span> با فیلتر موجودیت انتخاب‌شده استفاده می‌کند.
 
 نمونه اتوماسیون:
+
+<div dir="ltr">
 
 ```yaml
 alias: "Notify when X-Sense detects a person"
@@ -234,10 +270,12 @@ actions:
       message: "X-Sense camera detected a person."
 ```
 
+</div>
+
 ____________________________________________________________
 
 ## اتوماسیون کدهای صفحه کلید SKP0A
-صفحه کلید SKP0A هر فشار کلید را منتشر نمی کند. پس از ارسال کد معتبر ایجاد شده توسط برنامه X-Sense با Home، Away، یا Disarmed، یک رویداد صفحه کلید را منتشر می کند. ادغام آن رویداد کد ارسالی را به عنوان `xsense_keypad_code` نشان می دهد.
+صفحه کلید SKP0A هر فشار کلید را منتشر نمی کند. پس از ارسال کد معتبر ایجاد شده توسط برنامه X-Sense با Home، Away، یا Disarmed، یک رویداد صفحه کلید را منتشر می کند. ادغام آن رویداد کد ارسالی را به عنوان <span dir="ltr">`xsense_keypad_code`</span> نشان می دهد.
 
 از طرح تک کد ارائه شده برای اجرای اقدامات Home Assistant برای یک کد انتخاب شده استفاده کنید. می‌توانید به‌صورت اختیاری از دکمه حالت Home، Away یا Disarmed استفاده کنید که برای ارسال کد استفاده می‌شود، و به صورت اختیاری اتوماسیون را به یک شماره سریال صفحه‌کلید محدود کنید.
 
@@ -250,3 +288,5 @@ ____________________________________________________________
 دکمه های حالت صفحه کلید به عنوان دکمه های ارسال عمل می کنند. اگر حالت انتخاب شده از قبل فعال است، X-Sense ممکن است رویداد جدیدی را منتشر نکند، بنابراین هنگام ارسال کد یکی از دکمه های حالت غیرفعال فعلی را انتخاب کنید.
 
 ____________________________________________________________
+
+</div>

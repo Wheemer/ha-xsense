@@ -1,27 +1,47 @@
-# ha-xsense-component_test
+# X-Sense Home Security
+
+<p align="center">
+  <img src="../assets/home-assistant-wordmark-color-on-dark.png#gh-dark-mode-only" width="640" alt="Home Assistant">
+  <img src="../assets/home-assistant-wordmark-color-on-light.png#gh-light-mode-only" width="640" alt="Home Assistant">
+</p>
+
+<p align="center">
+  <img src="../custom_components/xsense/brand/dark_logo@2x.png#gh-dark-mode-only" width="426" alt="X-Sense">
+  <img src="../custom_components/xsense/brand/logo@2x.png#gh-light-mode-only" width="426" alt="X-Sense">
+</p>
 
 [Changelog](../CHANGELOG.md) - lenkede versjonsnotater for hver publiserte versjon.
 
+<!-- xsense-current-setup -->
+## Oppsett og veiledninger
 
-<p align="center">
-<img src="https://github.com/user-attachments/assets/8e05446e-bc14-4a21-9f6d-8e9f9defd630" alt="Image">
-</p>
+Krever Home Assistant Core 2026.4.0 eller nyere. Legg til `https://github.com/Wheemer/ha-xsense` som egendefinert repositorium av typen Integration i Marketplace (HACS), last ned og start Home Assistant på nytt.
+
+**Ny installasjon:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
+
+Behold eksisterende X-Sense-integrasjon og entiteter ved bytte av repositorium. Ta først sikkerhetskopi; ikke opprett en ekstra integrasjon.
+
+For støttede SBS50-detektorer konfigurerer du lokal broker og velger **Enhetstilkobling → Bruk bare lokal MQTT**. Andre enheter og kameraer fortsetter å bruke skyen. MQTT-veiledningen forklarer tilgjengelighet og alarmer per modell.
+
+Velg kamera og dato, søk på tidslinjen og zoom for presisjon. Avspilling fortsetter med neste klipp fra samme kamera og dato. Veiledningen beskriver hull, nye forsøk og lagring.
+
+- [Oppdatering og bytte av repositorium](<../UPDATING.md>) · English
+- [Lokal MQTT](<LOCAL_MQTT.md>) · English
+- [Innbruddshendelser](<SBS50_INTRUSION_EVENTS.md>) · English
+- [Opptak](<RECORDINGS.md>) · English
+- [Entitetsendringer](<../ENTITY_CHANGES.md>) · English
+
+- [Start brannøvelse / Stopp brannøvelse](FIRE_DRILL.md) · English
+
+<!-- /xsense-current-setup -->
 
 ## Oversikt
 Denne Home Assistant-integrasjonen gjør X-Sense-enheter tilgjengelige i smarthuset. Den bygger på Theo Snels opprinnelige arbeid og installeres via HACS.
 
 Vi anbefaler å opprette en egen X-Sense-konto for Home Assistant og bare dele støttede enheter fra hovedkontoen.
 
-## Kompatibilitet og HACS-oppdateringer
-Hvis du fortsatt bruker en gammel `v1.2.6.x`-versjon, oppdater til `v1.3.14` eller nyere før du oppdaterer Home Assistant Core til 2026.7 eller nyere. De gamle versjonene krevde `aiortc`, som ikke er kompatibel med Home Assistants Python 3.14-runtime. Nåværende `v1.4.x`-versjoner krever ikke lenger `aiortc`.
-
-Denne integrasjonen installeres som et tilpasset HACS-repository. Hvis oppdateringen ikke vises med en gang, åpne HACS, velg X-Sense-repositoriet, kjør **Update information**, oppdater eller last ned integrasjonen på nytt og start Home Assistant på nytt.
-
-
-Entity changes: [X-Sense Entity Changes](../ENTITY_CHANGES.md).
 ## Installasjon
 Legg til `https://github.com/Wheemer/ha-xsense` som egendefinert repository i HACS, last ned integrasjonen, følg HACS-instruksjonene for omstart og konfigurer den med X-Sense-kontoen for Home Assistant.
-
 
 ## Detaljert oppsett med skjermbilder
 

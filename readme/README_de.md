@@ -1,28 +1,44 @@
-# ha-xsense-component_test
+# X-Sense Home Security
+
+<p align="center">
+  <img src="../assets/home-assistant-wordmark-color-on-dark.png#gh-dark-mode-only" width="640" alt="Home Assistant">
+  <img src="../assets/home-assistant-wordmark-color-on-light.png#gh-light-mode-only" width="640" alt="Home Assistant">
+</p>
+
+<p align="center">
+  <img src="../custom_components/xsense/brand/dark_logo@2x.png#gh-dark-mode-only" width="426" alt="X-Sense">
+  <img src="../custom_components/xsense/brand/logo@2x.png#gh-light-mode-only" width="426" alt="X-Sense">
+</p>
 
 [Changelog](../CHANGELOG.md) - verlinkte Versionshinweise für jede veröffentlichte Version.
 
-<p align="center">
-<img src="https://github.com/user-attachments/assets/8e05446e-bc14-4a21-9f6d-8e9f9defd630" alt="Image">
-</p>
+<!-- xsense-current-setup -->
+## Einrichtung und Anleitungen
 
+Erfordert Home Assistant Core 2026.4.0 oder neuer. `https://github.com/Wheemer/ha-xsense` in Marketplace (HACS) als benutzerdefiniertes Repository vom Typ Integration hinzufügen, herunterladen und Home Assistant neu starten.
 
+**Neue Installation:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
+
+Beim Repository-Wechsel den vorhandenen X-Sense-Eintrag und seine Entitäten behalten. Zuerst ein Backup erstellen; keinen zweiten Integrationseintrag anlegen.
+
+Für unterstützte SBS50-Melder den lokalen Broker einrichten und **Geräteverbindung → Nur lokales MQTT verwenden** wählen. Andere Geräte und Kameras behalten ihren Cloud-Zugang. Die MQTT-Anleitung erklärt Verfügbarkeit und Alarmregeln je Modell.
+
+Kamera und Datum auswählen, auf der Zeitleiste suchen und für Genauigkeit vergrößern. Die Wiedergabe wechselt zum nächsten Clip derselben Kamera und desselben Datums. Die Aufnahmeanleitung erklärt Lücken, Wiederholungen und Speicherung.
+
+- [Aktualisierung und Repository-Wechsel](<../UPDATING.md>) · English
+- [Lokales MQTT](<LOCAL_MQTT.md>) · English
+- [Einbruchereignisse](<SBS50_INTRUSION_EVENTS.md>) · English
+- [Aufnahmen](<RECORDINGS.md>) · English
+- [Entitätsänderungen](<../ENTITY_CHANGES.md>) · English
+
+- [Brandübung starten / Brandübung stoppen](FIRE_DRILL.md) · English
+
+<!-- /xsense-current-setup -->
 
 ## Überblick
 Diese Integration für Home Assistant ermöglicht die Verwendung von X-Sense-Geräten innerhalb des Smart-Home-Systems. Sie wurde basierend auf dem Originalcode von [Theo Snel](https://github.com/theosnel/homeassistant-core/tree/xsense/homeassistant/components/xsense) erstellt und mit seiner Erlaubnis und in Zusammenarbeit mit ihm veröffentlicht.
 
 Diese HACS-Integration wird aktiv gepflegt, damit Nutzer eine breitere X-Sense-Geräteunterstützung in Home Assistant erhalten. Sie wird regelmäßig mit neuen Funktionen, zusätzlicher Geräteabdeckung und Korrekturen für gemeldete Probleme aktualisiert.
-
-## Kompatibilität und HACS-Updates
-Wenn Sie noch eine alte `v1.2.6.x`-Version verwenden, aktualisieren Sie auf `v1.3.14` oder neuer, bevor Sie Home Assistant Core auf 2026.7 oder neuer aktualisieren. Die alten `v1.2.6.x`-Versionen benötigten `aiortc`, das nicht mit der Python-3.14-Laufzeit von Home Assistant kompatibel ist. Aktuelle `v1.4.x`-Versionen benötigen `aiortc` nicht mehr.
-
-Diese Integration wird als benutzerdefiniertes HACS-Repository installiert. Wenn Home Assistant das Update nicht sofort anzeigt, öffnen Sie HACS, wählen Sie das X-Sense-Repository, führen Sie im Drei-Punkte-Menü **Update information** / **Informationen aktualisieren** aus, aktualisieren oder laden Sie die Integration erneut herunter und starten Sie Home Assistant neu.
-
-Entity changes: [X-Sense Entity Changes](../ENTITY_CHANGES.md).
-
-<p align="center">
- <img src="https://github.com/user-attachments/assets/fbe7e69b-9204-4de4-a245-e0e2bdbd7f73" alt="Image">
-</p>
 
 ## Funktionen
 - Integration verschiedener X-Sense-Geräte in Home Assistant.
@@ -85,9 +101,9 @@ Nach der Installation ist eine grundlegende Konfiguration notwendig, um die Inte
 - **Geräteübersicht**: Nach erfolgreicher Einrichtung werden die geteilten Geräte in Home Assistant verfügbar und können dort für Automationen genutzt werden.
 
   ![Home Assistant device overview](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/42b33b6b-ecd9-45f6-99fc-314a0abd9bbe)
+
 ## Ansicht in Home Assistant
 Nach erfolgreicher Installation und Konfiguration wird die Integration in Home Assistant sichtbar sein. Die Geräte sind dann im Dashboard sichtbar und können für Automationen, Benachrichtigungen und andere Anwendungsfälle verwendet werden.
-
 
 ![Forum](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/2d271b78-39d9-4bbd-837d-8593cf1933bd)
 

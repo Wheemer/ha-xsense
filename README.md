@@ -11,7 +11,7 @@
 <p align="center">
   <a href="https://github.com/Wheemer/ha-xsense/releases/latest"><img src="https://img.shields.io/github/v/release/Wheemer/ha-xsense?style=flat-square&amp;logo=github&amp;label=Release" alt="Latest release"></a>
   <a href="https://github.com/Wheemer/ha-xsense/issues"><img src="https://img.shields.io/github/issues/Wheemer/ha-xsense?style=flat-square&amp;logo=github&amp;label=Open%20issues" alt="Open GitHub issues"></a>
-  <a href="https://github.com/Wheemer/ha-xsense/stargazers"><img src="https://img.shields.io/github/stars/Wheemer/ha-xsense?style=flat-square&amp;logo=github&amp;label=Stars" alt="GitHub stars"></a>
+  <a href="https://github.com/Wheemer/ha-xsense"><img src="https://img.shields.io/github/stars/Wheemer/ha-xsense?style=flat-square&amp;logo=github&amp;label=Stars" alt="GitHub stars"></a>
   <a href="https://github.com/Wheemer/ha-xsense/commits/main/"><img src="https://img.shields.io/github/last-commit/Wheemer/ha-xsense/main?style=flat-square&amp;logo=github&amp;label=Last%20commit" alt="Last commit on main"></a>
   <a href="readme/README_en.md#installation-via-hacs"><img src="https://img.shields.io/badge/Marketplace-Custom-orange?style=flat-square" alt="Marketplace custom repository installation"></a>
   <a href="UPDATING.md"><img src="https://img.shields.io/badge/Home%20Assistant-2026.4.0%2B-18BCF2?style=flat-square&amp;logo=homeassistant&amp;logoColor=white" alt="Requires Home Assistant 2026.4.0 or newer"></a>
@@ -29,6 +29,9 @@ Dieses Repository enthält die Home Assistant-Integration für X-Sense-Geräte. 
 |---|---|
 | [English documentation](readme/README_en.md) | Full setup, installation, and usage guide. |
 | [Updating and HACS notes](UPDATING.md) | Upgrade notes, HACS update refresh steps, and Home Assistant compatibility notes. |
+| [SBS50 Local MQTT](readme/LOCAL_MQTT.md) | Broker setup, supported detectors, local-only operation, and availability. |
+| [Recordings](readme/RECORDINGS.md) | Timeline, seeking, next-clip playback, and storage. |
+| [SBS50 intrusion events](readme/SBS50_INTRUSION_EVENTS.md) | Alarm panel behavior and intrusion automations. |
 | [Entity changes](ENTITY_CHANGES.md) | Entity changes that may affect dashboards or automations. |
 | [XS01-M fire drill](readme/FIRE_DRILL.md) | Supported drill durations and start/stop actions for SBS50-connected XS01-M detectors. |
 | [Changelog](CHANGELOG.md) | Release notes for published versions. |

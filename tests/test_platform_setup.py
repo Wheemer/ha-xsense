@@ -1046,6 +1046,9 @@ def test_ai_notification_blueprint_docs_use_github_file_import_url():
 
     for path in Path("readme").glob("README_*.md"):
         readme = path.read_text(encoding="utf-8")
+        if path.name == "README_cn.md":
+            assert "README_zh-CN.md" in readme
+            continue
         assert "raw.githubusercontent.com" not in readme
         for expected_url in expected_urls:
             assert expected_url in readme, path.name

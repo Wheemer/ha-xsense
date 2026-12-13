@@ -1,28 +1,67 @@
-# ha-xsense-component_test
+# X-Sense Home Security
+
+<p align="center">
+  <img src="../assets/home-assistant-wordmark-color-on-dark.png#gh-dark-mode-only" width="640" alt="Home Assistant">
+  <img src="../assets/home-assistant-wordmark-color-on-light.png#gh-light-mode-only" width="640" alt="Home Assistant">
+</p>
+
+<p align="center">
+  <img src="../custom_components/xsense/brand/dark_logo@2x.png#gh-dark-mode-only" width="426" alt="X-Sense">
+  <img src="../custom_components/xsense/brand/logo@2x.png#gh-light-mode-only" width="426" alt="X-Sense">
+</p>
 
 [Changelog](../CHANGELOG.md) - συνδεδεμένες σημειώσεις έκδοσης για κάθε δημοσιευμένη έκδοση.
 
+<!-- xsense-current-setup -->
+## Εγκατάσταση μέσω HACS
+1. **Ανοίξτε το HACS στο Home Assistant**:
+  Το HACS είναι μια σημαντική επέκταση για το Home Assistant, που σας επιτρέπει να εγκαθιστάτε εύκολα προσαρμοσμένες ενσωματώσεις.
 
-<p align="center">
-<img src="https://github.com/user-attachments/assets/8e05446e-bc14-4a21-9f6d-8e9f9defd630" alt="Image">
-</p>
+  ![HACS download screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/3220c686-f53f-4766-9523-e3272a6ff104)
+
+2. **Μεταβείτε στα προσαρμοσμένα αποθετήρια**:
+  Πλοηγηθείτε στις ρυθμίσεις στον πίνακα HACS και προσθέστε αυτό το αποθετήριο ως προσαρμοσμένη πηγή.
+
+3. **Προσθέστε το αποθετήριο**:
+  Εισάγετε το URL του αποθετηρίου: `https://github.com/Wheemer/ha-xsense`
+
+  ![HACS custom repository screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/48c23cf0-a212-4889-8d08-f995ff2fd5d7)
+
+4. **Κατεβάστε και εγκαταστήστε την ενσωμάτωση**:
+  Αναζητήστε την ενσωμάτωση στο HACS, κατεβάστε την και εγκαταστήστε την. Μετά την εγκατάσταση, μπορείτε να ρυθμίσετε την ενσωμάτωση μέσω της διεπαφής του Home Assistant.
+
+  ![HACS repository selection screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/5bd2d567-6568-47c5-a45e-6af7228ff30e)
+
+  ![HACS installation screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/33cd7bfa-eec2-44f5-af30-4f21269f0081)
+
+____________________________________________________________
+
+## Ρύθμιση και οδηγοί
+
+Απαιτείται Home Assistant Core 2026.4.0 ή νεότερο. Προσθέστε το `https://github.com/Wheemer/ha-xsense` ως προσαρμοσμένο αποθετήριο τύπου Integration στο Marketplace (HACS), κατεβάστε το και επανεκκινήστε το Home Assistant.
+
+**Νέα εγκατάσταση:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
+
+Διατηρήστε την καταχώριση X-Sense και τις οντότητές της όταν αλλάζετε αποθετήριο. Πάρτε πρώτα αντίγραφο ασφαλείας· μην προσθέσετε δεύτερη καταχώριση.
+
+Για υποστηριζόμενους ανιχνευτές SBS50 ρυθμίστε τον τοπικό broker και επιλέξτε **Σύνδεση συσκευής → Χρήση μόνο τοπικού MQTT**. Οι άλλες συσκευές και κάμερες συνεχίζουν να χρησιμοποιούν το cloud. Ο οδηγός MQTT εξηγεί τη διαθεσιμότητα και τους συναγερμούς ανά μοντέλο.
+
+Επιλέξτε κάμερα και ημερομηνία, αναζητήστε στη γραμμή χρόνου και μεγεθύνετε για ακρίβεια. Η αναπαραγωγή συνεχίζεται στο επόμενο κλιπ της ίδιας κάμερας και ημέρας. Ο οδηγός εξηγεί κενά, επαναλήψεις και αποθήκευση.
+
+- [Ενημέρωση και αλλαγή αποθετηρίου](<../UPDATING.md>) · English
+- [Τοπικό MQTT](<LOCAL_MQTT.md>) · English
+- [Συμβάντα εισβολής](<SBS50_INTRUSION_EVENTS.md>) · English
+- [Εγγραφές](<RECORDINGS.md>) · English
+- [Αλλαγές οντοτήτων](<../ENTITY_CHANGES.md>) · English
+
+- [Έναρξη άσκησης πυρκαγιάς / Διακοπή άσκησης πυρκαγιάς](FIRE_DRILL.md) · English
+
+<!-- /xsense-current-setup -->
 
 ## Επισκόπηση
 Αυτή η ενσωμάτωση για το Home Assistant επιτρέπει τη χρήση συσκευών X-Sense μέσα στο σύστημα έξυπνου σπιτιού. Δημιουργήθηκε βάσει του αρχικού κώδικα του [Theo Snel](https://github.com/theosnel/homeassistant-core/tree/xsense/homeassistant/components/xsense) και δημοσιεύθηκε με την άδειά του και σε συνεργασία με αυτόν.
 
 Αυτή η ενσωμάτωση HACS συντηρείται ενεργά για χρήστες που θέλουν ευρύτερη υποστήριξη συσκευών X-Sense στο Home Assistant. Ενημερώνεται τακτικά με νέες λειτουργίες, πρόσθετη κάλυψη συσκευών και διορθώσεις για προβλήματα που αναφέρονται.
-
-## Συμβατότητα και ενημερώσεις HACS
-Αν χρησιμοποιείτε ακόμη παλιά έκδοση `v1.2.6.x`, ενημερώστε σε `v1.3.14` ή νεότερη πριν αναβαθμίσετε το Home Assistant Core σε 2026.7 ή νεότερο. Οι παλιές εκδόσεις απαιτούσαν `aiortc`, που δεν είναι συμβατό με το Python 3.14 runtime του Home Assistant. Οι τρέχουσες εκδόσεις `v1.4.x` δεν απαιτούν πλέον `aiortc`.
-
-Αυτή η ενσωμάτωση εγκαθίσταται ως προσαρμοσμένο αποθετήριο HACS. Αν η ενημέρωση δεν εμφανιστεί άμεσα, ανοίξτε το HACS, επιλέξτε το αποθετήριο X-Sense, εκτελέστε **Update information**, έπειτα ενημερώστε ή κατεβάστε ξανά την ενσωμάτωση και επανεκκινήστε το Home Assistant.
-
-
-Entity changes: [X-Sense Entity Changes](../ENTITY_CHANGES.md).
-
-<p align="center">
- <img src="https://github.com/user-attachments/assets/fbe7e69b-9204-4de4-a245-e0e2bdbd7f73" alt="Image">
-</p>
 
 ## Λειτουργίες
 - Ενσωμάτωση διαφόρων συσκευών X-Sense στο Home Assistant.
@@ -53,29 +92,6 @@ ____________________________________________________________
 
 ____________________________________________________________
 
-## Εγκατάσταση μέσω HACS
-1. **Ανοίξτε το HACS στο Home Assistant**:
-  Το HACS είναι μια σημαντική επέκταση για το Home Assistant, που σας επιτρέπει να εγκαθιστάτε εύκολα προσαρμοσμένες ενσωματώσεις.
-
-  ![HACS download screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/3220c686-f53f-4766-9523-e3272a6ff104)
-
-2. **Μεταβείτε στα προσαρμοσμένα αποθετήρια**:
-  Πλοηγηθείτε στις ρυθμίσεις στον πίνακα HACS και προσθέστε αυτό το αποθετήριο ως προσαρμοσμένη πηγή.
-
-3. **Προσθέστε το αποθετήριο**:
-  Εισάγετε το URL του αποθετηρίου: `https://github.com/Wheemer/ha-xsense`
-
-  ![HACS custom repository screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/48c23cf0-a212-4889-8d08-f995ff2fd5d7)
-
-4. **Κατεβάστε και εγκαταστήστε την ενσωμάτωση**:
-  Αναζητήστε την ενσωμάτωση στο HACS, κατεβάστε την και εγκαταστήστε την. Μετά την εγκατάσταση, μπορείτε να ρυθμίσετε την ενσωμάτωση μέσω της διεπαφής του Home Assistant.
-
-  ![HACS repository selection screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/5bd2d567-6568-47c5-a45e-6af7228ff30e)
-
-  ![HACS installation screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/33cd7bfa-eec2-44f5-af30-4f21269f0081)
-
-____________________________________________________________
-
 ## Ρύθμιση
 Μετά την εγκατάσταση, είναι απαραίτητη μια βασική ρύθμιση για την ορθή λειτουργία της ενσωμάτωσης:
 - **Όνομα χρήστη και κωδικός πρόσβασης**: Χρησιμοποιήστε τα διαπιστευτήρια του νέου λογαριασμού X-Sense που δημιουργήσατε για να πραγματοποιήσετε τη σύνδεση.
@@ -85,9 +101,9 @@ ____________________________________________________________
 - **Επισκόπηση συσκευών**: Μετά την επιτυχή ρύθμιση, οι κοινοποιημένες συσκευές θα είναι διαθέσιμες στο Home Assistant και μπορούν να χρησιμοποιηθούν για αυτοματισμούς.
 
   ![Home Assistant device overview](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/42b33b6b-ecd9-45f6-99fc-314a0abd9bbe)
+
 ## Προβολή στο Home Assistant
 Μετά την επιτυχή εγκατάσταση και ρύθμιση, η ενσωμάτωση θα είναι ορατή στο Home Assistant. Οι συσκευές θα είναι ορατές στον πίνακα ελέγχου και μπορούν να χρησιμοποιηθούν για αυτοματισμούς, ειδοποιήσεις και άλλες εφαρμογές.
-
 
 ![Φόρουμ](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/2d271b78-39d9-4bbd-837d-8593cf1933bd)
 

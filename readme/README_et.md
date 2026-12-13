@@ -1,27 +1,47 @@
-# ha-xsense-component_test
+# X-Sense Home Security
+
+<p align="center">
+  <img src="../assets/home-assistant-wordmark-color-on-dark.png#gh-dark-mode-only" width="640" alt="Home Assistant">
+  <img src="../assets/home-assistant-wordmark-color-on-light.png#gh-light-mode-only" width="640" alt="Home Assistant">
+</p>
+
+<p align="center">
+  <img src="../custom_components/xsense/brand/dark_logo@2x.png#gh-dark-mode-only" width="426" alt="X-Sense">
+  <img src="../custom_components/xsense/brand/logo@2x.png#gh-light-mode-only" width="426" alt="X-Sense">
+</p>
 
 [Changelog](../CHANGELOG.md) - lingitud väljalaskemärkmed iga avaldatud versiooni kohta.
 
+<!-- xsense-current-setup -->
+## Seadistamine ja juhendid
 
-<p align="center">
-<img src="https://github.com/user-attachments/assets/8e05446e-bc14-4a21-9f6d-8e9f9defd630" alt="Image">
-</p>
+Vajalik on Home Assistant Core 2026.4.0 või uuem. Lisage `https://github.com/Wheemer/ha-xsense` Marketplace’is (HACS) kohandatud Integration-tüüpi hoidlana, laadige alla ja taaskäivitage Home Assistant.
+
+**Uus paigaldus:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
+
+Säilitage hoidla vahetamisel olemasolev X-Sense’i integratsioon ja olemid. Tehke kõigepealt varukoopia; ärge looge teist kirjet.
+
+Toetatud SBS50-anduritele seadistage kohalik vahendaja ja valige **Seadme ühendus → Kasuta ainult kohalikku MQTT-d**. Muud seadmed ja kaamerad kasutavad endiselt pilve. MQTT-juhend selgitab mudelipõhiseid saadavuse ja alarmi reegleid.
+
+Valige kaamera ja kuupäev, otsige ajajoonel ning suurendage täpsuse jaoks. Taasesitus jätkub sama kaamera ja kuupäeva järgmise klipiga. Juhend selgitab lünki, korduskatseid ja salvestamist.
+
+- [Uuendamine ja hoidla vahetamine](<../UPDATING.md>) · English
+- [Kohalik MQTT](<LOCAL_MQTT.md>) · English
+- [Sissetungisündmused](<SBS50_INTRUSION_EVENTS.md>) · English
+- [Salvestised](<RECORDINGS.md>) · English
+- [Olemite muudatused](<../ENTITY_CHANGES.md>) · English
+
+- [Käivita tulekahjuõppus / Peata tulekahjuõppus](FIRE_DRILL.md) · English
+
+<!-- /xsense-current-setup -->
 
 ## Ülevaade
 See Home Assistanti integratsioon teeb X-Sense seadmed nutikodus kasutatavaks. See põhineb Theo Sneli algsel tööl ja paigaldatakse HACS-i kaudu.
 
 Soovitame luua Home Assistanti jaoks eraldi X-Sense konto ning jagada põhikontolt ainult toetatud seadmeid.
 
-## Ühilduvus ja HACS-i uuendused
-Kui kasutate veel vana `v1.2.6.x` versiooni, uuendage versioonile `v1.3.14` või uuemale enne Home Assistant Core 2026.7 või uuemale versioonile uuendamist. Vanad versioonid vajasid `aiortc`, mis ei ühildu Home Assistanti Python 3.14 käituskeskkonnaga. Praegused `v1.4.x` versioonid ei vaja enam `aiortc`-d.
-
-See integratsioon paigaldatakse HACS-i kohandatud repositooriumina. Kui uuendus ei ilmu kohe, avage HACS, valige X-Sense repositoorium, käivitage **Update information**, seejärel uuendage või laadige integratsioon uuesti alla ja taaskäivitage Home Assistant.
-
-
-Entity changes: [X-Sense Entity Changes](../ENTITY_CHANGES.md).
 ## Paigaldamine
 Lisage HACS-is kohandatud repositoorium `https://github.com/Wheemer/ha-xsense`, laadige integratsioon alla, järgige HACS-i taaskäivituse juhiseid ja seadistage integratsioon Home Assistanti jaoks loodud X-Sense kontoga.
-
 
 ## Üksikasjalik seadistus ekraanipiltidega
 

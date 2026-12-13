@@ -1,27 +1,44 @@
 # X-Sense Home Security
 
-[Changelog](../CHANGELOG.md) - linked release notes for every published version.
-
+<p align="center">
+  <img src="../assets/home-assistant-wordmark-color-on-dark.png#gh-dark-mode-only" width="640" alt="Home Assistant">
+  <img src="../assets/home-assistant-wordmark-color-on-light.png#gh-light-mode-only" width="640" alt="Home Assistant">
+</p>
 
 <p align="center">
-<img src="https://github.com/user-attachments/assets/8e05446e-bc14-4a21-9f6d-8e9f9defd630" alt="Image">
+  <img src="../custom_components/xsense/brand/dark_logo@2x.png#gh-dark-mode-only" width="426" alt="X-Sense">
+  <img src="../custom_components/xsense/brand/logo@2x.png#gh-light-mode-only" width="426" alt="X-Sense">
 </p>
+
+[Changelog](../CHANGELOG.md) - linked release notes for every published version.
+
+<!-- xsense-current-setup -->
+## Setup and guides
+
+Requires Home Assistant Core 2026.4.0 or newer. Add `https://github.com/Wheemer/ha-xsense` as a custom Integration repository in Marketplace (HACS), download it, and restart Home Assistant.
+
+**New installation:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
+
+Keep the existing X-Sense entry and entities when switching repositories. Back up first; do not add a second integration entry.
+
+For supported SBS50 detectors, configure the local broker, then choose **Device transport → Use Local MQTT only**. Other devices and cameras keep their cloud connection. The MQTT guide explains each model's availability and alarm rules.
+
+Choose a camera and date, seek on the timeline, and zoom for precision. Playback continues to the next clip of the same camera and date. See the recordings guide for gaps, retries and storage.
+
+- [Updating and repository migration](<../UPDATING.md>)
+- [Local MQTT](<LOCAL_MQTT.md>)
+- [Intrusion events](<SBS50_INTRUSION_EVENTS.md>)
+- [Recordings](<RECORDINGS.md>)
+- [Entity changes](<../ENTITY_CHANGES.md>)
+
+- [Start fire drill / Stop fire drill](FIRE_DRILL.md)
+
+<!-- /xsense-current-setup -->
 
 ## Overview
 This integration for Home Assistant allows the use of X-Sense devices within a smart home system. It was created based on the original code by [Theo Snel](https://github.com/theosnel/homeassistant-core/tree/xsense/homeassistant/components/xsense) and is published with his permission and collaboration.
 
 This HACS integration is actively maintained for users who want broader X-Sense device support in Home Assistant. It is regularly updated with new functionality, device coverage, and fixes for reported issues.
-
-## Compatibility and HACS Updates
-This repository requires Home Assistant Core 2026.4.0 or newer. Current releases do not require `aiortc`.
-
-This integration is installed as a HACS custom repository. If Home Assistant does not show the update immediately, open HACS, select the X-Sense repository, use the three-dot menu to run **Update information**, then update or redownload the integration and restart Home Assistant.
-
-Entity changes: [X-Sense Entity Changes](../ENTITY_CHANGES.md).
-
-<p align="center">
- <img src="https://github.com/user-attachments/assets/fbe7e69b-9204-4de4-a245-e0e2bdbd7f73" alt="Image">
-</p>
 
 ## Features
 - Integration of various X-Sense devices into Home Assistant.
@@ -80,9 +97,9 @@ After installation, basic configuration is required to properly set up the integ
 - **Device overview**: After successful configuration, the shared devices will be available in Home Assistant and can be used for automations.
 
   ![Home Assistant device overview](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/42b33b6b-ecd9-45f6-99fc-314a0abd9bbe)
+
 ## View in Home Assistant
 After successful installation and configuration, the integration will be visible in Home Assistant. The devices will be available on the dashboard and can be used for automations, notifications, and other applications.
-
 
 ![Forum](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/2d271b78-39d9-4bbd-837d-8593cf1933bd)
 
@@ -132,7 +149,6 @@ Local recording ownership is tracked per integration entry. Clearing one entry p
 [![Import Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
 
 Camera Motion is available both as a Detected/Clear binary sensor and as a one-time Motion event for each new detection. AI Detection is a one-time event. Motion events can include APK record playback metadata when X-Sense reports it; the integration prepares that metadata for proxied or retained playback before emitting the notification-ready event. The event data includes `recording_url`, `recording_media_url` when playback is ready, `snapshot_url`, and the full `playback` block. This is separate from AI Detection and does not require the AI service to be available. The blueprint exposes `xsense_event_type`, `xsense_recording_url`, `xsense_recording_media_url`, and `xsense_snapshot_url` for custom actions. For manual automations using `event.received`, `options.event_type` is required: use `motion` for Motion, or supported AI types such as `person`. The included blueprint uses the `xsense_camera_event` event bus, filtered by the selected entity, and works on the integration's minimum supported Home Assistant version.
-
 
 ____________________________________________________________
 

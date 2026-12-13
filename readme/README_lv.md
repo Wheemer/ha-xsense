@@ -1,27 +1,47 @@
-# ha-xsense-component_test
+# X-Sense Home Security
+
+<p align="center">
+  <img src="../assets/home-assistant-wordmark-color-on-dark.png#gh-dark-mode-only" width="640" alt="Home Assistant">
+  <img src="../assets/home-assistant-wordmark-color-on-light.png#gh-light-mode-only" width="640" alt="Home Assistant">
+</p>
+
+<p align="center">
+  <img src="../custom_components/xsense/brand/dark_logo@2x.png#gh-dark-mode-only" width="426" alt="X-Sense">
+  <img src="../custom_components/xsense/brand/logo@2x.png#gh-light-mode-only" width="426" alt="X-Sense">
+</p>
 
 [Changelog](../CHANGELOG.md) - saistītas laidiena piezīmes katrai publicētajai versijai.
 
+<!-- xsense-current-setup -->
+## Iestatīšana un rokasgrāmatas
 
-<p align="center">
-<img src="https://github.com/user-attachments/assets/8e05446e-bc14-4a21-9f6d-8e9f9defd630" alt="Image">
-</p>
+Nepieciešams Home Assistant Core 2026.4.0 vai jaunāks. Pievienojiet `https://github.com/Wheemer/ha-xsense` kā pielāgotu Integration tipa repozitoriju Marketplace (HACS), lejupielādējiet un pārstartējiet Home Assistant.
+
+**Jauna instalācija:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
+
+Mainot repozitoriju, saglabājiet esošo X-Sense ierakstu un entītijas. Vispirms izveidojiet dublējumu; neveidojiet otru ierakstu.
+
+Atbalstītajiem SBS50 detektoriem iestatiet lokālo brokeri un izvēlieties **Ierīces savienojums → Izmantot tikai lokālo MQTT**. Citas ierīces un kameras turpina izmantot mākoni. MQTT rokasgrāmata izskaidro pieejamību un trauksmes katram modelim.
+
+Izvēlieties kameru un datumu, meklējiet laika skalā un palieliniet precizitātei. Atskaņošana turpinās ar tās pašas kameras un datuma nākamo klipu. Rokasgrāmatā aprakstīti pārtraukumi, atkārtoti mēģinājumi un glabāšana.
+
+- [Atjaunināšana un repozitorija maiņa](<../UPDATING.md>) · English
+- [Lokālais MQTT](<LOCAL_MQTT.md>) · English
+- [Ielaušanās notikumi](<SBS50_INTRUSION_EVENTS.md>) · English
+- [Ieraksti](<RECORDINGS.md>) · English
+- [Entītiju izmaiņas](<../ENTITY_CHANGES.md>) · English
+
+- [Sākt ugunsgrēka mācības / Apturēt ugunsgrēka mācības](FIRE_DRILL.md) · English
+
+<!-- /xsense-current-setup -->
 
 ## Pārskats
 Šī Home Assistant integrācija padara X-Sense ierīces pieejamas viedajā mājā. Tā balstīta uz Theo Snel sākotnējo darbu un tiek instalēta ar HACS.
 
 Iesakām izveidot atsevišķu X-Sense kontu Home Assistant vajadzībām un no galvenā konta kopīgot tikai atbalstītās ierīces.
 
-## Saderība un HACS atjauninājumi
-Ja joprojām izmantojat vecu `v1.2.6.x` versiju, atjauniniet uz `v1.3.14` vai jaunāku pirms Home Assistant Core atjaunināšanas uz 2026.7 vai jaunāku. Vecās versijas prasīja `aiortc`, kas nav saderīgs ar Home Assistant Python 3.14 vidi. Pašreizējām `v1.4.x` versijām `aiortc` vairs nav vajadzīgs.
-
-Šī integrācija tiek instalēta kā pielāgots HACS repozitorijs. Ja atjauninājums neparādās uzreiz, atveriet HACS, izvēlieties X-Sense repozitoriju, palaidiet **Update information**, pēc tam atjauniniet vai atkārtoti lejupielādējiet integrāciju un restartējiet Home Assistant.
-
-
-Entity changes: [X-Sense Entity Changes](../ENTITY_CHANGES.md).
 ## Instalēšana
 HACS pievienojiet pielāgoto repozitoriju `https://github.com/Wheemer/ha-xsense`, lejupielādējiet integrāciju, izpildiet HACS restartēšanas norādījumus un konfigurējiet to ar Home Assistant paredzēto X-Sense kontu.
-
 
 ## Detalizēta iestatīšana ar ekrānuzņēmumiem
 

@@ -1,24 +1,44 @@
-# ha-xsense-component_test
+# X-Sense Home Security
+
+<p align="center">
+  <img src="../assets/home-assistant-wordmark-color-on-dark.png#gh-dark-mode-only" width="640" alt="Home Assistant">
+  <img src="../assets/home-assistant-wordmark-color-on-light.png#gh-light-mode-only" width="640" alt="Home Assistant">
+</p>
+
+<p align="center">
+  <img src="../custom_components/xsense/brand/dark_logo@2x.png#gh-dark-mode-only" width="426" alt="X-Sense">
+  <img src="../custom_components/xsense/brand/logo@2x.png#gh-light-mode-only" width="426" alt="X-Sense">
+</p>
 
 [Changelog](../CHANGELOG.md) - প্ৰতিটো প্ৰকাশিত সংস্কৰণৰ বাবে সংযুক্ত release notes।
 
+<!-- xsense-current-setup -->
+## ছেটআপ আৰু নিৰ্দেশিকা
 
-<p align="center">
-<img src="https://github.com/user-attachments/assets/8e05446e-bc14-4a21-9f6d-8e9f9defd630" alt="Image">
-</p>
+Home Assistant Core 2026.4.0 বা নতুন সংস্কৰণৰ প্ৰয়োজন। Marketplace (HACS)-ত `https://github.com/Wheemer/ha-xsense` Integration ধৰণৰ নিজা repository হিচাপে যোগ কৰক, ডাউনলোড কৰক আৰু Home Assistant পুনৰাৰম্ভ কৰক।
+
+**নতুন সংস্থাপন:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
+
+repository সলোৱাৰ সময়ত বৰ্তমানৰ X-Sense entry আৰু entity ৰাখক। প্ৰথমে backup লওক; দ্বিতীয় entry সৃষ্টি নকৰিব।
+
+সমৰ্থিত SBS50 detector-ৰ বাবে স্থানীয় broker ছেট কৰক আৰু **ডিভাইচৰ সংযোগ → কেৱল স্থানীয় MQTT ব্যৱহাৰ কৰক** বাছক। অন্য ডিভাইচ আৰু camera-ই cloud ব্যৱহাৰ কৰি থাকিব। MQTT নিৰ্দেশিকাত model অনুসৰি উপলব্ধতা আৰু alarm নিয়ম বুজোৱা হৈছে।
+
+camera আৰু তাৰিখ বাছক, timeline-ত সন্ধান কৰক আৰু সঠিকতাৰ বাবে zoom কৰক। playback একে camera আৰু তাৰিখৰ পৰৱৰ্তী clip-লৈ যায়। নিৰ্দেশিকাত খালী সময়, পুনৰ চেষ্টা আৰু সংৰক্ষণ বুজোৱা হৈছে।
+
+- [আপডেট আৰু repository সলনি](<../UPDATING.md>) · English
+- [স্থানীয় MQTT](<LOCAL_MQTT.md>) · English
+- [অনুপ্ৰৱেশৰ ঘটনা](<SBS50_INTRUSION_EVENTS.md>) · English
+- [ৰেকৰ্ডিং](<RECORDINGS.md>) · English
+- [এণ্টিটিৰ পৰিৱৰ্তন](<../ENTITY_CHANGES.md>) · English
+
+- [অগ্নিকাণ্ডৰ অনুশীলন আৰম্ভ কৰক / অগ্নিকাণ্ডৰ অনুশীলন বন্ধ কৰক](FIRE_DRILL.md) · English
+
+<!-- /xsense-current-setup -->
 
 ## সামগ্ৰিক বিৱৰণ
 এই Home Assistant একীকৰণ-এ X-Sense ডিভাইচ সমূহক স্মাৰ্ট-হোম ব্যৱস্থা-ত ব্যৱহাৰ কৰিবলৈ সহায় কৰে। ই [Theo Snel](https://github.com/theosnel/homeassistant-core/tree/xsense/homeassistant/components/xsense)-ৰ মূল code-ৰ ওপৰত আধাৰিত আৰু তেওঁৰ অনুমতি আৰু সহযোগিতাৰে প্ৰকাশ কৰা হৈছে।
 
-Home Assistant-ৰ আনুষ্ঠানিক একীকৰণ উপলব্ধ নোহোৱা পৰ্যন্ত, এই HACS integration-টো নতুন সুবিধা যোগ কৰা আৰু সমস্যা সমাধানৰ বাবে আপডেট হৈ থাকিব।
 
-## Compatibility and HACS Updates
-If you are still using an old `v1.2.6.x` build, update to `v1.3.14` or newer before upgrading Home Assistant Core to 2026.7 or newer. Current `v1.4.x` builds no longer require `aiortc`.
-
-This integration is installed as a HACS custom repository. If the update does not appear immediately, open HACS, select the X-Sense repository, run **Update information**, then update or redownload the integration and restart Home Assistant.
-
-
-Entity changes: [X-Sense Entity Changes](../ENTITY_CHANGES.md).
 ## বৈশিষ্ট্য
 - বিভিন্ন X-Sense ডিভাইচ Home Assistant-ত যোগ কৰে।
 - X-Sense চেন্সৰৰ তথ্য-ৰ ওপৰত automation সমৰ্থন কৰে।
@@ -64,7 +84,6 @@ Installation-ৰ পিছত integration সঠিকভাৱে setup কৰ�
 
 ## Home Assistant-ত দৃশ্য
 Installation আৰু configuration সফল হলে integration Home Assistant-ত দেখা যাব। ডিভাইচসমূহ dashboard-ত উপলব্ধ হ'ব আৰু automation, জাননী, আৰু অন্য ব্যৱহাৰ-ত ব্যৱহাৰ কৰিব পাৰিব।
-
 
 ## বিতং setup screenshot
 

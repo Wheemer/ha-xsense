@@ -1,13 +1,24 @@
 """Guard operational documentation against stale implementation details."""
 
+import ast
 import json
 import re
+import struct
+from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 COMPONENT = ROOT / "custom_components" / "xsense"
+
+
+def _language_guides():
+    return [
+        path for path in sorted((ROOT / "readme").glob("README_*.md"))
+        if path.name != "README_cn.md"
+    ]
 
 
 def test_storage_migration_help_lists_actual_cache_directories():
@@ -19,7 +30,7 @@ def test_storage_migration_help_lists_actual_cache_directories():
 
 
 def test_all_readmes_describe_required_event_type_and_blueprint_bus():
-    for path in sorted((ROOT / "readme").glob("README_*.md")):
+    for path in _language_guides():
         text = path.read_text(encoding="utf-8")
         paragraphs = [line for line in text.splitlines() if "`event.received`" in line]
         assert paragraphs, path.name
@@ -44,9 +55,162 @@ def test_notification_quality_help_does_not_describe_removed_capture():
 
 def test_every_readme_keeps_entry_cleanup_note_with_storage_modes():
     marker = "<!-- xsense-cache-entry-ownership -->"
-    for path in sorted((ROOT / "readme").glob("README_*.md")):
+    for path in _language_guides():
         text = path.read_text(encoding="utf-8")
         assert text.count(marker) == 1, path.name
         assert text.index("<!-- xsense-recording-storage-modes -->") < text.index(marker)
         paragraph = text.split(marker, 1)[1].strip().split("\n\n", 1)[0]
         assert paragraph and not paragraph.startswith(("#", "[", "<!--")), path.name
+
+
+def test_language_guides_share_current_requirements_and_navigation():
+    minimum = json.loads((ROOT / "hacs.json").read_text())["homeassistant"]
+    for path in _language_guides():
+        text = path.read_text(encoding="utf-8")
+        assert minimum in text, path.name
+        assert text.count("<!-- xsense-current-setup -->") == 1, path.name
+        assert "Settings → Devices & services → Add integration" in text, path.name
+        for target in ("../UPDATING.md", "../ENTITY_CHANGES.md", "LOCAL_MQTT.md",
+                       "SBS50_INTRUSION_EVENTS.md", "RECORDINGS.md", "FIRE_DRILL.md"):
+            assert target in text, (path.name, target)
+        assert text.startswith("# X-Sense Home Security\n"), path.name
+        for stale in ("v1.4.x", "v1.2.6.x", "Entity changes:"):
+            assert stale not in text, (path.name, stale)
+
+
+def test_transport_instructions_use_the_existing_translated_ui_labels():
+    aliases = {"no": "nb", "zh-CN": "zh-Hans", "zh-TW": "zh-Hant"}
+    for path in _language_guides():
+        locale = path.stem.removeprefix("README_")
+        translation = COMPONENT / "translations" / f"{aliases.get(locale, locale)}.json"
+        if locale == "en":
+            translation = COMPONENT / "strings.json"
+        steps = json.loads(translation.read_text(encoding="utf-8"))["options"]["step"]
+        text = path.read_text(encoding="utf-8")
+        for label in (steps["init"]["menu_options"]["local_mqtt_device"],
+                      steps["local_mqtt_transport"]["data"]["local_only"]):
+            assert label in text, (path.name, label)
+
+
+def test_every_supported_language_has_a_linked_canonical_guide():
+    aliases = {"nb": "no", "zh-Hans": "zh-CN", "zh-Hant": "zh-TW"}
+    locales = {
+        aliases.get(path.stem, path.stem)
+        for path in (COMPONENT / "translations").glob("*.json")
+    }
+    guides = {path.stem.removeprefix("README_") for path in _language_guides()}
+    assert guides == locales
+    landing = (ROOT / "README.md").read_text(encoding="utf-8")
+    for locale in guides:
+        assert f"readme/README_{locale}.md" in landing, locale
+
+
+class _ImageParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.images = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "img":
+            self.images.append(dict(attrs))
+
+
+def test_language_guides_reuse_approved_theme_paired_branding():
+    expected = {
+        "../assets/home-assistant-wordmark-color-on-dark.png#gh-dark-mode-only",
+        "../assets/home-assistant-wordmark-color-on-light.png#gh-light-mode-only",
+        "../custom_components/xsense/brand/dark_logo@2x.png#gh-dark-mode-only",
+        "../custom_components/xsense/brand/logo@2x.png#gh-light-mode-only",
+    }
+    for path in _language_guides():
+        parser = _ImageParser()
+        parser.feed(path.read_text(encoding="utf-8"))
+        assert {image["src"] for image in parser.images} == expected, path.name
+        assert len(parser.images) == 4, path.name
+        for image in parser.images:
+            assert image.get("alt"), path.name
+            assert (path.parent / image["src"].split("#")[0]).is_file(), path.name
+            assert "height" not in image, path.name
+
+
+def test_language_guides_keep_the_illustrated_configuration_examples():
+    examples = {
+        "device sharing": "9cc18693-5f37-49c5-a67d-22602fa7eef5",
+        "account configuration": "48c5e923-a6a0-4a47-8f26-8ef3954ea34b",
+        "device overview": "42b33b6b-ecd9-45f6-99fc-314a0abd9bbe",
+    }
+    for path in _language_guides():
+        text = path.read_text(encoding="utf-8")
+        for label, image_id in examples.items():
+            assert image_id in text, (path.name, label)
+
+
+def test_complete_png_brand_set_has_matching_double_resolution():
+    brand = COMPONENT / "brand"
+    for name in ("icon", "dark_icon", "logo", "dark_logo"):
+        dimensions = []
+        for suffix in ("", "@2x"):
+            data = (brand / f"{name}{suffix}.png").read_bytes()
+            assert data[:8] == b"\x89PNG\r\n\x1a\n"
+            assert data[12:16] == b"IHDR"
+            dimensions.append(struct.unpack(">II", data[16:24]))
+            assert data[25] == 6, name  # RGBA PNG, not a flattened background.
+        assert dimensions[1] == tuple(value * 2 for value in dimensions[0]), name
+
+
+def test_chinese_alias_stays_a_short_redirect():
+    text = (ROOT / "readme/README_cn.md").read_text(encoding="utf-8")
+    assert "README_zh-CN.md" in text
+    assert len(text.splitlines()) <= 10
+    assert "## " not in text
+    assert "<!-- xsense-recording-storage-modes -->" not in text
+
+
+def test_rtl_guides_keep_markdown_blank_lines():
+    for language in ("ar", "he", "fa"):
+        text = (ROOT / f"readme/README_{language}.md").read_text(encoding="utf-8")
+        assert text.count('<div dir="rtl">') == 1
+        assert '<div dir="rtl">\n\n' in text
+        assert text.rstrip().endswith("</div>")
+        for block in re.findall(r"```[^\n]*\n.*?^```", text, re.MULTILINE | re.DOTALL):
+            assert f'<div dir="ltr">\n\n{block}\n\n</div>' in text
+
+
+def test_current_guides_have_no_missing_local_link_targets():
+    paths = [ROOT / "README.md", ROOT / "UPDATING.md", *(ROOT / "readme").glob("*.md")]
+    for path in paths:
+        text = path.read_text(encoding="utf-8")
+        for target in re.findall(r"\]\(<?([^\s)>]+)>?\)", text):
+            url = urlsplit(target)
+            if url.scheme or url.netloc or not url.path:
+                continue
+            assert (path.parent / unquote(url.path)).is_file(), (path.name, target)
+
+
+def test_local_mqtt_table_covers_source_model_families():
+    tree = ast.parse((COMPONENT / "local_transport.py").read_text())
+    discovery = next(
+        node.value for node in tree.body if isinstance(node, ast.Assign)
+        and any(isinstance(target, ast.Name) and target.id == "_DISCOVERY_ONLY_CHANNELS"
+                for target in node.targets)
+    )
+    models = {"XS0B-MR", "XS01-M", "XH02-M", *ast.literal_eval(discovery)}
+    text = (ROOT / "readme/LOCAL_MQTT.md").read_text()
+    for model in models:
+        assert f"| {model} |" in text, model
+    assert "All three supported" not in text
+    assert "retained clear" in text
+
+
+def test_migration_and_player_guides_remain_discoverable():
+    text = (ROOT / "README.md").read_text()
+    for target in ("readme/LOCAL_MQTT.md", "readme/RECORDINGS.md", "readme/SBS50_INTRUSION_EVENTS.md"):
+        assert target in text
+    updating = (ROOT / "UPDATING.md").read_text()
+    assert "Jarnsen/ha-xsense-component_test" in updating
+    assert "Wheemer/ha-xsense" in updating
+    assert "Do not delete X-Sense" in updating
+    assert "before restarting" in updating
+    recordings = (ROOT / "readme/RECORDINGS.md").read_text()
+    for topic in ("Timeline", "Next Clip", "Storage", "retry", "same camera"):
+        assert topic in recordings

@@ -300,6 +300,9 @@ def test_recording_storage_modes_are_documented_in_every_locale():
     }
     for path in readme_paths:
         text = path.read_text(encoding="utf-8")
+        if path.name == "README_cn.md":
+            assert "README_zh-CN.md" in text
+            continue
         assert text.count("<!-- xsense-recording-storage-modes -->") == 1, path.name
         assert "HLS" in text, path.name
         assert "/media/xsense_recordings" in text, path.name

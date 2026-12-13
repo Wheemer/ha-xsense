@@ -1,27 +1,47 @@
-# ha-xsense-component_test
+# X-Sense Home Security
+
+<p align="center">
+  <img src="../assets/home-assistant-wordmark-color-on-dark.png#gh-dark-mode-only" width="640" alt="Home Assistant">
+  <img src="../assets/home-assistant-wordmark-color-on-light.png#gh-light-mode-only" width="640" alt="Home Assistant">
+</p>
+
+<p align="center">
+  <img src="../custom_components/xsense/brand/dark_logo@2x.png#gh-dark-mode-only" width="426" alt="X-Sense">
+  <img src="../custom_components/xsense/brand/logo@2x.png#gh-light-mode-only" width="426" alt="X-Sense">
+</p>
 
 [Changelog](../CHANGELOG.md) - hivatkozott kiadási megjegyzések minden közzétett verzióhoz.
 
+<!-- xsense-current-setup -->
+## Beállítás és útmutatók
 
-<p align="center">
-<img src="https://github.com/user-attachments/assets/8e05446e-bc14-4a21-9f6d-8e9f9defd630" alt="Image">
-</p>
+Home Assistant Core 2026.4.0 vagy újabb szükséges. Add hozzá a `https://github.com/Wheemer/ha-xsense` címet egyéni, Integration típusú tárolóként a Marketplace (HACS) felületén, töltsd le, majd indítsd újra a Home Assistantot.
+
+**Új telepítés:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
+
+Tárolóváltáskor tartsd meg az X-Sense bejegyzést és entitásait. Először készíts mentést; ne hozz létre második bejegyzést.
+
+A támogatott SBS50 érzékelőkhöz állítsd be a helyi brokert és válaszd az **Eszközkapcsolat → Csak helyi MQTT használata** lehetőséget. Más eszközök és kamerák továbbra is a felhőt használják. Az MQTT-útmutató ismerteti a modellenkénti elérhetőséget és riasztásokat.
+
+Válassz kamerát és dátumot, keress az idővonalon, és nagyíts a pontosításhoz. A lejátszás ugyanazon kamera és nap következő klipjével folytatódik. Az útmutató ismerteti a hézagokat, újrapróbálást és tárolást.
+
+- [Frissítés és tárolóváltás](<../UPDATING.md>) · English
+- [Helyi MQTT](<LOCAL_MQTT.md>) · English
+- [Behatolási események](<SBS50_INTRUSION_EVENTS.md>) · English
+- [Felvételek](<RECORDINGS.md>) · English
+- [Entitásváltozások](<../ENTITY_CHANGES.md>) · English
+
+- [Tűzriadógyakorlat indítása / Tűzriadógyakorlat leállítása](FIRE_DRILL.md) · English
+
+<!-- /xsense-current-setup -->
 
 ## Áttekintés
 Ez a Home Assistant integráció elérhetővé teszi az X-Sense eszközöket az okosotthonban. Theo Snel eredeti munkáján alapul, és HACS-en keresztül telepíthető.
 
 Javasolt egy külön X-Sense fiókot létrehozni a Home Assistant számára, majd a fő fiókból csak a támogatott eszközöket megosztani vele.
 
-## Kompatibilitás és HACS-frissítések
-Ha még régi `v1.2.6.x` verziót használ, frissítsen `v1.3.14` vagy újabb verzióra, mielőtt a Home Assistant Core-t 2026.7 vagy újabb verzióra frissíti. A régi verziók `aiortc`-t igényeltek, amely nem kompatibilis a Home Assistant Python 3.14 futtatókörnyezetével. A jelenlegi `v1.4.x` verziók már nem igénylik az `aiortc`-t.
-
-Ez az integráció egyéni HACS-tárolóként települ. Ha a frissítés nem jelenik meg azonnal, nyissa meg a HACS-t, válassza az X-Sense tárolót, futtassa az **Update information** műveletet, majd frissítse vagy töltse le újra az integrációt, és indítsa újra a Home Assistantot.
-
-
-Entity changes: [X-Sense Entity Changes](../ENTITY_CHANGES.md).
 ## Telepítés
 A HACS-ben adja hozzá egyéni tárolóként a `https://github.com/Wheemer/ha-xsense` címet, töltse le az integrációt, kövesse a HACS újraindítási utasítását, majd állítsa be a Home Assistant célú X-Sense fiókkal.
-
 
 ## Részletes beállítás képernyőképekkel
 
