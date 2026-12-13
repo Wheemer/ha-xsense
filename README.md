@@ -17,10 +17,6 @@
   <a href="UPDATING.md"><img src="https://img.shields.io/badge/Home%20Assistant-2026.4.0%2B-18BCF2?style=flat-square&amp;logo=homeassistant&amp;logoColor=white" alt="Requires Home Assistant 2026.4.0 or newer"></a>
 </p>
 
-<p align="center">
-  <a href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=Wheemer&amp;repository=ha-xsense&amp;category=integration"><img src="https://my.home-assistant.io/badges/marketplace_repository.svg" alt="Open X-Sense in your Home Assistant Marketplace"></a>
-</p>
-
 ## Overview (English) / Überblick (Deutsch)
 
 This repository contains the Home Assistant integration for X-Sense devices. It supports X-Sense security, environmental, keypad, and camera devices through Home Assistant and is available in multiple languages for users worldwide.
