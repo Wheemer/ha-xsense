@@ -15,7 +15,7 @@
 <!-- xsense-current-setup -->
 ## การตั้งค่าและคู่มือ
 
-ต้องใช้ Home Assistant Core 2026.4.0 หรือใหม่กว่า เพิ่ม `https://github.com/Wheemer/ha-xsense` เป็นคลังแบบกำหนดเองชนิด Integration ใน Marketplace (HACS) ดาวน์โหลดแล้วเริ่ม Home Assistant ใหม่
+ต้องใช้ Home Assistant Core 2026.12.2 หรือใหม่กว่า เพิ่ม `https://github.com/Wheemer/ha-xsense` เป็นคลังแบบกำหนดเองชนิด Integration ใน Marketplace (HACS) ดาวน์โหลดแล้วเริ่ม Home Assistant ใหม่
 
 **ติดตั้งใหม่:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
 

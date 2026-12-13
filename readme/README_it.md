@@ -38,7 +38,7 @@ ____________________________________________________________
 
 ## Configurazione e guide
 
-Richiede Home Assistant Core 2026.4.0 o successivo. Aggiungi `https://github.com/Wheemer/ha-xsense` come repository personalizzato di tipo Integration in Marketplace (HACS), scaricalo e riavvia Home Assistant.
+Richiede Home Assistant Core 2026.12.2 o successivo. Aggiungi `https://github.com/Wheemer/ha-xsense` come repository personalizzato di tipo Integration in Marketplace (HACS), scaricalo e riavvia Home Assistant.
 
 **Nuova installazione:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
 

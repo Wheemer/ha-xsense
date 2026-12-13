@@ -40,7 +40,7 @@ ____________________________________________________________
 
 ## الإعداد والأدلة
 
-يتطلب Home Assistant Core 2026.4.0 أو أحدث. أضف <span dir="ltr">`https://github.com/Wheemer/ha-xsense`</span> كمستودع مخصص من نوع Integration في Marketplace (HACS)، ثم نزّله وأعد تشغيل Home Assistant.
+يتطلب Home Assistant Core 2026.12.2 أو أحدث. أضف <span dir="ltr">`https://github.com/Wheemer/ha-xsense`</span> كمستودع مخصص من نوع Integration في Marketplace (HACS)، ثم نزّله وأعد تشغيل Home Assistant.
 
 <div dir="ltr">
 

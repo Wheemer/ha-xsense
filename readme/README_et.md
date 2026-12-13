@@ -15,7 +15,7 @@
 <!-- xsense-current-setup -->
 ## Seadistamine ja juhendid
 
-Vajalik on Home Assistant Core 2026.4.0 või uuem. Lisage `https://github.com/Wheemer/ha-xsense` Marketplace’is (HACS) kohandatud Integration-tüüpi hoidlana, laadige alla ja taaskäivitage Home Assistant.
+Vajalik on Home Assistant Core 2026.12.2 või uuem. Lisage `https://github.com/Wheemer/ha-xsense` Marketplace’is (HACS) kohandatud Integration-tüüpi hoidlana, laadige alla ja taaskäivitage Home Assistant.
 
 **Uus paigaldus:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
 

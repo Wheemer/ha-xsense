@@ -15,7 +15,7 @@
 <!-- xsense-current-setup -->
 ## 设置与指南
 
-需要 Home Assistant Core 2026.4.0 或更新版本。在 Marketplace（HACS）中将 `https://github.com/Wheemer/ha-xsense` 添加为 Integration 类型的自定义仓库，下载后重启 Home Assistant。
+需要 Home Assistant Core 2026.12.2 或更新版本。在 Marketplace（HACS）中将 `https://github.com/Wheemer/ha-xsense` 添加为 Integration 类型的自定义仓库，下载后重启 Home Assistant。
 
 **全新安装:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
 

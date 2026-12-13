@@ -15,7 +15,7 @@
 <!-- xsense-current-setup -->
 ## Налаштування та посібники
 
-Потрібен Home Assistant Core 2026.4.0 або новіший. Додайте `https://github.com/Wheemer/ha-xsense` як власний репозиторій типу Integration у Marketplace (HACS), завантажте й перезапустіть Home Assistant.
+Потрібен Home Assistant Core 2026.12.2 або новіший. Додайте `https://github.com/Wheemer/ha-xsense` як власний репозиторій типу Integration у Marketplace (HACS), завантажте й перезапустіть Home Assistant.
 
 **Нове встановлення:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
 

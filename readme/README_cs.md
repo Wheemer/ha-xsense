@@ -15,7 +15,7 @@
 <!-- xsense-current-setup -->
 ## Nastavení a příručky
 
-Vyžaduje Home Assistant Core 2026.4.0 nebo novější. Přidejte `https://github.com/Wheemer/ha-xsense` jako vlastní repozitář typu Integration v Marketplace (HACS), stáhněte jej a restartujte Home Assistant.
+Vyžaduje Home Assistant Core 2026.12.2 nebo novější. Přidejte `https://github.com/Wheemer/ha-xsense` jako vlastní repozitář typu Integration v Marketplace (HACS), stáhněte jej a restartujte Home Assistant.
 
 **Nová instalace:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
 

@@ -15,7 +15,7 @@
 <!-- xsense-current-setup -->
 ## सेटअप और मार्गदर्शिकाएँ
 
-Home Assistant Core 2026.4.0 या नया आवश्यक है। Marketplace (HACS) में `https://github.com/Wheemer/ha-xsense` को Integration प्रकार की कस्टम रिपॉज़िटरी के रूप में जोड़ें, डाउनलोड करें और Home Assistant पुनः आरंभ करें।
+Home Assistant Core 2026.12.2 या नया आवश्यक है। Marketplace (HACS) में `https://github.com/Wheemer/ha-xsense` को Integration प्रकार की कस्टम रिपॉज़िटरी के रूप में जोड़ें, डाउनलोड करें और Home Assistant पुनः आरंभ करें।
 
 **नई स्थापना:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
 

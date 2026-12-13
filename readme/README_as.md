@@ -15,7 +15,7 @@
 <!-- xsense-current-setup -->
 ## ছেটআপ আৰু নিৰ্দেশিকা
 
-Home Assistant Core 2026.4.0 বা নতুন সংস্কৰণৰ প্ৰয়োজন। Marketplace (HACS)-ত `https://github.com/Wheemer/ha-xsense` Integration ধৰণৰ নিজা repository হিচাপে যোগ কৰক, ডাউনলোড কৰক আৰু Home Assistant পুনৰাৰম্ভ কৰক।
+Home Assistant Core 2026.12.2 বা নতুন সংস্কৰণৰ প্ৰয়োজন। Marketplace (HACS)-ত `https://github.com/Wheemer/ha-xsense` Integration ধৰণৰ নিজা repository হিচাপে যোগ কৰক, ডাউনলোড কৰক আৰু Home Assistant পুনৰাৰম্ভ কৰক।
 
 **নতুন সংস্থাপন:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
 

@@ -1,6 +1,6 @@
 pytest==9.2.0
 pytest-asyncio==1.5.0
-# CI selects the minimum and current Home Assistant versions explicitly.
+# CI pins the supported Home Assistant baseline in both test modes.
 paho-mqtt==2.2.0
 numpy==2.5.5
 PyTurboJPEG==2.6.1

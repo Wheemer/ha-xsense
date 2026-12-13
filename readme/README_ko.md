@@ -15,7 +15,7 @@
 <!-- xsense-current-setup -->
 ## 설정 및 안내
 
-Home Assistant Core 2026.4.0 이상이 필요합니다. Marketplace(HACS)에 `https://github.com/Wheemer/ha-xsense`를 Integration 유형의 사용자 지정 저장소로 추가하고 다운로드한 후 Home Assistant를 다시 시작하세요.
+Home Assistant Core 2026.12.2 이상이 필요합니다. Marketplace(HACS)에 `https://github.com/Wheemer/ha-xsense`를 Integration 유형의 사용자 지정 저장소로 추가하고 다운로드한 후 Home Assistant를 다시 시작하세요.
 
 **새 설치:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
 

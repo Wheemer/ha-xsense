@@ -15,7 +15,7 @@ For non-security bugs and feature requests, open a regular GitHub issue.
 
 ## Minimum-version compatibility tests
 
-The supported minimum is Home Assistant 2026.4.0, tested on Python 3.14.
+The supported minimum is Home Assistant 2026.12.2, tested on Python 3.14.
 The minimum-version job uses Home Assistant's own dependency requirements.
 The tests run as the runner user in a separate network namespace with only
 loopback enabled. This allows local test servers without exposing test

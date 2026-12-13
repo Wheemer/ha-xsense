@@ -15,7 +15,7 @@
 <!-- xsense-current-setup -->
 ## Configurare și ghiduri
 
-Necesită Home Assistant Core 2026.4.0 sau mai nou. Adăugați `https://github.com/Wheemer/ha-xsense` ca depozit personalizat de tip Integration în Marketplace (HACS), descărcați și reporniți Home Assistant.
+Necesită Home Assistant Core 2026.12.2 sau mai nou. Adăugați `https://github.com/Wheemer/ha-xsense` ca depozit personalizat de tip Integration în Marketplace (HACS), descărcați și reporniți Home Assistant.
 
 **Instalare nouă:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
 

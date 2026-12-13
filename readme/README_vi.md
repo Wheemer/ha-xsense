@@ -15,7 +15,7 @@
 <!-- xsense-current-setup -->
 ## Thiết lập và hướng dẫn
 
-Yêu cầu Home Assistant Core 2026.4.0 trở lên. Thêm `https://github.com/Wheemer/ha-xsense` làm kho tùy chỉnh loại Integration trong Marketplace (HACS), tải xuống và khởi động lại Home Assistant.
+Yêu cầu Home Assistant Core 2026.12.2 trở lên. Thêm `https://github.com/Wheemer/ha-xsense` làm kho tùy chỉnh loại Integration trong Marketplace (HACS), tải xuống và khởi động lại Home Assistant.
 
 **Cài đặt mới:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
 

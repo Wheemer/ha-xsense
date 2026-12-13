@@ -15,7 +15,7 @@
 <!-- xsense-current-setup -->
 ## Beállítás és útmutatók
 
-Home Assistant Core 2026.4.0 vagy újabb szükséges. Add hozzá a `https://github.com/Wheemer/ha-xsense` címet egyéni, Integration típusú tárolóként a Marketplace (HACS) felületén, töltsd le, majd indítsd újra a Home Assistantot.
+Home Assistant Core 2026.12.2 vagy újabb szükséges. Add hozzá a `https://github.com/Wheemer/ha-xsense` címet egyéni, Integration típusú tárolóként a Marketplace (HACS) felületén, töltsd le, majd indítsd újra a Home Assistantot.
 
 **Új telepítés:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
 
