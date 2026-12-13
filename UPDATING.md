@@ -2,7 +2,7 @@
 
 ## Minimum Home Assistant Version
 
-This fork requires Home Assistant Core 2026.4.0 or newer. Upgrade Home Assistant
+This fork requires Home Assistant Core 2026.12.2 or newer. Upgrade Home Assistant
 before installing this fork on an older Core version.
 
 ## Switching from Jarnsen's Repository

@@ -15,7 +15,7 @@
 <!-- xsense-current-setup -->
 ## Opsætning og vejledninger
 
-Kræver Home Assistant Core 2026.4.0 eller nyere. Tilføj `https://github.com/Wheemer/ha-xsense` som brugerdefineret repository af typen Integration i Marketplace (HACS), download det og genstart Home Assistant.
+Kræver Home Assistant Core 2026.12.2 eller nyere. Tilføj `https://github.com/Wheemer/ha-xsense` som brugerdefineret repository af typen Integration i Marketplace (HACS), download det og genstart Home Assistant.
 
 **Ny installation:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
 

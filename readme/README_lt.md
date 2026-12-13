@@ -15,7 +15,7 @@
 <!-- xsense-current-setup -->
 ## Nustatymas ir vadovai
 
-Reikia Home Assistant Core 2026.4.0 arba naujesnio. Pridėkite `https://github.com/Wheemer/ha-xsense` kaip pasirinktinę Integration tipo saugyklą Marketplace (HACS), atsisiųskite ir paleiskite Home Assistant iš naujo.
+Reikia Home Assistant Core 2026.12.2 arba naujesnio. Pridėkite `https://github.com/Wheemer/ha-xsense` kaip pasirinktinę Integration tipo saugyklą Marketplace (HACS), atsisiųskite ir paleiskite Home Assistant iš naujo.
 
 **Naujas diegimas:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
 

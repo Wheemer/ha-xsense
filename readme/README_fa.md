@@ -17,7 +17,7 @@
 <!-- xsense-current-setup -->
 ## راه‌اندازی و راهنماها
 
-به Home Assistant Core 2026.4.0 یا جدیدتر نیاز است. <span dir="ltr">`https://github.com/Wheemer/ha-xsense`</span> را به‌عنوان مخزن سفارشی از نوع Integration در Marketplace (HACS) اضافه کنید، بارگیری کنید و Home Assistant را دوباره راه‌اندازی کنید.
+به Home Assistant Core 2026.12.2 یا جدیدتر نیاز است. <span dir="ltr">`https://github.com/Wheemer/ha-xsense`</span> را به‌عنوان مخزن سفارشی از نوع Integration در Marketplace (HACS) اضافه کنید، بارگیری کنید و Home Assistant را دوباره راه‌اندازی کنید.
 
 <div dir="ltr">
 

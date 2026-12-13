@@ -15,7 +15,7 @@
 <!-- xsense-current-setup -->
 ## Kurulum ve kılavuzlar
 
-Home Assistant Core 2026.4.0 veya üzeri gerekir. `https://github.com/Wheemer/ha-xsense` adresini Marketplace (HACS) içine Integration türünde özel depo olarak ekleyin, indirin ve Home Assistant’ı yeniden başlatın.
+Home Assistant Core 2026.12.2 veya üzeri gerekir. `https://github.com/Wheemer/ha-xsense` adresini Marketplace (HACS) içine Integration türünde özel depo olarak ekleyin, indirin ve Home Assistant’ı yeniden başlatın.
 
 **Yeni kurulum:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
 

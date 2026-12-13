@@ -15,7 +15,7 @@
 <!-- xsense-current-setup -->
 ## Iestatīšana un rokasgrāmatas
 
-Nepieciešams Home Assistant Core 2026.4.0 vai jaunāks. Pievienojiet `https://github.com/Wheemer/ha-xsense` kā pielāgotu Integration tipa repozitoriju Marketplace (HACS), lejupielādējiet un pārstartējiet Home Assistant.
+Nepieciešams Home Assistant Core 2026.12.2 vai jaunāks. Pievienojiet `https://github.com/Wheemer/ha-xsense` kā pielāgotu Integration tipa repozitoriju Marketplace (HACS), lejupielādējiet un pārstartējiet Home Assistant.
 
 **Jauna instalācija:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
 

@@ -15,7 +15,7 @@
 <!-- xsense-current-setup -->
 ## Penyiapan dan panduan
 
-Memerlukan Home Assistant Core 2026.4.0 atau lebih baru. Tambahkan `https://github.com/Wheemer/ha-xsense` sebagai repositori khusus jenis Integration di Marketplace (HACS), unduh, lalu mulai ulang Home Assistant.
+Memerlukan Home Assistant Core 2026.12.2 atau lebih baru. Tambahkan `https://github.com/Wheemer/ha-xsense` sebagai repositori khusus jenis Integration di Marketplace (HACS), unduh, lalu mulai ulang Home Assistant.
 
 **Instalasi baru:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
 

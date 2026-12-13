@@ -15,7 +15,7 @@
 <!-- xsense-current-setup -->
 ## Postavljanje i priručnici
 
-Potreban je Home Assistant Core 2026.4.0 ili noviji. Dodajte `https://github.com/Wheemer/ha-xsense` kao prilagođeni repozitorij vrste Integration u Marketplace (HACS), preuzmite ga i ponovno pokrenite Home Assistant.
+Potreban je Home Assistant Core 2026.12.2 ili noviji. Dodajte `https://github.com/Wheemer/ha-xsense` kao prilagođeni repozitorij vrste Integration u Marketplace (HACS), preuzmite ga i ponovno pokrenite Home Assistant.
 
 **Nova instalacija:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
 

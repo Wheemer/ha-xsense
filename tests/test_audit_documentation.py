@@ -21,6 +21,22 @@ def _language_guides():
     ]
 
 
+def test_supported_baseline_matches_metadata_ci_and_current_guides():
+    minimum = "2026.12.2"
+    assert json.loads((ROOT / "hacs.json").read_text())["homeassistant"] == minimum
+    workflow = yaml.safe_load((ROOT / ".github/workflows/tests.yaml").read_text())
+    job = workflow["jobs"]["pytest"]
+    assert job["strategy"]["matrix"] == {"mode": ["standard", "loopback"]}
+    assert minimum in job["name"]
+    install = next(step for step in job["steps"] if step["name"] == "Install dependencies")
+    assert f"homeassistant=={minimum}" in install["run"]
+    for path in [ROOT / "README.md", ROOT / "UPDATING.md", ROOT / "SECURITY.md",
+                 ROOT / ".github/ISSUE_TEMPLATE/custom.md", *_language_guides()]:
+        text = path.read_text(encoding="utf-8")
+        assert minimum in text, path.name
+        assert "2026.4.0" not in text, path.name
+
+
 def test_storage_migration_help_lists_actual_cache_directories():
     for path in [COMPONENT / "strings.json", *sorted((COMPONENT / "translations").glob("*.json"))]:
         data = json.loads(path.read_text(encoding="utf-8"))

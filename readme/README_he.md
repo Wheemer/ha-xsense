@@ -17,7 +17,7 @@
 <!-- xsense-current-setup -->
 ## הגדרה ומדריכים
 
-נדרש Home Assistant Core 2026.4.0 ומעלה. הוסיפו את <span dir="ltr">`https://github.com/Wheemer/ha-xsense`</span> כמאגר מותאם מסוג Integration ב-Marketplace (HACS), הורידו והפעילו מחדש את Home Assistant.
+נדרש Home Assistant Core 2026.12.2 ומעלה. הוסיפו את <span dir="ltr">`https://github.com/Wheemer/ha-xsense`</span> כמאגר מותאם מסוג Integration ב-Marketplace (HACS), הורידו והפעילו מחדש את Home Assistant.
 
 <div dir="ltr">
 
