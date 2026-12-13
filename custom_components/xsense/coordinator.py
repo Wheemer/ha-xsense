@@ -1722,6 +1722,11 @@ class XSenseDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
 
         if not isinstance(data, dict):
             return
+        if topic.startswith("$aws/things/") and topic.endswith(
+            "/shadow/name/2nd_firedrillup/update"
+        ):
+            self._async_handle_fire_drill_report(topic, data)
+            return
         state = data.get("state")
         station_data = _mqtt_reported_data(data)
         if (
@@ -2048,6 +2053,35 @@ class XSenseDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             if station_only:
                 self._mqtt_child_write_scope = previous_scope
                 self._mqtt_rssi_write_station = previous_station
+
+    def _async_handle_fire_drill_report(self, topic: str, envelope: dict) -> None:
+        """Apply the APK's station-matched AlarmDrillBean reported state."""
+        state = envelope.get("state")
+        report = state.get("reported") if isinstance(state, dict) else None
+        if not isinstance(report, dict):
+            return
+        serial = report.get("stationSN")
+        if not isinstance(serial, str) or not serial:
+            return
+        drill = report.get("drill")
+        if type(drill) not in (str, int) or drill not in ("0", "1", 0, 1):
+            return
+        thing = topic.split("/")[2]
+        matches = [
+            station
+            for house in getattr(getattr(self, "xsense", None), "houses", {}).values()
+            for station in house.stations.values()
+            if station.shadow_name == thing and not is_camera_entity(station)
+        ]
+        if len(matches) != 1 or serial != matches[0].sn:
+            return
+        station = matches[0]
+        active = drill in ("1", 1)
+        if getattr(station, "fire_drill_active", None) is active:
+            return
+        station.fire_drill_active = active
+        LOGGER.debug("X-Sense reported fire-drill state updated: active=%s", active)
+        self._async_notify_mqtt_station(station, station_only=True)
 
     def _async_handle_intrusion_notice(self, topic: str, envelope: dict, report: dict) -> None:
         """Track SBS50 alarms and clears per sensor, independently of armed mode."""

@@ -284,6 +284,18 @@ def has_alarm_status(entity: Entity) -> bool:
     return "alarmStatus" in entity.data or entity.type in ALARM_STATUS_DEVICE_TYPES
 
 
+def has_fire_drill_state(entity: Entity) -> bool:
+    """Expose station-scoped drill state, never the server support flag."""
+    return isinstance(entity, Station) and (
+        entity.type in {"SBS50", "SBS0A"}
+        or getattr(entity, "fire_drill_active", None) is not None
+        or any(
+            action.get("action") in {"firedrill", "gas_drill", "co_drill"}
+            for action in entities.get(entity.type, {}).get("actions", ())
+        )
+    )
+
+
 def has_mute_status(entity: Entity) -> bool:
     """Return if an X-Sense entity should expose mute status."""
     if entity.type in COMMAND_ONLY_MUTE_STATUS_DEVICE_TYPES:
@@ -578,8 +590,8 @@ _ALL_SENSORS: tuple[XSenseBinarySensorEntityDescription, ...] = (
         key="fire_drill_active",
         translation_key="fire_drill_active",
         icon="mdi:fire-alert",
-        exists_fn=has_data("isFireDrill"),
-        value_fn=data_bool("isFireDrill"),
+        exists_fn=has_fire_drill_state,
+        value_fn=lambda entity: getattr(entity, "fire_drill_active", None),
     ),
     XSenseBinarySensorEntityDescription(
         key="alarm_active",

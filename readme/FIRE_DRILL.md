@@ -35,6 +35,9 @@ checks fresh station information before deciding whether the drill is supported.
 
 These actions submit commands. They do not synthesize an active alarm or claim
 that the physical alarms sounded merely because a cloud request succeeded.
+**Alarm Drill Active** follows the station's reported start/stop state. It is
+unknown after a reload until a valid report arrives; advertising drill support
+does not turn it on. A successful start or stop request alone does not change it.
 Stop can be requested without first starting a drill in Home Assistant, as the
 app also provides a standalone stop command. It is not a replacement for muting
 an actual smoke alarm or a reason to disregard a safety alarm.
