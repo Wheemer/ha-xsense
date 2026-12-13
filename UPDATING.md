@@ -17,7 +17,12 @@ require deleting the integration or creating another entry.
    downloaded integration files, not the configured Home Assistant entry.
    **Do not delete X-Sense under Settings > Devices & services.**
 3. Add `https://github.com/Wheemer/ha-xsense` as a custom repository of type
-   **Integration**, then download the current release. Install the new files
+   **Integration** using the button below, or enter the address manually:
+
+   [![Open X-Sense in your Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=Wheemer&repository=ha-xsense&category=integration)
+
+   The button opens the repository in your own Home Assistant so you can confirm
+   adding it. Then download the current release. Install the new files
    before restarting Home Assistant; do not keep two repositories managing
    `custom_components/xsense`.
 4. Restart Home Assistant once the new download completes. Check that the
