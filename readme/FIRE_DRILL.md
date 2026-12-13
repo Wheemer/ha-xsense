@@ -27,7 +27,7 @@ The command is addressed to the **SBS50 station**, just as in the app, and can
 sound other compatible linked alarms. Selecting a detector does not isolate
 that detector. Warn anyone present before testing.
 
-Start requires the station's reported fire-drill support and firmware 1.4.7 or
+Start requires SBS50 firmware 1.4.7 or
 newer. Cloud access is required; these actions are unavailable for a detector
 using **Local MQTT only**. Other models keep their existing button behavior.
 If cached firmware information is missing or older than that threshold, start

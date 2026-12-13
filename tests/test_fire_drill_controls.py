@@ -33,7 +33,7 @@ def test_action_ui_lists_exactly_the_apk_durations_and_existing_button_target():
 
 
 def setup_drill():
-    station = Station(SimpleNamespace(mqtt_server="example.invalid"),
+    station = Station(SimpleNamespace(mqtt_server="example.invalid", house_id="house-id"),
                       stationId="station-id", stationSn="12345678", category="SBS50")
     station.set_data({"sw": "1.8.7", "isFireDrill": "1", "online": "1"})
     device = Device(station, deviceId="child-id", deviceSn="00000001",
@@ -43,7 +43,35 @@ def setup_drill():
     api.user_id_code = "account-code"
     api.do_thing = AsyncMock(return_value={"accepted": True})
     api.get_station_state = AsyncMock()
+    api.get_stations = AsyncMock(return_value={"stations": []})
     return api, station, device
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("duration", FIRE_DRILL_DURATIONS)
+@pytest.mark.parametrize("flag", [None, "0", "1"])
+async def test_xs01m_device_route_uses_firmware_not_station_list_flag(duration, flag):
+    api, station, device = setup_drill()
+    station.data["sw"] = "v1.8.7"
+    if flag is None:
+        station.data.pop("isFireDrill")
+    else:
+        station.set_data({"isFireDrill": flag})
+    # Even a fresh station-list response would omit the field, as in the report.
+    api.get_stations.return_value = {"stations": [{"stationSn": station.sn}]}
+    await api.request_xs01m_drill(device, duration=duration)
+    api.get_stations.assert_not_called()
+    api.get_station_state.assert_not_called()
+    assert api.do_thing.call_args.args[2]["state"]["desired"]["drillTime"] == str(duration)
+
+
+@pytest.mark.asyncio
+async def test_stop_with_missing_capability_does_not_query_station_list():
+    api, station, device = setup_drill()
+    station.data.pop("isFireDrill")
+    await api.request_xs01m_drill(device, active=False)
+    api.get_stations.assert_not_called()
+    assert api.do_thing.call_args.args[2]["state"]["desired"]["drill"] == "0"
 
 
 @pytest.mark.asyncio
@@ -79,11 +107,10 @@ async def test_unadvertised_durations_never_send(duration):
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("flag,firmware", [("0", "1.8.7"), (None, "1.8.7"),
-                                          ("1", "1.4.6"), ("1", None), ("1", "unknown")])
-async def test_start_checks_apk_support_and_firmware(flag, firmware):
+@pytest.mark.parametrize("firmware", ["1.4.6", None, "unknown"])
+async def test_start_checks_apk_firmware(firmware):
     api, station, device = setup_drill()
-    station.data.update(isFireDrill=flag, sw=firmware)
+    station.data.update(sw=firmware)
     with pytest.raises(XSenseError):
         await api.request_xs01m_drill(device)
     api.do_thing.assert_not_called()
@@ -127,15 +154,14 @@ async def test_failed_firmware_refresh_never_sends_start():
 
 
 @pytest.mark.asyncio
-async def test_withdrawn_capability_during_firmware_refresh_blocks_start():
+async def test_device_route_ignores_station_list_flag_during_firmware_refresh():
     api, station, device = setup_drill()
     station.data["sw"] = None
     api.get_station_state.side_effect = lambda current: current.set_data({
         "sw": "1.8.7", "isFireDrill": "0",
     })
-    with pytest.raises(XSenseError):
-        await api.request_xs01m_drill(device)
-    api.do_thing.assert_not_called()
+    await api.request_xs01m_drill(device)
+    assert api.do_thing.call_args.args[2]["state"]["desired"]["drill"] == "1"
 
 
 @pytest.mark.asyncio

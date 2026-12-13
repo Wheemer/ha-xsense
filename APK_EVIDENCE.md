@@ -255,9 +255,15 @@ being presented as official APK controls.
 ## APK 7358: XS01-M Drill Duration and Start/Stop
 
 - `p122j3/C3669h.getTimeList` offers exactly 30, 60, 90, 120, 180 and 300
-  seconds. `isAlarmDrillDeviceSmoke` includes XS01-M; `isSupportSbs50` checks
-  the server's `isFireDrill` flag. The SBS50 firmware threshold is 147, using
+  seconds. `isAlarmDrillDeviceSmoke` includes XS01-M. The SBS50 firmware threshold is 147, using
   `setting/helper/w0.getStationVersion` to remove version dots and v/V.
+- The actual XS01-M route is `S1/f.isSbs50Smoke` ->
+  `SBS50SmokeRFSettingActivity` -> `C3669h.checkSupportDrillStation`.
+  Verified in `apktool-7358/smali_classes5/.../SBS50SmokeRFSettingActivity.smali`
+  at the direct `Lj3/h;->checkSupportDrillStation` invocation and its `b4/m0`
+  callback. It does NOT call the separate `checkSupportDrill` wrapper that
+  checks `BaseStationBean.isFireDrill`. Therefore that station-list field,
+  whether missing or false, is not an XS01-M device-action prerequisite.
 - `C3669h.checkSupportDrillStation` queries station info when the cached
   firmware does not establish support. The integration refreshes station info
   before rejecting missing/old cached firmware, and rechecks local-only mode
