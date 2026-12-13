@@ -1,24 +1,45 @@
-# ha-xsense-component_test
+# X-Sense Home Security
+
+<p align="center">
+  <img src="../assets/home-assistant-wordmark-color-on-dark.png#gh-dark-mode-only" width="640" alt="Home Assistant">
+  <img src="../assets/home-assistant-wordmark-color-on-light.png#gh-light-mode-only" width="640" alt="Home Assistant">
+</p>
+
+<p align="center">
+  <img src="../custom_components/xsense/brand/dark_logo@2x.png#gh-dark-mode-only" width="426" alt="X-Sense">
+  <img src="../custom_components/xsense/brand/logo@2x.png#gh-light-mode-only" width="426" alt="X-Sense">
+</p>
 
 [Changelog](../CHANGELOG.md) - ghi chú phát hành được liên kết cho từng phiên bản đã phát hành.
 
+<!-- xsense-current-setup -->
+## Thiết lập và hướng dẫn
 
-<p align="center">
-<img src="https://github.com/user-attachments/assets/8e05446e-bc14-4a21-9f6d-8e9f9defd630" alt="Image">
-</p>
+Yêu cầu Home Assistant Core 2026.4.0 trở lên. Thêm `https://github.com/Wheemer/ha-xsense` làm kho tùy chỉnh loại Integration trong Marketplace (HACS), tải xuống và khởi động lại Home Assistant.
+
+**Cài đặt mới:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
+
+Giữ mục tích hợp X-Sense hiện có và các thực thể khi đổi kho. Sao lưu trước; không tạo mục thứ hai.
+
+Với đầu báo SBS50 được hỗ trợ, cấu hình broker cục bộ rồi chọn **Kết nối thiết bị → Chỉ sử dụng MQTT cục bộ**. Thiết bị khác và camera vẫn dùng đám mây. Hướng dẫn MQTT giải thích khả dụng và báo động theo mẫu.
+
+Chọn camera và ngày, tìm trên dòng thời gian và phóng to để chính xác hơn. Phát tiếp đoạn kế tiếp của cùng camera và ngày. Hướng dẫn giải thích khoảng trống, thử lại và lưu trữ.
+
+- [Cập nhật và đổi kho](<../UPDATING.md>) · English
+- [MQTT cục bộ](<LOCAL_MQTT.md>) · English
+- [Sự kiện xâm nhập](<SBS50_INTRUSION_EVENTS.md>) · English
+- [Bản ghi](<RECORDINGS.md>) · English
+- [Thay đổi thực thể](<../ENTITY_CHANGES.md>) · English
+
+- [Bắt đầu diễn tập cháy / Dừng diễn tập cháy](FIRE_DRILL.md) · English
+
+<!-- /xsense-current-setup -->
 
 ## Tổng quan
 Tích hợp Home Assistant này cho phép sử dụng thiết bị X-Sense trong hệ thống nhà thông minh. Dự án dựa trên mã gốc của [Theo Snel](https://github.com/theosnel/homeassistant-core/tree/xsense/homeassistant/components/xsense) và được phát hành với sự cho phép cùng hợp tác của ông.
 
 Cho đến khi có tích hợp Home Assistant chính thức, tích hợp HACS này sẽ tiếp tục được cập nhật để thêm tính năng và sửa lỗi.
 
-## Tương thích và cập nhật HACS
-Nếu bạn vẫn đang dùng bản cũ `v1.2.6.x`, hãy cập nhật lên `v1.3.14` hoặc mới hơn trước khi nâng cấp Home Assistant Core lên 2026.7 hoặc mới hơn. Các bản cũ cần `aiortc`, không tương thích với runtime Python 3.14 của Home Assistant. Các bản `v1.4.x` hiện tại không còn cần `aiortc`.
-
-Tích hợp này được cài dưới dạng kho HACS tùy chỉnh. Nếu Home Assistant chưa hiển thị cập nhật ngay, mở HACS, chọn kho X-Sense, chạy **Update information**, sau đó cập nhật hoặc tải lại tích hợp và khởi động lại Home Assistant.
-
-
-Entity changes: [X-Sense Entity Changes](../ENTITY_CHANGES.md).
 ## Tính năng
 - Tích hợp nhiều thiết bị X-Sense vào Home Assistant.
 - Hỗ trợ tự động hóa dựa trên dữ liệu cảm biến X-Sense.
@@ -64,7 +85,6 @@ Sau khi cài đặt, cần cấu hình cơ bản để tích hợp hoạt độn
 
 ## Hiển thị trong Home Assistant
 Sau khi cài đặt và cấu hình thành công, tích hợp sẽ hiển thị trong Home Assistant. Các thiết bị có sẵn trên dashboard và có thể dùng cho automation, thông báo và các mục đích khác.
-
 
 ## Thiết lập chi tiết bằng ảnh chụp màn hình
 

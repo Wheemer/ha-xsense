@@ -1,27 +1,47 @@
-# ha-xsense-component_test
+# X-Sense Home Security
+
+<p align="center">
+  <img src="../assets/home-assistant-wordmark-color-on-dark.png#gh-dark-mode-only" width="640" alt="Home Assistant">
+  <img src="../assets/home-assistant-wordmark-color-on-light.png#gh-light-mode-only" width="640" alt="Home Assistant">
+</p>
+
+<p align="center">
+  <img src="../custom_components/xsense/brand/dark_logo@2x.png#gh-dark-mode-only" width="426" alt="X-Sense">
+  <img src="../custom_components/xsense/brand/logo@2x.png#gh-light-mode-only" width="426" alt="X-Sense">
+</p>
 
 [Changelog](../CHANGELOG.md) - susietos leidimo pastabos kiekvienai paskelbtai versijai.
 
+<!-- xsense-current-setup -->
+## Nustatymas ir vadovai
 
-<p align="center">
-<img src="https://github.com/user-attachments/assets/8e05446e-bc14-4a21-9f6d-8e9f9defd630" alt="Image">
-</p>
+Reikia Home Assistant Core 2026.4.0 arba naujesnio. Pridėkite `https://github.com/Wheemer/ha-xsense` kaip pasirinktinę Integration tipo saugyklą Marketplace (HACS), atsisiųskite ir paleiskite Home Assistant iš naujo.
+
+**Naujas diegimas:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
+
+Keisdami saugyklą išsaugokite esamą X-Sense įrašą ir esybes. Pirmiausia sukurkite atsarginę kopiją; nekurkite antro įrašo.
+
+Palaikomiems SBS50 detektoriams nustatykite vietinį tarpininką ir pasirinkite **Įrenginio ryšys → Naudoti tik vietinį MQTT**. Kiti įrenginiai ir kameros toliau naudoja debesį. MQTT vadove paaiškintas modelių pasiekiamumas ir aliarmai.
+
+Pasirinkite kamerą ir datą, ieškokite laiko juostoje ir priartinkite tikslumui. Atkūrimas tęsiamas kitu tos pačios kameros ir datos klipu. Vadove paaiškintos spragos, pakartotiniai bandymai ir saugojimas.
+
+- [Atnaujinimas ir saugyklos keitimas](<../UPDATING.md>) · English
+- [Vietinis MQTT](<LOCAL_MQTT.md>) · English
+- [Įsibrovimo įvykiai](<SBS50_INTRUSION_EVENTS.md>) · English
+- [Įrašai](<RECORDINGS.md>) · English
+- [Esybių pakeitimai](<../ENTITY_CHANGES.md>) · English
+
+- [Pradėti gaisro pratybas / Sustabdyti gaisro pratybas](FIRE_DRILL.md) · English
+
+<!-- /xsense-current-setup -->
 
 ## Apžvalga
 Ši Home Assistant integracija leidžia naudoti X-Sense įrenginius išmaniajame name. Ji paremta pradiniu Theo Snel darbu ir diegiama per HACS.
 
 Rekomenduojame sukurti atskirą X-Sense paskyrą Home Assistant ir iš pagrindinės paskyros bendrinti tik palaikomus įrenginius.
 
-## Suderinamumas ir HACS naujinimai
-Jei vis dar naudojate seną `v1.2.6.x` versiją, atnaujinkite į `v1.3.14` arba naujesnę prieš atnaujindami Home Assistant Core į 2026.7 arba naujesnę. Senos versijos reikalavo `aiortc`, kuris nesuderinamas su Home Assistant Python 3.14 aplinka. Dabartinėms `v1.4.x` versijoms `aiortc` nebereikalingas.
-
-Ši integracija įdiegiama kaip pasirinktinis HACS saugyklos įrašas. Jei naujinimas nepasirodo iš karto, atidarykite HACS, pasirinkite X-Sense saugyklą, paleiskite **Update information**, tada atnaujinkite arba iš naujo atsisiųskite integraciją ir paleiskite Home Assistant iš naujo.
-
-
-Entity changes: [X-Sense Entity Changes](../ENTITY_CHANGES.md).
 ## Diegimas
 HACS pridėkite pasirinktinę saugyklą `https://github.com/Wheemer/ha-xsense`, atsisiųskite integraciją, vykdykite HACS paleidimo iš naujo nurodymus ir sukonfigūruokite ją su Home Assistant skirta X-Sense paskyra.
-
 
 ## Išsamus nustatymas su ekrano nuotraukomis
 

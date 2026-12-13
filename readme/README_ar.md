@@ -1,35 +1,78 @@
+# X-Sense Home Security
 
-# ha-xsense-component_test
+<p align="center">
+  <img src="../assets/home-assistant-wordmark-color-on-dark.png#gh-dark-mode-only" width="640" alt="Home Assistant">
+  <img src="../assets/home-assistant-wordmark-color-on-light.png#gh-light-mode-only" width="640" alt="Home Assistant">
+</p>
+
+<p align="center">
+  <img src="../custom_components/xsense/brand/dark_logo@2x.png#gh-dark-mode-only" width="426" alt="X-Sense">
+  <img src="../custom_components/xsense/brand/logo@2x.png#gh-light-mode-only" width="426" alt="X-Sense">
+</p>
 
 [Changelog](../CHANGELOG.md) - ملاحظات إصدار مرتبطة لكل نسخة منشورة.
 
-<p align="center">
-<img src="https://github.com/user-attachments/assets/8e05446e-bc14-4a21-9f6d-8e9f9defd630" alt="Image">
-</p>
 <div dir="rtl">
+
+<!-- xsense-current-setup -->
+## التثبيت عبر HACS
+1. **افتح HACS في Home Assistant**:
+  HACS هو امتداد مهم لـ Home Assistant، يتيح لك تثبيت التكاملات المخصصة بسهولة.
+
+  ![HACS download screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/3220c686-f53f-4766-9523-e3272a6ff104)
+
+2. **اذهب إلى المستودعات المخصصة**:
+  انتقل إلى الإعدادات في لوحة HACS وأضف هذا المستودع كمصدر مخصص.
+
+3. **أضف المستودع**:
+  أدخل عنوان URL للمستودع: `https://github.com/Wheemer/ha-xsense`
+
+  ![HACS custom repository screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/48c23cf0-a212-4889-8d08-f995ff2fd5d7)
+
+4. **قم بتنزيل التكامل وتثبيته**:
+  ابحث عن التكامل في HACS، قم بتنزيله وتثبيته. بعد التثبيت، يمكنك إعداد التكامل من خلال واجهة Home Assistant.
+
+  ![HACS repository selection screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/5bd2d567-6568-47c5-a45e-6af7228ff30e)
+
+  ![HACS installation screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/33cd7bfa-eec2-44f5-af30-4f21269f0081)
+
+____________________________________________________________
+
+## الإعداد والأدلة
+
+يتطلب Home Assistant Core 2026.4.0 أو أحدث. أضف <span dir="ltr">`https://github.com/Wheemer/ha-xsense`</span> كمستودع مخصص من نوع Integration في Marketplace (HACS)، ثم نزّله وأعد تشغيل Home Assistant.
+
+<div dir="ltr">
+
+**تثبيت جديد:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
+
+</div>
+
+احتفظ بإدخال X-Sense الحالي وكياناته عند تغيير المستودع. أنشئ نسخة احتياطية أولًا؛ لا تُنشئ إدخالًا ثانيًا.
+
+لكواشف SBS50 المدعومة اضبط الوسيط المحلي ثم اختر **اتصال الجهاز → استخدام MQTT المحلي فقط**. تظل الأجهزة الأخرى والكاميرات على الاتصال السحابي. يشرح دليل MQTT قواعد التوفر والإنذار لكل طراز.
+
+اختر الكاميرا والتاريخ وابحث عبر الخط الزمني وكبّر للحصول على دقة أكبر. يستمر التشغيل إلى المقطع التالي للكاميرا والتاريخ نفسيهما. يشرح الدليل الفجوات وإعادة المحاولة والتخزين.
+
+- [التحديث وتغيير المستودع](<../UPDATING.md>) · English
+- [MQTT المحلي](<LOCAL_MQTT.md>) · English
+- [أحداث الاقتحام](<SBS50_INTRUSION_EVENTS.md>) · English
+- [التسجيلات](<RECORDINGS.md>) · English
+- [تغييرات الكيانات](<../ENTITY_CHANGES.md>) · English
+
+- [بدء تدريب الحريق / إيقاف تدريب الحريق](FIRE_DRILL.md) · English
+
+<!-- /xsense-current-setup -->
+
 ## نظرة عامة
 
-
 تتيح لك هذه التكاملية مع Home Assistant استخدام أجهزة X-Sense داخل نظام المنزل الذكي. تم إنشاؤها استنادًا إلى الكود الأصلي لـ
-
 
   [Theo Snel](https://github.com/theosnel/homeassistant-core/tree/xsense/homeassistant/components/xsense)
   ونُشرت بإذنه وبالتعاون معه.
 
-
 يتم الحفاظ على تكامل HACS هذا بنشاط للمستخدمين الذين يريدون دعمًا أوسع لأجهزة X-Sense في Home Assistant. يتم تحديثه بانتظام لإضافة ميزات جديدة، وتوسيع دعم الأجهزة، وإصلاح المشاكل التي يبلغ عنها المستخدمون.
 
-## التوافق وتحديثات HACS
-إذا كنت ما زلت تستخدم إصدارًا قديمًا `v1.2.6.x`، فقم بالتحديث إلى `v1.3.14` أو أحدث قبل تحديث Home Assistant Core إلى 2026.7 أو أحدث. كانت الإصدارات القديمة تتطلب `aiortc`، وهو غير متوافق مع Python 3.14 في Home Assistant. الإصدارات الحالية `v1.4.x` لا تحتاج إلى `aiortc`.
-
-يتم تثبيت هذا التكامل كمستودع HACS مخصص. إذا لم يظهر التحديث فورًا، افتح HACS، اختر مستودع X-Sense، شغّل **Update information** من قائمة النقاط الثلاث، ثم حدّث التكامل أو أعد تنزيله وأعد تشغيل Home Assistant.
-
-
-Entity changes: [X-Sense Entity Changes](../ENTITY_CHANGES.md).
-
-<p align="center">
- <img src="https://github.com/user-attachments/assets/fbe7e69b-9204-4de4-a245-e0e2bdbd7f73" alt="Image">
-</p>
 ## الميزات
 - تكامل مختلف أجهزة X-Sense مع Home Assistant.
 - دعم الأتمتة بناءً على بيانات أجهزة الاستشعار من X-Sense.
@@ -59,29 +102,6 @@ ____________________________________________________________
 
 ____________________________________________________________
 
-## التثبيت عبر HACS
-1. **افتح HACS في Home Assistant**:
-  HACS هو امتداد مهم لـ Home Assistant، يتيح لك تثبيت التكاملات المخصصة بسهولة.
-
-  ![HACS download screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/3220c686-f53f-4766-9523-e3272a6ff104)
-
-2. **اذهب إلى المستودعات المخصصة**:
-  انتقل إلى الإعدادات في لوحة HACS وأضف هذا المستودع كمصدر مخصص.
-
-3. **أضف المستودع**:
-  أدخل عنوان URL للمستودع: `https://github.com/Wheemer/ha-xsense`
-
-  ![HACS custom repository screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/48c23cf0-a212-4889-8d08-f995ff2fd5d7)
-
-4. **قم بتنزيل التكامل وتثبيته**:
-  ابحث عن التكامل في HACS، قم بتنزيله وتثبيته. بعد التثبيت، يمكنك إعداد التكامل من خلال واجهة Home Assistant.
-
-  ![HACS repository selection screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/5bd2d567-6568-47c5-a45e-6af7228ff30e)
-
-  ![HACS installation screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/33cd7bfa-eec2-44f5-af30-4f21269f0081)
-
-____________________________________________________________
-
 ## الإعداد
 بعد التثبيت، يلزم إجراء إعداد أساسي لكي يعمل التكامل بشكل صحيح:
 - **اسم المستخدم وكلمة المرور**: استخدم بيانات الاعتماد الخاصة بحساب X-Sense الجديد الذي أنشأته لتكوين الاتصال.
@@ -91,12 +111,11 @@ ____________________________________________________________
 - **نظرة عامة على الأجهزة**: بعد الإعداد بنجاح، ستكون الأجهزة المشتركة متاحة في Home Assistant ويمكن استخدامها للأتمتة.
 
   ![Home Assistant device overview](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/42b33b6b-ecd9-45f6-99fc-314a0abd9bbe)
+
 ## العرض في Home Assistant
 بعد التثبيت والإعداد بنجاح، سيكون التكامل مرئيًا في Home Assistant. ستكون الأجهزة مرئية على لوحة التحكم ويمكن استخدامها للأتمتة والإشعارات وحالات الاستخدام الأخرى.
 
-
 ![منتدى](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/2d271b78-39d9-4bbd-837d-8593cf1933bd)
-
 
 ____________________________________________________________
 
@@ -130,6 +149,8 @@ ____________________________________________________________
 ### المثال 1: تحذير درجة الحرارة
 عندما تكون درجة الحرارة من مقياس حرارة X-Sense أعلى من 30 درجة مئوية، يتم إرسال إشعار:
 
+<div dir="ltr">
+
 ```yaml
 automation:
   - alias: "تحذير درجة الحرارة X-Sense"
@@ -143,8 +164,12 @@ automation:
         message: "درجة الحرارة تجاوزت 30 درجة!"
 ```
 
+</div>
+
 ### المثال 2: إنذار كاشف تسرب المياه
 عندما يكتشف كاشف تسرب المياه وجود ماء، يتم تفعيل إشعار:
+
+<div dir="ltr">
 
 ```yaml
 automation:
@@ -158,6 +183,8 @@ automation:
       data:
         message: "تم اكتشاف تسرب مياه!"
 ```
+
+</div>
 
 ____________________________________________________________
 
@@ -177,10 +204,6 @@ ____________________________________________________________
  [Discord](https://discord.gg/5phHHgGb3V)
 
 [منتدى](https://community.home-assistant.io/t/x-sense-security-is-it-possible-to-create-an-integration/534119/110)
-
-
-
-</div>
 
 ## مرجع كامل
 
@@ -214,7 +237,7 @@ ____________________________________________________________
 ____________________________________________________________
 
 ## العرض المباشر للكاميرا وإشعارات AI
-أسهل طريقة هي استيراد الـ blueprint المرفق بالزر أدناه، ثم اختيار `Motion` أو `AI Detection` المتاح وتعديل إجراء الإشعار عند الحاجة.
+أسهل طريقة هي استيراد الـ blueprint المرفق بالزر أدناه، ثم اختيار <span dir="ltr">`Motion`</span> أو <span dir="ltr">`AI Detection`</span> المتاح وتعديل إجراء الإشعار عند الحاجة.
 
 عندما يتضمن حدث Motion بيانات تعريف تشغيل X-Sense، يقوم التكامل بإعداد عنوان URL خاص لتشغيل Home Assistant قبل إرسال إشعار يفتح المقطع المطابق في X-Sense Recordings. قم بإيقاف تشغيل روابط التسجيل في المخطط للحصول على إشعار بالحركة البسيطة بدون فيديو. يتم تحديث مخططات الكاميرا القديمة المستوردة X-Sense تلقائيًا.
 
@@ -226,9 +249,11 @@ ____________________________________________________________
 
 [![استيراد blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
 
-تتوفر حركة الكاميرا كمستشعر ثنائي مكتشف/خالي، وكذلك كحدث Motion لمرة واحدة لكل اكتشاف جديد. AI Detection حدث لمرة واحدة. يتطلب `event.received` تحديد `options.event_type`: استخدم `motion` للحركة أو نوع ذكاء اصطناعي مدعوم مثل `person`. يستخدم المخطط `xsense_camera_event` مع التصفية حسب الكيان المحدد.
+تتوفر حركة الكاميرا كمستشعر ثنائي مكتشف/خالي، وكذلك كحدث Motion لمرة واحدة لكل اكتشاف جديد. AI Detection حدث لمرة واحدة. يتطلب <span dir="ltr">`event.received`</span> تحديد <span dir="ltr">`options.event_type`</span>: استخدم <span dir="ltr">`motion`</span> للحركة أو نوع ذكاء اصطناعي مدعوم مثل <span dir="ltr">`person`</span>. يستخدم المخطط <span dir="ltr">`xsense_camera_event`</span> مع التصفية حسب الكيان المحدد.
 
 مثال أتمتة:
+
+<div dir="ltr">
 
 ```yaml
 alias: "Notify when X-Sense detects a person"
@@ -245,10 +270,12 @@ actions:
       message: "X-Sense camera detected a person."
 ```
 
+</div>
+
 ____________________________________________________________
 
 ## SKP0A أتمتة رمز لوحة المفاتيح
-لا تقوم لوحة المفاتيح SKP0A بنشر كل ضغطة مفتاح فردية. ينشر حدث لوحة المفاتيح بعد إرسال رمز صالح تم إنشاؤه بواسطة تطبيق X-Sense باستخدام Home أو Away أو Disarmed. يكشف التكامل عن حدث التعليمات البرمجية المرسل كـ `xsense_keypad_code`.
+لا تقوم لوحة المفاتيح SKP0A بنشر كل ضغطة مفتاح فردية. ينشر حدث لوحة المفاتيح بعد إرسال رمز صالح تم إنشاؤه بواسطة تطبيق X-Sense باستخدام Home أو Away أو Disarmed. يكشف التكامل عن حدث التعليمات البرمجية المرسل كـ <span dir="ltr">`xsense_keypad_code`</span>.
 
 استخدم مخطط الكود المفرد المضمن لتشغيل إجراءات Home Assistant لرمز واحد محدد. يمكنك اختياريًا طلب استخدام زر الوضع Home أو Away أو Disarmed لإرسال الرمز، واختياريًا تحديد الأتمتة برقم تسلسلي واحد للوحة المفاتيح.
 
@@ -261,3 +288,5 @@ ____________________________________________________________
 تعمل أزرار وضع لوحة المفاتيح كأزرار إرسال. إذا كان الوضع المحدد نشطًا بالفعل، فقد لا ينشر X-Sense حدثًا جديدًا، لذا اختر أحد أزرار الوضع غير النشط حاليًا عند إرسال الرمز.
 
 ____________________________________________________________
+
+</div>

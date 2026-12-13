@@ -1,28 +1,44 @@
-# ha-xsense-component_test
+# X-Sense Home Security
+
+<p align="center">
+  <img src="../assets/home-assistant-wordmark-color-on-dark.png#gh-dark-mode-only" width="640" alt="Home Assistant">
+  <img src="../assets/home-assistant-wordmark-color-on-light.png#gh-light-mode-only" width="640" alt="Home Assistant">
+</p>
+
+<p align="center">
+  <img src="../custom_components/xsense/brand/dark_logo@2x.png#gh-dark-mode-only" width="426" alt="X-Sense">
+  <img src="../custom_components/xsense/brand/logo@2x.png#gh-light-mode-only" width="426" alt="X-Sense">
+</p>
 
 [Changelog](../CHANGELOG.md) - gekoppelde release-opmerkingen voor elke gepubliceerde versie.
 
+<!-- xsense-current-setup -->
+## Installatie en handleidingen
 
-<p align="center">
-<img src="https://github.com/user-attachments/assets/8e05446e-bc14-4a21-9f6d-8e9f9defd630" alt="Image">
-</p>
+Vereist Home Assistant Core 2026.4.0 of nieuwer. Voeg `https://github.com/Wheemer/ha-xsense` in Marketplace (HACS) toe als aangepaste repository van het type Integration, download deze en herstart Home Assistant.
+
+**Nieuwe installatie:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
+
+Behoud de bestaande X-Sense-integratie en entiteiten wanneer je van repository wisselt. Maak eerst een back-up; voeg geen tweede integratie toe.
+
+Stel voor ondersteunde SBS50-melders de lokale broker in en kies **Apparaatverbinding → Alleen lokale MQTT gebruiken**. Andere apparaten en camera’s blijven de cloud gebruiken. De MQTT-handleiding beschrijft beschikbaarheid en alarmregels per model.
+
+Kies camera en datum, zoek via de tijdlijn en zoom in voor nauwkeurigheid. Het afspelen gaat verder met de volgende clip van dezelfde camera en datum. De handleiding beschrijft gaten, opnieuw proberen en opslag.
+
+- [Bijwerken en repository wisselen](<../UPDATING.md>) · English
+- [Lokale MQTT](<LOCAL_MQTT.md>) · English
+- [Inbraakgebeurtenissen](<SBS50_INTRUSION_EVENTS.md>) · English
+- [Opnamen](<RECORDINGS.md>) · English
+- [Entiteitswijzigingen](<../ENTITY_CHANGES.md>) · English
+
+- [Brandoefening starten / Brandoefening stoppen](FIRE_DRILL.md) · English
+
+<!-- /xsense-current-setup -->
 
 ## Overzicht
 Deze integratie voor Home Assistant maakt het gebruik van X-Sense-apparaten binnen het slimme huis mogelijk. Het is gebaseerd op de originele code van [Theo Snel](https://github.com/theosnel/homeassistant-core/tree/xsense/homeassistant/components/xsense) en is gepubliceerd met zijn toestemming en in samenwerking met hem.
 
 Deze HACS-integratie wordt actief onderhouden voor gebruikers die bredere ondersteuning voor X-Sense-apparaten in Home Assistant willen. Ze wordt regelmatig bijgewerkt met nieuwe functies, extra apparaatondersteuning en oplossingen voor gemelde problemen.
-
-## Compatibiliteit en HACS-updates
-Als je nog een oude `v1.2.6.x`-versie gebruikt, werk dan bij naar `v1.3.14` of nieuwer voordat je Home Assistant Core bijwerkt naar 2026.7 of nieuwer. De oude `v1.2.6.x`-versies vereisten `aiortc`, dat niet compatibel is met de Python 3.14-runtime van Home Assistant. Huidige `v1.4.x`-versies hebben `aiortc` niet meer nodig.
-
-Deze integratie wordt geïnstalleerd als een aangepast HACS-repository. Als Home Assistant de update niet direct toont, open HACS, selecteer het X-Sense-repository, gebruik het driepuntenmenu voor **Update information**, werk de integratie daarna bij of download deze opnieuw en herstart Home Assistant.
-
-
-Entity changes: [X-Sense Entity Changes](../ENTITY_CHANGES.md).
-
-<p align="center">
- <img src="https://github.com/user-attachments/assets/fbe7e69b-9204-4de4-a245-e0e2bdbd7f73" alt="Image">
-</p>
 
 ## Functies
 - Integratie van verschillende X-Sense-apparaten in Home Assistant.
@@ -85,6 +101,7 @@ Na de installatie is een basisconfiguratie nodig om de integratie correct in te 
 - **Overzicht van apparaten**: Na succesvolle configuratie zijn de gedeelde apparaten beschikbaar in Home Assistant en kunnen ze worden gebruikt voor automatiseringen.
 
   ![Home Assistant device overview](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/42b33b6b-ecd9-45f6-99fc-314a0abd9bbe)
+
 ## Weergave in Home Assistant
 Na een succesvolle installatie en configuratie is de integratie zichtbaar in Home Assistant. De apparaten zijn dan zichtbaar op het dashboard en kunnen worden gebruikt voor automatiseringen, meldingen en andere toepassingen.
 

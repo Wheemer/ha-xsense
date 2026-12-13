@@ -1,24 +1,45 @@
-# ha-xsense-component_test
+# X-Sense Home Security
+
+<p align="center">
+  <img src="../assets/home-assistant-wordmark-color-on-dark.png#gh-dark-mode-only" width="640" alt="Home Assistant">
+  <img src="../assets/home-assistant-wordmark-color-on-light.png#gh-light-mode-only" width="640" alt="Home Assistant">
+</p>
+
+<p align="center">
+  <img src="../custom_components/xsense/brand/dark_logo@2x.png#gh-dark-mode-only" width="426" alt="X-Sense">
+  <img src="../custom_components/xsense/brand/logo@2x.png#gh-light-mode-only" width="426" alt="X-Sense">
+</p>
 
 [Changelog](../CHANGELOG.md) - 每個已發布版本的連結版本說明。
 
+<!-- xsense-current-setup -->
+## 設定與指南
 
-<p align="center">
-<img src="https://github.com/user-attachments/assets/8e05446e-bc14-4a21-9f6d-8e9f9defd630" alt="Image">
-</p>
+需要 Home Assistant Core 2026.4.0 或更新版本。在 Marketplace（HACS）中將 `https://github.com/Wheemer/ha-xsense` 新增為 Integration 類型的自訂儲存庫，下載後重新啟動 Home Assistant。
+
+**全新安裝:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
+
+切換儲存庫時保留現有 X-Sense 整合項目及其實體。請先備份；不要建立第二個整合項目。
+
+對於支援的 SBS50 偵測器，先設定本機 MQTT 代理，再選擇 **裝置連線方式 → 僅使用本機 MQTT**。其他裝置和攝影機仍使用雲端。MQTT 指南說明各型號的可用性和警報規則。
+
+選擇攝影機與日期，透過時間軸定位並縮放以精確尋找。播放會接續同一攝影機同一天的下一個片段。指南說明沒有錄影的間隙、重試及儲存。
+
+- [更新與切換儲存庫](<../UPDATING.md>) · English
+- [本機 MQTT](<LOCAL_MQTT.md>) · English
+- [入侵事件](<SBS50_INTRUSION_EVENTS.md>) · English
+- [錄影](<RECORDINGS.md>) · English
+- [實體變更](<../ENTITY_CHANGES.md>) · English
+
+- [開始火災演習 / 停止火災演習](FIRE_DRILL.md) · English
+
+<!-- /xsense-current-setup -->
 
 ## 概覽
 這個 Home Assistant 整合可讓 X-Sense 裝置加入智慧家庭系統。它以 [Theo Snel](https://github.com/theosnel/homeassistant-core/tree/xsense/homeassistant/components/xsense) 的原始程式碼為基礎，並在他的同意與合作下發布。
 
 在官方 Home Assistant 整合可用之前，這個 HACS 整合會持續更新，以加入新功能並修正問題。
 
-## 相容性與 HACS 更新
-如果你仍在使用舊的 `v1.2.6.x` 版本，請先更新到 `v1.3.14` 或更新版本，再將 Home Assistant Core 升級到 2026.7 或更新版本。舊的 `v1.2.6.x` 版本需要 `aiortc`，它與 Home Assistant 的 Python 3.14 執行環境不相容。目前的 `v1.4.x` 版本不再需要 `aiortc`。
-
-此整合是以 HACS 自訂儲存庫安裝。如果 Home Assistant 沒有立即顯示更新，請開啟 HACS，選擇 X-Sense 儲存庫，在三點選單執行 **Update information**，然後更新或重新下載整合並重新啟動 Home Assistant。
-
-
-Entity changes: [X-Sense Entity Changes](../ENTITY_CHANGES.md).
 ## 功能
 - 將多種 X-Sense 裝置整合到 Home Assistant。
 - 支援以 X-Sense 感測資料建立自動化。
@@ -64,7 +85,6 @@ ____________________________________________________________
 
 ## 在 Home Assistant 中檢視
 成功安裝與設定後，整合會顯示在 Home Assistant 中。裝置可在儀表板使用，並可用於自動化、通知與其他用途。
-
 
 ## 詳細設定與截圖
 

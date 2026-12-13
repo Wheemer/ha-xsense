@@ -1,28 +1,44 @@
-# ha-xsense-component_test
+# X-Sense Home Security
+
+<p align="center">
+  <img src="../assets/home-assistant-wordmark-color-on-dark.png#gh-dark-mode-only" width="640" alt="Home Assistant">
+  <img src="../assets/home-assistant-wordmark-color-on-light.png#gh-light-mode-only" width="640" alt="Home Assistant">
+</p>
+
+<p align="center">
+  <img src="../custom_components/xsense/brand/dark_logo@2x.png#gh-dark-mode-only" width="426" alt="X-Sense">
+  <img src="../custom_components/xsense/brand/logo@2x.png#gh-light-mode-only" width="426" alt="X-Sense">
+</p>
 
 [Changelog](../CHANGELOG.md) - हर प्रकाशित संस्करण के लिए लिंक किए गए release notes.
 
+<!-- xsense-current-setup -->
+## सेटअप और मार्गदर्शिकाएँ
 
-<p align="center">
-<img src="https://github.com/user-attachments/assets/8e05446e-bc14-4a21-9f6d-8e9f9defd630" alt="Image">
-</p>
+Home Assistant Core 2026.4.0 या नया आवश्यक है। Marketplace (HACS) में `https://github.com/Wheemer/ha-xsense` को Integration प्रकार की कस्टम रिपॉज़िटरी के रूप में जोड़ें, डाउनलोड करें और Home Assistant पुनः आरंभ करें।
+
+**नई स्थापना:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
+
+रिपॉज़िटरी बदलते समय मौजूदा X-Sense प्रविष्टि और एंटिटी बनाए रखें। पहले बैकअप लें; दूसरी प्रविष्टि न बनाएँ।
+
+समर्थित SBS50 डिटेक्टरों के लिए स्थानीय ब्रोकर सेट करें और **डिवाइस कनेक्शन → सिर्फ़ स्थानीय MQTT का उपयोग करें** चुनें। अन्य डिवाइस और कैमरे क्लाउड का उपयोग करते रहेंगे। MQTT मार्गदर्शिका हर मॉडल की उपलब्धता और अलार्म नियम समझाती है।
+
+कैमरा और तारीख चुनें, टाइमलाइन पर खोजें और सटीकता के लिए ज़ूम करें। प्लेबैक उसी कैमरे और तारीख के अगले क्लिप पर जाता है। मार्गदर्शिका अंतराल, फिर से प्रयास और स्टोरेज समझाती है।
+
+- [अपडेट और रिपॉज़िटरी बदलना](<../UPDATING.md>) · English
+- [स्थानीय MQTT](<LOCAL_MQTT.md>) · English
+- [घुसपैठ घटनाएँ](<SBS50_INTRUSION_EVENTS.md>) · English
+- [रिकॉर्डिंग](<RECORDINGS.md>) · English
+- [एंटिटी परिवर्तन](<../ENTITY_CHANGES.md>) · English
+
+- [अग्नि अभ्यास शुरू करें / अग्नि अभ्यास रोकें](FIRE_DRILL.md) · English
+
+<!-- /xsense-current-setup -->
 
 ## अवलोकन
 यह होम असिस्टेंट के लिए इंटीग्रेशन आपको स्मार्ट होम सिस्टम में X-Sense उपकरणों का उपयोग करने की अनुमति देता है। इसे [थियो स्नेल](https://github.com/theosnel/homeassistant-core/tree/xsense/homeassistant/components/xsense) के मूल कोड के आधार पर बनाया गया है और उनकी अनुमति और सहयोग से प्रकाशित किया गया है।
 
 जब तक थियो से होम असिस्टेंट के लिए एक आधिकारिक इंटीग्रेशन जारी नहीं होता है, तब तक इस HACS इंटीग्रेशन का उपयोग किया जाएगा और नियमित रूप से नई सुविधाओं को जोड़ने और मौजूदा समस्याओं को हल करने के लिए अपडेट किया जाएगा। यह इंटीग्रेशन उपयोगकर्ताओं को उनके X-Sense उपकरणों को होम असिस्टेंट में आसानी से इंटीग्रेट करने और विभिन्न ऑटोमेशन और मॉनिटरिंग के लिए उपयोग करने की अनुमति देता है।
-
-## संगतता और HACS अपडेट
-यदि आप अभी भी पुराना `v1.2.6.x` बिल्ड उपयोग कर रहे हैं, तो Home Assistant Core को 2026.7 या नए संस्करण पर अपग्रेड करने से पहले `v1.3.14` या नए संस्करण पर अपडेट करें। पुराने बिल्ड को `aiortc` चाहिए था, जो Home Assistant के Python 3.14 रनटाइम के साथ संगत नहीं है। मौजूदा `v1.4.x` बिल्ड में अब `aiortc` की आवश्यकता नहीं है।
-
-यह इंटीग्रेशन HACS custom repository के रूप में इंस्टॉल होता है। यदि अपडेट तुरंत नहीं दिखता, तो HACS खोलें, X-Sense repository चुनें, **Update information** चलाएँ, फिर इंटीग्रेशन को अपडेट या फिर से डाउनलोड करें और Home Assistant restart करें.
-
-
-Entity changes: [X-Sense Entity Changes](../ENTITY_CHANGES.md).
-
-<p align="center">
- <img src="https://github.com/user-attachments/assets/fbe7e69b-9204-4de4-a245-e0e2bdbd7f73" alt="Image">
-</p>
 
 ## विशेषताएँ
 - होम असिस्टेंट में विभिन्न X-Sense उपकरणों का इंटीग्रेशन।
@@ -85,9 +101,9 @@ ____________________________________________________________
 - **उपकरणों का अवलोकन**: सफलतापूर्वक सेटअप के बाद, साझा किए गए उपकरण होम असिस्टेंट में उपलब्ध होंगे और ऑटोमेशन के लिए उपयोग किए जा सकते हैं।
 
   ![Home Assistant device overview](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/42b33b6b-ecd9-45f6-99fc-314a0abd9bbe)
+
 ## होम असिस्टेंट में दृश्य
 सफलतापूर्वक स्थापना और कॉन्फ़िगरेशन के बाद, इंटीग्रेशन होम असिस्टेंट में दिखाई देगा। उपकरण डैशबोर्ड पर दिखाई देंगे और ऑटोमेशन, सूचनाओं और अन्य उपयोग के मामलों के लिए उपयोग किए जा सकते हैं।
-
 
 ![फोरम](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/2d271b78-39d9-4bbd-837d-8593cf1933bd)
 

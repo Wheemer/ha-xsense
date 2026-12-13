@@ -1,28 +1,67 @@
-# ha-xsense-component_test
+# X-Sense Home Security
+
+<p align="center">
+  <img src="../assets/home-assistant-wordmark-color-on-dark.png#gh-dark-mode-only" width="640" alt="Home Assistant">
+  <img src="../assets/home-assistant-wordmark-color-on-light.png#gh-light-mode-only" width="640" alt="Home Assistant">
+</p>
+
+<p align="center">
+  <img src="../custom_components/xsense/brand/dark_logo@2x.png#gh-dark-mode-only" width="426" alt="X-Sense">
+  <img src="../custom_components/xsense/brand/logo@2x.png#gh-light-mode-only" width="426" alt="X-Sense">
+</p>
 
 [Changelog](../CHANGELOG.md) - 公開済み各バージョンのリンク付きリリースノート。
 
+<!-- xsense-current-setup -->
+## HACS からのインストール
+1. **Home Assistant で HACS を開く**：
+  HACS は Home Assistant の重要な拡張機能で、カスタム統合のインストールを簡単に行うことができます。
 
-<p align="center">
-<img src="https://github.com/user-attachments/assets/8e05446e-bc14-4a21-9f6d-8e9f9defd630" alt="Image">
-</p>
+  ![HACS download screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/3220c686-f53f-4766-9523-e3272a6ff104)
+
+2. **カスタムリポジトリに移動**：
+  HACS ダッシュボードの設定に移動し、このリポジトリをカスタムソースとして追加します。
+
+3. **リポジトリを追加**：
+  リポジトリの URL を入力します：`https://github.com/Wheemer/ha-xsense`
+
+  ![HACS custom repository screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/48c23cf0-a212-4889-8d08-f995ff2fd5d7)
+
+4. **統合をダウンロードしてインストール**：
+  HACS で統合を検索し、ダウンロードしてインストールします。インストール後、Home Assistant インターフェースを介して設定が行えます。
+
+  ![HACS repository selection screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/5bd2d567-6568-47c5-a45e-6af7228ff30e)
+
+  ![HACS installation screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/33cd7bfa-eec2-44f5-af30-4f21269f0081)
+
+____________________________________________________________
+
+## 設定とガイド
+
+Home Assistant Core 2026.4.0 以降が必要です。Marketplace（HACS）に `https://github.com/Wheemer/ha-xsense` を Integration タイプのカスタムリポジトリとして追加し、ダウンロード後に Home Assistant を再起動してください。
+
+**新規インストール:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
+
+リポジトリ変更時は既存の X-Sense 統合エントリとエンティティを保持してください。先にバックアップを取り、2つ目のエントリは作成しないでください。
+
+対応する SBS50 検知器はローカルブローカーを設定し、**デバイスの接続方式 → ローカル MQTT のみを使用**を選択します。他のデバイスやカメラは引き続きクラウドを使用します。MQTT ガイドにモデル別の可用性と警報ルールを記載しています。
+
+カメラと日付を選択し、タイムラインで移動してズームで細かく調整します。同じカメラと日付の次のクリップへ続けて再生します。ガイドでは録画のない区間、再試行、保存を説明しています。
+
+- [更新とリポジトリの変更](<../UPDATING.md>) · English
+- [ローカル MQTT](<LOCAL_MQTT.md>) · English
+- [侵入イベント](<SBS50_INTRUSION_EVENTS.md>) · English
+- [録画](<RECORDINGS.md>) · English
+- [エンティティの変更](<../ENTITY_CHANGES.md>) · English
+
+- [火災訓練を開始 / 火災訓練を停止](FIRE_DRILL.md) · English
+
+<!-- /xsense-current-setup -->
 
 ## 概要
 この Home Assistant 統合により、X-Sense デバイスをスマートホームシステムに統合することができます。この統合は [Theo Snel](https://github.com/theosnel/homeassistant-core/tree/xsense/homeassistant/components/xsense) のオリジナルコードに基づいて作成され、彼の許可と協力のもとで公開されました。
 
 この HACS 統合は、Home Assistant でより幅広い X-Sense デバイス対応を求めるユーザー向けに積極的に保守されています。新機能、対応デバイスの拡充、報告された問題の修正を含めて定期的に更新されます。
-
-## 互換性と HACS 更新
-古い `v1.2.6.x` ビルドをまだ使用している場合は、Home Assistant Core を 2026.7 以降へ更新する前に `v1.3.14` 以降へ更新してください。古い `v1.2.6.x` ビルドは `aiortc` を必要としていましたが、これは Home Assistant の Python 3.14 ランタイムと互換性がありません。現在の `v1.4.x` ビルドでは `aiortc` は不要です。
-
-この統合は HACS のカスタムリポジトリとしてインストールされます。Home Assistant に更新がすぐ表示されない場合は、HACS を開き、X-Sense リポジトリを選択し、三点メニューから **Update information** を実行してから、統合を更新または再ダウンロードし、Home Assistant を再起動してください。
-
-
-Entity changes: [X-Sense Entity Changes](../ENTITY_CHANGES.md).
-
-<p align="center">
- <img src="https://github.com/user-attachments/assets/fbe7e69b-9204-4de4-a245-e0e2bdbd7f73" alt="Image">
-</p>
 
 ## 機能
 - X-Sense デバイスを Home Assistant に統合します。
@@ -53,29 +92,6 @@ ____________________________________________________________
 
 ____________________________________________________________
 
-## HACS からのインストール
-1. **Home Assistant で HACS を開く**：
-  HACS は Home Assistant の重要な拡張機能で、カスタム統合のインストールを簡単に行うことができます。
-
-  ![HACS download screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/3220c686-f53f-4766-9523-e3272a6ff104)
-
-2. **カスタムリポジトリに移動**：
-  HACS ダッシュボードの設定に移動し、このリポジトリをカスタムソースとして追加します。
-
-3. **リポジトリを追加**：
-  リポジトリの URL を入力します：`https://github.com/Wheemer/ha-xsense`
-
-  ![HACS custom repository screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/48c23cf0-a212-4889-8d08-f995ff2fd5d7)
-
-4. **統合をダウンロードしてインストール**：
-  HACS で統合を検索し、ダウンロードしてインストールします。インストール後、Home Assistant インターフェースを介して設定が行えます。
-
-  ![HACS repository selection screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/5bd2d567-6568-47c5-a45e-6af7228ff30e)
-
-  ![HACS installation screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/33cd7bfa-eec2-44f5-af30-4f21269f0081)
-
-____________________________________________________________
-
 ## 設定
 インストール後、統合を正しく設定するために基本的な設定が必要です：
 - **ユーザー名とパスワード**：新しく作成した X-Sense アカウントの認証情報を使用して接続を確立します。
@@ -85,6 +101,7 @@ ____________________________________________________________
 - **デバイス概要**：設定が成功すると、共有されたデバイスが Home Assistant で利用可能になり、自動化に使用できます。
 
   ![Home Assistant device overview](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/42b33b6b-ecd9-45f6-99fc-314a0abd9bbe)
+
 ## Home Assistant での表示
 インストールと設定が成功すると、Home Assistant で統合が表示されます。デバイスはダッシュボードに表示され、自動化、通知、その他の用途に使用できます。
 

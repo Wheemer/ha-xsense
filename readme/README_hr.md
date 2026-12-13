@@ -1,27 +1,47 @@
-# ha-xsense-component_test
+# X-Sense Home Security
+
+<p align="center">
+  <img src="../assets/home-assistant-wordmark-color-on-dark.png#gh-dark-mode-only" width="640" alt="Home Assistant">
+  <img src="../assets/home-assistant-wordmark-color-on-light.png#gh-light-mode-only" width="640" alt="Home Assistant">
+</p>
+
+<p align="center">
+  <img src="../custom_components/xsense/brand/dark_logo@2x.png#gh-dark-mode-only" width="426" alt="X-Sense">
+  <img src="../custom_components/xsense/brand/logo@2x.png#gh-light-mode-only" width="426" alt="X-Sense">
+</p>
 
 [Changelog](../CHANGELOG.md) - povezane napomene o izdanju za svaku objavljenu verziju.
 
+<!-- xsense-current-setup -->
+## Postavljanje i priručnici
 
-<p align="center">
-<img src="https://github.com/user-attachments/assets/8e05446e-bc14-4a21-9f6d-8e9f9defd630" alt="Image">
-</p>
+Potreban je Home Assistant Core 2026.4.0 ili noviji. Dodajte `https://github.com/Wheemer/ha-xsense` kao prilagođeni repozitorij vrste Integration u Marketplace (HACS), preuzmite ga i ponovno pokrenite Home Assistant.
+
+**Nova instalacija:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
+
+Pri promjeni repozitorija zadržite postojeći unos X-Sense i entitete. Najprije napravite sigurnosnu kopiju; nemojte dodavati drugi unos.
+
+Za podržane detektore SBS50 postavite lokalni broker i odaberite **Veza uređaja → Koristi samo lokalni MQTT**. Drugi uređaji i kamere i dalje koriste oblak. MQTT priručnik objašnjava dostupnost i alarme po modelu.
+
+Odaberite kameru i datum, tražite na vremenskoj crti i povećajte za preciznost. Reprodukcija nastavlja sljedećim isječkom iste kamere i datuma. Priručnik opisuje praznine, ponovne pokušaje i pohranu.
+
+- [Ažuriranje i promjena repozitorija](<../UPDATING.md>) · English
+- [Lokalni MQTT](<LOCAL_MQTT.md>) · English
+- [Događaji provale](<SBS50_INTRUSION_EVENTS.md>) · English
+- [Snimke](<RECORDINGS.md>) · English
+- [Promjene entiteta](<../ENTITY_CHANGES.md>) · English
+
+- [Pokreni protupožarnu vježbu / Zaustavi protupožarnu vježbu](FIRE_DRILL.md) · English
+
+<!-- /xsense-current-setup -->
 
 ## Pregled
 Ova integracija za Home Assistant omogućuje korištenje X-Sense uređaja u pametnom domu. Temelji se na izvornom radu Thea Snela i namijenjena je instalaciji putem HACS-a.
 
 Preporučujemo stvaranje drugog X-Sense računa za Home Assistant i dijeljenje samo podržanih uređaja iz glavnog računa.
 
-## Kompatibilnost i HACS ažuriranja
-Ako još koristite staru verziju `v1.2.6.x`, ažurirajte na `v1.3.14` ili noviju prije nadogradnje Home Assistant Core na 2026.7 ili noviju. Stare verzije zahtijevale su `aiortc`, koji nije kompatibilan s Python 3.14 runtimeom u Home Assistantu. Trenutne `v1.4.x` verzije više ne zahtijevaju `aiortc`.
-
-Ova integracija instalira se kao prilagođeni HACS repozitorij. Ako se ažuriranje ne prikaže odmah, otvorite HACS, odaberite X-Sense repozitorij, pokrenite **Update information**, zatim ažurirajte ili ponovno preuzmite integraciju i ponovno pokrenite Home Assistant.
-
-
-Entity changes: [X-Sense Entity Changes](../ENTITY_CHANGES.md).
 ## Instalacija
 V HACS dodajte repozitorij po meri `https://github.com/Wheemer/ha-xsense`, prenesite integracijo, sledite navodilom HACS za ponovni zagon in jo nato nastavite z računom X-Sense za Home Assistant.
-
 
 ## Detaljno postavljanje sa snimkama zaslona
 

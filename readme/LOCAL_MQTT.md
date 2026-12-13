@@ -52,14 +52,41 @@ cameras, keep their existing cloud paths.
 
 Local-only detectors load from saved identity information even if the X-Sense
 cloud is down at Home Assistant startup. They accept retained state and go
-unavailable if Home Assistant loses its broker connection. All three supported
-models also use their verified detector Online/Offline topic for availability.
+unavailable if Home Assistant loses its broker connection. XS0B-MR, XS01-M,
+and XH02-M use their verified detector Online/Offline topic for availability;
+XC01-M and XP0A-MR use matching connectivity discovery as described below.
 Neither a connected broker nor a retained state proves the station is still
 publishing. This does not establish what works when the station has no internet.
 
 Native MQTT discovery is owned by Home Assistant's MQTT integration. The existing
 cloud entities remain intact, so enabling both can create separate devices and
 entities. Existing entity IDs, history, and automations are not migrated.
+
+## Supported Local Models
+
+This table describes this integration's existing X-Sense entities, not every
+entity that Home Assistant's MQTT integration may create from native discovery.
+All rows require an SBS50 and an exact station/child identity match. Merely
+enabling the broker does not switch a detector to local-only mode.
+
+| Model | Local state on existing entities | Local-only availability and replay |
+|---|---|---|
+| XS0B-MR | Smoke alarm and end of life | Verified Online/Offline topic plus broker connection; retained state is accepted. |
+| XS01-M | Smoke alarm and end of life | Verified Online/Offline topic plus broker connection; retained state is accepted. |
+| XH02-M | Heat alarm | Verified Online/Offline topic plus broker connection; retained state is accepted. |
+| XC01-M | CO alarm using matching SBS50 discovery | Requires matching connectivity discovery and a live online report. Retained active alarms are accepted; retained clears do not clear an alarm. |
+| XP0A-MR | Separate smoke and CO channels using matching SBS50 discovery, plus the existing combined alarm | Requires matching connectivity discovery and a live online report. Either active channel raises the combined alarm; both channels must report a live clear while online before it clears. Retained clears are ignored. |
+
+Cloud-only controls (including test, mute and volume) and cloud-only readings
+are unavailable for the detector when **Use Local MQTT only** is selected.
+This option does not provide unverified local commands. Other detectors,
+station functions and cameras retain their existing cloud behavior.
+
+After a broker disconnect or discovery route change, the discovery-backed
+models must establish availability again; an old retained online message cannot
+make them available. The station can replay retained active state before its
+discovery message without losing that active indication. A missing channel is
+unknown, not a clear.
 
 With Home Assistant's MQTT integration loaded, the existing XS0B-MR and
 XS01-M smoke and end-of-life entities also listen for live SBS50 reports on

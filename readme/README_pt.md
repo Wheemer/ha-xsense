@@ -1,28 +1,67 @@
-# ha-xsense-component_test
+# X-Sense Home Security
+
+<p align="center">
+  <img src="../assets/home-assistant-wordmark-color-on-dark.png#gh-dark-mode-only" width="640" alt="Home Assistant">
+  <img src="../assets/home-assistant-wordmark-color-on-light.png#gh-light-mode-only" width="640" alt="Home Assistant">
+</p>
+
+<p align="center">
+  <img src="../custom_components/xsense/brand/dark_logo@2x.png#gh-dark-mode-only" width="426" alt="X-Sense">
+  <img src="../custom_components/xsense/brand/logo@2x.png#gh-light-mode-only" width="426" alt="X-Sense">
+</p>
 
 [Changelog](../CHANGELOG.md) - notas de versão ligadas para cada versão publicada.
 
+<!-- xsense-current-setup -->
+## Instalação através do HACS
+1. **Abra o HACS no Home Assistant**:
+  O HACS é uma extensão importante para o Home Assistant, que permite instalar integrações personalizadas de forma fácil.
 
-<p align="center">
-<img src="https://github.com/user-attachments/assets/8e05446e-bc14-4a21-9f6d-8e9f9defd630" alt="Image">
-</p>
+  ![HACS download screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/3220c686-f53f-4766-9523-e3272a6ff104)
+
+2. **Vá até os repositórios personalizados**:
+  Navegue até as configurações no painel do HACS e adicione o repositório como uma fonte personalizada.
+
+3. **Adicione o repositório**:
+  Insira a URL do repositório: `https://github.com/Wheemer/ha-xsense`
+
+  ![HACS custom repository screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/48c23cf0-a212-4889-8d08-f995ff2fd5d7)
+
+4. **Baixe e instale a integração**:
+  Procure a integração no HACS, faça o download e instale-a. Após a instalação, a configuração pode ser feita através da interface do Home Assistant.
+
+  ![HACS repository selection screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/5bd2d567-6568-47c5-a45e-6af7228ff30e)
+
+  ![HACS installation screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/33cd7bfa-eec2-44f5-af30-4f21269f0081)
+
+____________________________________________________________
+
+## Configuração e guias
+
+Requer Home Assistant Core 2026.4.0 ou posterior. Adicione `https://github.com/Wheemer/ha-xsense` como repositório personalizado do tipo Integration no Marketplace (HACS), transfira-o e reinicie o Home Assistant.
+
+**Nova instalação:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
+
+Mantenha a entrada X-Sense e as entidades ao mudar de repositório. Faça primeiro uma cópia de segurança; não crie uma segunda entrada.
+
+Para detetores SBS50 compatíveis configure o broker local e escolha **Ligação do dispositivo → Usar apenas MQTT local**. Outros dispositivos e câmaras mantêm a nuvem. O guia MQTT explica disponibilidade e alarmes por modelo.
+
+Escolha câmara e data, procure na linha temporal e amplie para precisão. A reprodução continua no próximo clipe da mesma câmara e data. O guia explica intervalos sem vídeo, novas tentativas e armazenamento.
+
+- [Atualização e mudança de repositório](<../UPDATING.md>) · English
+- [MQTT local](<LOCAL_MQTT.md>) · English
+- [Eventos de intrusão](<SBS50_INTRUSION_EVENTS.md>) · English
+- [Gravações](<RECORDINGS.md>) · English
+- [Alterações de entidades](<../ENTITY_CHANGES.md>) · English
+
+- [Iniciar simulação de incêndio / Parar simulação de incêndio](FIRE_DRILL.md) · English
+
+<!-- /xsense-current-setup -->
 
 ## Visão Geral
 Esta integração para Home Assistant permite o uso de dispositivos X-Sense dentro de um sistema de casa inteligente. Foi criada com base no código original de [Theo Snel](https://github.com/theosnel/homeassistant-core/tree/xsense/homeassistant/components/xsense) e foi publicada com a permissão dele e em colaboração com ele.
 
 Esta integração HACS é mantida ativamente para utilizadores que desejam suporte mais amplo a dispositivos X-Sense no Home Assistant. Ela é atualizada regularmente com novas funcionalidades, maior cobertura de dispositivos e correções para problemas relatados.
-
-## Compatibilidade e atualizações do HACS
-Se ainda usa uma versão antiga `v1.2.6.x`, atualize para `v1.3.14` ou mais recente antes de atualizar o Home Assistant Core para 2026.7 ou mais recente. As versões antigas `v1.2.6.x` exigiam `aiortc`, que não é compatível com o runtime Python 3.14 do Home Assistant. As versões atuais `v1.4.x` já não exigem `aiortc`.
-
-Esta integração é instalada como um repositório HACS personalizado. Se o Home Assistant não mostrar a atualização imediatamente, abra o HACS, selecione o repositório X-Sense, use o menu de três pontos para executar **Update information**, depois atualize ou transfira novamente a integração e reinicie o Home Assistant.
-
-
-Entity changes: [X-Sense Entity Changes](../ENTITY_CHANGES.md).
-
-<p align="center">
- <img src="https://github.com/user-attachments/assets/fbe7e69b-9204-4de4-a245-e0e2bdbd7f73" alt="Image">
-</p>
 
 ## Funcionalidades
 - Integração de vários dispositivos X-Sense no Home Assistant.
@@ -53,29 +92,6 @@ Antes de instalar a integração, algumas preparações são necessárias:
 
 ____________________________________________________________
 
-## Instalação através do HACS
-1. **Abra o HACS no Home Assistant**:
-  O HACS é uma extensão importante para o Home Assistant, que permite instalar integrações personalizadas de forma fácil.
-
-  ![HACS download screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/3220c686-f53f-4766-9523-e3272a6ff104)
-
-2. **Vá até os repositórios personalizados**:
-  Navegue até as configurações no painel do HACS e adicione o repositório como uma fonte personalizada.
-
-3. **Adicione o repositório**:
-  Insira a URL do repositório: `https://github.com/Wheemer/ha-xsense`
-
-  ![HACS custom repository screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/48c23cf0-a212-4889-8d08-f995ff2fd5d7)
-
-4. **Baixe e instale a integração**:
-  Procure a integração no HACS, faça o download e instale-a. Após a instalação, a configuração pode ser feita através da interface do Home Assistant.
-
-  ![HACS repository selection screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/5bd2d567-6568-47c5-a45e-6af7228ff30e)
-
-  ![HACS installation screen](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/33cd7bfa-eec2-44f5-af30-4f21269f0081)
-
-____________________________________________________________
-
 ## Configuração
 Após a instalação, é necessária uma configuração básica para definir corretamente a integração:
 - **Nome de usuário e senha**: Use as credenciais da conta X-Sense recém-criada para estabelecer a conexão.
@@ -85,9 +101,9 @@ Após a instalação, é necessária uma configuração básica para definir cor
 - **Visão geral dos dispositivos**: Depois da configuração bem-sucedida, os dispositivos compartilhados estarão disponíveis no Home Assistant e poderão ser utilizados para automações.
 
   ![Home Assistant device overview](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/42b33b6b-ecd9-45f6-99fc-314a0abd9bbe)
+
 ## Visualização no Home Assistant
 Após uma instalação e configuração bem-sucedidas, a integração será visível no Home Assistant. Os dispositivos estarão disponíveis no painel e poderão ser usados para automações, notificações e outras aplicações.
-
 
 ![Fórum](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/2d271b78-39d9-4bbd-837d-8593cf1933bd)
 

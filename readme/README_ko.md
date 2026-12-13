@@ -1,24 +1,45 @@
-# ha-xsense-component_test
+# X-Sense Home Security
+
+<p align="center">
+  <img src="../assets/home-assistant-wordmark-color-on-dark.png#gh-dark-mode-only" width="640" alt="Home Assistant">
+  <img src="../assets/home-assistant-wordmark-color-on-light.png#gh-light-mode-only" width="640" alt="Home Assistant">
+</p>
+
+<p align="center">
+  <img src="../custom_components/xsense/brand/dark_logo@2x.png#gh-dark-mode-only" width="426" alt="X-Sense">
+  <img src="../custom_components/xsense/brand/logo@2x.png#gh-light-mode-only" width="426" alt="X-Sense">
+</p>
 
 [Changelog](../CHANGELOG.md) - 게시된 각 버전의 연결된 릴리스 노트.
 
+<!-- xsense-current-setup -->
+## 설정 및 안내
 
-<p align="center">
-<img src="https://github.com/user-attachments/assets/8e05446e-bc14-4a21-9f6d-8e9f9defd630" alt="Image">
-</p>
+Home Assistant Core 2026.4.0 이상이 필요합니다. Marketplace(HACS)에 `https://github.com/Wheemer/ha-xsense`를 Integration 유형의 사용자 지정 저장소로 추가하고 다운로드한 후 Home Assistant를 다시 시작하세요.
+
+**새 설치:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
+
+저장소를 바꿀 때 기존 X-Sense 통합 항목과 엔티티를 유지하세요. 먼저 백업하고 두 번째 항목을 만들지 마세요.
+
+지원되는 SBS50 감지기는 로컬 브로커를 설정한 후 **기기 연결 방식 → 로컬 MQTT만 사용**을 선택하세요. 다른 장치와 카메라는 계속 클라우드를 사용합니다. MQTT 안내에 모델별 가용성과 경보 규칙이 있습니다.
+
+카메라와 날짜를 선택하고 타임라인에서 탐색하며 확대하여 정밀하게 이동하세요. 같은 카메라와 날짜의 다음 클립으로 재생이 이어집니다. 안내에는 빈 구간, 재시도, 저장을 설명합니다.
+
+- [업데이트 및 저장소 변경](<../UPDATING.md>) · English
+- [로컬 MQTT](<LOCAL_MQTT.md>) · English
+- [침입 이벤트](<SBS50_INTRUSION_EVENTS.md>) · English
+- [녹화](<RECORDINGS.md>) · English
+- [엔티티 변경](<../ENTITY_CHANGES.md>) · English
+
+- [화재 훈련 시작 / 화재 훈련 중지](FIRE_DRILL.md) · English
+
+<!-- /xsense-current-setup -->
 
 ## 개요
 이 Home Assistant 통합은 X-Sense 장치를 스마트 홈 시스템에서 사용할 수 있게 해 줍니다. [Theo Snel](https://github.com/theosnel/homeassistant-core/tree/xsense/homeassistant/components/xsense)의 원래 코드를 기반으로 하며, 그의 허가와 협력 아래 배포됩니다.
 
 공식 Home Assistant 통합이 제공되기 전까지 이 HACS 통합은 새 기능 추가와 문제 수정을 위해 계속 업데이트됩니다.
 
-## 호환성 및 HACS 업데이트
-아직 오래된 `v1.2.6.x` 빌드를 사용 중이라면 Home Assistant Core를 2026.7 이상으로 올리기 전에 `v1.3.14` 이상으로 업데이트하세요. 오래된 `v1.2.6.x` 빌드는 `aiortc`가 필요했지만, 이는 Home Assistant의 Python 3.14 런타임과 호환되지 않습니다. 현재 `v1.4.x` 빌드는 더 이상 `aiortc`가 필요하지 않습니다.
-
-이 통합은 HACS 사용자 지정 저장소로 설치됩니다. Home Assistant에 업데이트가 바로 표시되지 않으면 HACS를 열고 X-Sense 저장소를 선택한 뒤 점 세 개 메뉴에서 **Update information**을 실행하고, 통합을 업데이트하거나 다시 다운로드한 다음 Home Assistant를 재시작하세요.
-
-
-Entity changes: [X-Sense Entity Changes](../ENTITY_CHANGES.md).
 ## 기능
 - 여러 X-Sense 장치를 Home Assistant에 통합합니다.
 - X-Sense 센서 데이터를 기반으로 자동화를 만들 수 있습니다.
@@ -64,7 +85,6 @@ ____________________________________________________________
 
 ## Home Assistant에서 보기
 설치와 설정이 끝나면 통합이 Home Assistant에 표시됩니다. 장치는 대시보드에서 사용할 수 있으며 자동화, 알림 및 기타 용도로 사용할 수 있습니다.
-
 
 ## 스크린샷으로 보는 자세한 설정
 

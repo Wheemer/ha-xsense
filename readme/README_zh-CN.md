@@ -1,28 +1,44 @@
-# ha-xsense-component_test
+# X-Sense Home Security
+
+<p align="center">
+  <img src="../assets/home-assistant-wordmark-color-on-dark.png#gh-dark-mode-only" width="640" alt="Home Assistant">
+  <img src="../assets/home-assistant-wordmark-color-on-light.png#gh-light-mode-only" width="640" alt="Home Assistant">
+</p>
+
+<p align="center">
+  <img src="../custom_components/xsense/brand/dark_logo@2x.png#gh-dark-mode-only" width="426" alt="X-Sense">
+  <img src="../custom_components/xsense/brand/logo@2x.png#gh-light-mode-only" width="426" alt="X-Sense">
+</p>
 
 [Changelog](../CHANGELOG.md) - 每个已发布版本的链接发行说明。
 
+<!-- xsense-current-setup -->
+## 设置与指南
 
-<p align="center">
-<img src="https://github.com/user-attachments/assets/8e05446e-bc14-4a21-9f6d-8e9f9defd630" alt="Image">
-</p>
+需要 Home Assistant Core 2026.4.0 或更新版本。在 Marketplace（HACS）中将 `https://github.com/Wheemer/ha-xsense` 添加为 Integration 类型的自定义仓库，下载后重启 Home Assistant。
+
+**全新安装:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
+
+切换仓库时保留现有 X-Sense 集成条目及其实体。请先备份；不要创建第二个集成条目。
+
+对于支持的 SBS50 探测器，先配置本地 MQTT 代理，再选择 **设备连接方式 → 仅使用本地 MQTT**。其他设备和摄像机仍使用云端。MQTT 指南说明各型号的可用性和报警规则。
+
+选择摄像机和日期，通过时间轴定位并缩放以精确查找。播放会继续到同一摄像机同一天的下一个片段。指南说明无录像间隙、重试和存储。
+
+- [更新与切换仓库](<../UPDATING.md>) · English
+- [本地 MQTT](<LOCAL_MQTT.md>) · English
+- [入侵事件](<SBS50_INTRUSION_EVENTS.md>) · English
+- [录像](<RECORDINGS.md>) · English
+- [实体变更](<../ENTITY_CHANGES.md>) · English
+
+- [开始火灾演习 / 停止火灾演习](FIRE_DRILL.md) · English
+
+<!-- /xsense-current-setup -->
 
 ## 概览
 此 Home Assistant 集成允许在智能家居系统中使用 X-Sense 设备。它基于 [Theo Snel](https://github.com/theosnel/homeassistant-core/tree/xsense/homeassistant/components/xsense) 的原始代码创建，并在他的许可和合作下发布。
 
 此 HACS 集成会持续维护，面向希望在 Home Assistant 中获得更广泛 X-Sense 设备支持的用户。它会定期更新，加入新功能、扩大设备覆盖范围，并修复用户反馈的问题。
-
-## 兼容性和 HACS 更新
-如果你仍在使用旧的 `v1.2.6.x` 版本，请先更新到 `v1.3.14` 或更新版本，再将 Home Assistant Core 升级到 2026.7 或更新版本。旧的 `v1.2.6.x` 版本需要 `aiortc`，它与 Home Assistant 的 Python 3.14 运行环境不兼容。当前的 `v1.4.x` 版本不再需要 `aiortc`。
-
-此集成作为 HACS 自定义仓库安装。如果 Home Assistant 没有立即显示更新，请打开 HACS，选择 X-Sense 仓库，在三点菜单中运行 **Update information**，然后更新或重新下载集成并重启 Home Assistant。
-
-
-Entity changes: [X-Sense Entity Changes](../ENTITY_CHANGES.md).
-
-<p align="center">
- <img src="https://github.com/user-attachments/assets/fbe7e69b-9204-4de4-a245-e0e2bdbd7f73" alt="Image">
-</p>
 
 ## 功能
 - 将各种 X-Sense 设备集成到 Home Assistant 中。
@@ -85,9 +101,9 @@ ____________________________________________________________
 - **设备概览**：成功配置后，共享的设备将在 Home Assistant 中可用，并可以用于自动化。
 
   ![Home Assistant device overview](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/42b33b6b-ecd9-45f6-99fc-314a0abd9bbe)
+
 ## Home Assistant 中的显示
 成功安装和配置后，集成将在 Home Assistant 中可见。设备将在仪表板中可见，可用于自动化、通知和其他用途。
-
 
 ![论坛](https://github.com/Elwinmage/ha-xsense-component/assets/15807572/2d271b78-39d9-4bbd-837d-8593cf1933bd)
 

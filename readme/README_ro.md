@@ -1,27 +1,47 @@
-# ha-xsense-component_test
+# X-Sense Home Security
+
+<p align="center">
+  <img src="../assets/home-assistant-wordmark-color-on-dark.png#gh-dark-mode-only" width="640" alt="Home Assistant">
+  <img src="../assets/home-assistant-wordmark-color-on-light.png#gh-light-mode-only" width="640" alt="Home Assistant">
+</p>
+
+<p align="center">
+  <img src="../custom_components/xsense/brand/dark_logo@2x.png#gh-dark-mode-only" width="426" alt="X-Sense">
+  <img src="../custom_components/xsense/brand/logo@2x.png#gh-light-mode-only" width="426" alt="X-Sense">
+</p>
 
 [Changelog](../CHANGELOG.md) - note de lansare legate pentru fiecare versiune publicată.
 
+<!-- xsense-current-setup -->
+## Configurare și ghiduri
 
-<p align="center">
-<img src="https://github.com/user-attachments/assets/8e05446e-bc14-4a21-9f6d-8e9f9defd630" alt="Image">
-</p>
+Necesită Home Assistant Core 2026.4.0 sau mai nou. Adăugați `https://github.com/Wheemer/ha-xsense` ca depozit personalizat de tip Integration în Marketplace (HACS), descărcați și reporniți Home Assistant.
+
+**Instalare nouă:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
+
+La schimbarea depozitului păstrați intrarea X-Sense și entitățile sale. Faceți întâi o copie de siguranță; nu creați o a doua intrare.
+
+Pentru detectoarele SBS50 acceptate configurați brokerul local și alegeți **Conexiunea dispozitivului → Folosește doar MQTT local**. Alte dispozitive și camere folosesc în continuare cloudul. Ghidul MQTT explică disponibilitatea și alarmele pe model.
+
+Alegeți camera și data, căutați pe cronologie și măriți pentru precizie. Redarea continuă cu următorul clip al aceleiași camere și date. Ghidul explică golurile, reîncercarea și stocarea.
+
+- [Actualizare și schimbarea depozitului](<../UPDATING.md>) · English
+- [MQTT local](<LOCAL_MQTT.md>) · English
+- [Evenimente de intruziune](<SBS50_INTRUSION_EVENTS.md>) · English
+- [Înregistrări](<RECORDINGS.md>) · English
+- [Modificări ale entităților](<../ENTITY_CHANGES.md>) · English
+
+- [Pornește exercițiul de incendiu / Oprește exercițiul de incendiu](FIRE_DRILL.md) · English
+
+<!-- /xsense-current-setup -->
 
 ## Prezentare generală
 Această integrare pentru Home Assistant expune dispozitivele X-Sense în casa inteligentă. Se bazează pe lucrarea originală a lui Theo Snel și se instalează prin HACS.
 
 Recomandăm crearea unui al doilea cont X-Sense pentru Home Assistant și partajarea din contul principal doar a dispozitivelor acceptate.
 
-## Compatibilitate și actualizări HACS
-Dacă încă folosiți o versiune veche `v1.2.6.x`, actualizați la `v1.3.14` sau mai nouă înainte de a actualiza Home Assistant Core la 2026.7 sau mai nou. Versiunile vechi necesitau `aiortc`, care nu este compatibil cu runtime-ul Python 3.14 din Home Assistant. Versiunile actuale `v1.4.x` nu mai necesită `aiortc`.
-
-Această integrare este instalată ca depozit HACS personalizat. Dacă actualizarea nu apare imediat, deschideți HACS, selectați depozitul X-Sense, rulați **Update information**, apoi actualizați sau descărcați din nou integrarea și reporniți Home Assistant.
-
-
-Entity changes: [X-Sense Entity Changes](../ENTITY_CHANGES.md).
 ## Instalare
 În HACS adăugați depozitul personalizat `https://github.com/Wheemer/ha-xsense`, descărcați integrarea, urmați instrucțiunile HACS pentru repornire, apoi configurați integrarea cu acel cont X-Sense.
-
 
 ## Configurare detaliată cu capturi de ecran
 

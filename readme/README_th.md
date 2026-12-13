@@ -1,24 +1,45 @@
-# ha-xsense-component_test
+# X-Sense Home Security
+
+<p align="center">
+  <img src="../assets/home-assistant-wordmark-color-on-dark.png#gh-dark-mode-only" width="640" alt="Home Assistant">
+  <img src="../assets/home-assistant-wordmark-color-on-light.png#gh-light-mode-only" width="640" alt="Home Assistant">
+</p>
+
+<p align="center">
+  <img src="../custom_components/xsense/brand/dark_logo@2x.png#gh-dark-mode-only" width="426" alt="X-Sense">
+  <img src="../custom_components/xsense/brand/logo@2x.png#gh-light-mode-only" width="426" alt="X-Sense">
+</p>
 
 [Changelog](../CHANGELOG.md) - บันทึกประจำรุ่นที่เชื่อมโยงสำหรับทุกเวอร์ชันที่เผยแพร่
 
+<!-- xsense-current-setup -->
+## การตั้งค่าและคู่มือ
 
-<p align="center">
-<img src="https://github.com/user-attachments/assets/8e05446e-bc14-4a21-9f6d-8e9f9defd630" alt="Image">
-</p>
+ต้องใช้ Home Assistant Core 2026.4.0 หรือใหม่กว่า เพิ่ม `https://github.com/Wheemer/ha-xsense` เป็นคลังแบบกำหนดเองชนิด Integration ใน Marketplace (HACS) ดาวน์โหลดแล้วเริ่ม Home Assistant ใหม่
+
+**ติดตั้งใหม่:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
+
+เมื่อเปลี่ยนคลังให้เก็บรายการ X-Sense เดิมและเอนทิตีไว้ สำรองข้อมูลก่อนและอย่าสร้างรายการซ้ำ
+
+สำหรับเครื่องตรวจจับ SBS50 ที่รองรับ ให้ตั้งค่าโบรกเกอร์ภายในแล้วเลือก **การเชื่อมต่ออุปกรณ์ → ใช้เฉพาะ MQTT ในเครือข่ายท้องถิ่น** อุปกรณ์อื่นและกล้องยังใช้คลาวด์ คู่มือ MQTT อธิบายความพร้อมใช้งานและการเตือนแยกตามรุ่น
+
+เลือกกล้องและวันที่ ค้นหาบนไทม์ไลน์และซูมเพื่อความแม่นยำ การเล่นจะต่อไปยังคลิปถัดไปของกล้องและวันเดียวกัน คู่มืออธิบายช่วงว่าง การลองใหม่ และพื้นที่จัดเก็บ
+
+- [อัปเดตและเปลี่ยนคลัง](<../UPDATING.md>) · English
+- [MQTT ภายใน](<LOCAL_MQTT.md>) · English
+- [เหตุการณ์บุกรุก](<SBS50_INTRUSION_EVENTS.md>) · English
+- [วิดีโอบันทึก](<RECORDINGS.md>) · English
+- [การเปลี่ยนแปลงเอนทิตี](<../ENTITY_CHANGES.md>) · English
+
+- [เริ่มการซ้อมอัคคีภัย / หยุดการซ้อมอัคคีภัย](FIRE_DRILL.md) · English
+
+<!-- /xsense-current-setup -->
 
 ## ภาพรวม
 อินทิเกรชันนี้ช่วยให้ใช้อุปกรณ์ X-Sense กับ Home Assistant ได้ในระบบสมาร์ตโฮม พัฒนาจากโค้ดเดิมของ [Theo Snel](https://github.com/theosnel/homeassistant-core/tree/xsense/homeassistant/components/xsense) และเผยแพร่โดยได้รับอนุญาตและความร่วมมือจากเขา
 
 ก่อนที่อินทิเกรชันอย่างเป็นทางการของ Home Assistant จะพร้อมใช้งาน อินทิเกรชัน HACS นี้จะได้รับการอัปเดตเพื่อเพิ่มความสามารถและแก้ไขปัญหาอย่างต่อเนื่อง
 
-## ความเข้ากันได้และการอัปเดต HACS
-หากคุณยังใช้บิลด์เก่า `v1.2.6.x` ให้อัปเดตเป็น `v1.3.14` หรือใหม่กว่าก่อนอัปเกรด Home Assistant Core เป็น 2026.7 หรือใหม่กว่า บิลด์เก่าต้องใช้ `aiortc` ซึ่งไม่เข้ากันกับ Python 3.14 runtime ของ Home Assistant บิลด์ `v1.4.x` ปัจจุบันไม่ต้องใช้ `aiortc` แล้ว
-
-อินทิเกรชันนี้ติดตั้งเป็น HACS custom repository หากยังไม่เห็นอัปเดตทันที ให้เปิด HACS เลือก repository X-Sense เรียกใช้ **Update information** จากนั้นอัปเดตหรือดาวน์โหลดอินทิเกรชันใหม่และรีสตาร์ต Home Assistant
-
-
-Entity changes: [X-Sense Entity Changes](../ENTITY_CHANGES.md).
 ## คุณสมบัติ
 - รวมอุปกรณ์ X-Sense หลายประเภทเข้ากับ Home Assistant
 - รองรับการทำงานอัตโนมัติจากข้อมูลเซนเซอร์ X-Sense
@@ -64,7 +85,6 @@ ____________________________________________________________
 
 ## มุมมองใน Home Assistant
 เมื่อติดตั้งและตั้งค่าสำเร็จ integration จะปรากฏใน Home Assistant อุปกรณ์จะอยู่บน dashboard และใช้กับ automation, notification และงานอื่นได้
-
 
 ## การตั้งค่าโดยละเอียดพร้อมภาพหน้าจอ
 

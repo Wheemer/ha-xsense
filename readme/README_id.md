@@ -1,24 +1,45 @@
-# ha-xsense-component_test
+# X-Sense Home Security
+
+<p align="center">
+  <img src="../assets/home-assistant-wordmark-color-on-dark.png#gh-dark-mode-only" width="640" alt="Home Assistant">
+  <img src="../assets/home-assistant-wordmark-color-on-light.png#gh-light-mode-only" width="640" alt="Home Assistant">
+</p>
+
+<p align="center">
+  <img src="../custom_components/xsense/brand/dark_logo@2x.png#gh-dark-mode-only" width="426" alt="X-Sense">
+  <img src="../custom_components/xsense/brand/logo@2x.png#gh-light-mode-only" width="426" alt="X-Sense">
+</p>
 
 [Changelog](../CHANGELOG.md) - catatan rilis tertaut untuk setiap versi yang diterbitkan.
 
+<!-- xsense-current-setup -->
+## Penyiapan dan panduan
 
-<p align="center">
-<img src="https://github.com/user-attachments/assets/8e05446e-bc14-4a21-9f6d-8e9f9defd630" alt="Image">
-</p>
+Memerlukan Home Assistant Core 2026.4.0 atau lebih baru. Tambahkan `https://github.com/Wheemer/ha-xsense` sebagai repositori khusus jenis Integration di Marketplace (HACS), unduh, lalu mulai ulang Home Assistant.
+
+**Instalasi baru:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
+
+Pertahankan entri integrasi X-Sense dan entitasnya saat mengganti repositori. Buat cadangan terlebih dahulu; jangan buat entri kedua.
+
+Untuk detektor SBS50 yang didukung, atur broker lokal lalu pilih **Koneksi perangkat → Gunakan hanya MQTT lokal**. Perangkat lain dan kamera tetap memakai cloud. Panduan MQTT menjelaskan ketersediaan dan alarm per model.
+
+Pilih kamera dan tanggal, cari di linimasa dan perbesar agar tepat. Pemutaran berlanjut ke klip berikutnya dari kamera dan tanggal yang sama. Panduan menjelaskan celah, coba lagi, dan penyimpanan.
+
+- [Pembaruan dan penggantian repositori](<../UPDATING.md>) · English
+- [MQTT lokal](<LOCAL_MQTT.md>) · English
+- [Peristiwa penyusupan](<SBS50_INTRUSION_EVENTS.md>) · English
+- [Rekaman](<RECORDINGS.md>) · English
+- [Perubahan entitas](<../ENTITY_CHANGES.md>) · English
+
+- [Mulai latihan kebakaran / Hentikan latihan kebakaran](FIRE_DRILL.md) · English
+
+<!-- /xsense-current-setup -->
 
 ## Ringkasan
 Integrasi Home Assistant ini memungkinkan perangkat X-Sense digunakan di sistem rumah pintar. Integrasi ini dibuat berdasarkan kode asli dari [Theo Snel](https://github.com/theosnel/homeassistant-core/tree/xsense/homeassistant/components/xsense) dan diterbitkan dengan izin serta kerja samanya.
 
 Sampai integrasi resmi Home Assistant tersedia, integrasi HACS ini akan terus diperbarui untuk menambah fitur dan memperbaiki masalah.
 
-## Kompatibilitas dan pembaruan HACS
-Jika masih menggunakan build lama `v1.2.6.x`, perbarui ke `v1.3.14` atau yang lebih baru sebelum memperbarui Home Assistant Core ke 2026.7 atau yang lebih baru. Build lama memerlukan `aiortc`, yang tidak kompatibel dengan runtime Python 3.14 Home Assistant. Build `v1.4.x` saat ini tidak lagi memerlukan `aiortc`.
-
-Integrasi ini dipasang sebagai repositori kustom HACS. Jika pembaruan tidak langsung muncul, buka HACS, pilih repositori X-Sense, jalankan **Update information**, lalu perbarui atau unduh ulang integrasi dan mulai ulang Home Assistant.
-
-
-Entity changes: [X-Sense Entity Changes](../ENTITY_CHANGES.md).
 ## Fitur
 - Mengintegrasikan berbagai perangkat X-Sense ke Home Assistant.
 - Mendukung otomatisasi berdasarkan data sensor X-Sense.
@@ -64,7 +85,6 @@ Setelah pemasangan, konfigurasi dasar diperlukan agar integrasi dapat digunakan:
 
 ## Tampilan di Home Assistant
 Setelah instalasi dan konfigurasi berhasil, integrasi akan terlihat di Home Assistant. Perangkat tersedia di dashboard dan dapat digunakan untuk otomasi, notifikasi, dan kebutuhan lain.
-
 
 ## Penyiapan rinci dengan tangkapan layar
 

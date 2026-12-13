@@ -1,29 +1,53 @@
+# X-Sense Home Security
+
 <p align="center">
-<img src="https://github.com/user-attachments/assets/8e05446e-bc14-4a21-9f6d-8e9f9defd630" alt="Image">
+  <img src="../assets/home-assistant-wordmark-color-on-dark.png#gh-dark-mode-only" width="640" alt="Home Assistant">
+  <img src="../assets/home-assistant-wordmark-color-on-light.png#gh-light-mode-only" width="640" alt="Home Assistant">
 </p>
 
-<div dir="rtl">
-
-# ha-xsense-component_test
+<p align="center">
+  <img src="../custom_components/xsense/brand/dark_logo@2x.png#gh-dark-mode-only" width="426" alt="X-Sense">
+  <img src="../custom_components/xsense/brand/logo@2x.png#gh-light-mode-only" width="426" alt="X-Sense">
+</p>
 
 [Changelog](../CHANGELOG.md) - הערות גרסה מקושרות לכל גרסה שפורסמה.
 
+<div dir="rtl">
+
+<!-- xsense-current-setup -->
+## הגדרה ומדריכים
+
+נדרש Home Assistant Core 2026.4.0 ומעלה. הוסיפו את <span dir="ltr">`https://github.com/Wheemer/ha-xsense`</span> כמאגר מותאם מסוג Integration ב-Marketplace (HACS), הורידו והפעילו מחדש את Home Assistant.
+
+<div dir="ltr">
+
+**התקנה חדשה:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
+
+</div>
+
+שמרו על רשומת X-Sense הקיימת ועל הישויות שלה בעת החלפת מאגר. צרו גיבוי תחילה; אל תיצרו רשומה שנייה.
+
+לגלאי SBS50 נתמכים הגדירו מתווך מקומי ובחרו **חיבור המכשיר → שימוש ב־MQTT מקומי בלבד**. מכשירים אחרים ומצלמות ממשיכים להשתמש בענן. מדריך MQTT מסביר זמינות ואזעקות לפי דגם.
+
+בחרו מצלמה ותאריך, חפשו בציר הזמן והגדילו לדיוק. הניגון ממשיך לקטע הבא של אותה מצלמה ואותו תאריך. המדריך מסביר פערים, ניסיון חוזר ואחסון.
+
+- [עדכון והחלפת מאגר](<../UPDATING.md>) · English
+- [MQTT מקומי](<LOCAL_MQTT.md>) · English
+- [אירועי פריצה](<SBS50_INTRUSION_EVENTS.md>) · English
+- [הקלטות](<RECORDINGS.md>) · English
+- [שינויים בישויות](<../ENTITY_CHANGES.md>) · English
+
+- [התחלת תרגיל אש / עצירת תרגיל אש](FIRE_DRILL.md) · English
+
+<!-- /xsense-current-setup -->
 
 ## סקירה כללית
 האינטגרציה הזו של Home Assistant מאפשרת להשתמש במכשירי X-Sense בבית החכם. היא מבוססת על העבודה המקורית של Theo Snel ומותקנת דרך HACS.
 
 מומלץ ליצור חשבון X-Sense נפרד עבור Home Assistant ולשתף אליו מהחשבון הראשי רק את המכשירים הנתמכים.
 
-## תאימות ועדכוני HACS
-אם אתה עדיין משתמש בגרסת `v1.2.6.x` ישנה, עדכן ל-`v1.3.14` או חדשה יותר לפני שדרוג Home Assistant Core ל-2026.7 או חדש יותר. הגרסאות הישנות דרשו `aiortc`, שאינו תואם לסביבת Python 3.14 של Home Assistant. גרסאות `v1.4.x` הנוכחיות כבר אינן דורשות `aiortc`.
-
-האינטגרציה מותקנת כמאגר HACS מותאם אישית. אם העדכון לא מופיע מיד, פתח את HACS, בחר את מאגר X-Sense, הפעל **Update information**, ואז עדכן או הורד מחדש את האינטגרציה והפעל מחדש את Home Assistant.
-
-
-Entity changes: [X-Sense Entity Changes](../ENTITY_CHANGES.md).
 ## התקנה
-ב-HACS הוסיפו מאגר מותאם אישית `https://github.com/Wheemer/ha-xsense`, הורידו את האינטגרציה, פעלו לפי הוראות ההפעלה מחדש של HACS והגדירו אותה עם חשבון X-Sense הייעודי ל-Home Assistant.
-
+ב-HACS הוסיפו מאגר מותאם אישית <span dir="ltr">`https://github.com/Wheemer/ha-xsense`</span>, הורידו את האינטגרציה, פעלו לפי הוראות ההפעלה מחדש של HACS והגדירו אותה עם חשבון X-Sense הייעודי ל-Home Assistant.
 
 ## הגדרה מפורטת עם צילומי מסך
 
@@ -60,6 +84,8 @@ Entity changes: [X-Sense Entity Changes](../ENTITY_CHANGES.md).
 ניהול מכשירים, שיתוף, הסרה, קושחה, חשבונות ותשלומים נשארים באפליקציית X-Sense. לדיונים השתמשו ב-Discord או בפורום Home Assistant.
 
 ## דוגמאות אוטומציה
+<div dir="ltr">
+
 ```yaml
 automation:
   - alias: "התראת טמפרטורה X-Sense"
@@ -72,6 +98,10 @@ automation:
       data:
         message: "הטמפרטורה עלתה מעל 30 מעלות!"
 ```
+
+</div>
+
+<div dir="ltr">
 
 ```yaml
 automation:
@@ -86,11 +116,12 @@ automation:
         message: "זוהתה נזילת מים!"
 ```
 
+</div>
+
 ## תמיכה
 [Discord](https://discord.gg/5phHHgGb3V)
 
 [Home Assistant Forum](https://community.home-assistant.io/t/x-sense-security-is-it-possible-to-create-an-integration/534119/110)
-
 
 ## פרטים נוספים
 
@@ -125,8 +156,6 @@ automation:
 ### דיווח על בעיה
 
 בעת דיווח על תקלה, יש לציין את דגם המכשיר, גרסת האינטגרציה, האם הערך הנכון מופיע באפליקציית X-Sense, ולצרף אבחון של האינטגרציה מ-Home Assistant. כדאי גם לתאר בקצרה אם המצב אינו משתנה כלל או משתנה רק לאחר טעינה מחדש של האינטגרציה.
-
-</div>
 
 ## מדריך מלא נוסף
 
@@ -194,7 +223,7 @@ automation:
 ____________________________________________________________
 
 ## תצוגת מצלמה חיה והתראות AI
-הדרך הפשוטה ביותר היא לייבא את ה-blueprint המצורף בעזרת הכפתור למטה, לבחור `Motion` או `AI Detection` זמין, ולשנות את פעולת ההתראה לפי הצורך.
+הדרך הפשוטה ביותר היא לייבא את ה-blueprint המצורף בעזרת הכפתור למטה, לבחור <span dir="ltr">`Motion`</span> או <span dir="ltr">`AI Detection`</span> זמין, ולשנות את פעולת ההתראה לפי הצורך.
 
 כאשר אירוע Motion כולל מטא נתונים של הפעלה של X-Sense, האינטגרציה מכינה כתובת URL להשמעה פרטית של Home Assistant לפני שליחת הודעה שפותחת את הקליפ התואם ב-X-Sense Recordings. כבה קישורי הקלטה בתוכנית לקבלת התראה על תנועה פשוטה ללא וידאו. שרטוטי מצלמת X-Sense מיובאים ישנים מתעדכנים אוטומטית.
 
@@ -206,9 +235,11 @@ ____________________________________________________________
 
 [![ייבוא blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fcamera_ai_notification.yaml)
 
-תנועת המצלמה זמינה גם כחיישן בינארי זוהה/פנוי וגם כאירוע Motion חד-פעמי לכל זיהוי חדש. AI Detection הוא אירוע חד-פעמי. ב־`event.received` חובה להגדיר `options.event_type`: ‏`motion` לתנועה או סוג AI נתמך כגון `person`. ה־blueprint משתמש ב־`xsense_camera_event` ומסנן לפי הישות שנבחרה.
+תנועת המצלמה זמינה גם כחיישן בינארי זוהה/פנוי וגם כאירוע Motion חד-פעמי לכל זיהוי חדש. AI Detection הוא אירוע חד-פעמי. ב־<span dir="ltr">`event.received`</span> חובה להגדיר <span dir="ltr">`options.event_type`</span>: ‏<span dir="ltr">`motion`</span> לתנועה או סוג AI נתמך כגון <span dir="ltr">`person`</span>. ה־blueprint משתמש ב־<span dir="ltr">`xsense_camera_event`</span> ומסנן לפי הישות שנבחרה.
 
 דוגמת אוטומציה:
+
+<div dir="ltr">
 
 ```yaml
 alias: "Notify when X-Sense detects a person"
@@ -225,10 +256,12 @@ actions:
       message: "X-Sense camera detected a person."
 ```
 
+</div>
+
 ____________________________________________________________
 
 ## אוטומציות קוד של לוח מקשים SKP0A
-לוח המקשים SKP0A אינו מפרסם כל לחיצת מקש בודדת. הוא מפרסם אירוע מקלדת לאחר שליחת קוד חוקי שנוצר על ידי אפליקציה X-Sense עם Home, Away או Disarmed. האינטגרציה חושפת את אירוע הקוד שנשלח כ-`xsense_keypad_code`.
+לוח המקשים SKP0A אינו מפרסם כל לחיצת מקש בודדת. הוא מפרסם אירוע מקלדת לאחר שליחת קוד חוקי שנוצר על ידי אפליקציה X-Sense עם Home, Away או Disarmed. האינטגרציה חושפת את אירוע הקוד שנשלח כ-<span dir="ltr">`xsense_keypad_code`</span>.
 
 השתמש בתוכנית הכלול של קוד יחיד כדי להפעיל פעולות Home Assistant עבור קוד אחד נבחר. ניתן לדרוש באופן אופציונלי את לחצן המצב Home, Away או Disarmed המשמש לשליחת הקוד, ולחלופין להגביל את האוטומציה למספר סידורי אחד של לוח המקשים.
 
@@ -241,3 +274,5 @@ ____________________________________________________________
 לחצני מצב לוח המקשים פועלים כלחצני הגשה. אם המצב שנבחר כבר פעיל, ייתכן ש-X-Sense לא יפרסם אירוע חדש, אז בחר באחד מכפתורי המצב הלא פעיל כרגע בעת שליחת קוד.
 
 ____________________________________________________________
+
+</div>

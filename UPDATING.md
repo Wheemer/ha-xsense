@@ -5,7 +5,37 @@
 This fork requires Home Assistant Core 2026.4.0 or newer. Upgrade Home Assistant
 before installing this fork on an older Core version.
 
-## Home Assistant 2026.7 and Older Builds
+## Switching from Jarnsen's Repository
+
+The maintained repository is **[Wheemer/ha-xsense](https://github.com/Wheemer/ha-xsense)**.
+The integration domain remains `xsense`. Changing the download source does not
+require deleting the integration or creating another entry.
+
+1. Make a Home Assistant backup before changing the installation.
+2. In Marketplace (HACS), remove the old
+   `Jarnsen/ha-xsense-component_test` repository installation. This removes the
+   downloaded integration files, not the configured Home Assistant entry.
+   **Do not delete X-Sense under Settings > Devices & services.**
+3. Add `https://github.com/Wheemer/ha-xsense` as a custom repository of type
+   **Integration**, then download the current release. Install the new files
+   before restarting Home Assistant; do not keep two repositories managing
+   `custom_components/xsense`.
+4. Restart Home Assistant once the new download completes. Check that the
+   existing integration entry loads, and check your devices and automations.
+   The version in its diagnostics should match the downloaded release.
+5. If installation fails, restore the backup or reinstall the old release.
+   Do not delete the integration entry as a troubleshooting step.
+
+Home Assistant keeps the configured entry and entity registry separately from
+the downloaded files. Existing entities with the same unique IDs keep their
+entity IDs and history; this does not restore entities removed or renamed by
+the user. Review [Entity changes](ENTITY_CHANGES.md) for release-specific changes.
+
+See the [repository-management documentation](https://hacs.dev/docs/use/repositories/dashboard/)
+for the download manager's removal and custom repository controls. Menu wording
+may differ between HACS and Marketplace versions.
+
+## Historical aiortc Builds
 
 If you are still using an old `v1.2.6.x` build, update to `v1.3.14` or newer before upgrading Home Assistant Core to 2026.7 or newer.
 
@@ -41,3 +71,9 @@ pre-release you must enable the repository's pre-release **switch entity**:
 ## Entity Changes
 
 Entity changes that can affect dashboards or automations are tracked in [X-Sense Entity Changes](ENTITY_CHANGES.md).
+
+## Feature Guides
+
+- [SBS50 local MQTT and per-detector transport](readme/LOCAL_MQTT.md)
+- [Camera recordings and playback](readme/RECORDINGS.md)
+- [SBS50 intrusion events](readme/SBS50_INTRUSION_EVENTS.md)
