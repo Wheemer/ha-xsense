@@ -25,6 +25,6 @@
     "paho-mqtt>=2.1.0"
   ],
   "ssdp": [],
-  "version": "1.7.1-1",
+  "version": "1.7.1-2",
   "zeroconf": []
 }
