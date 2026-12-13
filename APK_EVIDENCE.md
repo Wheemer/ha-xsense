@@ -281,6 +281,13 @@ being presented as official APK controls.
 - `p135k3/C3710e` waits for reported drill notices before showing physical
   start/stop success. Our actions submit the verified commands without
   synthesizing a sounding state or claiming HTTP acceptance proves it rang.
+- Rechecked in build 7657: `ams/thing/h0.isAlarmDrill` identifies
+  `2nd_firedrillup/update`; `ams/thing/a0.parseAlarmDrill` decodes
+  `state.reported` into `AlarmDrillBean`. `C3710e` matches `stationSN` and
+  reads `drill=1/0`. Alarm Drill Active uses that runtime report, never
+  `BaseStationBean.isFireDrill` capability metadata. It starts unknown on
+  a new station record/reload and keeps the existing entity key. Existing
+  station shadow wildcard subscriptions already include this report topic.
 
 The added parameterized actions are scoped to SBS50-connected XS01-M devices.
 Other model actions and the existing 30-second button remain unchanged. This
