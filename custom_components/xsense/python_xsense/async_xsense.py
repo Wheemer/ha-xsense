@@ -2907,16 +2907,14 @@ class AsyncXSense(XSenseBase):
         if type(active) is not bool:
             raise XSenseError("Drill active must be a boolean")
         if active:
-            if bool_state(station.data.get("isFireDrill")) is not True:
-                raise XSenseError("The SBS50 has not reported fire-drill support")
+            # XS01-M settings call checkSupportDrillStation directly, not the
+            # separate checkSupportDrill wrapper that requires isFireDrill.
             if not _sbs50_drill_firmware_supported(station):
                 # APK C3669h checks fresh station info before rejecting cached
                 # firmware that is missing or older than the drill threshold.
                 await self.get_station_state(station)
             if getattr(entity, "local_mqtt_only", False):
                 raise XSenseError("Fire drill is unavailable in Local MQTT only mode")
-            if bool_state(station.data.get("isFireDrill")) is not True:
-                raise XSenseError("The SBS50 has not reported fire-drill support")
             if not _sbs50_drill_firmware_supported(station):
                 raise XSenseError("Fire drill requires SBS50 firmware 1.4.7 or newer")
         # Both the start page and its standalone stop action construct this bean.
