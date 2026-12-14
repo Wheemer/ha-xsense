@@ -172,6 +172,8 @@ def test_complete_png_brand_set_has_matching_double_resolution():
             dimensions.append(struct.unpack(">II", data[16:24]))
             assert data[25] == 6, name  # RGBA PNG, not a flattened background.
         assert dimensions[1] == tuple(value * 2 for value in dimensions[0]), name
+        if name in ("icon", "dark_icon"):
+            assert dimensions == [(256, 256), (512, 512)], name
 
 
 def test_chinese_alias_stays_a_short_redirect():
