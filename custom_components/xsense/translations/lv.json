@@ -62,11 +62,13 @@
           "recording_cache_mode": "Tikai atskaņošana pēc pieprasījuma pārsūta HLS multividi caur Home Assistant, nesaglabājot pilnus klipus. Saglabāšanas režīms glabā vietējās kopijas atbilstoši zemāk norādītajiem ierobežojumiem."
         },
         "menu_options": {
+          "backup": "Rezerves kopija",
           "recordings": "Ieraksti",
           "local_mqtt": "Lokālais MQTT (SBS50)",
           "local_mqtt_device": "Ierīces savienojums"
         }
       },
+      "backup": {"title":"X-Sense: Rezerves kopija","description":"[Rezerves kopija](/xsense-backup): Eksportēt un importēt iestatījumus.","data":{"backup_panel_enabled":"Rādīt rezerves kopiju paneli"}},
       "confirm_recording_media_storage_path": {
         "description": "Ierakstu kešatmiņas mape tiks mainīta no `{old_path}` uz `{new_path}`. Esošie kešatmiņā saglabātie videoklipi un sīktēli netiek automātiski pārvietoti. Ja vēlaties, lai vecie kešatmiņā saglabātie ieraksti būtu pieejami, vispirms pārvietojiet esošās mapes `hls`, `videos` un `thumbs`."
       },

@@ -62,11 +62,13 @@
           "recording_cache_mode": "يمرر وضع التشغيل فقط وسائط HLS عبر Home Assistant عند الطلب دون الاحتفاظ بالمقاطع كاملة. يحتفظ وضع الاحتفاظ بنسخ محلية وفق الحدود أدناه."
         },
         "menu_options": {
+          "backup": "نسخة احتياطية",
           "recordings": "التسجيلات",
           "local_mqtt": "MQTT المحلي (SBS50)",
           "local_mqtt_device": "اتصال الجهاز"
         }
       },
+      "backup": {"title":"X-Sense: نسخة احتياطية","description":"[نسخة احتياطية](/xsense-backup): تصدير الإعدادات واستيرادها.","data":{"backup_panel_enabled":"إظهار لوحة النسخ الاحتياطي"}},
       "confirm_recording_media_storage_path": {
         "description": "سيتم تغيير مجلد ذاكرة التخزين المؤقت للتسجيل من `{old_path}` إلى `{new_path}`. لا يتم نقل مقاطع الفيديو والصور المصغرة الموجودة المخزنة مؤقتًا تلقائيًا. انقل مجلدات `hls`, `videos` و`thumbs` الموجودين أولاً إذا كنت تريد أن تظل التسجيلات القديمة المخزنة مؤقتًا متاحة."
       },

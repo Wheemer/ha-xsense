@@ -1,0 +1,271 @@
+"""Conservative migration planning and reference preservation."""
+
+import os
+import subprocess
+import sys
+from copy import deepcopy
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import AsyncMock, Mock
+
+import pytest
+
+from custom_components.xsense.migration import (
+    MigrationError,
+    build_plan,
+    remap_references,
+    settings,
+)
+
+
+def pair():
+    source = {
+        "format": "xsense-migration", "version": 1, "instance": "home", "account": "account",
+        "settings": {"recording_media_sync_hours": 48, "password": "never-export"},
+        "devices": [{"id": "old-device", "identifiers": [["xsense", "serial"]],
+                     "name_by_user": "Hall", "area_id": "hall", "labels": [], "disabled_by": None}],
+        "entities": [{"id": "old-registry", "unique_id": "serial_smoke", "entity_id": "binary_sensor.hall_smoke",
+                      "device_id": "old-device", "name": "My Smoke", "labels": [], "aliases": [],
+                      "categories": {}, "options": {"sensor": {"display_precision": 1}}}],
+    }
+    current = deepcopy(source)
+    current["devices"][0]["id"] = "new-device"
+    current["entities"][0].update(id="new-registry", device_id="new-device", entity_id="binary_sensor.smoke")
+    return source, current
+
+
+def test_restores_entity_name_and_nested_automation_references():
+    source, current = pair()
+    plan = build_plan(source, current, {"binary_sensor.smoke"})
+    assert plan["operations"][1]["apply"]["new_entity_id"] == "binary_sensor.hall_smoke"
+    assert plan["operations"][1]["apply"]["name"] == "My Smoke"
+    automation = {"triggers": [{"device_id": "old-device", "entity_id": "old-registry"}],
+                  "actions": [{"target": {"entity_id": ["binary_sensor.hall_smoke"]}}],
+                  "use_blueprint": {"input": {"detector": "old-device"}}}
+    restored = remap_references(automation, plan["replacements"])
+    assert restored["triggers"] == [{"device_id": "new-device", "entity_id": "new-registry"}]
+    assert restored["actions"] == automation["actions"]
+    assert restored["use_blueprint"]["input"]["detector"] == "new-device"
+    assert automation["triggers"][0]["device_id"] == "old-device"
+    assert "password" not in plan["settings"]
+
+
+@pytest.mark.parametrize("field", ["account", "instance", "version", "format"])
+def test_wrong_source_rejected(field):
+    source, current = pair()
+    source[field] = "wrong"
+    with pytest.raises(MigrationError):
+        build_plan(source, current, set())
+
+
+@pytest.mark.parametrize("kind", ["entities", "devices"])
+def test_missing_and_ambiguous_identity_rejected(kind):
+    source, current = pair()
+    current[kind] = []
+    with pytest.raises(MigrationError):
+        build_plan(source, current, set())
+    source, current = pair()
+    current[kind].append(deepcopy(current[kind][0]))
+    with pytest.raises(MigrationError):
+        build_plan(source, current, set())
+
+
+def test_id_collision_rejected_without_changing_input():
+    source, current = pair()
+    before = deepcopy(current)
+    with pytest.raises(MigrationError, match="occupied"):
+        build_plan(source, current, {"binary_sensor.hall_smoke"})
+    assert before == current
+
+
+def test_import_is_repeatable():
+    source, current = pair()
+    current["entities"][0]["entity_id"] = source["entities"][0]["entity_id"]
+    build_plan(source, current, {source["entities"][0]["entity_id"]})
+
+
+def test_embedded_device_ids_are_not_blindly_replaced():
+    with pytest.raises(MigrationError, match="embedded"):
+        remap_references("{{ device_attr('old-device', 'name') }}", {"old-device": "new-device"})
+
+
+def test_settings_never_include_authentication_data():
+    assert settings({"password": "secret", "token": "secret", "email": "private",
+                     "recording_cache_mode": "temporary"}) == {"recording_cache_mode": "temporary"}
+
+
+def test_wrong_parent_and_system_visibility_are_rejected():
+    source, current = pair()
+    current["entities"][0]["device_id"] = "unrelated"
+    with pytest.raises(MigrationError, match="different device"):
+        build_plan(source, current, set())
+
+
+@pytest.mark.asyncio
+async def test_backup_toggle_never_removes_or_replaces_recordings_panel(monkeypatch):
+    from custom_components.xsense import migration_http as module
+
+    recordings = object()
+    panels = {"xsense-recordings": recordings, "xsense-force-arm": object()}
+    options = {}
+    hass = SimpleNamespace(data={}, config_entries=SimpleNamespace(
+        async_entries=lambda domain: [SimpleNamespace(options=options)],
+    ))
+    removed = []
+
+    async def register(**kwargs):
+        panels[kwargs["frontend_url_path"]] = kwargs
+
+    def remove(hass, route):
+        removed.append(route)
+        del panels[route]
+
+    monkeypatch.setattr(module.panel_custom, "async_register_panel", register)
+    monkeypatch.setattr(module.frontend, "async_remove_panel", remove)
+    await module.async_refresh_backup_panel(hass)
+    assert panels["xsense-backup"]["sidebar_title"] is None
+    options["backup_panel_enabled"] = True
+    await module.async_refresh_backup_panel(hass)
+    assert panels["xsense-backup"]["sidebar_title"] == "X-Sense Backup"
+    options["backup_panel_enabled"] = False
+    await module.async_refresh_backup_panel(hass)
+    assert panels["xsense-backup"]["sidebar_title"] is None
+    assert panels["xsense-recordings"] is recordings
+    assert "xsense-force-arm" in panels
+    assert removed == ["xsense-backup", "xsense-backup"]
+
+
+@pytest.mark.asyncio
+async def test_backup_only_change_does_not_reload_or_interrupt_playback(monkeypatch):
+    import custom_components.xsense as integration
+    from custom_components.xsense import migration_http
+
+    refreshed = []
+    async def refresh(hass):
+        refreshed.append(True)
+    monkeypatch.setattr(migration_http, "async_refresh_backup_panel", refresh)
+    previous = {"recording_media_sync_hours": 48, "local_mqtt_stations": ["station"]}
+    entry = SimpleNamespace(entry_id="entry", options={**previous, "backup_panel_enabled": True})
+    reload = Mock()
+    hass = SimpleNamespace(data={"xsense_backup": {"runtime_options": {"entry": previous}}},
+                           config_entries=SimpleNamespace(async_schedule_reload=reload))
+    await integration._async_options_updated(hass, entry)
+    reload.assert_not_called()
+    assert refreshed == [True]
+    entry.options["recording_media_sync_hours"] = 24
+    await integration._async_options_updated(hass, entry)
+    reload.assert_called_once_with("entry")
+
+
+@pytest.mark.asyncio
+async def test_backup_option_preserves_recordings_and_local_transport():
+    from custom_components.xsense.config_flow import XSenseOptionsFlow
+
+    values = {"recording_media_storage_path": "/media/clips", "local_mqtt_stations": ["station"]}
+    flow = XSenseOptionsFlow(SimpleNamespace(entry_id="entry", options=values))
+    flow.hass = SimpleNamespace(data={"xsense": {"entry": SimpleNamespace(data={"stations": {}, "devices": {}})}})
+    menu = await flow.async_step_init()
+    assert menu["menu_options"] == ["backup"]
+    form = await flow.async_step_backup()
+    assert form["data_schema"]({}) == {"backup_panel_enabled": False}
+    result = await flow.async_step_backup({"backup_panel_enabled": True})
+    assert result["data"] == {**values, "backup_panel_enabled": True}
+
+
+def test_system_managed_visibility_is_not_overridden():
+    source, current = pair()
+    current["entities"][0]["disabled_by"] = "integration"
+    with pytest.raises(MigrationError, match="System-managed"):
+        build_plan(source, current, set())
+
+
+def test_restore_removes_newer_category_assignments_and_option_domains():
+    source, current = pair()
+    source["entities"][0]["categories"] = {"automation": "original"}
+    current["entities"][0]["categories"] = {"automation": "changed", "script": "new"}
+    current["entities"][0]["options"]["conversation"] = {"should_expose": True}
+    plan = build_plan(source, current, set())
+    entity = plan["operations"][1]
+    assert entity["apply"]["categories"] == {"automation": "original", "script": None}
+    assert entity["undo"]["categories"] == {"automation": "changed", "script": "new"}
+    removed = next(operation for operation in plan["operations"]
+                   if operation["apply"].get("options_domain") == "conversation")
+    assert removed["apply"]["options"] is None
+    assert removed["undo"]["options"] == {"should_expose": True}
+
+
+def test_rollback_removes_category_added_by_import():
+    source, current = pair()
+    source["entities"][0]["categories"] = {"automation": "old"}
+    current["entities"][0]["categories"] = {}
+    operation = build_plan(source, current, set())["operations"][1]
+    assert operation["undo"]["categories"] == {"automation": None}
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("runtime_change", [False, True])
+async def test_panel_failure_does_not_suppress_required_runtime_reload(monkeypatch, runtime_change):
+    import custom_components.xsense as integration
+    from custom_components.xsense import migration_http
+
+    async def fail(hass):
+        raise RuntimeError("panel unavailable")
+    monkeypatch.setattr(migration_http, "async_refresh_backup_panel", fail)
+    previous = {"recording_media_sync_hours": 48}
+    options = {**previous, "backup_panel_enabled": True}
+    if runtime_change:
+        options["recording_media_sync_hours"] = 24
+    entry = SimpleNamespace(entry_id="entry", options=options)
+    reload = Mock()
+    hass = SimpleNamespace(data={"xsense_backup": {"runtime_options": {"entry": previous}}},
+                           config_entries=SimpleNamespace(async_schedule_reload=reload))
+    with pytest.raises(RuntimeError, match="panel unavailable"):
+        await integration._async_options_updated(hass, entry)
+    assert reload.call_count == int(runtime_change)
+    assert hass.data["xsense_backup"]["runtime_options"]["entry"] == previous
+
+
+@pytest.mark.asyncio
+async def test_export_retries_when_settings_change_during_normalization(monkeypatch):
+    from custom_components.xsense import migration_http as module
+
+    entry = SimpleNamespace(entry_id="entry", title="before", data={"email":"private@example.com"},
+                            options={"recording_media_sync_hours": 48},
+                            pref_disable_new_entities=False, pref_disable_polling=False)
+    calls = []
+    async def execute(func, options):
+        calls.append(dict(options))
+        result = func(options)
+        if len(calls) == 1:
+            entry.options = {"recording_media_sync_hours": 24}
+            entry.title = "after"
+        return result
+    hass = SimpleNamespace(data={}, async_add_executor_job=execute)
+    monkeypatch.setattr(module.instance_id, "async_get", AsyncMock(return_value="home"))
+    monkeypatch.setattr(module.er, "async_get", lambda hass: None)
+    monkeypatch.setattr(module.dr, "async_get", lambda hass: None)
+    monkeypatch.setattr(module.er, "async_entries_for_config_entry", lambda *args: [])
+    monkeypatch.setattr(module.dr, "async_entries_for_config_entry", lambda *args: [])
+    exported = await module.snapshot(hass, entry)
+    assert len(calls) == 2
+    assert exported["settings"]["recording_media_sync_hours"] == 24
+    assert exported["title"] == "after"
+
+
+def test_real_core_export_remove_recreate_restore():
+    root = Path(__file__).resolve().parents[1]
+    result = subprocess.run(
+        [sys.executable, str(root / "tests/migration_real_registry_check.py")],
+        cwd=root, env={**os.environ, "PYTHONPATH": str(root)},
+        capture_output=True, text=True, timeout=90, check=False,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+
+
+def test_frontend_restore_and_rollback_regressions():
+    root = Path(__file__).resolve().parents[1]
+    result = subprocess.run(
+        ["node", "--test", "tests/test_migration_frontend.mjs"], cwd=root,
+        capture_output=True, text=True, timeout=30, check=False,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr

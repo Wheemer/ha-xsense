@@ -396,10 +396,16 @@
           "recording_media_clips_order": "Choose whether newer or older clips appear first within each day."
         },
         "menu_options": {
+          "backup": "Backup",
           "recordings": "Recordings",
           "local_mqtt": "Set up SBS50 broker",
           "local_mqtt_device": "Device transport"
         }
+      },
+      "backup": {
+        "title": "X-Sense Backup",
+        "description": "[Open X-Sense Backup](/xsense-backup) to export or import your settings. The checkbox controls its sidebar entry.",
+        "data": {"backup_panel_enabled": "Show backup panel"}
       },
       "confirm_recording_media_storage_path": {
         "description": "The recording cache folder will change from `{old_path}` to `{new_path}`. Existing cached videos and thumbnails are not moved automatically. Move the existing `hls`, `videos` and `thumbs` folders first if you want old cached recordings to remain available."

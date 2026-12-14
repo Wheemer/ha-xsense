@@ -62,11 +62,13 @@
           "recording_cache_mode": "Kun afspilning videresender HLS-medier gennem Home Assistant efter behov uden at gemme hele klip. Lagringstilstand beholder lokale kopier efter grænserne nedenfor."
         },
         "menu_options": {
+          "backup": "Sikkerhedskopi",
           "recordings": "Optagelser",
           "local_mqtt": "Lokal MQTT (SBS50)",
           "local_mqtt_device": "Enhedsforbindelse"
         }
       },
+      "backup": {"title":"X-Sense: Sikkerhedskopi","description":"[Sikkerhedskopi](/xsense-backup): Eksportér og importér indstillinger.","data":{"backup_panel_enabled":"Vis sikkerhedskopipanel"}},
       "confirm_recording_media_storage_path": {
         "description": "Optagelsescache-mappen ændres fra `{old_path}` til `{new_path}`. Eksisterende cachelagrede videoer og miniaturer flyttes ikke automatisk. Flyt de eksisterende mapper `hls`, `videos` og `thumbs` først, hvis du ønsker, at gamle cachelagrede optagelser skal forblive tilgængelige."
       },

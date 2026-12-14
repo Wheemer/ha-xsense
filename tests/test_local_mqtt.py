@@ -302,7 +302,7 @@ async def test_station_setup_selects_eligible_detector_without_other_station(mod
         async_update_entry=lambda current, *, options: setattr(current, "options", options) or True,
     )
     menu = await flow.async_step_init()
-    assert menu["menu_options"] == ["local_mqtt"]
+    assert menu["menu_options"] == ["backup", "local_mqtt"]
     manager, flow_id, form = await open_options_step(flow, entry, "local_mqtt")
     assert form["step_id"] == "local_mqtt"
     broker = await manager.async_configure(flow_id, {"station": "s"})
@@ -473,7 +473,7 @@ async def test_local_mqtt_menu_preserves_recording_options():
     flow, _, _, coordinator = make_flow()
     coordinator.data["devices"]["camera"] = SimpleNamespace(type="SSC0A")
     menu = await flow.async_step_init()
-    assert menu["menu_options"] == ["recordings", "local_mqtt"]
+    assert menu["menu_options"] == ["recordings", "backup", "local_mqtt"]
     assert (await flow.async_step_recordings())["step_id"] == "init"
 
 

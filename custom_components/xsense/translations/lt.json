@@ -62,11 +62,13 @@
           "recording_cache_mode": "Tik atkūrimo režimas pagal poreikį perduoda HLS mediją per Home Assistant neišsaugant visų klipų. Saugojimo režimas laiko vietines kopijas pagal toliau pateiktas ribas."
         },
         "menu_options": {
+          "backup": "Atsarginė kopija",
           "recordings": "Įrašai",
           "local_mqtt": "Vietinis MQTT (SBS50)",
           "local_mqtt_device": "Įrenginio ryšys"
         }
       },
+      "backup": {"title":"X-Sense: Atsarginė kopija","description":"[Atsarginė kopija](/xsense-backup): Eksportuoti ir importuoti nustatymus.","data":{"backup_panel_enabled":"Rodyti atsarginių kopijų skydelį"}},
       "confirm_recording_media_storage_path": {
         "description": "Įrašymo talpyklos aplankas pasikeis iš `{old_path}` į `{new_path}`. Esami talpykloje esantys vaizdo įrašai ir miniatiūros neperkeliami automatiškai. Pirmiausia perkelkite esamus aplankus `hls`, `videos` ir `thumbs`, jei norite, kad seni talpykloje esantys įrašai liktų pasiekiami."
       },

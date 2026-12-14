@@ -1135,10 +1135,15 @@ def test_fired_startup_listener_is_not_removed_again(monkeypatch):
     assert listener_removed == []
 
 
-def test_options_update_schedules_one_core_reload():
+def test_options_update_schedules_one_core_reload(monkeypatch):
+    from custom_components.xsense import migration_http
+    async def refresh(hass):
+        return None
+    monkeypatch.setattr(migration_http, "async_refresh_backup_panel", refresh)
     calls = []
-    entry = SimpleNamespace(entry_id="entry-id")
+    entry = SimpleNamespace(entry_id="entry-id", options={})
     hass = SimpleNamespace(
+        data={},
         config_entries=SimpleNamespace(
             async_schedule_reload=lambda entry_id: calls.append(entry_id)
         )
@@ -1257,6 +1262,10 @@ def test_unload_cancels_pending_recording_cache_tasks(monkeypatch):
 
 
 def test_integration_setup_registers_lifetime_recording_assets(monkeypatch):
+    from custom_components.xsense import migration_http
+    async def register(hass):
+        return None
+    monkeypatch.setattr(migration_http, "async_register_migration", register)
     calls = []
 
     async def async_register_recordings_static_paths(hass):

@@ -396,11 +396,13 @@
           "recording_cache_mode": "Lecture uniquement relaie les médias HLS à la demande via Home Assistant sans conserver les clips complets. Le mode de conservation garde des copies locales selon les limites ci-dessous."
         },
         "menu_options": {
+          "backup": "Sauvegarde",
           "recordings": "Enregistrements",
           "local_mqtt": "MQTT local (SBS50)",
           "local_mqtt_device": "Connexion de l’appareil"
         }
       },
+      "backup": {"title":"X-Sense: Sauvegarde","description":"[Sauvegarde](/xsense-backup): Exporter et importer les paramètres.","data":{"backup_panel_enabled":"Afficher le panneau de sauvegarde"}},
       "confirm_recording_media_storage_path": {
         "description": "Le dossier du cache d'enregistrement passera de `{old_path}` à `{new_path}`. Les vidéos et miniatures existantes en cache ne sont pas déplacées automatiquement. Déplacez d'abord les dossiers `hls`, `videos` et `thumbs` existants si vous souhaitez que les anciens enregistrements mis en cache restent disponibles."
       },

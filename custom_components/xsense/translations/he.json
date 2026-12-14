@@ -62,11 +62,13 @@
           "recording_cache_mode": "מצב הפעלה בלבד מעביר מדיית HLS דרך Home Assistant לפי דרישה בלי לשמור קליפים מלאים. מצב שמירה מחזיק עותקים מקומיים לפי המגבלות שלהלן."
         },
         "menu_options": {
+          "backup": "גיבוי",
           "recordings": "הקלטות",
           "local_mqtt": "MQTT מקומי (SBS50)",
           "local_mqtt_device": "חיבור המכשיר"
         }
       },
+      "backup": {"title":"X-Sense: גיבוי","description":"[גיבוי](/xsense-backup): ייצוא וייבוא הגדרות.","data":{"backup_panel_enabled":"הצגת לוח הגיבוי"}},
       "confirm_recording_media_storage_path": {
         "description": "תיקיית מטמון ההקלטה תשתנה מ-`{old_path}` ל-`{new_path}`. סרטונים ותמונות ממוזערות קיימים במטמון אינם מוזזים אוטומטית. העבר תחילה את התיקיות `hls`, `videos` ו-`thumbs` הקיימות אם ברצונך שהקלטות ישנות המאוחסנות במטמון יישארו זמינות."
       },

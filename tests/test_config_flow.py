@@ -84,7 +84,7 @@ def test_options_flow_normalizes_infinite_stale_numeric_options(option, default,
         option: value,
     }))
 
-    form = asyncio.run(flow.async_step_init())
+    form = asyncio.run(flow.async_step_recordings())
     values = form["data_schema"]({})
 
     assert values[option] == default
@@ -278,7 +278,7 @@ def test_options_flow_offers_local_mqtt_without_cameras():
     result = asyncio.run(flow.async_step_init())
 
     assert result["type"] == "menu"
-    assert result["menu_options"] == ["local_mqtt"]
+    assert result["menu_options"] == ["backup", "local_mqtt"]
 
 
 def test_options_flow_keeps_recording_options_with_cameras():
@@ -303,7 +303,7 @@ def test_options_flow_keeps_recording_options_with_cameras():
         }
     )
 
-    result = asyncio.run(flow.async_step_init())
+    result = asyncio.run(flow.async_step_recordings())
 
     assert result["type"] == "form"
     assert result["step_id"] == "init"
@@ -384,7 +384,7 @@ def test_options_flow_preserves_effective_legacy_values_without_credentials():
               CONF_RECORDING_CACHE_MODE: "retained"},
     ))
 
-    form = asyncio.run(flow.async_step_init())
+    form = asyncio.run(flow.async_step_recordings())
     values = form["data_schema"]({})
     assert all(values[key] == value for key, value in legacy.items())
     assert values[CONF_RECORDING_CACHE_MODE] == DEFAULT_RECORDING_CACHE_MODE
@@ -400,7 +400,7 @@ def test_options_flow_confirms_change_from_effective_legacy_path():
     flow = XSenseOptionsFlow(SimpleNamespace(
         options={}, data={CONF_RECORDING_MEDIA_STORAGE_PATH: "/media/legacy"},
     ))
-    form = asyncio.run(flow.async_step_init())
+    form = asyncio.run(flow.async_step_recordings())
     values = form["data_schema"]({
         CONF_RECORDING_MEDIA_STORAGE_PATH: DEFAULT_RECORDING_MEDIA_STORAGE_PATH,
     })
@@ -429,7 +429,7 @@ def test_options_flow_prefers_options_over_legacy_data():
     }
     flow = XSenseOptionsFlow(SimpleNamespace(options=current, data=legacy))
 
-    form = asyncio.run(flow.async_step_init())
+    form = asyncio.run(flow.async_step_recordings())
     values = form["data_schema"]({})
 
     assert all(values[key] == value for key, value in current.items())
@@ -461,7 +461,7 @@ def test_options_flow_registry_fallback_is_entry_scoped_and_unloaded_only(
         "entry-camera": SimpleNamespace(data=loaded_data),
     }})
 
-    result = asyncio.run(flow.async_step_init())
+    result = asyncio.run(flow.async_step_recordings())
 
     eligible = (loaded_data is None and owner == "entry-camera"
                 and domain == "camera" and platform == "xsense")
@@ -481,7 +481,7 @@ def test_unloaded_camera_entry_can_save_storage_options(monkeypatch):
     flow = XSenseOptionsFlow(SimpleNamespace(entry_id="entry-camera", options={}))
     flow.hass = SimpleNamespace(data={})
 
-    form = asyncio.run(flow.async_step_init())
+    form = asyncio.run(flow.async_step_recordings())
     values = form["data_schema"]({CONF_RECORDING_MEDIA_STORAGE_PATH: "/media/repaired"})
     warning = asyncio.run(flow.async_step_init(values))
     assert warning["step_id"] == "confirm_recording_media_storage_path"
@@ -525,7 +525,7 @@ def test_recordings_options_from_shared_mqtt_menu_preserve_transport(options_man
 
     async def run():
         menu = await state.manager.async_init("audit", context={"source": "init"})
-        assert menu["menu_options"] == ["recordings", "local_mqtt"]
+        assert menu["menu_options"] == ["recordings", "backup", "local_mqtt"]
         flow_id = menu["flow_id"]
         form = await state.manager.async_configure(flow_id, {"next_step_id": "recordings"})
         assert form["type"] == "form"
@@ -550,6 +550,8 @@ def test_stale_options_form_confirms_against_current_persisted_path(options_mana
     async def run():
         old = await state.manager.async_init("audit", context={"source": "init"})
         newer = await state.manager.async_init("audit", context={"source": "init"})
+        old = await state.manager.async_configure(old["flow_id"], {"next_step_id": "recordings"})
+        newer = await state.manager.async_configure(newer["flow_id"], {"next_step_id": "recordings"})
         await state.manager.async_configure(newer["flow_id"], {
             CONF_RECORDING_MEDIA_STORAGE_PATH: "/media/newer",
         })
@@ -575,6 +577,7 @@ def test_confirmation_rechecks_current_legacy_path(options_manager, replace_entr
 
     async def run():
         form = await state.manager.async_init("audit", context={"source": "init"})
+        form = await state.manager.async_configure(form["flow_id"], {"next_step_id": "recordings"})
         await state.manager.async_configure(form["flow_id"], {
             CONF_RECORDING_MEDIA_STORAGE_PATH: "/media/requested",
         })
@@ -626,6 +629,7 @@ def test_confirmation_revalidates_destination_before_save(monkeypatch, options_m
 
     async def run():
         form = await state.manager.async_init("audit", context={"source": "init"})
+        form = await state.manager.async_configure(form["flow_id"], {"next_step_id": "recordings"})
         await state.manager.async_configure(form["flow_id"], {
             CONF_RECORDING_MEDIA_STORAGE_PATH: "/media/requested",
             CONF_RECORDING_NOTIFICATION_QUALITY: "sd",
@@ -665,6 +669,7 @@ def test_options_filesystem_checks_run_off_event_loop(monkeypatch, options_manag
         monkeypatch.setattr(Path, "resolve", resolve)
         monkeypatch.setattr(Path, "stat", stat)
         form = await state.manager.async_init("audit", context={"source": "init"})
+        form = await state.manager.async_configure(form["flow_id"], {"next_step_id": "recordings"})
         await state.manager.async_configure(form["flow_id"], {
             CONF_RECORDING_MEDIA_STORAGE_PATH: "/media/new/nested",
         })

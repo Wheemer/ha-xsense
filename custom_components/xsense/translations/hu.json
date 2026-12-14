@@ -62,11 +62,13 @@
           "recording_cache_mode": "A csak lejátszás mód igény szerint továbbítja a HLS-médiát a Home Assistanton keresztül, teljes klipek megőrzése nélkül. A megőrzési mód helyi másolatokat tart az alábbi korlátok szerint."
         },
         "menu_options": {
+          "backup": "Biztonsági mentés",
           "recordings": "Felvételek",
           "local_mqtt": "Helyi MQTT (SBS50)",
           "local_mqtt_device": "Eszközkapcsolat"
         }
       },
+      "backup": {"title":"X-Sense: Biztonsági mentés","description":"[Biztonsági mentés](/xsense-backup): Beállítások exportálása és importálása.","data":{"backup_panel_enabled":"Biztonsági mentés panel megjelenítése"}},
       "confirm_recording_media_storage_path": {
         "description": "A rögzítési gyorsítótár mappa `{old_path}`-ről `{new_path}`-re változik. A meglévő gyorsítótárazott videók és miniatűrök nem kerülnek át automatikusan. Először helyezze át a meglévő `hls`, `videos` és `thumbs` mappákat, ha azt szeretné, hogy a régi gyorsítótárazott felvételek elérhetők maradjanak."
       },

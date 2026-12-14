@@ -62,11 +62,13 @@
           "recording_cache_mode": "Solo riproduzione inoltra i contenuti HLS tramite Home Assistant su richiesta senza conservare i clip completi. La modalità conservazione mantiene copie locali usando i limiti indicati sotto."
         },
         "menu_options": {
+          "backup": "Copia di sicurezza",
           "recordings": "Registrazioni",
           "local_mqtt": "MQTT locale (SBS50)",
           "local_mqtt_device": "Connessione del dispositivo"
         }
       },
+      "backup": {"title":"X-Sense: Copia di sicurezza","description":"[Copia di sicurezza](/xsense-backup): Esporta e importa le impostazioni.","data":{"backup_panel_enabled":"Mostra pannello di backup"}},
       "confirm_recording_media_storage_path": {
         "description": "La cartella della cache di registrazione cambierà da `{old_path}` a `{new_path}`. I video e le miniature esistenti memorizzati nella cache non vengono spostati automaticamente. Se desideri che le vecchie registrazioni memorizzate nella cache rimangano disponibili, sposta prima le cartelle `hls`, `videos` e `thumbs` esistenti."
       },

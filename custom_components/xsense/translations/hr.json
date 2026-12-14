@@ -62,11 +62,13 @@
           "recording_cache_mode": "Samo reprodukcija prosljeđuje HLS medije kroz Home Assistant na zahtjev bez čuvanja cijelih isječaka. Način čuvanja zadržava lokalne kopije prema ograničenjima u nastavku."
         },
         "menu_options": {
+          "backup": "Sigurnosna kopija",
           "recordings": "Snimke",
           "local_mqtt": "Lokalni MQTT (SBS50)",
           "local_mqtt_device": "Veza uređaja"
         }
       },
+      "backup": {"title":"X-Sense: Sigurnosna kopija","description":"[Sigurnosna kopija](/xsense-backup): Izvoz i uvoz postavki.","data":{"backup_panel_enabled":"Prikaži ploču sigurnosnih kopija"}},
       "confirm_recording_media_storage_path": {
         "description": "Mapa predmemorije snimanja promijenit će se iz `{old_path}` u `{new_path}`. Postojeći predmemorirani videozapisi i minijature ne premještaju se automatski. Najprije premjestite postojeće mape `hls`, `videos` i `thumbs` ako želite da stare predmemorirane snimke ostanu dostupne."
       },

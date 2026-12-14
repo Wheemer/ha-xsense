@@ -62,11 +62,13 @@
           "recording_cache_mode": "حالت فقط پخش، رسانه HLS را هنگام نیاز بدون نگهداری کلیپ کامل از طریق Home Assistant عبور می‌دهد. حالت نگهداری نسخه‌های محلی را با محدودیت‌های زیر حفظ می‌کند."
         },
         "menu_options": {
+          "backup": "پشتیبان",
           "recordings": "ضبط‌ها",
           "local_mqtt": "MQTT محلی (SBS50)",
           "local_mqtt_device": "اتصال دستگاه"
         }
       },
+      "backup": {"title":"X-Sense: پشتیبان","description":"[پشتیبان](/xsense-backup): برون‌بری و درون‌ریزی تنظیمات.","data":{"backup_panel_enabled":"نمایش پنل پشتیبان"}},
       "confirm_recording_media_storage_path": {
         "description": "پوشه کش ضبط از `{old_path}` به `{new_path}` تغییر می کند. ویدیوها و تصاویر کوچک موجود در حافظه پنهان به طور خودکار جابجا نمی شوند. اگر می‌خواهید ضبط‌های ذخیره شده قدیمی در حافظه پنهان باقی بمانند، ابتدا پوشه‌های `hls`, `videos` و `thumbs` موجود را جابه‌جا کنید."
       },
