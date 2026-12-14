@@ -21,7 +21,6 @@ Nepieciešams Home Assistant Core 2026.12.2 vai jaunāks. Pievienojiet `https://
 
 Mainot repozitoriju, saglabājiet esošo X-Sense ierakstu un entītijas. Vispirms izveidojiet dublējumu; neveidojiet otru ierakstu.
 
-Atbalstītajiem SBS50 detektoriem iestatiet lokālo brokeri un izvēlieties **Ierīces savienojums → Izmantot tikai lokālo MQTT**. Citas ierīces un kameras turpina izmantot mākoni. MQTT rokasgrāmata izskaidro pieejamību un trauksmes katram modelim.
 
 Izvēlieties kameru un datumu, meklējiet laika skalā un palieliniet precizitātei. Atskaņošana turpinās ar tās pašas kameras un datuma nākamo klipu. Rokasgrāmatā aprakstīti pārtraukumi, atkārtoti mēģinājumi un glabāšana.
 

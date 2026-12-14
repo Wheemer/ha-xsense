@@ -21,7 +21,6 @@ Memerlukan Home Assistant Core 2026.12.2 atau lebih baru. Tambahkan `https://git
 
 Pertahankan entri integrasi X-Sense dan entitasnya saat mengganti repositori. Buat cadangan terlebih dahulu; jangan buat entri kedua.
 
-Untuk detektor SBS50 yang didukung, atur broker lokal lalu pilih **Koneksi perangkat → Gunakan hanya MQTT lokal**. Perangkat lain dan kamera tetap memakai cloud. Panduan MQTT menjelaskan ketersediaan dan alarm per model.
 
 Pilih kamera dan tanggal, cari di linimasa dan perbesar agar tepat. Pemutaran berlanjut ke klip berikutnya dari kamera dan tanggal yang sama. Panduan menjelaskan celah, coba lagi, dan penyimpanan.
 

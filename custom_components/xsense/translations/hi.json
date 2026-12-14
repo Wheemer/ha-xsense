@@ -76,7 +76,7 @@
         "data": {
           "station": "बेस स्टेशन",
           "change_broker": "सहेजी गई ब्रोकर सेटिंग बदलें"
-        }
+        , "local_only": "सिर्फ़ स्थानीय MQTT का उपयोग करें"}
       },
       "local_mqtt_path": {
         "title": "स्थानीय MQTT (SBS50)",
@@ -112,6 +112,7 @@
     },
     "error": {
       "local_mqtt_unavailable": "पहले Home Assistant के MQTT इंटीग्रेशन को ब्रोकर से जोड़ें।",
+      "local_mqtt_station_not_connected": "सेटिंग भेज दी गई; X-Sense ऐप में कनेक्शन जाँचें।",
       "local_mqtt_invalid_host": "ब्रोकर का IPv4 पता डालें, होस्टनाम या URL नहीं।",
       "invalid_recording_media_path": "/media के अंतर्गत एक फ़ोल्डर का उपयोग करें।",
       "local_mqtt_failed": "स्थानीय MQTT सेट नहीं हो सका।"
@@ -119,6 +120,7 @@
     "abort": {
       "local_mqtt_existing": "स्टेशन की सेटिंग नहीं बदली गई। समर्थित डिटेक्टर के लिए डिवाइस कनेक्शन में केवल स्थानीय MQTT चुनें।",
       "local_mqtt_unavailable": "पहले Home Assistant के MQTT इंटीग्रेशन को ब्रोकर से जोड़ें।",
+      "local_mqtt_station_not_connected": "सेटिंग भेज दी गई; X-Sense ऐप में कनेक्शन जाँचें।",
       "no_options": "इस X-Sense खाते के लिए कोई कॉन्फ़िगर करने योग्य विकल्प नहीं हैं।",
       "local_mqtt_configured": "सेटिंग भेज दी गई; X-Sense ऐप में कनेक्शन जाँचें।"
     }

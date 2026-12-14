@@ -44,7 +44,6 @@ Requer Home Assistant Core 2026.12.2 ou posterior. Adicione `https://github.com/
 
 Mantenha a entrada X-Sense e as entidades ao mudar de repositório. Faça primeiro uma cópia de segurança; não crie uma segunda entrada.
 
-Para detetores SBS50 compatíveis configure o broker local e escolha **Ligação do dispositivo → Usar apenas MQTT local**. Outros dispositivos e câmaras mantêm a nuvem. O guia MQTT explica disponibilidade e alarmes por modelo.
 
 Escolha câmara e data, procure na linha temporal e amplie para precisão. A reprodução continua no próximo clipe da mesma câmara e data. O guia explica intervalos sem vídeo, novas tentativas e armazenamento.
 

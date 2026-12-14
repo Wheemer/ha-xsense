@@ -21,7 +21,6 @@ Yêu cầu Home Assistant Core 2026.12.2 trở lên. Thêm `https://github.com/W
 
 Giữ mục tích hợp X-Sense hiện có và các thực thể khi đổi kho. Sao lưu trước; không tạo mục thứ hai.
 
-Với đầu báo SBS50 được hỗ trợ, cấu hình broker cục bộ rồi chọn **Kết nối thiết bị → Chỉ sử dụng MQTT cục bộ**. Thiết bị khác và camera vẫn dùng đám mây. Hướng dẫn MQTT giải thích khả dụng và báo động theo mẫu.
 
 Chọn camera và ngày, tìm trên dòng thời gian và phóng to để chính xác hơn. Phát tiếp đoạn kế tiếp của cùng camera và ngày. Hướng dẫn giải thích khoảng trống, thử lại và lưu trữ.
 

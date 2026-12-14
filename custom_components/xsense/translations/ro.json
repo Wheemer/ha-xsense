@@ -76,7 +76,7 @@
         "data": {
           "station": "Stație de bază",
           "change_broker": "Schimbă setările salvate ale brokerului"
-        }
+        , "local_only": "Folosește doar MQTT local"}
       },
       "local_mqtt_path": {
         "title": "MQTT local (SBS50)",
@@ -112,6 +112,7 @@
     },
     "error": {
       "local_mqtt_unavailable": "Conectați mai întâi integrarea MQTT din Home Assistant la broker.",
+      "local_mqtt_station_not_connected": "Setări trimise; verificați conexiunea în aplicația X-Sense.",
       "local_mqtt_invalid_host": "Introduceți adresa IPv4 a brokerului, nu un nume de gazdă sau un URL.",
       "invalid_recording_media_path": "Utilizați un folder sub /media.",
       "local_mqtt_failed": "Nu s-a putut configura MQTT local."
@@ -119,6 +120,7 @@
     "abort": {
       "local_mqtt_existing": "Setările stației nu au fost schimbate. În conexiunea dispozitivului puteți alege doar MQTT local pentru detectoarele compatibile.",
       "local_mqtt_unavailable": "Conectați mai întâi integrarea MQTT din Home Assistant la broker.",
+      "local_mqtt_station_not_connected": "Setări trimise; verificați conexiunea în aplicația X-Sense.",
       "no_options": "Nu există opțiuni configurabile pentru acest cont X-Sense.",
       "local_mqtt_configured": "Setări trimise; verificați conexiunea în aplicația X-Sense."
     }

@@ -44,7 +44,6 @@ Wymagany jest Home Assistant Core 2026.12.2 lub nowszy. Dodaj `https://github.co
 
 Przy zmianie repozytorium zachowaj wpis X-Sense i jego encje. Najpierw wykonaj kopię zapasową; nie dodawaj drugiego wpisu.
 
-Dla obsługiwanych czujników SBS50 skonfiguruj lokalny broker i wybierz **Połączenie urządzenia → Używaj tylko lokalnego MQTT**. Pozostałe urządzenia i kamery nadal korzystają z chmury. Przewodnik MQTT opisuje dostępność i alarmy dla każdego modelu.
 
 Wybierz kamerę i datę, szukaj na osi czasu i powiększaj dla dokładności. Odtwarzanie przechodzi do następnego klipu tej samej kamery i daty. Przewodnik opisuje przerwy, ponawianie i przechowywanie.
 

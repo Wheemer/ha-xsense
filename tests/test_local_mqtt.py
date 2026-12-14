@@ -96,8 +96,9 @@ def connected_home_assistant_mqtt(monkeypatch):
 def make_flow(*, enabled=False, station_endpoint=None):
     entry = SimpleNamespace(entry_id="local", options={"existing": "kept"})
     client = SimpleNamespace(configure_local_mqtt=AsyncMock())
-    station = SimpleNamespace(type="SBS50", sn="s", name="Base")
+    station = SimpleNamespace(type="SBS50", sn="1234ABCD", name="Base")
     coordinator = SimpleNamespace(async_configure_local_mqtt=client.configure_local_mqtt,
+                                  async_local_mqtt_connected=AsyncMock(return_value=True),
                                   async_local_mqtt_configuration=AsyncMock(return_value=(
                                       (enabled, station_endpoint) if enabled is not None else None
                                   )),
@@ -111,7 +112,9 @@ def make_flow(*, enabled=False, station_endpoint=None):
 async def test_local_mqtt_form_and_success_do_not_store_credentials():
     flow, entry, client, _ = make_flow()
     form = await flow.async_step_local_mqtt()
-    assert form["data_schema"]({"station": "s"}) == {"station": "s", "change_broker": False}
+    assert form["data_schema"]({"station": "s"}) == {
+        "station": "s", "local_only": True, "change_broker": False,
+    }
     form = await flow.async_step_local_mqtt({"station": "s"})
     assert form["step_id"] == "local_mqtt_broker"
     values = form["data_schema"]({
@@ -121,7 +124,9 @@ async def test_local_mqtt_form_and_success_do_not_store_credentials():
     assert "secret" not in repr(result)
     assert entry.options == {"existing": "kept"}
     assert client.configure_local_mqtt.await_args.kwargs["enabled"] is True
-    assert (await flow.async_step_local_mqtt_done({}))["type"] == "abort"
+    result = await flow.async_step_local_mqtt_done({})
+    assert result["type"] == "create_entry"
+    assert result["data"]["local_mqtt_stations"] == ["1234abcd"]
 
 
 @pytest.mark.asyncio
@@ -135,16 +140,73 @@ async def test_local_mqtt_matching_broker_skips_form_without_reading_credentials
 
     set_ha_broker(flow, data=NonsecretSettings(broker="192.168.1.9", port=1883, password="secret"))
     result = await flow.async_step_local_mqtt({"station": "s"})
-    assert result["reason"] == "local_mqtt_existing"
+    assert result["type"] == "create_entry"
+    assert result["data"]["local_mqtt_stations"] == ["1234abcd"]
     coordinator.async_local_mqtt_configuration.assert_awaited_once_with(coordinator.data["stations"]["s"])
     client.configure_local_mqtt.assert_not_awaited()
     assert entry.options == {"existing": "kept"}
 
 
+@pytest.mark.asyncio
+async def test_saved_broker_without_link_keeps_cloud_transport():
+    flow, entry, client, coordinator = make_flow(
+        enabled=True, station_endpoint=("192.168.1.9", 1883)
+    )
+    station = make_station("1234ABCD")
+    detector = Device(station, deviceId="detector", deviceSn="00000001", deviceType="XS01-M")
+    coordinator.data["stations"] = {"s": station}
+    coordinator.data["devices"] = {"detector": detector}
+    coordinator.async_local_mqtt_connected.return_value = False
+    set_ha_broker(flow, data={"broker": "192.168.1.9", "port": 1883})
+    result = await flow.async_step_local_mqtt({"station": "s"})
+    assert result["reason"] == "local_mqtt_station_not_connected"
+    assert entry.options == {"existing": "kept"}
+    client.configure_local_mqtt.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+async def test_station_link_switches_all_supported_children_together():
+    flow, entry, _, coordinator = make_flow(
+        enabled=True, station_endpoint=("192.168.1.9", 1883)
+    )
+    station = make_station("1234ABCD")
+    coordinator.data["stations"] = {"s": station}
+    coordinator.data["devices"] = {
+        "smoke": Device(station, deviceId="smoke", deviceSn="00000001", deviceType="XS01-M"),
+        "co": Device(station, deviceId="co", deviceSn="00000002", deviceType="XC01-M"),
+        "unsupported": Device(station, deviceId="unsupported", deviceSn="00000003", deviceType="SWS51"),
+    }
+    set_ha_broker(flow, data={"broker": "192.168.1.9", "port": 1883})
+    result = await flow.async_step_local_mqtt({"station": "s"})
+    assert result["type"] == "create_entry"
+    assert set(result["data"]["local_mqtt_only"]) == {
+        "1234abcd:00000001", "1234abcd:00000002",
+    }
+    assert entry.options == {"existing": "kept"}
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(("report", "connected"), [
+    ({"state": {"reported": {"stationSN": "1234ABCD", "linkStatus": "0"}}}, True),
+    ({"state": {"reported": {"stationSN": "1234ABCD", "linkStatus": "1"}}}, False),
+    ({"state": {"reported": {"stationSN": "other", "linkStatus": "0"}}}, False),
+    ({}, False),
+])
+async def test_station_link_status_matches_apk_and_selected_station(report, connected):
+    coordinator, station = make_provisioning_coordinator()
+    coordinator.xsense.get_local_mqtt_status = AsyncMock(return_value=report)
+    assert await coordinator.async_local_mqtt_connected(station) is connected
+    coordinator.xsense.get_local_mqtt_status.assert_awaited_once_with(station)
+
+
 def set_ha_broker(flow, *, data):
     flow.hass.config_entries = SimpleNamespace(async_entries=Mock(return_value=[
         SimpleNamespace(state=ConfigEntryState.LOADED, data=data, options={}),
-    ]))
+    ]),
+        async_get_entry=lambda _: flow._entry,
+        async_get_known_entry=lambda _: flow._entry,
+        async_update_entry=lambda entry, *, options: setattr(entry, "options", options) or True,
+    )
 
 
 async def open_options_step(flow, entry, step):
@@ -170,7 +232,8 @@ async def test_options_manager_accepts_unverifiable_broker_menu(saved_endpoint, 
     assert (await manager.async_configure(flow_id))["step_id"] == "local_mqtt_path"
     result = await manager.async_configure(flow_id, {"next_step_id": choice})
     if choice == "local_mqtt_existing":
-        assert result["reason"] == "local_mqtt_existing"
+        assert result["type"] == "create_entry"
+        assert entry.options["local_mqtt_stations"] == ["1234abcd"]
     else:
         assert result["step_id"] == "local_mqtt_broker"
     client.configure_local_mqtt.assert_not_awaited()
@@ -190,8 +253,9 @@ async def test_options_manager_explicit_reconfigure_does_not_read_saved_broker()
     result = await manager.async_configure(flow_id, values)
     assert result["step_id"] == "local_mqtt_done"
     client.configure_local_mqtt.assert_awaited_once()
-    assert (await manager.async_configure(flow_id, {}))["reason"] == "local_mqtt_configured"
-    assert entry.options == {"existing": "kept"}
+    assert (await manager.async_configure(flow_id, {}))["type"] == "create_entry"
+    assert entry.options["existing"] == "kept"
+    assert entry.options["local_mqtt_stations"] == ["1234abcd"]
     assert "test-only" not in repr(result)
 
 
@@ -214,38 +278,46 @@ async def test_options_manager_matching_broker_never_opens_credentials_form():
     set_ha_broker(flow, data={"broker": "192.168.1.9", "port": 1883})
     manager, flow_id, _ = await open_options_step(flow, entry, "local_mqtt")
     result = await manager.async_configure(flow_id, {"station": "s"})
-    assert result["reason"] == "local_mqtt_existing"
-    assert entry.options == {"existing": "kept"}
+    assert result["type"] == "create_entry"
+    assert entry.options["existing"] == "kept"
+    assert entry.options["local_mqtt_stations"] == ["1234abcd"]
     client.configure_local_mqtt.assert_not_awaited()
 
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize("model", ["XC01-M", "XP0A-MR"])
-async def test_options_manager_can_enable_and_disable_detector_transport(model):
+async def test_station_setup_selects_eligible_detector_without_other_station(model):
     flow, entry, client, coordinator = make_flow()
     entry.data = {}
     station = make_station("1234ABCD")
     device = Device(station, deviceId="detector", deviceSn="00000001", deviceType=model)
+    other_station = make_station("87654321")
+    other = Device(other_station, deviceId="other", deviceSn="00000002", deviceType=model)
+    coordinator.data["stations"] = {"s": station, "other": other_station}
     coordinator.data["devices"] = {"detector": device}
+    coordinator.data["devices"]["other"] = other
     flow.hass.config_entries = SimpleNamespace(
         async_get_entry=lambda _: entry,
         async_get_known_entry=lambda _: entry,
         async_update_entry=lambda current, *, options: setattr(current, "options", options) or True,
     )
-    for enabled in (True, False):
-        manager, flow_id, detector_form = await open_options_step(flow, entry, "local_mqtt_device")
-        assert detector_form["step_id"] == "local_mqtt_device"
-        transport = await manager.async_configure(flow_id, {"device": "1234abcd:00000001"})
-        assert transport["step_id"] == "local_mqtt_transport"
-        result = await manager.async_configure(flow_id, {"local_only": enabled})
-        assert result["type"] == "create_entry"
-        saved = entry.options["local_mqtt_only"]
-        if enabled:
-            assert saved["1234abcd:00000001"]["model"] == model
-        else:
-            assert saved == {}
-        assert entry.options["existing"] == "kept"
-    client.configure_local_mqtt.assert_not_awaited()
+    menu = await flow.async_step_init()
+    assert menu["menu_options"] == ["local_mqtt"]
+    manager, flow_id, form = await open_options_step(flow, entry, "local_mqtt")
+    assert form["step_id"] == "local_mqtt"
+    broker = await manager.async_configure(flow_id, {"station": "s"})
+    assert broker["step_id"] == "local_mqtt_broker"
+    result = await manager.async_configure(flow_id, {
+        "host": "192.168.1.9", "port": 1883, "username": "broker", "password": "secret",
+    })
+    assert result["step_id"] == "local_mqtt_done"
+    result = await manager.async_configure(flow_id, {})
+    assert result["type"] == "create_entry"
+    saved = entry.options["local_mqtt_only"]
+    assert list(saved) == ["1234abcd:00000001"]
+    assert saved["1234abcd:00000001"]["model"] == model
+    assert entry.options["existing"] == "kept"
+    client.configure_local_mqtt.assert_awaited_once()
 
 
 @pytest.mark.asyncio
@@ -269,7 +341,7 @@ async def test_local_mqtt_enabled_with_unverifiable_endpoint_requires_confirmati
     set_ha_broker(flow, data={"broker": ha_host, "port": 1883})
     response = await flow.async_step_local_mqtt({"station": "s"})
     assert response["menu_options"] == ["local_mqtt_existing", "local_mqtt_broker"]
-    assert (await flow.async_step_local_mqtt_existing())["reason"] == "local_mqtt_existing"
+    assert (await flow.async_step_local_mqtt_existing())["type"] == "create_entry"
     client.configure_local_mqtt.assert_not_awaited()
 
 
@@ -278,7 +350,7 @@ async def test_local_mqtt_unknown_offers_choice_without_showing_credentials():
     flow, _, client, _ = make_flow(enabled=None)
     result = await flow.async_step_local_mqtt({"station": "s"})
     assert result["menu_options"] == ["local_mqtt_existing", "local_mqtt_broker"]
-    assert (await flow.async_step_local_mqtt_existing())["reason"] == "local_mqtt_existing"
+    assert (await flow.async_step_local_mqtt_existing())["type"] == "create_entry"
     client.configure_local_mqtt.assert_not_awaited()
 
 
@@ -537,6 +609,42 @@ async def test_local_mqtt_waits_for_matching_station_receipt_and_isolates_report
         assert station.data == initial
         assert station.has_alarm is True
         coordinator._async_notify_mqtt_station.assert_not_called()
+    finally:
+        pending.cancel()
+        await asyncio.gather(pending, return_exceptions=True)
+    assert not coordinator._pending_local_mqtt_reports
+
+
+async def test_saved_settings_without_fresh_station_link_do_not_complete(monkeypatch):
+    coordinator, station = make_provisioning_coordinator()
+    monkeypatch.setattr(coordinator_module, "_LOCAL_MQTT_CONFIRM_TIMEOUT", 0.05)
+    submitted = None
+
+    async def send(*_args, **kwargs):
+        nonlocal submitted
+        submitted = kwargs["request_time"]
+        return {}
+
+    coordinator.xsense.configure_local_mqtt = AsyncMock(side_effect=send)
+    pending = asyncio.create_task(coordinator.async_configure_local_mqtt(station, **_BROKER_SETTINGS))
+    topic = f"$aws/things/{station.shadow_name}/shadow/name"
+    try:
+        while submitted is None:
+            await asyncio.sleep(0)
+        coordinator.async_event_received(
+            f"{topic}/2nd_haparamup/update",
+            json.dumps({"state": {"reported": {
+                "stationSN": station.sn, "haEnable": "1", "time": submitted,
+            }}}).encode(),
+        )
+        coordinator.async_event_received(
+            f"{topic}/2nd_halinkup/update",
+            json.dumps({"state": {"reported": {
+                "stationSN": station.sn, "linkStatus": "0", "time": "20200101000000",
+            }}}).encode(),
+        )
+        with pytest.raises(HomeAssistantError, match="connection"):
+            await pending
     finally:
         pending.cancel()
         await asyncio.gather(pending, return_exceptions=True)

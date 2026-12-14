@@ -76,7 +76,7 @@
         "data": {
           "station": "ایستگاه پایه",
           "change_broker": "تغییر تنظیمات ذخیره‌شدهٔ کارگزار"
-        }
+        , "local_only": "فقط از MQTT محلی استفاده شود"}
       },
       "local_mqtt_path": {
         "title": "MQTT محلی (SBS50)",
@@ -112,6 +112,7 @@
     },
     "error": {
       "local_mqtt_unavailable": "ابتدا یکپارچه‌سازی MQTT در Home Assistant را به کارگزار متصل کنید.",
+      "local_mqtt_station_not_connected": "تنظیمات ارسال شد؛ اتصال را در برنامه X-Sense بررسی کنید.",
       "local_mqtt_invalid_host": "نشانی IPv4 کارگزار را وارد کنید، نه نام میزبان یا URL.",
       "invalid_recording_media_path": "از پوشه ای در زیر /media استفاده کنید.",
       "local_mqtt_failed": "پیکربندی MQTT محلی ناموفق بود."
@@ -119,6 +120,7 @@
     "abort": {
       "local_mqtt_existing": "تنظیمات ایستگاه تغییر نکرد. از بخش اتصال دستگاه، MQTT صرفاً محلی را برای آشکارسازهای پشتیبانی‌شده انتخاب کنید.",
       "local_mqtt_unavailable": "ابتدا یکپارچه‌سازی MQTT در Home Assistant را به کارگزار متصل کنید.",
+      "local_mqtt_station_not_connected": "تنظیمات ارسال شد؛ اتصال را در برنامه X-Sense بررسی کنید.",
       "no_options": "هیچ گزینه قابل تنظیمی برای این حساب X-Sense وجود ندارد.",
       "local_mqtt_configured": "تنظیمات ارسال شد؛ اتصال را در برنامه X-Sense بررسی کنید."
     }

@@ -21,7 +21,6 @@ Zahtevan je Home Assistant Core 2026.12.2 ali novejši. Dodajte `https://github.
 
 Ob menjavi repozitorija ohranite vnos X-Sense in njegove entitete. Najprej naredite varnostno kopijo; ne ustvarjajte drugega vnosa.
 
-Za podprte detektorje SBS50 nastavite lokalni posrednik in izberite **Povezava naprave → Uporabi samo lokalni MQTT**. Druge naprave in kamere še naprej uporabljajo oblak. Priročnik MQTT pojasnjuje razpoložljivost in alarme po modelu.
 
 Izberite kamero in datum, iščite po časovnici in jo povečajte za natančnost. Predvajanje nadaljuje z naslednjim posnetkom iste kamere in datuma. Priročnik pojasnjuje vrzeli, ponovne poskuse in shranjevanje.
 

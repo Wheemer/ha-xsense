@@ -10,6 +10,7 @@ from .python_xsense.device import Device
 from .python_xsense.station import Station
 
 CONF_LOCAL_MQTT_ONLY = "local_mqtt_only"
+CONF_LOCAL_MQTT_STATIONS = "local_mqtt_stations"
 _SMOKE_MODELS = frozenset({"XS0B-MR", "XS01-M"})
 _SERIAL = re.compile(r"[0-9A-Fa-f]{8}")
 _DISCOVERY_CLASSES = {
@@ -26,6 +27,17 @@ _MAX_EARLY_STATE_TOPICS = 32
 _MAX_EARLY_STATE_PAYLOAD = 2048
 
 
+def local_station_serials(options: Any) -> set[str]:
+    """Read the station-wide preference without trusting malformed options."""
+    stored = options.get(CONF_LOCAL_MQTT_STATIONS, []) if isinstance(options, dict) else []
+    if not isinstance(stored, list):
+        return set()
+    return {
+        serial.casefold() for serial in stored
+        if isinstance(serial, str) and _SERIAL.fullmatch(serial)
+    }
+
+
 def supports_local_alarm_discovery(device: Any, key: str) -> bool:
     return (getattr(device, "type", None), key) in _DISCOVERY_CLASSES and _sbs50_node(device) is not None
 
@@ -36,9 +48,10 @@ def supports_local_only_discovery(device: Any, key: str) -> bool:
 
 
 def _sbs50_node(device: Any) -> str | None:
-    if not isinstance(device, Device) or getattr(device.station, "type", None) != "SBS50":
+    station = getattr(device, "station", None)
+    if getattr(station, "type", None) != "SBS50":
         return None
-    station_sn, child_sn = device.station.sn, device.sn
+    station_sn, child_sn = getattr(station, "sn", None), getattr(device, "sn", None)
     if not all(isinstance(sn, str) and _SERIAL.fullmatch(sn) for sn in (station_sn, child_sn)):
         return None
     return f"SBS50{station_sn}_{child_sn}"
@@ -255,11 +268,13 @@ def local_availability_topic(device: Any) -> str | None:
 
 def local_device_key(device: Any) -> str | None:
     """Identify an eligible detector and its station, not a cloud object ID."""
-    if not isinstance(device, Device) or getattr(device.station, "type", None) != "SBS50":
+    station = getattr(device, "station", None)
+    if getattr(station, "type", None) != "SBS50":
         return None
-    station_sn, child_sn = device.station.sn, device.sn
+    station_sn, child_sn = getattr(station, "sn", None), getattr(device, "sn", None)
+    model = getattr(device, "type", None)
     if (
-        (local_state_mapping(device.type, "alarm_status") is None and device.type not in _DISCOVERY_ONLY_CHANNELS)
+        (local_state_mapping(model, "alarm_status") is None and model not in _DISCOVERY_ONLY_CHANNELS)
         or not isinstance(station_sn, str) or not _SERIAL.fullmatch(station_sn)
         or not isinstance(child_sn, str) or not _SERIAL.fullmatch(child_sn)
     ):

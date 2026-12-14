@@ -21,7 +21,6 @@ Home Assistant Core 2026.12.2 veya üzeri gerekir. `https://github.com/Wheemer/h
 
 Depo değiştirirken mevcut X-Sense kaydını ve varlıklarını koruyun. Önce yedek alın; ikinci bir kayıt oluşturmayın.
 
-Desteklenen SBS50 dedektörleri için yerel aracıyı yapılandırın ve **Cihaz bağlantısı → Yalnızca yerel MQTT kullan** seçeneğini seçin. Diğer cihazlar ve kameralar bulutu kullanmaya devam eder. MQTT kılavuzu modele göre kullanılabilirliği ve alarmları açıklar.
 
 Kamera ve tarih seçin, zaman çizelgesinde arayın ve hassasiyet için yakınlaştırın. Oynatma aynı kamera ve tarihin sonraki klibiyle sürer. Kılavuz boşlukları, yeniden denemeyi ve depolamayı açıklar.
 

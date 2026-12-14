@@ -76,7 +76,7 @@
         "data": {
           "station": "المحطة الأساسية",
           "change_broker": "تغيير إعدادات الوسيط المحفوظة"
-        }
+        , "local_only": "استخدام MQTT المحلي فقط"}
       },
       "local_mqtt_path": {
         "title": "MQTT المحلي (SBS50)",
@@ -112,6 +112,7 @@
     },
     "error": {
       "local_mqtt_unavailable": "صِل تكامل MQTT في Home Assistant بالوسيط أولًا.",
+      "local_mqtt_station_not_connected": "تم إرسال الإعدادات؛ تحقق من الاتصال في تطبيق X-Sense.",
       "local_mqtt_invalid_host": "أدخل عنوان IPv4 للوسيط، وليس اسم مضيف أو رابطًا.",
       "invalid_recording_media_path": "استخدم مجلدًا ضمن /media.",
       "local_mqtt_failed": "تعذر إعداد MQTT المحلي."
@@ -119,6 +120,7 @@
     "abort": {
       "local_mqtt_existing": "لم تتغير إعدادات المحطة. اختر الاتصال بالجهاز لتفعيل MQTT المحلي فقط للأجهزة المدعومة.",
       "local_mqtt_unavailable": "صِل تكامل MQTT في Home Assistant بالوسيط أولًا.",
+      "local_mqtt_station_not_connected": "تم إرسال الإعدادات؛ تحقق من الاتصال في تطبيق X-Sense.",
       "no_options": "لا توجد خيارات قابلة للتكوين لحساب X-Sense هذا.",
       "local_mqtt_configured": "تم إرسال الإعدادات؛ تحقق من الاتصال في تطبيق X-Sense."
     }

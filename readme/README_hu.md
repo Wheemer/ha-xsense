@@ -21,7 +21,6 @@ Home Assistant Core 2026.12.2 vagy újabb szükséges. Add hozzá a `https://git
 
 Tárolóváltáskor tartsd meg az X-Sense bejegyzést és entitásait. Először készíts mentést; ne hozz létre második bejegyzést.
 
-A támogatott SBS50 érzékelőkhöz állítsd be a helyi brokert és válaszd az **Eszközkapcsolat → Csak helyi MQTT használata** lehetőséget. Más eszközök és kamerák továbbra is a felhőt használják. Az MQTT-útmutató ismerteti a modellenkénti elérhetőséget és riasztásokat.
 
 Válassz kamerát és dátumot, keress az idővonalon, és nagyíts a pontosításhoz. A lejátszás ugyanazon kamera és nap következő klipjével folytatódik. Az útmutató ismerteti a hézagokat, újrapróbálást és tárolást.
 

@@ -25,16 +25,19 @@ from custom_components.xsense.entity import (
 from custom_components.xsense.identity_store import validate_current_identities
 from custom_components.xsense.local_transport import (
     CONF_LOCAL_MQTT_ONLY,
+    CONF_LOCAL_MQTT_STATIONS,
     local_device_key,
     local_device_record,
+    local_station_serials,
     restore_local_devices,
 )
 from custom_components.xsense.python_xsense.async_xsense import AsyncXSense
-from custom_components.xsense.python_xsense.house import House
 
 
 def make_house(*, local_only=False):
-    house = House(None, "house-one", "House", "EU", "eu-central-1", "cloud.example")
+    from custom_components.xsense.python_xsense.house import House as CurrentHouse
+
+    house = CurrentHouse(None, "house-one", "House", "EU", "eu-central-1", "cloud.example")
     if local_only:
         house.cloud_excluded_children = {"163988c7": {"00000001": "cloud-selected"}}
     house.set_stations({"stations": [{
@@ -112,30 +115,104 @@ async def test_reused_cloud_id_keeps_both_detectors_and_separate_registry_ids():
 
 
 @pytest.mark.parametrize("model", ["XS0B-MR", "XC01-M", "XP0A-MR"])
-async def test_one_checkbox_round_trips_without_changing_sibling_or_recording_options(model):
+async def test_station_checkbox_disables_all_children_without_changing_other_station(model):
     _, station = make_house()
     device = station.devices["cloud-selected"]
     device.type = model
     key = local_device_key(device)
-    entry = SimpleNamespace(entry_id="test", options={"recordings-test-option": 123})
+    sibling = station.devices["cloud-sibling"]
+    sibling_key = local_device_key(sibling)
+    other_key = "87654321:00000003"
+    entry = SimpleNamespace(entry_id="test", options={
+        "recordings-test-option": 123,
+        CONF_LOCAL_MQTT_ONLY: {
+            key: local_device_record(device),
+            sibling_key: local_device_record(sibling),
+            other_key: {"station_sn": "87654321"},
+        },
+    })
     coordinator = SimpleNamespace(data={"stations": {"station": station}, "devices": station.devices})
     flow = XSenseOptionsFlow(entry)
     flow.hass = SimpleNamespace(data={"xsense": {"test": coordinator}})
-    form = await flow.async_step_local_mqtt_device({"device": key})
-    assert form["data_schema"]({}) == {"local_only": False}
-    result = await flow.async_step_local_mqtt_transport({"local_only": True})
-    options = result["data"]
-    assert list(options[CONF_LOCAL_MQTT_ONLY]) == [key]
-    assert options["recordings-test-option"] == 123
-    restored = restore_local_devices(options)["cloud-selected"]
-    assert restored.local_mqtt_only
-    assert _serial_identity(restored) == _serial_identity(device)
-    assert restored.data == {}
-    entry.options = options
-    form = await flow.async_step_local_mqtt_device({"device": key})
-    assert form["data_schema"]({}) == {"local_only": True}
-    result = await flow.async_step_local_mqtt_transport({"local_only": False})
-    assert result["data"] == {"recordings-test-option": 123, CONF_LOCAL_MQTT_ONLY: {}}
+    result = await flow.async_step_local_mqtt({"station": "station", "local_only": False})
+    assert result["type"] == "create_entry"
+    assert result["data"] == {
+        "recordings-test-option": 123,
+        CONF_LOCAL_MQTT_ONLY: {other_key: {"station_sn": "87654321"}},
+        "local_mqtt_stations": [],
+    }
+
+
+async def test_station_mode_can_be_disabled_from_saved_inventory_during_cloud_outage():
+    _, station = make_house()
+    device = station.devices["cloud-selected"]
+    saved = {local_device_key(device): local_device_record(device)}
+    entry = SimpleNamespace(entry_id="test", options={CONF_LOCAL_MQTT_ONLY: saved})
+    restored = restore_local_devices(entry.options)
+    coordinator = SimpleNamespace(
+        data={"stations": {}, "devices": restored},
+        _local_only_devices=restored,
+    )
+    flow = XSenseOptionsFlow(entry)
+    flow.hass = SimpleNamespace(data={"xsense": {"test": coordinator}})
+    assert (await flow.async_step_init())["menu_options"] == ["local_mqtt"]
+    form = await flow.async_step_local_mqtt()
+    station_key = next(iter(form["data_schema"].schema)).schema
+    assert station_key == "station"
+    result = await flow.async_step_local_mqtt({
+        "station": next(iter(flow._local_mqtt_stations())),
+        "local_only": False,
+    })
+    assert result["type"] == "create_entry"
+    assert result["data"][CONF_LOCAL_MQTT_ONLY] == {}
+
+
+def test_new_child_inherits_station_mode_and_is_saved_for_cloud_down_restart():
+    _, original = make_house()
+    opted = original.devices["cloud-selected"]
+    saved = {local_device_key(opted): local_device_record(opted)}
+    _, station = make_house(local_only=True)
+    sibling = station.devices["cloud-sibling"]
+    sibling_key = local_device_key(sibling)
+    options = {
+        CONF_LOCAL_MQTT_STATIONS: [station.sn.casefold()],
+        CONF_LOCAL_MQTT_ONLY: saved,
+    }
+    assert station.sn.casefold() in local_station_serials(options)
+    assert sibling_key not in saved
+    assert sibling_key is not None
+    coordinator = make_coordinator(station)
+    coordinator.entry.options = options
+    coordinator._local_only_devices = restore_local_devices(options)
+    assert station.type == "SBS50"
+    assert sibling_key not in {
+        local_device_key(device) for device in coordinator._local_only_devices.values()
+    }
+    assert restore_local_devices({CONF_LOCAL_MQTT_ONLY: {
+        sibling_key: local_device_record(sibling),
+    }})
+    coordinator.xsense.cloud_excluded_children = {}
+    update = Mock(side_effect=lambda entry, *, options: setattr(entry, "options", options))
+    coordinator.hass = SimpleNamespace(config_entries=SimpleNamespace(async_update_entry=update))
+    devices = dict(station.devices)
+
+    coordinator._promote_local_station_children({station.entity_id: station}, devices)
+
+    assert "cloud-sibling" not in station.devices
+    assert "cloud-sibling" not in devices
+    assert station.cloud_excludes_child(sibling.sn)
+    assert sibling_key in coordinator.entry.options[CONF_LOCAL_MQTT_ONLY]
+    assert sibling_key in {
+        local_device_key(device) for device in coordinator._local_only_devices.values()
+    }
+    assert sibling_key in {
+        local_device_key(device)
+        for device in restore_local_devices(coordinator.entry.options).values()
+    }
+    update.assert_called_once()
+
+    coordinator._promote_local_station_children({station.entity_id: station}, devices)
+    update.assert_called_once()
 
 
 @pytest.mark.parametrize("model", ["XS0B-MR", "XC01-M", "XP0A-MR"])

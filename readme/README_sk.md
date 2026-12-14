@@ -21,7 +21,6 @@ Vyžaduje Home Assistant Core 2026.12.2 alebo novší. Pridajte `https://github.
 
 Pri zmene repozitára zachovajte existujúcu položku X-Sense a entity. Najskôr vytvorte zálohu; nevytvárajte druhú položku.
 
-Pre podporované detektory SBS50 nastavte lokálny broker a zvoľte **Pripojenie zariadenia → Používať len miestne MQTT**. Ostatné zariadenia a kamery naďalej používajú cloud. Príručka MQTT vysvetľuje dostupnosť a alarmy podľa modelu.
 
 Vyberte kameru a dátum, posúvajte sa na časovej osi a priblížte ju pre presnosť. Prehrávanie pokračuje ďalším klipom rovnakej kamery a dátumu. Príručka opisuje medzery, opakovanie a ukladanie.
 

@@ -94,7 +94,7 @@ def test_language_guides_share_current_requirements_and_navigation():
             assert stale not in text, (path.name, stale)
 
 
-def test_transport_instructions_use_the_existing_translated_ui_labels():
+def test_transport_instructions_do_not_reference_removed_detector_flow():
     aliases = {"no": "nb", "zh-CN": "zh-Hans", "zh-TW": "zh-Hant"}
     for path in _language_guides():
         locale = path.stem.removeprefix("README_")
@@ -103,9 +103,14 @@ def test_transport_instructions_use_the_existing_translated_ui_labels():
             translation = COMPONENT / "strings.json"
         steps = json.loads(translation.read_text(encoding="utf-8"))["options"]["step"]
         text = path.read_text(encoding="utf-8")
-        for label in (steps["init"]["menu_options"]["local_mqtt_device"],
-                      steps["local_mqtt_transport"]["data"]["local_only"]):
-            assert label in text, (path.name, label)
+        if locale == "en":
+            assert steps["local_mqtt"]["data"]["local_only"] in text
+        else:
+            old_menu = steps["init"]["menu_options"]["local_mqtt_device"]
+            old_toggle = steps["local_mqtt_transport"]["data"]["local_only"]
+            assert not any(
+                old_menu in line and old_toggle in line for line in text.splitlines()
+            ), path.name
 
 
 def test_every_supported_language_has_a_linked_canonical_guide():

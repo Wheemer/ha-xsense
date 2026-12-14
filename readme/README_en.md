@@ -21,7 +21,7 @@ Requires Home Assistant Core 2026.12.2 or newer. Add `https://github.com/Wheemer
 
 Keep the existing X-Sense entry and entities when switching repositories. Back up first; do not add a second integration entry.
 
-For supported SBS50 detectors, configure the local broker, then choose **Device transport → Use Local MQTT only**. Other devices and cameras keep their cloud connection. The MQTT guide explains each model's availability and alarm rules.
+For supported SBS50 detectors, select **Use Local MQTT only for this SBS50** during station setup. All supported detectors on that station switch together; other stations and cameras keep their cloud connection. The MQTT guide explains each model's availability and alarm rules.
 
 Choose a camera and date, seek on the timeline, and zoom for precision. Playback continues to the next clip of the same camera and date. See the recordings guide for gaps, retries and storage.
 

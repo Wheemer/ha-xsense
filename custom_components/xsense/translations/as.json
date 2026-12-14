@@ -76,7 +76,7 @@
         "data": {
           "station": "বেচ ষ্টেচন",
           "change_broker": "সংৰক্ষিত ব্ৰ’কাৰ ছেটিংছ সলনি কৰক"
-        }
+        , "local_only": "কেৱল স্থানীয় MQTT ব্যৱহাৰ কৰক"}
       },
       "local_mqtt_path": {
         "title": "স্থানীয় MQTT (SBS50)",
@@ -112,6 +112,7 @@
     },
     "error": {
       "local_mqtt_unavailable": "প্ৰথমে Home Assistantৰ MQTT সংযোগ ব্ৰ’কাৰৰ সৈতে স্থাপন কৰক।",
+      "local_mqtt_station_not_connected": "ছেটিংছ পঠোৱা হৈছে; X-Sense এপত সংযোগ পৰীক্ষা কৰক।",
       "local_mqtt_invalid_host": "হ’ষ্টনেম বা URLৰ সলনি ব্ৰ’কাৰৰ IPv4 ঠিকনা দিয়ক।",
       "invalid_recording_media_path": "/media ৰ অন্তৰ্গত এটা ফোল্ডাৰ ব্যৱহাৰ কৰক।",
       "local_mqtt_failed": "স্থানীয় MQTT ছেট কৰিব পৰা নগ’ল।"
@@ -119,6 +120,7 @@
     "abort": {
       "local_mqtt_existing": "ষ্টেচনৰ ছেটিংছ সলনি কৰা হোৱা নাই। সমৰ্থিত ডিটেক্টৰৰ বাবে ডিভাইচ সংযোগত কেৱল স্থানীয় MQTT বাছক।",
       "local_mqtt_unavailable": "প্ৰথমে Home Assistantৰ MQTT সংযোগ ব্ৰ’কাৰৰ সৈতে স্থাপন কৰক।",
+      "local_mqtt_station_not_connected": "ছেটিংছ পঠোৱা হৈছে; X-Sense এপত সংযোগ পৰীক্ষা কৰক।",
       "no_options": "এই X-Sense একাউণ্টৰ বাবে কোনো বিন্যাসযোগ্য বিকল্প নাই ।",
       "local_mqtt_configured": "ছেটিংছ পঠোৱা হৈছে; X-Sense এপত সংযোগ পৰীক্ষা কৰক।"
     }

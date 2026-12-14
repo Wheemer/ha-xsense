@@ -76,7 +76,7 @@
         "data": {
           "station": "สถานีฐาน",
           "change_broker": "เปลี่ยนการตั้งค่าโบรกเกอร์ที่บันทึกไว้"
-        }
+        , "local_only": "ใช้เฉพาะ MQTT ในเครือข่ายท้องถิ่น"}
       },
       "local_mqtt_path": {
         "title": "MQTT ภายในเครือข่าย (SBS50)",
@@ -112,6 +112,7 @@
     },
     "error": {
       "local_mqtt_unavailable": "เชื่อมต่อการผสานรวม MQTT ของ Home Assistant กับโบรกเกอร์ก่อน",
+      "local_mqtt_station_not_connected": "ส่งการตั้งค่าแล้ว โปรดตรวจสอบการเชื่อมต่อในแอป X-Sense",
       "local_mqtt_invalid_host": "ป้อนที่อยู่ IPv4 ของโบรกเกอร์ ไม่ใช่ชื่อโฮสต์หรือ URL",
       "invalid_recording_media_path": "ใช้โฟลเดอร์ภายใต้ /media",
       "local_mqtt_failed": "ไม่สามารถตั้งค่า MQTT ภายในเครือข่ายได้"
@@ -119,6 +120,7 @@
     "abort": {
       "local_mqtt_existing": "ไม่ได้เปลี่ยนการตั้งค่าของสถานี เลือกการเชื่อมต่ออุปกรณ์เพื่อใช้เฉพาะ MQTT ในเครื่องกับเครื่องตรวจจับที่รองรับ",
       "local_mqtt_unavailable": "เชื่อมต่อการผสานรวม MQTT ของ Home Assistant กับโบรกเกอร์ก่อน",
+      "local_mqtt_station_not_connected": "ส่งการตั้งค่าแล้ว โปรดตรวจสอบการเชื่อมต่อในแอป X-Sense",
       "no_options": "ไม่มีตัวเลือกที่กำหนดค่าได้สำหรับบัญชี X-Sense นี้",
       "local_mqtt_configured": "ส่งการตั้งค่าแล้ว โปรดตรวจสอบการเชื่อมต่อในแอป X-Sense"
     }
