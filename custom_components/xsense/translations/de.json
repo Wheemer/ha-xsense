@@ -396,11 +396,13 @@
           "recording_cache_mode": "Nur Wiedergabe leitet HLS-Medien bei Bedarf über Home Assistant weiter, ohne vollständige Clips zu speichern. Der Beibehalten-Modus speichert lokale Kopien mit den unten festgelegten Limits."
         },
         "menu_options": {
+          "backup": "Sicherung",
           "recordings": "Aufnahmen",
           "local_mqtt": "Lokales MQTT (SBS50)",
           "local_mqtt_device": "Geräteverbindung"
         }
       },
+      "backup": {"title":"X-Sense: Sicherung","description":"[Sicherung](/xsense-backup): Einstellungen exportieren und importieren.","data":{"backup_panel_enabled":"Sicherungspanel anzeigen"}},
       "confirm_recording_media_storage_path": {
         "description": "Der Aufnahme-Cache-Ordner ändert sich von `{old_path}` zu `{new_path}`. Vorhandene zwischengespeicherte Videos und Miniaturansichten werden nicht automatisch verschoben. Verschieben Sie zuerst die vorhandenen Ordner `hls`, `videos` und `thumbs`, wenn alte zwischengespeicherte Aufnahmen weiterhin verfügbar bleiben sollen."
       },

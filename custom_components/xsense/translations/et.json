@@ -62,11 +62,13 @@
           "recording_cache_mode": "Ainult taasesitus edastab HLS-meedia nõudmisel Home Assistanti kaudu ilma terveid klippe säilitamata. Säilitamisrežiim hoiab kohalikke koopiaid allolevate piirangute järgi."
         },
         "menu_options": {
+          "backup": "Varukoopia",
           "recordings": "Salvestised",
           "local_mqtt": "Kohalik MQTT (SBS50)",
           "local_mqtt_device": "Seadme ühendus"
         }
       },
+      "backup": {"title":"X-Sense: Varukoopia","description":"[Varukoopia](/xsense-backup): Seadete eksportimine ja importimine.","data":{"backup_panel_enabled":"Kuva varunduspaneel"}},
       "confirm_recording_media_storage_path": {
         "description": "Salvestamise vahemälu kaust muudetakse kaustast `{old_path}` kaustaks `{new_path}`. Olemasolevaid vahemällu salvestatud videoid ja pisipilte ei teisaldata automaatselt. Kui soovite, et vanad vahemällu salvestatud salvestised jääksid kättesaadavaks, teisaldage esmalt olemasolevad kaustad `hls`, `videos` ja `thumbs`."
       },

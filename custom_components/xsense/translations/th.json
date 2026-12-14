@@ -62,11 +62,13 @@
           "recording_cache_mode": "โหมดเล่นอย่างเดียวส่งสื่อ HLS ผ่าน Home Assistant เมื่อต้องการโดยไม่เก็บคลิปฉบับเต็ม โหมดเก็บรักษาจะเก็บสำเนาในเครื่องตามขีดจำกัดด้านล่าง"
         },
         "menu_options": {
+          "backup": "ข้อมูลสำรอง",
           "recordings": "การบันทึก",
           "local_mqtt": "MQTT ภายในเครือข่าย (SBS50)",
           "local_mqtt_device": "การเชื่อมต่ออุปกรณ์"
         }
       },
+      "backup": {"title":"X-Sense: ข้อมูลสำรอง","description":"[ข้อมูลสำรอง](/xsense-backup): ส่งออกและนำเข้าการตั้งค่า","data":{"backup_panel_enabled":"แสดงแผงข้อมูลสำรอง"}},
       "confirm_recording_media_storage_path": {
         "description": "โฟลเดอร์แคชการบันทึกจะเปลี่ยนจาก `{old_path}` เป็น `{new_path}` วิดีโอและภาพขนาดย่อที่แคชไว้จะไม่ถูกย้ายโดยอัตโนมัติ ย้ายโฟลเดอร์ `hls`, `videos` และ `thumbs` ที่มีอยู่ก่อน หากคุณต้องการให้การบันทึกแคชเก่ายังคงอยู่"
       },

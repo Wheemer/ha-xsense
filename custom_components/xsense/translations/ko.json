@@ -62,11 +62,13 @@
           "recording_cache_mode": "재생 전용 모드는 전체 클립을 보관하지 않고 필요할 때 HLS 미디어를 Home Assistant를 통해 프록시합니다. 보관 모드는 아래 제한에 따라 로컬 사본을 유지합니다."
         },
         "menu_options": {
+          "backup": "백업",
           "recordings": "녹화",
           "local_mqtt": "로컬 MQTT (SBS50)",
           "local_mqtt_device": "기기 연결 방식"
         }
       },
+      "backup": {"title":"X-Sense: 백업","description":"[백업](/xsense-backup): 설정 내보내기 및 가져오기.","data":{"backup_panel_enabled":"백업 패널 표시"}},
       "confirm_recording_media_storage_path": {
         "description": "녹화 캐시 폴더가 `{old_path}`에서 `{new_path}`로 변경됩니다. 기존에 캐시된 비디오와 썸네일은 자동으로 이동되지 않습니다. 오래되고 캐시된 녹화물을 계속 사용하려면 기존 `hls`, `videos` 및 `thumbs` 폴더를 먼저 이동하세요."
       },

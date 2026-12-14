@@ -597,7 +597,7 @@ class XSenseOptionsFlow(config_entries.OptionsFlow):
     ) -> FlowResult:
         """Manage X-Sense options."""
         if user_input is None:
-            choices = []
+            choices = ["backup"]
             if self._local_mqtt_stations():
                 choices.append("local_mqtt")
         else:
@@ -607,6 +607,19 @@ class XSenseOptionsFlow(config_entries.OptionsFlow):
                 choices.insert(0, "recordings")
             return self.async_show_menu(step_id="init", menu_options=choices)
         return await self.async_step_recordings(user_input)
+
+    async def async_step_backup(self, user_input=None):
+        """Show the permanent backup panel without changing device transport."""
+        if user_input is not None:
+            options = self._current_options()
+            options["backup_panel_enabled"] = user_input["backup_panel_enabled"]
+            return self.async_create_entry(title="", data=options)
+        return self.async_show_form(
+            step_id="backup",
+            data_schema=vol.Schema({vol.Required(
+                "backup_panel_enabled", default=self._current_options().get("backup_panel_enabled", False)
+            ): bool}),
+        )
 
     def _local_mqtt_devices(self):
         coordinator = getattr(self.hass, "data", {}).get(DOMAIN, {}).get(self._entry_id)

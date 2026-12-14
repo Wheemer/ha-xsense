@@ -62,11 +62,13 @@
           "recording_cache_mode": "Samo predvajanje na zahtevo posreduje medije HLS prek Home Assistanta brez shranjevanja celotnih posnetkov. Način hranjenja ohrani lokalne kopije glede na spodnje omejitve."
         },
         "menu_options": {
+          "backup": "Varnostna kopija",
           "recordings": "Posnetki",
           "local_mqtt": "Lokalni MQTT (SBS50)",
           "local_mqtt_device": "Povezava naprave"
         }
       },
+      "backup": {"title":"X-Sense: Varnostna kopija","description":"[Varnostna kopija](/xsense-backup): Izvoz in uvoz nastavitev.","data":{"backup_panel_enabled":"Prikaži ploščo varnostnih kopij"}},
       "confirm_recording_media_storage_path": {
         "description": "Mapa predpomnilnika snemanja se bo spremenila iz `{old_path}` v `{new_path}`. Obstoječi predpomnjeni videoposnetki in sličice se ne premaknejo samodejno. Če želite, da stari predpomnjeni posnetki ostanejo na voljo, najprej premaknite obstoječe mape `hls`, `videos` in `thumbs`."
       },

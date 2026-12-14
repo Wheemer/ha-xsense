@@ -62,11 +62,13 @@
           "recording_cache_mode": "Alleen afspelen stuurt HLS-media op aanvraag via Home Assistant door zonder volledige clips te bewaren. De bewaarmodus houdt lokale kopieën bij volgens de onderstaande limieten."
         },
         "menu_options": {
+          "backup": "Reservekopie",
           "recordings": "Opnamen",
           "local_mqtt": "Lokale MQTT (SBS50)",
           "local_mqtt_device": "Apparaatverbinding"
         }
       },
+      "backup": {"title":"X-Sense: Reservekopie","description":"[Reservekopie](/xsense-backup): Instellingen exporteren en importeren.","data":{"backup_panel_enabled":"Back-uppaneel tonen"}},
       "confirm_recording_media_storage_path": {
         "description": "De map voor de opnamecache verandert van `{old_path}` in `{new_path}`. Bestaande video's en thumbnails in de cache worden niet automatisch verplaatst. Verplaats eerst de bestaande mappen `hls`, `videos` en `thumbs` als u wilt dat oude opnamen in de cache beschikbaar blijven."
       },

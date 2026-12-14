@@ -62,11 +62,13 @@
           "recording_cache_mode": "Hanya pemutaran meneruskan media HLS melalui Home Assistant sesuai permintaan tanpa menyimpan klip lengkap. Mode penyimpanan menyimpan salinan lokal dengan batas di bawah ini."
         },
         "menu_options": {
+          "backup": "Cadangan",
           "recordings": "Rekaman",
           "local_mqtt": "MQTT lokal (SBS50)",
           "local_mqtt_device": "Koneksi perangkat"
         }
       },
+      "backup": {"title":"X-Sense: Cadangan","description":"[Cadangan](/xsense-backup): Ekspor dan impor pengaturan.","data":{"backup_panel_enabled":"Tampilkan panel cadangan"}},
       "confirm_recording_media_storage_path": {
         "description": "Folder cache rekaman akan berubah dari `{old_path}` menjadi `{new_path}`. Video dan thumbnail yang ada dalam cache tidak dipindahkan secara otomatis. Pindahkan folder `hls`, `videos` dan `thumbs` yang ada terlebih dahulu jika Anda ingin rekaman cache lama tetap tersedia."
       },

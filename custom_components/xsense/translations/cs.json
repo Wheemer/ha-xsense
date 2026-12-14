@@ -62,11 +62,13 @@
           "recording_cache_mode": "Pouze přehrávání předává média HLS na vyžádání přes Home Assistant bez uchovávání celých klipů. Režim uchovávání ukládá místní kopie podle níže uvedených limitů."
         },
         "menu_options": {
+          "backup": "Záloha",
           "recordings": "Nahrávky",
           "local_mqtt": "Místní MQTT (SBS50)",
           "local_mqtt_device": "Připojení zařízení"
         }
       },
+      "backup": {"title":"X-Sense: Záloha","description":"[Záloha](/xsense-backup): Export a import nastavení.","data":{"backup_panel_enabled":"Zobrazit panel zálohování"}},
       "confirm_recording_media_storage_path": {
         "description": "Složka mezipaměti záznamů se změní z `{old_path}` na `{new_path}`. Stávající videa a miniatury uložené v mezipaměti se nepřesouvají automaticky. Pokud chcete, aby staré nahrávky uložené v mezipaměti zůstaly dostupné, přesuňte nejprve existující složky `hls`, `videos` a `thumbs`."
       },

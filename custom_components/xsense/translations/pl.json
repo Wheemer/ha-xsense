@@ -62,11 +62,13 @@
           "recording_cache_mode": "Tryb tylko odtwarzanie przekazuje multimedia HLS przez Home Assistant na żądanie bez zachowywania pełnych klipów. Tryb zachowywania przechowuje lokalne kopie zgodnie z poniższymi limitami."
         },
         "menu_options": {
+          "backup": "Kopia zapasowa",
           "recordings": "Nagrania",
           "local_mqtt": "Lokalny MQTT (SBS50)",
           "local_mqtt_device": "Połączenie urządzenia"
         }
       },
+      "backup": {"title":"X-Sense: Kopia zapasowa","description":"[Kopia zapasowa](/xsense-backup): Eksportuj i importuj ustawienia.","data":{"backup_panel_enabled":"Pokaż panel kopii zapasowych"}},
       "confirm_recording_media_storage_path": {
         "description": "Folder pamięci podręcznej nagrań zmieni się z `{old_path}` na `{new_path}`. Istniejące filmy i miniatury zapisane w pamięci podręcznej nie są przenoszone automatycznie. Jeśli chcesz, aby stare nagrania w pamięci podręcznej pozostały dostępne, przenieś najpierw istniejące foldery `hls`, `videos` i `thumbs`."
       },

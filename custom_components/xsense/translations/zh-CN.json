@@ -62,11 +62,13 @@
           "recording_cache_mode": "仅播放模式按需通过 Home Assistant 代理 HLS 媒体，不保留完整片段。保留模式按下方限制保存本地副本。"
         },
         "menu_options": {
+          "backup": "备份",
           "recordings": "录像",
           "local_mqtt": "本地MQTT (SBS50)",
           "local_mqtt_device": "设备连接方式"
         }
       },
+      "backup": {"title":"X-Sense: 备份","description":"[备份](/xsense-backup): 导出和导入设置。","data":{"backup_panel_enabled":"显示备份面板"}},
       "confirm_recording_media_storage_path": {
         "description": "录制缓存文件夹将从 `{old_path}` 更改为 `{new_path}`。现有的缓存视频和缩略图不会自动移动。如果您希望旧的缓存录制内容保持可用，请先移动现有的 `hls`, `videos` 和 `thumbs` 文件夹。"
       },

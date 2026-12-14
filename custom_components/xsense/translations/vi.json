@@ -62,11 +62,13 @@
           "recording_cache_mode": "Chế độ chỉ phát lại chuyển tiếp nội dung HLS qua Home Assistant theo yêu cầu mà không lưu toàn bộ clip. Chế độ lưu giữ giữ bản sao cục bộ theo các giới hạn bên dưới."
         },
         "menu_options": {
+          "backup": "Bản sao lưu",
           "recordings": "Bản ghi",
           "local_mqtt": "MQTT cục bộ (SBS50)",
           "local_mqtt_device": "Kết nối thiết bị"
         }
       },
+      "backup": {"title":"X-Sense: Bản sao lưu","description":"[Bản sao lưu](/xsense-backup): Xuất và nhập cài đặt.","data":{"backup_panel_enabled":"Hiện bảng sao lưu"}},
       "confirm_recording_media_storage_path": {
         "description": "Thư mục bộ đệm ghi âm sẽ thay đổi từ `{old_path}` thành `{new_path}`. Các video và hình thu nhỏ hiện có trong bộ nhớ đệm không được di chuyển tự động. Trước tiên, hãy di chuyển các thư mục `hls`, `videos` và `thumbs` hiện có nếu bạn muốn các bản ghi cũ được lưu trong bộ nhớ đệm vẫn khả dụng."
       },
