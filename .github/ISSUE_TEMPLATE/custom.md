@@ -23,8 +23,8 @@ Please specify the versions used:
 
 - **Home Assistant Version** (z. B. 2026.12.2):
   (e.g., 2026.12.2)
-- **X-Sense-Integration Version** (z. B. 1.7.1-3):
-  (e.g., 1.7.1-3)
+- **X-Sense-Integration Version** (z. B. 1.7.1-4):
+  (e.g., 1.7.1-4)
 - **HACS Version** (z. B. 2.0.0):  
   (e.g., 2.0.0)
 
