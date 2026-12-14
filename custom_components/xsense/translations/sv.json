@@ -76,7 +76,7 @@
         "data": {
           "station": "Basstation",
           "change_broker": "Ändra sparade mäklarinställningar"
-        }
+        , "local_only": "Använd endast lokal MQTT"}
       },
       "local_mqtt_path": {
         "title": "Lokal MQTT (SBS50)",
@@ -112,6 +112,7 @@
     },
     "error": {
       "local_mqtt_unavailable": "Anslut först Home Assistants MQTT-integration till mäklaren.",
+      "local_mqtt_station_not_connected": "Inställningar skickade; kontrollera anslutningen i X-Sense-appen.",
       "local_mqtt_invalid_host": "Ange mäklarens IPv4-adress, inte ett värdnamn eller en URL.",
       "invalid_recording_media_path": "Använd en mapp under /media.",
       "local_mqtt_failed": "Kunde inte konfigurera lokal MQTT."
@@ -119,6 +120,7 @@
     "abort": {
       "local_mqtt_existing": "Stationens inställningar ändrades inte. Välj enhetsanslutning för att aktivera endast lokal MQTT för detektorer som stöds.",
       "local_mqtt_unavailable": "Anslut först Home Assistants MQTT-integration till mäklaren.",
+      "local_mqtt_station_not_connected": "Inställningar skickade; kontrollera anslutningen i X-Sense-appen.",
       "no_options": "Det finns inga konfigurerbara alternativ för detta X-Sense-konto.",
       "local_mqtt_configured": "Inställningar skickade; kontrollera anslutningen i X-Sense-appen."
     }

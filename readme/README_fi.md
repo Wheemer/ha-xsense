@@ -21,7 +21,6 @@ Vaatii Home Assistant Core 2026.12.2:n tai uudemman. Lisää `https://github.com
 
 Säilytä nykyinen X-Sense-integraatio ja sen entiteetit tietovarastoa vaihtaessasi. Varmuuskopioi ensin; älä luo toista integraatiota.
 
-Määritä tuetuille SBS50-ilmaisimille paikallinen välittäjä ja valitse **Laitteen yhteys → Käytä vain paikallista MQTT:tä**. Muut laitteet ja kamerat käyttävät edelleen pilveä. MQTT-opas selittää mallikohtaiset saatavuus- ja hälytyssäännöt.
 
 Valitse kamera ja päivämäärä, hae aikajanalta ja lähennä tarkkuutta varten. Toisto jatkuu saman kameran ja päivän seuraavasta leikkeestä. Opas selittää aukot, uudelleenyritykset ja tallennuksen.
 

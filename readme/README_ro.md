@@ -21,7 +21,6 @@ Necesită Home Assistant Core 2026.12.2 sau mai nou. Adăugați `https://github.
 
 La schimbarea depozitului păstrați intrarea X-Sense și entitățile sale. Faceți întâi o copie de siguranță; nu creați o a doua intrare.
 
-Pentru detectoarele SBS50 acceptate configurați brokerul local și alegeți **Conexiunea dispozitivului → Folosește doar MQTT local**. Alte dispozitive și camere folosesc în continuare cloudul. Ghidul MQTT explică disponibilitatea și alarmele pe model.
 
 Alegeți camera și data, căutați pe cronologie și măriți pentru precizie. Redarea continuă cu următorul clip al aceleiași camere și date. Ghidul explică golurile, reîncercarea și stocarea.
 

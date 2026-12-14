@@ -76,7 +76,7 @@
         "data": {
           "station": "Базовая станция",
           "change_broker": "Изменить сохранённые настройки брокера"
-        }
+        , "local_only": "Использовать только локальный MQTT"}
       },
       "local_mqtt_path": {
         "title": "Локальный MQTT (SBS50)",
@@ -112,6 +112,7 @@
     },
     "error": {
       "local_mqtt_unavailable": "Сначала подключите интеграцию MQTT в Home Assistant к брокеру.",
+      "local_mqtt_station_not_connected": "Настройки отправлены; проверьте подключение в приложении X-Sense.",
       "local_mqtt_invalid_host": "Введите IPv4-адрес брокера, а не имя хоста или URL.",
       "invalid_recording_media_path": "Используйте папку в разделе /media.",
       "local_mqtt_failed": "Не удалось настроить локальный MQTT."
@@ -119,6 +120,7 @@
     "abort": {
       "local_mqtt_existing": "Настройки станции не изменены. В настройках подключения устройства можно включить только локальный MQTT для поддерживаемых извещателей.",
       "local_mqtt_unavailable": "Сначала подключите интеграцию MQTT в Home Assistant к брокеру.",
+      "local_mqtt_station_not_connected": "Настройки отправлены; проверьте подключение в приложении X-Sense.",
       "no_options": "Для этой учетной записи X-Sense нет настраиваемых параметров.",
       "local_mqtt_configured": "Настройки отправлены; проверьте подключение в приложении X-Sense."
     }

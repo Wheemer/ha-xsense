@@ -76,7 +76,7 @@
         "data": {
           "station": "Estação base",
           "change_broker": "Alterar as definições guardadas do broker"
-        }
+        , "local_only": "Usar apenas MQTT local"}
       },
       "local_mqtt_path": {
         "title": "MQTT local (SBS50)",
@@ -112,6 +112,7 @@
     },
     "error": {
       "local_mqtt_unavailable": "Ligue primeiro a integração MQTT do Home Assistant ao broker.",
+      "local_mqtt_station_not_connected": "Configuração enviada; verifique a ligação na aplicação X-Sense.",
       "local_mqtt_invalid_host": "Introduza o endereço IPv4 do broker, não um nome de anfitrião nem um URL.",
       "invalid_recording_media_path": "Use uma pasta em /media.",
       "local_mqtt_failed": "Não foi possível configurar MQTT local."
@@ -119,6 +120,7 @@
     "abort": {
       "local_mqtt_existing": "As definições da estação não foram alteradas. Na ligação do dispositivo, escolha apenas MQTT local para os detetores compatíveis.",
       "local_mqtt_unavailable": "Ligue primeiro a integração MQTT do Home Assistant ao broker.",
+      "local_mqtt_station_not_connected": "Configuração enviada; verifique a ligação na aplicação X-Sense.",
       "no_options": "Não há opções configuráveis ​​para esta conta X-Sense.",
       "local_mqtt_configured": "Configuração enviada; verifique a ligação na aplicação X-Sense."
     }

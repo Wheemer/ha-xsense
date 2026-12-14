@@ -76,7 +76,7 @@
         "data": {
           "station": "Stasiun basis",
           "change_broker": "Ubah pengaturan broker tersimpan"
-        }
+        , "local_only": "Gunakan hanya MQTT lokal"}
       },
       "local_mqtt_path": {
         "title": "MQTT lokal (SBS50)",
@@ -112,6 +112,7 @@
     },
     "error": {
       "local_mqtt_unavailable": "Hubungkan integrasi MQTT Home Assistant ke broker terlebih dahulu.",
+      "local_mqtt_station_not_connected": "Pengaturan dikirim; periksa koneksi di aplikasi X-Sense.",
       "local_mqtt_invalid_host": "Masukkan alamat IPv4 broker, bukan nama host atau URL.",
       "invalid_recording_media_path": "Gunakan folder di bawah /media.",
       "local_mqtt_failed": "Tidak dapat mengonfigurasi MQTT lokal."
@@ -119,6 +120,7 @@
     "abort": {
       "local_mqtt_existing": "Pengaturan stasiun tidak berubah. Pilih koneksi perangkat untuk memakai MQTT lokal saja pada detektor yang didukung.",
       "local_mqtt_unavailable": "Hubungkan integrasi MQTT Home Assistant ke broker terlebih dahulu.",
+      "local_mqtt_station_not_connected": "Pengaturan dikirim; periksa koneksi di aplikasi X-Sense.",
       "no_options": "Tidak ada opsi yang dapat dikonfigurasi untuk akun X-Sense ini.",
       "local_mqtt_configured": "Pengaturan dikirim; periksa koneksi di aplikasi X-Sense."
     }

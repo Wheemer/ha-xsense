@@ -76,7 +76,7 @@
         "data": {
           "station": "베이스 스테이션",
           "change_broker": "저장된 브로커 설정 변경"
-        }
+        , "local_only": "로컬 MQTT만 사용"}
       },
       "local_mqtt_path": {
         "title": "로컬 MQTT (SBS50)",
@@ -112,6 +112,7 @@
     },
     "error": {
       "local_mqtt_unavailable": "먼저 Home Assistant의 MQTT 통합을 브로커에 연결하세요.",
+      "local_mqtt_station_not_connected": "설정을 전송했습니다. X-Sense 앱에서 연결을 확인하세요.",
       "local_mqtt_invalid_host": "호스트 이름이나 URL이 아닌 브로커의 IPv4 주소를 입력하세요.",
       "invalid_recording_media_path": "/media 아래의 폴더를 사용하세요.",
       "local_mqtt_failed": "로컬 MQTT를 설정할 수 없습니다."
@@ -119,6 +120,7 @@
     "abort": {
       "local_mqtt_existing": "스테이션 설정은 변경되지 않았습니다. 지원되는 감지기의 기기 연결 설정에서 로컬 MQTT 전용을 선택할 수 있습니다.",
       "local_mqtt_unavailable": "먼저 Home Assistant의 MQTT 통합을 브로커에 연결하세요.",
+      "local_mqtt_station_not_connected": "설정을 전송했습니다. X-Sense 앱에서 연결을 확인하세요.",
       "no_options": "이 X-Sense 계정에 대해 구성 가능한 옵션이 없습니다.",
       "local_mqtt_configured": "설정을 전송했습니다. X-Sense 앱에서 연결을 확인하세요."
     }

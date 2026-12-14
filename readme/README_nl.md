@@ -21,7 +21,6 @@ Vereist Home Assistant Core 2026.12.2 of nieuwer. Voeg `https://github.com/Wheem
 
 Behoud de bestaande X-Sense-integratie en entiteiten wanneer je van repository wisselt. Maak eerst een back-up; voeg geen tweede integratie toe.
 
-Stel voor ondersteunde SBS50-melders de lokale broker in en kies **Apparaatverbinding → Alleen lokale MQTT gebruiken**. Andere apparaten en camera’s blijven de cloud gebruiken. De MQTT-handleiding beschrijft beschikbaarheid en alarmregels per model.
 
 Kies camera en datum, zoek via de tijdlijn en zoom in voor nauwkeurigheid. Het afspelen gaat verder met de volgende clip van dezelfde camera en datum. De handleiding beschrijft gaten, opnieuw proberen en opslag.
 

@@ -76,7 +76,7 @@
         "data": {
           "station": "Trạm gốc",
           "change_broker": "Đổi cài đặt broker đã lưu"
-        }
+        , "local_only": "Chỉ sử dụng MQTT cục bộ"}
       },
       "local_mqtt_path": {
         "title": "MQTT cục bộ (SBS50)",
@@ -112,6 +112,7 @@
     },
     "error": {
       "local_mqtt_unavailable": "Trước tiên, kết nối tích hợp MQTT của Home Assistant với broker.",
+      "local_mqtt_station_not_connected": "Đã gửi cài đặt; kiểm tra kết nối trong ứng dụng X-Sense.",
       "local_mqtt_invalid_host": "Nhập địa chỉ IPv4 của broker, không phải tên máy chủ hay URL.",
       "invalid_recording_media_path": "Sử dụng thư mục trong /media.",
       "local_mqtt_failed": "Không thể cấu hình MQTT cục bộ."
@@ -119,6 +120,7 @@
     "abort": {
       "local_mqtt_existing": "Cài đặt trạm vẫn giữ nguyên. Trong mục kết nối thiết bị, chọn chỉ dùng MQTT cục bộ cho các đầu báo được hỗ trợ.",
       "local_mqtt_unavailable": "Trước tiên, kết nối tích hợp MQTT của Home Assistant với broker.",
+      "local_mqtt_station_not_connected": "Đã gửi cài đặt; kiểm tra kết nối trong ứng dụng X-Sense.",
       "no_options": "Không có tùy chọn có thể định cấu hình nào cho tài khoản X-Sense này.",
       "local_mqtt_configured": "Đã gửi cài đặt; kiểm tra kết nối trong ứng dụng X-Sense."
     }

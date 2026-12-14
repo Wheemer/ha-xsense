@@ -21,7 +21,6 @@ Reikia Home Assistant Core 2026.12.2 arba naujesnio. Pridėkite `https://github.
 
 Keisdami saugyklą išsaugokite esamą X-Sense įrašą ir esybes. Pirmiausia sukurkite atsarginę kopiją; nekurkite antro įrašo.
 
-Palaikomiems SBS50 detektoriams nustatykite vietinį tarpininką ir pasirinkite **Įrenginio ryšys → Naudoti tik vietinį MQTT**. Kiti įrenginiai ir kameros toliau naudoja debesį. MQTT vadove paaiškintas modelių pasiekiamumas ir aliarmai.
 
 Pasirinkite kamerą ir datą, ieškokite laiko juostoje ir priartinkite tikslumui. Atkūrimas tęsiamas kitu tos pačios kameros ir datos klipu. Vadove paaiškintos spragos, pakartotiniai bandymai ir saugojimas.
 

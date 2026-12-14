@@ -76,7 +76,7 @@
         "data": {
           "station": "Tukiasema",
           "change_broker": "Muuta tallennettuja välittäjäasetuksia"
-        }
+        , "local_only": "Käytä vain paikallista MQTT:tä"}
       },
       "local_mqtt_path": {
         "title": "Paikallinen MQTT (SBS50)",
@@ -112,6 +112,7 @@
     },
     "error": {
       "local_mqtt_unavailable": "Yhdistä ensin Home Assistantin MQTT-integraatio välittäjään.",
+      "local_mqtt_station_not_connected": "Asetukset lähetetty; tarkista yhteys X-Sense-sovelluksessa.",
       "local_mqtt_invalid_host": "Anna välittäjän IPv4-osoite, älä isäntänimeä tai URL-osoitetta.",
       "invalid_recording_media_path": "Käytä /media-kohdassa olevaa kansiota.",
       "local_mqtt_failed": "Paikallisen MQTT:n määritys epäonnistui."
@@ -119,6 +120,7 @@
     "abort": {
       "local_mqtt_existing": "Aseman asetuksia ei muutettu. Valitse laitteen yhteysasetuksissa vain paikallinen MQTT tuetuille ilmaisimille.",
       "local_mqtt_unavailable": "Yhdistä ensin Home Assistantin MQTT-integraatio välittäjään.",
+      "local_mqtt_station_not_connected": "Asetukset lähetetty; tarkista yhteys X-Sense-sovelluksessa.",
       "no_options": "Tälle X-Sense-tilille ei ole määritettäviä vaihtoehtoja.",
       "local_mqtt_configured": "Asetukset lähetetty; tarkista yhteys X-Sense-sovelluksessa."
     }

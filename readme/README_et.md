@@ -21,7 +21,6 @@ Vajalik on Home Assistant Core 2026.12.2 või uuem. Lisage `https://github.com/W
 
 Säilitage hoidla vahetamisel olemasolev X-Sense’i integratsioon ja olemid. Tehke kõigepealt varukoopia; ärge looge teist kirjet.
 
-Toetatud SBS50-anduritele seadistage kohalik vahendaja ja valige **Seadme ühendus → Kasuta ainult kohalikku MQTT-d**. Muud seadmed ja kaamerad kasutavad endiselt pilve. MQTT-juhend selgitab mudelipõhiseid saadavuse ja alarmi reegleid.
 
 Valige kaamera ja kuupäev, otsige ajajoonel ning suurendage täpsuse jaoks. Taasesitus jätkub sama kaamera ja kuupäeva järgmise klipiga. Juhend selgitab lünki, korduskatseid ja salvestamist.
 

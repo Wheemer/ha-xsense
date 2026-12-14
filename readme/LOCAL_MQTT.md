@@ -23,8 +23,12 @@ menu. This follows the X-Sense Android app's Home Assistant configuration path.
    appear under Home Assistant's **MQTT** integration after the SBS50 publishes
    discovery messages. Saving the settings does not confirm that the base
    station connected or published data.
-5. Under **Device transport**, select a supported detector and check **Use
-   Local MQTT only**. Leave it unchecked to keep the existing cloud behavior.
+5. **Use Local MQTT only for this SBS50** switches supported detectors on
+   that station together after the SBS50 reports a broker connection. Until
+   then they remain on cloud; retry the station option once it connects.
+   Other stations, unsupported
+   products, and cameras keep their existing cloud paths. Clear the same
+   station setting to return its detectors to cloud.
 
 The APK gates the feature at SBS50 firmware 1.7.0. The firmware implements the
 actual publishing, so availability may vary by firmware and device model.
@@ -66,8 +70,9 @@ entities. Existing entity IDs, history, and automations are not migrated.
 
 This table describes this integration's existing X-Sense entities, not every
 entity that Home Assistant's MQTT integration may create from native discovery.
-All rows require an SBS50 and an exact station/child identity match. Merely
-enabling the broker does not switch a detector to local-only mode.
+All rows require an SBS50 and an exact station/child identity match. Completing
+the station setup switches supported detectors; enabling the broker outside
+this integration does not.
 
 | Model | Local state on existing entities | Local-only availability and replay |
 |---|---|---|
@@ -78,7 +83,7 @@ enabling the broker does not switch a detector to local-only mode.
 | XP0A-MR | Separate smoke and CO channels using matching SBS50 discovery, plus the existing combined alarm | Requires matching connectivity discovery and a live online report. Either active channel raises the combined alarm; both channels must report a live clear while online before it clears. Retained clears are ignored. |
 
 Cloud-only controls (including test, mute and volume) and cloud-only readings
-are unavailable for the detector when **Use Local MQTT only** is selected.
+are unavailable for supported detectors when the station uses **Local MQTT only**.
 This option does not provide unverified local commands. Other detectors,
 station functions and cameras retain their existing cloud behavior.
 
@@ -127,7 +132,8 @@ and cloud clear recovery decisions. For an unmapped model, a redacted device
 diagnostics export from Home Assistant's MQTT integration can provide the
 discovery and state payloads that X-Sense does not yet subscribe to. Keep the
 same replacement identifiers across topics and payloads so they can be matched.
-To return a detector to cloud behavior, uncheck **Use Local MQTT only**.
+To return a station's supported detectors to cloud behavior, clear
+**Use Local MQTT only for this SBS50** in the station options.
 That does not disable the shared broker. Disable station publishing in the
 X-Sense app if no devices use it. Home Assistant manages its native MQTT
 discovery entities separately.

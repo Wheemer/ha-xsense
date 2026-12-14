@@ -76,7 +76,7 @@
         "data": {
           "station": "Bazna postaja",
           "change_broker": "Spremeni shranjene nastavitve posrednika"
-        }
+        , "local_only": "Uporabi samo lokalni MQTT"}
       },
       "local_mqtt_path": {
         "title": "Lokalni MQTT (SBS50)",
@@ -112,6 +112,7 @@
     },
     "error": {
       "local_mqtt_unavailable": "Najprej povežite integracijo MQTT v Home Assistant s posrednikom.",
+      "local_mqtt_station_not_connected": "Nastavitve poslane; preverite povezavo v aplikaciji X-Sense.",
       "local_mqtt_invalid_host": "Vnesite naslov IPv4 posrednika, ne imena gostitelja ali URL-ja.",
       "invalid_recording_media_path": "Uporabite mapo pod /media.",
       "local_mqtt_failed": "Lokalnega MQTT ni bilo mogoče nastaviti."
@@ -119,6 +120,7 @@
     "abort": {
       "local_mqtt_existing": "Nastavitve postaje niso bile spremenjene. V povezavi naprave lahko za podprte detektorje izberete samo lokalni MQTT.",
       "local_mqtt_unavailable": "Najprej povežite integracijo MQTT v Home Assistant s posrednikom.",
+      "local_mqtt_station_not_connected": "Nastavitve poslane; preverite povezavo v aplikaciji X-Sense.",
       "no_options": "Za ta račun X-Sense ni nastavljivih možnosti.",
       "local_mqtt_configured": "Nastavitve poslane; preverite povezavo v aplikaciji X-Sense."
     }

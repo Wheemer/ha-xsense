@@ -76,7 +76,7 @@
         "data": {
           "station": "Bázisállomás",
           "change_broker": "Mentett brokerbeállítások módosítása"
-        }
+        , "local_only": "Csak helyi MQTT használata"}
       },
       "local_mqtt_path": {
         "title": "Helyi MQTT (SBS50)",
@@ -112,6 +112,7 @@
     },
     "error": {
       "local_mqtt_unavailable": "Először csatlakoztassa a Home Assistant MQTT-integrációját a brokerhez.",
+      "local_mqtt_station_not_connected": "Beállítások elküldve; ellenőrizze a kapcsolatot az X-Sense alkalmazásban.",
       "local_mqtt_invalid_host": "A broker IPv4-címét adja meg, ne gépnevet vagy URL-t.",
       "invalid_recording_media_path": "Használjon egy mappát a /media alatt.",
       "local_mqtt_failed": "A helyi MQTT beállítása sikertelen."
@@ -119,6 +120,7 @@
     "abort": {
       "local_mqtt_existing": "Az állomás beállításai nem változtak. Az eszköz kapcsolatánál állítható be a csak helyi MQTT a támogatott érzékelőkhöz.",
       "local_mqtt_unavailable": "Először csatlakoztassa a Home Assistant MQTT-integrációját a brokerhez.",
+      "local_mqtt_station_not_connected": "Beállítások elküldve; ellenőrizze a kapcsolatot az X-Sense alkalmazásban.",
       "no_options": "Ehhez az X-Sense-fiókhoz nincsenek konfigurálható beállítások.",
       "local_mqtt_configured": "Beállítások elküldve; ellenőrizze a kapcsolatot az X-Sense alkalmazásban."
     }

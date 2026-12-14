@@ -76,7 +76,7 @@
         "data": {
           "station": "Tugijaam",
           "change_broker": "Muuda salvestatud maakleri seadeid"
-        }
+        , "local_only": "Kasuta ainult kohalikku MQTT-d"}
       },
       "local_mqtt_path": {
         "title": "Kohalik MQTT (SBS50)",
@@ -112,6 +112,7 @@
     },
     "error": {
       "local_mqtt_unavailable": "Ühenda Home Assistanti MQTT-integratsioon esmalt maakleriga.",
+      "local_mqtt_station_not_connected": "Seaded saadetud; kontrollige ühendust X-Sense’i rakenduses.",
       "local_mqtt_invalid_host": "Sisesta maakleri IPv4-aadress, mitte hostinimi ega URL.",
       "invalid_recording_media_path": "Kasutage /media all olevat kausta.",
       "local_mqtt_failed": "Kohaliku MQTT seadistamine ebaõnnestus."
@@ -119,6 +120,7 @@
     "abort": {
       "local_mqtt_existing": "Jaama seadeid ei muudetud. Toetatud andurite puhul vali seadme ühenduse alt ainult kohalik MQTT.",
       "local_mqtt_unavailable": "Ühenda Home Assistanti MQTT-integratsioon esmalt maakleriga.",
+      "local_mqtt_station_not_connected": "Seaded saadetud; kontrollige ühendust X-Sense’i rakenduses.",
       "no_options": "Selle X-Sense konto jaoks pole konfigureeritavaid valikuid.",
       "local_mqtt_configured": "Seaded saadetud; kontrollige ühendust X-Sense’i rakenduses."
     }

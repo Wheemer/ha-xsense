@@ -76,7 +76,7 @@
         "data": {
           "station": "Σταθμός βάσης",
           "change_broker": "Αλλαγή αποθηκευμένων ρυθμίσεων διαμεσολαβητή"
-        }
+        , "local_only": "Χρήση μόνο τοπικού MQTT"}
       },
       "local_mqtt_path": {
         "title": "Τοπικό MQTT (SBS50)",
@@ -112,6 +112,7 @@
     },
     "error": {
       "local_mqtt_unavailable": "Συνδέστε πρώτα την ενσωμάτωση MQTT του Home Assistant στον διαμεσολαβητή.",
+      "local_mqtt_station_not_connected": "Οι ρυθμίσεις στάλθηκαν· ελέγξτε τη σύνδεση στην εφαρμογή X-Sense.",
       "local_mqtt_invalid_host": "Εισαγάγετε τη διεύθυνση IPv4 του διαμεσολαβητή, όχι όνομα υπολογιστή ή URL.",
       "invalid_recording_media_path": "Χρησιμοποιήστε έναν φάκελο στην περιοχή /media.",
       "local_mqtt_failed": "Αποτυχία ρύθμισης τοπικού MQTT."
@@ -119,6 +120,7 @@
     "abort": {
       "local_mqtt_existing": "Οι ρυθμίσεις του σταθμού δεν άλλαξαν. Επιλέξτε τη σύνδεση συσκευής για αποκλειστικά τοπικό MQTT στους υποστηριζόμενους ανιχνευτές.",
       "local_mqtt_unavailable": "Συνδέστε πρώτα την ενσωμάτωση MQTT του Home Assistant στον διαμεσολαβητή.",
+      "local_mqtt_station_not_connected": "Οι ρυθμίσεις στάλθηκαν· ελέγξτε τη σύνδεση στην εφαρμογή X-Sense.",
       "no_options": "Δεν υπάρχουν επιλογές με δυνατότητα διαμόρφωσης για αυτόν τον λογαριασμό X-Sense.",
       "local_mqtt_configured": "Οι ρυθμίσεις στάλθηκαν· ελέγξτε τη σύνδεση στην εφαρμογή X-Sense."
     }

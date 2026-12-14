@@ -33,7 +33,13 @@ from .const import (
     POLL_INTERVAL_MIN,
 )
 from .identity_store import MQTTDiscoveryValidation
-from .local_transport import local_device_key, restore_local_devices
+from .local_transport import (
+    CONF_LOCAL_MQTT_ONLY,
+    local_device_key,
+    local_device_record,
+    local_station_serials,
+    restore_local_devices,
+)
 from .mqtt import DEFAULT_ENCODING, DEFAULT_SUBSCRIBE_QOS, XSenseMQTT
 from .python_xsense import (
     AsyncXSense,
@@ -272,6 +278,21 @@ class XSenseDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 return True, None
             return True, (str(address), port_number)
 
+    async def async_local_mqtt_connected(self, station: Station) -> bool:
+        """Use the SBS50 link report; the APK treats status 0 as connected."""
+        async with self._async_operation():
+            if self.xsense is None:
+                return False
+            async with asyncio.timeout(10):
+                response = await self.xsense.get_local_mqtt_status(station)
+            state = response.get("state") if isinstance(response, dict) else None
+            reported = state.get("reported") if isinstance(state, dict) else None
+            return (
+                isinstance(reported, dict)
+                and reported.get("stationSN") == station.sn
+                and reported.get("linkStatus") == "0"
+            )
+
     async def async_configure_local_mqtt(
         self, station: Station, *, enabled: bool, host: str, port: int,
         username: str, password: str,
@@ -284,10 +305,12 @@ class XSenseDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 raise HomeAssistantError("SBS50 settings require a connected X-Sense cloud session")
 
             topic = f"$aws/things/{station.shadow_name}{_LOCAL_MQTT_SETTINGS_REPORT}"
+            link_topic = f"$aws/things/{station.shadow_name}{_LOCAL_MQTT_LINK_REPORT}"
             pending = self._pending_local_mqtt_reports
-            if topic in pending:
+            if topic in pending or link_topic in pending:
                 raise HomeAssistantError("An SBS50 MQTT settings change is already pending")
             confirmed = asyncio.Event()
+            linked = asyncio.Event()
             submitted = None
             unsubscribe = None
             expected = {
@@ -312,11 +335,24 @@ class XSenseDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     return
                 confirmed.set()
 
+            def on_link(report: dict) -> None:
+                if submitted is None or report.get("stationSN") != station.sn:
+                    return
+                timestamp = report.get("time")
+                if (
+                    isinstance(timestamp, str) and len(timestamp) == 14
+                    and timestamp.isdecimal() and timestamp < submitted
+                ):
+                    return
+                if report.get("linkStatus") == "0":
+                    linked.set()
+
             @callback
             def on_shadow(_message) -> None:
                 """The cloud dispatcher delivers raw shadow updates by topic."""
 
             pending[topic] = on_report
+            pending[link_topic] = on_link
             try:
                 async with asyncio.timeout(_LOCAL_MQTT_CONFIRM_TIMEOUT):
                     unsubscribe = await mqtt.async_subscribe(
@@ -333,10 +369,13 @@ class XSenseDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     if isinstance(result, dict) and result.get("code"):
                         raise HomeAssistantError("SBS50 rejected the broker configuration")
                     await confirmed.wait()
+                    if enabled:
+                        await linked.wait()
             except TimeoutError as err:
-                raise HomeAssistantError("SBS50 did not confirm the broker settings") from err
+                raise HomeAssistantError("SBS50 did not confirm the broker settings or connection") from err
             finally:
                 pending.pop(topic, None)
+                pending.pop(link_topic, None)
                 if unsubscribe is not None:
                     unsubscribe()
 
@@ -1022,6 +1061,7 @@ class XSenseDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
 
             self._merge_cached_camera_stations(stations)
             _deduplicate_camera_devices(stations, devices)
+            self._promote_local_station_children(stations, devices)
             LOGGER.debug(
                 "X-Sense coordinator refresh summary: stations=%s devices=%s camera_initialized=%s camera_cache=%s mqtt_servers=%s mqtt_connected=%s",
                 len(stations),
@@ -1060,6 +1100,52 @@ class XSenseDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 "stations": stations,
                 "devices": devices,
             }
+
+    def _promote_local_station_children(self, stations: dict, devices: dict) -> None:
+        """Apply a station choice to children discovered after it was saved."""
+        options = getattr(getattr(self, "entry", None), "options", {})
+        selected_stations = local_station_serials(options)
+        if not selected_stations:
+            return
+        stored = options.get(CONF_LOCAL_MQTT_ONLY)
+        records = dict(stored) if isinstance(stored, dict) else {}
+        changed = False
+        local_devices = self._local_only_devices
+        known_keys = {local_device_key(device) for device in local_devices.values()}
+        for station in stations.values():
+            if (
+                getattr(station, "type", None) != "SBS50"
+                or not isinstance(station.sn, str)
+                or station.sn.casefold() not in selected_stations
+            ):
+                continue
+            for device_id, device in list(station.devices.items()):
+                key = local_device_key(device)
+                if key is None or key in known_keys:
+                    continue
+                record = local_device_record(device)
+                restored = restore_local_devices({CONF_LOCAL_MQTT_ONLY: {key: record}})
+                if not restored:
+                    continue
+                local = next(iter(restored.values()))
+                local_id = device_id if device_id not in local_devices else f"local-mqtt:{key}"
+                local_devices[local_id] = local
+                known_keys.add(key)
+                records[key] = record
+                station.cloud_excluded_children[device.sn.casefold()] = device_id
+                self.xsense.cloud_excluded_children.setdefault(station.sn.casefold(), {})[
+                    device.sn.casefold()
+                ] = device_id
+                station.devices.pop(device_id)
+                station.device_by_sn.pop(device.sn, None)
+                devices.pop(device_id, None)
+                changed = True
+        if changed:
+            entry_options = dict(getattr(self.entry, "options", {}))
+            entry_options[CONF_LOCAL_MQTT_ONLY] = records
+            updater = getattr(getattr(self.hass, "config_entries", None), "async_update_entry", None)
+            if callable(updater):
+                updater(self.entry, options=entry_options)
 
     async def _update_cameras(self) -> bool:
         """Fetch camera metadata from the Android app IPC/ADDX APIs when present.

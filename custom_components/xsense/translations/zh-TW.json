@@ -76,7 +76,7 @@
         "data": {
           "station": "基地台",
           "change_broker": "變更已儲存的代理伺服器設定"
-        }
+        , "local_only": "僅使用本機 MQTT"}
       },
       "local_mqtt_path": {
         "title": "本機MQTT (SBS50)",
@@ -112,6 +112,7 @@
     },
     "error": {
       "local_mqtt_unavailable": "請先將 Home Assistant 的 MQTT 整合連線至代理伺服器。",
+      "local_mqtt_station_not_connected": "設定已傳送；請在X-Sense應用程式中檢查連線。",
       "local_mqtt_invalid_host": "請輸入代理伺服器的 IPv4 位址，而非主機名稱或 URL。",
       "invalid_recording_media_path": "請使用 /media 下的資料夾。",
       "local_mqtt_failed": "無法設定本機MQTT。"
@@ -119,6 +120,7 @@
     "abort": {
       "local_mqtt_existing": "基地台設定未變更。可在裝置連線設定中讓支援的偵測器僅使用本機 MQTT。",
       "local_mqtt_unavailable": "請先將 Home Assistant 的 MQTT 整合連線至代理伺服器。",
+      "local_mqtt_station_not_connected": "設定已傳送；請在X-Sense應用程式中檢查連線。",
       "no_options": "此 X-Sense 帳戶沒有可設定選項。",
       "local_mqtt_configured": "設定已傳送；請在X-Sense應用程式中檢查連線。"
     }

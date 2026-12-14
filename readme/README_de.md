@@ -21,7 +21,6 @@ Erfordert Home Assistant Core 2026.12.2 oder neuer. `https://github.com/Wheemer/
 
 Beim Repository-Wechsel den vorhandenen X-Sense-Eintrag und seine Entitäten behalten. Zuerst ein Backup erstellen; keinen zweiten Integrationseintrag anlegen.
 
-Für unterstützte SBS50-Melder den lokalen Broker einrichten und **Geräteverbindung → Nur lokales MQTT verwenden** wählen. Andere Geräte und Kameras behalten ihren Cloud-Zugang. Die MQTT-Anleitung erklärt Verfügbarkeit und Alarmregeln je Modell.
 
 Kamera und Datum auswählen, auf der Zeitleiste suchen und für Genauigkeit vergrößern. Die Wiedergabe wechselt zum nächsten Clip derselben Kamera und desselben Datums. Die Aufnahmeanleitung erklärt Lücken, Wiederholungen und Speicherung.
 

@@ -76,7 +76,7 @@
         "data": {
           "station": "Basestasjon",
           "change_broker": "Endre lagrede meglerinnstillinger"
-        }
+        , "local_only": "Bruk bare lokal MQTT"}
       },
       "local_mqtt_path": {
         "title": "Lokal MQTT (SBS50)",
@@ -112,6 +112,7 @@
     },
     "error": {
       "local_mqtt_unavailable": "Koble først Home Assistants MQTT-integrasjon til megleren.",
+      "local_mqtt_station_not_connected": "Innstillinger sendt; kontroller forbindelsen i X-Sense-appen.",
       "local_mqtt_invalid_host": "Skriv inn meglerens IPv4-adresse, ikke et vertsnavn eller en URL.",
       "invalid_recording_media_path": "Bruk en mappe under /media.",
       "local_mqtt_failed": "Kunne ikke konfigurere lokal MQTT."
@@ -119,6 +120,7 @@
     "abort": {
       "local_mqtt_existing": "Stasjonens innstillinger er uendret. Velg enhetstilkobling for å bruke bare lokal MQTT på støttede detektorer.",
       "local_mqtt_unavailable": "Koble først Home Assistants MQTT-integrasjon til megleren.",
+      "local_mqtt_station_not_connected": "Innstillinger sendt; kontroller forbindelsen i X-Sense-appen.",
       "no_options": "Det er ingen konfigurerbare alternativer for denne X-Sense-kontoen.",
       "local_mqtt_configured": "Innstillinger sendt; kontroller forbindelsen i X-Sense-appen."
     }
