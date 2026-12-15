@@ -622,10 +622,11 @@ class XSenseOptionsFlow(config_entries.OptionsFlow):
         )
 
     def _local_mqtt_devices(self):
+        from .native_mqtt import mark_device
         coordinator = getattr(self.hass, "data", {}).get(DOMAIN, {}).get(self._entry_id)
         data = getattr(coordinator, "data", None) or {}
         return {
-            key: device for device in data.get("devices", {}).values()
+            key: device for device in (mark_device(self.hass, item) for item in data.get("devices", {}).values())
             if (key := local_device_key(device)) is not None
         }
 

@@ -103,6 +103,57 @@ def test_topic_does_not_guess_or_subscribe_other_models():
     assert _local_xs0b_topic(detector(), "battery_end_of_use") is None
 
 
+@pytest.mark.parametrize("first_clear", ["smoke_alarm_status", "co_alarm_status"])
+def test_sc07mr_requires_matching_discovery_and_independent_live_clears(first_clear):
+    device = detector(model="SC07-MR")
+    alarm = SBS50LocalOnlyAlarm(device, "alarm_status")
+    node = alarm.connectivity.node
+    configs = {}
+    for key, device_class in (
+        ("link", "connectivity"), ("smoke_alarm_status", "smoke"),
+        ("co_alarm_status", "carbon_monoxide"),
+    ):
+        topic, config = _discovery_packet(node, "SC07-MR", device_class, key, "Raised", "Ended")
+        configs[key] = config
+        # Another model's otherwise-identical discovery must not establish a route.
+        wrong = config | {"device": {"model": "XP0A-MR", "identifiers": [node]}}
+        alarm.update(topic, json.dumps(wrong), retain=True)
+        assert alarm.value is None
+        alarm.update(topic, json.dumps(config), retain=True)
+    alarm.update(configs["link"]["state_topic"], '{"status":"Raised"}', retain=False)
+    assert alarm.value is None
+    for key in ("smoke_alarm_status", "co_alarm_status"):
+        assert _local_xs0b_topic(device, key) is None  # No guessed state topic.
+        alarm.update(configs[key]["state_topic"], '{"status":"Raised"}', retain=False)
+    assert alarm.value is True
+    alarm.update(configs[first_clear]["state_topic"], '{"status":"Ended"}', retain=False)
+    assert alarm.value is True
+    other = "co_alarm_status" if first_clear == "smoke_alarm_status" else "smoke_alarm_status"
+    alarm.update(configs[other]["state_topic"], '{"status":"Ended"}', retain=True)
+    assert alarm.value is True
+    alarm.update(configs[other]["state_topic"], '{"status":"Ended"}', retain=False)
+    assert alarm.value is False
+
+
+@pytest.mark.parametrize(("code", "expected"), [("0", False), ("1", True), ("2", True), ("3", True)])
+def test_sc07mr_cloud_combined_alarm_is_unchanged_without_local_only(monkeypatch, code, expected):
+    device = detector(model="SC07-MR")
+    device.set_data({"alarmStatus": code})
+    sensor = object.__new__(XSenseBinarySensorEntity)
+    sensor.entity_description = next(desc for desc in SENSORS if desc.key == "alarm_status")
+    sensor._current_entity = Mock(return_value=device)
+    sensor._local_state = sensor._local_topic = sensor._local_discovery = None
+    sensor._local_only = False
+    monkeypatch.setattr(XSenseEntity, "available", property(lambda _: True))
+    assert sensor.is_on is expected
+    assert sensor.available
+    # Discovery-only channels do not invent per-channel cloud values.
+    for key in ("smoke_alarm_status", "co_alarm_status"):
+        sensor.entity_description = next(desc for desc in SENSORS if desc.key == key)
+        assert sensor.is_on is None
+        assert not sensor.available
+
+
 def _discovery_packet(node, model, device_class, suffix, on, off):
     object_id = f"{node}_{suffix}"
     stem = f"homeassistant/binary_sensor/{node}/{object_id}"
@@ -196,7 +247,7 @@ def test_early_connectivity_requires_live_evidence(live_status):
     assert alarm.value is (None if live_status == "Offline" else True)
 
 
-async def _exercise_discovered_alarms(hass, entry, port, publisher, remove, monkeypatch, restart_broker):
+async def _exercise_discovered_alarms(hass, entry, port, publisher, remove, monkeypatch, restart_broker, combo_model="XP0A-MR"):
     """Synthetic station discovery and state, through HA MQTT and Mosquitto."""
     from homeassistant.components import mqtt
     from homeassistant.helpers import entity_registry
@@ -234,8 +285,8 @@ async def _exercise_discovered_alarms(hass, entry, port, publisher, remove, monk
 
     for label, model, child, key, device_class, on, off in (
         ("co_only", "XC01-M", "00000021", "alarm_status", "carbon_monoxide", "Raised", "Ended"),
-        ("smoke", "XP0A-MR", "00000022", "smoke_alarm_status", "smoke", "Smoke high", "Cleared"),
-        ("co", "XP0A-MR", "00000022", "co_alarm_status", "carbon_monoxide", "CO high", "Cleared"),
+        ("smoke", combo_model, "00000022", "smoke_alarm_status", "smoke", "Smoke high", "Cleared"),
+        ("co", combo_model, "00000022", "co_alarm_status", "carbon_monoxide", "CO high", "Cleared"),
     ):
         device = detector(child_sn=child, model=model)
         device.set_data({"alarmStatus": False})
@@ -305,7 +356,7 @@ async def _exercise_discovered_alarms(hass, entry, port, publisher, remove, monk
 
     # An ambiguous second config invalidates only its own alarm.
     smoke = sensors["smoke"]
-    topic, config = _discovery_packet(smoke._local_discovery.node, "XP0A-MR", "smoke", "duplicate", "1", "0")
+    topic, config = _discovery_packet(smoke._local_discovery.node, combo_model, "smoke", "duplicate", "1", "0")
     await publish(topic, json.dumps(config))
     assert await asyncio.wait_for(updates.get(), 5) == ("smoke", None)
     assert sensors["co"].is_on is False
@@ -334,12 +385,12 @@ async def _exercise_discovered_alarms(hass, entry, port, publisher, remove, monk
     assert sensors["smoke"].is_on is True
 
 
-async def _exercise_local_only_discovered_alarms(hass, entry, port, publisher, remove):
+async def _exercise_local_only_discovered_alarms(hass, entry, port, publisher, remove, combo_model="XP0A-MR"):
     """Restore saved identities against MQTT with no X-Sense cloud session."""
     from homeassistant.core import callback
     from homeassistant.helpers import entity_registry
 
-    models = (detector(child_sn="00000031", model="XC01-M"), detector(child_sn="00000032", model="XP0A-MR"))
+    models = (detector(child_sn="00000031", model="XC01-M"), detector(child_sn="00000032", model=combo_model))
     for index, device in enumerate(models):
         device.entity_id = f"device-{index}"
     devices = restore_local_devices({
@@ -501,6 +552,10 @@ async def _exercise_local_only_discovered_alarms(hass, entry, port, publisher, r
     await report("xp_co", "Raised", {"xp_combined": True, "xp_co": True})
     await report("xp_smoke", "Cleared", {"xp_combined": True, "xp_smoke": False, "xp_co": True})
     await report("xp_co", "Cleared", {"xp_combined": False, "xp_smoke": False, "xp_co": False})
+    await report("xp_smoke", "Raised", {"xp_combined": True, "xp_smoke": True})
+    await report("xp_co", "Raised", {"xp_combined": True, "xp_co": True})
+    await report("xp_co", "Cleared", {"xp_combined": True, "xp_smoke": True, "xp_co": False})
+    await report("xp_smoke", "Cleared", {"xp_combined": False, "xp_smoke": False, "xp_co": False})
     await report("xp_connection", "Lost", {"xp_combined": None, "xp_smoke": None, "xp_co": None})
     await publish(routes["xp_smoke"], {"status": "Cleared"})
     await report("xp_connection", "Reachable", {"xp_combined": None, "xp_smoke": None, "xp_co": None})
@@ -616,6 +671,9 @@ def test_only_newer_explicit_cloud_clear_recovers_missed_local_clear(monkeypatch
     ] + [
         pytest.param(None, False, False, id="station-discovery-independent-clears"),
         pytest.param(None, False, True, id="station-discovery-local-only-cold-start"),
+        pytest.param("SC07-MR", False, True, id="sc07mr-discovery-local-only-cold-start"),
+        pytest.param("SC07-MR", False, False, id="sc07mr-discovery-independent-clears"),
+        pytest.param("native-parity", False, True, id="native-readings-and-controls"),
     ],
 )
 async def test_captured_sbs50_topics_through_mosquitto(tmp_path, monkeypatch, model, late, local_only):
@@ -681,18 +739,27 @@ async def test_captured_sbs50_topics_through_mosquitto(tmp_path, monkeypatch, mo
             version=1, minor_version=1, options={},
             discovery_keys={}, subentries_data=(), unique_id=None,
             data={"broker": "127.0.0.1", "port": port, "protocol": "5",
-                  "discovery": model is None},
+                  "discovery": model is None or model in {"SC07-MR", "native-parity"}},
         )
         if not late:
             await hass.config_entries.async_add(entry)
             assert entry.state is config_entries.ConfigEntryState.LOADED
         await hass.async_start()
         monkeypatch.setattr(XSenseEntity, "async_added_to_hass", AsyncMock())
-        if model is None:
+        if model == "native-parity":
+            await _exercise_native_readings_and_controls(hass, entry, port, publisher, remove)
+            return
+        if model is None or model == "SC07-MR":
             if local_only:
-                await _exercise_local_only_discovered_alarms(hass, entry, port, publisher, remove)
+                await _exercise_local_only_discovered_alarms(
+                    hass, entry, port, publisher, remove,
+                    combo_model="SC07-MR" if model == "SC07-MR" else "XP0A-MR",
+                )
             else:
-                await _exercise_discovered_alarms(hass, entry, port, publisher, remove, monkeypatch, restart_broker)
+                await _exercise_discovered_alarms(
+                    hass, entry, port, publisher, remove, monkeypatch, restart_broker,
+                    combo_model="SC07-MR" if model == "SC07-MR" else "XP0A-MR",
+                )
             return
         entities = {}
         updates = asyncio.Queue()
@@ -804,3 +871,135 @@ async def test_captured_sbs50_topics_through_mosquitto(tmp_path, monkeypatch, mo
             if process.returncode is None:
                 process.terminate()
             await process.wait()
+
+
+async def _exercise_native_readings_and_controls(hass, entry, port, publisher, remove):
+    """Synthetic discovery contracts, interpreted by HA through a real broker."""
+    from homeassistant.components import mqtt
+    from custom_components.xsense.native_mqtt import binding, index, mark_device
+    from custom_components.xsense.sensor import XSenseSensorEntity
+    from custom_components.xsense.number import XSenseNumberEntity
+    from custom_components.xsense.button import XSenseButtonEntity
+    from custom_components.xsense.select import XSenseSelectEntity
+    from custom_components.xsense.switch import XSenseSwitchEntity
+
+    device = detector(model="STH0B")
+    device.local_mqtt_only = True
+    node = "SBS501234ABCD_00000001"
+
+    async def publish(topic, payload, retain=False):
+        proc = await asyncio.create_subprocess_exec(
+            publisher, "-h", "127.0.0.1", "-p", str(port), "-q", "1",
+            *(("-r",) if retain else ()), "-t", topic, "-m", payload,
+        )
+        assert await proc.wait() == 0
+
+    async def wait_for(predicate):
+        async with asyncio.timeout(10):
+            while not predicate():
+                await asyncio.sleep(0.02)
+
+    mirrors = {}
+    for domain, key, name, device_class, unit, value, extra in (
+        ("sensor", "temperature", "Temperature", "temperature", "°F", "77", {}),
+        ("sensor", "humidity", "Humidity", "humidity", "%", "43", {}),
+        ("sensor", "battery", "Battery", "battery", "%", "90", {}),
+        ("binary_sensor", "connected", "Connection", "connectivity", None, "ON", {}),
+        ("binary_sensor", "battery_low", "Battery", "battery", None, "OFF", {}),
+        ("number", "alarm_volume", "Alarm volume", None, "%", "4", {"min": 2, "max": 8, "step": 2}),
+        ("select", "alarm_tone", "Alarm tone", None, None, "Chime", {"options": ["Chime", "Siren"]}),
+        ("switch", "alarm_enabled", "Alarm enabled", None, None, "OFF", {}),
+        ("button", "test", "Test", None, None, None, {}),
+        ("button", "mute", "Mute", None, None, None, {}),
+    ):
+        topic = f"contract/{domain}/{key}"
+        config = {"name": name, "unique_id": f"{node}_{domain}_{key}",
+                  "device": {"identifiers": [node], "model": "STH0B", "name": "Climate"},
+                  "availability_topic": "contract/availability", **extra}
+        if domain != "button":
+            config["state_topic"] = topic
+        if domain in {"button", "number", "select", "switch"}:
+            config["command_topic"] = topic + "/set"
+        if unit:
+            config["unit_of_measurement"] = unit
+        if device_class:
+            config["device_class"] = device_class
+        await publish(f"homeassistant/{domain}/{node}/{domain}_{key}/config", json.dumps(config), True)
+        await wait_for(lambda: index(hass).find(device, domain, key) is not None)
+        if value is not None:
+            await publish(topic, value, True)
+        cls = {"sensor": XSenseSensorEntity, "binary_sensor": XSenseBinarySensorEntity,
+               "number": XSenseNumberEntity, "select": XSenseSelectEntity,
+               "switch": XSenseSwitchEntity, "button": XSenseButtonEntity}[domain]
+        entity = object.__new__(cls)
+        entity.hass = hass
+        entity.entity_description = SimpleNamespace(key=key)
+        entity._native_local_only = True
+        entity._current_entity = lambda: device
+        entity.async_write_ha_state = Mock()
+        entity.async_on_remove = remove.append
+        # Exercise the shared lifecycle without starting the legacy alarm subscription.
+        from custom_components.xsense.native_mqtt import NativeMQTTEntity
+        await NativeMQTTEntity.async_added_to_hass(entity)
+        mirrors[domain, key] = entity
+
+    await publish("contract/availability", "online", True)
+    await wait_for(lambda: all(entity.available for entity in mirrors.values()))
+    assert mirrors["sensor", "temperature"].native_value == 25
+    assert mirrors["sensor", "humidity"].native_value == 43
+    assert mirrors["sensor", "battery"].native_value == 90
+    assert mirrors["binary_sensor", "battery_low"].is_on is False
+    volume = mirrors["number", "alarm_volume"]
+    assert (volume.native_min_value, volume.native_max_value, volume.native_step) == (2, 8, 2)
+    assert mirrors["select", "alarm_tone"].options == ["Chime", "Siren"]
+    assert mark_device(hass, device).native_mqtt_verified
+    assert binding(hass, detector(child_sn="00000002", model="STH0B"), "sensor", "temperature") is None
+    assert binding(hass, detector(model="SSC0A"), "sensor", "temperature") is None
+
+    commands = asyncio.Queue()
+    from homeassistant.core import callback
+    @callback
+    def received(msg):
+        commands.put_nowait((msg.topic, msg.payload))
+    remove.append(await mqtt.async_subscribe(hass, "contract/+/+/set", received, 1))
+    await hass.async_block_till_done()
+    await publish("contract/probe/ready/set", "ready", True)
+    assert await asyncio.wait_for(commands.get(), 5) == ("contract/probe/ready/set", "ready")
+    for domain, key, call, payload in (
+        ("number", "alarm_volume", lambda e: e.async_set_native_value(6), "6"),
+        ("select", "alarm_tone", lambda e: e.async_select_option("Siren"), "Siren"),
+        ("switch", "alarm_enabled", lambda e: e.async_turn_on(), "ON"),
+        ("switch", "alarm_enabled", lambda e: e.async_turn_off(), "OFF"),
+        ("button", "test", lambda e: e.async_press(), "PRESS"),
+        ("button", "mute", lambda e: e.async_press(), "PRESS"),
+    ):
+        await call(mirrors[domain, key])
+        async with asyncio.timeout(5):
+            actual = await commands.get()
+        assert actual == (f"contract/{domain}/{key}/set", payload), (domain, key, actual)
+    await publish("contract/sensor/humidity", "48")
+    await wait_for(lambda: mirrors["sensor", "humidity"].native_value == 48)
+    assert mirrors["sensor", "humidity"].async_write_ha_state.called
+    await publish("contract/availability", "offline")
+    await wait_for(lambda: all(not entity.available for entity in mirrors.values()))
+    from homeassistant.exceptions import HomeAssistantError
+    with pytest.raises(HomeAssistantError):
+        await mirrors["button", "mute"].async_press()
+    await publish("contract/availability", "online")
+    await wait_for(lambda: all(entity.available for entity in mirrors.values()))
+    assert await hass.config_entries.async_reload(entry.entry_id)
+    await wait_for(lambda: all(entity.available for entity in mirrors.values()))
+    assert mirrors["sensor", "temperature"].native_value == 25
+
+    duplicate_topic = f"homeassistant/sensor/{node}/duplicate/config"
+    await publish(duplicate_topic, json.dumps({
+        "name": "Other temperature", "unique_id": "duplicate_temperature",
+        "device_class": "temperature", "unit_of_measurement": "°C",
+        "state_topic": "contract/duplicate", "device": {
+            "identifiers": [node], "model": "STH0B", "name": "Climate",
+        },
+    }), True)
+    await wait_for(lambda: binding(hass, device, "sensor", "temperature") is None)
+    assert not mirrors["sensor", "temperature"].available
+    await publish(duplicate_topic, "", True)
+    await wait_for(lambda: mirrors["sensor", "temperature"].available)

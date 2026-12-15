@@ -17,10 +17,13 @@ _DISCOVERY_CLASSES = {
     ("XC01-M", "alarm_status"): "carbon_monoxide",
     ("XP0A-MR", "smoke_alarm_status"): "smoke",
     ("XP0A-MR", "co_alarm_status"): "carbon_monoxide",
+    ("SC07-MR", "smoke_alarm_status"): "smoke",
+    ("SC07-MR", "co_alarm_status"): "carbon_monoxide",
 }
 _DISCOVERY_ONLY_CHANNELS = {
     "XC01-M": ("alarm_status",),
     "XP0A-MR": ("smoke_alarm_status", "co_alarm_status"),
+    "SC07-MR": ("smoke_alarm_status", "co_alarm_status"),
 }
 _STATUS_TEMPLATE = re.compile(r"\{\{\s*value_json\.status\s*\}\}")
 _MAX_EARLY_STATE_TOPICS = 32
@@ -274,7 +277,8 @@ def local_device_key(device: Any) -> str | None:
     station_sn, child_sn = getattr(station, "sn", None), getattr(device, "sn", None)
     model = getattr(device, "type", None)
     if (
-        (local_state_mapping(model, "alarm_status") is None and model not in _DISCOVERY_ONLY_CHANNELS)
+        (local_state_mapping(model, "alarm_status") is None and model not in _DISCOVERY_ONLY_CHANNELS
+         and getattr(device, "native_mqtt_verified", False) is not True)
         or not isinstance(station_sn, str) or not _SERIAL.fullmatch(station_sn)
         or not isinstance(child_sn, str) or not _SERIAL.fullmatch(child_sn)
     ):
@@ -289,7 +293,7 @@ def local_state_topic(device: Any, key: str) -> str | None:
     return f"homeassistant/binary_sensor/{node}/{node}_{mapping[0]}/state"
 
 
-def local_device_record(device: Device) -> dict[str, str | None]:
+def local_device_record(device: Device) -> dict[str, str | bool | None]:
     """Persist identity only. Do not save cloud state, broker settings or secrets."""
     return {
         "station_sn": device.station.sn,
@@ -299,6 +303,7 @@ def local_device_record(device: Device) -> dict[str, str | None]:
         "device_id": str(device.entity_id or device.sn),
         "device_name": device.name or device.type,
         "model": device.type,
+        "native_mqtt_verified": getattr(device, "native_mqtt_verified", False) is True,
         "house_id": getattr(device.station.house, "house_id", None),
     }
 
@@ -321,6 +326,7 @@ def restore_local_devices(options) -> dict[str, Device]:
                           stationName=record["station_name"], category="SBS50")
         device = Device(station, deviceSn=record["device_sn"], deviceId=record["device_id"],
                         deviceName=record["device_name"], deviceType=record["model"])
+        device.native_mqtt_verified = record.get("native_mqtt_verified") is True
         if local_device_key(device) != key:
             continue
         device.local_mqtt_only = True

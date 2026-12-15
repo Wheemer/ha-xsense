@@ -58,7 +58,7 @@ Local-only detectors load from saved identity information even if the X-Sense
 cloud is down at Home Assistant startup. They accept retained state and go
 unavailable if Home Assistant loses its broker connection. XS0B-MR, XS01-M,
 and XH02-M use their verified detector Online/Offline topic for availability;
-XC01-M and XP0A-MR use matching connectivity discovery as described below.
+XC01-M, XP0A-MR, and SC07-MR use matching connectivity discovery as described below.
 Neither a connected broker nor a retained state proves the station is still
 publishing. This does not establish what works when the station has no internet.
 
@@ -81,11 +81,34 @@ this integration does not.
 | XH02-M | Heat alarm | Verified Online/Offline topic plus broker connection; retained state is accepted. |
 | XC01-M | CO alarm using matching SBS50 discovery | Requires matching connectivity discovery and a live online report. Retained active alarms are accepted; retained clears do not clear an alarm. |
 | XP0A-MR | Separate smoke and CO channels using matching SBS50 discovery, plus the existing combined alarm | Requires matching connectivity discovery and a live online report. Either active channel raises the combined alarm; both channels must report a live clear while online before it clears. Retained clears are ignored. |
+| SC07-MR | Separate smoke and CO channels using matching SBS50 discovery, plus the existing combined alarm | Requires matching SC07-MR smoke, CO, and connectivity discovery. Either active channel raises the combined alarm; both channels must report a live clear while online before it clears. Retained clears are ignored. |
 
-Cloud-only controls (including test, mute and volume) and cloud-only readings
-are unavailable for supported detectors when the station uses **Local MQTT only**.
-This option does not provide unverified local commands. Other detectors,
-station functions and cameras retain their existing cloud behavior.
+Additional smoke, CO, heat, water, contact, motion, mailbox and temperature/humidity
+models can use local-only mode when Home Assistant has discovered their matching
+primary reading or alarm and connectivity entity. This is capability-based, not
+a claim that every model or firmware publishes those entities. The exact SBS50
+serial, child serial and model must match the cloud device inventory.
+
+### Discovery-backed Readings and Controls
+
+In local-only mode, existing X-Sense entities can mirror matching native MQTT
+temperature, humidity, battery percentage, CO concentration, signal strength,
+timestamp, connectivity, low-battery, fault, end-of-life and mute states. A binary
+low-battery report is not converted into an invented battery percentage.
+
+Test and mute buttons, alarm volume, alarm tone and alarm-enabled controls are
+available only if matching native MQTT controls are advertised. Commands use
+Home Assistant's MQTT entities and their advertised command configuration;
+number limits, select options and availability come from those entities.
+Missing, disabled or ambiguous matches remain unavailable. There is no cloud
+command fallback for a local-only device. Unsupported fields, other stations
+and cameras keep their existing behavior. Native MQTT discovery must remain
+enabled, and the matching MQTT entities must not be disabled.
+
+The separate smoke/CO alarm channels retain the replay protections described
+above; the native control bridge does not bypass those protections. Added
+readings and controls use Home Assistant's native MQTT retained-state and
+availability behavior.
 
 After a broker disconnect or discovery route change, the discovery-backed
 models must establish availability again; an old retained online message cannot

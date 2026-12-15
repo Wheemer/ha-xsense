@@ -285,7 +285,7 @@ async def test_options_manager_matching_broker_never_opens_credentials_form():
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("model", ["XC01-M", "XP0A-MR"])
+@pytest.mark.parametrize("model", ["XC01-M", "XP0A-MR", "SC07-MR"])
 async def test_station_setup_selects_eligible_detector_without_other_station(model):
     flow, entry, client, coordinator = make_flow()
     entry.data = {}

@@ -1120,6 +1120,8 @@ class XSenseDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             ):
                 continue
             for device_id, device in list(station.devices.items()):
+                from .native_mqtt import mark_device
+                mark_device(getattr(self, "hass", None), device)
                 key = local_device_key(device)
                 if key is None or key in known_keys:
                     continue

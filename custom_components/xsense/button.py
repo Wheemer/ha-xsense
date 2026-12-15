@@ -24,6 +24,7 @@ from .entity import (
     setup_dynamic_entities,
 )
 from .errors import xsense_error
+from .native_mqtt import NativeMQTTEntity
 from .python_xsense.async_xsense import (
     FIRE_DRILL_DURATIONS,
     AsyncXSense,
@@ -168,14 +169,15 @@ async def async_setup_entry(
             )
         return devices
 
-    setup_dynamic_entities(entry, coordinator, async_add_entities, _entities)
+    setup_dynamic_entities(entry, coordinator, async_add_entities, _entities, include_local_only=True, native_domain="button")
 
 
-class XSenseButtonEntity(XSenseEntity, ButtonEntity):
+class XSenseButtonEntity(NativeMQTTEntity, XSenseEntity, ButtonEntity):
     """Buttons for xsense."""
 
     _mqtt_child_state_only = True
     entity_description: XSenseButtonEntityDescription
+    _native_domain = "button"
 
     def __init__(
         self,
@@ -194,6 +196,8 @@ class XSenseButtonEntity(XSenseEntity, ButtonEntity):
     @property
     def available(self) -> bool:
         """Return if this control can be used."""
+        if getattr(self, "_native_local_only", False):
+            return self._native_available()
         device = self._current_entity()
         return (
             device is not None
@@ -204,6 +208,8 @@ class XSenseButtonEntity(XSenseEntity, ButtonEntity):
 
     async def _async_request_drill(self, *, active: bool, duration: int = 30) -> None:
         device = self._current_entity()
+        if getattr(self, "_native_local_only", False) or getattr(device, "local_mqtt_only", False):
+            raise xsense_error("entity_unavailable")
         if device is None or self.entity_description.key != "fire_drill" or not self.available:
             raise xsense_error("entity_unavailable")
         await self.coordinator.xsense.request_xs01m_drill(device, duration=duration, active=active)
@@ -218,6 +224,9 @@ class XSenseButtonEntity(XSenseEntity, ButtonEntity):
 
     async def async_press(self) -> None:
         """Press the button."""
+        if getattr(self, "_native_local_only", False) or getattr(self._current_entity(), "local_mqtt_only", False):
+            await self._native_command("press")
+            return
 
         xsense = self.coordinator.xsense
         device = self._current_entity()
