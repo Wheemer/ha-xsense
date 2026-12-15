@@ -11,23 +11,33 @@ The maintained repository is **[Wheemer/ha-xsense](https://github.com/Wheemer/ha
 Choose the path that matches your setup. Export/import is needed only if you
 customized X-Sense and want supported customizations restored after deleting its
 Home Assistant config entry. If you have not customized X-Sense, no export/import
-is needed. A full Home Assistant backup is still prudent.
+is needed. Make a full Home Assistant backup before either path.
+
+Marketplace cannot uninstall X-Sense while its Home Assistant setup is still
+configured. **Delete and uninstall** removes the setup, devices and entities as
+well as the installed package. Switching repositories through this workflow
+requires adding X-Sense again; it does not preserve the old entry in place.
 
 ### If you have not customized X-Sense
 
-1. In Marketplace, open the old `Jarnsen/ha-xsense-component_test` repository's
-   page and choose **Uninstall** from its three-dot menu. Older HACS versions
-   may label this action **Remove**. This uninstalls the downloaded package;
-   it is not the same as deleting the configured integration. Do **not** delete
-   the X-Sense entry under **Settings > Devices & services**.
-2. Add `https://github.com/Wheemer/ha-xsense` as a custom repository of type
-   **Integration** using the button below, or enter the address manually:
+1. Make a full Home Assistant backup. If you need existing settings, entity IDs,
+   device customizations or automation references preserved, use the customized
+   setup path below instead.
+2. In Marketplace, open the old `Jarnsen/ha-xsense-component_test` repository's
+   page and choose **Uninstall** from its three-dot menu. Review the listed
+   X-Sense setups and choose **Delete and uninstall**. This deletes their
+   Home Assistant devices and entities; it does not remove devices from your
+   X-Sense cloud account.
+3. Add `https://github.com/Wheemer/ha-xsense` using the button below, or use
+   **Settings > Marketplace > Add from link**. Select **Integration** if asked:
 
    [![Open X-Sense in your Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=Wheemer&repository=ha-xsense&category=integration)
 
-3. Download the current Wheemer/ha-xsense release and restart Home Assistant.
-   Keep the existing X-Sense config entry; its account, options and entity
-   registry remain attached to that entry. Check that devices and entities load.
+4. Install the current Wheemer/ha-xsense release and restart Home Assistant.
+5. In **Settings > Devices & services > Add integration**, add **X-Sense Home
+   Security** with the same X-Sense account. Wait for discovery and check the
+   devices and entities. This creates a new Home Assistant setup; the old
+   registry IDs and customizations are not preserved automatically.
 
 ### If you customized X-Sense
 
@@ -44,10 +54,12 @@ the supported parts of those changes.
 3. Keep your automations and YAML/package configuration files. The export does
    not contain scripts, dashboards, recordings, Recorder history, passwords,
    cloud tokens, or the entire Home Assistant configuration.
-4. Only after exporting, delete each old X-Sense entry under **Settings > Devices
-   & services**. Then open the old Jarnsen repository's page in Marketplace and
-   choose **Uninstall** (called **Remove** in older HACS versions).
-5. Add Wheemer/ha-xsense from the Marketplace using the button above, download
+4. Only after exporting every account, open the old Jarnsen repository's page
+   in Marketplace and choose **Uninstall**, then **Delete and uninstall**.
+   This removes the old X-Sense setups, devices and entities. Alternatively,
+   delete each old X-Sense entry under **Settings > Devices & services** first,
+   then uninstall its package in Marketplace.
+5. Add Wheemer/ha-xsense from the Marketplace using the button above, install
    the current release, and restart Home Assistant. Add **X-Sense Home Security**
    again with the same X-Sense account email and wait for discovery to finish.
 6. Open the new entry's **Configure > Backup**, choose the matching JSON, select
@@ -68,9 +80,9 @@ does not edit Marketplace ownership records or rewrite arbitrary YAML, scripts,
 dashboards, or templates. Review [Entity changes](ENTITY_CHANGES.md) for
 release-specific changes.
 
-See the [repository-management documentation](https://hacs.dev/docs/use/repositories/dashboard/)
-for the download manager's uninstall and custom repository controls. The guide
-uses **Uninstall** for Marketplace; older HACS documentation calls it **Remove**.
+See [Marketplace's uninstall documentation](https://www.home-assistant.io/integrations/marketplace/#uninstalling-a-repository)
+for the setup-deletion requirement. Older HACS package-removal instructions do
+not describe the current Marketplace workflow.
 
 ## Historical aiortc Builds
 
@@ -78,32 +90,29 @@ If you are still using an old `v1.2.6.x` build, update to `v1.3.14` or newer bef
 
 The old `v1.2.6.x` builds required `aiortc`, which is not compatible with Home Assistant's Python 3.14 runtime. Current releases no longer require `aiortc`.
 
-## HACS Update Information
+## Marketplace Updates
 
-This integration is installed as a HACS custom repository.
+Marketplace checks installed repositories for updates automatically. Open
+**Settings > Updates**, select the X-Sense update, install it and restart Home
+Assistant. The repository page is under **Settings > Marketplace**.
 
-If Home Assistant does not show an update immediately:
-
-1. Open HACS.
-2. Select the X-Sense repository.
-3. Use the three-dot menu to run **Update information**.
-4. Update or redownload the integration.
-5. Restart Home Assistant.
+To choose an available version explicitly, open the repository page and select
+**Install another version** from its three-dot menu. Select the version and
+install it, then restart Home Assistant. To roll back an update, restore your
+Home Assistant backup instead of installing older code over a newer setup.
 
 ## Installing a Pre-release
 
-Pre-release (beta) builds are published as GitHub pre-releases. HACS 2.0 removed
-the old "Show beta versions" toggle from the download dialog. To receive a
-pre-release you must enable the repository's pre-release **switch entity**:
+Pre-release builds are published as GitHub pre-releases. Marketplace offers
+stable releases by default.
 
-1. In Home Assistant, go to **Settings → Devices & Services → Entities**.
-2. Search for the X-Sense HACS **pre-release** switch. It is disabled by
-   default, so enable the entity first, then wait ~30 seconds for it to appear.
-3. Turn the switch **on** so HACS includes pre-releases in update checks.
-4. Open HACS, select the X-Sense repository, and use the three-dot menu to run
-   **Update information**.
-5. **Redownload** (or Update) and select the pre-release version, then restart
-   Home Assistant.
+1. Open **Settings > Devices & services > Marketplace** and the X-Sense
+   repository's device page.
+2. Find its **Pre-release** switch entity. If disabled, enable the entity first,
+   then turn the switch **on**.
+3. Open the X-Sense repository under **Settings > Marketplace** and choose
+   **Install another version** from its three-dot menu.
+4. Select the desired pre-release, install it and restart Home Assistant.
 
 ## Entity Changes
 

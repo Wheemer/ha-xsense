@@ -19,7 +19,7 @@ Home Assistant Core 2026.12.2 이상이 필요합니다. Marketplace(HACS)에 `h
 
 **새 설치:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
 
-저장소를 바꿀 때 기존 X-Sense 통합 항목과 엔티티를 유지하세요. 먼저 백업하고 두 번째 항목을 만들지 마세요.
+Marketplace에서 제거하면 X-Sense 설정, 기기 및 엔티티도 삭제됩니다. 먼저 백업하고 필요한 사용자 설정을 내보낸 다음, 다시 설치하고 X-Sense를 새로 추가하세요. [English](../UPDATING.md#switching-from-jarnsens-repository)
 
 
 카메라와 날짜를 선택하고 타임라인에서 탐색하며 확대하여 정밀하게 이동하세요. 같은 카메라와 날짜의 다음 클립으로 재생이 이어집니다. 안내에는 빈 구간, 재시도, 저장을 설명합니다.

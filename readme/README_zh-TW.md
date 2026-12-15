@@ -19,7 +19,7 @@
 
 **全新安裝:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
 
-切換儲存庫時保留現有 X-Sense 整合項目及其實體。請先備份；不要建立第二個整合項目。
+透過 Marketplace 解除安裝也會刪除 X-Sense 設定、裝置和實體。請先備份並匯出需要保留的自訂設定，再重新安裝並重新加入 X-Sense。 [English](../UPDATING.md#switching-from-jarnsens-repository)
 
 
 選擇攝影機與日期，透過時間軸定位並縮放以精確尋找。播放會接續同一攝影機同一天的下一個片段。指南說明沒有錄影的間隙、重試及儲存。

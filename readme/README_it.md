@@ -42,7 +42,7 @@ Richiede Home Assistant Core 2026.12.2 o successivo. Aggiungi `https://github.co
 
 **Nuova installazione:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
 
-Conserva la voce X-Sense e le sue entità quando cambi repository. Esegui prima un backup; non creare una seconda voce.
+La disinstallazione da Marketplace elimina anche la configurazione X-Sense, i dispositivi e le entità. Prima crea un backup ed esporta le personalizzazioni necessarie; poi reinstalla e aggiungi nuovamente X-Sense. [English](../UPDATING.md#switching-from-jarnsens-repository)
 
 
 Scegli telecamera e data, cerca sulla sequenza temporale e ingrandisci per precisione. La riproduzione passa al clip successivo della stessa telecamera e data. La guida spiega intervalli vuoti, nuovi tentativi e archiviazione.

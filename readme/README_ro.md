@@ -19,7 +19,7 @@ Necesită Home Assistant Core 2026.12.2 sau mai nou. Adăugați `https://github.
 
 **Instalare nouă:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
 
-La schimbarea depozitului păstrați intrarea X-Sense și entitățile sale. Faceți întâi o copie de siguranță; nu creați o a doua intrare.
+Dezinstalarea din Marketplace elimină și configurarea X-Sense, dispozitivele și entitățile. Faceți întâi o copie de siguranță și exportați personalizările necesare; apoi reinstalați și adăugați din nou X-Sense. [English](../UPDATING.md#switching-from-jarnsens-repository)
 
 
 Alegeți camera și data, căutați pe cronologie și măriți pentru precizie. Redarea continuă cu următorul clip al aceleiași camere și date. Ghidul explică golurile, reîncercarea și stocarea.

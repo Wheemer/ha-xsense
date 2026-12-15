@@ -19,7 +19,7 @@ Kräver Home Assistant Core 2026.12.2 eller senare. Lägg till `https://github.c
 
 **Ny installation:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
 
-Behåll befintlig X-Sense-integration och dess entiteter när du byter arkiv. Säkerhetskopiera först; skapa inte en andra integration.
+Avinstallation i Marketplace tar även bort X-Sense-konfigurationen, enheter och entiteter. Säkerhetskopiera och exportera nödvändiga anpassningar först; installera sedan om och lägg till X-Sense igen. [English](../UPDATING.md#switching-from-jarnsens-repository)
 
 
 Välj kamera och datum, sök på tidslinjen och zooma för precision. Uppspelningen fortsätter med nästa klipp från samma kamera och datum. Guiden beskriver luckor, nya försök och lagring.

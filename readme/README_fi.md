@@ -19,7 +19,7 @@ Vaatii Home Assistant Core 2026.12.2:n tai uudemman. Lisää `https://github.com
 
 **Uusi asennus:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
 
-Säilytä nykyinen X-Sense-integraatio ja sen entiteetit tietovarastoa vaihtaessasi. Varmuuskopioi ensin; älä luo toista integraatiota.
+Marketplace-poisto poistaa myös X-Sense-määrityksen, laitteet ja entiteetit. Ota ensin varmuuskopio ja vie tarvittavat mukautukset; asenna sitten uudelleen ja lisää X-Sense uudestaan. [English](../UPDATING.md#switching-from-jarnsens-repository)
 
 
 Valitse kamera ja päivämäärä, hae aikajanalta ja lähennä tarkkuutta varten. Toisto jatkuu saman kameran ja päivän seuraavasta leikkeestä. Opas selittää aukot, uudelleenyritykset ja tallennuksen.

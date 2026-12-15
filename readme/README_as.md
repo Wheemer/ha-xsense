@@ -19,7 +19,7 @@ Home Assistant Core 2026.12.2 বা নতুন সংস্কৰণৰ প�
 
 **নতুন সংস্থাপন:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
 
-repository সলোৱাৰ সময়ত বৰ্তমানৰ X-Sense entry আৰু entity ৰাখক। প্ৰথমে backup লওক; দ্বিতীয় entry সৃষ্টি নকৰিব।
+Marketplace-ত আনইনষ্টল কৰিলে X-Sense setup, device আৰু entity-ও মচি যায়। প্ৰথমে backup লওক আৰু প্ৰয়োজনীয় customization export কৰক; তাৰ পিছত পুনৰ install কৰি X-Sense আকৌ যোগ কৰক। [English](../UPDATING.md#switching-from-jarnsens-repository)
 
 
 camera আৰু তাৰিখ বাছক, timeline-ত সন্ধান কৰক আৰু সঠিকতাৰ বাবে zoom কৰক। playback একে camera আৰু তাৰিখৰ পৰৱৰ্তী clip-লৈ যায়। নিৰ্দেশিকাত খালী সময়, পুনৰ চেষ্টা আৰু সংৰক্ষণ বুজোৱা হৈছে।

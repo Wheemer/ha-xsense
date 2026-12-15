@@ -19,7 +19,7 @@ Reikia Home Assistant Core 2026.12.2 arba naujesnio. Pridėkite `https://github.
 
 **Naujas diegimas:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
 
-Keisdami saugyklą išsaugokite esamą X-Sense įrašą ir esybes. Pirmiausia sukurkite atsarginę kopiją; nekurkite antro įrašo.
+Pašalinus per Marketplace taip pat ištrinami X-Sense nustatymai, įrenginiai ir esybės. Pirmiausia sukurkite atsarginę kopiją ir eksportuokite reikalingus pakeitimus; tada įdiekite ir pridėkite X-Sense iš naujo. [English](../UPDATING.md#switching-from-jarnsens-repository)
 
 
 Pasirinkite kamerą ir datą, ieškokite laiko juostoje ir priartinkite tikslumui. Atkūrimas tęsiamas kitu tos pačios kameros ir datos klipu. Vadove paaiškintos spragos, pakartotiniai bandymai ir saugojimas.

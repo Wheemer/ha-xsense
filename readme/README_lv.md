@@ -19,7 +19,7 @@ Nepieciešams Home Assistant Core 2026.12.2 vai jaunāks. Pievienojiet `https://
 
 **Jauna instalācija:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
 
-Mainot repozitoriju, saglabājiet esošo X-Sense ierakstu un entītijas. Vispirms izveidojiet dublējumu; neveidojiet otru ierakstu.
+Atinstalēšana Marketplace izdzēš arī X-Sense konfigurāciju, ierīces un entītijas. Vispirms izveidojiet dublējumu un eksportējiet vajadzīgos pielāgojumus; pēc tam instalējiet un pievienojiet X-Sense no jauna. [English](../UPDATING.md#switching-from-jarnsens-repository)
 
 
 Izvēlieties kameru un datumu, meklējiet laika skalā un palieliniet precizitātei. Atskaņošana turpinās ar tās pašas kameras un datuma nākamo klipu. Rokasgrāmatā aprakstīti pārtraukumi, atkārtoti mēģinājumi un glabāšana.
