@@ -13,13 +13,16 @@ from homeassistant.components.http import (
     StaticPathConfig,
     require_admin,
 )
+from homeassistant.config import AUTOMATION_CONFIG_PATH, async_hass_config_yaml
 from homeassistant.core_config import DATA_CUSTOMIZE
+from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import area_registry as ar
 from homeassistant.helpers import category_registry as cr
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers import instance_id
 from homeassistant.helpers import label_registry as lr
+from homeassistant.util.yaml import load_yaml
 
 from .migration import (
     DEVICE_FIELDS,
@@ -78,7 +81,10 @@ async def snapshot(hass, entry):
     exported_options.setdefault("backup_panel_enabled", False)
     return {
         "format": FORMAT, "version": VERSION, "instance": instance, "title": entry.title,
-        "account": hashlib.sha256(f"{instance}:{email}".encode()).hexdigest(),
+        "account": hashlib.sha256(email.encode()).hexdigest(),
+        # Validate exports made before the account fingerprint was decoupled
+        # from the HA instance. Importers use this only for legacy files.
+        "legacy_account": hashlib.sha256(f"{instance}:{email}".encode()).hexdigest(),
         "settings": exported_options,
         "preferences": {"pref_disable_new_entities": entry.pref_disable_new_entities,
                         "pref_disable_polling": entry.pref_disable_polling},
@@ -96,6 +102,74 @@ async def snapshot(hass, entry):
             identifiers=sorted(item.identifiers),
         ) for item in devices],
     }
+
+
+def _references(value, identifiers):
+    """Include blueprint inputs and template references without rewriting them."""
+    if isinstance(value, str):
+        return any(identifier in value for identifier in identifiers)
+    if isinstance(value, dict):
+        return any(_references(item, identifiers) for item in value.values())
+    if isinstance(value, list):
+        return any(_references(item, identifiers) for item in value)
+    return False
+
+
+def _read_editable_automations(path):
+    """Read the same file as Core's automation editor, once rather than per ID."""
+    return load_yaml(path) if Path(path).is_file() else []
+
+
+def _automation_exports(config, editable, identifiers):
+    if not isinstance(editable, list):
+        raise MigrationError("The automation editor configuration is not a list")
+    saved = {}
+    for item in editable:
+        if not isinstance(item, dict):
+            raise MigrationError("An automation configuration is invalid")
+        if identifier := item.get("id"):
+            identifier = str(identifier)
+            if identifier in saved:
+                raise MigrationError("Duplicate automation IDs require review before export")
+            saved[identifier] = item
+    # Core merges packages and resolves includes before this point. Registry-only
+    # stale entries are not configurations and must not prevent a valid export.
+    candidates = list(editable)
+    for key, value in config.items():
+        if key.split(" ", 1)[0] == "automation":
+            candidates.extend(value if isinstance(value, list) else [value])
+    exported = {}
+    for item in candidates:
+        if not _references(item, identifiers):
+            continue
+        identifier = str(item.get("id", "")) if isinstance(item, dict) else ""
+        if not identifier or saved.get(identifier) != item:
+            raise MigrationError(
+                "An X-Sense automation is YAML/package-managed and needs manual review before migration"
+            )
+        exported[identifier] = {"id": identifier, "config": deepcopy(item)}
+    return list(exported.values())
+
+
+async def export_snapshot(hass, entry):
+    """Collect configuration without downloading registries or N YAML rereads."""
+    try:
+        config = await async_hass_config_yaml(hass)
+        editable = await hass.async_add_executor_job(
+            _read_editable_automations, hass.config.path(AUTOMATION_CONFIG_PATH)
+        )
+        source = await snapshot(hass, entry)
+        identifiers = [item["id"] for item in source["devices"]]
+        identifiers.extend(value for item in source["entities"]
+                           for value in (item["id"], item["entity_id"]))
+        source["automations"] = await hass.async_add_executor_job(
+            _automation_exports, config, editable, identifiers
+        )
+        return source
+    except (HomeAssistantError, OSError, ValueError) as error:
+        if isinstance(error, MigrationError):
+            raise
+        raise MigrationError("Home Assistant configuration could not be read; check its YAML configuration") from error
 
 
 class MigrationView(HomeAssistantView):
@@ -117,11 +191,12 @@ class MigrationView(HomeAssistantView):
     async def get(self, request):
         if identifier := request.query.get("entry_id"):
             try:
-                return self.json(await snapshot(self.hass, self._entry(identifier)))
+                return self.json(await export_snapshot(self.hass, self._entry(identifier)))
             except MigrationError as error:
                 return self.json_message(str(error), 400)
         return self.json({"export_only": EXPORT_ONLY, "entries": [
-            {"id": entry.entry_id, "title": entry.title}
+            {"id": entry.entry_id, "title": entry.title,
+             "account_label": str(entry.data.get("email", "")).strip() or entry.title}
             for entry in self.hass.config_entries.async_entries("xsense")
         ]})
 

@@ -4,7 +4,7 @@ import test from 'node:test';
 
 globalThis.HTMLElement = class {};
 const source = await readFile(new URL('../custom_components/xsense/frontend/migration-panel.js', import.meta.url), 'utf8');
-const {applyPlan, references, collectAutomations} = await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`);
+const {applyPlan, references, exportData, errorText, readRequest} = await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`);
 
 function fixture() {
   let config = {triggers: [{device_id: 'old'}]};
@@ -26,6 +26,9 @@ test('registry restore and automation device remapping complete before settings'
     assert.deepEqual(f.config, f.plan.automations[0].after);
     assert.deepEqual(f.writes, ['apply']);
   });
+});
+test('restore completion message gives verification steps and says no restart is required', () => {
+  assert.match(source, /X-Sense restore complete\. Check that your devices, entity IDs, settings, and automations are present and working\. Keep the backup file until you have verified everything\. No Home Assistant restart is required\./);
 });
 test('changed automation blocks import before registry edits', async () => {
   const f = fixture();
@@ -54,17 +57,15 @@ test('retry accepts an automation already remapped by an interrupted import', as
   await applyPlan(f.hass, f.plan, async () => {});
   assert.deepEqual(f.config, f.plan.automations[0].after);
 });
-test('export includes disabled registry-only automations and deduplicates loaded ones', async () => {
-  const reads = [];
-  const hass = {states:{'automation.loaded':{entity_id:'automation.loaded',attributes:{id:'a'}}},
-    callWS:async()=>[
-      {entity_id:'automation.loaded',unique_id:'a'},
-      {entity_id:'automation.disabled',unique_id:'b',disabled_by:'user'},
-      {entity_id:'sensor.unrelated',unique_id:'sensor'}],
-    callApi:async(method,path)=>{reads.push(path);return {triggers:[{device_id:'old'}]};}};
-  const exported = await collectAutomations(hass,['old']);
-  assert.deepEqual(exported.map(item=>item.id),['a','b']);
-  assert.equal(reads.length,2);
+test('export is one request even with hundreds of stale automation states', async () => {
+  let reads = 0;
+  const hass = {states:Object.fromEntries(Array.from({length:400},(_,i)=>['automation.'+i,{}])),
+    callWS:()=>assert.fail('must not fetch full registry'),
+    callApi:async(method,path)=>{reads++;assert.equal(method,'GET');assert.match(path,/xsense\/migration/);
+      return {format:'xsense-migration',devices:[{}],entities:[{}],automations:[{id:'disabled'}]};}};
+  const exported = await exportData(hass,'account');
+  assert.equal(exported.automations[0].id,'disabled');
+  assert.equal(reads,1);
 });
 test('unchanged IDs do not hide a deleted automation during import', async () => {
   const f=fixture();
@@ -73,15 +74,16 @@ test('unchanged IDs do not hide a deleted automation during import', async () =>
   await assert.rejects(applyPlan(f.hass,f.plan,async()=>{}),/not found/);
   assert.deepEqual(f.writes,[]);
 });
-test('unrelated package automations do not prevent export', async () => {
-  const hass={states:{},callApi:async()=>{throw Error('not found');},
-    callWS:async request=>request.type==='config/entity_registry/list'
-      ? [{entity_id:'automation.package',unique_id:'p'}]
-      : {config:{actions:[{target:{entity_id:'light.kitchen'}}]}}};
-  assert.deepEqual(await collectAutomations(hass,['old']),[]);
-  hass.callWS=async request=>request.type==='config/entity_registry/list'
-    ? [{entity_id:'automation.package',unique_id:'p'}] : {config:{triggers:[{device_id:'old'}]}};
-  await assert.rejects(collectAutomations(hass,['old']),/YAML\/package-managed/);
+test('Home Assistant plain-object errors retain their actual message', async () => {
+  const failure={status_code:404,body:{message:'Resource not found'}};
+  assert.equal(errorText(failure),'Resource not found');
+  assert.equal(errorText({code:'not_found',message:'Entity not found'}),'Entity not found');
+  await assert.rejects(exportData({callApi:async()=>{throw failure;}},'a'),/Reading X-Sense backup: Resource not found/);
+  assert.doesNotMatch(errorText({}),/object Object/);
+});
+test('stalled read times out and incomplete exports are rejected', async () => {
+  await assert.rejects(readRequest(()=>new Promise(()=>{}),'Reading backup',5),/timed out/);
+  await assert.rejects(exportData({callApi:async()=>({format:'xsense-migration',devices:[],entities:[]})},'a'),/incomplete/);
 });
 test('a lost reply never claims that the failed operation was rolled back', async()=>{
   const f=fixture();
