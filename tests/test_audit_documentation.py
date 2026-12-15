@@ -225,6 +225,15 @@ def test_local_mqtt_table_covers_source_model_families():
     assert "retained clear" in text
 
 
+def test_backup_guide_describes_disk_recording_recovery():
+    text = (ROOT / "BACKUP.md").read_text(encoding="utf-8")
+    assert "Starting with v1.7.2" in text
+    assert "complete cached MP4 and HLS recordings" in text
+    assert "same storage directory" in text
+    assert "Normal cache-retention" in text
+    assert "guarantee every existing cached clip is reattached" not in text
+
+
 def test_migration_and_player_guides_remain_discoverable():
     text = (ROOT / "README.md").read_text()
     landing_notice = text.split("## Overview", maxsplit=1)[0]
