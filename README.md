@@ -22,7 +22,7 @@
 </p>
 
 > [!IMPORTANT]
-> **Only customized X-Sense setups need export/import; having cameras alone does not require it.** If you changed X-Sense settings or customized devices/entities/automation references, export before deleting the old Home Assistant entry. Otherwise, switch the HACS repository source and keep the existing entry; no export/import is needed. See the [step-by-step transfer guide](UPDATING.md#switching-from-jarnsens-repository).
+> **Export/import is only needed for customized X-Sense setups.** If you changed X-Sense settings or customized devices, entities, or automation references, export before deleting the old Home Assistant entry. Otherwise, switch the HACS repository source and keep the existing entry; no export/import is needed. See the [step-by-step transfer guide](UPDATING.md#switching-from-jarnsens-repository).
 
 ## Overview (English) / Überblick (Deutsch)
 

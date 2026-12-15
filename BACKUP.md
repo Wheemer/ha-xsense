@@ -1,7 +1,6 @@
 # X-Sense Backup
 
-X-Sense Backup is optional for ordinary upgrades and repository-source changes;
-having cameras alone does not require an export.
+X-Sense Backup is optional for ordinary upgrades and repository-source changes.
 Use export/import when you customized X-Sense and need to carry supported
 settings, registry customizations, or automation references across deletion of
 the Home Assistant config entry. If you only switch the HACS package source and
@@ -67,8 +66,7 @@ IDs need manual review. Entity-ID references work again after those IDs are rest
 Follow the conditional [repository transfer guide](UPDATING.md#switching-from-jarnsens-repository).
 Only customized setups that need supported settings or registry/automation
 references restored should use export/import. Export from **X-Sense Migration**
-before deleting the old Home Assistant entry. Switching the repository source
-does not remove recording files or media caches stored on disk.
+before deleting the old Home Assistant entry.
 
 Afterward, verify device names, areas, entity IDs, disabled/hidden entities, Local
 MQTT choices, recording options, dashboards, and automation targets. Reload X-Sense
