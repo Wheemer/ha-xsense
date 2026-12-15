@@ -26,6 +26,7 @@ For supported SBS50 detectors, select **Use Local MQTT only for this SBS50** dur
 Choose a camera and date, seek on the timeline, and zoom for precision. Playback continues to the next clip of the same camera and date. See the recordings guide for gaps, retries and storage.
 
 - [Updating and repository migration](<../UPDATING.md>)
+- Already using Jarnsen's repository? Follow the [export-and-transfer guide](<../UPDATING.md#switching-from-jarnsens-repository>) before uninstalling it.
 - [Local MQTT](<LOCAL_MQTT.md>)
 - [Intrusion events](<SBS50_INTRUSION_EVENTS.md>)
 - [Recordings](<RECORDINGS.md>)

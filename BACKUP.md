@@ -8,7 +8,7 @@ recording storage, or device transport.
 
 ## Export
 
-Select the account and choose **Export**. Keep the downloaded JSON file private.
+Select the account and choose **Export backup**. Keep the downloaded JSON file private.
 It contains device identifiers and relevant automation configurations, which may
 contain personal information. It excludes the X-Sense login password and cloud tokens.
 
@@ -29,7 +29,7 @@ Keep a full Home Assistant backup as well.
 
 On the **same Home Assistant installation**, sign in to X-Sense with the same
 account and wait for device/entity discovery to finish. Choose the exported file,
-select **Check import**, review the result, and choose **Restore**.
+select **Check import**, review the result, and choose **Restore backup**.
 Close other configuration editors while importing.
 
 The importer matches stable registry identities, restores entity IDs and settings,
@@ -54,12 +54,16 @@ IDs need manual review. Entity-ID references work again after those IDs are rest
 
 ## Moving from Jarnsen's repository
 
-Use the upstream version's migration Repair to open its exporter first. Confirm
-the export downloaded, and make a full Home Assistant backup **before** removing
-the old integration and its Marketplace installation. Keep your automations and
-configuration files. Install Wheemer/ha-xsense, sign in with the same account, wait
-for discovery, and import the export through X-Sense Backup.
+Follow the ordered [repository transfer guide](UPDATING.md#switching-from-jarnsens-repository).
+The essential order is: export from **X-Sense Migration** while Jarnsen's
+integration is still installed; verify and keep the JSON file and a full Home
+Assistant backup; then remove the old Home Assistant integration entry and its
+HACS installation, install Wheemer/ha-xsense, set it up with the same X-Sense
+email, wait for discovery, and import the saved file through **X-Sense Backup**.
+Do not uninstall the old integration before exporting: the new integration
+cannot create that export afterward.
 
 Afterward, verify device names, areas, entity IDs, disabled/hidden entities, Local
 MQTT choices, recording options, dashboards, and automation targets. Reload X-Sense
-if prompted. This process does not edit Marketplace ownership records.
+only if Home Assistant prompts you to. The restore itself does not require a
+Home Assistant restart. This process does not edit Marketplace ownership records.

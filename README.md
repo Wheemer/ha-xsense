@@ -32,7 +32,8 @@ Dieses Repository enthält die Home Assistant-Integration für X-Sense-Geräte. 
 | Link | Description |
 |---|---|
 | [English documentation](readme/README_en.md) | Full setup, installation, and usage guide. |
-| [Updating and HACS notes](UPDATING.md) | Upgrade notes, HACS update refresh steps, and Home Assistant compatibility notes. |
+| [Updating and repository transfer](UPDATING.md) | Upgrade notes, exact steps to export from Jarnsen's integration and transfer to this repository, and HACS update information. |
+| [X-Sense Backup](BACKUP.md) | Export/import coverage, limitations, and the repository-transfer backup workflow. |
 | [SBS50 Local MQTT](readme/LOCAL_MQTT.md) | Broker setup, supported detectors, local-only operation, and availability. |
 | [Recordings](readme/RECORDINGS.md) | Timeline, seeking, next-clip playback, and storage. |
 | [SBS50 intrusion events](readme/SBS50_INTRUSION_EVENTS.md) | Alarm panel behavior and intrusion automations. |
