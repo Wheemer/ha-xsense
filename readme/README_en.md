@@ -84,10 +84,10 @@ In Marketplace (or HACS on older installations), add
 For a new installation, add **X-Sense Home Security** under
 **Settings > Devices & services** after restarting.
 
-If X-Sense is already configured, keep that integration entry; do not add a
-second copy or delete its configuration. Back up Home Assistant before changing
-the repository that provides updates. See [Updating](../UPDATING.md) for
-compatibility and update notes.
+Already using Jarnsen's repository? Do not add a second X-Sense entry. Follow the
+[export-first repository transfer guide](../UPDATING.md#switching-from-jarnsens-repository)
+before removing the old entry; it explains how to export and restore your
+configuration. See [Updating](../UPDATING.md) for compatibility and update notes.
 
 ____________________________________________________________
 

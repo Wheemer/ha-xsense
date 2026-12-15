@@ -232,8 +232,10 @@ def test_migration_and_player_guides_remain_discoverable():
     updating = (ROOT / "UPDATING.md").read_text()
     assert "Jarnsen/ha-xsense-component_test" in updating
     assert "Wheemer/ha-xsense" in updating
-    assert "Do not delete X-Sense" in updating
-    assert "before restarting" in updating
+    assert "X-Sense Migration" in updating
+    assert "Export backup" in updating
+    assert updating.index("Export backup") < updating.index("choose **Delete**")
+    assert "its exporter must run first" in updating
     recordings = (ROOT / "readme/RECORDINGS.md").read_text()
     for topic in ("Timeline", "Next Clip", "Storage", "retry", "same camera"):
         assert topic in recordings
@@ -251,5 +253,5 @@ def test_installation_and_update_guides_offer_the_correct_one_click_repository()
             "owner": ["Wheemer"], "repository": ["ha-xsense"], "category": ["integration"]
         }, path.name
     updating = (ROOT / "UPDATING.md").read_text()
-    assert updating.index("Make a Home Assistant backup") < updating.index("marketplace_repository.svg")
-    assert "Do not delete X-Sense under Settings > Devices & services" in updating
+    assert updating.index("Make a full Home Assistant backup") < updating.index("marketplace_repository.svg")
+    assert "Do not delete X-Sense under Settings > Devices & services" not in updating
