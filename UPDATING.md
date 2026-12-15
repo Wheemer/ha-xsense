@@ -10,7 +10,8 @@ before installing this fork on an older Core version.
 The maintained repository is **[Wheemer/ha-xsense](https://github.com/Wheemer/ha-xsense)**.
 Choose the path that matches your setup. Export/import is needed only if you
 customized X-Sense and want supported customizations restored after deleting its
-Home Assistant config entry. Recording files and media caches are stored
+Home Assistant config entry. If you have not customized X-Sense, no export/import
+is needed. Recording files and media caches are stored
 separately on disk and are not part of the export; switching the HACS package
 does not delete them. If you delete the config entry, the new entry rebuilds its
 recording index; the export does not restore that index or guarantee that every
