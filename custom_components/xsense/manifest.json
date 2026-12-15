@@ -4,6 +4,7 @@
   "after_dependencies": ["mqtt"],
   "codeowners": [
     "@Wheemer",
+    "@Jarnsen",
     "@theosnel"
   ],
   "config_flow": true,
