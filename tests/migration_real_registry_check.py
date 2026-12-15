@@ -3,6 +3,7 @@
 import asyncio
 import json
 import tempfile
+from pathlib import Path
 from types import MappingProxyType, SimpleNamespace
 
 from homeassistant.components.config.device_registry import websocket_update_device
@@ -17,9 +18,14 @@ from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers import label_registry as lr
 from homeassistant.helpers.entity_values import EntityValues
+from homeassistant.loader import async_setup as async_setup_loader
 
 from custom_components.xsense.migration import build_plan, remap_references
-from custom_components.xsense.migration_http import MigrationView, snapshot
+from custom_components.xsense.migration_http import (
+    MigrationView,
+    export_snapshot,
+    snapshot,
+)
 
 
 class Request(dict):
@@ -57,6 +63,7 @@ def entry(identity):
 async def main():
     with tempfile.TemporaryDirectory() as directory:
         hass = HomeAssistant(directory)
+        async_setup_loader(hass)
         hass.config_entries = ConfigEntries(hass, {})
         await hass.config_entries.async_initialize()
         dr.async_setup(hass)
@@ -87,6 +94,17 @@ async def main():
         assert exported["entities"][0]["aliases"] == ["Hall battery", None]
         automation = {"triggers": [{"device_id": device.id, "entity_id": entity.id}],
                       "actions": [{"target": {"entity_id": entity.entity_id}}]}
+        Path(directory, "configuration.yaml").write_text(
+            "automation: !include automations.yaml\nhomeassistant:\n  packages: !include packages.yaml\n")
+        Path(directory, "automations.yaml").write_text(json.dumps([
+            {"id": "saved-disabled", **automation},
+            {"id": "unrelated", "actions": [{"entity_id": "light.other"}]}]))
+        Path(directory, "packages.yaml").write_text(json.dumps({"example": {
+            "automation": [{"id": "package", "actions": [{"entity_id": "light.other"}]}]}}))
+        hass.states.async_set("automation.stale", "unavailable", {"id": "missing"})
+        complete = await export_snapshot(hass, original)
+        assert [item["id"] for item in complete["automations"]] == ["saved-disabled"]
+        assert complete["automations"][0]["config"] == {"id": "saved-disabled", **automation}
         # Exercise real removal from the two registries, not fabricated IDs.
         entities.async_clear_config_entry(original.entry_id)
         devices.async_clear_config_entry(original.entry_id)

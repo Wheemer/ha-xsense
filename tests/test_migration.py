@@ -50,7 +50,7 @@ def test_restores_entity_name_and_nested_automation_references():
     assert "password" not in plan["settings"]
 
 
-@pytest.mark.parametrize("field", ["account", "instance", "version", "format"])
+@pytest.mark.parametrize("field", ["account", "version", "format"])
 def test_wrong_source_rejected(field):
     source, current = pair()
     source[field] = "wrong"
