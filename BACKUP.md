@@ -5,7 +5,9 @@ Use export/import when you customized X-Sense and need to carry supported
 settings, registry customizations, or automation references across deletion of
 the Home Assistant config entry. If you only switch the HACS package source and
 keep that entry, export/import is not required. Recording files and media caches
-remain on disk and are not included in the export.
+remain on disk and are not included in the export. If you delete the config entry,
+the new entry rebuilds its recording index; the export does not restore that index
+or guarantee every existing cached clip is reattached.
 
 Open **Settings > Devices & services > X-Sense > Configure > Backup**.
 Use **Show backup panel** to show or hide **X-Sense Backup** in the sidebar.
