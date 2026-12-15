@@ -272,3 +272,16 @@ def test_installation_and_update_guides_offer_the_correct_one_click_repository()
     customized = re.sub(r"\s+", " ", updating.split("### If you customized X-Sense", maxsplit=1)[1])
     assert "Make a full Home Assistant backup" in customized
     assert "Do not delete X-Sense under Settings > Devices & services" not in updating
+
+
+def test_transfer_guide_distinguishes_package_uninstall_from_entry_deletion():
+    updating = (ROOT / "UPDATING.md").read_text(encoding="utf-8")
+    simple, customized = updating.split("### If you customized X-Sense", maxsplit=1)
+    simple = re.sub(r"\s+", " ", simple)
+    customized = re.sub(r"\s+", " ", customized)
+    assert "choose **Uninstall**" in simple
+    assert "not the same as deleting the configured integration" in simple
+    assert "Do **not** delete the X-Sense entry" in simple
+    assert "choose **Uninstall**" in customized
+    assert customized.index("choose **Export backup**") < customized.index("delete each old X-Sense entry")
+    assert customized.index("delete each old X-Sense entry") < customized.index("choose **Uninstall**")

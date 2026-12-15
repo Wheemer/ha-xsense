@@ -15,9 +15,11 @@ is needed. A full Home Assistant backup is still prudent.
 
 ### If you have not customized X-Sense
 
-1. In HACS/Marketplace, remove the old `Jarnsen/ha-xsense-component_test`
-   repository's downloaded X-Sense package. Do **not** delete the X-Sense entry
-   under **Settings > Devices & services**.
+1. In Marketplace, open the old `Jarnsen/ha-xsense-component_test` repository's
+   page and choose **Uninstall** from its three-dot menu. Older HACS versions
+   may label this action **Remove**. This uninstalls the downloaded package;
+   it is not the same as deleting the configured integration. Do **not** delete
+   the X-Sense entry under **Settings > Devices & services**.
 2. Add `https://github.com/Wheemer/ha-xsense` as a custom repository of type
    **Integration** using the button below, or enter the address manually:
 
@@ -43,7 +45,8 @@ the supported parts of those changes.
    not contain scripts, dashboards, recordings, Recorder history, passwords,
    cloud tokens, or the entire Home Assistant configuration.
 4. Only after exporting, delete each old X-Sense entry under **Settings > Devices
-   & services**, then remove the old Jarnsen X-Sense package from HACS.
+   & services**. Then open the old Jarnsen repository's page in Marketplace and
+   choose **Uninstall** (called **Remove** in older HACS versions).
 5. Add Wheemer/ha-xsense from the Marketplace using the button above, download
    the current release, and restart Home Assistant. Add **X-Sense Home Security**
    again with the same X-Sense account email and wait for discovery to finish.
@@ -66,8 +69,8 @@ dashboards, or templates. Review [Entity changes](ENTITY_CHANGES.md) for
 release-specific changes.
 
 See the [repository-management documentation](https://hacs.dev/docs/use/repositories/dashboard/)
-for the download manager's removal and custom repository controls. Menu wording
-may differ between HACS and Marketplace versions.
+for the download manager's uninstall and custom repository controls. The guide
+uses **Uninstall** for Marketplace; older HACS documentation calls it **Remove**.
 
 ## Historical aiortc Builds
 
