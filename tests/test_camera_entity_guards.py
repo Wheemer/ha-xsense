@@ -10,14 +10,6 @@ from unittest.mock import AsyncMock, MagicMock
 import pytest
 from homeassistant.exceptions import HomeAssistantError
 
-for module_name in list(sys.modules):
-    if module_name == "custom_components.xsense" or module_name.startswith(
-        "custom_components.xsense."
-    ):
-        del sys.modules[module_name]
-if not hasattr(sys.modules.get("custom_components"), "__path__"):
-    sys.modules.pop("custom_components", None)
-
 from homeassistant.const import EntityCategory, Platform
 
 from custom_components.xsense import (

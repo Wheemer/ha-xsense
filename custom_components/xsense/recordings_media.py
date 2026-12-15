@@ -1255,6 +1255,15 @@ class XSenseRecordingsMediaSource(MediaSource):
 
     async def _async_cached_playback_url(self, clip: dict[str, Any]) -> str:
         """Return a cached media URL for an APK-provided direct recording."""
+        if clip.get("source") == "disk_cache":
+            if await self._async_hls_ready(clip):
+                url = await self._async_file_job(_cached_hls_url, clip)
+            else:
+                url = await self._async_file_job(_disk_cached_playback_url, clip, False)
+            if not url:
+                raise Unresolvable("The cached recording is no longer available")
+            await _async_claim_recording_cache(self.hass, clip, activate=True, required=True)
+            return url
         direct_url = str(clip.get("playback_url") or "")
         if clip.get("source") != "video_url" or not direct_url:
             raise Unresolvable("X-Sense recording did not include a direct media URL")
@@ -1956,6 +1965,14 @@ class XSenseRecordingIndex:
         self._cache: dict[str, Any] | None = None
 
     async def async_index(self, *, force_refresh: bool = False) -> dict[str, Any]:
+        """Recover disk recordings independently of the config entry ID."""
+        index = await self._async_cloud_index(force_refresh=force_refresh)
+        cameras = _coordinator_cameras(self.coordinator, self.entry_id)
+        settings = recording_config_snapshot(self.hass, {"cameras": [{"entry_id": self.entry_id}]})
+        return await async_recording_job(self.hass, _merge_disk_recordings,
+                                        settings, self.entry_id, deepcopy(index), deepcopy(cameras))
+
+    async def _async_cloud_index(self, *, force_refresh: bool = False) -> dict[str, Any]:
         """Return the cached recording index, refreshing when stale."""
         await self._async_load()
         cameras = _coordinator_cameras(self.coordinator, self.entry_id)
@@ -2089,6 +2106,62 @@ class XSenseRecordingIndex:
             "lookback_days": RECORDING_LOOKBACK_DAYS,
             "cameras": indexed_cameras,
         }
+
+
+def _disk_cached_playback_url(clip, include_hls=True):
+    """Resolve complete ordinary files without fetching an expired cloud URL."""
+    root = _recording_media_root_from_value(clip.get("media_root"))
+    path = _clip_cache_path(clip)
+    if _cache_artifact_info(root, path) and _mp4_ready(path):
+        return _local_media_url(path)
+    playlist = _hls_playlist_cache_path(clip)
+    if include_hls and _cache_artifact_info(root, playlist.parent) and _hls_cache_present(clip):
+        return _cached_hls_url(clip)
+    return ""
+
+
+def _merge_disk_recordings(settings, entry_id, index, cameras):
+    """Merge complete cache artifacts matched to unambiguous camera serials."""
+    root = _recording_media_root(settings, entry_id)
+    try:
+        ledger = load_ledger(root)
+    except (OwnershipError, OSError):
+        return index
+    names = {}
+    for camera in cameras:
+        names.setdefault(_safe_segment(str(camera.get("serial") or "")), []).append(camera)
+    indexed = {camera.get("serial"): camera for camera in index.get("cameras", [])}
+    for key in _cache_inventory(root):
+        parts = key.rsplit("_", 2)
+        if len(parts) != 3 or len(names.get(parts[0], [])) != 1:
+            continue
+        if not all(len(part) <= 12 and part.isascii() and part.isdecimal() for part in parts[1:]):
+            continue
+        start, end = map(int, parts[1:])
+        if start <= 0 or end < start or end > 253402300799 or parts[1:] != [str(start), str(end)]:
+            continue
+        camera = names[parts[0]][0]
+        record = ledger["clips"].get(key)
+        if record and (record.get("conflict") or record["serial"] != camera["serial"]):
+            continue
+        if _cache_suppression_path(root, key).exists():
+            continue
+        clip = {"entry_id": entry_id, "serial": camera["serial"],
+                "camera_entity_id": camera.get("entity_id", ""),
+                "start": start, "end": end, "date": _clip_date(start),
+                "title": _clip_title(start, end), "source": "disk_cache",
+                "media_root": root.as_posix(), "quality": "HD"}
+        if not _disk_cached_playback_url(clip):
+            continue
+        target = indexed.setdefault(camera["serial"], {**camera, "clips": []})
+        clips = target.setdefault("clips", [])
+        clips[:] = [item for item in clips if (item.get("start"), item.get("end")) != (start, end)]
+        clips.append(clip)
+    for camera in indexed.values():
+        camera["clips"].sort(key=_clip_start_for_sort, reverse=_sort_descending(
+            settings, entry_id, CONF_RECORDING_MEDIA_CLIPS_ORDER, DEFAULT_RECORDING_MEDIA_CLIPS_ORDER))
+    index["cameras"] = list(indexed.values())
+    return index
 
 
 def _restore_recording_index_paths(settings, entry_id, index):

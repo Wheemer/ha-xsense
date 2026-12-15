@@ -539,6 +539,11 @@ _BROKER_SETTINGS = {
 }
 
 
+def test_provisioning_fixture_uses_the_module_patched_by_tests():
+    coordinator, _station = make_provisioning_coordinator()
+    assert coordinator.async_configure_local_mqtt.__func__.__globals__ is vars(coordinator_module)
+
+
 @pytest.mark.parametrize(("report", "expected"), [
     ({
         "haEnable": "1", "haIp": "192.168.1.9", "haMqttPort": "1883", "haPassword": "must-not-escape",
@@ -629,8 +634,11 @@ async def test_saved_settings_without_fresh_station_link_do_not_complete(monkeyp
     pending = asyncio.create_task(coordinator.async_configure_local_mqtt(station, **_BROKER_SETTINGS))
     topic = f"$aws/things/{station.shadow_name}/shadow/name"
     try:
-        while submitted is None:
-            await asyncio.sleep(0)
+        async with asyncio.timeout(1):
+            while submitted is None:
+                if pending.done():
+                    await pending
+                await asyncio.sleep(0)
         coordinator.async_event_received(
             f"{topic}/2nd_haparamup/update",
             json.dumps({"state": {"reported": {
