@@ -228,7 +228,7 @@ def test_local_mqtt_table_covers_source_model_families():
 def test_migration_and_player_guides_remain_discoverable():
     text = (ROOT / "README.md").read_text()
     landing_notice = text.split("## Overview", maxsplit=1)[0]
-    assert "Only customized X-Sense setups need export/import." in landing_notice
+    assert "Only customized X-Sense setups need export/import;" in landing_notice
     assert "having cameras alone does not require it" in landing_notice
     assert "keep the existing entry; no export/import is needed" in landing_notice
     assert "UPDATING.md#switching-from-jarnsens-repository" in landing_notice
