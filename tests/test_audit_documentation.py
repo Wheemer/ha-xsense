@@ -227,6 +227,10 @@ def test_local_mqtt_table_covers_source_model_families():
 
 def test_migration_and_player_guides_remain_discoverable():
     text = (ROOT / "README.md").read_text()
+    landing_notice = text.split("## Overview", maxsplit=1)[0]
+    assert "Switching from Jarnsen's integration? Export before uninstalling it." in landing_notice
+    assert "`xsense-backup.json`" in landing_notice
+    assert "UPDATING.md#switching-from-jarnsens-repository" in landing_notice
     for target in ("readme/LOCAL_MQTT.md", "readme/RECORDINGS.md", "readme/SBS50_INTRUSION_EVENTS.md"):
         assert target in text
     updating = (ROOT / "UPDATING.md").read_text()

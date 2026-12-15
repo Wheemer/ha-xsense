@@ -21,6 +21,9 @@
   <a href="https://github.com/Wheemer/ha-xsense/releases"><img src="https://img.shields.io/github/downloads/Wheemer/ha-xsense/total?style=flat-square&amp;logo=github&amp;label=Downloads" alt="Release asset downloads"></a>
 </p>
 
+> [!IMPORTANT]
+> **Switching from Jarnsen's integration? Export before uninstalling it.** On v1.6.9 or newer, make a full Home Assistant backup, open the **Move X-Sense to its new repository** repair, and choose **Export backup** in **X-Sense Migration**. Save `xsense-backup.json` before removing the old integration. Then follow the [step-by-step transfer guide](UPDATING.md#switching-from-jarnsens-repository) to install Wheemer/ha-xsense and import the backup.
+
 ## Overview (English) / Überblick (Deutsch)
 
 This repository contains the Home Assistant integration for X-Sense devices. It supports X-Sense security, environmental, keypad, and camera devices through Home Assistant and is available in multiple languages for users worldwide.
