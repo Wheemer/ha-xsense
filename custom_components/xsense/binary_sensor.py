@@ -1100,7 +1100,7 @@ class XSenseBinarySensorEntity(XSenseEntity, BinarySensorEntity):
             )
         if self.entity_description.key in ("smoke_alarm_status", "co_alarm_status"):
             device = self._current_entity()
-            if getattr(device, "type", None) == "XP0A-MR":
+            if supports_local_alarm_discovery(device, self.entity_description.key):
                 return self.is_on is not None and super().available
         return super().available
 

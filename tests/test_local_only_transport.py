@@ -114,7 +114,7 @@ async def test_reused_cloud_id_keeps_both_detectors_and_separate_registry_ids():
     validate_current_identities(coordinator)
 
 
-@pytest.mark.parametrize("model", ["XS0B-MR", "XC01-M", "XP0A-MR"])
+@pytest.mark.parametrize("model", ["XS0B-MR", "XC01-M", "XP0A-MR", "SC07-MR"])
 async def test_station_checkbox_disables_all_children_without_changing_other_station(model):
     _, station = make_house()
     device = station.devices["cloud-selected"]
@@ -167,12 +167,14 @@ async def test_station_mode_can_be_disabled_from_saved_inventory_during_cloud_ou
     assert result["data"][CONF_LOCAL_MQTT_ONLY] == {}
 
 
-def test_new_child_inherits_station_mode_and_is_saved_for_cloud_down_restart():
+@pytest.mark.parametrize("model", ["XS01-M", "SC07-MR"])
+def test_new_child_inherits_station_mode_and_is_saved_for_cloud_down_restart(model):
     _, original = make_house()
     opted = original.devices["cloud-selected"]
     saved = {local_device_key(opted): local_device_record(opted)}
     _, station = make_house(local_only=True)
     sibling = station.devices["cloud-sibling"]
+    sibling.type = model
     sibling_key = local_device_key(sibling)
     options = {
         CONF_LOCAL_MQTT_STATIONS: [station.sn.casefold()],
@@ -215,7 +217,7 @@ def test_new_child_inherits_station_mode_and_is_saved_for_cloud_down_restart():
     update.assert_called_once()
 
 
-@pytest.mark.parametrize("model", ["XS0B-MR", "XC01-M", "XP0A-MR"])
+@pytest.mark.parametrize("model", ["XS0B-MR", "XC01-M", "XP0A-MR", "SC07-MR"])
 async def test_cloud_inventory_and_shadow_updates_exclude_only_the_selected_detector(model):
     _, original = make_house()
     opted = original.devices["cloud-selected"]
@@ -284,6 +286,7 @@ async def test_cloud_inventory_and_shadow_updates_exclude_only_the_selected_dete
     ("XS0B-MR", {"alarm_status", "is_life_end"}),
     ("XC01-M", {"alarm_status"}),
     ("XP0A-MR", {"alarm_status", "smoke_alarm_status", "co_alarm_status"}),
+    ("SC07-MR", {"alarm_status", "smoke_alarm_status", "co_alarm_status"}),
 ])
 async def test_local_platforms_load_before_first_cloud_refresh(monkeypatch, model, keys):
     import custom_components.xsense as integration

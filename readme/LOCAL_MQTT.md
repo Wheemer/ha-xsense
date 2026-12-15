@@ -58,7 +58,7 @@ Local-only detectors load from saved identity information even if the X-Sense
 cloud is down at Home Assistant startup. They accept retained state and go
 unavailable if Home Assistant loses its broker connection. XS0B-MR, XS01-M,
 and XH02-M use their verified detector Online/Offline topic for availability;
-XC01-M and XP0A-MR use matching connectivity discovery as described below.
+XC01-M, XP0A-MR, and SC07-MR use matching connectivity discovery as described below.
 Neither a connected broker nor a retained state proves the station is still
 publishing. This does not establish what works when the station has no internet.
 
@@ -81,6 +81,7 @@ this integration does not.
 | XH02-M | Heat alarm | Verified Online/Offline topic plus broker connection; retained state is accepted. |
 | XC01-M | CO alarm using matching SBS50 discovery | Requires matching connectivity discovery and a live online report. Retained active alarms are accepted; retained clears do not clear an alarm. |
 | XP0A-MR | Separate smoke and CO channels using matching SBS50 discovery, plus the existing combined alarm | Requires matching connectivity discovery and a live online report. Either active channel raises the combined alarm; both channels must report a live clear while online before it clears. Retained clears are ignored. |
+| SC07-MR | Separate smoke and CO channels using matching SBS50 discovery, plus the existing combined alarm | Requires matching SC07-MR smoke, CO, and connectivity discovery. Either active channel raises the combined alarm; both channels must report a live clear while online before it clears. Retained clears are ignored. |
 
 Cloud-only controls (including test, mute and volume) and cloud-only readings
 are unavailable for supported detectors when the station uses **Local MQTT only**.

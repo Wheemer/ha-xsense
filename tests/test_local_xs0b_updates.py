@@ -103,6 +103,57 @@ def test_topic_does_not_guess_or_subscribe_other_models():
     assert _local_xs0b_topic(detector(), "battery_end_of_use") is None
 
 
+@pytest.mark.parametrize("first_clear", ["smoke_alarm_status", "co_alarm_status"])
+def test_sc07mr_requires_matching_discovery_and_independent_live_clears(first_clear):
+    device = detector(model="SC07-MR")
+    alarm = SBS50LocalOnlyAlarm(device, "alarm_status")
+    node = alarm.connectivity.node
+    configs = {}
+    for key, device_class in (
+        ("link", "connectivity"), ("smoke_alarm_status", "smoke"),
+        ("co_alarm_status", "carbon_monoxide"),
+    ):
+        topic, config = _discovery_packet(node, "SC07-MR", device_class, key, "Raised", "Ended")
+        configs[key] = config
+        # Another model's otherwise-identical discovery must not establish a route.
+        wrong = config | {"device": {"model": "XP0A-MR", "identifiers": [node]}}
+        alarm.update(topic, json.dumps(wrong), retain=True)
+        assert alarm.value is None
+        alarm.update(topic, json.dumps(config), retain=True)
+    alarm.update(configs["link"]["state_topic"], '{"status":"Raised"}', retain=False)
+    assert alarm.value is None
+    for key in ("smoke_alarm_status", "co_alarm_status"):
+        assert _local_xs0b_topic(device, key) is None  # No guessed state topic.
+        alarm.update(configs[key]["state_topic"], '{"status":"Raised"}', retain=False)
+    assert alarm.value is True
+    alarm.update(configs[first_clear]["state_topic"], '{"status":"Ended"}', retain=False)
+    assert alarm.value is True
+    other = "co_alarm_status" if first_clear == "smoke_alarm_status" else "smoke_alarm_status"
+    alarm.update(configs[other]["state_topic"], '{"status":"Ended"}', retain=True)
+    assert alarm.value is True
+    alarm.update(configs[other]["state_topic"], '{"status":"Ended"}', retain=False)
+    assert alarm.value is False
+
+
+@pytest.mark.parametrize(("code", "expected"), [("0", False), ("1", True), ("2", True), ("3", True)])
+def test_sc07mr_cloud_combined_alarm_is_unchanged_without_local_only(monkeypatch, code, expected):
+    device = detector(model="SC07-MR")
+    device.set_data({"alarmStatus": code})
+    sensor = object.__new__(XSenseBinarySensorEntity)
+    sensor.entity_description = next(desc for desc in SENSORS if desc.key == "alarm_status")
+    sensor._current_entity = Mock(return_value=device)
+    sensor._local_state = sensor._local_topic = sensor._local_discovery = None
+    sensor._local_only = False
+    monkeypatch.setattr(XSenseEntity, "available", property(lambda _: True))
+    assert sensor.is_on is expected
+    assert sensor.available
+    # Discovery-only channels do not invent per-channel cloud values.
+    for key in ("smoke_alarm_status", "co_alarm_status"):
+        sensor.entity_description = next(desc for desc in SENSORS if desc.key == key)
+        assert sensor.is_on is None
+        assert not sensor.available
+
+
 def _discovery_packet(node, model, device_class, suffix, on, off):
     object_id = f"{node}_{suffix}"
     stem = f"homeassistant/binary_sensor/{node}/{object_id}"
@@ -196,7 +247,7 @@ def test_early_connectivity_requires_live_evidence(live_status):
     assert alarm.value is (None if live_status == "Offline" else True)
 
 
-async def _exercise_discovered_alarms(hass, entry, port, publisher, remove, monkeypatch, restart_broker):
+async def _exercise_discovered_alarms(hass, entry, port, publisher, remove, monkeypatch, restart_broker, combo_model="XP0A-MR"):
     """Synthetic station discovery and state, through HA MQTT and Mosquitto."""
     from homeassistant.components import mqtt
     from homeassistant.helpers import entity_registry
@@ -234,8 +285,8 @@ async def _exercise_discovered_alarms(hass, entry, port, publisher, remove, monk
 
     for label, model, child, key, device_class, on, off in (
         ("co_only", "XC01-M", "00000021", "alarm_status", "carbon_monoxide", "Raised", "Ended"),
-        ("smoke", "XP0A-MR", "00000022", "smoke_alarm_status", "smoke", "Smoke high", "Cleared"),
-        ("co", "XP0A-MR", "00000022", "co_alarm_status", "carbon_monoxide", "CO high", "Cleared"),
+        ("smoke", combo_model, "00000022", "smoke_alarm_status", "smoke", "Smoke high", "Cleared"),
+        ("co", combo_model, "00000022", "co_alarm_status", "carbon_monoxide", "CO high", "Cleared"),
     ):
         device = detector(child_sn=child, model=model)
         device.set_data({"alarmStatus": False})
@@ -305,7 +356,7 @@ async def _exercise_discovered_alarms(hass, entry, port, publisher, remove, monk
 
     # An ambiguous second config invalidates only its own alarm.
     smoke = sensors["smoke"]
-    topic, config = _discovery_packet(smoke._local_discovery.node, "XP0A-MR", "smoke", "duplicate", "1", "0")
+    topic, config = _discovery_packet(smoke._local_discovery.node, combo_model, "smoke", "duplicate", "1", "0")
     await publish(topic, json.dumps(config))
     assert await asyncio.wait_for(updates.get(), 5) == ("smoke", None)
     assert sensors["co"].is_on is False
@@ -334,12 +385,12 @@ async def _exercise_discovered_alarms(hass, entry, port, publisher, remove, monk
     assert sensors["smoke"].is_on is True
 
 
-async def _exercise_local_only_discovered_alarms(hass, entry, port, publisher, remove):
+async def _exercise_local_only_discovered_alarms(hass, entry, port, publisher, remove, combo_model="XP0A-MR"):
     """Restore saved identities against MQTT with no X-Sense cloud session."""
     from homeassistant.core import callback
     from homeassistant.helpers import entity_registry
 
-    models = (detector(child_sn="00000031", model="XC01-M"), detector(child_sn="00000032", model="XP0A-MR"))
+    models = (detector(child_sn="00000031", model="XC01-M"), detector(child_sn="00000032", model=combo_model))
     for index, device in enumerate(models):
         device.entity_id = f"device-{index}"
     devices = restore_local_devices({
@@ -501,6 +552,10 @@ async def _exercise_local_only_discovered_alarms(hass, entry, port, publisher, r
     await report("xp_co", "Raised", {"xp_combined": True, "xp_co": True})
     await report("xp_smoke", "Cleared", {"xp_combined": True, "xp_smoke": False, "xp_co": True})
     await report("xp_co", "Cleared", {"xp_combined": False, "xp_smoke": False, "xp_co": False})
+    await report("xp_smoke", "Raised", {"xp_combined": True, "xp_smoke": True})
+    await report("xp_co", "Raised", {"xp_combined": True, "xp_co": True})
+    await report("xp_co", "Cleared", {"xp_combined": True, "xp_smoke": True, "xp_co": False})
+    await report("xp_smoke", "Cleared", {"xp_combined": False, "xp_smoke": False, "xp_co": False})
     await report("xp_connection", "Lost", {"xp_combined": None, "xp_smoke": None, "xp_co": None})
     await publish(routes["xp_smoke"], {"status": "Cleared"})
     await report("xp_connection", "Reachable", {"xp_combined": None, "xp_smoke": None, "xp_co": None})
@@ -616,6 +671,8 @@ def test_only_newer_explicit_cloud_clear_recovers_missed_local_clear(monkeypatch
     ] + [
         pytest.param(None, False, False, id="station-discovery-independent-clears"),
         pytest.param(None, False, True, id="station-discovery-local-only-cold-start"),
+        pytest.param("SC07-MR", False, True, id="sc07mr-discovery-local-only-cold-start"),
+        pytest.param("SC07-MR", False, False, id="sc07mr-discovery-independent-clears"),
     ],
 )
 async def test_captured_sbs50_topics_through_mosquitto(tmp_path, monkeypatch, model, late, local_only):
@@ -681,18 +738,24 @@ async def test_captured_sbs50_topics_through_mosquitto(tmp_path, monkeypatch, mo
             version=1, minor_version=1, options={},
             discovery_keys={}, subentries_data=(), unique_id=None,
             data={"broker": "127.0.0.1", "port": port, "protocol": "5",
-                  "discovery": model is None},
+                  "discovery": model is None or model == "SC07-MR"},
         )
         if not late:
             await hass.config_entries.async_add(entry)
             assert entry.state is config_entries.ConfigEntryState.LOADED
         await hass.async_start()
         monkeypatch.setattr(XSenseEntity, "async_added_to_hass", AsyncMock())
-        if model is None:
+        if model is None or model == "SC07-MR":
             if local_only:
-                await _exercise_local_only_discovered_alarms(hass, entry, port, publisher, remove)
+                await _exercise_local_only_discovered_alarms(
+                    hass, entry, port, publisher, remove,
+                    combo_model="SC07-MR" if model == "SC07-MR" else "XP0A-MR",
+                )
             else:
-                await _exercise_discovered_alarms(hass, entry, port, publisher, remove, monkeypatch, restart_broker)
+                await _exercise_discovered_alarms(
+                    hass, entry, port, publisher, remove, monkeypatch, restart_broker,
+                    combo_model="SC07-MR" if model == "SC07-MR" else "XP0A-MR",
+                )
             return
         entities = {}
         updates = asyncio.Queue()

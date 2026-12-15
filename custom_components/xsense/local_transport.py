@@ -17,10 +17,13 @@ _DISCOVERY_CLASSES = {
     ("XC01-M", "alarm_status"): "carbon_monoxide",
     ("XP0A-MR", "smoke_alarm_status"): "smoke",
     ("XP0A-MR", "co_alarm_status"): "carbon_monoxide",
+    ("SC07-MR", "smoke_alarm_status"): "smoke",
+    ("SC07-MR", "co_alarm_status"): "carbon_monoxide",
 }
 _DISCOVERY_ONLY_CHANNELS = {
     "XC01-M": ("alarm_status",),
     "XP0A-MR": ("smoke_alarm_status", "co_alarm_status"),
+    "SC07-MR": ("smoke_alarm_status", "co_alarm_status"),
 }
 _STATUS_TEMPLATE = re.compile(r"\{\{\s*value_json\.status\s*\}\}")
 _MAX_EARLY_STATE_TOPICS = 32
