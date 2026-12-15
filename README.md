@@ -21,6 +21,9 @@
   <a href="https://github.com/Wheemer/ha-xsense/releases"><img src="https://img.shields.io/github/downloads/Wheemer/ha-xsense/total?style=flat-square&amp;logo=github&amp;label=Downloads" alt="Release asset downloads"></a>
 </p>
 
+> [!IMPORTANT]
+> **Only customized X-Sense setups need export/import; having cameras alone does not require it.** If you changed X-Sense settings or customized devices/entities/automation references, export before deleting the old Home Assistant entry. Otherwise, switch the HACS repository source and keep the existing entry; no export/import is needed. See the [step-by-step transfer guide](UPDATING.md#switching-from-jarnsens-repository).
+
 ## Overview (English) / Überblick (Deutsch)
 
 This repository contains the Home Assistant integration for X-Sense devices. It supports X-Sense security, environmental, keypad, and camera devices through Home Assistant and is available in multiple languages for users worldwide.
@@ -32,7 +35,8 @@ Dieses Repository enthält die Home Assistant-Integration für X-Sense-Geräte. 
 | Link | Description |
 |---|---|
 | [English documentation](readme/README_en.md) | Full setup, installation, and usage guide. |
-| [Updating and HACS notes](UPDATING.md) | Upgrade notes, HACS update refresh steps, and Home Assistant compatibility notes. |
+| [Updating and repository transfer](UPDATING.md) | Upgrade notes, simple repository switch, customized-setup export/import, and HACS update information. |
+| [X-Sense Backup](BACKUP.md) | Optional backup/export-import coverage, limitations, and the customized-setup transfer workflow. |
 | [SBS50 Local MQTT](readme/LOCAL_MQTT.md) | Broker setup, supported detectors, local-only operation, and availability. |
 | [Recordings](readme/RECORDINGS.md) | Timeline, seeking, next-clip playback, and storage. |
 | [SBS50 intrusion events](readme/SBS50_INTRUSION_EVENTS.md) | Alarm panel behavior and intrusion automations. |

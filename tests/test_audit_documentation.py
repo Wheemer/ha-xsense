@@ -227,13 +227,24 @@ def test_local_mqtt_table_covers_source_model_families():
 
 def test_migration_and_player_guides_remain_discoverable():
     text = (ROOT / "README.md").read_text()
+    landing_notice = text.split("## Overview", maxsplit=1)[0]
+    assert "Only customized X-Sense setups need export/import;" in landing_notice
+    assert "having cameras alone does not require it" in landing_notice
+    assert "keep the existing entry; no export/import is needed" in landing_notice
+    assert "UPDATING.md#switching-from-jarnsens-repository" in landing_notice
     for target in ("readme/LOCAL_MQTT.md", "readme/RECORDINGS.md", "readme/SBS50_INTRUSION_EVENTS.md"):
         assert target in text
     updating = (ROOT / "UPDATING.md").read_text()
     assert "Jarnsen/ha-xsense-component_test" in updating
     assert "Wheemer/ha-xsense" in updating
-    assert "Do not delete X-Sense" in updating
-    assert "before restarting" in updating
+    assert "X-Sense Migration" in updating
+    assert "### If you have not customized X-Sense" in updating
+    assert "### If you customized X-Sense" in updating
+    assert "Keep the existing X-Sense config entry" in updating
+    assert updating.index("choose **Export backup**") < updating.index("delete each old X-Sense entry")
+    assert "Recording files and media caches" in updating
+    assert re.search(r"no export/import\s+is needed", updating)
+    assert "Having cameras alone does not require" in updating
     recordings = (ROOT / "readme/RECORDINGS.md").read_text()
     for topic in ("Timeline", "Next Clip", "Storage", "retry", "same camera"):
         assert topic in recordings
@@ -251,5 +262,7 @@ def test_installation_and_update_guides_offer_the_correct_one_click_repository()
             "owner": ["Wheemer"], "repository": ["ha-xsense"], "category": ["integration"]
         }, path.name
     updating = (ROOT / "UPDATING.md").read_text()
-    assert updating.index("Make a Home Assistant backup") < updating.index("marketplace_repository.svg")
-    assert "Do not delete X-Sense under Settings > Devices & services" in updating
+    assert updating.index("marketplace_repository.svg") < updating.index("### If you customized X-Sense")
+    customized = re.sub(r"\s+", " ", updating.split("### If you customized X-Sense", maxsplit=1)[1])
+    assert "Make a full Home Assistant backup" in customized
+    assert "Do not delete X-Sense under Settings > Devices & services" not in updating

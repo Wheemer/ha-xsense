@@ -1,5 +1,15 @@
 # X-Sense Backup
 
+X-Sense Backup is optional for ordinary upgrades and repository-source changes;
+having cameras alone does not require an export.
+Use export/import when you customized X-Sense and need to carry supported
+settings, registry customizations, or automation references across deletion of
+the Home Assistant config entry. If you only switch the HACS package source and
+keep that entry, export/import is not required. Recording files and media caches
+remain on disk and are not included in the export. If you delete the config entry,
+the new entry rebuilds its recording index; the export does not restore that index
+or guarantee every existing cached clip is reattached.
+
 Open **Settings > Devices & services > X-Sense > Configure > Backup**.
 Use **Show backup panel** to show or hide **X-Sense Backup** in the sidebar.
 The direct link in the configuration form works even when the sidebar entry is hidden.
@@ -8,7 +18,7 @@ recording storage, or device transport.
 
 ## Export
 
-Select the account and choose **Export**. Keep the downloaded JSON file private.
+Select the account and choose **Export backup**. Keep the downloaded JSON file private.
 It contains device identifiers and relevant automation configurations, which may
 contain personal information. It excludes the X-Sense login password and cloud tokens.
 
@@ -29,7 +39,7 @@ Keep a full Home Assistant backup as well.
 
 On the **same Home Assistant installation**, sign in to X-Sense with the same
 account and wait for device/entity discovery to finish. Choose the exported file,
-select **Check import**, review the result, and choose **Restore**.
+select **Check import**, review the result, and choose **Restore backup**.
 Close other configuration editors while importing.
 
 The importer matches stable registry identities, restores entity IDs and settings,
@@ -54,12 +64,13 @@ IDs need manual review. Entity-ID references work again after those IDs are rest
 
 ## Moving from Jarnsen's repository
 
-Use the upstream version's migration Repair to open its exporter first. Confirm
-the export downloaded, and make a full Home Assistant backup **before** removing
-the old integration and its Marketplace installation. Keep your automations and
-configuration files. Install Wheemer/ha-xsense, sign in with the same account, wait
-for discovery, and import the export through X-Sense Backup.
+Follow the conditional [repository transfer guide](UPDATING.md#switching-from-jarnsens-repository).
+Only customized setups that need supported settings or registry/automation
+references restored should use export/import. Export from **X-Sense Migration**
+before deleting the old Home Assistant entry. Switching the repository source
+does not remove recording files or media caches stored on disk.
 
 Afterward, verify device names, areas, entity IDs, disabled/hidden entities, Local
 MQTT choices, recording options, dashboards, and automation targets. Reload X-Sense
-if prompted. This process does not edit Marketplace ownership records.
+only if Home Assistant prompts you to. The restore itself does not require a
+Home Assistant restart. This process does not edit Marketplace ownership records.
