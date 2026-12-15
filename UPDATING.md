@@ -8,58 +8,52 @@ before installing this fork on an older Core version.
 ## Switching from Jarnsen's Repository
 
 The maintained repository is **[Wheemer/ha-xsense](https://github.com/Wheemer/ha-xsense)**.
-To move an existing installation and restore its X-Sense settings, entity IDs,
-and supported automation references, use the export/import procedure below. Do
-not start by removing the old integration: its exporter must run first.
+Choose the path that matches your setup. Export/import is needed only if you
+customized X-Sense and want supported customizations restored after deleting its
+Home Assistant config entry. Recording files and media caches are stored
+separately on disk and are not part of the export; switching the HACS package
+does not delete them. A full Home Assistant backup is still prudent.
 
-### 1. Export from Jarnsen's integration
+### If you have not customized X-Sense
 
-1. Update the old integration to a version that includes the **X-Sense Migration**
-   exporter (v1.6.9 or newer).
-2. Make a full Home Assistant backup.
-3. In Home Assistant, open **Settings > System > Repairs** and open the X-Sense
-   repository-migration repair. It opens **X-Sense Migration**. If you have more
-   than one X-Sense account, select one account at a time.
-4. Choose **Export backup**. Confirm that `xsense-backup.json` downloaded, and
-   keep it private. Repeat the export for every X-Sense account you use.
-5. Keep your automations and YAML/package configuration files. The exporter
-   does not include scripts, dashboards, recordings, Recorder history, passwords,
-   cloud tokens, or the entire Home Assistant configuration.
-
-### 2. Replace the integration
-
-1. In **Settings > Devices & services**, open each X-Sense integration entry,
-   open its menu, and choose **Delete**. Do this only after confirming that the
-   export file(s) and full Home Assistant backup are available.
-2. In Marketplace (HACS), remove the old
-   `Jarnsen/ha-xsense-component_test` integration installation. This removes
-   its downloaded files; it is separate from deleting the Home Assistant entry
-   in step 1.
-3. Add `https://github.com/Wheemer/ha-xsense` as a custom repository of type
+1. In HACS/Marketplace, remove the old Jarnsen repository's downloaded X-Sense
+   package. Do **not** delete the X-Sense entry under **Settings > Devices &
+   services**.
+2. Add `https://github.com/Wheemer/ha-xsense` as a custom repository of type
    **Integration** using the button below, or enter the address manually:
 
    [![Open X-Sense in your Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=Wheemer&repository=ha-xsense&category=integration)
 
-   The button opens the repository in your own Home Assistant so you can confirm
-   adding it. Download the current stable release, then restart Home Assistant.
-   Do not leave both repositories managing `custom_components/xsense`.
-4. Add **X-Sense Home Security** under **Settings > Devices & services > Add
-   integration**. Sign in with the same X-Sense account (the same email address)
-   used for the export. Repeat for each exported account and wait for device and
-   entity discovery to finish.
+3. Download the current Wheemer/ha-xsense release and restart Home Assistant.
+   Keep the existing X-Sense config entry; its account, options and entity
+   registry remain attached to that entry. Check that devices and entities load.
 
-### 3. Import into Wheemer/ha-xsense
+### If you customized X-Sense
 
-1. Open the new X-Sense entry's **Configure > Backup** page. Turn on **Show
-   backup panel** if you want the X-Sense Backup sidebar item; the configuration
-   page link works even when that sidebar item is hidden.
-2. In **X-Sense Backup**, choose the matching `xsense-backup.json`, select
-   **Check import**, and review the preview. Continue with **Restore backup** only
-   when the preview is as expected.
-3. Keep the backup file until you have checked device names, areas, entity IDs,
-   disabled/hidden entities, Local MQTT choices, recording options, and
-   automation targets. The restore screen confirms completion; no Home Assistant
-   restart is required for the restore itself.
+Examples include changed integration options, custom entity/device names, areas,
+labels, disabled/hidden entities, YAML customizations, and automations that refer
+to X-Sense devices or entities. Use the full export/import workflow to preserve
+the supported parts of those changes.
+
+1. Update Jarnsen's integration to v1.6.9 or newer. Make a full Home Assistant
+   backup.
+2. In **Settings > System > Repairs**, open **Move X-Sense to its new repository**.
+   In **X-Sense Migration**, select each account and choose **Export backup**.
+   Confirm `xsense-backup.json` downloaded; keep it private. Repeat per account.
+3. Keep your automations and YAML/package configuration files. The export does
+   not contain scripts, dashboards, recordings, Recorder history, passwords,
+   cloud tokens, or the entire Home Assistant configuration.
+4. Only after exporting, delete each old X-Sense entry under **Settings > Devices
+   & services**, then remove the old Jarnsen X-Sense package from HACS.
+5. Add Wheemer/ha-xsense from the Marketplace using the button above, download
+   the current release, and restart Home Assistant. Add **X-Sense Home Security**
+   again with the same X-Sense account email and wait for discovery to finish.
+6. Open the new entry's **Configure > Backup**, choose the matching JSON, select
+   **Check import**, review the preview, and choose **Restore backup**.
+
+Keep the backup file until you have checked device names, areas, entity IDs,
+disabled/hidden entities, Local MQTT choices, recording options, and automation
+targets. The restore itself does not require a Home Assistant restart.
 
 If installation or restoration fails, stop and use the full Home Assistant
 backup to recover rather than repeatedly deleting or re-adding entries. See

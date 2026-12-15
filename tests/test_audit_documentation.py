@@ -228,8 +228,8 @@ def test_local_mqtt_table_covers_source_model_families():
 def test_migration_and_player_guides_remain_discoverable():
     text = (ROOT / "README.md").read_text()
     landing_notice = text.split("## Overview", maxsplit=1)[0]
-    assert "Switching from Jarnsen's integration? Export before uninstalling it." in landing_notice
-    assert "`xsense-backup.json`" in landing_notice
+    assert "Only customized X-Sense setups need export/import." in landing_notice
+    assert "keep the existing entry; no export/import is needed" in landing_notice
     assert "UPDATING.md#switching-from-jarnsens-repository" in landing_notice
     for target in ("readme/LOCAL_MQTT.md", "readme/RECORDINGS.md", "readme/SBS50_INTRUSION_EVENTS.md"):
         assert target in text
@@ -237,9 +237,12 @@ def test_migration_and_player_guides_remain_discoverable():
     assert "Jarnsen/ha-xsense-component_test" in updating
     assert "Wheemer/ha-xsense" in updating
     assert "X-Sense Migration" in updating
-    assert "Export backup" in updating
-    assert updating.index("Export backup") < updating.index("choose **Delete**")
-    assert "its exporter must run first" in updating
+    assert "### If you have not customized X-Sense" in updating
+    assert "### If you customized X-Sense" in updating
+    assert "Keep the existing X-Sense config entry" in updating
+    assert updating.index("choose **Export backup**") < updating.index("delete each old X-Sense entry")
+    assert "Recording files and media caches" in updating
+    assert "export/import is not required" in updating
     recordings = (ROOT / "readme/RECORDINGS.md").read_text()
     for topic in ("Timeline", "Next Clip", "Storage", "retry", "same camera"):
         assert topic in recordings

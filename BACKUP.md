@@ -1,5 +1,12 @@
 # X-Sense Backup
 
+X-Sense Backup is optional for ordinary upgrades and repository-source changes.
+Use export/import when you customized X-Sense and need to carry supported
+settings, registry customizations, or automation references across deletion of
+the Home Assistant config entry. If you only switch the HACS package source and
+keep that entry, export/import is not required. Recording files and media caches
+remain on disk and are not included in the export.
+
 Open **Settings > Devices & services > X-Sense > Configure > Backup**.
 Use **Show backup panel** to show or hide **X-Sense Backup** in the sidebar.
 The direct link in the configuration form works even when the sidebar entry is hidden.
@@ -54,14 +61,11 @@ IDs need manual review. Entity-ID references work again after those IDs are rest
 
 ## Moving from Jarnsen's repository
 
-Follow the ordered [repository transfer guide](UPDATING.md#switching-from-jarnsens-repository).
-The essential order is: export from **X-Sense Migration** while Jarnsen's
-integration is still installed; verify and keep the JSON file and a full Home
-Assistant backup; then remove the old Home Assistant integration entry and its
-HACS installation, install Wheemer/ha-xsense, set it up with the same X-Sense
-email, wait for discovery, and import the saved file through **X-Sense Backup**.
-Do not uninstall the old integration before exporting: the new integration
-cannot create that export afterward.
+Follow the conditional [repository transfer guide](UPDATING.md#switching-from-jarnsens-repository).
+Only customized setups that need supported settings or registry/automation
+references restored should use export/import. Export from **X-Sense Migration**
+before deleting the old Home Assistant entry. Switching the repository source
+does not remove recording files or media caches stored on disk.
 
 Afterward, verify device names, areas, entity IDs, disabled/hidden entities, Local
 MQTT choices, recording options, dashboards, and automation targets. Reload X-Sense

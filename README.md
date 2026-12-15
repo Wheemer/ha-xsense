@@ -22,7 +22,7 @@
 </p>
 
 > [!IMPORTANT]
-> **Switching from Jarnsen's integration? Export before uninstalling it.** On v1.6.9 or newer, make a full Home Assistant backup, open the **Move X-Sense to its new repository** repair, and choose **Export backup** in **X-Sense Migration**. Save `xsense-backup.json` before removing the old integration. Then follow the [step-by-step transfer guide](UPDATING.md#switching-from-jarnsens-repository) to install Wheemer/ha-xsense and import the backup.
+> **Only customized X-Sense setups need export/import.** If you have changed X-Sense settings or customized its devices/entities/automation references, export before deleting the old Home Assistant entry. If you have not customized X-Sense, switch the HACS repository source and keep the existing entry; no export/import is needed. See the [step-by-step transfer guide](UPDATING.md#switching-from-jarnsens-repository).
 
 ## Overview (English) / Überblick (Deutsch)
 
@@ -35,8 +35,8 @@ Dieses Repository enthält die Home Assistant-Integration für X-Sense-Geräte. 
 | Link | Description |
 |---|---|
 | [English documentation](readme/README_en.md) | Full setup, installation, and usage guide. |
-| [Updating and repository transfer](UPDATING.md) | Upgrade notes, exact steps to export from Jarnsen's integration and transfer to this repository, and HACS update information. |
-| [X-Sense Backup](BACKUP.md) | Export/import coverage, limitations, and the repository-transfer backup workflow. |
+| [Updating and repository transfer](UPDATING.md) | Upgrade notes, simple repository switch, customized-setup export/import, and HACS update information. |
+| [X-Sense Backup](BACKUP.md) | Optional backup/export-import coverage, limitations, and the customized-setup transfer workflow. |
 | [SBS50 Local MQTT](readme/LOCAL_MQTT.md) | Broker setup, supported detectors, local-only operation, and availability. |
 | [Recordings](readme/RECORDINGS.md) | Timeline, seeking, next-clip playback, and storage. |
 | [SBS50 intrusion events](readme/SBS50_INTRUSION_EVENTS.md) | Alarm panel behavior and intrusion automations. |
