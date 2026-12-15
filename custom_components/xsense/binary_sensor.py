@@ -41,6 +41,7 @@ from .python_xsense.device import Device
 from .python_xsense.entity import Entity
 from .python_xsense.entity_map import EntityType, entities
 from .python_xsense.station import Station
+from .native_mqtt import NativeMQTTEntity
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -713,7 +714,20 @@ _ALL_SENSORS: tuple[XSenseBinarySensorEntityDescription, ...] = (
     ),
 )
 
-SENSORS = tuple(
+SENSORS = (
+    XSenseBinarySensorEntityDescription(
+        key="battery_low", name="Battery low", device_class=BinarySensorDeviceClass.BATTERY,
+        entity_category=EntityCategory.DIAGNOSTIC, exists_fn=lambda _: False, value_fn=lambda _: None,
+    ),
+    XSenseBinarySensorEntityDescription(
+        key="fault_status", name="Fault", device_class=BinarySensorDeviceClass.PROBLEM,
+        entity_category=EntityCategory.DIAGNOSTIC, exists_fn=lambda _: False, value_fn=lambda _: None,
+    ),
+    XSenseBinarySensorEntityDescription(
+        key="connected", translation_key="connected", device_class=BinarySensorDeviceClass.CONNECTIVITY,
+        entity_category=EntityCategory.DIAGNOSTIC, exists_fn=lambda _: False, value_fn=lambda _: None,
+    ),
+) + tuple(
     description
     for description in _ALL_SENSORS
     if description.key not in NON_ENTITY_DIAGNOSTIC_BINARY_SENSOR_KEYS
@@ -766,7 +780,7 @@ async def async_setup_entry(
             )
         return devices
 
-    setup_dynamic_entities(entry, coordinator, async_add_entities, _entities, include_local_only=True)
+    setup_dynamic_entities(entry, coordinator, async_add_entities, _entities, include_local_only=True, native_domain="binary_sensor")
 
 
 def _local_report_status(payload) -> str | None:
@@ -778,10 +792,11 @@ def _local_report_status(payload) -> str | None:
     return status if isinstance(status, str) else None
 
 
-class XSenseBinarySensorEntity(XSenseEntity, BinarySensorEntity):
+class XSenseBinarySensorEntity(NativeMQTTEntity, XSenseEntity, BinarySensorEntity):
     """Binary sensors for xsense."""
 
     entity_description: XSenseBinarySensorEntityDescription
+    _native_domain = "binary_sensor"
     _mqtt_child_state_only = True
     _mqtt_parent_availability_independent = True
     _accepts_local_only = True
@@ -1063,6 +1078,8 @@ class XSenseBinarySensorEntity(XSenseEntity, BinarySensorEntity):
     @property
     def is_on(self) -> bool | None:
         """Return the state of the sensor."""
+        if getattr(self, "_native_local_only", False) and self._native_target() is not None:
+            return self._native_value()
         device = self._current_entity()
         if device is None:
             return None
@@ -1087,6 +1104,8 @@ class XSenseBinarySensorEntity(XSenseEntity, BinarySensorEntity):
 
     @property
     def available(self) -> bool:
+        if getattr(self, "_native_local_only", False) and self._native_target() is not None:
+            return self._native_available()
         if self._local_only:
             if self._local_only_discovery is not None:
                 return self.is_on is not None
