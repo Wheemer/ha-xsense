@@ -18,9 +18,9 @@ existing cached clip is reattached. A full Home Assistant backup is still pruden
 
 ### If you have not customized X-Sense
 
-1. In HACS/Marketplace, remove the old Jarnsen repository's downloaded X-Sense
-   package. Do **not** delete the X-Sense entry under **Settings > Devices &
-   services**.
+1. In HACS/Marketplace, remove the old `Jarnsen/ha-xsense-component_test`
+   repository's downloaded X-Sense package. Do **not** delete the X-Sense entry
+   under **Settings > Devices & services**.
 2. Add `https://github.com/Wheemer/ha-xsense` as a custom repository of type
    **Integration** using the button below, or enter the address manually:
 

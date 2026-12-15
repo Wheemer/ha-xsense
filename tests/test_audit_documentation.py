@@ -260,5 +260,7 @@ def test_installation_and_update_guides_offer_the_correct_one_click_repository()
             "owner": ["Wheemer"], "repository": ["ha-xsense"], "category": ["integration"]
         }, path.name
     updating = (ROOT / "UPDATING.md").read_text()
-    assert updating.index("Make a full Home Assistant backup") < updating.index("marketplace_repository.svg")
+    assert updating.index("marketplace_repository.svg") < updating.index("### If you customized X-Sense")
+    customized = re.sub(r"\s+", " ", updating.split("### If you customized X-Sense", maxsplit=1)[1])
+    assert "Make a full Home Assistant backup" in customized
     assert "Do not delete X-Sense under Settings > Devices & services" not in updating
