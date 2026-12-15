@@ -1,6 +1,7 @@
 # X-Sense Backup
 
-X-Sense Backup is optional for ordinary upgrades and repository-source changes.
+X-Sense Backup is optional for ordinary upgrades and repository-source changes;
+having cameras alone does not require an export.
 Use export/import when you customized X-Sense and need to carry supported
 settings, registry customizations, or automation references across deletion of
 the Home Assistant config entry. If you only switch the HACS package source and
