@@ -19,6 +19,8 @@ Home Assistant Core 2026.12.2 vagy újabb szükséges. Add hozzá a `https://git
 
 **Új telepítés:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
 
+**Ha nincs megőrzendő testreszabás, nincs szükség exportálásra vagy importálásra.** [English](../UPDATING.md#if-you-have-not-customized-x-sense)
+
 A Marketplace-ben végzett eltávolítás az X-Sense beállítását, eszközeit és entitásait is törli. Előbb készíts mentést és exportáld a szükséges testreszabásokat; ezután telepítsd újra és add hozzá ismét az X-Sense-t. [English](../UPDATING.md#switching-from-jarnsens-repository)
 
 

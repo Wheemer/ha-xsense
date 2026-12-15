@@ -19,6 +19,8 @@ Home Assistant Core 2026.12.2 या नया आवश्यक है। Mark
 
 **नई स्थापना:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
 
+**अगर कोई अनुकूलन सहेजकर नहीं रखना है, तो निर्यात या आयात करने की ज़रूरत नहीं है।** [English](../UPDATING.md#if-you-have-not-customized-x-sense)
+
 Marketplace से अनइंस्टॉल करने पर X-Sense सेटअप, डिवाइस और एंटिटी भी हट जाते हैं। पहले बैकअप लें और ज़रूरी अनुकूलन निर्यात करें; फिर दोबारा इंस्टॉल करके X-Sense फिर से जोड़ें। [English](../UPDATING.md#switching-from-jarnsens-repository)
 
 

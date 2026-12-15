@@ -19,6 +19,8 @@ Vaatii Home Assistant Core 2026.12.2:n tai uudemman. Lisää `https://github.com
 
 **Uusi asennus:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
 
+**Jos säilytettäviä mukautuksia ei ole, vientiä tai tuontia ei tarvita.** [English](../UPDATING.md#if-you-have-not-customized-x-sense)
+
 Marketplace-poisto poistaa myös X-Sense-määrityksen, laitteet ja entiteetit. Ota ensin varmuuskopio ja vie tarvittavat mukautukset; asenna sitten uudelleen ja lisää X-Sense uudestaan. [English](../UPDATING.md#switching-from-jarnsens-repository)
 
 

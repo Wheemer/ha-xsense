@@ -22,7 +22,7 @@
 </p>
 
 > [!IMPORTANT]
-> **Export/import is only needed for customized X-Sense setups.** Marketplace requires removing the old X-Sense setup before uninstalling its package. If you need settings, device/entity customizations or automation references preserved, export before choosing **Delete and uninstall**. Then install this repository, add X-Sense again and import the backup. Uncustomized setups can be added again without export/import. See the [step-by-step transfer guide](UPDATING.md#switching-from-jarnsens-repository).
+> **No customizations to preserve? No export/import is needed.** Uninstall the old setup, install this repository and sign in again. If you do need settings, device/entity customizations or automation references preserved, export before choosing **Delete and uninstall**, then restore the export after adding X-Sense again. Marketplace removes the old setup, devices and entities during uninstall. See the [step-by-step transfer guide](UPDATING.md#switching-from-jarnsens-repository).
 
 ## Overview (English) / Überblick (Deutsch)
 

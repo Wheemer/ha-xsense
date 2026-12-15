@@ -25,6 +25,8 @@
 
 </div>
 
+**اگر سفارشی‌سازی‌ای برای حفظ کردن ندارید، نیازی به صادر کردن یا وارد کردن نیست.** [English](../UPDATING.md#if-you-have-not-customized-x-sense)
+
 حذف نصب در Marketplace، تنظیمات X-Sense و دستگاه‌ها و موجودیت‌های آن را نیز حذف می‌کند. ابتدا نسخهٔ پشتیبان بگیرید و سفارشی‌سازی‌های موردنیاز را صادر کنید؛ سپس دوباره نصب کنید و X-Sense را دوباره اضافه کنید. [English](../UPDATING.md#switching-from-jarnsens-repository)
 
 

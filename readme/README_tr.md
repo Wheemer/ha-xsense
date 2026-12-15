@@ -19,6 +19,8 @@ Home Assistant Core 2026.12.2 veya üzeri gerekir. `https://github.com/Wheemer/h
 
 **Yeni kurulum:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
 
+**Korunması gereken özelleştirmeler yoksa dışa veya içe aktarma gerekmez.** [English](../UPDATING.md#if-you-have-not-customized-x-sense)
+
 Marketplace üzerinden kaldırma, X-Sense yapılandırmasını, cihazları ve varlıkları da siler. Önce yedek alın ve gerekli özelleştirmeleri dışa aktarın; ardından yeniden kurup X-Sense'i tekrar ekleyin. [English](../UPDATING.md#switching-from-jarnsens-repository)
 
 

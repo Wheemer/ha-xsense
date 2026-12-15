@@ -42,6 +42,8 @@ ____________________________________________________________
 
 **Новая установка:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
 
+**Если нет изменений, которые нужно сохранить, экспорт и импорт не нужны.** [English](../UPDATING.md#if-you-have-not-customized-x-sense)
+
 Удаление через Marketplace также удаляет настройку X-Sense, устройства и сущности. Сначала создайте резервную копию и экспортируйте нужные изменения; затем переустановите интеграцию и добавьте X-Sense заново. [English](../UPDATING.md#switching-from-jarnsens-repository)
 
 

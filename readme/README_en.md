@@ -19,7 +19,11 @@ Requires Home Assistant Core 2026.12.2 or newer. Add `https://github.com/Wheemer
 
 **New installation:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
 
-Switching from Jarnsen's repository? Marketplace requires removing the old
+Switching from Jarnsen's repository? **Export/import is not needed if there are
+no customizations to preserve.** You can uninstall the old setup, install this
+repository and sign in again. See the [uncustomized setup steps](../UPDATING.md#if-you-have-not-customized-x-sense).
+
+Marketplace requires removing the old
 X-Sense setup before uninstalling its package. Export first if you need settings,
 device/entity customizations or automation references preserved. Then uninstall,
 install this repository, add X-Sense again and restore the export if needed.
@@ -90,8 +94,9 @@ For a new installation, add **X-Sense Home Security** under
 
 Already using Jarnsen's repository? Export any needed customizations before uninstalling. Follow the
 [repository transfer guide](../UPDATING.md#switching-from-jarnsens-repository).
-Export/import is only needed if you customized X-Sense and will delete its Home
-Assistant entry. See [Updating](../UPDATING.md) for compatibility and update notes.
+Export/import is only needed if you have customizations to preserve. Otherwise,
+uninstall the old setup, install this repository and sign in again without an
+X-Sense export/import. See [Updating](../UPDATING.md) for compatibility and update notes.
 
 ____________________________________________________________
 

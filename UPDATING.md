@@ -8,10 +8,11 @@ before installing this fork on an older Core version.
 ## Switching from Jarnsen's Repository
 
 The maintained repository is **[Wheemer/ha-xsense](https://github.com/Wheemer/ha-xsense)**.
-Choose the path that matches your setup. Export/import is needed only if you
-customized X-Sense and want supported customizations restored after deleting its
-Home Assistant config entry. If you have not customized X-Sense, no export/import
-is needed. Make a full Home Assistant backup before either path.
+Export/import is not needed if there are no customizations to preserve.
+Use it only if you want supported settings, device/entity customizations or
+automation references restored after deleting the old Home Assistant setup.
+Choose the matching path below. Make a full Home Assistant backup before either
+path; that precaution is separate from the optional X-Sense export/import.
 
 Marketplace cannot uninstall X-Sense while its Home Assistant setup is still
 configured. **Delete and uninstall** removes the setup, devices and entities as
@@ -19,6 +20,9 @@ well as the installed package. Switching repositories through this workflow
 requires adding X-Sense again; it does not preserve the old entry in place.
 
 ### If you have not customized X-Sense
+
+No export/import is needed for this path. Uninstall the old setup, install this
+repository and sign in again as described below.
 
 1. Make a full Home Assistant backup. If you need existing settings, entity IDs,
    device customizations or automation references preserved, use the customized

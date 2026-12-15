@@ -19,6 +19,8 @@ Kräver Home Assistant Core 2026.12.2 eller senare. Lägg till `https://github.c
 
 **Ny installation:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
 
+**Om du inte har några anpassningar att bevara behövs ingen export eller import.** [English](../UPDATING.md#if-you-have-not-customized-x-sense)
+
 Avinstallation i Marketplace tar även bort X-Sense-konfigurationen, enheter och entiteter. Säkerhetskopiera och exportera nödvändiga anpassningar först; installera sedan om och lägg till X-Sense igen. [English](../UPDATING.md#switching-from-jarnsens-repository)
 
 

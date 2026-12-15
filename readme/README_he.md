@@ -25,6 +25,8 @@
 
 </div>
 
+**אם אין התאמות אישיות שצריך לשמר, אין צורך בייצוא או בייבוא.** [English](../UPDATING.md#if-you-have-not-customized-x-sense)
+
 הסרת ההתקנה ב-Marketplace מוחקת גם את הגדרת X-Sense, המכשירים והישויות. צרו גיבוי וייצאו התאמות נחוצות תחילה; לאחר מכן התקינו מחדש והוסיפו שוב את X-Sense. [English](../UPDATING.md#switching-from-jarnsens-repository)
 
 

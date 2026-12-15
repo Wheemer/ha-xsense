@@ -19,6 +19,8 @@ Vyžaduje Home Assistant Core 2026.12.2 alebo novší. Pridajte `https://github.
 
 **Nová inštalácia:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
 
+**Ak nemáte úpravy, ktoré chcete zachovať, export ani import nie je potrebný.** [English](../UPDATING.md#if-you-have-not-customized-x-sense)
+
 Odinštalovanie v Marketplace odstráni aj nastavenie X-Sense, zariadenia a entity. Najprv vytvorte zálohu a exportujte potrebné úpravy; potom integráciu znovu nainštalujte a pridajte X-Sense. [English](../UPDATING.md#switching-from-jarnsens-repository)
 
 

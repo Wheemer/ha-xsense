@@ -19,6 +19,8 @@ Home Assistant Core 2026.12.2 বা নতুন সংস্কৰণৰ প�
 
 **নতুন সংস্থাপন:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
 
+**সংৰক্ষণ কৰিবলগীয়া কোনো customization নাথাকিলে export বা import কৰাৰ প্ৰয়োজন নাই।** [English](../UPDATING.md#if-you-have-not-customized-x-sense)
+
 Marketplace-ত আনইনষ্টল কৰিলে X-Sense setup, device আৰু entity-ও মচি যায়। প্ৰথমে backup লওক আৰু প্ৰয়োজনীয় customization export কৰক; তাৰ পিছত পুনৰ install কৰি X-Sense আকৌ যোগ কৰক। [English](../UPDATING.md#switching-from-jarnsens-repository)
 
 
