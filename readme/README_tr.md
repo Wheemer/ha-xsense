@@ -19,7 +19,7 @@ Home Assistant Core 2026.12.2 veya üzeri gerekir. `https://github.com/Wheemer/h
 
 **Yeni kurulum:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
 
-Depo değiştirirken mevcut X-Sense kaydını ve varlıklarını koruyun. Önce yedek alın; ikinci bir kayıt oluşturmayın.
+Marketplace üzerinden kaldırma, X-Sense yapılandırmasını, cihazları ve varlıkları da siler. Önce yedek alın ve gerekli özelleştirmeleri dışa aktarın; ardından yeniden kurup X-Sense'i tekrar ekleyin. [English](../UPDATING.md#switching-from-jarnsens-repository)
 
 
 Kamera ve tarih seçin, zaman çizelgesinde arayın ve hassasiyet için yakınlaştırın. Oynatma aynı kamera ve tarihin sonraki klibiyle sürer. Kılavuz boşlukları, yeniden denemeyi ve depolamayı açıklar.

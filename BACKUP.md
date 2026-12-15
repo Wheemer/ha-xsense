@@ -73,6 +73,10 @@ Only customized setups that need supported settings or registry/automation
 references restored should use export/import. Export from **X-Sense Migration**
 before deleting the old Home Assistant entry.
 
+Marketplace's **Delete and uninstall** removes the old X-Sense setups, devices
+and entities. It is not a package-only source switch. Install this repository
+and add X-Sense again before importing the export.
+
 Afterward, verify device names, areas, entity IDs, disabled/hidden entities, Local
 MQTT choices, recording options, dashboards, and automation targets. Reload X-Sense
 only if Home Assistant prompts you to. The restore itself does not require a

@@ -22,7 +22,7 @@
 </p>
 
 > [!IMPORTANT]
-> **Export/import is only needed for customized X-Sense setups.** If you changed X-Sense settings or customized devices, entities, or automation references, export before deleting the old Home Assistant entry. Otherwise, switch the HACS repository source and keep the existing entry; no export/import is needed. See the [step-by-step transfer guide](UPDATING.md#switching-from-jarnsens-repository).
+> **Export/import is only needed for customized X-Sense setups.** Marketplace requires removing the old X-Sense setup before uninstalling its package. If you need settings, device/entity customizations or automation references preserved, export before choosing **Delete and uninstall**. Then install this repository, add X-Sense again and import the backup. Uncustomized setups can be added again without export/import. See the [step-by-step transfer guide](UPDATING.md#switching-from-jarnsens-repository).
 
 ## Overview (English) / Überblick (Deutsch)
 
@@ -35,7 +35,7 @@ Dieses Repository enthält die Home Assistant-Integration für X-Sense-Geräte. 
 | Link | Description |
 |---|---|
 | [English documentation](readme/README_en.md) | Full setup, installation, and usage guide. |
-| [Updating and repository transfer](UPDATING.md) | Upgrade notes, simple repository switch, customized-setup export/import, and HACS update information. |
+| [Updating and repository transfer](UPDATING.md) | Marketplace uninstall/reinstall steps, customized-setup export/import, and update information. |
 | [X-Sense Backup](BACKUP.md) | Optional backup/export-import coverage, limitations, and the customized-setup transfer workflow. |
 | [SBS50 Local MQTT](readme/LOCAL_MQTT.md) | Broker setup, supported detectors, local-only operation, and availability. |
 | [Recordings](readme/RECORDINGS.md) | Timeline, seeking, next-clip playback, and storage. |

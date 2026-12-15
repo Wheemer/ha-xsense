@@ -19,7 +19,7 @@ Vajalik on Home Assistant Core 2026.12.2 või uuem. Lisage `https://github.com/W
 
 **Uus paigaldus:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
 
-Säilitage hoidla vahetamisel olemasolev X-Sense’i integratsioon ja olemid. Tehke kõigepealt varukoopia; ärge looge teist kirjet.
+Marketplace'i kaudu desinstallimine eemaldab ka X-Sense'i seadistuse, seadmed ja olemid. Esmalt varundage ja eksportige vajalikud kohandused; seejärel installige uuesti ja lisage X-Sense uuesti. [English](../UPDATING.md#switching-from-jarnsens-repository)
 
 
 Valige kaamera ja kuupäev, otsige ajajoonel ning suurendage täpsuse jaoks. Taasesitus jätkub sama kaamera ja kuupäeva järgmise klipiga. Juhend selgitab lünki, korduskatseid ja salvestamist.

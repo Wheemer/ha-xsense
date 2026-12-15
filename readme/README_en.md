@@ -19,17 +19,18 @@ Requires Home Assistant Core 2026.12.2 or newer. Add `https://github.com/Wheemer
 
 **New installation:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
 
-Switching from Jarnsen's repository? If you have not customized X-Sense, change
-the HACS repository source and keep the existing entry; export/import is not
-needed. If you customized its settings, devices/entities, or automation
-references, export before deleting the old entry. See the [conditional transfer guide](../UPDATING.md#switching-from-jarnsens-repository).
+Switching from Jarnsen's repository? Marketplace requires removing the old
+X-Sense setup before uninstalling its package. Export first if you need settings,
+device/entity customizations or automation references preserved. Then uninstall,
+install this repository, add X-Sense again and restore the export if needed.
+Follow the [transfer guide](../UPDATING.md#switching-from-jarnsens-repository).
 
 For supported SBS50 detectors, select **Use Local MQTT only for this SBS50** during station setup. All supported detectors on that station switch together; other stations and cameras keep their cloud connection. The MQTT guide explains each model's availability and alarm rules.
 
 Choose a camera and date, seek on the timeline, and zoom for precision. Playback continues to the next clip of the same camera and date. See the recordings guide for gaps, retries and storage.
 
 - [Updating and repository migration](<../UPDATING.md>)
-- Already using Jarnsen's repository? The [transfer guide](<../UPDATING.md#switching-from-jarnsens-repository>) explains the simple source switch and when customized setups need export/import.
+- Already using Jarnsen's repository? The [transfer guide](<../UPDATING.md#switching-from-jarnsens-repository>) explains Marketplace's uninstall/reinstall workflow and when customized setups need export/import.
 - [Local MQTT](<LOCAL_MQTT.md>)
 - [Intrusion events](<SBS50_INTRUSION_EVENTS.md>)
 - [Recordings](<RECORDINGS.md>)
@@ -87,7 +88,7 @@ In Marketplace (or HACS on older installations), add
 For a new installation, add **X-Sense Home Security** under
 **Settings > Devices & services** after restarting.
 
-Already using Jarnsen's repository? Do not add a second X-Sense entry. Follow the
+Already using Jarnsen's repository? Export any needed customizations before uninstalling. Follow the
 [repository transfer guide](../UPDATING.md#switching-from-jarnsens-repository).
 Export/import is only needed if you customized X-Sense and will delete its Home
 Assistant entry. See [Updating](../UPDATING.md) for compatibility and update notes.

@@ -19,7 +19,7 @@ Vyžaduje Home Assistant Core 2026.12.2 alebo novší. Pridajte `https://github.
 
 **Nová inštalácia:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
 
-Pri zmene repozitára zachovajte existujúcu položku X-Sense a entity. Najskôr vytvorte zálohu; nevytvárajte druhú položku.
+Odinštalovanie v Marketplace odstráni aj nastavenie X-Sense, zariadenia a entity. Najprv vytvorte zálohu a exportujte potrebné úpravy; potom integráciu znovu nainštalujte a pridajte X-Sense. [English](../UPDATING.md#switching-from-jarnsens-repository)
 
 
 Vyberte kameru a dátum, posúvajte sa na časovej osi a priblížte ju pre presnosť. Prehrávanie pokračuje ďalším klipom rovnakej kamery a dátumu. Príručka opisuje medzery, opakovanie a ukladanie.

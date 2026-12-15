@@ -238,7 +238,9 @@ def test_migration_and_player_guides_remain_discoverable():
     text = (ROOT / "README.md").read_text()
     landing_notice = text.split("## Overview", maxsplit=1)[0]
     assert "Export/import is only needed for customized X-Sense setups." in landing_notice
-    assert "keep the existing entry; no export/import is needed" in landing_notice
+    assert "Marketplace requires removing the old X-Sense setup" in landing_notice
+    assert "before choosing **Delete and uninstall**" in landing_notice
+    assert "keep the existing entry" not in landing_notice
     assert "UPDATING.md#switching-from-jarnsens-repository" in landing_notice
     for target in ("readme/LOCAL_MQTT.md", "readme/RECORDINGS.md", "readme/SBS50_INTRUSION_EVENTS.md"):
         assert target in text
@@ -248,7 +250,8 @@ def test_migration_and_player_guides_remain_discoverable():
     assert "X-Sense Migration" in updating
     assert "### If you have not customized X-Sense" in updating
     assert "### If you customized X-Sense" in updating
-    assert "Keep the existing X-Sense config entry" in updating
+    assert "This creates a new Home Assistant setup" in updating
+    assert "Keep the existing X-Sense config entry" not in updating
     assert updating.index("choose **Export backup**") < updating.index("delete each old X-Sense entry")
     assert re.search(r"no export/import\s+is needed", updating)
     recordings = (ROOT / "readme/RECORDINGS.md").read_text()
@@ -272,3 +275,28 @@ def test_installation_and_update_guides_offer_the_correct_one_click_repository()
     customized = re.sub(r"\s+", " ", updating.split("### If you customized X-Sense", maxsplit=1)[1])
     assert "Make a full Home Assistant backup" in customized
     assert "Do not delete X-Sense under Settings > Devices & services" not in updating
+
+
+def test_transfer_guide_distinguishes_package_uninstall_from_entry_deletion():
+    updating = (ROOT / "UPDATING.md").read_text(encoding="utf-8")
+    simple, customized = updating.split("### If you customized X-Sense", maxsplit=1)
+    simple = re.sub(r"\s+", " ", simple)
+    customized = re.sub(r"\s+", " ", customized)
+    assert "choose **Uninstall**" in simple
+    assert "choose **Delete and uninstall**" in simple
+    assert "the old registry IDs and customizations are not preserved automatically" in simple
+    assert "Do **not** delete" not in simple
+    assert "choose **Uninstall**" in customized
+    assert customized.index("choose **Export backup**") < customized.index("**Delete and uninstall**")
+    assert customized.index("**Delete and uninstall**") < customized.index("**Restore backup**")
+    assert "https://www.home-assistant.io/integrations/marketplace/#uninstalling-a-repository" in updating
+
+
+def test_localized_transfer_summaries_point_to_current_marketplace_workflow():
+    for path in _language_guides():
+        text = path.read_text(encoding="utf-8")
+        if path.name == "README_en.md":
+            assert "Marketplace requires removing the old" in text
+            assert "keep the existing entry" not in text
+        else:
+            assert "[English](../UPDATING.md#switching-from-jarnsens-repository)" in text, path.name

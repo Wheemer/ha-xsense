@@ -19,7 +19,7 @@ Home Assistant Core 2026.12.2 vagy újabb szükséges. Add hozzá a `https://git
 
 **Új telepítés:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
 
-Tárolóváltáskor tartsd meg az X-Sense bejegyzést és entitásait. Először készíts mentést; ne hozz létre második bejegyzést.
+A Marketplace-ben végzett eltávolítás az X-Sense beállítását, eszközeit és entitásait is törli. Előbb készíts mentést és exportáld a szükséges testreszabásokat; ezután telepítsd újra és add hozzá ismét az X-Sense-t. [English](../UPDATING.md#switching-from-jarnsens-repository)
 
 
 Válassz kamerát és dátumot, keress az idővonalon, és nagyíts a pontosításhoz. A lejátszás ugyanazon kamera és nap következő klipjével folytatódik. Az útmutató ismerteti a hézagokat, újrapróbálást és tárolást.

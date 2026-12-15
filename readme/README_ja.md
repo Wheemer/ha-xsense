@@ -42,7 +42,7 @@ Home Assistant Core 2026.12.2 以降が必要です。Marketplace（HACS）に `
 
 **新規インストール:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
 
-リポジトリ変更時は既存の X-Sense 統合エントリとエンティティを保持してください。先にバックアップを取り、2つ目のエントリは作成しないでください。
+Marketplace でアンインストールすると、X-Sense の設定、デバイス、エンティティも削除されます。先にバックアップし、必要なカスタマイズをエクスポートしてから、再インストールして X-Sense を追加し直してください。 [English](../UPDATING.md#switching-from-jarnsens-repository)
 
 
 カメラと日付を選択し、タイムラインで移動してズームで細かく調整します。同じカメラと日付の次のクリップへ続けて再生します。ガイドでは録画のない区間、再試行、保存を説明しています。
