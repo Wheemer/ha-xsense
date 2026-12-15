@@ -242,7 +242,7 @@ def test_migration_and_player_guides_remain_discoverable():
     assert "Keep the existing X-Sense config entry" in updating
     assert updating.index("choose **Export backup**") < updating.index("delete each old X-Sense entry")
     assert "Recording files and media caches" in updating
-    assert "export/import is not required" in updating
+    assert "no export/import is needed" in updating
     recordings = (ROOT / "readme/RECORDINGS.md").read_text()
     for topic in ("Timeline", "Next Clip", "Storage", "retry", "same camera"):
         assert topic in recordings
