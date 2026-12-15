@@ -19,6 +19,8 @@ Memerlukan Home Assistant Core 2026.12.2 atau lebih baru. Tambahkan `https://git
 
 **Instalasi baru:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
 
+**Jika tidak ada penyesuaian yang perlu dipertahankan, ekspor maupun impor tidak diperlukan.** [English](../UPDATING.md#if-you-have-not-customized-x-sense)
+
 Menghapus instalasi melalui Marketplace juga menghapus konfigurasi X-Sense, perangkat, dan entitasnya. Cadangkan dan ekspor penyesuaian yang diperlukan terlebih dahulu; lalu instal dan tambahkan X-Sense kembali. [English](../UPDATING.md#switching-from-jarnsens-repository)
 
 

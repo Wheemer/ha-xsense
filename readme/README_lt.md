@@ -19,6 +19,8 @@ Reikia Home Assistant Core 2026.12.2 arba naujesnio. Pridėkite `https://github.
 
 **Naujas diegimas:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
 
+**Jei nėra išsaugotinų tinkinimų, eksportuoti ar importuoti nereikia.** [English](../UPDATING.md#if-you-have-not-customized-x-sense)
+
 Pašalinus per Marketplace taip pat ištrinami X-Sense nustatymai, įrenginiai ir esybės. Pirmiausia sukurkite atsarginę kopiją ir eksportuokite reikalingus pakeitimus; tada įdiekite ir pridėkite X-Sense iš naujo. [English](../UPDATING.md#switching-from-jarnsens-repository)
 
 

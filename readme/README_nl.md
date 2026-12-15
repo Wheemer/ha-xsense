@@ -19,6 +19,8 @@ Vereist Home Assistant Core 2026.12.2 of nieuwer. Voeg `https://github.com/Wheem
 
 **Nieuwe installatie:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
 
+**Als je geen aanpassingen hoeft te behouden, is exporteren of importeren niet nodig.** [English](../UPDATING.md#if-you-have-not-customized-x-sense)
+
 Verwijderen via Marketplace wist ook de X-Sense-configuratie, apparaten en entiteiten. Maak eerst een back-up en exporteer de benodigde aanpassingen; installeer daarna opnieuw en voeg X-Sense opnieuw toe. [English](../UPDATING.md#switching-from-jarnsens-repository)
 
 

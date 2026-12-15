@@ -73,6 +73,10 @@ Only customized setups that need supported settings or registry/automation
 references restored should use export/import. Export from **X-Sense Migration**
 before deleting the old Home Assistant entry.
 
+Export/import is not needed if there are no customizations to preserve. You can
+uninstall the old setup, install this repository and sign in again without using
+X-Sense Backup. A full Home Assistant backup is still recommended.
+
 Marketplace's **Delete and uninstall** removes the old X-Sense setups, devices
 and entities. It is not a package-only source switch. Install this repository
 and add X-Sense again before importing the export.

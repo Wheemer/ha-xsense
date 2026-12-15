@@ -19,6 +19,8 @@
 
 **全新安裝:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
 
+**如果沒有需要保留的自訂設定，就不需要匯出或匯入。** [English](../UPDATING.md#if-you-have-not-customized-x-sense)
+
 透過 Marketplace 解除安裝也會刪除 X-Sense 設定、裝置和實體。請先備份並匯出需要保留的自訂設定，再重新安裝並重新加入 X-Sense。 [English](../UPDATING.md#switching-from-jarnsens-repository)
 
 

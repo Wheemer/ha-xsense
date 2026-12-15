@@ -42,6 +42,8 @@ Home Assistant Core 2026.12.2 以降が必要です。Marketplace（HACS）に `
 
 **新規インストール:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
 
+**保持するカスタマイズがなければ、エクスポートもインポートも不要です。** [English](../UPDATING.md#if-you-have-not-customized-x-sense)
+
 Marketplace でアンインストールすると、X-Sense の設定、デバイス、エンティティも削除されます。先にバックアップし、必要なカスタマイズをエクスポートしてから、再インストールして X-Sense を追加し直してください。 [English](../UPDATING.md#switching-from-jarnsens-repository)
 
 

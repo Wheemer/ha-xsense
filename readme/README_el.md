@@ -42,6 +42,8 @@ ____________________________________________________________
 
 **Νέα εγκατάσταση:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
 
+**Αν δεν έχετε προσαρμογές που θέλετε να διατηρήσετε, δεν χρειάζεται εξαγωγή ή εισαγωγή.** [English](../UPDATING.md#if-you-have-not-customized-x-sense)
+
 Η απεγκατάσταση στο Marketplace αφαιρεί και τη ρύθμιση X-Sense, τις συσκευές και τις οντότητες. Πρώτα δημιουργήστε αντίγραφο ασφαλείας και εξαγάγετε τις απαραίτητες προσαρμογές· έπειτα εγκαταστήστε και προσθέστε ξανά το X-Sense. [English](../UPDATING.md#switching-from-jarnsens-repository)
 
 

@@ -19,6 +19,8 @@ Yêu cầu Home Assistant Core 2026.12.2 trở lên. Thêm `https://github.com/W
 
 **Cài đặt mới:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
 
+**Nếu không có tùy chỉnh nào cần giữ lại, bạn không cần xuất hoặc nhập.** [English](../UPDATING.md#if-you-have-not-customized-x-sense)
+
 Gỡ cài đặt trong Marketplace cũng xóa cấu hình X-Sense, thiết bị và thực thể. Hãy sao lưu và xuất các tùy chỉnh cần thiết trước; sau đó cài đặt và thêm lại X-Sense. [English](../UPDATING.md#switching-from-jarnsens-repository)
 
 

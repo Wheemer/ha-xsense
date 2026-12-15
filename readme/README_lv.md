@@ -19,6 +19,8 @@ Nepieciešams Home Assistant Core 2026.12.2 vai jaunāks. Pievienojiet `https://
 
 **Jauna instalācija:** Home Assistant → Settings → Devices & services → Add integration → **X-Sense Home Security**.
 
+**Ja nav pielāgojumu, kas jāsaglabā, eksportēšana un importēšana nav nepieciešama.** [English](../UPDATING.md#if-you-have-not-customized-x-sense)
+
 Atinstalēšana Marketplace izdzēš arī X-Sense konfigurāciju, ierīces un entītijas. Vispirms izveidojiet dublējumu un eksportējiet vajadzīgos pielāgojumus; pēc tam instalējiet un pievienojiet X-Sense no jauna. [English](../UPDATING.md#switching-from-jarnsens-repository)
 
 

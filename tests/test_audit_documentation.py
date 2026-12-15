@@ -237,8 +237,8 @@ def test_backup_guide_describes_disk_recording_recovery():
 def test_migration_and_player_guides_remain_discoverable():
     text = (ROOT / "README.md").read_text()
     landing_notice = text.split("## Overview", maxsplit=1)[0]
-    assert "Export/import is only needed for customized X-Sense setups." in landing_notice
-    assert "Marketplace requires removing the old X-Sense setup" in landing_notice
+    assert "No customizations to preserve? No export/import is needed." in landing_notice
+    assert "Marketplace removes the old setup, devices and entities during uninstall" in landing_notice
     assert "before choosing **Delete and uninstall**" in landing_notice
     assert "keep the existing entry" not in landing_notice
     assert "UPDATING.md#switching-from-jarnsens-repository" in landing_notice
@@ -253,7 +253,7 @@ def test_migration_and_player_guides_remain_discoverable():
     assert "This creates a new Home Assistant setup" in updating
     assert "Keep the existing X-Sense config entry" not in updating
     assert updating.index("choose **Export backup**") < updating.index("delete each old X-Sense entry")
-    assert re.search(r"no export/import\s+is needed", updating)
+    assert re.search(r"no export/import\s+is needed", updating, re.IGNORECASE)
     recordings = (ROOT / "readme/RECORDINGS.md").read_text()
     for topic in ("Timeline", "Next Clip", "Storage", "retry", "same camera"):
         assert topic in recordings
@@ -300,3 +300,14 @@ def test_localized_transfer_summaries_point_to_current_marketplace_workflow():
             assert "keep the existing entry" not in text
         else:
             assert "[English](../UPDATING.md#switching-from-jarnsens-repository)" in text, path.name
+
+
+def test_export_import_is_explicitly_optional_for_uncustomized_setups():
+    phrase = "Export/import is not needed if there are no customizations to preserve."
+    for path in (ROOT / "UPDATING.md", ROOT / "BACKUP.md", ROOT / "readme/README_en.md"):
+        normalized = re.sub(r"\s+", " ", path.read_text(encoding="utf-8"))
+        assert phrase in normalized, path.name
+    for path in _language_guides():
+        text = path.read_text(encoding="utf-8")
+        assert "../UPDATING.md#if-you-have-not-customized-x-sense" in text, path.name
+        assert text.index("#if-you-have-not-customized-x-sense") < text.index("#switching-from-jarnsens-repository"), path.name
