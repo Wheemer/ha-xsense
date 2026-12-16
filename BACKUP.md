@@ -54,7 +54,10 @@ Keep a full Home Assistant backup as well.
 ## Import
 
 On the **same Home Assistant installation**, sign in to X-Sense with the same
-account and wait for device/entity discovery to finish. Choose the exported file,
+account and wait for device/entity discovery to finish. Open **X-Sense Backup**
+from the sidebar or the direct link in **Configure > Backup**. The Configure
+form only controls sidebar visibility; the file picker is inside the panel.
+Choose the exported file,
 select **Check import**, review the result, and choose **Restore backup**.
 Close other configuration editors while importing.
 

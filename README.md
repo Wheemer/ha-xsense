@@ -24,6 +24,9 @@
 > [!IMPORTANT]
 > **No customizations to preserve? No export/import is needed.** Uninstall the old setup, install this repository and sign in again. If you do need settings, device/entity customizations or automation references preserved, export before choosing **Delete and uninstall**, then restore the export after adding X-Sense again. Marketplace removes the old setup, devices and entities during uninstall. See the [step-by-step transfer guide](UPDATING.md#switching-from-jarnsens-repository).
 
+> [!IMPORTANT]
+> **Keine individuellen Anpassungen zu übernehmen? Dann ist kein Export/Import nötig.** Deinstalliert die alte Einrichtung, installiert dieses Repository und meldet euch erneut an. Wenn Einstellungen, Geräte-/Entitätsanpassungen oder Automationsverweise erhalten bleiben sollen, erstellt vor **Delete and uninstall** einen Export und stellt ihn nach dem erneuten Hinzufügen von X-Sense wieder her. Marketplace entfernt bei der Deinstallation die alte Einrichtung, Geräte und Entitäten. Die einzelnen Schritte stehen in der [Umstiegsanleitung](UPDATING.md#switching-from-jarnsens-repository) (Englisch).
+
 ## Overview (English) / Überblick (Deutsch)
 
 This repository contains the Home Assistant integration for X-Sense devices. It supports X-Sense security, environmental, keypad, and camera devices through Home Assistant and is available in multiple languages for users worldwide.
