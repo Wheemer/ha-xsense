@@ -242,6 +242,8 @@ def test_migration_and_player_guides_remain_discoverable():
     assert "before choosing **Delete and uninstall**" in landing_notice
     assert "keep the existing entry" not in landing_notice
     assert "UPDATING.md#switching-from-jarnsens-repository" in landing_notice
+    assert "Keine individuellen Anpassungen" in landing_notice
+    assert "Dann ist kein Export/Import nötig" in landing_notice
     for target in ("readme/LOCAL_MQTT.md", "readme/RECORDINGS.md", "readme/SBS50_INTRUSION_EVENTS.md"):
         assert target in text
     updating = (ROOT / "UPDATING.md").read_text()
@@ -251,6 +253,9 @@ def test_migration_and_player_guides_remain_discoverable():
     assert "### If you have not customized X-Sense" in updating
     assert "### If you customized X-Sense" in updating
     assert "This creates a new Home Assistant setup" in updating
+    assert "**Show backup panel**" in updating
+    assert "The Configure form controls panel visibility; it is not the import page." in updating
+    assert updating.index("**Show backup panel**") < updating.index("**Check import**")
     assert "Keep the existing X-Sense config entry" not in updating
     assert updating.index("choose **Export backup**") < updating.index("delete each old X-Sense entry")
     assert re.search(r"no export/import\s+is needed", updating, re.IGNORECASE)

@@ -66,8 +66,12 @@ the supported parts of those changes.
 5. Add Wheemer/ha-xsense from the Marketplace using the button above, install
    the current release, and restart Home Assistant. Add **X-Sense Home Security**
    again with the same X-Sense account email and wait for discovery to finish.
-6. Open the new entry's **Configure > Backup**, choose the matching JSON, select
-   **Check import**, review the preview, and choose **Restore backup**.
+6. Fully reload the Home Assistant browser page. Open the new account entry's
+   **Configure > Backup** and enable **Show backup panel**, then save. Open
+   **X-Sense Backup** from the sidebar, or use the direct link in that form.
+   The Configure form controls panel visibility; it is not the import page.
+7. In **X-Sense Backup**, choose the matching JSON, select **Check import**,
+   review the preview, and choose **Restore backup**.
 
 Keep the backup file until you have checked device names, areas, entity IDs,
 disabled/hidden entities, Local MQTT choices, recording options, and automation
@@ -129,6 +133,6 @@ Entity changes that can affect dashboards or automations are tracked in [X-Sense
 
 ## Feature Guides
 
-- [SBS50 local MQTT and per-detector transport](readme/LOCAL_MQTT.md)
+- [SBS50 local MQTT and station-wide transport selection](readme/LOCAL_MQTT.md)
 - [Camera recordings and playback](readme/RECORDINGS.md)
 - [SBS50 intrusion events](readme/SBS50_INTRUSION_EVENTS.md)
