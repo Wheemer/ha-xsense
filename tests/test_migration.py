@@ -199,6 +199,9 @@ async def test_backup_toggle_never_removes_or_replaces_recordings_panel(monkeypa
     monkeypatch.setattr(module.frontend, "async_remove_panel", remove)
     await module.async_refresh_backup_panel(hass)
     assert panels["xsense-backup"]["sidebar_title"] is None
+    from custom_components.xsense.frontend import PANEL_ASSET_VERSION
+    assert panels["xsense-backup"]["webcomponent_name"] == "xsense-backup-panel-" + PANEL_ASSET_VERSION.replace(".", "-")
+    assert panels["xsense-backup"]["module_url"] == "/xsense_migration_static/migration-panel.js?v=" + PANEL_ASSET_VERSION
     options["backup_panel_enabled"] = True
     await module.async_refresh_backup_panel(hass)
     assert panels["xsense-backup"]["sidebar_title"] == "X-Sense Backup"

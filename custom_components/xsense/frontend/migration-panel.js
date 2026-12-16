@@ -244,6 +244,11 @@ class XSenseMigrationPanel extends HTMLElement {
     this.status("X-Sense restore complete. Check that your devices, entity IDs, settings, and automations are present and working. Keep the backup file until you have verified everything. No Home Assistant restart is required.");
   }
 }
-if (globalThis.customElements && !customElements.get("xsense-migration-panel")) {
-  customElements.define("xsense-migration-panel",XSenseMigrationPanel);
+export function panelElementName(moduleUrl = import.meta.url) {
+  const version = new URL(moduleUrl).searchParams.get("v");
+  return version ? `xsense-backup-panel-${version.replaceAll(".", "-")}` : "xsense-backup-panel";
+}
+const elementName = panelElementName();
+if (globalThis.customElements && !customElements.get(elementName)) {
+  customElements.define(elementName,XSenseMigrationPanel);
 }

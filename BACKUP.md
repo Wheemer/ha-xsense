@@ -20,6 +20,18 @@ The direct link in the configuration form works even when the sidebar entry is h
 This setting does not reload X-Sense or change the Recordings panel, camera playback,
 recording storage, or device transport.
 
+### If Backup is missing from Configure
+
+Backup is included in v1.7.2 and newer. Open Configure for the X-Sense **account**,
+not a detector's settings or the Marketplace repository page.
+
+If that menu shows Recordings and Local MQTT but no Backup label, fully reload
+the Home Assistant page in your browser. An open frontend can retain the old
+X-Sense options translations even after Core restarts. Reopening Configure alone
+does not refresh that cache. Then open **Configure > Backup** again. Do not
+delete or reinstall X-Sense to refresh this menu. An administrator can also open
+`/xsense-backup` on the same Home Assistant address directly.
+
 ## Export
 
 Select the account and choose **Export backup**. Keep the downloaded JSON file private.

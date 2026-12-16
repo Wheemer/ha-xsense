@@ -73,6 +73,11 @@ Keep the backup file until you have checked device names, areas, entity IDs,
 disabled/hidden entities, Local MQTT choices, recording options, and automation
 targets. The restore itself does not require a Home Assistant restart.
 
+After the installation restart, fully reload the Home Assistant page in your
+browser before opening Configure. A browser left open during the repository
+change can retain old options labels and show no Backup label even though
+Backup is installed. See [missing Backup menu](BACKUP.md#if-backup-is-missing-from-configure).
+
 If installation or restoration fails, stop and use the full Home Assistant
 backup to recover rather than repeatedly deleting or re-adding entries. See
 [X-Sense Backup](BACKUP.md) for exactly what is and is not exported, import

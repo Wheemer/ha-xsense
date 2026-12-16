@@ -77,3 +77,16 @@ jobs:
       - name: Test recordings panel in all supported languages
         if: matrix.mode == 'standard'
         run: python scripts/test-recordings-panel-browser.py
+
+      - name: Test stock X-Sense options dialog and frontend cache recovery
+        if: matrix.mode == 'standard'
+        run: |
+          for language in en de nl; do
+            for width in 390 1100; do
+              UI_LANGUAGE="$language" UI_WIDTH="$width" python scripts/test-backup-options-browser.py
+            done
+          done
+
+      - name: Test same-browser migration across Core restarts
+        if: matrix.mode == 'standard'
+        run: python scripts/test-backup-migration-browser.py
