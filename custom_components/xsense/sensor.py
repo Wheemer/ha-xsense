@@ -944,3 +944,14 @@ class XSenseSensorEntity(NativeMQTTEntity, XSenseEntity, SensorEntity):
             return None
 
         return self.entity_description.value_fn(device)
+
+    @property
+    def extra_state_attributes(self):
+        key = self.entity_description.key
+        if key not in {"temperature", "humidity"}:
+            return None
+        device = self._current_entity()
+        if device is not None and device.type == "XC0M-iR":
+            if sample := getattr(device, "_environment_samples", {}).get(key):
+                return {"sample_time": sample[0].isoformat(), "source": sample[1]}
+        return None

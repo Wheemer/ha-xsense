@@ -17,6 +17,7 @@ import aiohttp
 from .aws_signer import AWSSigner
 from .base import XSenseBase, house_shadow_pages, shadow_update_body
 from .entity import Entity
+from .environment import latest_environment_samples, sample_time
 from .entity_map import EntityType
 from .exceptions import APIFailure, SessionExpired, XSenseError
 from .house import House
@@ -26,6 +27,7 @@ from .webrtc_trace import trace_host, trace_id
 
 LOGGER = logging.getLogger(__name__)
 FIRE_DRILL_DURATIONS = (30, 60, 90, 120, 180, 300)
+XC0M_HISTORY_REFRESH_TIMEOUT = 10
 
 
 def _sbs50_drill_firmware_supported(station: Station) -> bool:
@@ -2532,6 +2534,8 @@ class AsyncXSense(XSenseBase):
         await self.refresh_xcg_night_mode(station)
 
     async def get_state(self, station: Station):
+        if station.type == "XC0M-iR":
+            await self.refresh_xc0mir_environment(station)
         for page in _station_state_shadow_names(station):
             res = await self.get_thing(station, page)
 
@@ -2556,6 +2560,43 @@ class AsyncXSense(XSenseBase):
             raise APIFailure(
                 f"Unable to retrieve station data: {self._lastres.status}/{text}"
             )
+
+    async def refresh_xc0mir_environment(self, station: Station) -> None:
+        """Poll the APK chart source separately from the Wi-Fi alarm shadow."""
+        if station.type != "XC0M-iR" or not station.entity_id or not station.house.house_id:
+            return
+        async with station.__dict__.setdefault("_environment_history_lock", asyncio.Lock()):
+            cursor = station.__dict__.setdefault("_environment_history_cursor", ("0", None))
+            seen = set()
+            try:
+                # Bound optional backfill by time and pages; resume saved progress.
+                async with asyncio.timeout(XC0M_HISTORY_REFRESH_TIMEOUT):
+                    for _ in range(4):
+                        if cursor in seen:
+                            raise APIFailure("Temperature/humidity history repeated its cursor")
+                        seen.add(cursor)
+                        result = await self.get_temperature_history(station, cursor[0], next_token=cursor[1])
+                        rows = result.get("dataList")
+                        if rows is not None and not isinstance(rows, dict):
+                            raise APIFailure("Temperature/humidity history returned invalid dataList")
+                        last_time = result.get("lastTime")
+                        if type(last_time) is int:
+                            last_time = str(last_time)
+                        if last_time not in (None, "", "0") and sample_time(last_time) is None:
+                            raise APIFailure("Temperature/humidity history returned an invalid cursor")
+                        token = result.get("nextToken")
+                        if token is not None and not isinstance(token, str):
+                            raise APIFailure("Temperature/humidity history returned an invalid page token")
+                        if rows is None and not last_time:
+                            raise APIFailure("Temperature/humidity history omitted data and cursor")
+                        station.set_environment_history(latest_environment_samples(rows))
+                        # APK saves lastTime/nextToken together during backfill.
+                        cursor = (last_time or cursor[0], token or None)
+                        station._environment_history_cursor = cursor
+                        if not cursor[1]:
+                            break
+            except (APIFailure, aiohttp.ClientError, TimeoutError):
+                LOGGER.debug("XC0M-iR temperature/humidity history unavailable", exc_info=True)
 
     async def refresh_paired_night_schedules(self, station: Station) -> None:
         """Read the SBS50 night schedule table for supported children only."""

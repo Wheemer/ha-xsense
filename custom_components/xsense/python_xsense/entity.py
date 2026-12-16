@@ -1,6 +1,7 @@
 from datetime import UTC, datetime, timedelta
 
 from .entity_map import entities
+from .environment import sample_time
 from .mapping import bool_state, map_values
 
 _ONLINE_TIME_EXCLUDED_TYPES = {
@@ -65,6 +66,8 @@ class Entity:
         self.room_id = kwargs.get("roomId")
         self._data = {}
         self._online_from_explicit_flag = False
+        if self.type == "XC0M-iR":
+            self._environment_samples = {}
 
         entity = entities.get(self.type, {})
         self.entity_type = entity.get("type")
@@ -123,7 +126,38 @@ class Entity:
         if "swMain" in data:
             data["network_sw"] = data.get("sw")
             data["sw"] = data.pop("swMain", None)
-        self._data.update(map_values(self.type, data))
+        mapped = map_values(self.type, data)
+        if self.type == "XC0M-iR":
+            timestamp = sample_time(mapped.get("time")) or datetime.now(UTC)
+            self._merge_environment_samples(mapped, timestamp, "shadow")
+        self._data.update(mapped)
+
+    def _merge_environment_samples(self, values: dict, timestamp: datetime, source: str) -> None:
+        for key in ("temperature", "humidity"):
+            if key not in values:
+                continue
+            value = values[key]
+            previous = self._environment_samples.get(key)
+            if value is None or (key == "humidity" and not 0 <= value <= 100) or (
+                previous is not None and (
+                    timestamp < previous[0]
+                    or (timestamp == previous[0] and (source == "history" or previous[1] == "shadow"))
+                )
+            ):
+                values.pop(key)
+                continue
+            self._environment_samples[key] = (timestamp, source)
+
+    def set_environment_history(self, samples: dict[str, tuple[datetime, float]]) -> None:
+        """Merge historical measurements without changing connection/alarm state."""
+        if self.type != "XC0M-iR":
+            return
+        for key, (timestamp, value) in samples.items():
+            if key not in {"temperature", "humidity"}:
+                continue
+            values = {key: value}
+            self._merge_environment_samples(values, timestamp, "history")
+            self._data.update(values)
 
     @property
     def data(self):
