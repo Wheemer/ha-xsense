@@ -14,6 +14,8 @@ def main():
     output = Path(sys.argv[1])
     output.mkdir(parents=True, exist_ok=True)
     frontend = Path(os.environ["HA_FRONTEND_PATH"])
+    version = json.loads((root / "custom_components/xsense/manifest.json").read_text())["version"]
+    element_name = "xsense-backup-panel-" + version.replace(".", "-")
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(
             headless=True, args=["--no-sandbox"],
@@ -32,7 +34,9 @@ def main():
                     if not path:
                         request.fulfill(body="<html><body style='margin:0;--primary-text-color:#212121;--secondary-text-color:#606060;--primary-background-color:#fafafa;--divider-color:#ddd;--primary-color:#03a9f4;--error-color:#db4437'></body></html>", content_type="text/html")
                     else:
-                        target = frontend / path
+                        target = (root / "custom_components/xsense/frontend/migration-panel.js"
+                                  if path == "xsense_migration_static/migration-panel.js"
+                                  else frontend / path)
                         if target.is_file():
                             request.fulfill(path=str(target))
                         else:
@@ -55,16 +59,17 @@ def main():
                   if(paths.length) await customElements.whenDefined('ha-button');
                 }""", ["/frontend_latest/" + next((frontend / "frontend_latest").glob(pattern)).name
                        for pattern in (() if os.environ.get("TEST_NATIVE_FALLBACK") else ("app.*.js",))])
-                page.add_script_tag(path=str(root / "custom_components/xsense/frontend/migration-panel.js"), type="module")
-                page.evaluate("""async exporter => {
-                  await customElements.whenDefined('xsense-migration-panel');
+                page.add_script_tag(path=str(root / "tests/fixtures/upstream-migration-panel.js"), type="module")
+                page.evaluate("async url => {await import(url)}", f"/xsense_migration_static/migration-panel.js?v={version}")
+                page.evaluate("""async ({exporter,tag}) => {
+                  await customElements.whenDefined(tag);
                   window.writes=[];
                   window.source={format:'xsense-migration',version:1,instance:'fixture',account:'fixture',settings:{},
                     devices:[{id:'old-device'}],entities:[{id:'old-entity',entity_id:'sensor.hall'}],
                     automations:[{id:'hall',config:{triggers:[{device_id:'old-device'}]}}]};
                   window.config={triggers:[{device_id:'old-device'}]};
-                  const panel=document.createElement('xsense-migration-panel');
-                  panel.hass={localize:key=>key, language:'en', locale:{language:'en'},
+                  const panel=document.createElement(tag);
+                  panel.hass=window.testHass={localize:key=>key, language:'en', locale:{language:'en'},
                     states:{'automation.hall':{entity_id:'automation.hall',attributes:{id:'hall'}}},
                     callWS:async value=>value.type==='config/entity_registry/list'
                       ? [{entity_id:'automation.hall',unique_id:'hall'}] : window.writes.push(value),
@@ -89,14 +94,25 @@ def main():
                       throw Error('Unexpected API call '+url);
                     }};
                   document.body.append(panel);
-                }""", exporter)
+                }""", {"exporter": exporter, "tag": element_name})
                 title = "X-Sense Migration" if exporter else "X-Sense Backup"
                 page.get_by_role("heading", name=title, exact=True).wait_for()
-                page.wait_for_function("document.querySelector('xsense-migration-panel').ready || document.querySelector('xsense-migration-panel').shadowRoot.querySelector('[role=alert]')")
-                assert page.evaluate("document.querySelector('xsense-migration-panel').ready"), page.locator("#status").inner_text()
+                page.wait_for_function("tag => document.querySelector(tag).ready || document.querySelector(tag).shadowRoot.querySelector('[role=alert]')", arg=element_name)
+                assert page.evaluate("tag => document.querySelector(tag).ready", element_name), page.locator("#status").inner_text()
+                if not exporter:
+                    # The actual upstream script reproduces #103 when it sees
+                    # destination metadata. Its constructor remains registered
+                    # even after its page is removed, as during a Core restart.
+                    page.evaluate("""() => {
+                      const old=document.createElement('xsense-migration-panel');
+                      old.id='legacy-exporter';old.hass=window.testHass;
+                      document.body.append(old);
+                    }""")
+                    page.get_by_text("This version does not provide migration export.", exact=True).wait_for()
+                    page.evaluate("document.getElementById('legacy-exporter').remove()")
                 if multiple:
                     page.get_by_label("X-Sense account").select_option("second")
-                    assert page.evaluate("document.querySelector('xsense-migration-panel').entry") == "second"
+                    assert page.evaluate("tag => document.querySelector(tag).entry", element_name) == "second"
                 else:
                     assert not page.get_by_label("X-Sense account").is_visible()
                     assert page.locator("#account-title").inner_text() == "person@example.com"
@@ -133,6 +149,18 @@ def main():
                     assert page.evaluate("window.writes.length") == 2
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 page.screenshot(path=str(output / f"backup-{exporter}-{width}-{dark}-{multiple}.png"), full_page=True)
+                if not exporter and width == 1440 and not dark and not multiple:
+                    next_version = version + "-next"
+                    next_element = "xsense-backup-panel-" + next_version.replace(".", "-")
+                    page.evaluate("""async ({url,previous,next}) => {
+                      await import(url);
+                      if(customElements.get(previous)===customElements.get(next))throw Error('Reused previous panel constructor');
+                      const panel=document.createElement(next);panel.hass=window.testHass;
+                      document.querySelector(previous).replaceWith(panel);
+                    }""", {"url": f"/xsense_migration_static/migration-panel.js?v={next_version}",
+                           "previous": element_name, "next": next_element})
+                    page.wait_for_function("tag=>document.querySelector(tag).ready", arg=next_element)
+                    assert page.locator("#import").is_visible()
                 assert not errors, errors
                 page.close()
         browser.close()

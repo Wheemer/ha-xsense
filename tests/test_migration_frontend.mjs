@@ -4,7 +4,13 @@ import test from 'node:test';
 
 globalThis.HTMLElement = class {};
 const source = await readFile(new URL('../custom_components/xsense/frontend/migration-panel.js', import.meta.url), 'utf8');
-const {applyPlan, references, exportData, errorText, readRequest} = await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`);
+const {applyPlan, references, exportData, errorText, readRequest, panelElementName} = await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`);
+
+test('destination panel identity cannot reuse the legacy exporter or another release', () => {
+  assert.equal(panelElementName('https://ha.test/migration-panel.js?v=1.7.3-1'), 'xsense-backup-panel-1-7-3-1');
+  assert.equal(panelElementName('https://ha.test/migration-panel.js?v=1.7.3-2'), 'xsense-backup-panel-1-7-3-2');
+  assert.equal(panelElementName('https://ha.test/migration-panel.js'), 'xsense-backup-panel');
+});
 
 function fixture() {
   let config = {triggers: [{device_id: 'old'}]};
