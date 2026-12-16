@@ -51,6 +51,9 @@ export async function exportData(hass, entry) {
 }
 
 export async function applyPlan(hass, plan, restoreSettings) {
+  if (plan.legacy_alarm_entities?.length) {
+    throw new Error("Prepare the legacy alarm registry entries before restoring.");
+  }
   // Preflight every automation before making any change. Config endpoints do
   // not provide compare-and-swap, so check again immediately before each save.
   const check = async item => {
@@ -59,9 +62,10 @@ export async function applyPlan(hass, plan, restoreSettings) {
     if (stable(current) !== stable(item.before)) throw new Error(`Automation ${item.id} changed since export. Import stopped.`);
     return true;
   };
-  for (const item of plan.automations) await check(item);
-  const undo = [];
+  const undo = (plan.created_entities || []).map(entity_id => () =>
+    hass.callWS({type:"config/entity_registry/remove", entity_id}));
   try {
+    for (const item of plan.automations) await check(item);
     for (const operation of plan.operations) {
       await hass.callWS(operation.apply);
       undo.push(() => hass.callWS(operation.undo));
@@ -223,12 +227,18 @@ class XSenseMigrationPanel extends HTMLElement {
     this.source = JSON.parse(await file.text());
     this.plan = await readRequest(() => this._hass.callApi("POST","xsense/migration",{action:"preview",entry_id:this.entry,source:this.source}),"Checking backup");
     this.status(`Matched ${this.source.devices.length} devices and ${this.source.entities.length} entities. ${this.plan.automations.length} automation configurations checked. Close other configuration editors before restoring.`);
+    if (this.plan.legacy_alarm_entities?.length) {
+      this.status(`Matched ${this.source.devices.length} devices and ${this.source.entities.length} saved entities. The legacy SBS50 alarm entry will retain its saved configuration and references, but remains unavailable without supported security sensors. Close other configuration editors before restoring.`);
+    }
   }
   async apply() {
     if (!this.plan || !confirm("Restore X-Sense entity IDs, settings and automation references?")) return;
     this.status("Restoring backup...");
     const entry = this.entry;
-    const plan = await readRequest(() => this._hass.callApi("POST","xsense/migration",{action:"preview",entry_id:entry,source:this.source}),"Checking backup");
+    const fresh = await readRequest(() => this._hass.callApi("POST","xsense/migration",{action:"preview",entry_id:entry,source:this.source}),"Checking backup");
+    const plan = fresh.legacy_alarm_entities?.length
+      ? await readRequest(() => this._hass.callApi("POST","xsense/migration",{action:"restore_plan",entry_id:entry,source:this.source}),"Preparing restore")
+      : fresh;
     await applyPlan(this._hass,plan,() => this._hass.callApi("POST","xsense/migration",{action:"settings",entry_id:entry,source:this.source}));
     this.plan = null;
     this.status("X-Sense restore complete. Check that your devices, entity IDs, settings, and automations are present and working. Keep the backup file until you have verified everything. No Home Assistant restart is required.");

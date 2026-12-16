@@ -44,6 +44,52 @@ def _entity_key(item):
     return item["entity_id"].split(".", 1)[0], item["unique_id"]
 
 
+def legacy_alarm_snapshot(source, current, stations, occupied_entity_ids):
+    """Plan restoration of known legacy SBS50 registry entries, not live controls."""
+    result = {**current, "entities": list(current["entities"])}
+    existing = {_entity_key(item) for item in current["entities"]}
+    old_devices = {item["id"]: item for item in source["devices"]}
+    restorations = []
+    for old in source["entities"]:
+        identity = _entity_key(old)
+        if identity in existing or identity[0] != "alarm_control_panel":
+            continue
+        parent = old_devices.get(old.get("device_id"))
+        if parent is None:
+            continue
+        identifiers = {tuple(pair) for pair in parent["identifiers"] if pair[0] == "xsense"}
+        parents = [item for item in current["devices"]
+                   if identifiers & {tuple(pair) for pair in item["identifiers"]}]
+        if len(parents) != 1:
+            continue
+        target = parents[0]
+        target_identifiers = {tuple(pair) for pair in target["identifiers"]}
+        matches = [station for station in stations
+                   if station.type == "SBS50" and station.sn
+                   and ("xsense", station.entity_id) in target_identifiers
+                   and identity[1] == f"{station.sn}_alarm"]
+        if len(matches) != 1:
+            continue
+        # Current security stations must be discovered by the real platform.
+        # Only the removed smoke-only legacy panel needs registry preservation.
+        from .alarm_control_panel import station_supports_alarm_panel
+        if station_supports_alarm_panel(matches[0]):
+            continue
+        if old["entity_id"] in occupied_entity_ids:
+            raise MigrationError(f"Entity ID already occupied: {old['entity_id']}")
+        record = {
+            "id": f"legacy:{old['id']}", "unique_id": old["unique_id"],
+            "entity_id": old["entity_id"], "device_id": target["id"],
+            "name": None, "icon": None, "area_id": None, "labels": [],
+            "aliases": [], "device_class": None, "disabled_by": None,
+            "hidden_by": None, "categories": {}, "options": {},
+        }
+        result["entities"].append(record)
+        restorations.append(record)
+        existing.add(identity)
+    return result, restorations
+
+
 def remap_references(value, replacements):
     """Remap exact IDs, including blueprint inputs; refuse embedded stale IDs."""
     if isinstance(value, dict):

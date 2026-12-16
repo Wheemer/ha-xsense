@@ -20,6 +20,25 @@ function fixture() {
     }},
   };
 }
+test('preview-only legacy plan cannot be executed', async () => {
+  const f = fixture();
+  f.plan.legacy_alarm_entities = ['alarm_control_panel.base'];
+  await assert.rejects(applyPlan(f.hass, f.plan, async () => {}), /Prepare the legacy/);
+  assert.deepEqual(f.writes, []);
+});
+test('created legacy registry entry is removed when automation preflight fails', async () => {
+  const f = fixture();
+  f.plan.created_entities = ['alarm_control_panel.base'];
+  f.plan.automations[0].before = {};
+  await assert.rejects(applyPlan(f.hass, f.plan, async () => {}), /changed since export/);
+  assert.deepEqual(f.writes, ['config/entity_registry/remove']);
+});
+test('created legacy registry entry is removed after failed restore rollback', async () => {
+  const f = fixture();
+  f.plan.created_entities = ['alarm_control_panel.base'];
+  await assert.rejects(applyPlan(f.hass, f.plan, async () => {throw Error('settings failed');}), /rolled back/);
+  assert.deepEqual(f.writes, ['apply', 'undo', 'config/entity_registry/remove']);
+});
 test('registry restore and automation device remapping complete before settings', async () => {
   const f = fixture();
   await applyPlan(f.hass, f.plan, async () => {

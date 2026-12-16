@@ -3,11 +3,15 @@
 import asyncio
 import json
 import tempfile
+from copy import deepcopy
 from pathlib import Path
 from types import MappingProxyType, SimpleNamespace
 
 from homeassistant.components.config.device_registry import websocket_update_device
+from homeassistant.components.config.automation import EditAutomationConfigView
 from homeassistant.components.config.entity_registry import websocket_update_entity
+from homeassistant.components.http import KEY_HASS
+from homeassistant.config import AUTOMATION_CONFIG_PATH, async_hass_config_yaml
 from homeassistant.config_entries import ConfigEntries, ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.core_config import DATA_CUSTOMIZE
@@ -20,7 +24,7 @@ from homeassistant.helpers import label_registry as lr
 from homeassistant.helpers.entity_values import EntityValues
 from homeassistant.loader import async_setup as async_setup_loader
 
-from custom_components.xsense.migration import build_plan, remap_references
+from custom_components.xsense.migration import MigrationError, build_plan, remap_references
 from custom_components.xsense.migration_http import (
     MigrationView,
     export_snapshot,
@@ -79,6 +83,7 @@ async def main():
         category = cr.async_get(hass).async_create(scope="sensor", name="Safety")
         original = entry("before")
         await hass.config_entries.async_add(original)
+        hass.config_entries.async_update_entry(original, title="Custom Account", pref_disable_polling=True)
         device = devices.async_get_or_create(config_entry_id=original.entry_id, identifiers={("xsense", "SBS50:123")})
         devices.async_update_device(device.id, name_by_user="Hall detector", area_id=area.id, labels={label.label_id})
         entity = entities.async_get_or_create("sensor", "xsense", "123_battery", config_entry=original, device_id=device.id)
@@ -86,16 +91,29 @@ async def main():
         entities.async_update_entity_options(entity.entity_id, "sensor", {"display_precision": 2})
         entities.async_update_entity(entity.entity_id, categories={"sensor": category.category_id})
         entities.async_get_or_create("sensor", "xsense", "123_signal", config_entry=original, device_id=device.id)
+        # Original upstream registered a panel on every SBS50, including stations
+        # containing only smoke/CO detectors. The exporter includes that registry entry.
+        old_alarm = entities.async_get_or_create(
+            "alarm_control_panel", "xsense", "123_alarm", config_entry=original,
+            device_id=device.id, suggested_object_id="basisstation_alarm",
+        )
+        old_alarm = entities.async_update_entity(
+            old_alarm.entity_id, name="Saved base alarm", icon="mdi:shield-home",
+            aliases=["Base alarm"], area_id=area.id, labels={label.label_id},
+        )
+        entities.async_update_entity_options(old_alarm.entity_id, "conversation", {"should_expose": False})
         devices.async_update_device(device.id, disabled_by=dr.DeviceEntryDisabler.USER)
         hass.data[DATA_CUSTOMIZE] = EntityValues(exact={entity.entity_id: {"friendly_name": "YAML Battery", "custom_note": "keep me"}})
         exported = await snapshot(hass, original)
         encoded = json.dumps(exported)
         assert "secret" not in encoded and "private@example.com" not in encoded
         assert exported["entities"][0]["aliases"] == ["Hall battery", None]
-        automation = {"triggers": [{"device_id": device.id, "entity_id": entity.id}],
-                      "actions": [{"target": {"entity_id": entity.entity_id}}]}
+        automation = {"triggers": [{"device_id": device.id, "entity_id": entity.id},
+                                   {"entity_id": old_alarm.id}],
+                      "actions": [{"target": {"entity_id": [entity.entity_id, old_alarm.entity_id]}}]}
         Path(directory, "configuration.yaml").write_text(
-            "automation: !include automations.yaml\nhomeassistant:\n  packages: !include packages.yaml\n")
+            "automation: !include automations.yaml\nhomeassistant:\n  packages: !include packages.yaml\n"
+            "  customize:\n    sensor.my_hall_battery:\n      friendly_name: YAML Battery\n      custom_note: keep me\n")
         Path(directory, "automations.yaml").write_text(json.dumps([
             {"id": "saved-disabled", **automation},
             {"id": "unrelated", "actions": [{"entity_id": "light.other"}]}]))
@@ -105,6 +123,7 @@ async def main():
         complete = await export_snapshot(hass, original)
         assert [item["id"] for item in complete["automations"]] == ["saved-disabled"]
         assert complete["automations"][0]["config"] == {"id": "saved-disabled", **automation}
+        exported = complete
         # Exercise real removal from the two registries, not fabricated IDs.
         entities.async_clear_config_entry(original.entry_id)
         devices.async_clear_config_entry(original.entry_id)
@@ -120,12 +139,36 @@ async def main():
         # Core may recover tombstoned IDs; the plan must handle both recovery
         # and fresh IDs (covered separately by the planner tests).
         current = await snapshot(hass, replacement)
-        plan = build_plan(exported, current, set(entities.entities))
+        try:
+            build_plan(exported, current, set(entities.entities))
+        except MigrationError as error:
+            assert str(error) == f"Entity not discovered yet: {old_alarm.entity_id}"
+        else:
+            raise AssertionError("The old importer failure was not reproduced")
+        station = SimpleNamespace(
+            type="SBS50", sn="123", entity_id="SBS50:123",
+            devices={"combo": SimpleNamespace(type="XP0A-MR")},
+        )
+        hass.data["xsense"] = {replacement.entry_id: SimpleNamespace(data={"stations": {station.entity_id: station}})}
         view = MigrationView(hass)
         body = {"action": "preview", "entry_id": replacement.entry_id, "source": exported}
         response = await view.post(Request(body))
         assert response.status == 200, response.text
-        assert json.loads(response.text)["operations"] == plan["operations"]
+        preview = json.loads(response.text)
+        assert preview["legacy_alarm_entities"] == [old_alarm.entity_id]
+        assert entities.async_get_entity_id("alarm_control_panel", "xsense", "123_alarm") is None
+        invalid = deepcopy(exported)
+        invalid["entities"].append({**invalid["entities"][0], "id": "unknown", "unique_id": "unknown",
+                                    "entity_id": "sensor.not_discovered"})
+        response = await view.post(Request({**body, "action": "restore_plan", "source": invalid}))
+        assert response.status == 400
+        assert entities.async_get_entity_id("alarm_control_panel", "xsense", "123_alarm") is None
+        response = await view.post(Request({**body, "action": "settings"}))
+        assert response.status == 400
+        response = await view.post(Request({**body, "action": "restore_plan"}))
+        assert response.status == 200, response.text
+        plan = json.loads(response.text)
+        assert len(plan["created_entities"]) == 1
         try:
             await view.post(Request(body, admin=False))
         except Unauthorized:
@@ -148,15 +191,86 @@ async def main():
         assert restored.hidden_by == er.RegistryEntryHider.USER
         assert devices.async_get(new_device.id).name_by_user == "Hall detector"
         assert devices.async_get(new_device.id).disabled_by == dr.DeviceEntryDisabler.USER
+        restored_alarm = entities.async_get(old_alarm.entity_id)
+        assert restored_alarm.unique_id == "123_alarm"
+        assert restored_alarm.device_id == new_device.id
+        assert restored_alarm.name == "Saved base alarm"
+        assert restored_alarm.icon == "mdi:shield-home"
+        assert set(restored_alarm.aliases) == {"Base alarm"}
+        assert restored_alarm.area_id == area.id
+        assert restored_alarm.labels == {label.label_id}
+        assert restored_alarm.options["conversation"]["should_expose"] is False
+        assert hass.states.get(old_alarm.entity_id) is None
         mapped = remap_references(automation, plan["replacements"])
         assert mapped["triggers"][0] == {"device_id": new_device.id, "entity_id": restored.id}
+        assert mapped["triggers"][1] == {"entity_id": restored_alarm.id}
         assert mapped["actions"] == automation["actions"]
+        # Use Core's actual atomic YAML writer and authenticated config view.
+        # Validation is an identity schema here: this test targets persistence,
+        # not unrelated automation device-trigger platform dependencies.
+        automation_view = EditAutomationConfigView(
+            "automation", "config", AUTOMATION_CONFIG_PATH, str,
+            data_schema=lambda value: value,
+        )
+        assert len(plan["automations"]) == 1
+        for item in plan["automations"]:
+            request = Request(item["after"])
+            request.app = {KEY_HASS: hass}
+            before = await automation_view.get(request, item["id"])
+            assert json.loads(before.text) == item["before"]
+            response = await automation_view.post(request, item["id"])
+            assert response.status == 200, response.text
         assert hass.data[DATA_CUSTOMIZE].get(restored.entity_id)["custom_note"] == "keep me"
         body["action"] = "settings"
         response = await view.post(Request(body))
         assert response.status == 200, response.text
         assert replacement.options["recording_media_sync_hours"] == 48
+        response = await view.post(Request({**body, "action": "restore_plan"}))
+        assert response.status == 200, response.text
+        assert json.loads(response.text)["created_entities"] == []
+        assert entities.async_get(old_alarm.entity_id).id == restored_alarm.id
         await hass.async_stop(force=True)
+        restarted = HomeAssistant(directory)
+        async_setup_loader(restarted)
+        restarted.config_entries = ConfigEntries(restarted, {})
+        await restarted.config_entries.async_initialize()
+        dr.async_setup(restarted)
+        await dr.async_load(restarted)
+        await er.async_load(restarted)
+        persisted_alarm = er.async_get(restarted).async_get(old_alarm.entity_id)
+        assert persisted_alarm.id == restored_alarm.id
+        assert persisted_alarm.name == "Saved base alarm"
+        assert persisted_alarm.device_id == new_device.id
+        assert persisted_alarm.icon == "mdi:shield-home"
+        assert set(persisted_alarm.aliases) == {"Base alarm"}
+        assert persisted_alarm.labels == {label.label_id}
+        assert persisted_alarm.area_id == area.id
+        assert persisted_alarm.options["conversation"]["should_expose"] is False
+        persisted_battery = er.async_get(restarted).async_get("sensor.my_hall_battery")
+        assert persisted_battery.id == restored.id
+        assert persisted_battery.name == "Custom Battery"
+        assert persisted_battery.icon == "mdi:battery"
+        assert persisted_battery.options["sensor"]["display_precision"] == 2
+        assert persisted_battery.categories == {"sensor": category.category_id}
+        assert persisted_battery.disabled_by == er.RegistryEntryDisabler.USER
+        assert persisted_battery.hidden_by == er.RegistryEntryHider.USER
+        assert set(persisted_battery.aliases) == {"Hall battery", er.COMPUTED_NAME}
+        assert dr.async_get(restarted).async_get(new_device.id).name_by_user == "Hall detector"
+        persisted_entry = restarted.config_entries.async_get_entry(replacement.entry_id)
+        assert persisted_entry.options["recording_media_sync_hours"] == 48
+        assert persisted_entry.title == "Custom Account"
+        assert persisted_entry.pref_disable_polling is True
+        persisted_device = dr.async_get(restarted).async_get(new_device.id)
+        assert persisted_device.area_id == area.id
+        assert persisted_device.labels == {label.label_id}
+        assert persisted_device.disabled_by == dr.DeviceEntryDisabler.USER
+        request = Request({})
+        request.app = {KEY_HASS: restarted}
+        response = await automation_view.get(request, "saved-disabled")
+        assert json.loads(response.text) == {"id": "saved-disabled", **mapped}
+        config = await async_hass_config_yaml(restarted)
+        assert config["homeassistant"]["customize"]["sensor.my_hall_battery"]["custom_note"] == "keep me"
+        await restarted.async_stop(force=True)
         print("Real Core registries: IDs, names, aliases, entity options, YAML customizations, account settings and automation references restored")
 
 
