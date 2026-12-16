@@ -25,6 +25,7 @@ from homeassistant.helpers.entity_values import EntityValues
 from homeassistant.loader import async_setup as async_setup_loader
 
 from custom_components.xsense.migration import MigrationError, build_plan, remap_references
+from custom_components.xsense.sensor import _ALL_SENSORS
 from custom_components.xsense.migration_http import (
     MigrationView,
     export_snapshot,
@@ -102,6 +103,17 @@ async def main():
             aliases=["Base alarm"], area_id=area.id, labels={label.label_id},
         )
         entities.async_update_entity_options(old_alarm.entity_id, "conversation", {"should_expose": False})
+        location = entities.async_get_or_create(
+            "sensor", "xsense", "123_location", config_entry=original,
+            device_id=device.id, suggested_object_id="base_station_location",
+        )
+        location = entities.async_update_entity(
+            location.entity_id, name="Saved location", icon="mdi:map-marker",
+            aliases=["Base location"], area_id=area.id, labels={label.label_id},
+            disabled_by=er.RegistryEntryDisabler.USER, hidden_by=er.RegistryEntryHider.USER,
+            categories={"sensor": category.category_id},
+        )
+        entities.async_update_entity_options(location.entity_id, "conversation", {"should_expose": False})
         devices.async_update_device(device.id, disabled_by=dr.DeviceEntryDisabler.USER)
         hass.data[DATA_CUSTOMIZE] = EntityValues(exact={entity.entity_id: {"friendly_name": "YAML Battery", "custom_note": "keep me"}})
         exported = await snapshot(hass, original)
@@ -109,8 +121,8 @@ async def main():
         assert "secret" not in encoded and "private@example.com" not in encoded
         assert exported["entities"][0]["aliases"] == ["Hall battery", None]
         automation = {"triggers": [{"device_id": device.id, "entity_id": entity.id},
-                                   {"entity_id": old_alarm.id}],
-                      "actions": [{"target": {"entity_id": [entity.entity_id, old_alarm.entity_id]}}]}
+                                   {"entity_id": old_alarm.id}, {"entity_id": location.id}],
+                      "actions": [{"target": {"entity_id": [entity.entity_id, old_alarm.entity_id, location.entity_id]}}]}
         Path(directory, "configuration.yaml").write_text(
             "automation: !include automations.yaml\nhomeassistant:\n  packages: !include packages.yaml\n"
             "  customize:\n    sensor.my_hall_battery:\n      friendly_name: YAML Battery\n      custom_note: keep me\n")
@@ -142,16 +154,29 @@ async def main():
         try:
             build_plan(exported, current, set(entities.entities))
         except MigrationError as error:
-            assert str(error) == f"Entity not discovered yet: {old_alarm.entity_id}"
+            assert str(error) in {
+                f"Entity not discovered yet: {old_alarm.entity_id}",
+                f"Entity not discovered yet: {location.entity_id}",
+            }
         else:
             raise AssertionError("The old importer failure was not reproduced")
         station = SimpleNamespace(
-            type="SBS50", sn="123", entity_id="SBS50:123",
+            type="SBS50", sn="123", entity_id="SBS50:123", data={},
             devices={"combo": SimpleNamespace(type="XP0A-MR")},
         )
         hass.data["xsense"] = {replacement.entry_id: SimpleNamespace(data={"stations": {station.entity_id: station}})}
         view = MigrationView(hass)
         body = {"action": "preview", "entry_id": replacement.entry_id, "source": exported}
+        response = await view.post(Request(body))
+        assert response.status == 400
+        assert f"Entity not discovered yet: {location.entity_id}" in response.text
+        location_description = next(item for item in _ALL_SENSORS if item.key == "location")
+        assert location_description.exists_fn(station)
+        assert location_description.value_fn(station) is None
+        entities.async_get_or_create(
+            "sensor", "xsense", "123_location", config_entry=replacement,
+            device_id=new_device.id, suggested_object_id="new_base_location",
+        )
         response = await view.post(Request(body))
         assert response.status == 200, response.text
         preview = json.loads(response.text)
@@ -201,9 +226,22 @@ async def main():
         assert restored_alarm.labels == {label.label_id}
         assert restored_alarm.options["conversation"]["should_expose"] is False
         assert hass.states.get(old_alarm.entity_id) is None
+        restored_location = entities.async_get(location.entity_id)
+        assert restored_location.unique_id == "123_location"
+        assert restored_location.device_id == new_device.id
+        assert restored_location.name == "Saved location"
+        assert restored_location.icon == "mdi:map-marker"
+        assert set(restored_location.aliases) == {"Base location"}
+        assert restored_location.labels == {label.label_id}
+        assert restored_location.area_id == area.id
+        assert restored_location.disabled_by == er.RegistryEntryDisabler.USER
+        assert restored_location.hidden_by == er.RegistryEntryHider.USER
+        assert restored_location.categories == {"sensor": category.category_id}
+        assert restored_location.options["conversation"]["should_expose"] is False
         mapped = remap_references(automation, plan["replacements"])
         assert mapped["triggers"][0] == {"device_id": new_device.id, "entity_id": restored.id}
         assert mapped["triggers"][1] == {"entity_id": restored_alarm.id}
+        assert mapped["triggers"][2] == {"entity_id": restored_location.id}
         assert mapped["actions"] == automation["actions"]
         # Use Core's actual atomic YAML writer and authenticated config view.
         # Validation is an identity schema here: this test targets persistence,
@@ -247,6 +285,18 @@ async def main():
         assert persisted_alarm.area_id == area.id
         assert persisted_alarm.options["conversation"]["should_expose"] is False
         persisted_battery = er.async_get(restarted).async_get("sensor.my_hall_battery")
+        persisted_location = er.async_get(restarted).async_get(location.entity_id)
+        assert persisted_location.id == restored_location.id
+        assert persisted_location.name == "Saved location"
+        assert persisted_location.icon == "mdi:map-marker"
+        assert persisted_location.device_id == new_device.id
+        assert persisted_location.area_id == area.id
+        assert persisted_location.labels == {label.label_id}
+        assert set(persisted_location.aliases) == {"Base location"}
+        assert persisted_location.disabled_by == er.RegistryEntryDisabler.USER
+        assert persisted_location.hidden_by == er.RegistryEntryHider.USER
+        assert persisted_location.categories == {"sensor": category.category_id}
+        assert persisted_location.options["conversation"]["should_expose"] is False
         assert persisted_battery.id == restored.id
         assert persisted_battery.name == "Custom Battery"
         assert persisted_battery.icon == "mdi:battery"

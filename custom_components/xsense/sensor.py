@@ -779,7 +779,7 @@ _ALL_SENSORS: tuple[XSenseSensorEntityDescription, ...] = (
         entity_category=EntityCategory.DIAGNOSTIC,
         icon="mdi:map-marker-outline",
         value_fn=data_value("location"),
-        exists_fn=has_data("location"),
+        exists_fn=has_data_or_sbs50("location"),
     ),
     XSenseSensorEntityDescription(
         key="color",
