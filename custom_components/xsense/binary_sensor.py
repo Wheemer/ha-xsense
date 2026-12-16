@@ -40,10 +40,25 @@ from .python_xsense.async_xsense import is_camera_entity
 from .python_xsense.device import Device
 from .python_xsense.entity import Entity
 from .python_xsense.entity_map import EntityType, entities
+from .python_xsense.mapping import RF_COMBO_ALARM_MODELS
 from .python_xsense.station import Station
 from .native_mqtt import NativeMQTTEntity
 
 _LOGGER = logging.getLogger(__name__)
+
+def rf_combo_alarm(device, *, smoke: bool) -> bool | None:
+    """Read the app's coded channel state, never infer an alarm from ppm."""
+    value = device.data.get("alarmStatusCode", device.data.get("alarmStatus"))
+    if type(value) is int:
+        code = value
+    elif isinstance(value, str) and value in {"0", "1", "2", "3"}:
+        code = int(value)
+    else:
+        return None
+    if code not in (0, 1, 2, 3):
+        return None
+    return code in ((1, 3) if smoke else (2, 3))
+
 
 @dataclass(kw_only=True, frozen=True)
 class XSenseBinarySensorEntityDescription(BinarySensorEntityDescription):
@@ -477,15 +492,17 @@ _ALL_SENSORS: tuple[XSenseBinarySensorEntityDescription, ...] = (
     XSenseBinarySensorEntityDescription(
         key="smoke_alarm_status",
         device_class=BinarySensorDeviceClass.SMOKE,
-        exists_fn=lambda entity: supports_local_alarm_discovery(entity, "smoke_alarm_status"),
-        value_fn=lambda _: None,
+        exists_fn=lambda entity: entity.type in RF_COMBO_ALARM_MODELS
+        or supports_local_alarm_discovery(entity, "smoke_alarm_status"),
+        value_fn=lambda entity: rf_combo_alarm(entity, smoke=True) if entity.type in RF_COMBO_ALARM_MODELS else None,
     ),
     XSenseBinarySensorEntityDescription(
         key="co_alarm_status",
         device_class=BinarySensorDeviceClass.CO,
-        exists_fn=lambda entity: entity.type == "XCG0A-iA"
+        exists_fn=lambda entity: entity.type == "XCG0A-iA" or entity.type in RF_COMBO_ALARM_MODELS
         or supports_local_alarm_discovery(entity, "co_alarm_status"),
-        value_fn=lambda entity: _xcg0a_alarm(entity, gas=False) if entity.type == "XCG0A-iA" else None,
+        value_fn=lambda entity: _xcg0a_alarm(entity, gas=False) if entity.type == "XCG0A-iA"
+        else rf_combo_alarm(entity, smoke=False) if entity.type in RF_COMBO_ALARM_MODELS else None,
     ),
     XSenseBinarySensorEntityDescription(
         key="alarm_status",

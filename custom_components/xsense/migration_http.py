@@ -31,6 +31,7 @@ from .migration import (
     VERSION,
     MigrationError,
     build_plan,
+    legacy_alarm_snapshot,
     remap_references,
     settings,
 )
@@ -233,14 +234,54 @@ class MigrationView(HomeAssistantView):
             if (set(preferences) - {"pref_disable_new_entities", "pref_disable_polling"}
                     or any(type(value) is not bool for value in preferences.values())):
                 raise MigrationError("Invalid integration preferences")
-            plan = build_plan(source, current, set(er.async_get(self.hass).entities))
+            registry = er.async_get(self.hass)
+            from .entity import coordinator_stations
+            coordinator = self.hass.data.get("xsense", {}).get(entry.entry_id)
+            stations = list(coordinator_stations(coordinator).values()) if coordinator else []
+            planned, legacy = legacy_alarm_snapshot(source, current, stations, set(registry.entities))
+            plan = build_plan(source, planned, set(registry.entities))
             plan["automations"] = [
                 {"id": item["id"], "before": item["config"],
                  "after": remap_references(item["config"], plan["replacements"])}
                 for item in source.get("automations", [])
             ]
             await validate_settings(self.hass, plan["settings"])
+            if body.get("action") == "restore_plan":
+                current = await snapshot(self.hass, entry)
+                stations = list(coordinator_stations(coordinator).values()) if coordinator else []
+                planned, legacy = legacy_alarm_snapshot(source, current, stations, set(registry.entities))
+                build_plan(source, planned, set(registry.entities))
+                created = []
+                try:
+                    for record in legacy:
+                        if registry.async_get_entity_id("alarm_control_panel", "xsense", record["unique_id"]):
+                            raise MigrationError("The alarm identity is already registered; check the account before importing")
+                        restored = registry.async_get_or_create(
+                            "alarm_control_panel", "xsense", record["unique_id"],
+                            config_entry=entry, device_id=record["device_id"],
+                            suggested_object_id=record["entity_id"].split(".", 1)[1],
+                        )
+                        created.append(restored.entity_id)
+                        record.update(
+                            _fields(restored, ENTITY_FIELDS), id=restored.id, entity_id=restored.entity_id,
+                            options={key: dict(value) for key, value in restored.options.items()},
+                        )
+                    plan = build_plan(source, planned, set(registry.entities))
+                    plan["automations"] = [
+                        {"id": item["id"], "before": item["config"],
+                         "after": remap_references(item["config"], plan["replacements"])}
+                        for item in source.get("automations", [])
+                    ]
+                except BaseException:
+                    for entity_id in reversed(created):
+                        registry.async_remove(entity_id)
+                    raise
+                plan["created_entities"] = created
+                return self.json(plan)
+            plan["legacy_alarm_entities"] = [item["entity_id"] for item in legacy]
             if body.get("action") == "settings":
+                if legacy:
+                    raise MigrationError("Restore the legacy registry entries before applying settings")
                 restored = plan["settings"]
                 options = dict(entry.options)
                 options.update(restored)

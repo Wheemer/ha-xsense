@@ -147,11 +147,12 @@ def test_sc07mr_cloud_combined_alarm_is_unchanged_without_local_only(monkeypatch
     monkeypatch.setattr(XSenseEntity, "available", property(lambda _: True))
     assert sensor.is_on is expected
     assert sensor.available
-    # Discovery-only channels do not invent per-channel cloud values.
+    # APK-coded cloud channels work without local discovery.
     for key in ("smoke_alarm_status", "co_alarm_status"):
         sensor.entity_description = next(desc for desc in SENSORS if desc.key == key)
-        assert sensor.is_on is None
-        assert not sensor.available
+        expected_codes = {"1", "3"} if key == "smoke_alarm_status" else {"2", "3"}
+        assert sensor.is_on is (code in expected_codes)
+        assert sensor.available
 
 
 def _discovery_packet(node, model, device_class, suffix, on, off):

@@ -79,7 +79,10 @@ def main():
                         if(method==='POST')window.config=structuredClone(data);
                         return structuredClone(window.config);
                       }
-                      if(data?.action==='preview')return {operations:[{apply:{type:'apply'},undo:{type:'undo'}}],automations:[
+                      if(data?.action==='preview' || data?.action==='restore_plan')return {
+                        legacy_alarm_entities:window.legacy && data.action==='preview'?['alarm_control_panel.base']:[],
+                        created_entities:window.legacy && data.action==='restore_plan'?['alarm_control_panel.base']:[],
+                        operations:[{apply:{type:'apply'},undo:{type:'undo'}}],automations:[
                         {id:'hall',before:{triggers:[{device_id:'old-device'}]},after:{triggers:[{device_id:'new-device'}]}}
                       ]};
                       if(data?.action==='settings'){window.writes.push('settings');return {restored:true};}
@@ -116,6 +119,14 @@ def main():
                 if not exporter:
                     page.locator("#file").set_input_files(str(export_path))
                     page.get_by_role("button", name="Check import").click()
+                    page.get_by_role("button", name="Restore backup", exact=True).click()
+                    page.get_by_role("status").filter(has_text="X-Sense restore complete").wait_for()
+                    assert page.evaluate("window.config.triggers[0].device_id") == "new-device"
+                    assert page.evaluate("window.writes.length") == 2
+                    page.evaluate("window.legacy=true; window.writes=[]; window.config={triggers:[{device_id:'old-device'}]}")
+                    page.get_by_role("button", name="Check import").click()
+                    page.get_by_role("status").filter(has_text="legacy SBS50 alarm entry").wait_for()
+                    assert page.evaluate("window.writes.length") == 0
                     page.get_by_role("button", name="Restore backup", exact=True).click()
                     page.get_by_role("status").filter(has_text="X-Sense restore complete").wait_for()
                     assert page.evaluate("window.config.triggers[0].device_id") == "new-device"

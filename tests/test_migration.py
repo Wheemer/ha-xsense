@@ -13,6 +13,7 @@ import pytest
 from custom_components.xsense.migration import (
     MigrationError,
     build_plan,
+    legacy_alarm_snapshot,
     remap_references,
     settings,
 )
@@ -82,6 +83,80 @@ def test_import_is_repeatable():
     source, current = pair()
     current["entities"][0]["entity_id"] = source["entities"][0]["entity_id"]
     build_plan(source, current, {source["entities"][0]["entity_id"]})
+
+
+def test_alarm_panel_matches_physical_identity_after_account_reinstall():
+    source, current = pair()
+    source["entities"][0].update(
+        unique_id="serial_alarm", entity_id="alarm_control_panel.basisstation_alarm"
+    )
+    current["entities"][0].update(
+        unique_id="serial_alarm", entity_id="alarm_control_panel.base_station_alarm"
+    )
+    plan = build_plan(source, current, {"alarm_control_panel.base_station_alarm"})
+    operation = plan["operations"][1]["apply"]
+    assert operation["entity_id"] == "alarm_control_panel.base_station_alarm"
+    assert operation["new_entity_id"] == "alarm_control_panel.basisstation_alarm"
+    assert plan["replacements"]["old-registry"] == "new-registry"
+    assert plan["replacements"]["old-device"] == "new-device"
+
+
+def test_missing_alarm_panel_never_silently_skips_restore():
+    source, current = pair()
+    source["entities"][0].update(
+        unique_id="serial_alarm", entity_id="alarm_control_panel.basisstation_alarm"
+    )
+    before = deepcopy((source, current))
+    with pytest.raises(MigrationError, match="Entity not discovered yet: alarm_control_panel.basisstation_alarm"):
+        build_plan(source, current, set())
+    assert (source, current) == before
+
+
+def legacy_panel_pair():
+    source, current = pair()
+    source["entities"][0].update(
+        unique_id="serial_alarm", entity_id="alarm_control_panel.basisstation_alarm"
+    )
+    current["entities"] = []
+    station = SimpleNamespace(type="SBS50", sn="serial", entity_id="serial",
+                              devices={"combo": SimpleNamespace(type="XP0A-MR")})
+    return source, current, station
+
+
+def test_legacy_alarm_preview_keeps_every_entity_without_mutating_snapshots():
+    source, current, station = legacy_panel_pair()
+    before = deepcopy((source, current))
+    planned, legacy = legacy_alarm_snapshot(source, current, [station], set())
+    assert len(legacy) == 1
+    plan = build_plan(source, planned, set())
+    assert len(plan["operations"]) >= 2
+    assert plan["operations"][1]["apply"]["new_entity_id"] == "alarm_control_panel.basisstation_alarm"
+    assert (source, current) == before
+
+
+@pytest.mark.parametrize("change", ["serial", "model", "parent", "security", "unknown_unique_id"])
+def test_legacy_alarm_restoration_never_guesses_identity_or_masks_discovery(change):
+    source, current, station = legacy_panel_pair()
+    if change == "serial":
+        station.sn = "different"
+    elif change == "model":
+        station.type = "SBS10"
+    elif change == "parent":
+        station.entity_id = "different"
+    elif change == "security":
+        station.devices["door"] = SimpleNamespace(type="SDS0A")
+    else:
+        source["entities"][0]["unique_id"] = "unknown_alarm"
+    planned, legacy = legacy_alarm_snapshot(source, current, [station], set())
+    assert not legacy
+    with pytest.raises(MigrationError, match="Entity not discovered"):
+        build_plan(source, planned, set())
+
+
+def test_legacy_alarm_cannot_take_an_existing_entity_id():
+    source, current, station = legacy_panel_pair()
+    with pytest.raises(MigrationError, match="already occupied"):
+        legacy_alarm_snapshot(source, current, [station], {"alarm_control_panel.basisstation_alarm"})
 
 
 def test_embedded_device_ids_are_not_blindly_replaced():
