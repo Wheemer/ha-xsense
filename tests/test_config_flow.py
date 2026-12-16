@@ -1,4 +1,7 @@
 import asyncio
+import os
+import subprocess
+import sys
 import threading
 from pathlib import Path
 from types import SimpleNamespace
@@ -18,6 +21,16 @@ from custom_components.xsense.config_flow import (
     recording_media_storage_path,
     recording_media_storage_path_changed,
 )
+
+
+def test_backup_menu_through_real_core_options_endpoint():
+    root = Path(__file__).resolve().parents[1]
+    result = subprocess.run(
+        [sys.executable, str(root / "tests/backup_options_real_core_check.py")],
+        cwd=root, env={**os.environ, "PYTHONPATH": str(root)},
+        capture_output=True, text=True, timeout=45, check=False,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
 
 
 def _serialize_options_schema(schema):

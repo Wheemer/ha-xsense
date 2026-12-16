@@ -36,6 +36,7 @@ from .migration import (
     settings,
 )
 from .migration_mode import EXPORT_ONLY, async_migration_notice
+from .frontend import PANEL_ASSET_VERSION
 
 
 def _json_value(value):
@@ -346,10 +347,10 @@ async def async_refresh_backup_panel(hass):
             frontend.async_remove_panel(hass, route)
         await panel_custom.async_register_panel(
             hass=hass, frontend_url_path=route,
-            webcomponent_name="xsense-migration-panel",
+            webcomponent_name=f"xsense-backup-panel-{PANEL_ASSET_VERSION.replace('.', '-')}",
             sidebar_title=("X-Sense Migration" if EXPORT_ONLY else "X-Sense Backup") if visible else None,
             sidebar_icon="mdi:backup-restore",
-            module_url="/xsense_migration_static/migration-panel.js",
+            module_url=f"/xsense_migration_static/migration-panel.js?v={PANEL_ASSET_VERSION}",
             embed_iframe=False, require_admin=True,
         )
         data["visible"] = visible
