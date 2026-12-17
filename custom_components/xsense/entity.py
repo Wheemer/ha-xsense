@@ -403,6 +403,8 @@ class XSenseEntity(CoordinatorEntity):
         """Subscribe to updates."""
         self._handle_coordinator_update()
         await super().async_added_to_hass()
+        from .repairs import async_backup_entity_provided
+        async_backup_entity_provided(self.hass, self.entity_id)
 
     @callback
     def _handle_coordinator_update(self) -> None:

@@ -23,7 +23,6 @@ from custom_components.xsense import (
     _remove_obsolete_device_metadata,
     _remove_obsolete_sensor_entities,
     _sensor_unique_id,
-    _unsupported_led_light_switch_unique_ids,
     _visible_identifier_connections_removed,
 )
 
@@ -219,20 +218,6 @@ def test_self_test_report_entities_are_kept_after_report_payload():
 
     assert "kitchen-smoke-last-self-test" not in unique_ids
     assert "kitchen-smoke-last-self-test-time" not in unique_ids
-
-
-def test_unsupported_led_light_switch_unique_ids_target_missing_led_payload_only():
-    reported_led = SimpleNamespace(entity_id="reported_led", data={"ledLight": "1"})
-    missing_led = SimpleNamespace(entity_id="missing_led", data={})
-
-    unique_ids = _unsupported_led_light_switch_unique_ids(
-        {
-            "stations": {"reported_led": reported_led},
-            "devices": {"missing_led": missing_led},
-        }
-    )
-
-    assert unique_ids == {"missing-led-led-light"}
 
 
 def test_software_version_is_device_info_not_sensor():
@@ -1123,7 +1108,6 @@ def test_obsolete_sensor_cleanup_removes_stale_registry_entries(monkeypatch):
         'sensor.missing_device_serial_number',
         'sensor.landing_landing_smoke_co_detector_co_event_id',
         'binary_sensor.kitchen_smoke_alarm_led_light',
-        'switch.kitchen_smoke_led_light',
         'button.hall_smoke_mute',
     ]
 
