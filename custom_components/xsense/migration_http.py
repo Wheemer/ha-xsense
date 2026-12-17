@@ -34,6 +34,7 @@ from .migration import (
     legacy_alarm_snapshot,
     remap_references,
     settings,
+    unprovided_entity_snapshot,
 )
 from .migration_mode import EXPORT_ONLY, async_migration_notice
 from .frontend import PANEL_ASSET_VERSION
@@ -243,6 +244,7 @@ class MigrationView(HomeAssistantView):
                 source, current, stations, set(registry.entities),
                 stable_device_ids=getattr(coordinator, "_xsense_stable_device_ids", None),
             )
+            planned, unprovided = unprovided_entity_snapshot(source, planned, set(registry.entities))
             plan = build_plan(source, planned, set(registry.entities))
             plan["automations"] = [
                 {"id": item["id"], "before": item["config"],
@@ -257,14 +259,26 @@ class MigrationView(HomeAssistantView):
                     source, current, stations, set(registry.entities),
                     stable_device_ids=getattr(coordinator, "_xsense_stable_device_ids", None),
                 )
+                planned, unprovided = unprovided_entity_snapshot(source, planned, set(registry.entities))
                 build_plan(source, planned, set(registry.entities))
+                approved = body.get("preserve_unprovided", [])
+                pending_ids = {item["entity_id"] for item in unprovided}
+                current_identities = {(item["entity_id"], item["unique_id"]) for item in current["entities"]}
+                restored_ids = {item["entity_id"] for item in source["entities"]
+                                if (item["entity_id"], item["unique_id"]) in current_identities}
+                if (not isinstance(approved, list) or any(not isinstance(item, str) for item in approved)
+                        or len(set(approved)) != len(approved)
+                        or not pending_ids <= set(approved)
+                        or not set(approved) <= pending_ids | restored_ids):
+                    raise MigrationError("Review and confirm the entities that are not currently provided before restoring")
                 created = []
                 try:
-                    for record in legacy:
-                        if registry.async_get_entity_id("alarm_control_panel", "xsense", record["unique_id"]):
-                            raise MigrationError("The alarm identity is already registered; check the account before importing")
+                    for record in [*legacy, *unprovided]:
+                        domain = record["entity_id"].split(".", 1)[0]
+                        if registry.async_get_entity_id(domain, "xsense", record["unique_id"]):
+                            raise MigrationError("The entity identity is already registered; check the account before importing")
                         restored = registry.async_get_or_create(
-                            "alarm_control_panel", "xsense", record["unique_id"],
+                            domain, "xsense", record["unique_id"],
                             config_entry=entry, device_id=record["device_id"],
                             suggested_object_id=record["entity_id"].split(".", 1)[1],
                         )
@@ -279,6 +293,9 @@ class MigrationView(HomeAssistantView):
                          "after": remap_references(item["config"], plan["replacements"])}
                         for item in source.get("automations", [])
                     ]
+                    if created:
+                        from .repairs import async_record_unprovided_entities
+                        async_record_unprovided_entities(self.hass, entry, created)
                 except BaseException:
                     for entity_id in reversed(created):
                         registry.async_remove(entity_id)
@@ -286,9 +303,10 @@ class MigrationView(HomeAssistantView):
                 plan["created_entities"] = created
                 return self.json(plan)
             plan["legacy_alarm_entities"] = [item["entity_id"] for item in legacy]
+            plan["unprovided_entities"] = [item["entity_id"] for item in unprovided]
             if body.get("action") == "settings":
-                if legacy:
-                    raise MigrationError("Restore the legacy registry entries before applying settings")
+                if legacy or unprovided:
+                    raise MigrationError("Restore the pending registry entries before applying settings")
                 restored = plan["settings"]
                 options = dict(entry.options)
                 options.update(restored)

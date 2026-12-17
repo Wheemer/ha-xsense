@@ -1256,5 +1256,10 @@
       }
     }
   },
-  "issues": {}
+  "issues": {
+    "unprovided_backup_entities": {
+      "title": "Importált X-Sense-entitások ellenőrzése",
+      "description": "Ezek az entitások nem voltak elérhetők az importáláskor. Beállításaikat és hivatkozásaikat megőriztük:\n\n{entities}\n\nEllenőrizze a kapcsolódó automatizálásokat, szkripteket és irányítópultokat. A felesleges entitásokat saját maga távolítsa el a Beállítások > Eszközök és szolgáltatások > Entitások alatt. A törlés nem frissíti a hivatkozásokat. Semmi nem törlődik automatikusan."
+    }
+  }
 }

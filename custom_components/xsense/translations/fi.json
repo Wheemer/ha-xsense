@@ -1256,5 +1256,10 @@
       "description": "Aseta valoryhmän virtatila. Valitse kohteeksi SBS50:n valaistuksen virtakytkin."
     }
   },
-  "issues": {}
+  "issues": {
+    "unprovided_backup_entities": {
+      "title": "Tarkista tuodut X-Sense-entiteetit",
+      "description": "Nämä entiteetit eivät olleet käytettävissä tuonnin aikana. Niiden asetukset ja viittaukset säilytettiin:\n\n{entities}\n\nTarkista liittyvät automaatiot, skriptit ja kojelaudat. Poista tarpeettomat entiteetit itse kohdasta Asetukset > Laitteet ja palvelut > Entiteetit. Poistaminen ei päivitä viittauksia. Mitään ei poisteta automaattisesti."
+    }
+  }
 }

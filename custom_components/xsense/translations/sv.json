@@ -1256,5 +1256,10 @@
       "description": "Ställ in strömläge för belysningsgruppen. Välj SBS50:s strömbrytare för belysning som mål."
     }
   },
-  "issues": {}
+  "issues": {
+    "unprovided_backup_entities": {
+      "title": "Granska importerade X-Sense-entiteter",
+      "description": "Dessa entiteter var inte tillgängliga vid importen. Deras inställningar och referenser har bevarats:\n\n{entities}\n\nKontrollera tillhörande automationer, skript och instrumentpaneler. Ta själv bort onödiga entiteter under Inställningar > Enheter och tjänster > Entiteter. Borttagning uppdaterar inte referenser. Ingenting tas bort automatiskt."
+    }
+  }
 }

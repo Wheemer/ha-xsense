@@ -1256,5 +1256,10 @@
       "description": "Nastavite napajanje skupine luči. Za cilj izberite stikalo za napajanje luči SBS50."
     }
   },
-  "issues": {}
+  "issues": {
+    "unprovided_backup_entities": {
+      "title": "Preglejte uvožene entitete X-Sense",
+      "description": "Te entitete ob uvozu niso bile na voljo. Njihove nastavitve in sklici so ohranjeni:\n\n{entities}\n\nPreverite povezane avtomatizacije, skripte in nadzorne plošče. Nepotrebne entitete odstranite sami v Nastavitve > Naprave in storitve > Entitete. Brisanje ne posodobi sklicev. Nič se ne izbriše samodejno."
+    }
+  }
 }

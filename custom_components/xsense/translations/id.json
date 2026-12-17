@@ -1256,5 +1256,10 @@
       }
     }
   },
-  "issues": {}
+  "issues": {
+    "unprovided_backup_entities": {
+      "title": "Tinjau entitas X-Sense yang diimpor",
+      "description": "Entitas ini tidak tersedia saat diimpor. Pengaturan dan referensinya telah dipertahankan:\n\n{entities}\n\nPeriksa otomatisasi, skrip, dan dasbor terkait. Hapus sendiri entitas yang tidak diperlukan melalui Pengaturan > Perangkat dan layanan > Entitas. Penghapusan tidak memperbarui referensi. Tidak ada yang dihapus secara otomatis."
+    }
+  }
 }

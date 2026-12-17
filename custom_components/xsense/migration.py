@@ -92,6 +92,43 @@ def legacy_alarm_snapshot(source, current, stations, occupied_entity_ids, *, sta
     return result, restorations
 
 
+def unprovided_entity_snapshot(source, current, occupied_entity_ids):
+    """Preview registry-only preservation; restoration requires explicit consent."""
+    from homeassistant.core import valid_entity_id
+
+    result = {**current, "entities": list(current["entities"])}
+    existing = {_entity_key(item) for item in current["entities"]}
+    old_devices = {item["id"]: item for item in source["devices"]}
+    restorations = []
+    for old in source["entities"]:
+        identity = _entity_key(old)
+        if identity in existing:
+            continue
+        if not valid_entity_id(old["entity_id"]) or not isinstance(old["unique_id"], str) or not old["unique_id"]:
+            raise MigrationError("Invalid exported entity identity")
+        parent = old_devices.get(old.get("device_id"))
+        if parent is None:
+            continue
+        identifiers = {tuple(pair) for pair in parent["identifiers"] if pair[0] == "xsense"}
+        matches = [item for item in current["devices"]
+                   if identifiers & {tuple(pair) for pair in item["identifiers"]}]
+        if len(matches) != 1:
+            continue
+        if old["entity_id"] in occupied_entity_ids:
+            raise MigrationError(f"Entity ID already occupied: {old['entity_id']}")
+        record = {
+            "id": f"unprovided:{old['id']}", "unique_id": old["unique_id"],
+            "entity_id": old["entity_id"], "device_id": matches[0]["id"],
+            "name": None, "icon": None, "area_id": None, "labels": [],
+            "aliases": [], "device_class": None, "disabled_by": None,
+            "hidden_by": None, "categories": {}, "options": {},
+        }
+        result["entities"].append(record)
+        restorations.append(record)
+        existing.add(identity)
+    return result, restorations
+
+
 def remap_references(value, replacements):
     """Remap exact IDs, including blueprint inputs; refuse embedded stale IDs."""
     if isinstance(value, dict):

@@ -16,6 +16,7 @@ from custom_components.xsense.migration import (
     legacy_alarm_snapshot,
     remap_references,
     settings,
+    unprovided_entity_snapshot,
 )
 
 
@@ -231,6 +232,49 @@ def test_embedded_device_ids_are_not_blindly_replaced():
         remap_references("{{ device_attr('old-device', 'name') }}", {"old-device": "new-device"})
 
 
+@pytest.mark.parametrize("domain", ["alarm_control_panel", "sensor", "binary_sensor"])
+def test_unprovided_entity_preview_preserves_exported_identity_and_every_reference(domain):
+    source, current = pair()
+    old = source["entities"][0]
+    old.update(unique_id="retired-identity", entity_id=f"{domain}.retired_entity")
+    current["entities"] = []
+    before = deepcopy((source, current))
+    with pytest.raises(MigrationError, match="Entity not discovered"):
+        build_plan(source, current, set())
+    planned, pending = unprovided_entity_snapshot(source, current, set())
+    assert len(pending) == 1 and len(planned["entities"]) == len(source["entities"])
+    assert pending[0]["device_id"] == "new-device"
+    plan = build_plan(source, planned, set())
+    assert plan["operations"][1]["apply"]["new_entity_id"] == old["entity_id"]
+    assert plan["operations"][1]["apply"]["name"] == old["name"]
+    references = {"triggers": [{"entity_id": old["entity_id"]}, {"entity_id": old["id"]}],
+                  "actions": [{"device_id": old["device_id"]}]}
+    mapped = remap_references(references, plan["replacements"])
+    assert mapped["triggers"][0]["entity_id"] == old["entity_id"]
+    assert mapped["triggers"][1]["entity_id"] == pending[0]["id"]
+    assert mapped["actions"][0]["device_id"] == "new-device"
+    assert (source, current) == before
+
+
+@pytest.mark.parametrize("problem", ["collision", "missing_parent", "wrong_parent", "ambiguous_parent"])
+def test_unprovided_entity_preservation_does_not_override_device_or_id_safety(problem):
+    source, current = pair()
+    current["entities"] = []
+    occupied = set()
+    if problem == "collision":
+        occupied.add(source["entities"][0]["entity_id"])
+    elif problem == "missing_parent":
+        source["entities"][0]["device_id"] = None
+    elif problem == "wrong_parent":
+        current["devices"][0]["identifiers"] = [["xsense", "another-device"]]
+    else:
+        current["devices"].append({**current["devices"][0], "id": "duplicate-device"})
+    with pytest.raises(MigrationError):
+        planned, pending = unprovided_entity_snapshot(source, current, occupied)
+        assert pending == []
+        build_plan(source, planned, occupied)
+
+
 def test_settings_never_include_authentication_data():
     assert settings({"password": "secret", "token": "secret", "email": "private",
                      "recording_cache_mode": "temporary"}) == {"recording_cache_mode": "temporary"}
@@ -398,11 +442,13 @@ async def test_export_retries_when_settings_change_during_normalization(monkeypa
 
 
 @pytest.mark.parametrize("route_changed", [False, True])
-def test_real_core_export_remove_recreate_restore(route_changed):
+@pytest.mark.parametrize("obsolete_panel", [False, True])
+def test_real_core_export_remove_recreate_restore(route_changed, obsolete_panel):
     root = Path(__file__).resolve().parents[1]
     result = subprocess.run(
         [sys.executable, str(root / "tests/migration_real_registry_check.py")],
-        cwd=root, env={**os.environ, "PYTHONPATH": str(root), "XSENSE_TEST_ROUTE_CHANGE": str(int(route_changed))},
+        cwd=root, env={**os.environ, "PYTHONPATH": str(root), "XSENSE_TEST_ROUTE_CHANGE": str(int(route_changed)),
+                       "XSENSE_TEST_OBSOLETE_PANEL": str(int(obsolete_panel))},
         capture_output=True, text=True, timeout=90, check=False,
     )
     assert result.returncode == 0, result.stdout + result.stderr

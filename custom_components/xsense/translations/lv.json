@@ -1256,5 +1256,10 @@
       }
     }
   },
-  "issues": {}
+  "issues": {
+    "unprovided_backup_entities": {
+      "title": "Pārskatiet importētās X-Sense entītijas",
+      "description": "Importēšanas laikā šīs entītijas nebija pieejamas. To iestatījumi un atsauces ir saglabātas:\n\n{entities}\n\nPārbaudiet saistītās automatizācijas, skriptus un paneļus. Nevajadzīgās entītijas noņemiet pats sadaļā Iestatījumi > Ierīces un pakalpojumi > Entītijas. Dzēšana neatjaunina atsauces. Nekas netiek dzēsts automātiski."
+    }
+  }
 }

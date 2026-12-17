@@ -1255,5 +1255,11 @@
         "retained": "Conserver les enregistrements locaux"
       }
     }
+  },
+  "issues": {
+    "unprovided_backup_entities": {
+      "title": "Vérifier les entités X-Sense importées",
+      "description": "Ces entités n’étaient pas disponibles lors de l’importation. Leurs paramètres et références ont été conservés :\n\n{entities}\n\nVérifiez les automatisations, scripts et tableaux de bord associés. Supprimez vous-même les entités inutiles dans Paramètres > Appareils et services > Entités. La suppression ne met pas les références à jour. Rien n’est supprimé automatiquement."
+    }
   }
 }

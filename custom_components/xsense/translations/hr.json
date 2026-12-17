@@ -1256,5 +1256,10 @@
       }
     }
   },
-  "issues": {}
+  "issues": {
+    "unprovided_backup_entities": {
+      "title": "Pregledajte uvezene X-Sense entitete",
+      "description": "Ovi entiteti nisu bili dostupni tijekom uvoza. Njihove postavke i reference su sačuvane:\n\n{entities}\n\nProvjerite povezane automatizacije, skripte i nadzorne ploče. Nepotrebne entitete uklonite sami u Postavke > Uređaji i usluge > Entiteti. Brisanje ne ažurira reference. Ništa se ne briše automatski."
+    }
+  }
 }

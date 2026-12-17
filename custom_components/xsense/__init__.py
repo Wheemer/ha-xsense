@@ -54,7 +54,7 @@ from .recordings_media import (
     async_unregister_recording_services,
     async_unregister_recordings_media_source,
 )
-from .repairs import async_check_stale_camera_blueprints
+from .repairs import async_check_stale_camera_blueprints, async_track_unprovided_entities, unprovided_registry_ids
 
 PLATFORMS: list[Platform] = [
     Platform.ALARM_CONTROL_PANEL,
@@ -548,7 +548,7 @@ def _is_obsolete_entity_entry(registry_entry) -> bool:
 
 
 def _remove_obsolete_sensor_entities(
-    hass: HomeAssistant, data, entry: ConfigEntry
+    hass: HomeAssistant, data, entry: ConfigEntry, *, protected_registry_ids=frozenset()
 ) -> None:
     """Remove old serial/MAC diagnostic sensors from prior releases."""
     entity_registry = er.async_get(hass)
@@ -579,6 +579,8 @@ def _remove_obsolete_sensor_entities(
             continue
         seen_entity_ids.add(registry_entry.entity_id)
         checked_unique_ids.add(registry_entry.unique_id)
+        if getattr(registry_entry, "id", None) in protected_registry_ids:
+            continue
         if _is_obsolete_entity_entry(registry_entry) or (
             getattr(registry_entry, "platform", None) == DOMAIN
             and _registry_entry_unique_id(registry_entry)
@@ -836,7 +838,10 @@ async def _async_run_startup_maintenance(
     if hass.data.get(DOMAIN, {}).get(entry.entry_id) is not coordinator:
         return
 
-    _remove_obsolete_sensor_entities(hass, coordinator.data, entry)
+    async_track_unprovided_entities(hass, entry)
+    _remove_obsolete_sensor_entities(
+        hass, coordinator.data, entry, protected_registry_ids=unprovided_registry_ids(hass),
+    )
     _remove_obsolete_device_metadata(hass, coordinator.data, entry)
     _migrate_legacy_none_entity_ids(hass, entry)
     await async_check_stale_camera_blueprints(hass)

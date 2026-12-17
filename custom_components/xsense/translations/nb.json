@@ -1256,5 +1256,10 @@
       "description": "Slå en lysgruppe på eller av. Velg lysbryteren på SBS50 som mål."
     }
   },
-  "issues": {}
+  "issues": {
+    "unprovided_backup_entities": {
+      "title": "Se gjennom importerte X-Sense-entiteter",
+      "description": "Disse entitetene var ikke tilgjengelige ved import. Innstillingene og referansene deres er bevart:\n\n{entities}\n\nKontroller tilknyttede automasjoner, skript og kontrollpaneler. Fjern unødvendige entiteter selv under Innstillinger > Enheter og tjenester > Entiteter. Sletting oppdaterer ikke referanser. Ingenting slettes automatisk."
+    }
+  }
 }

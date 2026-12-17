@@ -462,7 +462,12 @@
       "local_mqtt_configured": "Local MQTT configuration sent."
     }
   },
-  "issues": {},
+  "issues": {
+    "unprovided_backup_entities": {
+      "title": "Review entities preserved from your X-Sense backup",
+      "description": "These entities were not provided when your backup was imported. Their registry records, customizations and automation references were preserved:\n\n{entities}\n\nReview the automations, scripts and dashboards that use them. If an entity is no longer needed, remove it yourself under **Settings > Devices & services > Entities**. Removing an entity does not update its automation references. No entity or X-Sense device has been deleted automatically."
+    }
+  },
   "entity": {
     "binary_sensor": {
       "connected": {

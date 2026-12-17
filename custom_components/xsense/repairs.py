@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 import re
 import stat
@@ -13,6 +14,94 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .const import DOMAIN, LOGGER
+
+UNPROVIDED_REPAIR_PREFIX = "unprovided_backup_entities_"
+
+
+def unprovided_registry_ids(hass):
+    """Protect records awaiting user review from legacy automatic cleanup."""
+    from homeassistant.helpers import issue_registry as ir
+
+    return frozenset(
+        record["registry_id"]
+        for (domain, issue_id), issue in ir.async_get(hass).issues.items()
+        if domain == DOMAIN and issue_id.startswith(UNPROVIDED_REPAIR_PREFIX) and issue.data
+        for record in json.loads(issue.data["entities"])
+    )
+
+
+def async_record_unprovided_entities(hass, entry, entity_ids):
+    """Ask users to review preserved records; never delete entities for them."""
+    from homeassistant.helpers import entity_registry as er, issue_registry as ir
+
+    issue_id = f"{UNPROVIDED_REPAIR_PREFIX}{entry.entry_id}"
+    registry = er.async_get(hass)
+    previous = ir.async_get(hass).async_get_issue(DOMAIN, issue_id)
+    records = json.loads(previous.data["entities"]) if previous and previous.data else []
+    by_id = {item["registry_id"]: item for item in records}
+    for entity_id in entity_ids:
+        item = registry.async_get(entity_id)
+        if item is not None and item.config_entry_id == entry.entry_id:
+            by_id[item.id] = {"registry_id": item.id, "entity_id": item.entity_id}
+    _async_update_unprovided_repair(hass, entry.entry_id, list(by_id.values()))
+    async_track_unprovided_entities(hass, entry)
+
+
+def _async_update_unprovided_repair(hass, entry_id, records):
+    from homeassistant.helpers import entity_registry as er, issue_registry as ir
+
+    issue_id = f"{UNPROVIDED_REPAIR_PREFIX}{entry_id}"
+    registry = er.async_get(hass)
+    tracked = {item["registry_id"] for item in records}
+    remaining = [{"registry_id": item.id, "entity_id": item.entity_id}
+                 for item in registry.entities.values()
+                 if item.id in tracked and item.config_entry_id == entry_id]
+    if not remaining:
+        ir.async_delete_issue(hass, DOMAIN, issue_id)
+        return
+    ir.async_create_issue(
+        hass, DOMAIN, issue_id, config_entry_id=entry_id,
+        is_fixable=False, is_persistent=True, severity=ir.IssueSeverity.WARNING,
+        translation_key="unprovided_backup_entities",
+        translation_placeholders={"entities": "\n".join(f"- `{item['entity_id']}`" for item in remaining)},
+        data={"entities": json.dumps(remaining)},
+        learn_more_url="https://github.com/Wheemer/ha-xsense/blob/main/BACKUP.md#import",
+    )
+
+
+def async_track_unprovided_entities(hass, entry):
+    """Keep the repair accurate across manual removals, renames and restarts."""
+    from homeassistant.core import callback
+    from homeassistant.helpers import entity_registry as er, issue_registry as ir
+
+    if ir.async_get(hass).async_get_issue(DOMAIN, f"{UNPROVIDED_REPAIR_PREFIX}{entry.entry_id}") is None:
+        return
+    active = hass.data.setdefault(DOMAIN, {}).setdefault("_backup_repair_listeners", set())
+    if entry.entry_id in active:
+        return
+    active.add(entry.entry_id)
+
+    @callback
+    def update(_event=None):
+        issue = ir.async_get(hass).async_get_issue(DOMAIN, f"{UNPROVIDED_REPAIR_PREFIX}{entry.entry_id}")
+        if issue and issue.data:
+            records = json.loads(issue.data["entities"])
+            if _event is not None:
+                changed = {_event.data.get("entity_id"), _event.data.get("changes", {}).get("entity_id")}
+                if not any(item["entity_id"] in changed for item in records):
+                    return
+            _async_update_unprovided_repair(hass, entry.entry_id, records)
+
+    unsubscribe = hass.bus.async_listen(er.EVENT_ENTITY_REGISTRY_UPDATED, update)
+
+    @callback
+    def cleanup():
+        unsubscribe()
+        active.discard(entry.entry_id)
+
+    entry.async_on_unload(cleanup)
+    update()
+
 
 CAMERA_BLUEPRINT_VERSION = 10
 CAMERA_BLUEPRINT_REMOTE_URL = (

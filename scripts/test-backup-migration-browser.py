@@ -64,8 +64,12 @@ def check(browser, frontend, width, warm_cache):
         page = browser.new_page(viewport={"width": width, "height": 900}, accept_downloads=True)
         page.set_default_timeout(15000)
         errors = []
+        confirmations = []
         page.on("pageerror", lambda error: errors.append(str(error)))
-        page.on("dialog", lambda dialog: dialog.accept())
+        def confirm_restore(dialog):
+            confirmations.append(dialog.message)
+            dialog.accept()
+        page.on("dialog", confirm_restore)
         page.expose_function("coreCommand", lambda command: backend[0].command(command))
 
         def route(request):
@@ -73,8 +77,8 @@ def check(browser, frontend, width, warm_cache):
             if not path:
                 request.fulfill(body="<html><body></body></html>", content_type="text/html")
                 return
-            target = (ROOT / "custom_components/xsense/frontend/migration-panel.js"
-                      if path == "xsense_migration_static/migration-panel.js" else frontend / path)
+            target = (ROOT / "custom_components/xsense/frontend" / path.removeprefix("xsense_migration_static/")
+                      if path.startswith("xsense_migration_static/") else frontend / path)
             if target == app:
                 source = target.read_text()
                 hook = "var n=r(89018);"
@@ -152,9 +156,14 @@ def check(browser, frontend, width, warm_cache):
             mount_backup()
             page.locator("#file").set_input_files(str(exported))
             page.get_by_role("button", name="Check import", exact=True).click()
-            page.get_by_role("status").filter(has_text="legacy SBS50 alarm entry").wait_for(timeout=15000)
+            obsolete_panel = os.environ.get("XSENSE_TEST_OBSOLETE_PANEL") == "1"
+            page.get_by_role("status").filter(has_text="Not currently provided" if obsolete_panel else "legacy SBS50 alarm entry").wait_for(timeout=15000)
             page.get_by_role("button", name="Restore backup", exact=True).click()
             page.get_by_role("status").filter(has_text="X-Sense restore complete").wait_for(timeout=15000)
+            if obsolete_panel:
+                assert len(confirmations) == 1
+                assert "alarm_control_panel.basisstation_alarm" in confirmations[0]
+                assert "remain unavailable" in confirmations[0]
             before_restart = backend[0].command({"operation": "verify"})
             backend[0].stop()
             backend[0] = Core(directory, "verify")
@@ -179,6 +188,16 @@ def main():
         for width in (390, 1100):
             for warm_cache in (False, True):
                 check(browser, frontend, width, warm_cache)
+        previous = os.environ.get("XSENSE_TEST_OBSOLETE_PANEL")
+        try:
+            os.environ["XSENSE_TEST_OBSOLETE_PANEL"] = "1"
+            for width in (390, 1100):
+                check(browser, frontend, width, False)
+        finally:
+            if previous is None:
+                os.environ.pop("XSENSE_TEST_OBSOLETE_PANEL", None)
+            else:
+                os.environ["XSENSE_TEST_OBSOLETE_PANEL"] = previous
         browser.close()
 
 

@@ -1256,5 +1256,10 @@
       "description": "設定燈光群組電源狀態。目標應為 SBS50 燈光電源開關。"
     }
   },
-  "issues": {}
+  "issues": {
+    "unprovided_backup_entities": {
+      "title": "檢查匯入的 X-Sense 實體",
+      "description": "匯入時這些實體無法使用，其設定和參照已保留：\n\n{entities}\n\n請檢查相關的自動化、指令碼和儀表板。如果不再需要，請在「設定 > 裝置與服務 > 實體」中手動刪除。刪除實體不會更新參照。系統不會自動刪除任何實體。"
+    }
+  }
 }
