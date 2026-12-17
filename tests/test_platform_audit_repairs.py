@@ -271,6 +271,45 @@ class Coordinator:
         return lambda: None
 
 
+@pytest.mark.asyncio
+async def test_xs0eir_polled_info_discovers_missing_sensors_and_led_once():
+    device = Station(None, stationId="smoke-id", stationSn="SMOKE", category="XS0E-iR")
+    device.set_data({"online": 1, "alarmStatus": True, "batInfo": 3})
+    coordinator = Coordinator({device.entity_id: device})
+    entry = SimpleNamespace(entry_id="test", async_on_unload=lambda cb: None)
+    hass = SimpleNamespace(data={"xsense": {"test": coordinator}})
+    added = {sensor: [], switch: []}
+    for module in added:
+        await module.async_setup_entry(hass, entry, lambda items, target=added[module]: target.extend(items))
+    assert not any(item.entity_description.key in {"wifi_ssid", "ip", "time"} for item in added[sensor])
+    assert not any(item.entity_description.key == "led_light" for item in added[switch])
+
+    api = AsyncXSense()
+    async def get_thing(target, page):
+        assert target is device
+        assert page == "2nd_info_SMOKE"
+        api._lastres = SimpleNamespace(status=200)
+        return {"state": {"reported": {"ssid": "network", "ip": "192.0.2.1", "ledLight": "1"}}}
+    api.get_thing = get_thing
+    await api.get_station_state(device)
+    # Report time remains dependent on an actual timestamp, never synthesized.
+    api.parse_get_state(device, {"time": "20261217190000"})
+    for callback in coordinator.listeners:
+        callback()
+    wanted = {item.entity_description.key: item for item in added[sensor] if item.entity_description.key in {"wifi_ssid", "ip", "time"}}
+    assert set(wanted) == {"wifi_ssid", "ip", "time"}
+    assert wanted["wifi_ssid"].native_value == "network"
+    assert wanted["ip"].native_value == "192.0.2.1"
+    led = next(item for item in added[switch] if item.entity_description.key == "led_light")
+    assert led.is_on is True
+    assert device.data["alarmStatus"] is True
+    ids = {module: [item.unique_id for item in items] for module, items in added.items()}
+    await api.get_station_state(device)
+    for callback in coordinator.listeners:
+        callback()
+    assert {module: [item.unique_id for item in items] for module, items in added.items()} == ids
+
+
 @pytest.mark.parametrize(
     "module", [sensor, binary_sensor, button, number, select, switch]
 )
