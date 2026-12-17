@@ -226,11 +226,15 @@ class XSenseBase:
         if self.clientsecret:
             challenge_response['SECRET_HASH'] = self.generate_hash(self.userid + self.clientid)
 
+        # APK CognitoUser.userSrpAuthRequest carries the server challenge session.
+        challenge_session = response.get('Session')
+        challenge_options = {'Session': challenge_session} if challenge_session is not None else {}
         try:
             response = cognito.respond_to_auth_challenge(
                 ClientId=self.clientid,
                 ChallengeName='PASSWORD_VERIFIER',
-                ChallengeResponses=challenge_response
+                ChallengeResponses=challenge_response,
+                **challenge_options,
             )
 
             auth_result = response['AuthenticationResult']

@@ -322,15 +322,26 @@ class FakeAWSSRP:
 
 
 class FakeCognitoClient:
-    def __init__(self, *, fail=False):
+    def __init__(self, *, fail=False, session=None):
         self.fail = fail
+        self.session = session
 
     def initiate_auth(self, **kwargs):
         if self.fail:
             raise base.BotoCoreError(error_msg="Could not connect to Cognito")
-        return {"ChallengeParameters": {"USERNAME": "user-id"}}
+        response = {"ChallengeParameters": {"USERNAME": "user-id"}}
+        if self.session is not None:
+            response["Session"] = self.session
+        return response
 
     def respond_to_auth_challenge(self, **kwargs):
+        if self.session is None:
+            assert "Session" not in kwargs
+        elif kwargs.get("Session") != self.session:
+            raise base.ClientError(
+                {"Error": {"Code": "NotAuthorizedException", "Message": "Invalid session for the user."}},
+                "RespondToAuthChallenge",
+            )
         return {
             "AuthenticationResult": {
                 "AccessToken": "access",
@@ -422,6 +433,93 @@ def test_sync_login_uses_bounded_cognito_network_config(monkeypatch):
     assert config.signature_version is base.UNSIGNED
     assert client.access_token == "access"
     assert client.user_id_code == "user-id-code"
+
+
+@pytest.mark.parametrize("session", [None, "opaque-cognito-session"])
+@pytest.mark.parametrize("client_secret", [None, b"client-secret"])
+def test_sync_login_preserves_cognito_challenge_session(monkeypatch, session, client_secret):
+    requests = []
+
+    class Cognito(FakeCognitoClient):
+        def respond_to_auth_challenge(self, **kwargs):
+            requests.append(kwargs)
+            return super().respond_to_auth_challenge(**kwargs)
+
+    cognito = Cognito(session=session)
+    monkeypatch.setattr(base.boto3, "Session", lambda: SimpleNamespace(client=lambda *args, **kwargs: cognito))
+    monkeypatch.setattr(base, "AWSSRP", FakeAWSSRP)
+    client = _login_client()
+    client.clientsecret = client_secret
+    client.sync_login("user@example.com", "password")
+
+    assert client.access_token == "access"
+    assert requests[0]["ChallengeName"] == "PASSWORD_VERIFIER"
+    assert requests[0]["ClientId"] == client.clientid
+    if session is None:
+        assert "Session" not in requests[0]
+    else:
+        assert requests[0]["Session"] == session
+    if client_secret:
+        assert requests[0]["ChallengeResponses"]["SECRET_HASH"] == client.generate_hash("user-id" + client.clientid)
+
+
+def test_sync_login_uses_fresh_challenge_session_each_time(monkeypatch):
+    sessions = iter(["first-opaque-session", "second-opaque-session"])
+    requests = []
+
+    class Cognito(FakeCognitoClient):
+        def respond_to_auth_challenge(self, **kwargs):
+            requests.append(kwargs.get("Session"))
+            return super().respond_to_auth_challenge(**kwargs)
+
+    monkeypatch.setattr(base.boto3, "Session", lambda: SimpleNamespace(
+        client=lambda *args, **kwargs: Cognito(session=next(sessions))))
+    monkeypatch.setattr(base, "AWSSRP", FakeAWSSRP)
+    client = _login_client()
+    client.sync_login("user@example.com", "password")
+    client.sync_login("user@example.com", "password")
+    assert requests == ["first-opaque-session", "second-opaque-session"]
+
+
+@pytest.mark.parametrize("challenge_session", [None, "opaque-cognito-session"])
+def test_sync_login_session_contract_with_real_cognito_sdk(monkeypatch, challenge_session):
+    """Validate the optional session through real botocore and SRP, without network I/O."""
+    import boto3.session
+    from botocore.stub import ANY, Stubber
+
+    cognito = boto3.session.Session().client(
+        "cognito-idp", region_name="us-east-1", config=base._COGNITO_CLIENT_CONFIG,
+    )
+    challenge = {
+        "ChallengeName": "PASSWORD_VERIFIER",
+        "ChallengeParameters": {
+            "USERNAME": "canonical-user", "USER_ID_FOR_SRP": "canonical-user",
+            "SALT": "1234567890abcdef", "SRP_B": "123456789abcdef123456789abcdef",
+            "SECRET_BLOCK": base64.b64encode(b"synthetic-secret-block").decode(),
+        },
+    }
+    expected = {"ClientId": "client-id", "ChallengeName": "PASSWORD_VERIFIER", "ChallengeResponses": ANY}
+    if challenge_session is not None:
+        challenge["Session"] = challenge_session
+        expected["Session"] = challenge_session
+    try:
+        with Stubber(cognito) as stubber:
+            stubber.add_response("initiate_auth", challenge, {
+                "ClientId": "client-id", "AuthFlow": "USER_SRP_AUTH", "AuthParameters": ANY,
+            })
+            stubber.add_response("respond_to_auth_challenge", {
+                "AuthenticationResult": {"AccessToken": "access", "IdToken": _test_jwt({"user_id_code": "user-id-code"}),
+                                         "RefreshToken": "refresh", "ExpiresIn": 3600},
+            }, expected)
+            monkeypatch.setattr(base.boto3, "Session", lambda: SimpleNamespace(client=lambda *args, **kwargs: cognito))
+            client = _login_client()
+            client.userpool = "us-east-1_synthetic"
+            client.sync_login("user@example.com", "password")
+            assert client.access_token == "access"
+            assert client.userid == "canonical-user"
+            stubber.assert_no_pending_responses()
+    finally:
+        cognito.close()
 
 
 @pytest.mark.parametrize("service", ["cognito-idp", "cognito-identity"])
@@ -6307,7 +6405,8 @@ def test_identity_credentials_use_apk_cognito_identity_exchange(monkeypatch):
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize("identity_enabled", [False, True])
-async def test_unsigned_cognito_login_preserves_cloud_and_camera_authentication(monkeypatch, identity_enabled):
+@pytest.mark.parametrize("challenge_session", [None, "opaque-cognito-session"])
+async def test_unsigned_cognito_login_preserves_cloud_and_camera_authentication(monkeypatch, identity_enabled, challenge_session):
     """Anonymous IAM transport must not remove account, IoT or camera authentication."""
     credentials = {"AccessKeyId": "identity-key", "SecretKey": "identity-secret",
                    "SessionToken": "identity-session", "Expiration": datetime(2099, 1, 1, tzinfo=UTC)}
@@ -6318,7 +6417,7 @@ async def test_unsigned_cognito_login_preserves_cloud_and_camera_authentication(
             assert kwargs["config"].signature_version is base.UNSIGNED
             services.append(service)
             if service == "cognito-idp":
-                return FakeCognitoClient()
+                return FakeCognitoClient(session=challenge_session)
             assert service == "cognito-identity"
             def exchange(**params):
                 assert params == {"IdentityId": "us-east-1:example", "Logins": {"provider": _test_jwt({"user_id_code": "user-id-code"})}}
