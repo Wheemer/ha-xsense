@@ -119,6 +119,7 @@ Diese Integration unterstützt verschiedene X-Sense-Geräte. Die verfügbaren En
 - **Kombinierte Kohlenmonoxid- und Rauchmelder (SC07-WX; XP0A-MR und verwandte XP/SC-Modelle)**: Kombigeräte zur Erkennung von Kohlenmonoxid und Rauch.
 - **Wassermelder (SWS51)**: Erkennt Wasser an unerwünschten Stellen.
 - **Hygrometer-Thermometer (STH51, STH0A, STH0B, STH0C)**: Überwacht Temperatur und Luftfeuchtigkeit.
+- **XC0M-iR**: Temperatur und Luftfeuchtigkeit werden aus dem Cloud-Verlauf der App in die vorhandenen Sensoren übernommen. Die Alarm-Entitäten bleiben unverändert; ältere Messwerte überschreiben keine neueren Werte.
 - **Türsensor (SDS0A)**: Stellt den Türstatus bereit, wenn er vom X-Sense-Konto gemeldet wird.
 - **Bewegungsmelder (SMS0A)**: Stellt den Bewegungsalarmstatus bereit, wenn er vom X-Sense-Konto gemeldet wird.
 - **Kamera (SSC0A, SSC0B)**: Stellt Kameraentitäten, Vorschaubilder, Livestream-URLs, Statusdiagnosen und appgestützte Einstellungen bereit, wenn Gerät und Konto dies unterstützen.

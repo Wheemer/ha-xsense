@@ -10,6 +10,12 @@ This file tracks user-visible entity changes that may affect dashboards, automat
 
 ## Recent Changes
 
+### 1.7.4
+
+- XC0M-iR temperature and humidity use the app's chart-data endpoint and the existing sensor entities. Sample timestamps prevent older history from replacing newer readings. Both readings are included in diagnostic exports.
+- SBS50 location entities remain discoverable before the first location report, allowing saved entity IDs and customizations to be restored after reinstalling.
+- Legacy SBS50 alarm-panel registry restoration respects saved physical identities after cloud route changes. This preserves references and customizations without creating unsupported live security controls.
+
 ### 1.4.25.1
 
 - XR0A-iR Wi-Fi radon stations expose the app home-card radon reading (`longTermValue`, Bq/m³), 1/7/30/90-day averages, long-term day count, and peak radon. Battery, Wi-Fi, alarm, and end-of-life entities are created for that station.
