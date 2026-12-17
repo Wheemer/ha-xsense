@@ -194,6 +194,38 @@ def test_retired_alarm_import_preserves_customized_identity_in_multi_station_acc
     assert (source, current) == before
 
 
+@pytest.mark.parametrize("mismatch", [None, "unmapped", "house", "duplicate", "wrong_owner"])
+def test_legacy_alarm_uses_saved_physical_identity_not_current_cloud_route(mismatch):
+    from custom_components.xsense.entity import _serial_identity
+
+    source, current, station = legacy_panel_pair()
+    saved_identity = _serial_identity(station)
+    stable_ids = {saved_identity: station.entity_id}
+    station.entity_id = "new-cloud-route"
+    stations = [station]
+    if mismatch == "unmapped":
+        stable_ids = {}
+    elif mismatch == "house":
+        station.house = SimpleNamespace(house_id="another-house")
+    elif mismatch == "duplicate":
+        stations.append(deepcopy(station))
+    elif mismatch == "wrong_owner":
+        stable_ids[saved_identity] = "other-device"
+    before = deepcopy((source, current, stable_ids))
+    planned, restored = legacy_alarm_snapshot(
+        source, current, stations, set(), stable_device_ids=stable_ids,
+    )
+    assert (source, current, stable_ids) == before
+    if mismatch is None:
+        assert len(restored) == 1
+        plan = build_plan(source, planned, set())
+        assert plan["operations"][1]["apply"]["new_entity_id"] == source["entities"][0]["entity_id"]
+    else:
+        assert not restored
+        with pytest.raises(MigrationError, match="Entity not discovered"):
+            build_plan(source, planned, set())
+
+
 def test_embedded_device_ids_are_not_blindly_replaced():
     with pytest.raises(MigrationError, match="embedded"):
         remap_references("{{ device_attr('old-device', 'name') }}", {"old-device": "new-device"})
@@ -365,11 +397,12 @@ async def test_export_retries_when_settings_change_during_normalization(monkeypa
     assert exported["title"] == "after"
 
 
-def test_real_core_export_remove_recreate_restore():
+@pytest.mark.parametrize("route_changed", [False, True])
+def test_real_core_export_remove_recreate_restore(route_changed):
     root = Path(__file__).resolve().parents[1]
     result = subprocess.run(
         [sys.executable, str(root / "tests/migration_real_registry_check.py")],
-        cwd=root, env={**os.environ, "PYTHONPATH": str(root)},
+        cwd=root, env={**os.environ, "PYTHONPATH": str(root), "XSENSE_TEST_ROUTE_CHANGE": str(int(route_changed))},
         capture_output=True, text=True, timeout=90, check=False,
     )
     assert result.returncode == 0, result.stdout + result.stderr

@@ -44,12 +44,14 @@ def _entity_key(item):
     return item["entity_id"].split(".", 1)[0], item["unique_id"]
 
 
-def legacy_alarm_snapshot(source, current, stations, occupied_entity_ids):
+def legacy_alarm_snapshot(source, current, stations, occupied_entity_ids, *, stable_device_ids=None):
     """Plan restoration of known legacy SBS50 registry entries, not live controls."""
     result = {**current, "entities": list(current["entities"])}
     existing = {_entity_key(item) for item in current["entities"]}
     old_devices = {item["id"]: item for item in source["devices"]}
     restorations = []
+    from .entity import _serial_identity
+    stable_device_ids = stable_device_ids or {}
     for old in source["entities"]:
         identity = _entity_key(old)
         if identity in existing or identity[0] != "alarm_control_panel":
@@ -66,7 +68,7 @@ def legacy_alarm_snapshot(source, current, stations, occupied_entity_ids):
         target_identifiers = {tuple(pair) for pair in target["identifiers"]}
         matches = [station for station in stations
                    if station.type == "SBS50" and station.sn
-                   and ("xsense", station.entity_id) in target_identifiers
+                   and ("xsense", stable_device_ids.get(_serial_identity(station), station.entity_id)) in target_identifiers
                    and identity[1] == f"{station.sn}_alarm"]
         if len(matches) != 1:
             continue
