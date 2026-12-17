@@ -159,6 +159,41 @@ def test_legacy_alarm_cannot_take_an_existing_entity_id():
         legacy_alarm_snapshot(source, current, [station], {"alarm_control_panel.basisstation_alarm"})
 
 
+def test_retired_alarm_import_preserves_customized_identity_in_multi_station_account():
+    source, current, station = legacy_panel_pair()
+    old = source["entities"][0]
+    old.update(
+        entity_id="alarm_control_panel.brandschutz_system_alarm",
+        name="Brandschutz-System", icon="mdi:shield", aliases=["Fire system"],
+        options={"conversation": {"should_expose": False}},
+    )
+    source["yaml_customizations"] = {old["entity_id"]: {}}
+    other = SimpleNamespace(type="SBS50", sn="another", entity_id="another",
+                            devices={"door": SimpleNamespace(type="SDS0A")})
+    other_device = {**current["devices"][0], "id": "other-device",
+                    "identifiers": [["xsense", "another"]]}
+    source["devices"].append({**other_device, "id": "old-other-device"})
+    current["devices"].append(other_device)
+    before = deepcopy((source, current))
+    planned, restored = legacy_alarm_snapshot(source, current, [other, station], set())
+    assert len(restored) == 1
+    assert restored[0]["device_id"] == "new-device"
+    plan = build_plan(source, planned, set())
+    operation = next(item["apply"] for item in plan["operations"]
+                     if item["apply"].get("new_entity_id") == old["entity_id"])
+    assert operation["name"] == "Brandschutz-System"
+    assert operation["icon"] == "mdi:shield"
+    assert operation["aliases"] == ["Fire system"]
+    assert any(item["apply"].get("options") == {"should_expose": False}
+               for item in plan["operations"])
+    automation = {"trigger": {"entity_id": old["entity_id"]},
+                  "action": {"device_id": old["device_id"]}}
+    assert remap_references(automation, plan["replacements"]) == {
+        "trigger": {"entity_id": old["entity_id"]}, "action": {"device_id": "new-device"},
+    }
+    assert (source, current) == before
+
+
 def test_embedded_device_ids_are_not_blindly_replaced():
     with pytest.raises(MigrationError, match="embedded"):
         remap_references("{{ device_attr('old-device', 'name') }}", {"old-device": "new-device"})
