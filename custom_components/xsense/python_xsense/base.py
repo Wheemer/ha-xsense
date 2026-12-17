@@ -11,6 +11,7 @@ from email.utils import parsedate_to_datetime
 from typing import ClassVar
 
 import boto3
+from botocore import UNSIGNED
 from botocore.config import Config
 from botocore.exceptions import BotoCoreError, ClientError
 from pycognito import AWSSRP
@@ -109,6 +110,8 @@ def shadow_update_body(data: dict) -> str:
 
 
 _COGNITO_CLIENT_CONFIG = Config(
+    # These public APIs authenticate with SRP or ID tokens, not the host's IAM credentials.
+    signature_version=UNSIGNED,
     connect_timeout=15,
     read_timeout=15,
     retries={'total_max_attempts': 4, 'mode': 'standard'},
