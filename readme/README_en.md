@@ -126,6 +126,7 @@ This integration supports a variety of X-Sense devices. Supported entities depen
 - **Carbon monoxide and smoke combination detector (SC07-WX; XP0A-MR and related XP/SC models)**: Combined devices for detecting carbon monoxide and smoke.
 - **Water leak detector (SWS51)**: Detects the presence of water in unwanted areas.
 - **Hygrometer-thermometer (STH51, STH0A, STH0B, STH0C)**: Monitors temperature and humidity.
+- **XC0M-iR**: Temperature and humidity are retrieved from the app's cloud chart history into the existing sensors, without changing the alarm entities. Older samples do not overwrite newer readings.
 - **Door sensor (SDS0A)**: Exposes door state when provided by the X-Sense account.
 - **Motion detector (SMS0A)**: Exposes motion alarm state when provided by the X-Sense account.
 - **Camera (SSC0A, SSC0B)**: Exposes camera entities, thumbnails, native Home Assistant live view, status diagnostics, regular motion event reporting, and AI notification events when supported by the device and account.

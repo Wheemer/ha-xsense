@@ -239,7 +239,10 @@ class MigrationView(HomeAssistantView):
             from .entity import coordinator_stations
             coordinator = self.hass.data.get("xsense", {}).get(entry.entry_id)
             stations = list(coordinator_stations(coordinator).values()) if coordinator else []
-            planned, legacy = legacy_alarm_snapshot(source, current, stations, set(registry.entities))
+            planned, legacy = legacy_alarm_snapshot(
+                source, current, stations, set(registry.entities),
+                stable_device_ids=getattr(coordinator, "_xsense_stable_device_ids", None),
+            )
             plan = build_plan(source, planned, set(registry.entities))
             plan["automations"] = [
                 {"id": item["id"], "before": item["config"],
@@ -250,7 +253,10 @@ class MigrationView(HomeAssistantView):
             if body.get("action") == "restore_plan":
                 current = await snapshot(self.hass, entry)
                 stations = list(coordinator_stations(coordinator).values()) if coordinator else []
-                planned, legacy = legacy_alarm_snapshot(source, current, stations, set(registry.entities))
+                planned, legacy = legacy_alarm_snapshot(
+                    source, current, stations, set(registry.entities),
+                    stable_device_ids=getattr(coordinator, "_xsense_stable_device_ids", None),
+                )
                 build_plan(source, planned, set(registry.entities))
                 created = []
                 try:

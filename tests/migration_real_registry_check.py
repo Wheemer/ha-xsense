@@ -2,6 +2,7 @@
 
 import asyncio
 import json
+import os
 import tempfile
 from copy import deepcopy
 from pathlib import Path
@@ -164,7 +165,14 @@ async def main():
             type="SBS50", sn="123", entity_id="SBS50:123", data={},
             devices={"combo": SimpleNamespace(type="XP0A-MR")},
         )
-        hass.data["xsense"] = {replacement.entry_id: SimpleNamespace(data={"stations": {station.entity_id: station}})}
+        from custom_components.xsense.entity import _serial_identity
+        saved_station_id = station.entity_id
+        if os.environ.get("XSENSE_TEST_ROUTE_CHANGE") == "1":
+            station.entity_id = "new-cloud-route"
+        hass.data["xsense"] = {replacement.entry_id: SimpleNamespace(
+            data={"stations": {station.entity_id: station}},
+            _xsense_stable_device_ids={_serial_identity(station): saved_station_id},
+        )}
         view = MigrationView(hass)
         body = {"action": "preview", "entry_id": replacement.entry_id, "source": exported}
         response = await view.post(Request(body))

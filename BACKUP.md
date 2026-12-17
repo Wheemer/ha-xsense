@@ -3,8 +3,7 @@
 X-Sense Backup is optional for ordinary upgrades and repository-source changes.
 Use export/import when you customized X-Sense and need to carry supported
 settings, registry customizations, or automation references across deletion of
-the Home Assistant config entry. If you only switch the HACS package source and
-keep that entry, export/import is not required. Recording files and media caches
+the Home Assistant config entry. Recording files and media caches
 remain on disk and are not included in the export. Starting with v1.7.2, the
 integration rediscovers complete cached MP4 and HLS recordings in the configured
 recording storage directory by matching camera serials and clip timestamps. This
@@ -70,6 +69,12 @@ Acknowledged registry and automation changes are rolled back if a later step fai
 If a request loses its reply, its outcome is uncertain; check the affected setting
 before retrying. Restoration is not an atomic Home Assistant transaction.
 An interrupted import can be retried; already-remapped automations are recognized.
+
+Known legacy SBS50 alarm-panel registry entries can be restored even when a
+smoke-only station no longer provides a live security panel. Restoration preserves
+their IDs and customizations; it does not add unsupported alarm controls. Saved
+physical identities are also respected when a station's cloud route has changed.
+Unknown or conflicting identities still stop the import; entities are not skipped.
 
 Disabled automations registered in Home Assistant are included. Related automations
 in packages or other non-editable YAML require manual review before export; unrelated
