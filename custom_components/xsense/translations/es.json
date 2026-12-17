@@ -1255,5 +1255,11 @@
         "retained": "Conservar grabaciones locales"
       }
     }
+  },
+  "issues": {
+    "unprovided_backup_entities": {
+      "title": "Revisar entidades importadas de X-Sense",
+      "description": "Estas entidades no estaban disponibles al importar. Se conservaron sus ajustes y referencias:\n\n{entities}\n\nRevise las automatizaciones, scripts y paneles relacionados. Si ya no las necesita, elimínelas manualmente en Ajustes > Dispositivos y servicios > Entidades. La eliminación no actualiza las referencias. No se elimina nada automáticamente."
+    }
   }
 }

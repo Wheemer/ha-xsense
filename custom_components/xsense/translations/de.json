@@ -1252,5 +1252,11 @@
         "retained": "Lokale Aufnahmen behalten"
       }
     }
+  },
+  "issues": {
+    "unprovided_backup_entities": {
+      "title": "Aus dem X-Sense-Backup übernommene Entitäten prüfen",
+      "description": "Diese Entitäten wurden beim Import nicht bereitgestellt. Ihre Registrierung, Anpassungen und Automationsreferenzen wurden erhalten:\n\n{entities}\n\nPrüfe die zugehörigen Automationen, Skripte und Dashboards. Wenn eine Entität nicht mehr benötigt wird, entferne sie selbst unter **Einstellungen > Geräte & Dienste > Entitäten**. Das Entfernen einer Entität aktualisiert ihre Automationsreferenzen nicht. Es wurden keine Entitäten oder X-Sense-Geräte automatisch gelöscht."
+    }
   }
 }

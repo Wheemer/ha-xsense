@@ -1256,5 +1256,10 @@
       "description": "Zapnite alebo vypnite skupinu osvetlenia. Ako cieľ vyberte vypínač napájania osvetlenia SBS50."
     }
   },
-  "issues": {}
+  "issues": {
+    "unprovided_backup_entities": {
+      "title": "Skontrolujte importované entity X-Sense",
+      "description": "Tieto entity neboli pri importe dostupné. Ich nastavenia a odkazy boli zachované:\n\n{entities}\n\nSkontrolujte súvisiace automatizácie, skripty a panely. Nepotrebné entity odstráňte sami v Nastavenia > Zariadenia a služby > Entity. Odstránenie neaktualizuje odkazy. Nič sa neodstraňuje automaticky."
+    }
+  }
 }

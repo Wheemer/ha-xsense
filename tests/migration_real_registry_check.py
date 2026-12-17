@@ -22,6 +22,7 @@ from homeassistant.helpers import category_registry as cr
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers import label_registry as lr
+from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.entity_values import EntityValues
 from homeassistant.loader import async_setup as async_setup_loader
 
@@ -75,6 +76,7 @@ async def main():
         dr.async_setup(hass)
         await dr.async_load(hass)
         await er.async_load(hass)
+        await ir.async_load(hass)
         await ar.async_load(hass)
         await lr.async_load(hass)
         await cr.async_load(hass)
@@ -95,8 +97,10 @@ async def main():
         entities.async_get_or_create("sensor", "xsense", "123_signal", config_entry=original, device_id=device.id)
         # Original upstream registered a panel on every SBS50, including stations
         # containing only smoke/CO detectors. The exporter includes that registry entry.
+        obsolete_panel = os.environ.get("XSENSE_TEST_OBSOLETE_PANEL") == "1"
+        alarm_unique_id = "retired-123_alarm" if obsolete_panel else "123_alarm"
         old_alarm = entities.async_get_or_create(
-            "alarm_control_panel", "xsense", "123_alarm", config_entry=original,
+            "alarm_control_panel", "xsense", alarm_unique_id, config_entry=original,
             device_id=device.id, suggested_object_id="basisstation_alarm",
         )
         old_alarm = entities.async_update_entity(
@@ -176,8 +180,9 @@ async def main():
         view = MigrationView(hass)
         body = {"action": "preview", "entry_id": replacement.entry_id, "source": exported}
         response = await view.post(Request(body))
-        assert response.status == 400
-        assert f"Entity not discovered yet: {location.entity_id}" in response.text
+        assert response.status == 200, response.text
+        assert location.entity_id in json.loads(response.text)["unprovided_entities"]
+        assert entities.async_get(location.entity_id) is None
         location_description = next(item for item in _ALL_SENSORS if item.key == "location")
         assert location_description.exists_fn(station)
         assert location_description.value_fn(station) is None
@@ -188,14 +193,24 @@ async def main():
         response = await view.post(Request(body))
         assert response.status == 200, response.text
         preview = json.loads(response.text)
-        assert preview["legacy_alarm_entities"] == [old_alarm.entity_id]
-        assert entities.async_get_entity_id("alarm_control_panel", "xsense", "123_alarm") is None
+        assert preview["legacy_alarm_entities"] == ([] if obsolete_panel else [old_alarm.entity_id])
+        assert preview["unprovided_entities"] == ([old_alarm.entity_id] if obsolete_panel else [])
+        assert entities.async_get_entity_id("alarm_control_panel", "xsense", alarm_unique_id) is None
         invalid = deepcopy(exported)
         invalid["entities"].append({**invalid["entities"][0], "id": "unknown", "unique_id": "unknown",
                                     "entity_id": "sensor.not_discovered"})
         response = await view.post(Request({**body, "action": "restore_plan", "source": invalid}))
         assert response.status == 400
-        assert entities.async_get_entity_id("alarm_control_panel", "xsense", "123_alarm") is None
+        assert entities.async_get_entity_id("alarm_control_panel", "xsense", alarm_unique_id) is None
+        if obsolete_panel:
+            response = await view.post(Request({**body, "action": "restore_plan"}))
+            assert response.status == 400 and "confirm" in response.text
+            assert entities.async_get_entity_id("alarm_control_panel", "xsense", alarm_unique_id) is None
+            for approval in (None, {}, [old_alarm.entity_id, old_alarm.entity_id], ["sensor.unknown"]):
+                response = await view.post(Request({**body, "action": "restore_plan", "preserve_unprovided": approval}))
+                assert response.status == 400
+                assert entities.async_get_entity_id("alarm_control_panel", "xsense", alarm_unique_id) is None
+            body["preserve_unprovided"] = [old_alarm.entity_id]
         response = await view.post(Request({**body, "action": "settings"}))
         assert response.status == 400
         response = await view.post(Request({**body, "action": "restore_plan"}))
@@ -225,7 +240,7 @@ async def main():
         assert devices.async_get(new_device.id).name_by_user == "Hall detector"
         assert devices.async_get(new_device.id).disabled_by == dr.DeviceEntryDisabler.USER
         restored_alarm = entities.async_get(old_alarm.entity_id)
-        assert restored_alarm.unique_id == "123_alarm"
+        assert restored_alarm.unique_id == alarm_unique_id
         assert restored_alarm.device_id == new_device.id
         assert restored_alarm.name == "Saved base alarm"
         assert restored_alarm.icon == "mdi:shield-home"
@@ -234,6 +249,12 @@ async def main():
         assert restored_alarm.labels == {label.label_id}
         assert restored_alarm.options["conversation"]["should_expose"] is False
         assert hass.states.get(old_alarm.entity_id) is None
+        from custom_components.xsense.repairs import UNPROVIDED_REPAIR_PREFIX
+        repair_id = f"{UNPROVIDED_REPAIR_PREFIX}{replacement.entry_id}"
+        repair = ir.async_get(hass).async_get_issue("xsense", repair_id)
+        assert repair is not None and repair.is_persistent and not repair.is_fixable
+        assert old_alarm.entity_id in repair.translation_placeholders["entities"]
+        assert {item["registry_id"] for item in json.loads(repair.data["entities"])} == {restored_alarm.id}
         restored_location = entities.async_get(location.entity_id)
         assert restored_location.unique_id == "123_location"
         assert restored_location.device_id == new_device.id
@@ -283,6 +304,7 @@ async def main():
         dr.async_setup(restarted)
         await dr.async_load(restarted)
         await er.async_load(restarted)
+        await ir.async_load(restarted)
         persisted_alarm = er.async_get(restarted).async_get(old_alarm.entity_id)
         assert persisted_alarm.id == restored_alarm.id
         assert persisted_alarm.name == "Saved base alarm"
@@ -328,6 +350,30 @@ async def main():
         assert json.loads(response.text) == {"id": "saved-disabled", **mapped}
         config = await async_hass_config_yaml(restarted)
         assert config["homeassistant"]["customize"]["sensor.my_hall_battery"]["custom_note"] == "keep me"
+        from custom_components.xsense.repairs import async_track_unprovided_entities
+        async_track_unprovided_entities(restarted, persisted_entry)
+        repair = ir.async_get(restarted).async_get_issue("xsense", repair_id)
+        assert repair is not None and old_alarm.entity_id in repair.translation_placeholders["entities"]
+        restarted_entities = er.async_get(restarted)
+        renamed = restarted_entities.async_update_entity(
+            persisted_alarm.entity_id, new_entity_id="alarm_control_panel.manually_renamed",
+        )
+        await restarted.async_block_till_done()
+        repair = ir.async_get(restarted).async_get_issue("xsense", repair_id)
+        assert renamed.entity_id in repair.translation_placeholders["entities"]
+        assert old_alarm.entity_id not in repair.translation_placeholders["entities"]
+        # Only the test's explicit user-removal simulation deletes a record.
+        restarted_entities.async_remove(renamed.entity_id)
+        unrelated = restarted_entities.async_get_or_create(
+            "alarm_control_panel", "xsense", "another-identity", config_entry=persisted_entry,
+            device_id=new_device.id, suggested_object_id="manually_renamed",
+        )
+        await restarted.async_block_till_done()
+        assert unrelated.id != renamed.id
+        assert restarted_entities.async_get(unrelated.entity_id) == unrelated
+        assert ir.async_get(restarted).async_get_issue("xsense", repair_id) is None
+        response = await automation_view.get(request, "saved-disabled")
+        assert json.loads(response.text) == {"id": "saved-disabled", **mapped}
         await restarted.async_stop(force=True)
         print("Real Core registries: IDs, names, aliases, entity options, YAML customizations, account settings and automation references restored")
 

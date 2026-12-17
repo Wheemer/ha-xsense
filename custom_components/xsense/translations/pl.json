@@ -1256,5 +1256,10 @@
       "description": "Włącz lub wyłącz grupę oświetlenia. Jako cel wybierz przełącznik zasilania oświetlenia SBS50."
     }
   },
-  "issues": {}
+  "issues": {
+    "unprovided_backup_entities": {
+      "title": "Sprawdź zaimportowane encje X-Sense",
+      "description": "Te encje nie były dostępne podczas importowania. Ich ustawienia i odwołania zostały zachowane:\n\n{entities}\n\nSprawdź powiązane automatyzacje, skrypty i pulpity. Niepotrzebne encje usuń samodzielnie w Ustawienia > Urządzenia i usługi > Encje. Usunięcie nie aktualizuje odwołań. Nic nie jest usuwane automatycznie."
+    }
+  }
 }

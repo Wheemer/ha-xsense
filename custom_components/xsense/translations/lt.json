@@ -1256,5 +1256,10 @@
       }
     }
   },
-  "issues": {}
+  "issues": {
+    "unprovided_backup_entities": {
+      "title": "Peržiūrėkite importuotus X-Sense objektus",
+      "description": "Importuojant šie objektai nebuvo pasiekiami. Jų nustatymai ir nuorodos išsaugoti:\n\n{entities}\n\nPatikrinkite susijusias automatizacijas, scenarijus ir skydelius. Nereikalingus objektus pašalinkite patys skiltyje Nustatymai > Įrenginiai ir paslaugos > Objektai. Pašalinimas neatnaujina nuorodų. Niekas nepašalinama automatiškai."
+    }
+  }
 }

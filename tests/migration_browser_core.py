@@ -2,6 +2,7 @@
 
 import asyncio
 import json
+import os
 import sys
 from pathlib import Path
 from types import MappingProxyType, SimpleNamespace
@@ -82,7 +83,8 @@ async def main(directory, phase):
             devices.async_update_device(child.id, name_by_user="My detector", area_id=area.id)
             battery = entities.async_update_entity(battery.entity_id, new_entity_id="sensor.custom_battery", name="Custom battery", icon="mdi:battery-heart", aliases=["Office battery"], area_id=area.id)
             entities.async_update_entity_options(battery.entity_id, "sensor", {"display_precision": 1})
-            alarm = entities.async_get_or_create("alarm_control_panel", "xsense", "BASE_alarm", config_entry=account, device_id=base.id, suggested_object_id="basisstation_alarm")
+            alarm_identity = "retired-BASE_alarm" if os.environ.get("XSENSE_TEST_OBSOLETE_PANEL") == "1" else "BASE_alarm"
+            alarm = entities.async_get_or_create("alarm_control_panel", "xsense", alarm_identity, config_entry=account, device_id=base.id, suggested_object_id="basisstation_alarm")
             entities.async_update_entity(alarm.entity_id, name="Custom alarm", icon="mdi:shield-home")
             hass.config_entries.async_update_entry(account, title="Custom account", options={"recording_media_sync_hours": 48, "backup_panel_enabled": True})
             Path(directory, "configuration.yaml").write_text("automation: !include automations.yaml\n")

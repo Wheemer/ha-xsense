@@ -1256,5 +1256,10 @@
       "description": "Määra valgustite rühma toiteolek. Vali sihtmärgiks SBS50 valgustuse toitelüliti."
     }
   },
-  "issues": {}
+  "issues": {
+    "unprovided_backup_entities": {
+      "title": "Vaadake üle imporditud X-Sense'i olemid",
+      "description": "Need olemid polnud importimisel saadaval. Nende seaded ja viited säilitati:\n\n{entities}\n\nKontrollige seotud automaatikaid, skripte ja töölaudu. Eemaldage mittevajalikud olemid ise jaotisest Seaded > Seadmed ja teenused > Olemid. Kustutamine ei uuenda viiteid. Midagi ei kustutata automaatselt."
+    }
+  }
 }

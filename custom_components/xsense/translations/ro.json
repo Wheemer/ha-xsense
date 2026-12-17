@@ -1256,5 +1256,10 @@
       "description": "Pornește sau oprește un grup de iluminat. Selectează ca țintă întrerupătorul de alimentare a iluminatului SBS50."
     }
   },
-  "issues": {}
+  "issues": {
+    "unprovided_backup_entities": {
+      "title": "Verificați entitățile X-Sense importate",
+      "description": "Aceste entități nu erau disponibile la import. Setările și referințele lor au fost păstrate:\n\n{entities}\n\nVerificați automatizările, scripturile și tablourile de bord asociate. Eliminați manual entitățile inutile din Setări > Dispozitive și servicii > Entități. Ștergerea nu actualizează referințele. Nimic nu este șters automat."
+    }
+  }
 }

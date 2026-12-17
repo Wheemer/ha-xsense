@@ -90,3 +90,7 @@ jobs:
       - name: Test same-browser migration across Core restarts
         if: matrix.mode == 'standard'
         run: python scripts/test-backup-migration-browser.py
+
+      - name: Test backup panel in all supported languages
+        if: matrix.mode == 'standard'
+        run: python scripts/test-backup-localization-browser.py

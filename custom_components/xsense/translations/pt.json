@@ -1256,5 +1256,10 @@
       "description": "Ligue ou desligue um grupo de iluminação. Selecione o interruptor de alimentação da iluminação do SBS50 como destino."
     }
   },
-  "issues": {}
+  "issues": {
+    "unprovided_backup_entities": {
+      "title": "Rever entidades X-Sense importadas",
+      "description": "Estas entidades não estavam disponíveis durante a importação. As suas definições e referências foram preservadas:\n\n{entities}\n\nVerifique as automações, os scripts e os painéis associados. Remova as entidades desnecessárias em Definições > Dispositivos e serviços > Entidades. A remoção não atualiza referências. Nada é removido automaticamente."
+    }
+  }
 }

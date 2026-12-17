@@ -1256,5 +1256,10 @@
       "description": "Đặt trạng thái nguồn nhóm đèn. Chọn công tắc nguồn đèn SBS50 làm đối tượng."
     }
   },
-  "issues": {}
+  "issues": {
+    "unprovided_backup_entities": {
+      "title": "Kiểm tra các thực thể X-Sense đã nhập",
+      "description": "Các thực thể này không khả dụng khi nhập. Cài đặt và tham chiếu của chúng đã được giữ lại:\n\n{entities}\n\nKiểm tra các tự động hóa, tập lệnh và bảng điều khiển liên quan. Nếu không cần nữa, hãy tự xóa trong Cài đặt > Thiết bị và dịch vụ > Thực thể. Việc xóa không cập nhật tham chiếu. Không có gì bị xóa tự động."
+    }
+  }
 }

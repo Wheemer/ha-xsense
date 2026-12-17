@@ -19,6 +19,12 @@ The direct link in the configuration form works even when the sidebar entry is h
 This setting does not reload X-Sense or change the Recordings panel, camera playback,
 recording storage, or device transport.
 
+The backup page follows your Home Assistant user's selected frontend language.
+Changing that language updates labels, confirmations and integration error messages
+without clearing the selected file or account. Entity IDs, filenames and account
+labels are not translated. Unrecognized upstream error details remain intact for
+troubleshooting rather than being replaced with a generic error.
+
 ### If Backup is missing from Configure
 
 Backup is included in v1.7.2 and newer. Open Configure for the X-Sense **account**,
@@ -63,7 +69,7 @@ Close other configuration editors while importing.
 The importer matches stable registry identities, restores entity IDs and settings,
 and rewrites exact internal device/entity registry references in saved automations.
 It does not blindly replace text inside templates. Ambiguous identities, occupied
-entity IDs, missing entities, changed automations, embedded IDs, or incompatible
+entity IDs, missing physical devices, changed automations, embedded IDs, or incompatible
 system-managed visibility stop the import for review rather than overwriting them.
 Acknowledged registry and automation changes are rolled back if a later step fails.
 If a request loses its reply, its outcome is uncertain; check the affected setting
@@ -74,7 +80,25 @@ Known legacy SBS50 alarm-panel registry entries can be restored even when a
 smoke-only station no longer provides a live security panel. Restoration preserves
 their IDs and customizations; it does not add unsupported alarm controls. Saved
 physical identities are also respected when a station's cloud route has changed.
-Unknown or conflicting identities still stop the import; entities are not skipped.
+Unmatched physical devices or conflicting identities still stop the import;
+entities are not skipped.
+
+If an exported entity is no longer provided but its physical device matches,
+**Check import** lists it separately. **Restore backup** asks for explicit
+confirmation to preserve its registry record, customizations and automation
+references. These records remain not provided; this does not recreate sensor
+readings or unsupported controls. Cancelling makes no changes. You do not need
+to delete the entity or edit the backup to restore the rest of your configuration.
+Missing or ambiguous device identities still block restoration, and a changed
+list of unprovided entities requires another **Check import** before continuing.
+
+After preserving unavailable registry records, X-Sense raises a notice under
+**Settings > System > Repairs** listing them for review. Check the automations,
+scripts and dashboards that refer to each entity. If an entry is no longer
+needed, remove it yourself under **Settings > Devices & services > Entities**.
+The integration does not delete these entries or alter references automatically.
+Removing an entity does not update its automation references. The notice follows
+manual renames, survives restarts, and clears when its listed records are removed.
 
 Disabled automations registered in Home Assistant are included. Related automations
 in packages or other non-editable YAML require manual review before export; unrelated

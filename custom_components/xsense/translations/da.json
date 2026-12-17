@@ -1256,5 +1256,10 @@
       "description": "Indstil lysgruppens strømtilstand. Vælg SBS50-lysets strømkontakt som mål."
     }
   },
-  "issues": {}
+  "issues": {
+    "unprovided_backup_entities": {
+      "title": "Gennemgå importerede X-Sense-entiteter",
+      "description": "Disse entiteter var ikke tilgængelige ved importen. Deres indstillinger og referencer blev bevaret:\n\n{entities}\n\nGennemgå tilknyttede automatiseringer, scripts og dashboards. Fjern selv unødvendige entiteter under Indstillinger > Enheder og tjenester > Entiteter. Sletning opdaterer ikke referencer. Intet slettes automatisk."
+    }
+  }
 }

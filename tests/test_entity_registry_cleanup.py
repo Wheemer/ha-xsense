@@ -2,6 +2,7 @@ from types import SimpleNamespace
 
 import pytest
 
+
 from custom_components.xsense import (
     LEGACY_OBSOLETE_BINARY_SENSOR_KEYS,
     OBSOLETE_ACTION_KEYS_BY_DEVICE_TYPE,
@@ -25,6 +26,27 @@ from custom_components.xsense import (
     _unsupported_led_light_switch_unique_ids,
     _visible_identifier_connections_removed,
 )
+
+
+def test_automatic_cleanup_keeps_imported_records_awaiting_manual_review(monkeypatch):
+    from custom_components import xsense
+
+    protected = SimpleNamespace(id="preserved", domain="sensor", platform="xsense",
+                                unique_id="saved-serial-number", entity_id="sensor.saved_serial")
+    ordinary = SimpleNamespace(id="ordinary", domain="sensor", platform="xsense",
+                               unique_id="other-serial-number", entity_id="sensor.other_serial")
+    removed = []
+    registry = SimpleNamespace(
+        entities={item.entity_id: item for item in (protected, ordinary)},
+        async_remove=removed.append, async_get_entity_id=lambda *_args: None,
+    )
+    monkeypatch.setattr(xsense.er, "async_get", lambda _hass: registry)
+    monkeypatch.setattr(xsense.er, "async_entries_for_config_entry", lambda *_args: [protected, ordinary])
+    xsense._remove_obsolete_sensor_entities(
+        SimpleNamespace(), {"stations": {}, "devices": {}}, SimpleNamespace(entry_id="entry"),
+        protected_registry_ids={protected.id},
+    )
+    assert removed == [ordinary.entity_id]
 
 
 def test_obsolete_sensor_unique_ids_match_old_sensor_format():

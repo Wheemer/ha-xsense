@@ -1256,5 +1256,10 @@
       "description": "Schakel een lichtgroep in of uit. Selecteer de lichtschakelaar van de SBS50 als doel."
     }
   },
-  "issues": {}
+  "issues": {
+    "unprovided_backup_entities": {
+      "title": "Geïmporteerde X-Sense-entiteiten controleren",
+      "description": "Deze entiteiten waren bij het importeren niet beschikbaar. Hun instellingen en verwijzingen zijn behouden:\n\n{entities}\n\nControleer bijbehorende automatiseringen, scripts en dashboards. Verwijder onnodige entiteiten zelf via Instellingen > Apparaten en diensten > Entiteiten. Verwijderen werkt verwijzingen niet bij. Er wordt niets automatisch verwijderd."
+    }
+  }
 }

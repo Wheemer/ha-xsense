@@ -1256,5 +1256,10 @@
       }
     }
   },
-  "issues": {}
+  "issues": {
+    "unprovided_backup_entities": {
+      "title": "Controlla le entità X-Sense importate",
+      "description": "Queste entità non erano disponibili durante l’importazione. Le impostazioni e i riferimenti sono stati conservati:\n\n{entities}\n\nControlla automazioni, script e dashboard collegati. Rimuovi manualmente le entità non necessarie da Impostazioni > Dispositivi e servizi > Entità. L’eliminazione non aggiorna i riferimenti. Nulla viene eliminato automaticamente."
+    }
+  }
 }

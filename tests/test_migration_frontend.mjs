@@ -1,10 +1,139 @@
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
+import {readFile, readdir} from 'node:fs/promises';
 import test from 'node:test';
 
 globalThis.HTMLElement = class {};
+let Panel;
+globalThis.customElements = {get: () => undefined, define: (_name, element) => {Panel = element;}};
 const source = await readFile(new URL('../custom_components/xsense/frontend/migration-panel.js', import.meta.url), 'utf8');
-const {applyPlan, references, exportData, errorText, readRequest, panelElementName} = await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`);
+const {applyPlan, references, exportData, errorText, readRequest, panelElementName, restoreConfirmation} = await import(new URL('../custom_components/xsense/frontend/migration-panel.js', import.meta.url));
+const {BACKUP_TRANSLATIONS} = await import(new URL('../custom_components/xsense/frontend/migration-localize.js', import.meta.url));
+const {backupLanguage, backupText, backupMessage} = await import(new URL('../custom_components/xsense/frontend/migration-language.js', import.meta.url));
+
+test('all backend locales have complete backup catalogs with unchanged placeholders', async () => {
+  const files = await readdir(new URL('../custom_components/xsense/translations/', import.meta.url));
+  const locales = files.filter(name => name.endsWith('.json')).map(name => name.slice(0, -5));
+  const keys = Object.keys(BACKUP_TRANSLATIONS.en).sort();
+  const placeholders = text => [...text.matchAll(/\{\w+\}/g)].map(match => match[0]).sort();
+  assert.equal(locales.length, 41);
+  assert.equal(Object.keys(BACKUP_TRANSLATIONS).length, 38);
+  for (const locale of locales) {
+    const catalog = BACKUP_TRANSLATIONS[backupLanguage({language:locale})];
+    assert.deepEqual(Object.keys(catalog).sort(), keys, locale);
+    for (const key of keys) {
+      assert.ok(catalog[key].trim(), `${locale}: ${key}`);
+      assert.deepEqual(placeholders(catalog[key]), placeholders(key), `${locale}: ${key}`);
+      assert.doesNotMatch(catalog[key], /ZXQ|\{9\d{3}\}/);
+      if (locale !== 'en' && key.length > 40) assert.notEqual(catalog[key], key, `${locale}: untranslated prose`);
+    }
+  }
+});
+
+test('backup uses the HA user language, with locale fallback and regional aliases', () => {
+  for (const [raw, expected] of [['de-DE','de'], ['pt_BR','pt-BR'], ['nb-NO','no'],
+    ['zh-Hans','zh-CN'], ['zh-Hant-HK','zh-TW'], ['zh-HK','zh-TW'], ['xx-ZZ','en']]) {
+    assert.equal(backupLanguage({language:raw, locale:{language:'fr'}}), expected);
+  }
+  assert.equal(backupLanguage({locale:{language:'nl'}}), 'nl');
+  assert.equal(backupText({language:'de',locale:{language:'en'}}, 'Restore backup'), BACKUP_TRANSLATIONS.de['Restore backup']);
+});
+
+test('localized confirmations and errors preserve entity IDs and technical details', async () => {
+  for (const locale of Object.keys(BACKUP_TRANSLATIONS)) {
+    const hass = {language:locale};
+    const id = 'alarm_control_panel.private_name';
+    const text = restoreConfirmation({unprovided_entities:[id]}, hass);
+    assert.ok(text.includes(id));
+    assert.ok(text.includes(backupText(hass, 'Not currently provided:')));
+    const missing = errorText({body:{message:`Entity not discovered yet: ${id}`}}, hass);
+    assert.equal(missing, backupText(hass, 'Entity not discovered yet: {value0}', {value0:id}));
+    assert.equal(errorText(new Error('Unknown upstream detail 123'), hass), 'Unknown upstream detail 123');
+    let failure;
+    try { await readRequest(() => {throw {body:{message:'This backup belongs to a different X-Sense account'}};}, 'Checking backup'); }
+    catch(error) { failure = error; }
+    assert.equal(errorText(failure, hass), `${backupText(hass, 'Checking backup')}: ${backupText(hass, 'This backup belongs to a different X-Sense account')}`);
+  }
+});
+
+test('every variable error template is localized without changing its identifiers', () => {
+  for (const source of Object.keys(BACKUP_TRANSLATIONS.en).filter(text => /\{\w+\}/.test(text))) {
+    const params = Object.fromEntries([...source.matchAll(/\{(\w+)\}/g)].map(match => [match[1], 'sample_id']));
+    const message = source.replace(/\{(\w+)\}/g, (_match, name) => params[name]);
+    for (const locale of Object.keys(BACKUP_TRANSLATIONS)) {
+      assert.equal(backupMessage({language:locale}, message), backupText({language:locale}, source, params), `${locale}: ${source}`);
+    }
+  }
+});
+
+test('rollback errors follow language changes and retain the underlying failure', async () => {
+  const f = fixture();
+  let failure;
+  try { await applyPlan(f.hass, f.plan, async () => {throw new Error('This backup belongs to a different X-Sense account');}); }
+  catch(error) { failure = error; }
+  for (const language of Object.keys(BACKUP_TRANSLATIONS)) {
+    const text = errorText(failure, {language});
+    assert.ok(text.includes(backupText({language}, 'This backup belongs to a different X-Sense account')));
+    assert.ok(text.includes(backupText({language}, 'Acknowledged registry and automation changes rolled back.')));
+    assert.ok(text.includes(backupText({language}, 'The failed request may have reached Home Assistant. Check its state before retrying.')));
+  }
+});
+
+test('identifiers that look like UI labels are never translated', () => {
+  const hass = {language:'de'};
+  for (const id of ['Export', 'Restore backup', 'export entity identity']) {
+    assert.equal(backupMessage(hass, `Automation ${id} changed since export. Import stopped.`),
+      backupText(hass, 'Automation {id} changed since export. Import stopped.', {id}));
+  }
+  assert.equal(backupMessage(hass, 'Missing or ambiguous export entity identity'),
+    backupText(hass, 'Missing or ambiguous {value0}', {value0:backupText(hass, 'export entity identity')}));
+});
+
+test('unprovided entities are named explicitly and never presented as live controls', () => {
+  const text = restoreConfirmation({unprovided_entities:['alarm_control_panel.retired', 'sensor.old']});
+  assert.match(text, /alarm_control_panel\.retired\nsensor\.old/);
+  assert.match(text, /remain unavailable/);
+  assert.match(text, /does not restore sensor readings or alarm controls/);
+});
+
+test('preview-only unprovided records cannot be applied directly', async () => {
+  const f = fixture();
+  f.plan.unprovided_entities = ['sensor.old'];
+  await assert.rejects(applyPlan(f.hass, f.plan, async () => {}), /Confirm and prepare/);
+  assert.deepEqual(f.writes, []);
+});
+
+test('cancelling preservation makes no registry or settings changes', async () => {
+  const fresh = {unprovided_entities:['sensor.old'], operations:[], automations:[]};
+  const calls = [];
+  globalThis.confirm = text => {assert.match(text, /sensor\.old/); return false;};
+  const panel = {entry:'account', source:{}, plan:fresh, status:()=>{},
+    _hass:{callApi:async (_method, _path, body) => {calls.push(body.action); return fresh;}}};
+  await Panel.prototype.apply.call(panel);
+  assert.deepEqual(calls, ['preview']);
+});
+
+test('changed pending entities require a new preview rather than implicit consent', async () => {
+  globalThis.confirm = () => assert.fail('changed preview must not ask to restore');
+  const panel = {entry:'account', source:{}, plan:{unprovided_entities:['sensor.old']},
+    _hass:{callApi:async () => ({unprovided_entities:['sensor.new']})}};
+  await assert.rejects(Panel.prototype.apply.call(panel), /Check import again/);
+  assert.equal(panel.plan, null);
+});
+
+test('confirmed unavailable identities reach restore preparation explicitly', async () => {
+  const fresh = {unprovided_entities:['sensor.old'], operations:[], automations:[]};
+  const calls = [];
+  globalThis.confirm = () => true;
+  const panel = {entry:'account', source:{}, plan:fresh, status:()=>{},
+    _hass:{callApi:async (_method, _path, body) => {
+      calls.push(body);
+      return body.action === 'preview' ? fresh : {operations:[], automations:[]};
+    }}};
+  await Panel.prototype.apply.call(panel);
+  assert.deepEqual(calls.map(body => body.action), ['preview', 'restore_plan', 'settings']);
+  assert.deepEqual(calls[1].preserve_unprovided, ['sensor.old']);
+  assert.equal(panel.plan, null);
+});
 
 test('destination panel identity cannot reuse the legacy exporter or another release', () => {
   assert.equal(panelElementName('https://ha.test/migration-panel.js?v=1.7.3-1'), 'xsense-backup-panel-1-7-3-1');

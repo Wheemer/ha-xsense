@@ -34,8 +34,8 @@ def main():
                     if not path:
                         request.fulfill(body="<html><body style='margin:0;--primary-text-color:#212121;--secondary-text-color:#606060;--primary-background-color:#fafafa;--divider-color:#ddd;--primary-color:#03a9f4;--error-color:#db4437'></body></html>", content_type="text/html")
                     else:
-                        target = (root / "custom_components/xsense/frontend/migration-panel.js"
-                                  if path == "xsense_migration_static/migration-panel.js"
+                        target = (root / "custom_components/xsense/frontend" / path.removeprefix("xsense_migration_static/")
+                                  if path.startswith("xsense_migration_static/")
                                   else frontend / path)
                         if target.is_file():
                             request.fulfill(path=str(target))

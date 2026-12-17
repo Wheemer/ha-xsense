@@ -1256,5 +1256,10 @@
       "description": "Nastavit zapnutí skupiny světel. Jako cíl vyberte vypínač osvětlení SBS50."
     }
   },
-  "issues": {}
+  "issues": {
+    "unprovided_backup_entities": {
+      "title": "Zkontrolujte importované entity X-Sense",
+      "description": "Tyto entity nebyly při importu dostupné. Jejich nastavení a odkazy byly zachovány:\n\n{entities}\n\nZkontrolujte související automatizace, skripty a přehledy. Nepotřebné entity odstraňte sami v Nastavení > Zařízení a služby > Entity. Odstranění neaktualizuje odkazy. Nic se neodstraňuje automaticky."
+    }
+  }
 }

@@ -1256,5 +1256,10 @@
       "description": "设置灯光组电源状态。目标应为 SBS50 灯光电源开关。"
     }
   },
-  "issues": {}
+  "issues": {
+    "unprovided_backup_entities": {
+      "title": "检查导入的 X-Sense 实体",
+      "description": "导入时这些实体不可用，其设置和引用已保留：\n\n{entities}\n\n请检查相关的自动化、脚本和仪表盘。如果不再需要，请在“设置 > 设备与服务 > 实体”中手动删除。删除实体不会更新引用。系统不会自动删除任何实体。"
+    }
+  }
 }

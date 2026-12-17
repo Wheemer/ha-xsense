@@ -1256,5 +1256,10 @@
       "description": "Işık grubu gücünü ayarlayın. Hedef olarak SBS50 ışık güç anahtarını seçin."
     }
   },
-  "issues": {}
+  "issues": {
+    "unprovided_backup_entities": {
+      "title": "İçe aktarılan X-Sense varlıklarını inceleyin",
+      "description": "Bu varlıklar içe aktarma sırasında kullanılamıyordu. Ayarları ve başvuruları korundu:\n\n{entities}\n\nİlgili otomasyonları, betikleri ve panoları inceleyin. Gereksiz varlıkları Ayarlar > Cihazlar ve hizmetler > Varlıklar bölümünden kendiniz kaldırın. Silme işlemi başvuruları güncellemez. Hiçbir şey otomatik olarak silinmez."
+    }
+  }
 }
