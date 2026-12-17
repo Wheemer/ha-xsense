@@ -72,6 +72,7 @@ DIAGNOSTIC_DATA_KEYS = {
     "devType",
     "firmwareStatus",
     "firmwareVersion",
+    "humidity",
     "ip",
     "ipAddress",
     "isLifeEnd",
