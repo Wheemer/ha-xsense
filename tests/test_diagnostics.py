@@ -1,6 +1,8 @@
 from datetime import UTC, datetime, timedelta
 from types import SimpleNamespace
 
+import pytest
+
 from custom_components.xsense.const import DOMAIN
 from custom_components.xsense.diagnostics import (
     api_client_diagnostics,
@@ -68,6 +70,55 @@ def test_entity_diagnostics_keeps_only_functional_state_data():
         "longTermValue": "82.5",
         "radonPeak": "148.5",
     }
+
+
+@pytest.mark.parametrize("values", [
+    {"temperature": 24.0, "humidity": 47.0},
+    {"temperature": 0.0, "humidity": 0.0},
+    {"temperature": 24.0},
+    {"humidity": None},
+])
+def test_environment_diagnostics_preserve_reported_channels_without_inventing_values(values):
+    data = {**values, "deviceSN": "private-device", "password": "private-password"}
+    entity = SimpleNamespace(type="XC0M-iR", data=data)
+    assert entity_diagnostics(entity)["data"] == values
+    assert entity.data == data
+
+
+async def test_xc0mir_history_sensor_values_survive_config_entry_diagnostics_export():
+    from unittest.mock import AsyncMock
+
+    from custom_components.xsense.python_xsense.async_xsense import AsyncXSense
+    from custom_components.xsense.python_xsense.station import Station
+    from custom_components.xsense.sensor import XSenseSensorEntity, _ALL_SENSORS
+
+    station = Station(SimpleNamespace(house_id="private-house"), category="XC0M-iR",
+                      stationId="private-id", stationSn="private-serial")
+    client = object.__new__(AsyncXSense)
+    client.api_call = AsyncMock(return_value={
+        "dataList": {"20261216": ["120000,24.0,47.0"]}, "lastTime": "20261216120000"
+    })
+    await client.get_state(station)
+    expected = {}
+    for key in ("temperature", "humidity"):
+        entity = object.__new__(XSenseSensorEntity)
+        entity.entity_description = next(item for item in _ALL_SENSORS if item.key == key)
+        entity._current_entity = lambda: station
+        expected[key] = entity.native_value
+    assert expected == {"temperature": 24.0, "humidity": 47.0}
+    coordinator = SimpleNamespace(
+        data={"stations": {"private-id": station}, "devices": {}},
+        last_update_success=True, last_exception=None, _initialized=True,
+        _camera_initialized=False, _last_camera_update_attempt=None,
+        _camera_station_cache={}, mqtt_servers={}, xsense=None,
+    )
+    entry = SimpleNamespace(entry_id="entry", as_dict=lambda: {
+        "data": {"email": "private@example.test", "password": "secret"}, "options": {}
+    })
+    hass = SimpleNamespace(data={DOMAIN: {"entry": coordinator}})
+    exported = await async_get_config_entry_diagnostics(hass, entry)
+    assert exported["data"]["stations"][0]["data"] == expected
+    assert exported["entry"]["data"] == {"email": "**REDACTED**", "password": "**REDACTED**"}
 
 
 def test_entity_diagnostics_retains_metadata_removed_from_entities():
