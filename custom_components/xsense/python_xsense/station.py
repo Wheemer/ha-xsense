@@ -75,6 +75,14 @@ class Station(Entity):
                 device_data["roomName"] = self.house.room_name(device_data.get("roomId"))
             if "isActivate" in device_data:
                 device_data["activate"] = device_data["isActivate"]
+            if self.type == "SBS50":
+                # APK C2048p initializes inventory children online, then merges
+                # their cached shadow state. Inventory flags are not live state.
+                previous = self.get_device_by_sn(str(device_sn))
+                device_data.pop("onLine", None)
+                device_data["online"] = (
+                    int(previous.online) if previous is not None and previous.online is not None else 1
+                )
             source_devices.append(device_data)
             d = Device(self, **device_data)
             d.set_data(device_data)

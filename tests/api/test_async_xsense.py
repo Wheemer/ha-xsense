@@ -1155,7 +1155,7 @@ def test_station_set_devices_matches_apk_child_device_normalization():
     )
 
     device_obj = station_obj.devices["device-id"]
-    assert device_obj.online is None
+    assert device_obj.online is True
     assert device_obj.station is station_obj
     assert device_obj.data["activate"] is True
     assert device_obj.data["isActivate"] is True
