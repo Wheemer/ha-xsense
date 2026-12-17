@@ -25,6 +25,7 @@ from migration_real_registry_check import Connection, Request, entry
 from custom_components.xsense import _remove_obsolete_sensor_entities
 from custom_components.xsense.migration_http import MigrationView, export_snapshot
 from custom_components.xsense.python_xsense.station import Station
+from custom_components.xsense.python_xsense.async_xsense import AsyncXSense
 from custom_components.xsense.repairs import UNPROVIDED_REPAIR_PREFIX, async_track_unprovided_entities
 from custom_components.xsense.switch import SWITCHES, XSenseSwitchEntity
 from custom_components.xsense.sensor import SENSORS, XSenseSensorEntity
@@ -110,7 +111,19 @@ async def main():
         registry = er.async_get(hass)
         async_track_unprovided_entities(hass, replacement)
         assert ir.async_get(hass).async_get_issue("xsense", issue_id) is not None
-        station.set_data({"ledLight": "1"})
+        station.set_data({"alarmStatus": True})
+        api = AsyncXSense()
+        reported_info = {"ledLight": "1"}
+        async def get_thing(target, page):
+            assert target is station
+            assert target.shadow_name == "XS0E-iRserial"
+            assert page == "2nd_info_serial"
+            api._lastres = SimpleNamespace(status=200)
+            return {"state": {"reported": reported_info}}
+        api.get_thing = get_thing
+        await api.get_station_state(station)
+        assert station.data["alarmStatus"] is True
+        assert station.online is True
         coordinator = DataUpdateCoordinator(hass, logging.getLogger(__name__), name="Test", config_entry=replacement)
         coordinator.data = data
         coordinator.last_update_success = True
@@ -139,7 +152,12 @@ async def main():
         restored_automation = load_yaml(str(Path(directory, "automations.yaml")))[0]
         assert restored_automation["triggers"] == [{"entity_id": current.id}]
         assert restored_automation["actions"] == automation["actions"]
-        station.set_data({"onLine": 0, "ssid": "synthetic-network"})
+        station.set_data({"onLine": 0})
+        reported_info = {"ssid": "synthetic-network"}
+        await api.get_station_state(station)
+        assert station.online is False
+        assert station.data["alarmStatus"] is True
+        assert station.data["ledLight"] == "1"
         coordinator.last_update_success = False
         sensor_platform = EntityPlatform(hass=hass, logger=logging.getLogger(__name__), domain="sensor",
                                          platform_name="xsense", platform=None, scan_interval=timedelta(seconds=30),

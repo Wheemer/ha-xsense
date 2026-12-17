@@ -2064,6 +2064,39 @@ async def test_get_station_state_uses_legacy_info_for_wifi_smoke_like_apk():
 
 
 @pytest.mark.asyncio
+async def test_xs0eir_second_info_restores_diagnostics_without_clearing_alarm():
+    client = async_xsense.AsyncXSense()
+    device = station.Station(
+        None, stationId="station-id", stationSn="station-sn", category="XS0E-iR"
+    )
+    device.set_data({"alarmStatus": True, "online": 1, "wifiRSSI": -56})
+    calls = []
+    info = {"ssid": "test-network", "ip": "192.0.2.10", "ledLight": "1", "time": "20261217190000"}
+
+    async def get_thing(target, page):
+        calls.append((target.shadow_name, page))
+        client._lastres = FakeResponse(200)
+        return {"state": {"reported": info if page == "2nd_info_station-sn" else {}}}
+
+    client.get_thing = get_thing
+    await client.get_station_state(device)
+
+    assert calls == [("XS0E-iRstation-sn", "2nd_info_station-sn")]
+    for key, value in info.items():
+        assert device.data[key] == value
+    assert device.data["alarmStatus"] is True
+    assert device.online is True
+
+    # Partial follow-up info must not erase fields already reported.
+    info.clear()
+    await client.get_station_state(device)
+    assert device.data["ssid"] == "test-network"
+    assert device.data["ip"] == "192.0.2.10"
+    assert device.data["ledLight"] == "1"
+
+
+
+@pytest.mark.asyncio
 async def test_get_station_state_uses_second_info_for_new_wifi_devices_like_apk():
     client = async_xsense.AsyncXSense()
     station = FakeStation("STH0C")

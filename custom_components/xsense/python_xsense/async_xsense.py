@@ -170,8 +170,9 @@ STH0C_SERVER_SETTING_KEYS = frozenset({
 
 # The APK uses 2nd_info directly for the newer standalone Wi-Fi CO,
 # combined, temperature/humidity, water, and radon families. Wi-Fi smoke
-# families still use the legacy info shadow in their settings screens.
+# families still use the legacy info shadow, except XS0E-iR (APK p034c6.i).
 _SECOND_INFO_DEVICE_TYPES = {
+    "XS0E-iR",
     "CB0T-4B",
     "W/R-SCA(VL)-0G",
     "SC06-WX",
