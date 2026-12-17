@@ -419,8 +419,26 @@ def test_sync_login_uses_bounded_cognito_network_config(monkeypatch):
     assert config.connect_timeout == 15
     assert config.read_timeout == 15
     assert config.retries == {"total_max_attempts": 4, "mode": "standard"}
+    assert config.signature_version is base.UNSIGNED
     assert client.access_token == "access"
     assert client.user_id_code == "user-id-code"
+
+
+@pytest.mark.parametrize("service", ["cognito-idp", "cognito-identity"])
+def test_public_cognito_client_does_not_discover_host_iam_credentials(monkeypatch, service):
+    import boto3.session
+    import botocore.session
+
+    def forbidden_credentials(session):
+        pytest.fail("Public Cognito client tried the host IAM/metadata credential chain")
+
+    monkeypatch.setattr(botocore.session.Session, "get_credentials", forbidden_credentials)
+    session = boto3.session.Session()
+    client = session.client(service, region_name="us-east-1", config=base._COGNITO_CLIENT_CONFIG)
+    try:
+        assert client._request_signer._credentials is None
+    finally:
+        client.close()
 
 
 def test_restore_session_sets_user_id_code_from_token():
@@ -6266,6 +6284,7 @@ def test_identity_credentials_use_apk_cognito_identity_exchange(monkeypatch):
         def client(self, service_name, **kwargs):
             assert service_name == "cognito-identity"
             assert kwargs["region_name"] == "us-east-1"
+            assert kwargs["config"].signature_version is base.UNSIGNED
             return FakeIdentityClient()
 
     monkeypatch.setattr(base.boto3, "Session", lambda: FakeIdentitySession())
@@ -6284,6 +6303,89 @@ def test_identity_credentials_use_apk_cognito_identity_exchange(monkeypatch):
         }
     ]
     assert client.aws_access_key == "identity-key"
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("identity_enabled", [False, True])
+async def test_unsigned_cognito_login_preserves_cloud_and_camera_authentication(monkeypatch, identity_enabled):
+    """Anonymous IAM transport must not remove account, IoT or camera authentication."""
+    credentials = {"AccessKeyId": "identity-key", "SecretKey": "identity-secret",
+                   "SessionToken": "identity-session", "Expiration": datetime(2099, 1, 1, tzinfo=UTC)}
+    services = []
+
+    class CognitoSession:
+        def client(self, service, **kwargs):
+            assert kwargs["config"].signature_version is base.UNSIGNED
+            services.append(service)
+            if service == "cognito-idp":
+                return FakeCognitoClient()
+            assert service == "cognito-identity"
+            def exchange(**params):
+                assert params == {"IdentityId": "us-east-1:example", "Logins": {"provider": _test_jwt({"user_id_code": "user-id-code"})}}
+                return {"Credentials": credentials}
+            return SimpleNamespace(get_credentials_for_identity=exchange)
+
+    class Transport:
+        closed = False
+
+        def __init__(self):
+            self.seen = []
+
+        def post(self, url, *, json, headers):
+            code = json.get("bizCode")
+            self.seen.append(code or "camera-ticket")
+            if code == "101001":
+                assert headers is None
+                result = {"clientId": "client-id", "clientSecret": base64.b64encode(b"1400client-secretx").decode(),
+                          "cgtRegion": "us-east-1", "userPoolId": "pool"}
+            elif code == "501001":
+                assert headers == {"Authorization": "access"}
+                return CapturePostResponse({"reCode": 200, "reData": {}, "cfgVersion": {"identityEnable": "1" if identity_enabled else "0"}})
+            elif code == "101003":
+                assert headers == {"Authorization": "access"}
+                result = {"accessKeyId": "legacy-key", "secretAccessKey": "legacy-secret",
+                          "sessionToken": "legacy-session", "expiration": "2099-01-01 00:00:00+0000"}
+            elif code == "101010":
+                assert headers == {"Authorization": "access"}
+                assert json["idToken"] == _test_jwt({"user_id_code": "user-id-code"})
+                result = {"identityId": "us-east-1:example", "identityPoolId": "identity-pool", "idProviderName": "provider"}
+            elif code == "C10101":
+                assert headers == {"Authorization": "access"}
+                assert json["userName"] == "user@example.com"
+                assert json["nodeType"] == "US" and json["language"] == "en"
+                assert json["mac"] == hashlib.md5(b"user@example.comUSenclient-secret").hexdigest()
+                result = {"token": "camera-token", "nodeType": "US", "countryNo": "US", "language": "en"}
+            else:
+                assert url.endswith("/device/getWebrtcTicket")
+                assert headers["Authorization"] == "camera-token"
+                assert json["serialNumber"] == "camera-serial"
+                assert json["countryNo"] == "US" and json["language"] == "en"
+                return CapturePostResponse({"result": 0, "data": {"ticket": "camera-ticket"}})
+            return CapturePostResponse({"reCode": 200, "reData": result})
+
+        def get(self, url, *, headers):
+            self.seen.append("signed-shadow")
+            prefix = "identity" if identity_enabled else "legacy"
+            assert headers["Authorization"].startswith(f"AWS4-HMAC-SHA256 Credential={prefix}-key/")
+            assert headers["X-Amz-Security-Token"] == f"{prefix}-session"
+            assert "Signature=" in headers["Authorization"]
+            return FakeGetResponse(200, {}, {"state": {"reported": {"online": True}}})
+
+    monkeypatch.setattr(base.boto3, "Session", CognitoSession)
+    monkeypatch.setattr(base, "AWSSRP", FakeAWSSRP)
+    transport = Transport()
+    client = async_xsense.AsyncXSense(transport, language="en")
+    await client.init()
+    await client.login("user@example.com", "password")
+    home = house.House(client.signer, "house", "Home", "US", "us-east-1", "mqtt.example")
+    client.houses = {home.house_id: home}
+    await client.get_house(home, "mainpage")
+    mqtt_signer = await client.get_mqtt_signer()
+    mqtt_url = mqtt_signer.presign_url("https://mqtt.example/mqtt", "us-east-1")
+    assert "X-Amz-Signature=" in mqtt_url and "X-Amz-Security-Token=" in mqtt_url
+    assert await client.addx_call("/device/getWebrtcTicket", serialNumber="camera-serial") == {"ticket": "camera-ticket"}
+    assert transport.seen[-3:] == ["signed-shadow", "C10101", "camera-ticket"]
+    assert services == (["cognito-idp", "cognito-identity"] if identity_enabled else ["cognito-idp"])
 
 
 def test_refreshing_id_token_discards_identity_bundle():
