@@ -98,7 +98,10 @@ scripts and dashboards that refer to each entity. If an entry is no longer
 needed, remove it yourself under **Settings > Devices & services > Entities**.
 The integration does not delete these entries or alter references automatically.
 Removing an entity does not update its automation references. The notice follows
-manual renames, survives restarts, and clears when its listed records are removed.
+manual renames, survives restarts, and removes each entry when its real entity
+is provided again or its registry record is manually removed. Cached restored
+states alone do not count as recovery. Recovery does not delete the saved
+registry record or change its customizations and automation references.
 
 Disabled automations registered in Home Assistant are included. Related automations
 in packages or other non-editable YAML require manual review before export; unrelated

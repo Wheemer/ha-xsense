@@ -18,6 +18,23 @@ from .const import DOMAIN, LOGGER
 UNPROVIDED_REPAIR_PREFIX = "unprovided_backup_entities_"
 
 
+def async_backup_entity_provided(hass, entity_id):
+    """Retire a preserved-record warning only when its real entity is added."""
+    from homeassistant.helpers import entity_registry as er, issue_registry as ir
+
+    item = er.async_get(hass).async_get(entity_id)
+    if item is None or item.platform != DOMAIN or item.config_entry_id is None:
+        return
+    issue_id = f"{UNPROVIDED_REPAIR_PREFIX}{item.config_entry_id}"
+    issue = ir.async_get(hass).async_get_issue(DOMAIN, issue_id)
+    if issue is None or not issue.data:
+        return
+    records = json.loads(issue.data["entities"])
+    remaining = [record for record in records if record["registry_id"] != item.id]
+    if len(remaining) != len(records):
+        _async_update_unprovided_repair(hass, item.config_entry_id, remaining)
+
+
 def unprovided_registry_ids(hass):
     """Protect records awaiting user review from legacy automatic cleanup."""
     from homeassistant.helpers import issue_registry as ir

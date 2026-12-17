@@ -36,6 +36,16 @@ def pair():
     return source, current
 
 
+def test_led_backup_recovery_with_real_core_registries():
+    root = Path(__file__).resolve().parents[1]
+    result = subprocess.run(
+        [sys.executable, str(Path(__file__).with_name("backup_recovery_real_registry_check.py"))],
+        cwd=root, env={**os.environ, "PYTHONPATH": str(root)},
+        capture_output=True, text=True, timeout=60,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+
+
 def test_restores_entity_name_and_nested_automation_references():
     source, current = pair()
     plan = build_plan(source, current, {"binary_sensor.smoke"})
