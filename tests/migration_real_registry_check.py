@@ -129,17 +129,33 @@ async def main():
                                    {"entity_id": old_alarm.id}, {"entity_id": location.id}],
                       "actions": [{"target": {"entity_id": [entity.entity_id, old_alarm.entity_id, location.entity_id]}}]}
         Path(directory, "configuration.yaml").write_text(
-            "automation: !include automations.yaml\nhomeassistant:\n  packages: !include packages.yaml\n"
+            "automation: !include automations.yaml\nautomation manual: !include included_automations.yaml\nhomeassistant:\n  packages: !include packages.yaml\n"
             "  customize:\n    sensor.my_hall_battery:\n      friendly_name: YAML Battery\n      custom_note: keep me\n")
         Path(directory, "automations.yaml").write_text(json.dumps([
             {"id": "saved-disabled", **automation},
             {"id": "unrelated", "actions": [{"entity_id": "light.other"}]}]))
-        Path(directory, "packages.yaml").write_text(json.dumps({"example": {
-            "automation": [{"id": "package", "actions": [{"entity_id": "light.other"}]}]}}))
+        package_config = {"example": {"automation": [
+            {"alias": "Hall YAML", "actions": [{"entity_id": entity.entity_id}]},
+            {"id": "package", "actions": [{"entity_id": "light.other"}]},
+        ]}}
+        package_path = Path(directory, "packages.yaml")
+        package_path.write_text(json.dumps(package_config))
+        package_bytes = package_path.read_bytes()
+        include_root = Path(directory, "included_automations.yaml")
+        include_root.write_text("!include_dir_merge_list automation_parts\n")
+        include_dir = Path(directory, "automation_parts")
+        include_dir.mkdir()
+        include_child = include_dir / "hall.yaml"
+        include_child.write_text(json.dumps([
+            {"alias": "Hall included", "actions": [{"entity_id": entity.entity_id}]}
+        ]))
+        include_bytes = {path: path.read_bytes() for path in (include_root, include_child)}
         hass.states.async_set("automation.stale", "unavailable", {"id": "missing"})
         complete = await export_snapshot(hass, original)
         assert [item["id"] for item in complete["automations"]] == ["saved-disabled"]
         assert complete["automations"][0]["config"] == {"id": "saved-disabled", **automation}
+        assert complete["version"] == 2
+        assert {item["alias"] for item in complete["yaml_automations"]} == {"Hall YAML", "Hall included"}
         exported = complete
         # Exercise real removal from the two registries, not fabricated IDs.
         entities.async_clear_config_entry(original.entry_id)
@@ -179,6 +195,23 @@ async def main():
         )}
         view = MigrationView(hass)
         body = {"action": "preview", "entry_id": replacement.entry_id, "source": exported}
+        # A new internal-ID reference added after export must be checked live.
+        unsafe_package = deepcopy(package_config)
+        unsafe_package["example"]["automation"].append(
+            {"alias": "Unsafe package", "actions": [{"device_id": "old-internal-id"}]}
+        )
+        unsafe_source = deepcopy(exported)
+        unsafe_source["devices"][0]["id"] = "old-internal-id"
+        for record in unsafe_source["entities"]:
+            if record.get("device_id") == exported["devices"][0]["id"]:
+                record["device_id"] = "old-internal-id"
+        package_path.write_text(json.dumps(unsafe_package))
+        registry_before = dict(entities.entities)
+        response = await view.post(Request({**body, "source": unsafe_source}))
+        assert response.status == 400 and "Unsafe package" in response.text, response.text
+        assert dict(entities.entities) == registry_before
+        assert package_path.read_text() == json.dumps(unsafe_package)
+        package_path.write_bytes(package_bytes)
         response = await view.post(Request(body))
         assert response.status == 200, response.text
         assert location.entity_id in json.loads(response.text)["unprovided_entities"]
@@ -349,6 +382,9 @@ async def main():
         response = await automation_view.get(request, "saved-disabled")
         assert json.loads(response.text) == {"id": "saved-disabled", **mapped}
         config = await async_hass_config_yaml(restarted)
+        assert package_path.read_bytes() == package_bytes
+        assert all(path.read_bytes() == content for path, content in include_bytes.items())
+        assert any(item.get("alias") == "Hall YAML" for item in config["automation"])
         assert config["homeassistant"]["customize"]["sensor.my_hall_battery"]["custom_note"] == "keep me"
         from custom_components.xsense.repairs import async_track_unprovided_entities
         async_track_unprovided_entities(restarted, persisted_entry)

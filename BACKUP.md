@@ -49,7 +49,8 @@ The export includes:
   areas, labels, aliases, categories, user enable/hide choices, and entity options.
 - Custom device names, areas, labels, and user enable/disable choices.
 - Integration title, preferences, recording options, and Local MQTT selections.
-- Effective YAML entity customizations and relevant editable automation configurations.
+- Effective YAML entity customizations and relevant automation configurations,
+  with YAML/package-managed automations kept separate from editor-managed ones.
 
 Physical detector settings remain in X-Sense. This tool does not replay alarm,
 mute, test, or device-setting commands. It does not back up recordings, Recorder
@@ -103,9 +104,24 @@ is provided again or its registry record is manually removed. Cached restored
 states alone do not count as recovery. Recovery does not delete the saved
 registry record or change its customizations and automation references.
 
-Disabled automations registered in Home Assistant are included. Related automations
-in packages or other non-editable YAML require manual review before export; unrelated
-package automations are not included. Keep those source files intact.
+Disabled automations registered in Home Assistant are included. Related package
+and other YAML-managed automations do not block export, including automations
+without an ID. Keep those source files intact: import does not rewrite them.
+If the automation editor file itself contains external includes, the entire
+file is treated as YAML-managed so its includes cannot be flattened by a save.
+Ordinary entity-ID references continue to work when their original entity IDs
+are restored.
+
+Before any restore, import reads the current YAML configuration and checks for
+internal device/entity-registry IDs that would change. If it finds one, it stops
+without applying the restore and identifies the affected automation. Such
+references cannot safely be preserved by restoring ordinary entity IDs alone.
+Unchanged internal IDs are accepted. Automation editor configurations retain
+their existing supported remapping behavior.
+
+These exports use backup format version 2 so older importers cannot silently
+ignore the YAML-reference checks. The updated importer still accepts version 1
+backups.
 
 YAML customizations remain in Home Assistant when an integration is removed.
 The export captures their effective values, and import checks those values against
