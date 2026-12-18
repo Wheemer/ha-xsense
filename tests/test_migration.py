@@ -46,6 +46,16 @@ def test_led_backup_recovery_with_real_core_registries():
     assert result.returncode == 0, result.stdout + result.stderr
 
 
+def test_statistics_helper_source_removal_with_real_core():
+    root = Path(__file__).resolve().parents[1]
+    result = subprocess.run(
+        [sys.executable, str(Path(__file__).with_name("statistics_migration_real_core_check.py"))],
+        cwd=root, env={**os.environ, "PYTHONPATH": str(root)},
+        capture_output=True, text=True, timeout=60,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+
+
 def test_restores_entity_name_and_nested_automation_references():
     source, current = pair()
     plan = build_plan(source, current, {"binary_sensor.smoke"})

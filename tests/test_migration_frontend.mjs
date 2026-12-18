@@ -10,6 +10,36 @@ const {applyPlan, references, exportData, errorText, readRequest, panelElementNa
 const {BACKUP_TRANSLATIONS} = await import(new URL('../custom_components/xsense/frontend/migration-localize.js', import.meta.url));
 const {backupLanguage, backupText, backupMessage} = await import(new URL('../custom_components/xsense/frontend/migration-language.js', import.meta.url));
 
+test('upgrade replays an early hass property once and accepts later updates', () => {
+  const panel = new Panel();
+  const first = {language:'en'};
+  Object.defineProperty(panel, 'hass', {value:first, writable:true, configurable:true});
+  panel.isConnected = true;
+  let starts = 0;
+  panel.initialize = () => {starts++;};
+  panel.connectedCallback();
+  assert.equal(Object.hasOwn(panel, 'hass'), false);
+  assert.equal(panel._hass, first);
+  assert.equal(starts, 1);
+  const second = {language:'de'};
+  panel.hass = second;
+  panel.connectedCallback();
+  assert.equal(panel._hass, second);
+  assert.equal(starts, 1);
+});
+
+test('undefined early hass does not start initialization before real state arrives', () => {
+  const panel = new Panel();
+  Object.defineProperty(panel, 'hass', {value:undefined, writable:true, configurable:true});
+  panel.isConnected = true;
+  let starts = 0;
+  panel.initialize = () => {starts++;};
+  panel.connectedCallback();
+  assert.equal(starts, 0);
+  panel.hass = {language:'en'};
+  assert.equal(starts, 1);
+});
+
 test('all backend locales have complete backup catalogs with unchanged placeholders', async () => {
   const files = await readdir(new URL('../custom_components/xsense/translations/', import.meta.url));
   const locales = files.filter(name => name.endsWith('.json')).map(name => name.slice(0, -5));

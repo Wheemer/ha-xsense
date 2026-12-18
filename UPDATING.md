@@ -19,6 +19,19 @@ configured. **Delete and uninstall** removes the setup, devices and entities as
 well as the installed package. Switching repositories through this workflow
 requires adding X-Sense again; it does not preserve the old entry in place.
 
+### Check dependent helpers before uninstalling
+
+Home Assistant can delete a Statistics helper when its source entity is removed.
+This also applies when **Delete and uninstall** removes the helper's X-Sense
+source. X-Sense Backup does not export or restore Statistics helper config
+entries. Restoring the original X-Sense entity ID does not recreate a deleted
+helper.
+
+Before uninstalling, make a full Home Assistant backup and separately record
+each affected helper's settings and entity ID so it can be recreated. Check
+automations and dashboards that use those helpers after migration. This warning
+applies to both paths below, even if the X-Sense entities have no customizations.
+
 ### If you have not customized X-Sense
 
 No export/import is needed for this path. Uninstall the old setup, install this
