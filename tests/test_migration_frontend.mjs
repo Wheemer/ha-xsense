@@ -211,14 +211,16 @@ test('retry accepts an automation already remapped by an interrupted import', as
   await applyPlan(f.hass, f.plan, async () => {});
   assert.deepEqual(f.config, f.plan.automations[0].after);
 });
-test('export is one request even with hundreds of stale automation states', async () => {
+test('version 2 YAML metadata survives export without extra registry requests', async () => {
   let reads = 0;
   const hass = {states:Object.fromEntries(Array.from({length:400},(_,i)=>['automation.'+i,{}])),
     callWS:()=>assert.fail('must not fetch full registry'),
     callApi:async(method,path)=>{reads++;assert.equal(method,'GET');assert.match(path,/xsense\/migration/);
-      return {format:'xsense-migration',devices:[{}],entities:[{}],automations:[{id:'disabled'}]};}};
+      return {format:'xsense-migration',version:2,devices:[{}],entities:[{}],automations:[{id:'disabled'}],yaml_automations:[{alias:'Package',entity_id:'sensor.saved'}]};}};
   const exported = await exportData(hass,'account');
   assert.equal(exported.automations[0].id,'disabled');
+  assert.equal(exported.version,2);
+  assert.deepEqual(exported.yaml_automations,[{alias:'Package',entity_id:'sensor.saved'}]);
   assert.equal(reads,1);
 });
 test('unchanged IDs do not hide a deleted automation during import', async () => {

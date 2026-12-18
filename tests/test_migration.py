@@ -62,6 +62,80 @@ def test_restores_entity_name_and_nested_automation_references():
     assert "password" not in plan["settings"]
 
 
+@pytest.mark.parametrize("version", [1, 2])
+def test_yaml_entity_ids_are_preserved_without_rewriting_automations(version):
+    source, current = pair()
+    source["version"] = version
+    source["yaml_automations"] = [{"alias": "Package", "triggers": [
+        {"entity_id": "binary_sensor.hall_smoke"}]}]
+    before = deepcopy(source)
+    plan = build_plan(source, current, set())
+    assert plan["operations"][1]["apply"]["new_entity_id"] == "binary_sensor.hall_smoke"
+    assert plan["operations"][1]["apply"]["name"] == "My Smoke"
+    assert source == before
+
+
+@pytest.mark.parametrize("reference", ["old-device", "old-registry", "{{ 'old-device' }}"])
+def test_yaml_internal_ids_stop_import_before_any_changes(reference):
+    source, current = pair()
+    source["version"] = 2
+    source["yaml_automations"] = [{"alias": "Hall package", "use_blueprint": {"input": {"target": reference}}}]
+    before = deepcopy(current)
+    with pytest.raises(MigrationError, match="Hall package.*internal IDs would change"):
+        build_plan(source, current, set())
+    assert current == before
+
+
+def test_yaml_internal_ids_are_safe_when_registry_identity_is_unchanged():
+    source, current = pair()
+    current["devices"][0]["id"] = "old-device"
+    current["entities"][0].update(id="old-registry", device_id="old-device")
+    source["yaml_automations"] = [{"id": "package", "device_id": "old-device", "entity_id": "old-registry"}]
+    build_plan(source, current, set())
+
+
+def test_yaml_internal_id_in_mapping_key_is_not_silently_ignored():
+    source, current = pair()
+    source["yaml_automations"] = [{"alias": "Mapping", "variables": {"old-device": True}}]
+    with pytest.raises(MigrationError, match="Mapping"):
+        build_plan(source, current, set())
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("reference", ["binary_sensor.hall_smoke", "old-device"])
+async def test_import_rechecks_automation_file_ownership_without_yaml_writes(monkeypatch, reference):
+    from custom_components.xsense import migration_http as module
+    source, current = pair()
+    config = {"id": "moved", "alias": "Included after export", "actions": [{"entity_id": reference}]}
+    source["automations"] = [{"id": "moved", "config": deepcopy(config)}]
+    entry = SimpleNamespace(entry_id="entry", title="Account")
+    registry = SimpleNamespace(entities={"binary_sensor.smoke": object()})
+    async def execute(function, *args):
+        return function(*args)
+    hass = SimpleNamespace(data={}, config=SimpleNamespace(path=lambda name: name),
+                           async_add_executor_job=execute)
+    monkeypatch.setattr(module, "snapshot", AsyncMock(return_value=current))
+    monkeypatch.setattr(module, "async_hass_config_yaml", AsyncMock(return_value={"automation": [config]}))
+    monkeypatch.setattr(module, "_read_editable_automations", lambda path: [])
+    monkeypatch.setattr(module, "validate_settings", AsyncMock())
+    monkeypatch.setattr(module.er, "async_get", lambda hass: registry)
+    monkeypatch.setattr(module.ar, "async_get", lambda hass: SimpleNamespace(async_get_area=lambda identifier: object()))
+    view = module.MigrationView(hass)
+    monkeypatch.setattr(view, "_entry", lambda identifier: entry)
+    class Request(dict):
+        content_length = 100
+        async def json(self):
+            return {"action": "preview", "entry_id": "entry", "source": source}
+    import json
+    response = await view.post(Request(hass_user=SimpleNamespace(is_admin=True)))
+    if reference == "old-device":
+        assert response.status == 400 and "Included after export" in response.text
+    else:
+        assert response.status == 200, response.text
+        assert json.loads(response.text)["automations"] == []
+    assert source["automations"][0]["config"] == config
+
+
 @pytest.mark.parametrize("field", ["account", "version", "format"])
 def test_wrong_source_rejected(field):
     source, current = pair()

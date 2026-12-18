@@ -1,6 +1,7 @@
 /* Backup UI translations; follows the Home Assistant frontend locale. */
 export const BACKUP_TRANSLATIONS = {
   "en": {
+    "YAML automation {value0}: internal IDs would change. Import stopped; YAML was not modified.": "YAML automation {value0}: internal IDs would change. Import stopped; YAML was not modified.",
     "X-Sense Backup": "X-Sense Backup",
     "X-Sense Migration": "X-Sense Migration",
     "X-Sense account": "X-Sense account",
@@ -87,6 +88,7 @@ export const BACKUP_TRANSLATIONS = {
     "The entity identity is already registered; check the account before importing": "The entity identity is already registered; check the account before importing"
   },
   "ar": {
+    "YAML automation {value0}: internal IDs would change. Import stopped; YAML was not modified.": "أتمتة YAML ‏{value0}: ستتغير المعرّفات الداخلية. تم إيقاف الاستيراد؛ لم يتم تعديل YAML.",
     "X-Sense Backup": "X-Sense النسخ الاحتياطي",
     "X-Sense Migration": "X-Sense الهجرة",
     "X-Sense account": "حساب  X-Sense",
@@ -173,6 +175,7 @@ export const BACKUP_TRANSLATIONS = {
     "The entity identity is already registered; check the account before importing": "هوية الكيان مسجلة بالفعل؛ التحقق من الحساب قبل الاستيراد"
   },
   "as": {
+    "YAML automation {value0}: internal IDs would change. Import stopped; YAML was not modified.": "YAML স্বয়ংক্ৰিয়কৰণ {value0}: আভ্যন্তৰীণ ID সলনি হ’ব। আমদানি বন্ধ কৰা হৈছে; YAML সলনি কৰা হোৱা নাই।",
     "X-Sense Backup": "X-Sense বেকআপ",
     "X-Sense Migration": "X-Sense প্ৰব্ৰজন",
     "X-Sense account": "X-Sense একাউণ্ট",
@@ -259,6 +262,7 @@ export const BACKUP_TRANSLATIONS = {
     "The entity identity is already registered; check the account before importing": "সত্তাৰ পৰিচয় ইতিমধ্যে পঞ্জীয়ন কৰা হৈছে; আমদানি কৰাৰ আগতে একাউণ্টটো পৰীক্ষা কৰক"
   },
   "cs": {
+    "YAML automation {value0}: internal IDs would change. Import stopped; YAML was not modified.": "Automatizace YAML {value0}: interní ID by se změnila. Import byl zastaven; YAML nebyl změněn.",
     "X-Sense Backup": "X-Sense Záloha",
     "X-Sense Migration": "X-Sense Migrace",
     "X-Sense account": "účet X-Sense",
@@ -345,6 +349,7 @@ export const BACKUP_TRANSLATIONS = {
     "The entity identity is already registered; check the account before importing": "Identita entity je již zaregistrována; před importem zkontrolujte účet"
   },
   "da": {
+    "YAML automation {value0}: internal IDs would change. Import stopped; YAML was not modified.": "YAML-automatisering {value0}: interne ID'er ville ændres. Import stoppet; YAML blev ikke ændret.",
     "X-Sense Backup": "X-Sense Backup",
     "X-Sense Migration": "X-Sense Migration",
     "X-Sense account": "X-Sense konto",
@@ -431,6 +436,7 @@ export const BACKUP_TRANSLATIONS = {
     "The entity identity is already registered; check the account before importing": "Enhedens identitet er allerede registreret; tjek kontoen før import"
   },
   "de": {
+    "YAML automation {value0}: internal IDs would change. Import stopped; YAML was not modified.": "YAML-Automatisierung {value0}: Interne IDs würden sich ändern. Import angehalten; YAML wurde nicht verändert.",
     "X-Sense Backup": "X-Sense Sicherung",
     "X-Sense Migration": "X-Sense Migration",
     "X-Sense account": "X-Sense Konto",
@@ -517,6 +523,7 @@ export const BACKUP_TRANSLATIONS = {
     "The entity identity is already registered; check the account before importing": "Die Entitätsidentität ist bereits registriert; Überprüfen Sie das Konto vor dem Import"
   },
   "el": {
+    "YAML automation {value0}: internal IDs would change. Import stopped; YAML was not modified.": "Αυτοματισμός YAML {value0}: τα εσωτερικά ID θα άλλαζαν. Η εισαγωγή διακόπηκε· το YAML δεν τροποποιήθηκε.",
     "X-Sense Backup": "X-Sense Αντίγραφο ασφαλείας",
     "X-Sense Migration": "X-Sense Μετανάστευση",
     "X-Sense account": "X-Sense λογαριασμός",
@@ -603,6 +610,7 @@ export const BACKUP_TRANSLATIONS = {
     "The entity identity is already registered; check the account before importing": "Η ταυτότητα της οντότητας έχει ήδη καταχωρηθεί. ελέγξτε τον λογαριασμό πριν την εισαγωγή"
   },
   "es": {
+    "YAML automation {value0}: internal IDs would change. Import stopped; YAML was not modified.": "Automatización YAML {value0}: cambiarían los ID internos. Importación detenida; no se modificó el YAML.",
     "X-Sense Backup": "X-Sense Copia de seguridad",
     "X-Sense Migration": "X-Sense Migración",
     "X-Sense account": "X-Sense cuenta",
@@ -689,6 +697,7 @@ export const BACKUP_TRANSLATIONS = {
     "The entity identity is already registered; check the account before importing": "La identidad de la entidad ya está registrada; comprobar la cuenta antes de importar"
   },
   "et": {
+    "YAML automation {value0}: internal IDs would change. Import stopped; YAML was not modified.": "YAML-automaatika {value0}: sisemised ID-d muutuksid. Import peatati; YAML-i ei muudetud.",
     "X-Sense Backup": "X-Sense Varukoopia",
     "X-Sense Migration": "X-Sense Migratsioon",
     "X-Sense account": "X-Sense konto",
@@ -775,6 +784,7 @@ export const BACKUP_TRANSLATIONS = {
     "The entity identity is already registered; check the account before importing": "olemi identiteet on juba registreeritud; kontrollige kontot enne importimist"
   },
   "fa": {
+    "YAML automation {value0}: internal IDs would change. Import stopped; YAML was not modified.": "اتوماسیون YAML ‏{value0}: شناسه‌های داخلی تغییر می‌کنند. ورود متوقف شد؛ YAML تغییر نکرد.",
     "X-Sense Backup": "X-Sense پشتیبان",
     "X-Sense Migration": "X-Sense مهاجرت",
     "X-Sense account": "حساب X-Sense",
@@ -861,6 +871,7 @@ export const BACKUP_TRANSLATIONS = {
     "The entity identity is already registered; check the account before importing": "هویت نهاد قبلاً ثبت شده است. قبل از وارد کردن، حساب را بررسی کنید"
   },
   "fi": {
+    "YAML automation {value0}: internal IDs would change. Import stopped; YAML was not modified.": "YAML-automaatio {value0}: sisäiset tunnukset muuttuisivat. Tuonti keskeytettiin; YAMLia ei muutettu.",
     "X-Sense Backup": "X-Sense Varmuuskopio",
     "X-Sense Migration": "X-Sense Siirto",
     "X-Sense account": "X-Sense tili",
@@ -947,6 +958,7 @@ export const BACKUP_TRANSLATIONS = {
     "The entity identity is already registered; check the account before importing": "entiteetin identiteetti on jo rekisteröity; tarkista tili ennen tuontia"
   },
   "fr": {
+    "YAML automation {value0}: internal IDs would change. Import stopped; YAML was not modified.": "Automatisation YAML {value0} : les identifiants internes changeraient. Importation arrêtée ; le YAML n’a pas été modifié.",
     "X-Sense Backup": "X-Sense Sauvegarde",
     "X-Sense Migration": "X-Sense Migration",
     "X-Sense account": "X-Sense compte",
@@ -1033,6 +1045,7 @@ export const BACKUP_TRANSLATIONS = {
     "The entity identity is already registered; check the account before importing": "l'identité de l'entité est déjà enregistrée ; vérifiez le compte avant d'importer"
   },
   "he": {
+    "YAML automation {value0}: internal IDs would change. Import stopped; YAML was not modified.": "אוטומציית YAML ‏{value0}: המזהים הפנימיים ישתנו. הייבוא נעצר; YAML לא שונה.",
     "X-Sense Backup": "X-Sense גיבוי",
     "X-Sense Migration": "X-Sense הגירה",
     "X-Sense account": "חשבון X-Sense",
@@ -1119,6 +1132,7 @@ export const BACKUP_TRANSLATIONS = {
     "The entity identity is already registered; check the account before importing": "זהות הישות כבר רשומה; בדוק את החשבון לפני הייבוא"
   },
   "hi": {
+    "YAML automation {value0}: internal IDs would change. Import stopped; YAML was not modified.": "YAML ऑटोमेशन {value0}: आंतरिक ID बदल जाएंगे। आयात रोक दिया गया; YAML में कोई बदलाव नहीं किया गया।",
     "X-Sense Backup": "X-Sense बैकअप",
     "X-Sense Migration": "X-Sense प्रवासन",
     "X-Sense account": "X-Sense खाता",
@@ -1205,6 +1219,7 @@ export const BACKUP_TRANSLATIONS = {
     "The entity identity is already registered; check the account before importing": "इकाई पहचान पहले से ही पंजीकृत है; आयात करने से पहले खाते की जाँच करें"
   },
   "hr": {
+    "YAML automation {value0}: internal IDs would change. Import stopped; YAML was not modified.": "YAML automatizacija {value0}: interni ID-ovi bi se promijenili. Uvoz je zaustavljen; YAML nije izmijenjen.",
     "X-Sense Backup": "X-Sense Sigurnosna kopija",
     "X-Sense Migration": "X-Sense Migracija",
     "X-Sense account": "X-Sense račun",
@@ -1291,6 +1306,7 @@ export const BACKUP_TRANSLATIONS = {
     "The entity identity is already registered; check the account before importing": "Identitet entiteta je već registriran; provjerite račun prije uvoza"
   },
   "hu": {
+    "YAML automation {value0}: internal IDs would change. Import stopped; YAML was not modified.": "YAML-automatizálás {value0}: a belső azonosítók megváltoznának. Az importálás leállt; a YAML nem módosult.",
     "X-Sense Backup": "X-Sense Biztonsági mentés",
     "X-Sense Migration": "X-Sense Migráció",
     "X-Sense account": "X-Sense fiók",
@@ -1377,6 +1393,7 @@ export const BACKUP_TRANSLATIONS = {
     "The entity identity is already registered; check the account before importing": "Az entitás azonosítója már regisztrálva van; importálás előtt ellenőrizze a fiókot"
   },
   "id": {
+    "YAML automation {value0}: internal IDs would change. Import stopped; YAML was not modified.": "Otomatisasi YAML {value0}: ID internal akan berubah. Impor dihentikan; YAML tidak diubah.",
     "X-Sense Backup": "X-Sense Cadangan",
     "X-Sense Migration": "X-Sense Migrasi",
     "X-Sense account": "X-Sense akun",
@@ -1463,6 +1480,7 @@ export const BACKUP_TRANSLATIONS = {
     "The entity identity is already registered; check the account before importing": "Identitas badan sudah terdaftar; periksa akun sebelum mengimpor"
   },
   "it": {
+    "YAML automation {value0}: internal IDs would change. Import stopped; YAML was not modified.": "Automazione YAML {value0}: gli ID interni cambierebbero. Importazione interrotta; il file YAML non è stato modificato.",
     "X-Sense Backup": "X-Sense Backup",
     "X-Sense Migration": "X-Sense Migrazione",
     "X-Sense account": "conto X-Sense",
@@ -1549,6 +1567,7 @@ export const BACKUP_TRANSLATIONS = {
     "The entity identity is already registered; check the account before importing": "L'identità dell'entità è già registrata; controllare l'account prima dell'importazione"
   },
   "ja": {
+    "YAML automation {value0}: internal IDs would change. Import stopped; YAML was not modified.": "YAMLオートメーション {value0}: 内部IDが変更されるため、インポートを停止しました。YAMLは変更されていません。",
     "X-Sense Backup": "X-Sense バックアップ",
     "X-Sense Migration": "X-Sense 移行",
     "X-Sense account": "X-Sense アカウント",
@@ -1635,6 +1654,7 @@ export const BACKUP_TRANSLATIONS = {
     "The entity identity is already registered; check the account before importing": "エンティティ ID はすでに登録されています。インポートする前にアカウントを確認してください"
   },
   "ko": {
+    "YAML automation {value0}: internal IDs would change. Import stopped; YAML was not modified.": "YAML 자동화 {value0}: 내부 ID가 변경되므로 가져오기를 중단했습니다. YAML은 수정되지 않았습니다.",
     "X-Sense Backup": "X-Sense 백업",
     "X-Sense Migration": "X-Sense 마이그레이션",
     "X-Sense account": "X-Sense 계정",
@@ -1721,6 +1741,7 @@ export const BACKUP_TRANSLATIONS = {
     "The entity identity is already registered; check the account before importing": "엔터티 ID가 이미 등록되었습니다. 가져오기 전에 계정을 확인하세요"
   },
   "lt": {
+    "YAML automation {value0}: internal IDs would change. Import stopped; YAML was not modified.": "YAML automatizavimas {value0}: vidiniai ID pasikeistų. Importavimas sustabdytas; YAML nepakeistas.",
     "X-Sense Backup": "X-Sense Atsarginė kopija",
     "X-Sense Migration": "X-Sense Migracija",
     "X-Sense account": "X-Sense paskyra",
@@ -1807,6 +1828,7 @@ export const BACKUP_TRANSLATIONS = {
     "The entity identity is already registered; check the account before importing": "subjekto tapatybė jau užregistruota; prieš importuodami patikrinkite paskyrą"
   },
   "lv": {
+    "YAML automation {value0}: internal IDs would change. Import stopped; YAML was not modified.": "YAML automatizācija {value0}: iekšējie ID mainītos. Importēšana apturēta; YAML netika mainīts.",
     "X-Sense Backup": "X-Sense Dublējums",
     "X-Sense Migration": "X-Sense Migrācija",
     "X-Sense account": "X-Sense konts",
@@ -1893,6 +1915,7 @@ export const BACKUP_TRANSLATIONS = {
     "The entity identity is already registered; check the account before importing": "entītijas identitāte jau ir reģistrēta; pārbaudiet kontu pirms importēšanas"
   },
   "nl": {
+    "YAML automation {value0}: internal IDs would change. Import stopped; YAML was not modified.": "YAML-automatisering {value0}: interne ID’s zouden veranderen. Import gestopt; YAML is niet gewijzigd.",
     "X-Sense Backup": "X-Sense back-up",
     "X-Sense Migration": "X-Sense migratie",
     "X-Sense account": "X-Sense-account",
@@ -1979,6 +2002,7 @@ export const BACKUP_TRANSLATIONS = {
     "The entity identity is already registered; check the account before importing": "De identiteit van de entiteit is al geregistreerd; controleer het account voordat u importeert"
   },
   "no": {
+    "YAML automation {value0}: internal IDs would change. Import stopped; YAML was not modified.": "YAML-automasjon {value0}: interne ID-er ville blitt endret. Importen ble stoppet; YAML ble ikke endret.",
     "X-Sense Backup": "X-Sense Sikkerhetskopiering",
     "X-Sense Migration": "X-Sense Migrering",
     "X-Sense account": "X-Sense-konto",
@@ -2065,6 +2089,7 @@ export const BACKUP_TRANSLATIONS = {
     "The entity identity is already registered; check the account before importing": "Enhetsidentiteten er allerede registrert; sjekk kontoen før import"
   },
   "pl": {
+    "YAML automation {value0}: internal IDs would change. Import stopped; YAML was not modified.": "Automatyzacja YAML {value0}: wewnętrzne identyfikatory uległyby zmianie. Import zatrzymany; YAML nie został zmieniony.",
     "X-Sense Backup": "X-Sense Kopia zapasowa",
     "X-Sense Migration": "X-Sense Migracja",
     "X-Sense account": "X-Sense konto",
@@ -2151,6 +2176,7 @@ export const BACKUP_TRANSLATIONS = {
     "The entity identity is already registered; check the account before importing": "Tożsamość podmiotu jest już zarejestrowana; sprawdź konto przed importem"
   },
   "pt": {
+    "YAML automation {value0}: internal IDs would change. Import stopped; YAML was not modified.": "Automação YAML {value0}: os IDs internos seriam alterados. Importação interrompida; o YAML não foi modificado.",
     "X-Sense Backup": "X-Sense Backup",
     "X-Sense Migration": "X-Sense Migração",
     "X-Sense account": "X-Sense conta",
@@ -2237,6 +2263,7 @@ export const BACKUP_TRANSLATIONS = {
     "The entity identity is already registered; check the account before importing": "A identidade da entidade já está cadastrada; verifique a conta antes de importar"
   },
   "pt-BR": {
+    "YAML automation {value0}: internal IDs would change. Import stopped; YAML was not modified.": "Automação YAML {value0}: os IDs internos seriam alterados. Importação interrompida; o YAML não foi modificado.",
     "X-Sense Backup": "X-Sense Backup",
     "X-Sense Migration": "X-Sense Migração",
     "X-Sense account": "X-Sense conta",
@@ -2323,6 +2350,7 @@ export const BACKUP_TRANSLATIONS = {
     "The entity identity is already registered; check the account before importing": "A identidade da entidade já está cadastrada; verifique a conta antes de importar"
   },
   "ro": {
+    "YAML automation {value0}: internal IDs would change. Import stopped; YAML was not modified.": "Automatizarea YAML {value0}: ID-urile interne s-ar schimba. Importul a fost oprit; YAML nu a fost modificat.",
     "X-Sense Backup": "X-Sense Backup",
     "X-Sense Migration": "X-Sense Migrație",
     "X-Sense account": "X-Sense cont",
@@ -2409,6 +2437,7 @@ export const BACKUP_TRANSLATIONS = {
     "The entity identity is already registered; check the account before importing": "Identitatea entității este deja înregistrată; verificați contul înainte de a importa"
   },
   "ru": {
+    "YAML automation {value0}: internal IDs would change. Import stopped; YAML was not modified.": "Автоматизация YAML {value0}: внутренние ID изменились бы. Импорт остановлен; YAML не изменён.",
     "X-Sense Backup": "X-Sense Резервное копирование",
     "X-Sense Migration": "X-Sense Миграция",
     "X-Sense account": "аккаунт X-Sense",
@@ -2495,6 +2524,7 @@ export const BACKUP_TRANSLATIONS = {
     "The entity identity is already registered; check the account before importing": "Идентификатор объекта уже зарегистрирован; проверьте аккаунт перед импортом"
   },
   "sk": {
+    "YAML automation {value0}: internal IDs would change. Import stopped; YAML was not modified.": "Automatizácia YAML {value0}: interné ID by sa zmenili. Import bol zastavený; YAML nebol zmenený.",
     "X-Sense Backup": "X-Sense Záloha",
     "X-Sense Migration": "Migrácia X-Sense",
     "X-Sense account": "účet X-Sense",
@@ -2581,6 +2611,7 @@ export const BACKUP_TRANSLATIONS = {
     "The entity identity is already registered; check the account before importing": "Identita entity je už zaregistrovaná; pred importom skontrolujte účet"
   },
   "sl": {
+    "YAML automation {value0}: internal IDs would change. Import stopped; YAML was not modified.": "Avtomatizacija YAML {value0}: notranji ID-ji bi se spremenili. Uvoz je ustavljen; YAML ni bil spremenjen.",
     "X-Sense Backup": "X-Sense Varnostna kopija",
     "X-Sense Migration": "X-Sense Selitev",
     "X-Sense account": "račun X-Sense",
@@ -2667,6 +2698,7 @@ export const BACKUP_TRANSLATIONS = {
     "The entity identity is already registered; check the account before importing": "Identiteta entitete je že registrirana; preverite račun pred uvozom"
   },
   "sv": {
+    "YAML automation {value0}: internal IDs would change. Import stopped; YAML was not modified.": "YAML-automation {value0}: interna ID:n skulle ändras. Importen stoppades; YAML ändrades inte.",
     "X-Sense Backup": "X-Sense Säkerhetskopiering",
     "X-Sense Migration": "X-Sense Migration",
     "X-Sense account": "X-Sense-konto",
@@ -2753,6 +2785,7 @@ export const BACKUP_TRANSLATIONS = {
     "The entity identity is already registered; check the account before importing": "Entitetsidentiteten är redan registrerad; kontrollera kontot innan du importerar"
   },
   "th": {
+    "YAML automation {value0}: internal IDs would change. Import stopped; YAML was not modified.": "ระบบอัตโนมัติ YAML {value0}: ID ภายในจะเปลี่ยนแปลง หยุดการนำเข้าแล้ว โดยไม่ได้แก้ไข YAML",
     "X-Sense Backup": "X-Sense สำรองข้อมูล",
     "X-Sense Migration": "X-Sense การย้ายข้อมูล",
     "X-Sense account": "X-Sense บัญชี",
@@ -2839,6 +2872,7 @@ export const BACKUP_TRANSLATIONS = {
     "The entity identity is already registered; check the account before importing": "ข้อมูลระบุตัวตนของเอนทิตีได้รับการลงทะเบียนแล้ว ตรวจสอบบัญชีก่อนนำเข้า"
   },
   "tr": {
+    "YAML automation {value0}: internal IDs would change. Import stopped; YAML was not modified.": "YAML otomasyonu {value0}: dahili kimlikler değişecekti. İçe aktarma durduruldu; YAML değiştirilmedi.",
     "X-Sense Backup": "X-Sense Yedekleme",
     "X-Sense Migration": "X-Sense Taşıma",
     "X-Sense account": "X-Sense hesap",
@@ -2925,6 +2959,7 @@ export const BACKUP_TRANSLATIONS = {
     "The entity identity is already registered; check the account before importing": "Varlık kimliği zaten kayıtlı; içe aktarmadan önce hesabı kontrol edin"
   },
   "uk": {
+    "YAML automation {value0}: internal IDs would change. Import stopped; YAML was not modified.": "Автоматизація YAML {value0}: внутрішні ID змінилися б. Імпорт зупинено; YAML не змінено.",
     "X-Sense Backup": "X-Sense Резервне копіювання",
     "X-Sense Migration": "X-Sense Міграція",
     "X-Sense account": "обліковий запис X-Sense",
@@ -3011,6 +3046,7 @@ export const BACKUP_TRANSLATIONS = {
     "The entity identity is already registered; check the account before importing": "ідентифікатор сутності вже зареєстровано; перевірте обліковий запис перед імпортом"
   },
   "vi": {
+    "YAML automation {value0}: internal IDs would change. Import stopped; YAML was not modified.": "Tự động hóa YAML {value0}: ID nội bộ sẽ thay đổi. Đã dừng nhập; YAML không bị sửa đổi.",
     "X-Sense Backup": "X-Sense Dự phòng",
     "X-Sense Migration": "X-Sense Di chuyển",
     "X-Sense account": "tài khoản X-Sense",
@@ -3097,6 +3133,7 @@ export const BACKUP_TRANSLATIONS = {
     "The entity identity is already registered; check the account before importing": "Danh tính thực thể đã được đăng ký; kiểm tra tài khoản trước khi nhập"
   },
   "zh-CN": {
+    "YAML automation {value0}: internal IDs would change. Import stopped; YAML was not modified.": "YAML 自动化 {value0}：内部 ID 将会改变。已停止导入；未修改 YAML。",
     "X-Sense Backup": "X-Sense备份",
     "X-Sense Migration": "X-Sense迁移",
     "X-Sense account": "X-Sense帐户",
@@ -3183,6 +3220,7 @@ export const BACKUP_TRANSLATIONS = {
     "The entity identity is already registered; check the account before importing": "实体身份已注册；导入前检查账户"
   },
   "zh-TW": {
+    "YAML automation {value0}: internal IDs would change. Import stopped; YAML was not modified.": "YAML 自動化 {value0}：內部 ID 將會變更。已停止匯入；未修改 YAML。",
     "X-Sense Backup": "X-Sense備份",
     "X-Sense Migration": "X-Sense遷移",
     "X-Sense account": "X-Sense帳戶",
