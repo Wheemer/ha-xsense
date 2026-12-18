@@ -39,6 +39,13 @@ delete or reinstall X-Sense to refresh this menu. An administrator can also open
 
 ## Export
 
+**Dependent helpers are not included.** Home Assistant can automatically delete
+Statistics helpers when their source X-Sense entities are removed during
+uninstall. Restoring X-Sense entity IDs does not recreate those helper config
+entries. Before uninstalling, keep a full Home Assistant backup and separately
+record affected helper settings and entity IDs. Check references to helpers
+after recreating them.
+
 Select the account and choose **Export backup**. Keep the downloaded JSON file private.
 It contains device identifiers and relevant automation configurations, which may
 contain personal information. It excludes the X-Sense login password and cloud tokens.

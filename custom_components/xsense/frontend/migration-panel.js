@@ -114,9 +114,16 @@ class XSenseMigrationPanel extends HTMLElement {
     this._hass = value;
     this.backupLocaleKey = JSON.stringify([backupLanguage(value), value?.locale?.language]);
     if (this.shadowRoot && previous !== this.backupLocaleKey) this.localize();
-    if (!this.started && this.isConnected) { this.started = true; this.initialize(); }
+    if (value && !this.started && this.isConnected) { this.started = true; this.initialize(); }
   }
   connectedCallback() {
+    // The stock panel loader can assign hass before this async module defines
+    // the element. Replay that own property through the upgraded setter.
+    if (Object.hasOwn(this, "hass")) {
+      const value = this.hass;
+      delete this.hass;
+      this.hass = value;
+    }
     if (this._hass && !this.started) { this.started = true; this.initialize(); }
   }
   async initialize() {
