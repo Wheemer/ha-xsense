@@ -127,9 +127,22 @@ class Entity:
             data["network_sw"] = data.get("sw")
             data["sw"] = data.pop("swMain", None)
         mapped = map_values(self.type, data)
+        # APK parseSmokeMainPageMessage uses onlineTime when time is absent.
+        # Keep the device timestamp, not the time an old shadow was polled.
+        if self.type in {"XS0E-iR", "XC0M-iR"} and not mapped.get("time"):
+            reported = sample_time(mapped.get("onlineTime"))
+            if reported is not None:
+                mapped["time"] = reported.strftime("%Y%m%d%H%M%S")
         if self.type == "XC0M-iR":
             timestamp = sample_time(mapped.get("time")) or datetime.now(UTC)
             self._merge_environment_samples(mapped, timestamp, "shadow")
+        if self.type in {"XS0E-iR", "XC0M-iR"} and "time" in mapped:
+            incoming = sample_time(mapped["time"])
+            previous = sample_time(self._data.get("time"))
+            # Filter only the report timestamp, not alarm transitions or each
+            # environmental channel's independently ordered measurements.
+            if previous is not None and (incoming is None or incoming < previous):
+                mapped.pop("time")
         self._data.update(mapped)
 
     def _merge_environment_samples(self, values: dict, timestamp: datetime, source: str) -> None:
