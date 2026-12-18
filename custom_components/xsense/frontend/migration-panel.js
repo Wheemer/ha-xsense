@@ -255,7 +255,7 @@ class XSenseMigrationPanel extends HTMLElement {
     const anchor = document.createElement("a");
     anchor.href = url; anchor.download = "xsense-backup.json";
     anchor.click(); setTimeout(() => URL.revokeObjectURL(url),10000);
-    this.status(hass => backupText(hass, "Exported {devices} devices, {entities} entities and {automations} automations. Keep the file private. Scripts and dashboards with internal device IDs need manual review.", {devices:source.devices.length, entities:source.entities.length, automations:source.automations.length}));
+    this.status(hass => backupText(hass, "Exported {devices} devices, {entities} entities and {automations} automations. Keep the file private. Scripts and dashboards with internal device IDs need manual review.", {devices:source.devices.length, entities:source.entities.length, automations:source.automations.length + (source.yaml_automations?.length || 0)}));
   }
   async preview() {
     this.plan = null;

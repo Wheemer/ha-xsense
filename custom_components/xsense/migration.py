@@ -5,7 +5,7 @@ from __future__ import annotations
 from copy import deepcopy
 
 FORMAT = "xsense-migration"
-VERSION = 1
+VERSION = 2
 ENTITY_FIELDS = (
     "name", "icon", "area_id", "labels", "aliases", "device_class",
     "disabled_by", "hidden_by", "categories",
@@ -145,7 +145,7 @@ def remap_references(value, replacements):
 
 def build_plan(source, current, occupied_entity_ids):
     """Match registry identities and create reversible supported API operations."""
-    if source.get("format") != FORMAT or source.get("version") != VERSION:
+    if source.get("format") != FORMAT or source.get("version") not in (1, VERSION):
         raise MigrationError("Unsupported migration file")
     account_matches = source.get("account") == current.get("account")
     legacy_matches = source.get("account") == current.get("legacy_account")
@@ -190,8 +190,31 @@ def build_plan(source, current, occupied_entity_ids):
                 "undo": {"type": "config/entity_registry/update", "entity_id": old["entity_id"],
                          "options_domain": domain, "options": new.get("options", {}).get(domain)},
             })
+    validate_yaml_references(source.get("yaml_automations", []), replacements)
     return {"operations": operations, "replacements": replacements,
             "settings": settings(source.get("settings", {}))}
+
+
+def validate_yaml_references(automations, replacements):
+    """Never silently leave changed internal IDs in externally managed YAML."""
+    if not isinstance(automations, list):
+        raise MigrationError("An automation configuration is invalid")
+    for config in automations:
+        if not isinstance(config, dict):
+            raise MigrationError("An automation configuration is invalid")
+        name = config.get("alias") or config.get("id") or "(YAML)"
+        def changed(value):
+            if isinstance(value, str):
+                return any(old != new and old in value for old, new in replacements.items())
+            if isinstance(value, dict):
+                return any(changed(key) or changed(item) for key, item in value.items())
+            if isinstance(value, list):
+                return any(changed(item) for item in value)
+            return False
+        if changed(config):
+            raise MigrationError(
+                f"YAML automation {name}: internal IDs would change. Import stopped; YAML was not modified."
+            )
 
 
 def _operation(kind, old, new, fields):
