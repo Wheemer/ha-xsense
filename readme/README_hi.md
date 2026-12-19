@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <img src="../custom_components/xsense/brand/logo@2x.png" width="426" alt="X-Sense">
+  <img src="../custom_components/xsense/brand/logo@2x.png" width="533" alt="X-Sense">
 </p>
 
 [Changelog](../CHANGELOG.md) - हर प्रकाशित संस्करण के लिए लिंक किए गए release notes.
