@@ -1,17 +1,19 @@
+<center>
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Wheemer/ha-xsense/main/assets/home-assistant-wordmark-color-on-dark.png">
-    <img src="assets/home-assistant-wordmark-color-on-light.png" width="640" alt="Home Assistant">
+    <img src="assets/home-assistant-wordmark-color-on-light.png" width="448" alt="Home Assistant">
   </picture>
 </p>
+</center>
 
+<center>
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Wheemer/ha-xsense/main/custom_components/xsense/brand/dark_logo@2x.png">
-    <img src="custom_components/xsense/brand/logo@2x.png" width="426" alt="X-Sense">
-  </picture>
+  <img src="custom_components/xsense/brand/logo@2x.png" width="426" alt="X-Sense">
 </p>
+</center>
 
+<center>
 <p align="center">
   <a href="https://github.com/Wheemer/ha-xsense/releases/latest"><img src="https://img.shields.io/github/v/release/Wheemer/ha-xsense?style=flat-square&amp;logo=github&amp;label=Release" alt="Latest release"></a>
   <a href="https://github.com/Wheemer/ha-xsense/issues"><img src="https://img.shields.io/github/issues/Wheemer/ha-xsense?style=flat-square&amp;logo=github&amp;label=Open%20issues" alt="Open GitHub issues"></a>
@@ -20,6 +22,7 @@
   <a href="UPDATING.md"><img src="https://img.shields.io/badge/Home%20Assistant-2026.12.2%2B-18BCF2?style=flat-square&amp;logo=homeassistant&amp;logoColor=white" alt="Requires Home Assistant 2026.12.2 or newer"></a>
   <a href="https://github.com/Wheemer/ha-xsense/releases"><img src="https://img.shields.io/github/downloads/Wheemer/ha-xsense/total?style=flat-square&amp;logo=github&amp;label=Downloads" alt="Release asset downloads"></a>
 </p>
+</center>
 
 > [!IMPORTANT]
 > **No customizations to preserve? No export/import is needed.** Uninstall the old setup, install this repository and sign in again. If you do need settings, device/entity customizations or automation references preserved, export before choosing **Delete and uninstall**, then restore the export after adding X-Sense again. Marketplace removes the old setup, devices and entities during uninstall. See the [step-by-step transfer guide](UPDATING.md#switching-from-jarnsens-repository).
