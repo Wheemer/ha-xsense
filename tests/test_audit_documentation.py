@@ -140,14 +140,13 @@ def test_language_guides_reuse_approved_theme_paired_branding():
     expected = {
         "../assets/home-assistant-wordmark-color-on-dark.png#gh-dark-mode-only",
         "../assets/home-assistant-wordmark-color-on-light.png#gh-light-mode-only",
-        "../custom_components/xsense/brand/dark_logo@2x.png#gh-dark-mode-only",
-        "../custom_components/xsense/brand/logo@2x.png#gh-light-mode-only",
+        "../custom_components/xsense/brand/logo@2x.png",
     }
     for path in _language_guides():
         parser = _ImageParser()
         parser.feed(path.read_text(encoding="utf-8"))
         assert {image["src"] for image in parser.images} == expected, path.name
-        assert len(parser.images) == 4, path.name
+        assert len(parser.images) == 3, path.name
         for image in parser.images:
             assert image.get("alt"), path.name
             assert (path.parent / image["src"].split("#")[0]).is_file(), path.name
@@ -168,7 +167,7 @@ def test_language_guides_keep_the_illustrated_configuration_examples():
 
 def test_complete_png_brand_set_has_matching_double_resolution():
     brand = COMPONENT / "brand"
-    for name in ("icon", "dark_icon", "logo", "dark_logo"):
+    for name in ("icon", "logo"):
         dimensions = []
         for suffix in ("", "@2x"):
             data = (brand / f"{name}{suffix}.png").read_bytes()
@@ -177,7 +176,7 @@ def test_complete_png_brand_set_has_matching_double_resolution():
             dimensions.append(struct.unpack(">II", data[16:24]))
             assert data[25] == 6, name  # RGBA PNG, not a flattened background.
         assert dimensions[1] == tuple(value * 2 for value in dimensions[0]), name
-        if name in ("icon", "dark_icon"):
+        if name == "icon":
             assert dimensions == [(256, 256), (512, 512)], name
 
 

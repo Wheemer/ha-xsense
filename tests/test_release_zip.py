@@ -25,6 +25,6 @@ def test_release_zip_contains_exact_tracked_integration(tmp_path):
         assert archive.testzip() is None
         for name, source in expected.items():
             assert archive.read(name) == source.read_bytes()
-        for stem in ("icon", "logo", "dark_icon", "dark_logo"):
+        for stem in ("icon", "logo"):
             for suffix in ("", "@2x"):
                 assert f"brand/{stem}{suffix}.png" in archive.namelist()
