@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <img src="../custom_components/xsense/brand/logo@2x.png" width="426" alt="X-Sense">
+  <img src="../custom_components/xsense/brand/logo@2x.png" width="533" alt="X-Sense">
 </p>
 
 [Changelog](../CHANGELOG.md) - 每个已发布版本的链接发行说明。
