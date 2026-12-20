@@ -225,6 +225,7 @@ def _subscription_test_client():
     client._message_queue = deque()
     client._message_dispatch_handle = None
     client._message_dispatch_stopped = False
+    client._auth_refused = False
     client._message_stopping_drains = 0
     client._message_read_deferred = False
     client._reader_resume_handle = None
@@ -623,6 +624,7 @@ async def test_mqtt_prepare_uses_current_signer_after_api_rotation(expired):
     client = object.__new__(xsense_mqtt.XSenseMQTT)
     client.hass = SimpleNamespace(async_add_executor_job=executor)
     client.mqtt_helper = helper
+    client._auth_refused = False
     client.async_get_signer = api.get_mqtt_signer
     await client._async_prepare_connection()
 
@@ -635,6 +637,7 @@ async def test_mqtt_prepare_uses_current_signer_after_api_rotation(expired):
 @pytest.mark.asyncio
 async def test_mqtt_retry_connects_after_initial_credential_failure(monkeypatch):
     client = object.__new__(xsense_mqtt.XSenseMQTT)
+    client._auth_refused = False
     client._connection_lock = asyncio.Lock()
     client.connected = False
     client._mqttc = Mock()
