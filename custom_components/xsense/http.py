@@ -18,7 +18,7 @@ from homeassistant.components import http
 from homeassistant.components.http import require_admin
 from homeassistant.components.http.auth import async_sign_path
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from .recordings_url import async_get_recording_session as async_get_clientsession
 
 from .const import (
     CONF_RECORDING_MEDIA_CLIPS_ORDER,
@@ -344,7 +344,6 @@ class XSenseRecordingsPanelPlaybackView(http.HomeAssistantView):
         """Initialize the playback view."""
         self.hass = hass
 
-    @require_admin
     async def get(
         self,
         request: web.Request,
@@ -629,7 +628,6 @@ class XSenseRecordingsPanelThumbnailView(http.HomeAssistantView):
         """Initialize the thumbnail view."""
         self.hass = hass
 
-    @require_admin
     async def get(
         self,
         request: web.Request,

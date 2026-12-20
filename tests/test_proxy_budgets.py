@@ -41,7 +41,7 @@ async def test_proxy_rejects_declared_or_streamed_oversize(monkeypatch, length, 
     monkeypatch.setattr(
         http,
         "async_get_clientsession",
-        lambda hass: SimpleNamespace(get=lambda url: response),
+        lambda hass: SimpleNamespace(get=lambda url, **kwargs: response),
     )
     with pytest.raises(RuntimeError, match="size limit"):
         await http._async_fetch_proxy_resource(SimpleNamespace(data={}), response.url)
@@ -54,7 +54,7 @@ async def test_proxy_preserves_audio_video_bytes(monkeypatch):
     monkeypatch.setattr(
         http,
         "async_get_clientsession",
-        lambda hass: SimpleNamespace(get=lambda url: response),
+        lambda hass: SimpleNamespace(get=lambda url, **kwargs: response),
     )
     assert await http._async_fetch_proxy_resource(
         SimpleNamespace(data={}), response.url
@@ -76,7 +76,7 @@ async def test_proxy_cancel_releases_response_and_slot(monkeypatch):
     monkeypatch.setattr(
         http,
         "async_get_clientsession",
-        lambda hass: SimpleNamespace(get=lambda url: response),
+        lambda hass: SimpleNamespace(get=lambda url, **kwargs: response),
     )
     hass = SimpleNamespace(data={})
     task = asyncio.create_task(http._async_fetch_proxy_resource(hass, response.url))

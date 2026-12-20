@@ -2253,7 +2253,7 @@ def test_recordings_runtime_cleanup_removes_stale_non_camera_runtime(monkeypatch
     )
     _mock_hls_playback_profile_migration(monkeypatch, calls)
 
-    xsense_module._cleanup_recordings_runtime(SimpleNamespace(), "xcom-entry")
+    xsense_module._cleanup_recordings_runtime(SimpleNamespace(data={}), "xcom-entry")
 
     assert calls == [
         ("stop_sync", "xcom-entry"),

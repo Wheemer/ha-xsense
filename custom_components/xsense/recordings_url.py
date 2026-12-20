@@ -9,7 +9,58 @@ from contextlib import asynccontextmanager
 from typing import Any
 from urllib.parse import urljoin, urlparse
 
-from homeassistant.core import HomeAssistant
+from aiohttp import ClientSession, DummyCookieJar, TCPConnector
+from homeassistant.const import EVENT_HOMEASSISTANT_STOP
+
+from homeassistant.core import HomeAssistant, callback
+from homeassistant.helpers.aiohttp_client import SERVER_SOFTWARE
+from homeassistant.util.ssl import get_default_context
+
+from .const import DOMAIN
+
+_SESSION_KEY = "_recording_download_session"
+_SESSION_STOP_KEY = "_recording_download_session_stop"
+
+
+def _public_socket(addr_info):
+    """Validate the actual destination before any socket connects."""
+    family, kind, proto, _, address = addr_info
+    if not _addresses_are_public([str(address[0])]):
+        raise OSError("X-Sense media destination is not allowed")
+    return socket.socket(family=family, type=kind, proto=proto)
+
+
+@callback
+def async_get_recording_session(hass: HomeAssistant) -> ClientSession:
+    """Return a pooled download-only session with connection-time checks."""
+    data = hass.data.setdefault(DOMAIN, {})
+    session = data.get(_SESSION_KEY)
+    if session is None or session.closed:
+        session = ClientSession(
+            connector=TCPConnector(
+                socket_factory=_public_socket, ssl=get_default_context(),
+            ),
+            cookie_jar=DummyCookieJar(),
+            trust_env=False,
+            headers={"User-Agent": SERVER_SOFTWARE},
+        )
+        data[_SESSION_KEY] = session
+        if _SESSION_STOP_KEY not in data:
+            data[_SESSION_STOP_KEY] = hass.bus.async_listen_once(
+                EVENT_HOMEASSISTANT_STOP,
+                callback(lambda _: async_close_recording_session(hass)),
+            )
+    return session
+
+
+@callback
+def async_close_recording_session(hass: HomeAssistant) -> None:
+    """Close the download pool when recordings unload or Home Assistant stops."""
+    data = hass.data.get(DOMAIN, {})
+    if unsub := data.pop(_SESSION_STOP_KEY, None):
+        unsub()
+    if session := data.pop(_SESSION_KEY, None):
+        hass.async_create_task(session.close(), "xsense close recording downloads")
 
 _ALLOWED_SCHEMES = {"http", "https"}
 _REDIRECT_STATUSES = {301, 302, 303, 307, 308}
@@ -57,9 +108,9 @@ def _addresses_are_public(addresses: list[str]) -> bool:
             address = ipaddress.ip_address(value)
         except ValueError:
             return False
-        if not address.is_global:
+        if not address.is_global or address.is_multicast:
             return False
-    return True
+    return bool(addresses)
 
 
 async def async_assert_recording_url_allowed(hass: HomeAssistant, url: str) -> None:
@@ -83,11 +134,8 @@ async def async_assert_recording_url_allowed(hass: HomeAssistant, url: str) -> N
 
 
 def _session_get(session: Any, url: str) -> Any:
-    """GET one URL without following redirects when the session supports it."""
-    try:
-        return session.get(url, allow_redirects=False)
-    except TypeError:
-        return session.get(url)
+    """GET one URL without delegating redirect handling to the session."""
+    return session.get(url, allow_redirects=False)
 
 
 @asynccontextmanager

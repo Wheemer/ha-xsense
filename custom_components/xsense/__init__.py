@@ -41,6 +41,7 @@ from .identity_store import (
 )
 from .python_xsense.async_xsense import is_camera_entity
 from .recordings_gate import has_camera_entities, has_loaded_camera_entities
+from .recordings_url import async_close_recording_session
 from .runtime import (
     clear_entry_coordinator,
     get_entry_coordinator,
@@ -305,6 +306,7 @@ def _prune_domain_data_after_unload(hass: HomeAssistant) -> None:
         for value in domain_data.values()
     ):
         return
+    async_close_recording_session(hass)
     remaining = {
         key: value
         for key, value in domain_data.items()
@@ -338,6 +340,7 @@ def _cleanup_recordings_runtime(hass: HomeAssistant, entry_id: str | None = None
     if entry_id:
         _cleanup_recordings_entry(hass, entry_id)
     if not _has_any_camera_entities(hass):
+        async_close_recording_session(hass)
         async_stop_hls_playback_profile_migration(hass)
         async_unregister_recordings_panel(hass)
         async_unregister_recording_services(hass)
