@@ -32,6 +32,7 @@ def runtime(monkeypatch):
     callbacks = []
     entry = SimpleNamespace(
         entry_id="camera-entry",
+        runtime_data=None,
         async_on_unload=callbacks.append,
         add_update_listener=Mock(return_value=lambda: None),
     )
@@ -40,6 +41,8 @@ def runtime(monkeypatch):
         config_entries=SimpleNamespace(
             async_forward_entry_setups=AsyncMock(),
             async_unload_platforms=AsyncMock(return_value=True),
+            async_get_entry=lambda entry_id: entry if entry_id == entry.entry_id else None,
+            async_entries=lambda _domain=None: [entry] if entry.runtime_data is not None else [],
         ),
     )
     registry = SimpleNamespace(
@@ -182,7 +185,7 @@ async def test_failed_platform_unload_preserves_entry_and_runtime(runtime):
     assert not await xsense.async_unload_entry(runtime.hass, runtime.entry)
 
     assert runtime.registered == {"panel", "services", "source"}
-    assert runtime.hass.data[DOMAIN][runtime.entry.entry_id] is runtime.coordinator
+    assert runtime.entry.runtime_data is runtime.coordinator
     runtime.coordinator.async_shutdown.assert_not_awaited()
 
 
@@ -291,7 +294,7 @@ async def test_reload_recreates_runtime_despite_persistent_registry(runtime):
 
     assert runtime.registered == {"panel", "services", "source"}
     assert runtime.hass.data[DOMAIN]["_recordings_static_paths_registered"] is True
-    assert runtime.hass.data[DOMAIN][runtime.entry.entry_id] is runtime.coordinator
+    assert runtime.entry.runtime_data is runtime.coordinator
 
 
 @pytest.mark.asyncio

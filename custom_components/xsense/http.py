@@ -1217,12 +1217,12 @@ def _sign_hls_url(hass: HomeAssistant, path: str) -> str:
     """Return a Home Assistant signed URL for one HLS path."""
     if not path.startswith("/"):
         return path
-    try:
-        return async_sign_path(
-            hass, path, timedelta(seconds=HLS_SEGMENT_TOKEN_TTL)
-        )
-    except Exception:  # noqa: BLE001 - unit tests may lack a signing secret.
-        return path
+    signed = async_sign_path(
+        hass, path, timedelta(seconds=HLS_SEGMENT_TOKEN_TTL)
+    )
+    if "authSig=" not in signed:
+        raise RuntimeError("X-Sense HLS URL could not be signed")
+    return signed
 
 
 def _sign_hls_playlist(hass: HomeAssistant, playlist: str) -> str:

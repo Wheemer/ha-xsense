@@ -59,6 +59,15 @@ async def test_connection_rejects_private_actual_destination_after_public_valida
         await runner.cleanup()
 
 
+def test_hls_signing_failure_does_not_return_an_unsigned_url(monkeypatch):
+    def fail(*_args, **_kwargs):
+        raise RuntimeError("signing unavailable")
+
+    monkeypatch.setattr(http, "async_sign_path", fail)
+    with pytest.raises(RuntimeError, match="signing unavailable"):
+        http._sign_hls_url(SimpleNamespace(), "/api/xsense/recordings/hls/token/root.m3u8")
+
+
 @pytest.mark.parametrize("address", ["127.0.0.1", "192.168.1.2", "169.254.1.2", "::1", "224.0.0.1"])
 def test_socket_factory_rejects_non_public_unicast(address):
     family = socket.AF_INET6 if ":" in address else socket.AF_INET

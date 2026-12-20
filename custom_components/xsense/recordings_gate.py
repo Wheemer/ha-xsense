@@ -9,6 +9,7 @@ from homeassistant.helpers import entity_registry as er
 
 from .const import DOMAIN
 from .python_xsense.async_xsense import is_camera_entity
+from .runtime import iter_loaded_coordinators
 
 
 def has_camera_entities(data) -> bool:
@@ -43,7 +44,7 @@ def has_any_camera_entities(hass: HomeAssistant) -> bool:
 
 def has_loaded_camera_entities(hass: HomeAssistant) -> bool:
     """Return whether a loaded entry owns camera recordings runtime."""
-    for coordinator in getattr(hass, "data", {}).get(DOMAIN, {}).values():
+    for _entry_id, coordinator in iter_loaded_coordinators(hass):
         data = getattr(coordinator, "data", None)
         if isinstance(data, dict) and has_camera_entities(data):
             return True

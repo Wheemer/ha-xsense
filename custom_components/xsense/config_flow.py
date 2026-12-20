@@ -667,7 +667,7 @@ class XSenseOptionsFlow(config_entries.OptionsFlow):
                 self._local_mqtt_link_confirmed = False
                 if user_input.get("change_broker"):
                     return await self.async_step_local_mqtt_broker()
-                coordinator = self.hass.data.get(DOMAIN, {}).get(self._entry_id)
+                coordinator = get_entry_coordinator(self.hass, self._entry_id)
                 try:
                     configuration = (
                         await coordinator.async_local_mqtt_configuration(station)
@@ -725,7 +725,7 @@ class XSenseOptionsFlow(config_entries.OptionsFlow):
             return await self.async_step_local_mqtt()
         if not _local_mqtt_connected(self.hass):
             return self.async_abort(reason="local_mqtt_unavailable")
-        coordinator = self.hass.data.get(DOMAIN, {}).get(self._entry_id)
+        coordinator = get_entry_coordinator(self.hass, self._entry_id)
         try:
             connected = await coordinator.async_local_mqtt_connected(station) if coordinator is not None else False
         except (XSenseError, HomeAssistantError, ValueError, OSError, aiohttp.ClientError, TimeoutError):
@@ -775,7 +775,7 @@ class XSenseOptionsFlow(config_entries.OptionsFlow):
                 errors["host"] = "local_mqtt_invalid_host"
             else:
                 try:
-                    coordinator = self.hass.data.get(DOMAIN, {}).get(self._entry_id)
+                    coordinator = get_entry_coordinator(self.hass, self._entry_id)
                     if coordinator is None:
                         raise HomeAssistantError("X-Sense session is not ready")
                     await coordinator.async_configure_local_mqtt(
@@ -814,7 +814,7 @@ class XSenseOptionsFlow(config_entries.OptionsFlow):
             return await self.async_step_local_mqtt()
         connected = self._local_mqtt_link_confirmed
         if not connected:
-            coordinator = self.hass.data.get(DOMAIN, {}).get(self._entry_id)
+            coordinator = get_entry_coordinator(self.hass, self._entry_id)
             try:
                 connected = await coordinator.async_local_mqtt_connected(station) if coordinator is not None else False
             except (XSenseError, HomeAssistantError, ValueError, OSError, aiohttp.ClientError, TimeoutError):

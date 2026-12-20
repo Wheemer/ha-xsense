@@ -303,8 +303,15 @@ async def test_local_platforms_load_before_first_cloud_refresh(monkeypatch, mode
         async_start_camera_ai_history_polling=Mock(),
         async_schedule_deferred_refresh=Mock(),
     )
-    entry = SimpleNamespace(entry_id="local-entry", async_on_unload=Mock(), add_update_listener=Mock())
-    hass = SimpleNamespace(data={}, config_entries=SimpleNamespace())
+    entry = SimpleNamespace(
+        entry_id="local-entry", runtime_data=None, async_on_unload=Mock(), add_update_listener=Mock()
+    )
+    hass = SimpleNamespace(
+        data={},
+        config_entries=SimpleNamespace(
+            async_get_entry=lambda entry_id: entry if entry_id == entry.entry_id else None,
+        ),
+    )
     calls = []
     cloud_tasks = []
     async def setup_platforms(*_args):

@@ -2629,13 +2629,26 @@ def test_setup_entry_registers_recordings_runtime_when_camera_appears_later(
 
     coordinator = Coordinator()
 
+    loaded_entry = None
+
     class ConfigEntries:
         async def async_forward_entry_setups(self, entry, platforms):
             calls.append(("forward_platforms", tuple(platforms)))
 
+        def async_get_entry(self, entry_id):
+            if loaded_entry is not None and entry_id == loaded_entry.entry_id:
+                return loaded_entry
+            return None
+
+        def async_entries(self, _domain=None):
+            if loaded_entry is not None and getattr(loaded_entry, "runtime_data", None) is not None:
+                return [loaded_entry]
+            return []
+
     class Entry:
         entry_id = "entry-delayed-camera"
         options = {CONF_RECORDING_MEDIA_SYNC_ENABLED: True}
+        runtime_data = None
 
         def add_update_listener(self, listener):
             calls.append(("add_update_listener", listener.__name__))
@@ -2694,9 +2707,11 @@ def test_setup_entry_registers_recordings_runtime_when_camera_appears_later(
     )
 
     async def run_test():
+        nonlocal loaded_entry
         hass = Hass()
+        loaded_entry = Entry()
 
-        assert await xsense_module.async_setup_entry(hass, Entry())
+        assert await xsense_module.async_setup_entry(hass, loaded_entry)
         assert ("cleanup", "entry-delayed-camera") in calls
         assert "recordings_panel" not in calls
 

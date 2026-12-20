@@ -45,10 +45,10 @@ from .recordings_url import async_close_recording_session
 from .runtime import (
     clear_entry_coordinator,
     get_entry_coordinator,
+    iter_loaded_coordinators,
     set_entry_coordinator,
 )
 from .recordings_media import (
-    _looks_like_coordinator,
     async_clear_recording_event_clips,
     async_register_recording_services,
     async_register_recordings_media_source,
@@ -301,10 +301,7 @@ def _prune_domain_data_after_unload(hass: HomeAssistant) -> None:
     domain_data = hass.data.get(DOMAIN)
     if not isinstance(domain_data, dict):
         return
-    if any(
-        _looks_like_coordinator(value)
-        for value in domain_data.values()
-    ):
+    if iter_loaded_coordinators(hass):
         return
     async_close_recording_session(hass)
     remaining = {
