@@ -137,6 +137,33 @@ async def test_valid_empty_inventory_removes_last_station(empty):
     await c._async_refresh_inventory_if_due()
     assert client.houses["house"].stations == {}
     c._async_disconnect_mqtt.assert_awaited_once_with({"mqtt.example"})
+    assert client.get_stations.await_count == 3
+
+
+@pytest.mark.asyncio
+async def test_transient_empty_inventory_does_not_remove_live_station():
+    client = api()
+    await client.load_all()
+    parent = client.houses["house"].stations["station"]
+    child = parent.devices["child"]
+    child.set_data({"alarmStatus": "1"})
+    client.get_stations.side_effect = [{"stations": []}, {"stations": [station()]}]
+    await client.refresh_inventory()
+    assert client.houses["house"].stations["station"] is parent
+    assert parent.devices["child"] is child
+    assert child.data["alarmStatus"] is True
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("error", [APIFailure("offline"), asyncio.CancelledError()])
+async def test_empty_inventory_retry_failure_preserves_live_inventory(error):
+    client = api()
+    await client.load_all()
+    original = client.houses
+    client.get_stations.side_effect = [{"stations": []}, error]
+    with pytest.raises(type(error)):
+        await client.refresh_inventory()
+    assert client.houses is original
 
 
 @pytest.mark.parametrize("fresh", [

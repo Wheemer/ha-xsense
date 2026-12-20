@@ -1755,6 +1755,14 @@ class AsyncXSense(XSenseBase):
         await self.load_all(validate_inventory=True)
         refreshed = self.houses
         try:
+            # Retry an unexpectedly empty house once before retiring its live devices.
+            # Repeated empty responses remain eligible for genuine last-device removal.
+            if any(old.stations and house_id in refreshed
+                   and not refreshed[house_id].stations
+                   for house_id, old in previous.items()):
+                self.houses = previous
+                await self.load_all(validate_inventory=True)
+                refreshed = self.houses
             for house_id, fresh_house in refreshed.items():
                 old_house = previous.get(house_id)
                 if old_house is None:
@@ -1804,7 +1812,7 @@ class AsyncXSense(XSenseBase):
                     setattr(old_house, key, getattr(fresh_house, key))
                 old_house.stations = stations
                 refreshed[house_id] = old_house
-        except Exception:
+        except (Exception, asyncio.CancelledError):
             self.houses = previous
             raise
 
