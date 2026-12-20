@@ -126,16 +126,36 @@ async def test_removed_station_retires_only_affected_broker():
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize("empty", [{"stations": []}, {"stations": [], "cameras": []}, {"cameras": []}])
-async def test_empty_inventory_cannot_erase_existing_devices(empty):
+async def test_valid_empty_inventory_removes_last_station(empty):
     client = api()
     await client.load_all()
     original = client.houses
     parent = original["house"].stations["station"]
     client.get_stations.return_value = empty
-    with pytest.raises(APIFailure, match="inventory stations"):
-        await client.refresh_inventory()
-    assert client.houses is original
-    assert client.houses["house"].stations["station"] is parent
+    c = coordinator(client)
+    c._async_disconnect_mqtt = AsyncMock()
+    await c._async_refresh_inventory_if_due()
+    assert client.houses["house"].stations == {}
+    c._async_disconnect_mqtt.assert_awaited_once_with({"mqtt.example"})
+
+
+@pytest.mark.parametrize("fresh", [
+    SimpleNamespace(entity_id="old", sn="replacement", type="XS0B-MR"),
+    SimpleNamespace(entity_id="old", sn="serial", type="XP0A-MR"),
+])
+def test_replacement_cannot_inherit_old_live_object(fresh):
+    from custom_components.xsense.python_xsense.async_xsense import _match_inventory_item
+    old = SimpleNamespace(entity_id="old", sn="serial", type="XS0B-MR")
+    assert _match_inventory_item([old], fresh, set()) is None
+
+
+def test_ambiguous_serial_with_changed_ids_is_not_matched():
+    from custom_components.xsense.python_xsense.async_xsense import _match_inventory_item
+    old = [SimpleNamespace(entity_id=i, sn="serial", type="XS0B-MR") for i in ("a", "b")]
+    fresh = SimpleNamespace(entity_id="new", sn="serial", type="XS0B-MR")
+    assert _match_inventory_item(old, fresh, set()) is None
+    assert _match_inventory_item(old, fresh, {id(old[0])}) is None
+    assert _match_inventory_item(old[:1], fresh, set(), [fresh, fresh]) is None
 
 
 @pytest.mark.asyncio

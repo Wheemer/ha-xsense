@@ -1755,7 +1755,6 @@ class AsyncXSense(XSenseBase):
         await self.load_all(validate_inventory=True)
         refreshed = self.houses
         try:
-            _reject_empty_inventory(previous, refreshed)
             for house_id, fresh_house in refreshed.items():
                 old_house = previous.get(house_id)
                 if old_house is None:
@@ -1764,7 +1763,8 @@ class AsyncXSense(XSenseBase):
                 used_stations: set[int] = set()
                 for station_id, fresh_station in fresh_house.stations.items():
                     station = _match_inventory_item(
-                        old_house.stations.values(), fresh_station, used_stations
+                        old_house.stations.values(), fresh_station, used_stations,
+                        fresh_house.stations.values(),
                     )
                     if station is None:
                         fresh_station.house = old_house
@@ -1775,7 +1775,8 @@ class AsyncXSense(XSenseBase):
                     used_children: set[int] = set()
                     for device_id, fresh_child in fresh_station.devices.items():
                         child = _match_inventory_item(
-                            station.devices.values(), fresh_child, used_children
+                            station.devices.values(), fresh_child, used_children,
+                            fresh_station.devices.values(),
                         )
                         if child is None:
                             child = fresh_child
@@ -4672,28 +4673,18 @@ def _camera_ai_assistant_key(event_object: str) -> str:
     return f"aiAssistant{_camel_suffix(event_object)}"
 
 
-def _reject_empty_inventory(previous, refreshed) -> None:
-    """Keep a populated house when the cloud returns no stations or cameras."""
-    for house_id, old_house in previous.items():
-        fresh_house = refreshed.get(house_id)
-        if fresh_house is None or not old_house.stations:
+def _match_inventory_item(old_items, fresh_item, used: set[int], fresh_items=None):
+    """Reuse verified physical identities without guessing among duplicate serials."""
+    matches = [item for item in old_items
+               if item.sn and item.sn == fresh_item.sn and item.type == fresh_item.type]
+    for item in matches:
+        if id(item) in used:
             continue
-        if not fresh_house.stations:
-            raise APIFailure("Cannot understand X-Sense inventory stations")
-
-
-def _match_inventory_item(old_items, fresh_item, used: set[int]):
-    """Reuse the live object for one station or child, including duplicate serials."""
-    unused = [item for item in old_items if id(item) not in used]
-    for item in unused:
         if item.entity_id == fresh_item.entity_id:
             return item
-    matches = [
-        item
-        for item in unused
-        if item.sn and item.sn == fresh_item.sn and item.type == fresh_item.type
-    ]
-    if matches:
+    fresh_count = sum(item.sn == fresh_item.sn and item.type == fresh_item.type
+                      for item in fresh_items) if fresh_items is not None else 1
+    if len(matches) == 1 and fresh_count == 1 and id(matches[0]) not in used:
         return matches[0]
     return None
 
