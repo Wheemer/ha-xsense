@@ -233,7 +233,7 @@ async def test_retirement_during_credential_preparation_prevents_dial():
     broker.disconnect.assert_called_once()
 
 
-@pytest.mark.parametrize("identifier,should_retry", [(134, False), (135, False), (137, True)])
+@pytest.mark.parametrize("identifier,should_retry", [(134, True), (135, True), (137, True)])
 @pytest.mark.asyncio
 async def test_paho_v2_connack_refusal_policy(identifier, should_retry):
     connection, broker = client()

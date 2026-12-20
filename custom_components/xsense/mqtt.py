@@ -32,7 +32,7 @@ from .mqtt_support import (
     matcher_for_topic,
 )
 from .python_xsense.aws_signer import AWSSigner
-from .python_xsense.exceptions import XSenseError
+from .python_xsense.exceptions import APIFailure, XSenseError
 from .python_xsense.mqtt_helper import MQTTHelper
 
 _LOGGER = logging.getLogger(__name__)
@@ -118,6 +118,7 @@ class XSenseMQTT:
         self._misc_timer: asyncio.TimerHandle | None = None
         self._reconnect_task: asyncio.Task | None = None
         self._should_reconnect: bool = True
+        self._auth_refused = False
         self._subscription_id: int = 0
 
     # def _async_ha_started
@@ -361,9 +362,11 @@ class XSenseMQTT:
             now = monotonic()
             last = self._last_forced_credential_refresh
             cooling_down = last is not None and now - last < MQTT_CREDENTIAL_REFRESH_COOLDOWN
+            if self._auth_refused and cooling_down:
+                raise APIFailure("X-Sense MQTT authorization refresh is in cooldown")
             force_refresh = (
                 not cooling_down
-                and self._websocket_failures >= WEBSOCKET_FAILURES_BEFORE_CREDENTIAL_REFRESH
+                and (self._auth_refused or self._websocket_failures >= WEBSOCKET_FAILURES_BEFORE_CREDENTIAL_REFRESH)
             )
             if force_refresh:
                 # Count failed exchanges too, so an API outage cannot bypass the limit.
@@ -371,6 +374,8 @@ class XSenseMQTT:
                 self._websocket_failures = 0
                 _LOGGER.debug("Refreshing X-Sense MQTT credentials after repeated WebSocket failures")
             args = (await self.async_get_signer(force_refresh, not cooling_down),)
+            if force_refresh:
+                self._auth_refused = False
         await self._async_run_connection_job(self.mqtt_helper.prepare_connection, *args)
 
     async def _async_open_connection(self) -> int | None:
@@ -770,8 +775,9 @@ class XSenseMQTT:
         if result_code != mqtt.CONNACK_ACCEPTED:
             # Callback API v2 normalizes MQTT 3.x refusals to MQTT 5 reason codes.
             if result_code.value in (134, 135):
-                self._should_reconnect = False
-                self.hass.create_task(self.async_disconnect())
+                # Broker refusal is not an unload. Retry with a rate-limited
+                # credential exchange rather than retiring the cloud client.
+                self._auth_refused = True
             _LOGGER.error(
                 "Unable to connect to the MQTT broker: %s",
                 mqtt.connack_string(result_code),
@@ -780,6 +786,7 @@ class XSenseMQTT:
             return
 
         self.connected = True
+        self._auth_refused = False
         self._connection_generation += 1
 
         self.config_entry.async_create_background_task(
