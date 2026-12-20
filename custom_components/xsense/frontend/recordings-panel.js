@@ -3030,9 +3030,11 @@ class XSenseRecordingsPanel extends HTMLElement {
       const contentType = response.headers.get("content-type") || "";
       if (this.isHlsResponse(contentType, response.url || signedPath)) {
         const preparedHlsPath = response.headers.get("Content-Location") || signedPath;
+        const signedHlsPath = await this.signPath(preparedHlsPath);
+        if (!isCurrent()) return;
         const leadingAac = response.headers.get("X-XSense-HLS-Leading-AAC") || clip.hls_leading_aac || "";
         const playbackMode = response.headers.get("X-XSense-HLS-Playback-Mode") || clip.hls_playback_mode || "";
-        this.setPlaybackUrl(key, preparedHlsPath, "hls", {
+        this.setPlaybackUrl(key, signedHlsPath, "hls", {
           leadingAac,
           playbackMode,
         });

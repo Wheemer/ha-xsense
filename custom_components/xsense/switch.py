@@ -15,6 +15,8 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_platform
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
+
+from .runtime import get_entry_coordinator
 from .const import DOMAIN, LOGGER
 from .coordinator import XSenseDataUpdateCoordinator
 from .entity import (
@@ -37,6 +39,7 @@ from .python_xsense.device import Device
 from .python_xsense.entity import Entity
 from .python_xsense.entity_map import EntityType
 
+PARALLEL_UPDATES = 1
 ATTR_ENABLED = "enabled"
 ATTR_END_TIME = "end_time"
 ATTR_GROUP_ID = "group_id"
@@ -699,7 +702,7 @@ async def async_setup_entry(
     async_add_entities: AddEntitiesCallback,
 ) -> None:
     """Set up the X-Sense switch entry."""
-    coordinator: XSenseDataUpdateCoordinator = hass.data[DOMAIN][entry.entry_id]
+    coordinator: XSenseDataUpdateCoordinator = get_entry_coordinator(hass, entry.entry_id)
     platform = entity_platform.current_platform.get()
     if platform is not None:
         platform.async_register_entity_service(

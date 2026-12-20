@@ -20,6 +20,7 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers import selector
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
+from .runtime import get_entry_coordinator
 from .const import (
     CONF_RECORDING_CACHE_MAX_SIZE_MB,
     CONF_RECORDING_CACHE_MODE,
@@ -623,7 +624,7 @@ class XSenseOptionsFlow(config_entries.OptionsFlow):
 
     def _local_mqtt_devices(self):
         from .native_mqtt import mark_device
-        coordinator = getattr(self.hass, "data", {}).get(DOMAIN, {}).get(self._entry_id)
+        coordinator = get_entry_coordinator(self.hass, self._entry_id)
         data = getattr(coordinator, "data", None) or {}
         return {
             key: device for device in (mark_device(self.hass, item) for item in data.get("devices", {}).values())
@@ -631,8 +632,7 @@ class XSenseOptionsFlow(config_entries.OptionsFlow):
         }
 
     def _local_mqtt_stations(self):
-        coordinator = getattr(self, "hass", None)
-        coordinator = getattr(coordinator, "data", {}).get(DOMAIN, {}).get(self._entry_id)
+        coordinator = get_entry_coordinator(self.hass, self._entry_id)
         data = getattr(coordinator, "data", None) or {}
         stations = {
             str(key): station for key, station in data.get("stations", {}).items()
@@ -666,7 +666,7 @@ class XSenseOptionsFlow(config_entries.OptionsFlow):
                 self._local_mqtt_link_confirmed = False
                 if user_input.get("change_broker"):
                     return await self.async_step_local_mqtt_broker()
-                coordinator = self.hass.data.get(DOMAIN, {}).get(self._entry_id)
+                coordinator = get_entry_coordinator(self.hass, self._entry_id)
                 try:
                     configuration = (
                         await coordinator.async_local_mqtt_configuration(station)
@@ -724,7 +724,7 @@ class XSenseOptionsFlow(config_entries.OptionsFlow):
             return await self.async_step_local_mqtt()
         if not _local_mqtt_connected(self.hass):
             return self.async_abort(reason="local_mqtt_unavailable")
-        coordinator = self.hass.data.get(DOMAIN, {}).get(self._entry_id)
+        coordinator = get_entry_coordinator(self.hass, self._entry_id)
         try:
             connected = await coordinator.async_local_mqtt_connected(station) if coordinator is not None else False
         except (XSenseError, HomeAssistantError, ValueError, OSError, aiohttp.ClientError, TimeoutError):
@@ -774,7 +774,7 @@ class XSenseOptionsFlow(config_entries.OptionsFlow):
                 errors["host"] = "local_mqtt_invalid_host"
             else:
                 try:
-                    coordinator = self.hass.data.get(DOMAIN, {}).get(self._entry_id)
+                    coordinator = get_entry_coordinator(self.hass, self._entry_id)
                     if coordinator is None:
                         raise HomeAssistantError("X-Sense session is not ready")
                     await coordinator.async_configure_local_mqtt(
@@ -813,7 +813,7 @@ class XSenseOptionsFlow(config_entries.OptionsFlow):
             return await self.async_step_local_mqtt()
         connected = self._local_mqtt_link_confirmed
         if not connected:
-            coordinator = self.hass.data.get(DOMAIN, {}).get(self._entry_id)
+            coordinator = get_entry_coordinator(self.hass, self._entry_id)
             try:
                 connected = await coordinator.async_local_mqtt_connected(station) if coordinator is not None else False
             except (XSenseError, HomeAssistantError, ValueError, OSError, aiohttp.ClientError, TimeoutError):
@@ -887,7 +887,7 @@ def _entry_has_cameras(hass: HomeAssistant | None, entry_id: str) -> bool:
     if hass is None:
         return True
 
-    coordinator = hass.data.get(DOMAIN, {}).get(entry_id)
+    coordinator = get_entry_coordinator(hass, entry_id)
     data = getattr(coordinator, "data", None)
     if not isinstance(data, dict):
         registry = er.async_get(hass)

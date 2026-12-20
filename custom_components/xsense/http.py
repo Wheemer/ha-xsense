@@ -7,7 +7,7 @@ import mimetypes
 import re
 import secrets
 from copy import deepcopy
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from time import monotonic
 from typing import Any
@@ -15,8 +15,10 @@ from urllib.parse import quote, urljoin, urlparse
 
 from aiohttp import ClientResponseError, web
 from homeassistant.components import http
+from homeassistant.components.http import require_admin
+from homeassistant.components.http.auth import async_sign_path
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from .recordings_url import async_get_recording_session as async_get_clientsession
 
 from .const import (
     CONF_RECORDING_MEDIA_CLIPS_ORDER,
@@ -29,6 +31,7 @@ from .const import (
 )
 from .recordings_gate import has_any_camera_entities
 from .recordings_io import async_recording_job, recording_config_snapshot
+from .recordings_url import async_recording_get, recording_url_syntax_allowed
 from .recordings_media import (
     HLS_MIME_TYPE,
     XSenseRecordingsMediaSource,
@@ -286,6 +289,7 @@ class XSenseRecordingsPanelDataView(http.HomeAssistantView):
         """Initialize the panel data view."""
         self.hass = hass
 
+    @require_admin
     async def get(self, request: web.Request) -> web.Response:
         """Return panel data."""
         if not _recordings_runtime_available(self.hass):
@@ -314,6 +318,7 @@ class XSenseRecordingsPanelDebugView(http.HomeAssistantView):
         """Initialize the panel debug view."""
         self.hass = hass
 
+    @require_admin
     async def post(self, request: web.Request) -> web.Response:
         """Log one recordings panel frontend diagnostic event."""
         if not _recordings_runtime_available(self.hass):
@@ -395,7 +400,7 @@ class XSenseRecordingsPanelPlaybackView(http.HomeAssistantView):
                 token, "root.m3u8"
             )
             return web.Response(
-                text=playlist,
+                text=_sign_hls_playlist(self.hass, playlist),
                 content_type=HLS_MIME_TYPE,
                 headers=headers,
             )
@@ -515,7 +520,7 @@ class XSenseRecordingsPanelPlaybackView(http.HomeAssistantView):
                 **_hls_playback_response_headers(clip),
             }
             return web.Response(
-                text=playlist,
+                text=_sign_hls_playlist(self.hass, playlist),
                 content_type=HLS_MIME_TYPE,
                 headers=headers,
             )
@@ -552,7 +557,7 @@ class XSenseRecordingsHlsSegmentView(http.HomeAssistantView):
 
     url = f"/api/{DOMAIN}/recordings/hls/{{token}}/{{filename:.+}}"
     name = f"api:{DOMAIN}:recordings:hls"
-    requires_auth = False
+    requires_auth = True
 
     def __init__(self, hass: HomeAssistant) -> None:
         """Initialize the HLS segment view."""
@@ -598,7 +603,7 @@ class XSenseRecordingsHlsSegmentView(http.HomeAssistantView):
                 segment_base,
             )
             return web.Response(
-                text=playlist,
+                text=_sign_hls_playlist(self.hass, playlist),
                 content_type=HLS_MIME_TYPE,
                 headers=headers,
             )
@@ -695,6 +700,7 @@ class XSenseRecordingsCacheManagementView(http.HomeAssistantView):
         """Initialize the cache management view."""
         self.hass = hass
 
+    @require_admin
     async def delete(
         self, request: web.Request, scope: str, entry_id: str
     ) -> web.Response:
@@ -961,7 +967,6 @@ def _hls_proxy_session(hass: HomeAssistant, token: str) -> dict[str, Any] | None
     if float(data.get("expires", 0)) <= monotonic():
         tokens.pop(token, None)
         return None
-    data["expires"] = monotonic() + HLS_SEGMENT_TOKEN_TTL
     return data
 
 
@@ -1091,7 +1096,7 @@ async def _async_hls_proxy_resource_response(
         if not playlist.startswith("#EXTM3U"):
             raise web.HTTPNotFound(reason="Invalid X-Sense HLS playlist")
         return web.Response(
-            text=playlist,
+            text=_sign_hls_playlist(hass, playlist),
             content_type=HLS_MIME_TYPE,
             headers={"Cache-Control": "private, max-age=60"},
         )
@@ -1124,7 +1129,7 @@ async def _async_hls_proxy_resource_response(
         resource["kind"] = "rewritten_playlist"
         resource["playlist"] = playlist
         return web.Response(
-            text=playlist,
+            text=_sign_hls_playlist(hass, playlist),
             content_type=HLS_MIME_TYPE,
             headers={"Cache-Control": "private, max-age=60"},
         )
@@ -1148,7 +1153,7 @@ async def _async_fetch_proxy_resource(
     async with (
         asyncio.timeout(PROXY_RESOURCE_TIMEOUT_SECONDS),
         limiter,
-        session.get(url) as response,
+        async_recording_get(hass, session, url) as response,
     ):
         response.raise_for_status()
         if (response.content_length or 0) > PROXY_RESOURCE_MAX_BYTES:
@@ -1177,7 +1182,7 @@ def _normalized_content_type(content_type: str, url: str) -> str:
 def _hls_proxy_upstream_url(base_url: str, value: str) -> str:
     """Resolve and validate one upstream HLS resource URL."""
     url = urljoin(base_url, value)
-    if urlparse(url).scheme.lower() not in {"http", "https"}:
+    if not recording_url_syntax_allowed(url):
         raise RuntimeError("X-Sense HLS playlist contained an unsupported URL")
     return url
 
@@ -1205,6 +1210,39 @@ def _hls_segment_root(hass: HomeAssistant, token: str) -> Path | None:
         return None
     root = data.get("root")
     return root if isinstance(root, Path) else None
+
+
+
+def _sign_hls_url(hass: HomeAssistant, path: str) -> str:
+    """Return a Home Assistant signed URL for one HLS path."""
+    if not path.startswith("/"):
+        return path
+    signed = async_sign_path(
+        hass, path, timedelta(seconds=HLS_SEGMENT_TOKEN_TTL)
+    )
+    if "authSig=" not in signed:
+        raise RuntimeError("X-Sense HLS URL could not be signed")
+    return signed
+
+
+def _sign_hls_playlist(hass: HomeAssistant, playlist: str) -> str:
+    """Sign token-scoped HLS playlist URLs for authenticated playback."""
+    signed: list[str] = []
+    for line in playlist.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("/api/"):
+            signed.append(_sign_hls_url(hass, stripped))
+            continue
+        uri = None
+        if 'URI="' in line:
+            start = line.find('URI="') + 5
+            end = line.find('"', start)
+            if end > start:
+                uri = line[start:end]
+        if uri and uri.startswith("/api/"):
+            line = line.replace(f'URI="{uri}"', f'URI="{_sign_hls_url(hass, uri)}"', 1)
+        signed.append(line)
+    return "\n".join(signed) + ("\n" if playlist.endswith("\n") else "")
 
 
 def _hls_playlist_for_response(playlist_path: Path, segment_base_url: str) -> str:

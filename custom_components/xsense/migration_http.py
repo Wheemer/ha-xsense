@@ -24,6 +24,7 @@ from homeassistant.helpers import instance_id
 from homeassistant.helpers import label_registry as lr
 from homeassistant.util.yaml import load_yaml
 
+from .runtime import get_entry_coordinator
 from .migration import (
     DEVICE_FIELDS,
     ENTITY_FIELDS,
@@ -288,7 +289,7 @@ class MigrationView(HomeAssistantView):
                 raise MigrationError("Invalid integration preferences")
             registry = er.async_get(self.hass)
             from .entity import coordinator_stations
-            coordinator = self.hass.data.get("xsense", {}).get(entry.entry_id)
+            coordinator = get_entry_coordinator(self.hass, entry.entry_id)
             stations = list(coordinator_stations(coordinator).values()) if coordinator else []
             planned, legacy = legacy_alarm_snapshot(
                 source, current, stations, set(registry.entities),

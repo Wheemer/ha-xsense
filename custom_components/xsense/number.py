@@ -12,6 +12,8 @@ from homeassistant.const import PERCENTAGE, EntityCategory, UnitOfTemperature
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
+
+from .runtime import get_entry_coordinator
 from .const import DOMAIN
 from .coordinator import XSenseDataUpdateCoordinator
 from .entity import (
@@ -28,6 +30,7 @@ from .python_xsense.entity import Entity
 from .python_xsense.entity_map import EntityType
 from .python_xsense.mapping import safe_float
 
+PARALLEL_UPDATES = 1
 
 def has_data(key: str) -> Callable[[Entity], bool]:
     """Return an exists function for a X-Sense data key."""
@@ -526,7 +529,7 @@ async def async_setup_entry(
     async_add_entities: AddEntitiesCallback,
 ) -> None:
     """Set up X-Sense number entities."""
-    coordinator: XSenseDataUpdateCoordinator = hass.data[DOMAIN][entry.entry_id]
+    coordinator: XSenseDataUpdateCoordinator = get_entry_coordinator(hass, entry.entry_id)
     non_camera_descriptions = tuple(description for description in NUMBERS if description.addx_key is None)
 
     def _entities(should_add, discovery_devices) -> list[Device]:

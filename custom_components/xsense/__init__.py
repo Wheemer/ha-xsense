@@ -41,8 +41,14 @@ from .identity_store import (
 )
 from .python_xsense.async_xsense import is_camera_entity
 from .recordings_gate import has_camera_entities, has_loaded_camera_entities
+from .recordings_url import async_close_recording_session
+from .runtime import (
+    clear_entry_coordinator,
+    get_entry_coordinator,
+    iter_loaded_coordinators,
+    set_entry_coordinator,
+)
 from .recordings_media import (
-    _looks_like_coordinator,
     async_clear_recording_event_clips,
     async_register_recording_services,
     async_register_recordings_media_source,
@@ -295,11 +301,9 @@ def _prune_domain_data_after_unload(hass: HomeAssistant) -> None:
     domain_data = hass.data.get(DOMAIN)
     if not isinstance(domain_data, dict):
         return
-    if any(
-        _looks_like_coordinator(value)
-        for value in domain_data.values()
-    ):
+    if iter_loaded_coordinators(hass):
         return
+    async_close_recording_session(hass)
     remaining = {
         key: value
         for key, value in domain_data.items()
@@ -333,6 +337,7 @@ def _cleanup_recordings_runtime(hass: HomeAssistant, entry_id: str | None = None
     if entry_id:
         _cleanup_recordings_entry(hass, entry_id)
     if not _has_any_camera_entities(hass):
+        async_close_recording_session(hass)
         async_stop_hls_playback_profile_migration(hass)
         async_unregister_recordings_panel(hass)
         async_unregister_recording_services(hass)
@@ -344,13 +349,13 @@ async def _async_register_recordings_runtime(
     hass: HomeAssistant, entry: ConfigEntry
 ) -> None:
     """Register reloadable recordings UI/runtime pieces once cameras are present."""
-    owner = hass.data.get(DOMAIN, {}).get(entry.entry_id)
+    owner = get_entry_coordinator(hass, entry.entry_id)
     await async_register_recordings_panel(hass)
-    if hass.data.get(DOMAIN, {}).get(entry.entry_id) is not owner:
+    if get_entry_coordinator(hass, entry.entry_id) is not owner:
         _cleanup_recordings_runtime(hass)
         return
     await async_register_recording_services(hass)
-    if hass.data.get(DOMAIN, {}).get(entry.entry_id) is not owner:
+    if get_entry_coordinator(hass, entry.entry_id) is not owner:
         _cleanup_recordings_runtime(hass)
         return
     async_register_recordings_media_source(hass)
@@ -803,7 +808,7 @@ async def _async_run_startup_maintenance(
     coordinator: XSenseDataUpdateCoordinator,
 ) -> None:
     """Run registry and repair maintenance after HA startup."""
-    if hass.data.get(DOMAIN, {}).get(entry.entry_id) is not coordinator:
+    if get_entry_coordinator(hass, entry.entry_id) is not coordinator:
         return
 
     async_track_unprovided_entities(hass, entry)
@@ -887,10 +892,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     except BaseException:
         try:
             domain_data = hass.data.get(DOMAIN, {})
-            if domain_data.get(entry.entry_id) is coordinator:
+            if get_entry_coordinator(hass, entry.entry_id) is coordinator:
                 with suppress(Exception):
                     await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
-                domain_data.pop(entry.entry_id)
+                clear_entry_coordinator(hass, entry, coordinator)
             async_cancel_recording_cache_tasks(hass, entry.entry_id)
             _cleanup_recordings_runtime(hass, entry.entry_id)
             _prune_domain_data_after_unload(hass)
@@ -918,7 +923,7 @@ async def _async_setup_entry_runtime(
         await coordinator.async_config_entry_first_refresh()
     await async_load_identity_store(hass, entry, coordinator)
 
-    hass.data.setdefault(DOMAIN, {})[entry.entry_id] = coordinator
+    set_entry_coordinator(hass, entry, coordinator)
     recordings_runtime_registered = _has_camera_entities(coordinator.data)
     if recordings_runtime_registered:
         await _async_register_recordings_runtime(hass, entry)
@@ -932,10 +937,10 @@ async def _async_setup_entry_runtime(
         nonlocal recordings_runtime_registered, recordings_registration_pending
         nonlocal recordings_registration_attempted
         try:
-            if hass.data.get(DOMAIN, {}).get(entry.entry_id) is not coordinator:
+            if get_entry_coordinator(hass, entry.entry_id) is not coordinator:
                 return
             await _async_register_recordings_runtime(hass, entry)
-            if hass.data.get(DOMAIN, {}).get(entry.entry_id) is not coordinator:
+            if get_entry_coordinator(hass, entry.entry_id) is not coordinator:
                 return
             if _has_camera_entities(coordinator.data):
                 recordings_runtime_registered = True
@@ -943,7 +948,7 @@ async def _async_setup_entry_runtime(
                 _cleanup_recordings_runtime(hass, entry.entry_id)
                 recordings_registration_attempted = False
         except Exception:  # noqa: BLE001 - defer recordings setup failures until a later update.
-            if hass.data.get(DOMAIN, {}).get(entry.entry_id) is coordinator:
+            if get_entry_coordinator(hass, entry.entry_id) is coordinator:
                 if _has_camera_entities(coordinator.data):
                     async_stop_recording_media_sync(hass, entry.entry_id)
                 else:
@@ -960,7 +965,7 @@ async def _async_setup_entry_runtime(
         """Register recordings runtime if cameras appear after setup."""
         nonlocal recordings_runtime_registered, recordings_registration_pending
         nonlocal recordings_registration_attempted
-        if hass.data.get(DOMAIN, {}).get(entry.entry_id) is not coordinator:
+        if get_entry_coordinator(hass, entry.entry_id) is not coordinator:
             return
         has_cameras = _has_camera_entities(coordinator.data)
         if (
@@ -1043,15 +1048,15 @@ async def _async_options_updated(hass: HomeAssistant, entry: ConfigEntry) -> Non
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Unload a config entry."""
-    current = hass.data.get(DOMAIN, {}).get(entry.entry_id)
+    current = get_entry_coordinator(hass, entry.entry_id)
     drain = getattr(current, "async_drain_mqtt_messages", None)
     if drain is not None:
         await drain()
     unload_ok = await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
 
     if unload_ok:
-        coordinator: XSenseDataUpdateCoordinator | None = hass.data.get(DOMAIN, {}).pop(
-            entry.entry_id, None
+        coordinator: XSenseDataUpdateCoordinator | None = clear_entry_coordinator(
+            hass, entry
         )
         async_cancel_recording_cache_tasks(hass, entry.entry_id)
         _cleanup_recordings_entry(hass, entry.entry_id)
@@ -1069,7 +1074,7 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
 async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
     """Remove persisted identities only when the config entry is deleted."""
-    coordinator = hass.data.get(DOMAIN, {}).get(entry.entry_id)
+    coordinator = get_entry_coordinator(hass, entry.entry_id)
     await async_remove_identity_store(hass, entry, coordinator)
 
 
@@ -1077,8 +1082,8 @@ async def async_remove_config_entry_device(
     hass: HomeAssistant, entry: ConfigEntry, device_entry: dr.DeviceEntry
 ) -> bool:
     """Allow users to remove XSense devices no longer returned by the cloud API."""
-    coordinator: XSenseDataUpdateCoordinator | None = hass.data.get(DOMAIN, {}).get(
-        entry.entry_id
+    coordinator: XSenseDataUpdateCoordinator | None = get_entry_coordinator(
+        hass, entry.entry_id
     )
     if coordinator is None:
         return False
@@ -1094,13 +1099,16 @@ async def async_remove_config_entry_device(
         return False
 
     current_identifiers = set()
-    for station in data.get("stations", {}).values():
-        current_identifiers.add(station.entity_id)
-        current_identifiers.add(station.sn)
-
-    for device in data.get("devices", {}).values():
-        current_identifiers.add(device.entity_id)
-        current_identifiers.add(device.sn)
+    from .entity import _serial_identity
+    stable_ids = getattr(coordinator, "_xsense_stable_device_ids", {})
+    for entity in (*data.get("stations", {}).values(), *data.get("devices", {}).values()):
+        current_identifiers.add(entity.entity_id)
+        current_identifiers.add(entity.sn)
+        # Registry identifiers survive cloud route changes. Only protect saved
+        # identities still represented by a current device, not every old ID.
+        if (identity := _serial_identity(entity)) is not None:
+            if stable_id := stable_ids.get(identity):
+                current_identifiers.add(stable_id)
 
     return not any(
         identifier

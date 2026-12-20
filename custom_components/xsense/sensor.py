@@ -25,6 +25,7 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.typing import StateType
 
+from .runtime import get_entry_coordinator
 from .const import DOMAIN, NON_ENTITY_DIAGNOSTIC_SENSOR_KEYS, STATE_SIGNAL
 from .entity import (
     XSenseEntity,
@@ -39,6 +40,8 @@ from .python_xsense.entity import Entity
 from .python_xsense.entity_map import EntityType, entities
 from .python_xsense.mapping import bool_state
 
+PARALLEL_UPDATES = 0
+
 UNIT_PARTS_PER_MILLION = getattr(
     getattr(ha_const, "UnitOfRatio", None), "PARTS_PER_MILLION", "ppm"
 )
@@ -48,7 +51,6 @@ if TYPE_CHECKING:
     from collections.abc import Collection
 
     from .coordinator import XSenseDataUpdateCoordinator
-
 
 # These models report physical self-tests but have no remote self-test command.
 SELF_TEST_REPORT_ONLY_MODELS = {"SC06-WX", "XS01-WX", "XS0B-iR"}
@@ -844,7 +846,7 @@ async def async_setup_entry(
     async_add_entities: AddEntitiesCallback,
 ) -> None:
     """Set up the xsense sensor entry."""
-    coordinator: XSenseDataUpdateCoordinator = hass.data[DOMAIN][entry.entry_id]
+    coordinator: XSenseDataUpdateCoordinator = get_entry_coordinator(hass, entry.entry_id)
 
     def _entities(should_add, discovery_devices) -> list[Device]:
         devices: list[Device] = []

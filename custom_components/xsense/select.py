@@ -11,6 +11,8 @@ from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
+
+from .runtime import get_entry_coordinator
 from .const import DOMAIN
 from .coordinator import XSenseDataUpdateCoordinator
 from .entity import (
@@ -26,6 +28,7 @@ from .python_xsense.device import Device
 from .python_xsense.entity import Entity
 from .python_xsense.entity_map import EntityType
 
+PARALLEL_UPDATES = 1
 CAMERA_MOTION_SENSITIVITY_VALUES: dict[str, int] = {
     "high": 1,
     "medium": 2,
@@ -431,7 +434,7 @@ async def async_setup_entry(
     async_add_entities: AddEntitiesCallback,
 ) -> None:
     """Set up X-Sense select entities."""
-    coordinator: XSenseDataUpdateCoordinator = hass.data[DOMAIN][entry.entry_id]
+    coordinator: XSenseDataUpdateCoordinator = get_entry_coordinator(hass, entry.entry_id)
     non_camera_descriptions = tuple(description for description in SELECTS if description.addx_key is None)
 
     def _entities(should_add, discovery_devices) -> list[Device]:

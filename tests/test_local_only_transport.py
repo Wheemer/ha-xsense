@@ -167,6 +167,48 @@ async def test_station_mode_can_be_disabled_from_saved_inventory_during_cloud_ou
     assert result["data"][CONF_LOCAL_MQTT_ONLY] == {}
 
 
+@pytest.mark.parametrize("cloud_inventory", [True, False])
+async def test_runtime_only_coordinator_exposes_local_menu_and_station_selection(monkeypatch, cloud_inventory):
+    from custom_components.xsense import config_flow
+    from custom_components.xsense.runtime import set_entry_coordinator
+
+    _, station = make_house()
+    device = station.devices["cloud-selected"]
+    saved = {local_device_key(device): local_device_record(device)}
+    restored = restore_local_devices({CONF_LOCAL_MQTT_ONLY: saved})
+    devices = station.devices if cloud_inventory else restored
+    coordinator = SimpleNamespace(
+        data={"stations": {"station": station} if cloud_inventory else {}, "devices": devices},
+        _local_only_devices={} if cloud_inventory else restored,
+        async_local_mqtt_configuration=AsyncMock(return_value=(None, None)),
+    )
+    entry = SimpleNamespace(entry_id="runtime-only", options={CONF_LOCAL_MQTT_ONLY: saved})
+    hass = SimpleNamespace(data={}, config_entries=SimpleNamespace(
+        async_get_entry=lambda key: entry if key == entry.entry_id else None,
+        async_entries=lambda domain: [entry],
+    ))
+    set_entry_coordinator(hass, entry, coordinator)
+    assert entry.entry_id not in hass.data.get("xsense", {})
+    flow = XSenseOptionsFlow(entry)
+    flow.hass = hass
+    monkeypatch.setattr(config_flow, "_local_mqtt_connected", lambda _: True)
+    assert (await flow.async_step_init())["menu_options"] == ["backup", "local_mqtt"]
+    assert flow._local_mqtt_devices()
+    form = await flow.async_step_local_mqtt()
+    assert form["type"] == "form" and form["step_id"] == "local_mqtt"
+    station_key = next(iter(flow._local_mqtt_stations()))
+    selected = flow._local_mqtt_stations()[station_key]
+    form["data_schema"]({"station": station_key, "local_only": True})
+    result = await flow.async_step_local_mqtt({"station": station_key, "local_only": True})
+    assert result["type"] == "menu"
+    assert result["step_id"] == "local_mqtt_path"
+    assert flow._selected_local_mqtt_station() is selected
+    coordinator.async_local_mqtt_configuration.assert_awaited_once_with(selected)
+    result = await flow.async_step_local_mqtt({"station": station_key, "local_only": False})
+    assert result["type"] == "create_entry"
+    assert result["data"][CONF_LOCAL_MQTT_ONLY] == {}
+
+
 @pytest.mark.parametrize("model", ["XS01-M", "SC07-MR"])
 def test_new_child_inherits_station_mode_and_is_saved_for_cloud_down_restart(model):
     _, original = make_house()
@@ -303,8 +345,15 @@ async def test_local_platforms_load_before_first_cloud_refresh(monkeypatch, mode
         async_start_camera_ai_history_polling=Mock(),
         async_schedule_deferred_refresh=Mock(),
     )
-    entry = SimpleNamespace(entry_id="local-entry", async_on_unload=Mock(), add_update_listener=Mock())
-    hass = SimpleNamespace(data={}, config_entries=SimpleNamespace())
+    entry = SimpleNamespace(
+        entry_id="local-entry", runtime_data=None, async_on_unload=Mock(), add_update_listener=Mock()
+    )
+    hass = SimpleNamespace(
+        data={},
+        config_entries=SimpleNamespace(
+            async_get_entry=lambda entry_id: entry if entry_id == entry.entry_id else None,
+        ),
+    )
     calls = []
     cloud_tasks = []
     async def setup_platforms(*_args):

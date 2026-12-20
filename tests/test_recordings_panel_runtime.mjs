@@ -69,7 +69,7 @@ test("ready HLS keeps its token until viewer closure", async () => {
   panel.selectedClip = clip;
   await panel.prepareClipPlayback(clip);
   const key = panel.playbackKey(clip);
-  assert.equal(panel.playbackUrls.get(key), "/api/xsense/recordings/play/token-a/root.m3u8");
+  assert.equal(panel.playbackUrls.get(key), "/signed");
   assert.equal(releases.length, 0);
   await panel.closeViewer();
   assert.equal(panel.playbackUrls.size, 0);
