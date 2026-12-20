@@ -9,7 +9,7 @@ from collections.abc import Callable
 from contextlib import asynccontextmanager, suppress
 from datetime import UTC, datetime, timedelta
 from ipaddress import IPv4Address
-from time import perf_counter
+from time import monotonic, perf_counter
 from typing import Any
 
 import aiohttp
@@ -100,6 +100,8 @@ _IGNORED_TOPIC_SUFFIXES = ("/update/accepted", "/update/documents", "/update/rej
 _LOCAL_MQTT_SETTINGS_REPORT = "/shadow/name/2nd_haparamup/update"
 _LOCAL_MQTT_LINK_REPORT = "/shadow/name/2nd_halinkup/update"
 _LOCAL_MQTT_CONFIRM_TIMEOUT = 60
+INVENTORY_REFRESH_INTERVAL_SECONDS = 15 * 60
+INVENTORY_REFRESH_TIMEOUT_SECONDS = 30
 _MAINPAGE_ROUTING_FIELDS = frozenset({"stationSN", "stationSn", "devs"})
 _STATION_NETWORK_FIELDS = frozenset({"wifiRSSI", "wifiRssi", "ssid", "ip", "wifi_sw"})
 _SCOPED_STATION_FIELDS = _STATION_NETWORK_FIELDS | {"stationSN", "stationSn"}
@@ -628,16 +630,18 @@ class XSenseDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             else:
                 tasks[task] -= 1
 
-    async def _async_disconnect_mqtt(self) -> None:
+    async def _async_disconnect_mqtt(self, servers: set[str] | None = None) -> None:
         """Retire clients whose credential helper belongs to the old session."""
         tasks = self.__dict__.setdefault("_mqtt_retirement_tasks", {})
-        for mqtt in self.mqtt_servers.values():
+        for server, mqtt in list(self.mqtt_servers.items()):
+            if servers is not None and server not in servers:
+                continue
             if id(mqtt) not in tasks:
                 tasks[id(mqtt)] = asyncio.create_task(
                     self._async_retire_mqtt_client(mqtt),
                     name="X-Sense MQTT retirement",
                 )
-        self.mqtt_servers.clear()
+            self.mqtt_servers.pop(server, None)
         retiring = dict(tasks)
         if not retiring:
             return
@@ -1028,7 +1032,10 @@ class XSenseDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             if not self._initialized:
                 await self.xsense.load_all()
                 self._initialized = True
+                self._next_inventory_refresh = monotonic() + INVENTORY_REFRESH_INTERVAL_SECONDS
                 LOGGER.debug("Initial XSense discovery complete")
+            else:
+                await self._async_refresh_inventory_if_due()
 
             camera_data_refreshed = False
             if include_camera_update:
@@ -1100,6 +1107,34 @@ class XSenseDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 "stations": stations,
                 "devices": devices,
             }
+
+    async def _async_refresh_inventory_if_due(self) -> None:
+        """Bound inventory work independently from five-minute state polling."""
+        now = monotonic()
+        deadline = self.__dict__.get("_next_inventory_refresh")
+        if deadline is None:
+            self._next_inventory_refresh = now + INVENTORY_REFRESH_INTERVAL_SECONDS
+            return
+        if now < deadline:
+            return
+        # Retry a failed optional discovery at the next regular poll, not on
+        # every manual refresh or transient state-request retry.
+        self._next_inventory_refresh = now + DEFAULT_SCAN_INTERVAL
+        previous_topics = _inventory_topics(self.xsense.houses)
+        try:
+            async with asyncio.timeout(INVENTORY_REFRESH_TIMEOUT_SECONDS):
+                await self.xsense.refresh_inventory()
+        except (APIFailure, aiohttp.ClientError, TimeoutError, OSError) as error:
+            LOGGER.warning("X-Sense inventory refresh deferred (%s)", type(error).__name__)
+            return
+        self._next_inventory_refresh = monotonic() + INVENTORY_REFRESH_INTERVAL_SECONDS
+        current_topics = _inventory_topics(self.xsense.houses)
+        stale = {server for server, topics in previous_topics.items()
+                 if topics - current_topics.get(server, set())}
+        if stale:
+            # Retire only brokers with removed topics. New children/stations
+            # do not interrupt healthy subscriptions on other brokers.
+            await self._async_disconnect_mqtt(stale)
 
     def _promote_local_station_children(self, stations: dict, devices: dict) -> None:
         """Apply a station choice to children discovered after it was saved."""
@@ -2779,6 +2814,16 @@ def _fire_self_test_event(
         result_text,
         event_time,
     )
+
+
+def _inventory_topics(houses) -> dict[str, set[str]]:
+    """Describe house/station subscription owners without child telemetry."""
+    servers = {}
+    for house in houses.values():
+        topics = servers.setdefault(house.mqtt_server, set())
+        topics.add(str(house.house_id))
+        topics.update(station.shadow_name for station in house.stations.values())
+    return servers
 
 
 def _self_test_event_result(result: Any) -> str | None:
