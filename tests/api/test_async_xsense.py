@@ -380,6 +380,74 @@ def _test_jwt(claims):
     return f"{header}.{payload}."
 
 
+@pytest.mark.parametrize("username", [" user@example.com", "user@example.com ", "\tuser@example.com\n", "User@Example.COM"])
+def test_sync_login_trims_email_like_apk(monkeypatch, username):
+    captured = {}
+
+    class CapturingAWSSRP(FakeAWSSRP):
+        def __init__(self, **kwargs):
+            captured.update(kwargs)
+            super().__init__(**kwargs)
+
+    monkeypatch.setattr(base.boto3, "Session", lambda: FakeBotoSession())
+    monkeypatch.setattr(base, "AWSSRP", CapturingAWSSRP)
+    client = _login_client()
+    client.sync_login(username, "password")
+    assert captured["username"] == "user@example.com"
+    assert client.username == "user@example.com"
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("identity", [False, True])
+@pytest.mark.parametrize("entrypoint", ["setup", "coordinator"])
+async def test_normalized_login_reaches_cloud_and_camera_registration(monkeypatch, identity, entrypoint):
+    from custom_components.xsense import config_flow, coordinator
+
+    class Cognito(FakeCognitoClient):
+        def initiate_auth(self, **kwargs):
+            assert kwargs["AuthParameters"]["USERNAME"] == "user@example.com"
+            return super().initiate_auth(**kwargs)
+
+    monkeypatch.setattr(base.boto3, "Session", lambda: SimpleNamespace(
+        client=lambda *args, **kwargs: Cognito(session="challenge-session")))
+    monkeypatch.setattr(base, "AWSSRP", FakeAWSSRP)
+    client = async_xsense.AsyncXSense(SimpleNamespace())
+    calls = []
+
+    async def api_call(code, **kwargs):
+        calls.append(code)
+        if code == "101001":
+            return {"clientId": "client-id", "clientSecret": base64.b64encode(b"1400secretX").decode(),
+                    "cgtRegion": "us-east-1", "userPoolId": "us-east-1_pool"}
+        if code == "501001":
+            return {"cfgVersion": {"identityEnable": "1" if identity else "0"}}
+        assert kwargs["userName"] == "user@example.com"
+        if code == "101010":
+            assert kwargs["idToken"] == client.id_token
+            return {"identityId": "identity-id", "identityPoolId": "pool", "idProviderName": "provider"}
+        assert code == "101003"
+        return {"accessKeyId": "key", "secretAccessKey": "secret", "sessionToken": "token",
+                "expiration": "2099-01-01 00:00:00+0000"}
+
+    client.api_call = api_call
+    client._fetch_identity_aws_tokens = lambda *args: ("key", "secret", "token", datetime(2099, 1, 1, tzinfo=UTC))
+    if entrypoint == "setup":
+        monkeypatch.setattr(config_flow, "AsyncXSense", lambda *_args: client)
+        monkeypatch.setattr(config_flow, "async_get_clientsession", lambda _hass: object())
+        result = await config_flow.validate_input(SimpleNamespace(), " User@Example.COM ", "password")
+        assert result["title"] == "XSense Account user@example.com"
+    else:
+        await coordinator._async_init_and_login(client, " User@Example.COM ", "password")
+    assert calls == ["101001", "501001", "101010" if identity else "101003"]
+    assert client.access_token == "access"
+    assert client.signer.client_id == "key"
+    client.ipc_call = AsyncMock(return_value={"token": "camera-token"})
+    client.houses = {"house": SimpleNamespace(mqtt_region="eu-central-1")}
+    result = await client.register_ipc(SimpleNamespace(mqtt_region="eu-central-1"))
+    assert result == {"token": "camera-token"}
+    assert client.ipc_call.await_args.kwargs["userName"] == "user@example.com"
+
+
 def test_sync_login_truncates_password_to_app_limit(monkeypatch):
     captured = {}
 
@@ -483,7 +551,8 @@ def test_sync_login_uses_fresh_challenge_session_each_time(monkeypatch):
 
 
 @pytest.mark.parametrize("challenge_session", [None, "opaque-cognito-session"])
-def test_sync_login_session_contract_with_real_cognito_sdk(monkeypatch, challenge_session):
+@pytest.mark.parametrize("challenge_username", ["canonical-user", "alias-user"])
+def test_sync_login_session_contract_with_real_cognito_sdk(monkeypatch, challenge_session, challenge_username):
     """Validate the optional session through real botocore and SRP, without network I/O."""
     import boto3.session
     from botocore.stub import ANY, Stubber
@@ -494,12 +563,17 @@ def test_sync_login_session_contract_with_real_cognito_sdk(monkeypatch, challeng
     challenge = {
         "ChallengeName": "PASSWORD_VERIFIER",
         "ChallengeParameters": {
-            "USERNAME": "canonical-user", "USER_ID_FOR_SRP": "canonical-user",
+            "USERNAME": challenge_username, "USER_ID_FOR_SRP": "canonical-user",
             "SALT": "1234567890abcdef", "SRP_B": "123456789abcdef123456789abcdef",
             "SECRET_BLOCK": base64.b64encode(b"synthetic-secret-block").decode(),
         },
     }
-    expected = {"ClientId": "client-id", "ChallengeName": "PASSWORD_VERIFIER", "ChallengeResponses": ANY}
+    expected = {"ClientId": "client-id", "ChallengeName": "PASSWORD_VERIFIER", "ChallengeResponses": {
+        "USERNAME": challenge_username,
+        "PASSWORD_CLAIM_SECRET_BLOCK": ANY,
+        "PASSWORD_CLAIM_SIGNATURE": ANY,
+        "TIMESTAMP": ANY,
+    }}
     if challenge_session is not None:
         challenge["Session"] = challenge_session
         expected["Session"] = challenge_session
@@ -517,7 +591,7 @@ def test_sync_login_session_contract_with_real_cognito_sdk(monkeypatch, challeng
             client.userpool = "us-east-1_synthetic"
             client.sync_login("user@example.com", "password")
             assert client.access_token == "access"
-            assert client.userid == "canonical-user"
+            assert client.userid == challenge_username
             stubber.assert_no_pending_responses()
     finally:
         cognito.close()

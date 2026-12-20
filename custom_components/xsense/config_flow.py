@@ -352,7 +352,7 @@ async def validate_input(hass: HomeAssistant, email, password) -> dict[str, Any]
         await _async_init_and_login(session, email, password)
     except AuthFailed as ex:
         raise InvalidAuth(f"Login failed: {ex!s}") from ex
-    except APIFailure as ex:
+    except (APIFailure, aiohttp.ClientError, TimeoutError, OSError) as ex:
         raise CannotConnect from ex
     if not session.access_token:
         raise InvalidAuth
