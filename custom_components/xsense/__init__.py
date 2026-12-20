@@ -1099,13 +1099,16 @@ async def async_remove_config_entry_device(
         return False
 
     current_identifiers = set()
-    for station in data.get("stations", {}).values():
-        current_identifiers.add(station.entity_id)
-        current_identifiers.add(station.sn)
-
-    for device in data.get("devices", {}).values():
-        current_identifiers.add(device.entity_id)
-        current_identifiers.add(device.sn)
+    from .entity import _serial_identity
+    stable_ids = getattr(coordinator, "_xsense_stable_device_ids", {})
+    for entity in (*data.get("stations", {}).values(), *data.get("devices", {}).values()):
+        current_identifiers.add(entity.entity_id)
+        current_identifiers.add(entity.sn)
+        # Registry identifiers survive cloud route changes. Only protect saved
+        # identities still represented by a current device, not every old ID.
+        if (identity := _serial_identity(entity)) is not None:
+            if stable_id := stable_ids.get(identity):
+                current_identifiers.add(stable_id)
 
     return not any(
         identifier

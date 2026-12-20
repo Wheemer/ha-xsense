@@ -392,23 +392,19 @@ def test_sync_interval_uses_safe_default(monkeypatch, value, sync_enabled):
 
 
 @pytest.mark.parametrize("failed,downloaded", [(5, 0), (2, 3), (0, 3)])
-def test_cache_action_reports_failed_downloads(monkeypatch, failed, downloaded):
-    callbacks = {}
-    hass = SimpleNamespace(
-        data={},
-        services=SimpleNamespace(async_register=lambda domain, name, cb, **kw: callbacks.update({name: cb})),
-    )
+def test_cache_action_reports_failed_downloads(monkeypatch, failed, downloaded, tmp_path):
     monkeypatch.setattr(media, "async_cache_recording_media", AsyncMock(return_value={"failed": failed, "downloaded": downloaded}))
 
     async def run():
+        from homeassistant.core import HomeAssistant
+        hass = HomeAssistant(str(tmp_path))
         await media.async_register_recording_services(hass)
-        action = callbacks[media.SERVICE_CACHE_RECORDINGS]
         if failed:
             with pytest.raises(HomeAssistantError) as exc:
-                await action(SimpleNamespace(data={}))
+                await hass.services.async_call(DOMAIN, media.SERVICE_CACHE_RECORDINGS, {}, blocking=True)
             assert exc.value.translation_key == "recording_cache_failed"
             assert exc.value.translation_placeholders == {"failed": str(failed), "downloaded": str(downloaded)}
         else:
-            await action(SimpleNamespace(data={}))
+            await hass.services.async_call(DOMAIN, media.SERVICE_CACHE_RECORDINGS, {}, blocking=True)
 
     asyncio.run(run())

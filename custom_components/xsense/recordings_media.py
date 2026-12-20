@@ -32,6 +32,7 @@ from homeassistant.core import HomeAssistant, callback
 from .recordings_url import async_get_recording_session as async_get_clientsession
 from homeassistant.helpers.event import async_call_later, async_track_time_interval
 from homeassistant.helpers.storage import Store
+from homeassistant.helpers.service import async_register_admin_service
 
 from .recordings_url import async_recording_get
 from .cache_ownership import (
@@ -207,19 +208,22 @@ async def async_register_recording_services(hass: HomeAssistant) -> None:
             entry_id=call.data.get("entry_id"),
         )
 
-    hass.services.async_register(
+    async_register_admin_service(
+        hass,
         DOMAIN,
         SERVICE_REFRESH_RECORDINGS,
         _async_refresh_recordings,
         schema=SERVICE_REFRESH_RECORDINGS_SCHEMA,
     )
-    hass.services.async_register(
+    async_register_admin_service(
+        hass,
         DOMAIN,
         SERVICE_CACHE_RECORDINGS,
         _async_cache_recordings,
         schema=SERVICE_REFRESH_RECORDINGS_SCHEMA,
     )
-    hass.services.async_register(
+    async_register_admin_service(
+        hass,
         DOMAIN,
         SERVICE_CLEAR_RECORDINGS_CACHE,
         _async_clear_recordings_cache,
