@@ -78,6 +78,7 @@ async def async_register_recordings_panel(hass: HomeAssistant) -> None:
             sidebar_icon="mdi:video-box",
             module_url=_recordings_panel_module_url(),
             embed_iframe=False,
+            require_admin=True,
         )
         hass.data.setdefault(DOMAIN, {})["_recordings_panel_registered"] = True
 

@@ -29,10 +29,12 @@ from homeassistant.components.media_source.error import Unresolvable
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import EVENT_HOMEASSISTANT_STARTED
 from homeassistant.core import HomeAssistant, callback
-from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from .recordings_url import async_get_recording_session as async_get_clientsession
 from homeassistant.helpers.event import async_call_later, async_track_time_interval
 from homeassistant.helpers.storage import Store
+from homeassistant.helpers.service import async_register_admin_service
 
+from .recordings_url import async_recording_get
 from .cache_ownership import (
     CacheIdentityConflict,
     OwnershipError,
@@ -43,6 +45,7 @@ from .cache_ownership import (
     release_claims,
     save_ledger,
 )
+from .runtime import get_entry_coordinator, iter_loaded_coordinators
 from .const import (
     CONF_RECORDING_CACHE_MAX_SIZE_MB,
     CONF_RECORDING_CACHE_MODE,
@@ -205,19 +208,22 @@ async def async_register_recording_services(hass: HomeAssistant) -> None:
             entry_id=call.data.get("entry_id"),
         )
 
-    hass.services.async_register(
+    async_register_admin_service(
+        hass,
         DOMAIN,
         SERVICE_REFRESH_RECORDINGS,
         _async_refresh_recordings,
         schema=SERVICE_REFRESH_RECORDINGS_SCHEMA,
     )
-    hass.services.async_register(
+    async_register_admin_service(
+        hass,
         DOMAIN,
         SERVICE_CACHE_RECORDINGS,
         _async_cache_recordings,
         schema=SERVICE_REFRESH_RECORDINGS_SCHEMA,
     )
-    hass.services.async_register(
+    async_register_admin_service(
+        hass,
         DOMAIN,
         SERVICE_CLEAR_RECORDINGS_CACHE,
         _async_clear_recordings_cache,
@@ -246,11 +252,8 @@ async def async_refresh_recording_indexes(
 ) -> list[dict[str, Any]]:
     """Refresh cached recording indexes for configured X-Sense entries."""
     refreshed: list[dict[str, Any]] = []
-    domain_items = list(hass.data.get(DOMAIN, {}).items())
-    for current_entry_id, coordinator in domain_items:
+    for current_entry_id, coordinator in iter_loaded_coordinators(hass):
         if entry_id and current_entry_id != entry_id:
-            continue
-        if not _looks_like_coordinator(coordinator):
             continue
         manager = _recording_index_manager(hass, current_entry_id, coordinator)
         refreshed.append(await manager.async_index(force_refresh=force_refresh))
@@ -1475,7 +1478,7 @@ class XSenseRecordingsMediaSource(MediaSource):
     ) -> dict[str, Any]:
         """Download and rewrite one HLS playlist for local cached playback."""
         session = async_get_clientsession(self.hass)
-        async with session.get(url) as response:
+        async with async_recording_get(self.hass, session, url) as response:
             response.raise_for_status()
             content_type = response.headers.get("content-type", "")
             playlist_text = await response.text()
@@ -1624,7 +1627,7 @@ class XSenseRecordingsMediaSource(MediaSource):
     async def _async_download_hls_part(self, url: str) -> bytes:
         """Download one HLS segment, map, or key file."""
         session = async_get_clientsession(self.hass)
-        async with session.get(url) as response:
+        async with async_recording_get(self.hass, session, url) as response:
             response.raise_for_status()
             return await response.read()
 
@@ -1651,7 +1654,7 @@ class XSenseRecordingsMediaSource(MediaSource):
     async def _async_download_url(self, url: str, output_path: Path) -> dict[str, Any]:
         """Download one URL into the recording media cache."""
         session = async_get_clientsession(self.hass)
-        async with session.get(url) as response:
+        async with async_recording_get(self.hass, session, url) as response:
             response.raise_for_status()
             content_type = response.headers.get("content-type", "")
             payload = await response.read()
@@ -1799,11 +1802,9 @@ class XSenseRecordingsMediaSource(MediaSource):
         if not has_any_camera_entities(self.hass):
             return {"warning": "No X-Sense cameras configured.", "cameras": []}
 
-        domain_items = list(self.hass.data.get(DOMAIN, {}).items())
         managers = [
             _recording_index_manager(self.hass, entry_id, coordinator)
-            for entry_id, coordinator in domain_items
-            if _looks_like_coordinator(coordinator)
+            for entry_id, coordinator in iter_loaded_coordinators(self.hass)
         ]
         if not managers:
             return {"warning": "X-Sense is not configured.", "cameras": []}
@@ -4246,7 +4247,7 @@ async def _async_cache_ownership_evidence(hass, root: Path) -> dict[str, Any]:
         owners.update(managers)
     evidence: dict[str, Any] = {"claims": [], "serials": {}, "unresolved": []}
     for entry_id in owners:
-        coordinator = domain_data.get(entry_id)
+        coordinator = get_entry_coordinator(hass, entry_id)
         cameras = _coordinator_cameras(coordinator, entry_id)
         data = getattr(coordinator, "data", None)
         known_empty = (
@@ -4433,7 +4434,7 @@ def _prune_owned_media_cache(root, retention_days, max_bytes, protected, retenti
 def _entry_staging_serials(hass: HomeAssistant, entry_id: str) -> dict[str, str]:
     """Return only unambiguous known camera names for historical staging cleanup."""
     domain_data = hass.data.get(DOMAIN, {})
-    cameras = _coordinator_cameras(domain_data.get(entry_id), entry_id)
+    cameras = _coordinator_cameras(get_entry_coordinator(hass, entry_id), entry_id)
     manager = domain_data.get("_recording_indexes", {}).get(entry_id)
     cached = getattr(manager, "_cache", None)
     if isinstance(cached, dict):
@@ -4595,7 +4596,7 @@ def _entry_cache_prefixes(hass: HomeAssistant, entry_id: str) -> set[str] | None
     domain_data = hass.data.get(DOMAIN, {})
 
     def prefixes(owner: str) -> set[str]:
-        cameras = _coordinator_cameras(domain_data.get(owner), owner)
+        cameras = _coordinator_cameras(get_entry_coordinator(hass, owner), owner)
         manager = domain_data.get("_recording_indexes", {}).get(owner)
         cached = getattr(manager, "_cache", None)
         if isinstance(cached, dict):

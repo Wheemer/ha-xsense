@@ -116,6 +116,9 @@ After successful installation and configuration, the integration will be visible
 
 ____________________________________________________________
 
+## Removal
+To remove X-Sense, delete the integration from **Settings > Devices & services**, then uninstall the package. See [Updating](../UPDATING.md) before uninstalling if you need to keep device or entity customizations.
+
 ## Supported Devices
 This integration supports a variety of X-Sense devices. Supported entities depend on the data fields reported by each device and account. Here is a list of currently supported device families and confirmed models:
 - **Base station (SBS50)**: Central hub for X-Sense devices.

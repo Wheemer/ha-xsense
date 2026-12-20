@@ -23,6 +23,7 @@ from homeassistant.helpers.event import async_call_later
 from homeassistant.helpers.translation import async_get_translations
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
+from .runtime import get_entry_coordinator
 from .const import DOMAIN, MANUFACTURER
 from .coordinator import XSenseDataUpdateCoordinator
 from .entity import _device_info_str, coordinator_stations
@@ -33,6 +34,7 @@ from .frontend import (
     async_unregister_force_arm_panel,
 )
 
+PARALLEL_UPDATES = 1
 LOGGER = logging.getLogger(__name__)
 
 SAFEMODE_TO_STATE: dict[str, AlarmControlPanelState] = {
@@ -62,7 +64,7 @@ async def async_setup_entry(
     async_add_entities: AddEntitiesCallback,
 ) -> None:
     """Set up XSense alarm control panel entities from a config entry."""
-    coordinator: XSenseDataUpdateCoordinator = hass.data[DOMAIN][entry.entry_id]
+    coordinator: XSenseDataUpdateCoordinator = get_entry_coordinator(hass, entry.entry_id)
 
     platform = entity_platform.current_platform.get()
     added: set[str] = set()

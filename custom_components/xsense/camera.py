@@ -27,6 +27,7 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from webrtc_models import RTCIceCandidateInit
 
+from .runtime import get_entry_coordinator
 from .const import DOMAIN, LOGGER
 from .coordinator import XSenseDataUpdateCoordinator
 from .entity import (
@@ -43,6 +44,7 @@ from .python_xsense.async_xsense import (
 )
 from .python_xsense.exceptions import APIFailure, SessionExpired
 
+PARALLEL_UPDATES = 1
 
 def _webrtc_close_callers() -> list[dict[str, str | int]]:
     """Identify the cleanup caller without source lines or frame locals."""
@@ -78,7 +80,7 @@ async def async_setup_entry(
     async_add_entities: AddEntitiesCallback,
 ) -> None:
     """Set up X-Sense camera entities."""
-    coordinator: XSenseDataUpdateCoordinator = hass.data[DOMAIN][entry.entry_id]
+    coordinator: XSenseDataUpdateCoordinator = get_entry_coordinator(hass, entry.entry_id)
 
     entities = _camera_entities(coordinator)
     added_camera_keys = set().union(

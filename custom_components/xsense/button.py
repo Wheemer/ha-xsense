@@ -15,6 +15,8 @@ from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers import entity_platform
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
+
+from .runtime import get_entry_coordinator
 from .const import DOMAIN, LOGGER
 from .coordinator import XSenseDataUpdateCoordinator
 from .entity import (
@@ -34,6 +36,7 @@ from .python_xsense.async_xsense import (
 from .python_xsense.device import Device
 from .python_xsense.entity import Entity
 
+PARALLEL_UPDATES = 1
 
 async def run_action(entity: Entity, xsense: AsyncXSense, action: str) -> None:
     """Run an XSense action for either a child device or a station entity."""
@@ -139,7 +142,7 @@ async def async_setup_entry(
     async_add_entities: AddEntitiesCallback,
 ) -> None:
     """Set up the xsense button entry."""
-    coordinator: XSenseDataUpdateCoordinator = hass.data[DOMAIN][entry.entry_id]
+    coordinator: XSenseDataUpdateCoordinator = get_entry_coordinator(hass, entry.entry_id)
     platform = entity_platform.current_platform.get()
     if platform is not None:
         platform.async_register_entity_service(

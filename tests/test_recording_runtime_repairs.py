@@ -5,6 +5,15 @@ import importlib
 import os
 from pathlib import Path
 from types import SimpleNamespace
+
+class _AdminRequest(dict):
+    def __init__(self, query, transport=None):
+        super().__init__()
+        self["hass_user"] = SimpleNamespace(is_admin=True)
+        self.query = query
+        self.transport = transport
+
+
 from unittest.mock import AsyncMock
 
 import pytest
@@ -562,8 +571,8 @@ async def test_proxy_preparation_dropped_request_releases_token(
     monkeypatch.setattr(
         http, "async_schedule_temporary_recording_cleanup", lambda *args: None
     )
-    request = SimpleNamespace(
-        query={"serial": "A"}, transport=SimpleNamespace(is_closing=lambda: False)
+    request = _AdminRequest(
+        {"serial": "A"}, SimpleNamespace(is_closing=lambda: False)
     )
     task = asyncio.create_task(view.get(request, "a", "1", "2"))
     await entered.wait()
@@ -617,8 +626,8 @@ async def test_retained_preparation_dropped_request_releases_token(
         _async_file_job=read_playlist,
     )
     monkeypatch.setattr(http, "XSenseRecordingsMediaSource", lambda _: source)
-    request = SimpleNamespace(
-        query={"serial": "A"}, transport=SimpleNamespace(is_closing=lambda: False)
+    request = _AdminRequest(
+        {"serial": "A"}, SimpleNamespace(is_closing=lambda: False)
     )
     task = asyncio.create_task(view.get(request, "a", "1", "2"))
     await entered.wait()

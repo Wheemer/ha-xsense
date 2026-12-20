@@ -33,6 +33,7 @@ def test_late_registration_retries_failure_without_duplicate_tasks(monkeypatch):
         entry = SimpleNamespace(
             entry_id="audit-camera",
             options={},
+            runtime_data=None,
             async_on_unload=Mock(),
             add_update_listener=lambda cb: (lambda: None),
         )
@@ -44,7 +45,11 @@ def test_late_registration_retries_failure_without_duplicate_tasks(monkeypatch):
 
         hass = SimpleNamespace(
             data={},
-            config_entries=SimpleNamespace(async_forward_entry_setups=AsyncMock()),
+            config_entries=SimpleNamespace(
+            async_forward_entry_setups=AsyncMock(),
+            async_get_entry=lambda entry_id: entry if entry_id == entry.entry_id else None,
+            async_entries=lambda _domain=None: [entry] if getattr(entry, "runtime_data", None) is not None else [],
+        ),
             create_task=create_task,
         )
         register = AsyncMock(side_effect=[RuntimeError("test registration failure"), None])
@@ -83,7 +88,7 @@ def late_registration(monkeypatch):
         async_schedule_deferred_refresh=Mock(),
     )
     entry = SimpleNamespace(
-        entry_id="audit-camera", options={}, async_on_unload=Mock(),
+        entry_id="audit-camera", options={}, runtime_data=None, async_on_unload=Mock(),
         add_update_listener=lambda cb: (lambda: None),
     )
 
@@ -94,7 +99,11 @@ def late_registration(monkeypatch):
 
     hass = SimpleNamespace(
         data={}, create_task=create_task,
-        config_entries=SimpleNamespace(async_forward_entry_setups=AsyncMock()),
+        config_entries=SimpleNamespace(
+            async_forward_entry_setups=AsyncMock(),
+            async_get_entry=lambda entry_id: entry if entry_id == entry.entry_id else None,
+            async_entries=lambda _domain=None: [entry] if getattr(entry, "runtime_data", None) is not None else [],
+        ),
     )
     cleanup, stop = Mock(), Mock()
     monkeypatch.setattr(integration, "async_load_identity_store", AsyncMock())
@@ -188,12 +197,12 @@ def test_late_registration_does_not_clean_up_replacement(monkeypatch, late_regis
         await state.start()
         await started.wait()
         replacement = SimpleNamespace(data=state.coordinator.data)
-        state.hass.data[DOMAIN][state.entry.entry_id] = replacement
+        state.entry.runtime_data = replacement
         release.set()
         await state.tasks[0]
         state.cleanup.assert_not_called()
         state.stop.assert_not_called()
-        assert state.hass.data[DOMAIN][state.entry.entry_id] is replacement
+        assert state.entry.runtime_data is replacement
 
     asyncio.run(run())
 
@@ -205,7 +214,7 @@ def test_late_registration_skips_replaced_coordinator_before_start(monkeypatch, 
         registration = AsyncMock()
         monkeypatch.setattr(integration, "_async_register_recordings_runtime", registration)
         await state.start()
-        state.hass.data[DOMAIN][state.entry.entry_id] = SimpleNamespace()
+        state.entry.runtime_data = SimpleNamespace()
         await state.tasks[0]
         registration.assert_not_awaited()
         state.cleanup.assert_not_called()
@@ -232,7 +241,7 @@ def test_real_late_registration_does_not_start_sync_after_replacement(monkeypatc
         monkeypatch.setattr(integration, "async_schedule_hls_playback_profile_migration", Mock())
         await state.start()
         await started.wait()
-        state.hass.data[DOMAIN][state.entry.entry_id] = SimpleNamespace(data=state.coordinator.data)
+        state.entry.runtime_data = SimpleNamespace(data=state.coordinator.data)
         release.set()
         await state.tasks[0]
         start_sync.assert_not_called()
@@ -290,14 +299,18 @@ def test_pending_panel_registration_cleanup_preserves_current_camera_owners(
         await started.wait()
         state.hass.data[panel_ui.frontend.DATA_PANELS] = panels
         lock = state.hass.data[DOMAIN]["_recordings_panel_lock"]
-        del state.hass.data[DOMAIN][state.entry.entry_id]
+        state.entry.runtime_data = None
         if successor is not None:
             successor_id = state.entry.entry_id if successor == "replacement" else successor
-            state.hass.data[DOMAIN][successor_id] = SimpleNamespace(data={
+            successor_coordinator = SimpleNamespace(xsense=object(), data={
                 "stations": {} if successor == "other-no-camera" else {
                     "cam": SimpleNamespace(type="SSC0A"),
                 }, "devices": {},
             })
+            if successor == "replacement":
+                state.entry.runtime_data = successor_coordinator
+            else:
+                state.hass.data[DOMAIN][successor_id] = successor_coordinator
         state.real_cleanup(state.hass)
         if successor is None:
             integration._prune_domain_data_after_unload(state.hass)
@@ -379,23 +392,19 @@ def test_sync_interval_uses_safe_default(monkeypatch, value, sync_enabled):
 
 
 @pytest.mark.parametrize("failed,downloaded", [(5, 0), (2, 3), (0, 3)])
-def test_cache_action_reports_failed_downloads(monkeypatch, failed, downloaded):
-    callbacks = {}
-    hass = SimpleNamespace(
-        data={},
-        services=SimpleNamespace(async_register=lambda domain, name, cb, **kw: callbacks.update({name: cb})),
-    )
+def test_cache_action_reports_failed_downloads(monkeypatch, failed, downloaded, tmp_path):
     monkeypatch.setattr(media, "async_cache_recording_media", AsyncMock(return_value={"failed": failed, "downloaded": downloaded}))
 
     async def run():
+        from homeassistant.core import HomeAssistant
+        hass = HomeAssistant(str(tmp_path))
         await media.async_register_recording_services(hass)
-        action = callbacks[media.SERVICE_CACHE_RECORDINGS]
         if failed:
             with pytest.raises(HomeAssistantError) as exc:
-                await action(SimpleNamespace(data={}))
+                await hass.services.async_call(DOMAIN, media.SERVICE_CACHE_RECORDINGS, {}, blocking=True)
             assert exc.value.translation_key == "recording_cache_failed"
             assert exc.value.translation_placeholders == {"failed": str(failed), "downloaded": str(downloaded)}
         else:
-            await action(SimpleNamespace(data={}))
+            await hass.services.async_call(DOMAIN, media.SERVICE_CACHE_RECORDINGS, {}, blocking=True)
 
     asyncio.run(run())

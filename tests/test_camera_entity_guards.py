@@ -2858,7 +2858,7 @@ def test_recording_media_source_does_not_fall_back_to_sd_when_direct_download_no
             return b"<html>expired</html>"
 
     class Session:
-        def get(self, url):
+        def get(self, url, **kwargs):
             return Response()
 
     class Hass:
@@ -2951,7 +2951,7 @@ def test_recording_media_source_caches_hd_hls_without_sd_fallback(
             return self.payload.decode()
 
     class Session:
-        def get(self, url):
+        def get(self, url, **kwargs):
             return Response(url)
 
     class Hass:
@@ -3058,7 +3058,7 @@ def test_recording_media_source_preserves_original_leading_hls_ts_segment(
             return self.payload.decode()
 
     class Session:
-        def get(self, url):
+        def get(self, url, **kwargs):
             return Response(url)
 
     class Hass:
@@ -3195,7 +3195,7 @@ def test_recording_media_source_prepares_broken_leading_hls_segment_for_playback
             return self.payload.decode()
 
     class Session:
-        def get(self, url):
+        def get(self, url, **kwargs):
             return Response(url)
 
     class Hass:
