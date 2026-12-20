@@ -1,0 +1,83 @@
+"""Recording URL policy for the X-Sense media proxy and cache."""
+
+from types import SimpleNamespace
+
+import pytest
+
+from custom_components.xsense import http, recordings_url
+
+
+class _Response:
+    def __init__(self, status=200, headers=None, url="https://cdn.example/clip.ts"):
+        self.status = status
+        self.headers = headers or {}
+        self.url = url
+
+    async def __aenter__(self):
+        return self
+
+    async def __aexit__(self, *args):
+        return False
+
+
+class _Session:
+    def __init__(self, responses):
+        self.responses = list(responses)
+        self.urls = []
+
+    def get(self, url, allow_redirects=True):
+        self.urls.append((url, allow_redirects))
+        return self.responses.pop(0)
+
+
+def test_recording_url_syntax_rejects_local_and_credentialed_urls():
+    assert recordings_url.recording_url_syntax_allowed("https://cdn.example/clip.ts")
+    assert not recordings_url.recording_url_syntax_allowed("http://127.0.0.1/clip.ts")
+    assert not recordings_url.recording_url_syntax_allowed("http://192.168.1.10/clip.ts")
+    assert not recordings_url.recording_url_syntax_allowed("http://localhost/clip.ts")
+    assert not recordings_url.recording_url_syntax_allowed("file:///etc/passwd")
+    assert not recordings_url.recording_url_syntax_allowed(
+        "https://user:pass@cdn.example/clip.ts"
+    )
+
+
+@pytest.mark.asyncio
+async def test_recording_get_rejects_redirect_to_private_address():
+    session = _Session(
+        [
+            _Response(
+                status=302,
+                headers={"Location": "http://127.0.0.1/secret"},
+                url="https://cdn.example/clip.ts",
+            )
+        ]
+    )
+    hass = SimpleNamespace()
+
+    async def resolve(host):
+        return ["1.1.1.1"]
+
+    hass.async_add_executor_job = lambda func, host: resolve(host)
+
+    with pytest.raises(RuntimeError, match="not allowed"):
+        async with recordings_url.async_recording_get(
+            hass, session, "https://cdn.example/clip.ts"
+        ):
+            raise AssertionError("private redirect must not be fetched")
+
+    assert session.urls == [("https://cdn.example/clip.ts", False)]
+
+
+@pytest.mark.asyncio
+async def test_proxy_session_token_does_not_extend_expiry():
+    hass = SimpleNamespace(data={})
+    token = "proxy-token"
+    hass.data[http.DOMAIN] = {
+        "_recording_hls_tokens": {
+            token: {"mode": "proxy", "expires": 10**12, "resources": {}}
+        }
+    }
+    first = http._hls_proxy_session(hass, token)
+    expires = first["expires"]
+    second = http._hls_proxy_session(hass, token)
+    assert second["expires"] == expires

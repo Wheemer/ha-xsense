@@ -33,6 +33,7 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.event import async_call_later, async_track_time_interval
 from homeassistant.helpers.storage import Store
 
+from .recordings_url import async_recording_get
 from .cache_ownership import (
     CacheIdentityConflict,
     OwnershipError,
@@ -1475,7 +1476,7 @@ class XSenseRecordingsMediaSource(MediaSource):
     ) -> dict[str, Any]:
         """Download and rewrite one HLS playlist for local cached playback."""
         session = async_get_clientsession(self.hass)
-        async with session.get(url) as response:
+        async with async_recording_get(self.hass, session, url) as response:
             response.raise_for_status()
             content_type = response.headers.get("content-type", "")
             playlist_text = await response.text()
@@ -1624,7 +1625,7 @@ class XSenseRecordingsMediaSource(MediaSource):
     async def _async_download_hls_part(self, url: str) -> bytes:
         """Download one HLS segment, map, or key file."""
         session = async_get_clientsession(self.hass)
-        async with session.get(url) as response:
+        async with async_recording_get(self.hass, session, url) as response:
             response.raise_for_status()
             return await response.read()
 
@@ -1651,7 +1652,7 @@ class XSenseRecordingsMediaSource(MediaSource):
     async def _async_download_url(self, url: str, output_path: Path) -> dict[str, Any]:
         """Download one URL into the recording media cache."""
         session = async_get_clientsession(self.hass)
-        async with session.get(url) as response:
+        async with async_recording_get(self.hass, session, url) as response:
             response.raise_for_status()
             content_type = response.headers.get("content-type", "")
             payload = await response.read()

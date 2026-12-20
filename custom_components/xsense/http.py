@@ -15,6 +15,7 @@ from urllib.parse import quote, urljoin, urlparse
 
 from aiohttp import ClientResponseError, web
 from homeassistant.components import http
+from homeassistant.components.http import require_admin
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
@@ -29,6 +30,7 @@ from .const import (
 )
 from .recordings_gate import has_any_camera_entities
 from .recordings_io import async_recording_job, recording_config_snapshot
+from .recordings_url import async_recording_get, recording_url_syntax_allowed
 from .recordings_media import (
     HLS_MIME_TYPE,
     XSenseRecordingsMediaSource,
@@ -286,6 +288,7 @@ class XSenseRecordingsPanelDataView(http.HomeAssistantView):
         """Initialize the panel data view."""
         self.hass = hass
 
+    @require_admin
     async def get(self, request: web.Request) -> web.Response:
         """Return panel data."""
         if not _recordings_runtime_available(self.hass):
@@ -314,6 +317,7 @@ class XSenseRecordingsPanelDebugView(http.HomeAssistantView):
         """Initialize the panel debug view."""
         self.hass = hass
 
+    @require_admin
     async def post(self, request: web.Request) -> web.Response:
         """Log one recordings panel frontend diagnostic event."""
         if not _recordings_runtime_available(self.hass):
@@ -339,6 +343,7 @@ class XSenseRecordingsPanelPlaybackView(http.HomeAssistantView):
         """Initialize the playback view."""
         self.hass = hass
 
+    @require_admin
     async def get(
         self,
         request: web.Request,
@@ -623,6 +628,7 @@ class XSenseRecordingsPanelThumbnailView(http.HomeAssistantView):
         """Initialize the thumbnail view."""
         self.hass = hass
 
+    @require_admin
     async def get(
         self,
         request: web.Request,
@@ -695,6 +701,7 @@ class XSenseRecordingsCacheManagementView(http.HomeAssistantView):
         """Initialize the cache management view."""
         self.hass = hass
 
+    @require_admin
     async def delete(
         self, request: web.Request, scope: str, entry_id: str
     ) -> web.Response:
@@ -961,7 +968,6 @@ def _hls_proxy_session(hass: HomeAssistant, token: str) -> dict[str, Any] | None
     if float(data.get("expires", 0)) <= monotonic():
         tokens.pop(token, None)
         return None
-    data["expires"] = monotonic() + HLS_SEGMENT_TOKEN_TTL
     return data
 
 
@@ -1148,7 +1154,7 @@ async def _async_fetch_proxy_resource(
     async with (
         asyncio.timeout(PROXY_RESOURCE_TIMEOUT_SECONDS),
         limiter,
-        session.get(url) as response,
+        async_recording_get(hass, session, url) as response,
     ):
         response.raise_for_status()
         if (response.content_length or 0) > PROXY_RESOURCE_MAX_BYTES:
@@ -1177,7 +1183,7 @@ def _normalized_content_type(content_type: str, url: str) -> str:
 def _hls_proxy_upstream_url(base_url: str, value: str) -> str:
     """Resolve and validate one upstream HLS resource URL."""
     url = urljoin(base_url, value)
-    if urlparse(url).scheme.lower() not in {"http", "https"}:
+    if not recording_url_syntax_allowed(url):
         raise RuntimeError("X-Sense HLS playlist contained an unsupported URL")
     return url
 

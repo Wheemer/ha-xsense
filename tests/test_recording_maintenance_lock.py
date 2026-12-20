@@ -7,6 +7,15 @@ import threading
 import weakref
 from pathlib import Path
 from types import SimpleNamespace
+
+class _AdminRequest(dict):
+    def __init__(self, query, transport=None):
+        super().__init__()
+        self["hass_user"] = SimpleNamespace(is_admin=True)
+        self.query = query
+        self.transport = transport
+
+
 from unittest.mock import AsyncMock
 
 import pytest
@@ -109,8 +118,8 @@ def runtime(tmp_path, monkeypatch):
     monkeypatch.setattr(http, "_hls_playback_response_headers", lambda _: {})
     view = http.XSenseRecordingsPanelPlaybackView(hass)
     monkeypatch.setattr(view, "_clip", AsyncMock(return_value=clip))
-    request = SimpleNamespace(
-        query={"serial": "CAM"}, transport=SimpleNamespace(is_closing=lambda: False)
+    request = _AdminRequest(
+        {"serial": "CAM"}, SimpleNamespace(is_closing=lambda: False)
     )
     return SimpleNamespace(
         media=media,

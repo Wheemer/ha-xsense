@@ -63,6 +63,17 @@ def _mock_hls_playback_profile_migration(monkeypatch, calls=None):
 ROOT = Path(__file__).parents[1]
 
 
+
+def _admin_recordings_request(query=None, **kwargs):
+    """Return a recordings request stub for an admin Home Assistant user."""
+    request = {"hass_user": SimpleNamespace(is_admin=True)}
+    request = type("AdminRequest", (dict,), {})(request)
+    request.query = query or {}
+    for key, value in kwargs.items():
+        setattr(request, key, value)
+    return request
+
+
 def _recordings_panel_test_hass(**kwargs):
     """Return a hass stub that passes recordings HTTP runtime gating."""
     coordinator = SimpleNamespace(
@@ -1983,6 +1994,7 @@ def test_recordings_panel_registration_adds_sidebar_panel(monkeypatch):
     assert panels[0]["module_url"] == (
         f"/xsense_recordings_static/recordings-panel.js?v={version}"
     )
+    assert panels[0]["require_admin"] is True
 
 
 def test_recordings_panel_registration_is_concurrency_safe(monkeypatch):
@@ -3065,7 +3077,7 @@ def test_recordings_cache_management_clears_one_camera(monkeypatch):
     hass = _recordings_panel_test_hass()
     response = asyncio.run(
         http.XSenseRecordingsCacheManagementView(hass).delete(
-            SimpleNamespace(query={"serial": "CAMERA-SN"}),
+            _admin_recordings_request({"serial": "CAMERA-SN"}),
             "camera",
             "entry-id",
         )
@@ -3093,7 +3105,7 @@ def test_recordings_cache_management_releases_playback_only_clip(monkeypatch):
     monkeypatch.setattr(http, "async_release_recording_playback", release_playback)
     response = asyncio.run(
         http.XSenseRecordingsCacheManagementView(_recordings_panel_test_hass()).delete(
-            SimpleNamespace(query={"serial": "CAMERA-SN", "start": "1", "end": "2", "token": "own-token"}),
+            _admin_recordings_request({"serial": "CAMERA-SN", "start": "1", "end": "2", "token": "own-token"}),
             "playback",
             "entry-id",
         )
@@ -3124,7 +3136,7 @@ def test_recordings_cache_management_keeps_retained_clip(monkeypatch, tmp_path):
     other_token = http._create_hls_segment_token(hass, root, "entry-id")
     response = asyncio.run(
         http.XSenseRecordingsCacheManagementView(hass).delete(
-            SimpleNamespace(query={"serial": "CAMERA-SN", "start": "1", "end": "2", "token": own_token}),
+            _admin_recordings_request({"serial": "CAMERA-SN", "start": "1", "end": "2", "token": own_token}),
             "playback",
             "entry-id",
         )
@@ -3170,7 +3182,11 @@ def test_recordings_hls_playlist_rewrites_segments_to_token_route(tmp_path):
 def test_recordings_panel_debug_view_logs_sanitized_payload(caplog):
     from custom_components.xsense import http
 
-    class Request:
+    class Request(dict):
+        def __init__(self):
+            super().__init__()
+            self["hass_user"] = SimpleNamespace(is_admin=True)
+
         async def json(self):
             return {
                 "event": "playback_fetch_response",
@@ -3504,7 +3520,7 @@ def test_recordings_panel_playback_serves_cached_file(monkeypatch, tmp_path):
 
     response = asyncio.run(
         http.XSenseRecordingsPanelPlaybackView(hass).get(
-            SimpleNamespace(query={"serial": "CAMERA-SN"}),
+            _admin_recordings_request({"serial": "CAMERA-SN"}),
             "entry-id",
             "1782049304",
             "1782049334",
@@ -3590,7 +3606,7 @@ def test_recordings_panel_playback_serves_hls_before_legacy_mp4(
 
     response = asyncio.run(
         http.XSenseRecordingsPanelPlaybackView(hass).get(
-            SimpleNamespace(query={"serial": "CAMERA-SN"}),
+            _admin_recordings_request({"serial": "CAMERA-SN"}),
             "entry-id",
             "1782049304",
             "1782049334",
@@ -3661,7 +3677,7 @@ def test_recordings_panel_playback_ignores_capture_query_and_uses_direct_media(
 
     response = asyncio.run(
         http.XSenseRecordingsPanelPlaybackView(hass).get(
-            SimpleNamespace(query={"serial": "CAMERA-SN", "capture": "1"}),
+            _admin_recordings_request({"serial": "CAMERA-SN", "capture": "1"}),
             "entry-id",
             "1782049304",
             "1782049334",
@@ -3740,7 +3756,7 @@ def test_recordings_panel_playback_only_proxies_hls_on_demand(monkeypatch):
 
     response = asyncio.run(
         view.get(
-            SimpleNamespace(query={"serial": "CAMERA-SN"}),
+            _admin_recordings_request({"serial": "CAMERA-SN"}),
             "entry-id",
             "1782049304",
             "1782049334",
@@ -3822,7 +3838,7 @@ def test_recordings_panel_thumbnail_playback_only_is_proxied(monkeypatch):
 
     response = asyncio.run(
         http.XSenseRecordingsPanelThumbnailView(hass).get(
-            SimpleNamespace(query={"serial": "CAMERA-SN"}),
+            _admin_recordings_request({"serial": "CAMERA-SN"}),
             "entry-id",
             "1",
             "2",
@@ -4029,7 +4045,7 @@ def test_recordings_panel_playback_waits_for_sync_when_sync_enabled(
     with pytest.raises(web.HTTPNotFound):
         asyncio.run(
             http.XSenseRecordingsPanelPlaybackView(hass).get(
-                SimpleNamespace(query={"serial": "CAMERA-SN"}),
+                _admin_recordings_request({"serial": "CAMERA-SN"}),
                 "entry-id",
                 "1782049304",
                 "1782049334",
@@ -4067,7 +4083,7 @@ def test_recordings_panel_playback_rejects_missing_clip(
     with pytest.raises(web.HTTPNotFound):
         asyncio.run(
             http.XSenseRecordingsPanelPlaybackView(hass).get(
-                SimpleNamespace(query={"serial": "CAMERA-SN"}),
+                _admin_recordings_request({"serial": "CAMERA-SN"}),
                 "entry-id",
                 "1782049304",
                 "1782049334",
@@ -4125,7 +4141,7 @@ def test_recordings_panel_playback_does_not_redirect_to_external_media(
     with pytest.raises(web.HTTPNotFound):
         asyncio.run(
             http.XSenseRecordingsPanelPlaybackView(hass).get(
-                SimpleNamespace(query={"serial": "CAMERA-SN"}),
+                _admin_recordings_request({"serial": "CAMERA-SN"}),
                 "entry-id",
                 "1782049304",
                 "1782049334",
@@ -4184,7 +4200,7 @@ def test_recordings_panel_thumbnail_does_not_redirect_to_external_media(
     with pytest.raises(web.HTTPNotFound):
         asyncio.run(
             http.XSenseRecordingsPanelThumbnailView(hass).get(
-                SimpleNamespace(query={"serial": "CAMERA-SN"}),
+                _admin_recordings_request({"serial": "CAMERA-SN"}),
                 "entry-id",
                 "1782049304",
                 "1782049334",

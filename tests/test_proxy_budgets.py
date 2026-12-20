@@ -9,6 +9,7 @@ import pytest
 from custom_components.xsense import http
 
 
+
 class Response:
     def __init__(self, chunks, length=None):
         self.chunks = chunks
