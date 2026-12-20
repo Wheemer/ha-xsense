@@ -189,6 +189,8 @@ class XSenseBase:
         return e.response.get('Error', {}).get('Message') or str(e)
 
     def sync_login(self, username, password):
+        # APK LoginActivity trims the field; S1.d.loginUser lowercases it.
+        username = username.strip().lower()
         self.username = username
         password = _normalize_cognito_password(password)
         session = boto3.Session()
