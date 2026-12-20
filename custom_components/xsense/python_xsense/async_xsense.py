@@ -1754,35 +1754,58 @@ class AsyncXSense(XSenseBase):
         # load_all commits only after every house request succeeds.
         await self.load_all(validate_inventory=True)
         refreshed = self.houses
-        for house_id, fresh_house in refreshed.items():
-            old_house = previous.get(house_id)
-            if old_house is None:
-                continue
-            old_stations = _inventory_by_identity(old_house.stations.values())
-            stations = {}
-            for station_id, fresh_station in fresh_house.stations.items():
-                station = old_stations.get((fresh_station.sn, fresh_station.type))
-                if station is None:
-                    fresh_station.house = old_house
-                    stations[station_id] = fresh_station
+        try:
+            _reject_empty_inventory(previous, refreshed)
+            for house_id, fresh_house in refreshed.items():
+                old_house = previous.get(house_id)
+                if old_house is None:
                     continue
-                old_children = _inventory_by_identity(station.devices.values())
-                children = {}
-                for device_id, fresh_child in fresh_station.devices.items():
-                    child = old_children.get((fresh_child.sn, fresh_child.type)) or fresh_child
-                    if child is not fresh_child:
-                        _merge_inventory_metadata(child, fresh_child)
-                    child.station = station
-                    children[device_id] = child
-                _merge_inventory_metadata(station, fresh_station)
-                station.devices = children
-                station.device_by_sn = {str(child.sn): key for key, child in children.items()}
-                station.device_order = fresh_station.device_order
-                stations[station_id] = station
-            for key in ("name", "region", "mqtt_region", "mqtt_server", "rooms", "room_order", "station_order"):
-                setattr(old_house, key, getattr(fresh_house, key))
-            old_house.stations = stations
-            refreshed[house_id] = old_house
+                stations = {}
+                used_stations: set[int] = set()
+                for station_id, fresh_station in fresh_house.stations.items():
+                    station = _match_inventory_item(
+                        old_house.stations.values(), fresh_station, used_stations
+                    )
+                    if station is None:
+                        fresh_station.house = old_house
+                        stations[station_id] = fresh_station
+                        continue
+                    used_stations.add(id(station))
+                    children = {}
+                    used_children: set[int] = set()
+                    for device_id, fresh_child in fresh_station.devices.items():
+                        child = _match_inventory_item(
+                            station.devices.values(), fresh_child, used_children
+                        )
+                        if child is None:
+                            child = fresh_child
+                        else:
+                            used_children.add(id(child))
+                            _merge_inventory_metadata(child, fresh_child)
+                        child.station = station
+                        children[device_id] = child
+                    _merge_inventory_metadata(station, fresh_station)
+                    station.devices = children
+                    station.device_by_sn = {
+                        str(child.sn): key for key, child in children.items()
+                    }
+                    station.device_order = fresh_station.device_order
+                    stations[station_id] = station
+                for key in (
+                    "name",
+                    "region",
+                    "mqtt_region",
+                    "mqtt_server",
+                    "rooms",
+                    "room_order",
+                    "station_order",
+                ):
+                    setattr(old_house, key, getattr(fresh_house, key))
+                old_house.stations = stations
+                refreshed[house_id] = old_house
+        except Exception:
+            self.houses = previous
+            raise
 
     async def register_ipc(self, house: House | None = None):
         """Register with X-Sense IPC and receive the ADDX camera token."""
@@ -4649,14 +4672,30 @@ def _camera_ai_assistant_key(event_object: str) -> str:
     return f"aiAssistant{_camel_suffix(event_object)}"
 
 
-def _inventory_by_identity(items):
-    """Index only unambiguous physical identities, without repeated scans."""
-    result = {}
-    for item in items:
-        if item.sn:
-            key = (item.sn, item.type)
-            result[key] = None if key in result else item
-    return result
+def _reject_empty_inventory(previous, refreshed) -> None:
+    """Keep a populated house when the cloud returns no stations or cameras."""
+    for house_id, old_house in previous.items():
+        fresh_house = refreshed.get(house_id)
+        if fresh_house is None or not old_house.stations:
+            continue
+        if not fresh_house.stations:
+            raise APIFailure("Cannot understand X-Sense inventory stations")
+
+
+def _match_inventory_item(old_items, fresh_item, used: set[int]):
+    """Reuse the live object for one station or child, including duplicate serials."""
+    unused = [item for item in old_items if id(item) not in used]
+    for item in unused:
+        if item.entity_id == fresh_item.entity_id:
+            return item
+    matches = [
+        item
+        for item in unused
+        if item.sn and item.sn == fresh_item.sn and item.type == fresh_item.type
+    ]
+    if matches:
+        return matches[0]
+    return None
 
 
 def _merge_inventory_metadata(current, fresh) -> None:

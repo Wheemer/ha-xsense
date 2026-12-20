@@ -107,13 +107,56 @@ async def test_failed_inventory_is_atomic_and_retries_on_next_poll(monkeypatch):
 @pytest.mark.asyncio
 async def test_removed_station_retires_only_affected_broker():
     client = api()
+    client.get_stations.return_value = {"stations": [
+        station(),
+        {"stationId": "keep", "stationSn": "keep-serial", "category": "XC0C-iR"},
+    ]}
     await client.load_all()
+    kept = client.houses["house"].stations["keep"]
     c = coordinator(client)
     c._async_disconnect_mqtt = AsyncMock()
-    client.get_stations.return_value = {"stations": []}
+    client.get_stations.return_value = {"stations": [
+        {"stationId": "keep", "stationSn": "keep-serial", "category": "XC0C-iR"},
+    ]}
     await c._async_refresh_inventory_if_due()
-    assert client.houses["house"].stations == {}
+    assert set(client.houses["house"].stations) == {"keep"}
+    assert client.houses["house"].stations["keep"] is kept
     c._async_disconnect_mqtt.assert_awaited_once_with({"mqtt.example"})
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("empty", [{"stations": []}, {"stations": [], "cameras": []}, {"cameras": []}])
+async def test_empty_inventory_cannot_erase_existing_devices(empty):
+    client = api()
+    await client.load_all()
+    original = client.houses
+    parent = original["house"].stations["station"]
+    client.get_stations.return_value = empty
+    with pytest.raises(APIFailure, match="inventory stations"):
+        await client.refresh_inventory()
+    assert client.houses is original
+    assert client.houses["house"].stations["station"] is parent
+
+
+@pytest.mark.asyncio
+async def test_duplicate_serial_refresh_keeps_the_live_device_object():
+    client = api()
+    await client.load_all()
+    parent = client.houses["house"].stations["station"]
+    child = parent.devices["child"]
+    child.set_data({"alarmStatus": "1", "time": "20261220120000"})
+    duplicate = station()
+    duplicate["devices"].append({
+        "deviceId": "child-copy", "deviceSn": "00000001", "deviceType": "XS0B-MR",
+        "deviceName": "Smoke copy",
+    })
+    client.get_stations.return_value = {"stations": [duplicate]}
+    await client.refresh_inventory()
+    refreshed = client.houses["house"].stations["station"]
+    assert refreshed is parent
+    assert refreshed.devices["child"] is child
+    assert child.data["alarmStatus"] is True
+    assert refreshed.devices["child-copy"] is not child
 
 
 @pytest.mark.asyncio
