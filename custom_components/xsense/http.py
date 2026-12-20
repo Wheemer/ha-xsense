@@ -7,7 +7,7 @@ import mimetypes
 import re
 import secrets
 from copy import deepcopy
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from time import monotonic
 from typing import Any
@@ -16,6 +16,7 @@ from urllib.parse import quote, urljoin, urlparse
 from aiohttp import ClientResponseError, web
 from homeassistant.components import http
 from homeassistant.components.http import require_admin
+from homeassistant.components.http.auth import async_sign_path
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
@@ -400,7 +401,7 @@ class XSenseRecordingsPanelPlaybackView(http.HomeAssistantView):
                 token, "root.m3u8"
             )
             return web.Response(
-                text=playlist,
+                text=_sign_hls_playlist(self.hass, playlist),
                 content_type=HLS_MIME_TYPE,
                 headers=headers,
             )
@@ -520,7 +521,7 @@ class XSenseRecordingsPanelPlaybackView(http.HomeAssistantView):
                 **_hls_playback_response_headers(clip),
             }
             return web.Response(
-                text=playlist,
+                text=_sign_hls_playlist(self.hass, playlist),
                 content_type=HLS_MIME_TYPE,
                 headers=headers,
             )
@@ -557,7 +558,7 @@ class XSenseRecordingsHlsSegmentView(http.HomeAssistantView):
 
     url = f"/api/{DOMAIN}/recordings/hls/{{token}}/{{filename:.+}}"
     name = f"api:{DOMAIN}:recordings:hls"
-    requires_auth = False
+    requires_auth = True
 
     def __init__(self, hass: HomeAssistant) -> None:
         """Initialize the HLS segment view."""
@@ -603,7 +604,7 @@ class XSenseRecordingsHlsSegmentView(http.HomeAssistantView):
                 segment_base,
             )
             return web.Response(
-                text=playlist,
+                text=_sign_hls_playlist(self.hass, playlist),
                 content_type=HLS_MIME_TYPE,
                 headers=headers,
             )
@@ -1097,7 +1098,7 @@ async def _async_hls_proxy_resource_response(
         if not playlist.startswith("#EXTM3U"):
             raise web.HTTPNotFound(reason="Invalid X-Sense HLS playlist")
         return web.Response(
-            text=playlist,
+            text=_sign_hls_playlist(hass, playlist),
             content_type=HLS_MIME_TYPE,
             headers={"Cache-Control": "private, max-age=60"},
         )
@@ -1130,7 +1131,7 @@ async def _async_hls_proxy_resource_response(
         resource["kind"] = "rewritten_playlist"
         resource["playlist"] = playlist
         return web.Response(
-            text=playlist,
+            text=_sign_hls_playlist(hass, playlist),
             content_type=HLS_MIME_TYPE,
             headers={"Cache-Control": "private, max-age=60"},
         )
@@ -1211,6 +1212,39 @@ def _hls_segment_root(hass: HomeAssistant, token: str) -> Path | None:
         return None
     root = data.get("root")
     return root if isinstance(root, Path) else None
+
+
+
+def _sign_hls_url(hass: HomeAssistant, path: str) -> str:
+    """Return a Home Assistant signed URL for one HLS path."""
+    if not path.startswith("/"):
+        return path
+    try:
+        return async_sign_path(
+            hass, path, timedelta(seconds=HLS_SEGMENT_TOKEN_TTL)
+        )
+    except Exception:  # noqa: BLE001 - unit tests may lack a signing secret.
+        return path
+
+
+def _sign_hls_playlist(hass: HomeAssistant, playlist: str) -> str:
+    """Sign token-scoped HLS playlist URLs for authenticated playback."""
+    signed: list[str] = []
+    for line in playlist.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("/api/"):
+            signed.append(_sign_hls_url(hass, stripped))
+            continue
+        uri = None
+        if 'URI="' in line:
+            start = line.find('URI="') + 5
+            end = line.find('"', start)
+            if end > start:
+                uri = line[start:end]
+        if uri and uri.startswith("/api/"):
+            line = line.replace(f'URI="{uri}"', f'URI="{_sign_hls_url(hass, uri)}"', 1)
+        signed.append(line)
+    return "\n".join(signed) + ("\n" if playlist.endswith("\n") else "")
 
 
 def _hls_playlist_for_response(playlist_path: Path, segment_base_url: str) -> str:

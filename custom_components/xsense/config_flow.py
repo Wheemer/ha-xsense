@@ -20,6 +20,7 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers import selector
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
+from .runtime import get_entry_coordinator
 from .const import (
     CONF_RECORDING_CACHE_MAX_SIZE_MB,
     CONF_RECORDING_CACHE_MODE,
@@ -887,7 +888,7 @@ def _entry_has_cameras(hass: HomeAssistant | None, entry_id: str) -> bool:
     if hass is None:
         return True
 
-    coordinator = hass.data.get(DOMAIN, {}).get(entry_id)
+    coordinator = get_entry_coordinator(hass, entry_id)
     data = getattr(coordinator, "data", None)
     if not isinstance(data, dict):
         registry = er.async_get(hass)

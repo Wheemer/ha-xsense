@@ -19,6 +19,8 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
+
+from .runtime import get_entry_coordinator
 from .const import DOMAIN, NON_ENTITY_DIAGNOSTIC_BINARY_SENSOR_KEYS
 from .coordinator import XSenseDataUpdateCoordinator
 from .entity import (
@@ -41,6 +43,8 @@ from .python_xsense.device import Device
 from .python_xsense.entity import Entity
 from .python_xsense.entity_map import EntityType, entities
 from .python_xsense.mapping import RF_COMBO_ALARM_MODELS
+
+PARALLEL_UPDATES = 0
 from .python_xsense.station import Station
 from .native_mqtt import NativeMQTTEntity
 
@@ -766,7 +770,7 @@ async def async_setup_entry(
     async_add_entities: AddEntitiesCallback,
 ) -> None:
     """Set up the xsense binary sensor entry."""
-    coordinator: XSenseDataUpdateCoordinator = hass.data[DOMAIN][entry.entry_id]
+    coordinator: XSenseDataUpdateCoordinator = get_entry_coordinator(hass, entry.entry_id)
 
     def local_capability(device, key: str) -> bool:
         return local_state_mapping(device.type, key) is not None or supports_local_only_discovery(device, key)

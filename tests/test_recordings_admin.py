@@ -8,6 +8,10 @@ from homeassistant.exceptions import Unauthorized
 from custom_components.xsense import http
 
 
+def test_hls_segment_view_requires_home_assistant_auth():
+    assert http.XSenseRecordingsHlsSegmentView.requires_auth is True
+
+
 class _Request(dict):
     def __init__(self, *, admin: bool):
         super().__init__()

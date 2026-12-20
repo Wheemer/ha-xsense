@@ -11,6 +11,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_EMAIL, CONF_PASSWORD
 from homeassistant.core import HomeAssistant
 
+from .runtime import get_entry_coordinator
 from .const import DOMAIN
 from .coordinator import XSenseDataUpdateCoordinator
 from .local_transport import CONF_LOCAL_MQTT_ONLY
@@ -371,7 +372,7 @@ async def async_get_config_entry_diagnostics(
 ) -> dict[str, Any]:
     """Return diagnostics for a config entry."""
 
-    coordinator: XSenseDataUpdateCoordinator = hass.data[DOMAIN][entry.entry_id]
+    coordinator: XSenseDataUpdateCoordinator = get_entry_coordinator(hass, entry.entry_id)
     data = coordinator.data or {}
     stations = data.get("stations", {})
     devices = data.get("devices", {})

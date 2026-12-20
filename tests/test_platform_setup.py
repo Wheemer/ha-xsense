@@ -2873,7 +2873,8 @@ def test_recordings_panel_video_uses_authenticated_blob_playback():
     assert 'response.headers.get("X-XSense-HLS-Leading-AAC")' in panel
     assert 'response.headers.get("X-XSense-HLS-Playback-Mode")' in panel
     assert 'response.headers.get("Content-Location") || signedPath' in panel
-    assert 'this.setPlaybackUrl(key, preparedHlsPath, "hls"' in panel
+    assert "const signedHlsPath = await this.signPath(preparedHlsPath)" in panel
+    assert 'this.setPlaybackUrl(key, signedHlsPath, "hls"' in panel
     assert 'this.logPanelEvent("playback_hls_js_attached"' in panel
     assert 'this.logPanelEvent("playback_hls_js_error"' in panel
     assert 'this.logPanelEvent("playback_hls_native_attached"' in panel
