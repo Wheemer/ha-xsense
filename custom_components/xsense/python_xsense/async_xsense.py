@@ -1711,9 +1711,16 @@ class AsyncXSense(XSenseBase):
         # HTTP polling can update the shared signer while MQTT signs in an executor.
         return copy(self.signer)
 
-    async def load_all(self):
+    async def load_all(self, *, validate_inventory=False):
         result = {}
-        for i in await self.get_houses():
+        houses = await self.get_houses()
+        if validate_inventory and (
+            not isinstance(houses, list)
+            or any(not isinstance(row, dict) or any(key not in row for key in
+                ("houseId", "houseName", "houseRegion", "mqttRegion", "mqttServer")) for row in houses)
+        ):
+            raise APIFailure("Cannot understand X-Sense inventory houses")
+        for i in houses:
             h = House(
                 self.signer,
                 i["houseId"],
@@ -1729,10 +1736,53 @@ class AsyncXSense(XSenseBase):
             if rooms := await self.get_rooms(h.house_id):
                 h.set_rooms(rooms)
 
-            if stations := await self.get_stations(h.house_id):
+            stations = await self.get_stations(h.house_id)
+            if validate_inventory and (
+                not isinstance(stations, dict)
+                or not {"stations", "cameras"} & stations.keys()
+                or any(not isinstance(stations[key], list) for key in ("stations", "cameras") if key in stations)
+            ):
+                raise APIFailure("Cannot understand X-Sense inventory stations")
+            if stations:
                 h.set_stations(stations)
 
         self.houses = result
+
+    async def refresh_inventory(self):
+        """Refresh discovery atomically without replacing live alarm objects."""
+        previous = self.houses
+        # load_all commits only after every house request succeeds.
+        await self.load_all(validate_inventory=True)
+        refreshed = self.houses
+        for house_id, fresh_house in refreshed.items():
+            old_house = previous.get(house_id)
+            if old_house is None:
+                continue
+            old_stations = _inventory_by_identity(old_house.stations.values())
+            stations = {}
+            for station_id, fresh_station in fresh_house.stations.items():
+                station = old_stations.get((fresh_station.sn, fresh_station.type))
+                if station is None:
+                    fresh_station.house = old_house
+                    stations[station_id] = fresh_station
+                    continue
+                old_children = _inventory_by_identity(station.devices.values())
+                children = {}
+                for device_id, fresh_child in fresh_station.devices.items():
+                    child = old_children.get((fresh_child.sn, fresh_child.type)) or fresh_child
+                    if child is not fresh_child:
+                        _merge_inventory_metadata(child, fresh_child)
+                    child.station = station
+                    children[device_id] = child
+                _merge_inventory_metadata(station, fresh_station)
+                station.devices = children
+                station.device_by_sn = {str(child.sn): key for key, child in children.items()}
+                station.device_order = fresh_station.device_order
+                stations[station_id] = station
+            for key in ("name", "region", "mqtt_region", "mqtt_server", "rooms", "room_order", "station_order"):
+                setattr(old_house, key, getattr(fresh_house, key))
+            old_house.stations = stations
+            refreshed[house_id] = old_house
 
     async def register_ipc(self, house: House | None = None):
         """Register with X-Sense IPC and receive the ADDX camera token."""
@@ -4597,6 +4647,30 @@ def _camera_ai_assistant_data(data: dict, serial_number: str | None = None) -> d
 def _camera_ai_assistant_key(event_object: str) -> str:
     """Return the entity data key for an AI assistant object switch."""
     return f"aiAssistant{_camel_suffix(event_object)}"
+
+
+def _inventory_by_identity(items):
+    """Index only unambiguous physical identities, without repeated scans."""
+    result = {}
+    for item in items:
+        if item.sn:
+            key = (item.sn, item.type)
+            result[key] = None if key in result else item
+    return result
+
+
+def _merge_inventory_metadata(current, fresh) -> None:
+    """Update discovery identity/names, never overwrite live alarm/settings state."""
+    current.entity_id = fresh.entity_id
+    current.name = fresh.name
+    current.room_id = fresh.room_id
+    for key in ("stationId", "deviceId", "stationName", "deviceName", "roomId",
+                "roomName", "groupId", "groupName", "devs", "smokeEdition"):
+        if key in fresh.data:
+            current.data[key] = fresh.data[key]
+    for key, value in fresh.data.items():
+        if key.startswith("support") and key not in current.data:
+            current.data[key] = value
 
 
 def _camel_suffix(value: str) -> str:
