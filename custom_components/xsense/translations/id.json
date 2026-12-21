@@ -74,11 +74,11 @@
       },
       "local_mqtt": {
         "title": "MQTT lokal (SBS50)",
-        "description": "MQTT lokal: SBS50 → Home Assistant MQTT.",
+        "description": "Mode hanya MQTT lokal berlaku untuk detektor yang didukung pada SBS50 ini. Kontrol dan pembacaan yang hanya tersedia melalui cloud tidak akan tersedia; stasiun lain dan kamera tetap terhubung ke cloud.",
         "data": {
           "station": "Stasiun basis",
           "change_broker": "Ubah pengaturan broker tersimpan"
-        , "local_only": "Gunakan hanya MQTT lokal"}
+        , "local_only": "Gunakan hanya MQTT lokal untuk SBS50 ini"}
       },
       "local_mqtt_path": {
         "title": "MQTT lokal (SBS50)",
@@ -100,7 +100,7 @@
       },
       "local_mqtt_done": {
         "title": "MQTT lokal",
-        "description": "Pengaturan dikirim; periksa koneksi di aplikasi X-Sense."
+        "description": "SBS50 mengonfirmasi bahwa pengaturan telah disimpan. Periksa koneksi broker MQTT-nya di aplikasi X-Sense."
       },
       "local_mqtt_device": {
         "title": "Pilih detektor",
@@ -108,13 +108,13 @@
       },
       "local_mqtt_transport": {
         "title": "Koneksi perangkat",
-        "description": "Kontrol melalui cloud tidak tersedia untuk detektor ini. Perangkat lain tidak terpengaruh.",
+        "description": "Mode hanya MQTT lokal berlaku untuk detektor yang didukung pada SBS50 ini. Kontrol dan pembacaan yang hanya tersedia melalui cloud tidak akan tersedia; stasiun lain dan kamera tetap terhubung ke cloud.",
         "data": {"local_only": "Gunakan hanya MQTT lokal"}
       }
     },
     "error": {
       "local_mqtt_unavailable": "Hubungkan integrasi MQTT Home Assistant ke broker terlebih dahulu.",
-      "local_mqtt_station_not_connected": "Pengaturan dikirim; periksa koneksi di aplikasi X-Sense.",
+      "local_mqtt_station_not_connected": "SBS50 belum melaporkan koneksi ke broker MQTT. Detektornya masih menggunakan cloud. Coba lagi setelah terhubung.",
       "local_mqtt_invalid_host": "Masukkan alamat IPv4 broker, bukan nama host atau URL.",
       "invalid_recording_media_path": "Gunakan folder di bawah /media.",
       "local_mqtt_failed": "Tidak dapat mengonfigurasi MQTT lokal."
@@ -122,7 +122,7 @@
     "abort": {
       "local_mqtt_existing": "Pengaturan stasiun tidak berubah. Pilih koneksi perangkat untuk memakai MQTT lokal saja pada detektor yang didukung.",
       "local_mqtt_unavailable": "Hubungkan integrasi MQTT Home Assistant ke broker terlebih dahulu.",
-      "local_mqtt_station_not_connected": "Pengaturan dikirim; periksa koneksi di aplikasi X-Sense.",
+      "local_mqtt_station_not_connected": "SBS50 belum melaporkan koneksi ke broker MQTT. Detektornya masih menggunakan cloud. Coba lagi setelah terhubung.",
       "no_options": "Tidak ada opsi yang dapat dikonfigurasi untuk akun X-Sense ini.",
       "local_mqtt_configured": "Pengaturan dikirim; periksa koneksi di aplikasi X-Sense."
     }
@@ -160,7 +160,7 @@
         "name": "Masa pakai perangkat berakhir"
       },
       "armed": {
-        "name": "Diaktifkan"
+        "name": "Sistem keamanan aktif"
       },
       "moved": {
         "name": "Gerakan terdeteksi"
@@ -231,13 +231,13 @@
         "name": "Simulasi alarm karbon monoksida"
       },
       "fire_drill": {
-        "name": "Latihan Alarm"
+        "name": "Latihan alarm"
       },
       "test": {
         "name": "Tes Perangkat"
       },
       "mute": {
-        "name": "Bisu"
+        "name": "Bisukan"
       },
       "camera_wake": {
         "name": "Bangunkan"
@@ -274,16 +274,16 @@
         "name": "Alamat IP"
       },
       "co_reading": {
-        "name": "Bacaan CO"
+        "name": "Pembacaan CO"
       },
       "co_level": {
-        "name": "Tingkat CO"
+        "name": "Kadar CO"
       },
       "peak_co_level": {
-        "name": "Tingkat CO Puncak"
+        "name": "Kadar CO tertinggi"
       },
       "peak_co_level_time": {
-        "name": "Waktu Level CO Puncak"
+        "name": "Waktu kadar CO tertinggi"
       },
       "mcu_sw_version": {
         "name": "Versi Perangkat Lunak MCU"
@@ -312,7 +312,7 @@
       "last_self_test": {
         "name": "Hasil Tes Perangkat",
         "state": {
-          "not_run": "Tidak Jalankan",
+          "not_run": "Belum dijalankan",
           "success": "Sukses",
           "failed": "Gagal"
         }

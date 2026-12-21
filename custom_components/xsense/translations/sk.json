@@ -74,11 +74,11 @@
       },
       "local_mqtt": {
         "title": "Lokálne MQTT (SBS50)",
-        "description": "Lokálne MQTT: SBS50 → Home Assistant MQTT.",
+        "description": "Režim iba lokálneho MQTT platí pre podporované detektory tejto SBS50. Ich ovládanie a údaje dostupné výlučne v cloude nebudú dostupné; ostatné stanice a kamery si zachovajú cloudové pripojenie.",
         "data": {
           "station": "Základňová stanica",
           "change_broker": "Zmeniť uložené nastavenia brokera"
-        , "local_only": "Používať len miestne MQTT"}
+        , "local_only": "Používať iba lokálne MQTT pre túto SBS50"}
       },
       "local_mqtt_path": {
         "title": "Lokálne MQTT (SBS50)",
@@ -100,7 +100,7 @@
       },
       "local_mqtt_done": {
         "title": "Lokálne MQTT",
-        "description": "Nastavenia odoslané; overte pripojenie v aplikácii X-Sense."
+        "description": "SBS50 potvrdila uloženie nastavení. V aplikácii X-Sense skontrolujte jej pripojenie k MQTT brokeru."
       },
       "local_mqtt_device": {
         "title": "Vyberte detektor",
@@ -108,13 +108,13 @@
       },
       "local_mqtt_transport": {
         "title": "Pripojenie zariadenia",
-        "description": "Ovládanie tohto detektora cez cloud nebude dostupné. Ostatné zariadenia sa nezmenia.",
+        "description": "Režim iba lokálneho MQTT platí pre podporované detektory tejto SBS50. Ich ovládanie a údaje dostupné výlučne v cloude nebudú dostupné; ostatné stanice a kamery si zachovajú cloudové pripojenie.",
         "data": {"local_only": "Používať len miestne MQTT"}
       }
     },
     "error": {
       "local_mqtt_unavailable": "Najprv pripojte integráciu MQTT v Home Assistant k brokeru.",
-      "local_mqtt_station_not_connected": "Nastavenia odoslané; overte pripojenie v aplikácii X-Sense.",
+      "local_mqtt_station_not_connected": "SBS50 zatiaľ neoznámila pripojenie k MQTT brokeru. Jej detektory naďalej používajú cloud. Skúste to znova po pripojení.",
       "local_mqtt_invalid_host": "Zadajte adresu IPv4 brokera, nie názov hostiteľa ani URL.",
       "invalid_recording_media_path": "Použite priečinok pod /media.",
       "local_mqtt_failed": "Lokálne MQTT sa nepodarilo nastaviť."
@@ -122,7 +122,7 @@
     "abort": {
       "local_mqtt_existing": "Nastavenia stanice sa nezmenili. V nastavení pripojenia zariadenia môžete pre podporované detektory zapnúť iba lokálne MQTT.",
       "local_mqtt_unavailable": "Najprv pripojte integráciu MQTT v Home Assistant k brokeru.",
-      "local_mqtt_station_not_connected": "Nastavenia odoslané; overte pripojenie v aplikácii X-Sense.",
+      "local_mqtt_station_not_connected": "SBS50 zatiaľ neoznámila pripojenie k MQTT brokeru. Jej detektory naďalej používajú cloud. Skúste to znova po pripojení.",
       "no_options": "Pre tento účet X-Sense neexistujú žiadne konfigurovateľné možnosti.",
       "local_mqtt_configured": "Nastavenia odoslané; overte pripojenie v aplikácii X-Sense."
     }
@@ -274,13 +274,13 @@
         "name": "IP adresa"
       },
       "co_reading": {
-        "name": "CO Čítanie"
+        "name": "Nameraná hodnota CO"
       },
       "co_level": {
         "name": "Úroveň CO"
       },
       "peak_co_level": {
-        "name": "Vrcholová úroveň CO"
+        "name": "Najvyššia úroveň CO"
       },
       "peak_co_level_time": {
         "name": "Čas najvyššej úrovne CO"
@@ -312,7 +312,7 @@
       "last_self_test": {
         "name": "Výsledok testu zariadenia",
         "state": {
-          "not_run": "Nespustené",
+          "not_run": "Nevykonané",
           "success": "Úspech",
           "failed": "Nepodarilo sa"
         }

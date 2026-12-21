@@ -74,11 +74,11 @@
       },
       "local_mqtt": {
         "title": "Kohalik MQTT (SBS50)",
-        "description": "Kohalik MQTT: SBS50 → Home Assistant MQTT.",
+        "description": "Ainult kohalik MQTT kehtib selle SBS50 toetatud anduritele. Nende ainult pilves saadaval olevad juhtfunktsioonid ja näidud pole kättesaadavad; teised jaamad ja kaamerad säilitavad pilveühenduse.",
         "data": {
           "station": "Tugijaam",
           "change_broker": "Muuda salvestatud maakleri seadeid"
-        , "local_only": "Kasuta ainult kohalikku MQTT-d"}
+        , "local_only": "Kasuta selle SBS50 jaoks ainult kohalikku MQTT-d"}
       },
       "local_mqtt_path": {
         "title": "Kohalik MQTT (SBS50)",
@@ -100,7 +100,7 @@
       },
       "local_mqtt_done": {
         "title": "Kohalik MQTT",
-        "description": "Seaded saadetud; kontrollige ühendust X-Sense’i rakenduses."
+        "description": "SBS50 kinnitas seadete salvestamise. Kontrolli selle MQTT ühendust X-Sense'i rakenduses."
       },
       "local_mqtt_device": {
         "title": "Vali andur",
@@ -108,13 +108,13 @@
       },
       "local_mqtt_transport": {
         "title": "Seadme ühendus",
-        "description": "Selle anduri pilvepõhised juhtseadised ei ole saadaval. Teised seadmed ei muutu.",
+        "description": "Ainult kohalik MQTT kehtib selle SBS50 toetatud anduritele. Nende ainult pilves saadaval olevad juhtfunktsioonid ja näidud pole kättesaadavad; teised jaamad ja kaamerad säilitavad pilveühenduse.",
         "data": {"local_only": "Kasuta ainult kohalikku MQTT-d"}
       }
     },
     "error": {
       "local_mqtt_unavailable": "Ühenda Home Assistanti MQTT-integratsioon esmalt maakleriga.",
-      "local_mqtt_station_not_connected": "Seaded saadetud; kontrollige ühendust X-Sense’i rakenduses.",
+      "local_mqtt_station_not_connected": "SBS50 pole veel teatanud ühendusest MQTT vahendajaga. Selle andurid kasutavad endiselt pilve. Proovi pärast ühenduse loomist uuesti.",
       "local_mqtt_invalid_host": "Sisesta maakleri IPv4-aadress, mitte hostinimi ega URL.",
       "invalid_recording_media_path": "Kasutage /media all olevat kausta.",
       "local_mqtt_failed": "Kohaliku MQTT seadistamine ebaõnnestus."
@@ -122,7 +122,7 @@
     "abort": {
       "local_mqtt_existing": "Jaama seadeid ei muudetud. Toetatud andurite puhul vali seadme ühenduse alt ainult kohalik MQTT.",
       "local_mqtt_unavailable": "Ühenda Home Assistanti MQTT-integratsioon esmalt maakleriga.",
-      "local_mqtt_station_not_connected": "Seaded saadetud; kontrollige ühendust X-Sense’i rakenduses.",
+      "local_mqtt_station_not_connected": "SBS50 pole veel teatanud ühendusest MQTT vahendajaga. Selle andurid kasutavad endiselt pilve. Proovi pärast ühenduse loomist uuesti.",
       "no_options": "Selle X-Sense konto jaoks pole konfigureeritavaid valikuid.",
       "local_mqtt_configured": "Seaded saadetud; kontrollige ühendust X-Sense’i rakenduses."
     }
@@ -231,7 +231,7 @@
         "name": "Vingugaasi h\u00e4ire\u00f5ppus"
       },
       "fire_drill": {
-        "name": "Häire puur"
+        "name": "Häireõppus"
       },
       "test": {
         "name": "Seadme test"
@@ -274,16 +274,16 @@
         "name": "IP-aadress"
       },
       "co_reading": {
-        "name": "KOHTAHOIDJA Lugemine"
+        "name": "CO näit"
       },
       "co_level": {
-        "name": "KOHTAHOIDJA Tase"
+        "name": "CO tase"
       },
       "peak_co_level": {
-        "name": "KOHTAHOIDJA tipptase"
+        "name": "CO tipptase"
       },
       "peak_co_level_time": {
-        "name": "KOHTAHOIDJA tipptaseme aeg"
+        "name": "CO tipptaseme aeg"
       },
       "mcu_sw_version": {
         "name": "MCUi tarkvara versioon"
@@ -312,7 +312,7 @@
       "last_self_test": {
         "name": "Seadme testimise tulemus",
         "state": {
-          "not_run": "Ei jookse",
+          "not_run": "Pole tehtud",
           "success": "Edu",
           "failed": "Ebaõnnestunud"
         }

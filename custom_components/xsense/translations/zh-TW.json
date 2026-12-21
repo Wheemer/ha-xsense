@@ -74,11 +74,11 @@
       },
       "local_mqtt": {
         "title": "本機MQTT (SBS50)",
-        "description": "本機MQTT: SBS50 → Home Assistant MQTT.",
+        "description": "僅本機 MQTT 模式適用於此 SBS50 下支援的偵測器。這些偵測器的雲端專用控制與讀值將無法使用；其他基站和攝影機仍使用雲端連線。",
         "data": {
           "station": "基地台",
           "change_broker": "變更已儲存的代理伺服器設定"
-        , "local_only": "僅使用本機 MQTT"}
+        , "local_only": "此 SBS50 僅使用本機 MQTT"}
       },
       "local_mqtt_path": {
         "title": "本機MQTT (SBS50)",
@@ -100,7 +100,7 @@
       },
       "local_mqtt_done": {
         "title": "本機MQTT",
-        "description": "設定已傳送；請在X-Sense應用程式中檢查連線。"
+        "description": "SBS50 已確認儲存設定。請在 X-Sense 應用程式中檢查其 MQTT 代理伺服器連線。"
       },
       "local_mqtt_device": {
         "title": "選擇偵測器",
@@ -108,13 +108,13 @@
       },
       "local_mqtt_transport": {
         "title": "裝置連線方式",
-        "description": "此偵測器將無法透過雲端控制。其他裝置不受影響。",
+        "description": "僅本機 MQTT 模式適用於此 SBS50 下支援的偵測器。這些偵測器的雲端專用控制與讀值將無法使用；其他基站和攝影機仍使用雲端連線。",
         "data": {"local_only": "僅使用本機 MQTT"}
       }
     },
     "error": {
       "local_mqtt_unavailable": "請先將 Home Assistant 的 MQTT 整合連線至代理伺服器。",
-      "local_mqtt_station_not_connected": "設定已傳送；請在X-Sense應用程式中檢查連線。",
+      "local_mqtt_station_not_connected": "SBS50 尚未回報已連線至 MQTT 代理伺服器。其偵測器仍使用雲端。請在連線成功後重試。",
       "local_mqtt_invalid_host": "請輸入代理伺服器的 IPv4 位址，而非主機名稱或 URL。",
       "invalid_recording_media_path": "請使用 /media 下的資料夾。",
       "local_mqtt_failed": "無法設定本機MQTT。"
@@ -122,7 +122,7 @@
     "abort": {
       "local_mqtt_existing": "基地台設定未變更。可在裝置連線設定中讓支援的偵測器僅使用本機 MQTT。",
       "local_mqtt_unavailable": "請先將 Home Assistant 的 MQTT 整合連線至代理伺服器。",
-      "local_mqtt_station_not_connected": "設定已傳送；請在X-Sense應用程式中檢查連線。",
+      "local_mqtt_station_not_connected": "SBS50 尚未回報已連線至 MQTT 代理伺服器。其偵測器仍使用雲端。請在連線成功後重試。",
       "no_options": "此 X-Sense 帳戶沒有可設定選項。",
       "local_mqtt_configured": "設定已傳送；請在X-Sense應用程式中檢查連線。"
     }
@@ -231,7 +231,7 @@
         "name": "\u4e00\u6c27\u5316\u78b3\u8b66\u5831\u6f14\u7df4"
       },
       "fire_drill": {
-        "name": "警報演習"
+        "name": "警報演練"
       },
       "test": {
         "name": "設備測試"
@@ -274,10 +274,10 @@
         "name": "IP位址"
       },
       "co_reading": {
-        "name": "CO 讀數"
+        "name": "CO 讀值"
       },
       "co_level": {
-        "name": "CO 濃度"
+        "name": "CO 等級"
       },
       "peak_co_level": {
         "name": "CO 峰值濃度"
@@ -312,7 +312,7 @@
       "last_self_test": {
         "name": "設備測試結果",
         "state": {
-          "not_run": "未運行",
+          "not_run": "尚未測試",
           "success": "成功",
           "failed": "失敗"
         }

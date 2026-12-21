@@ -74,11 +74,11 @@
       },
       "local_mqtt": {
         "title": "MQTT cục bộ (SBS50)",
-        "description": "MQTT cục bộ: SBS50 → Home Assistant MQTT.",
+        "description": "Chế độ chỉ MQTT cục bộ áp dụng cho các đầu báo được hỗ trợ trên SBS50 này. Các điều khiển và giá trị chỉ có trên đám mây sẽ không khả dụng cho các đầu báo đó; các trạm khác và camera vẫn kết nối với đám mây.",
         "data": {
           "station": "Trạm gốc",
           "change_broker": "Đổi cài đặt broker đã lưu"
-        , "local_only": "Chỉ sử dụng MQTT cục bộ"}
+        , "local_only": "Chỉ dùng MQTT cục bộ cho SBS50 này"}
       },
       "local_mqtt_path": {
         "title": "MQTT cục bộ (SBS50)",
@@ -100,7 +100,7 @@
       },
       "local_mqtt_done": {
         "title": "MQTT cục bộ",
-        "description": "Đã gửi cài đặt; kiểm tra kết nối trong ứng dụng X-Sense."
+        "description": "SBS50 đã xác nhận lưu cài đặt. Kiểm tra kết nối với MQTT broker trong ứng dụng X-Sense."
       },
       "local_mqtt_device": {
         "title": "Chọn đầu báo",
@@ -108,13 +108,13 @@
       },
       "local_mqtt_transport": {
         "title": "Kết nối thiết bị",
-        "description": "Không thể điều khiển đầu báo này qua đám mây. Các thiết bị khác không bị ảnh hưởng.",
+        "description": "Chế độ chỉ MQTT cục bộ áp dụng cho các đầu báo được hỗ trợ trên SBS50 này. Các điều khiển và giá trị chỉ có trên đám mây sẽ không khả dụng cho các đầu báo đó; các trạm khác và camera vẫn kết nối với đám mây.",
         "data": {"local_only": "Chỉ sử dụng MQTT cục bộ"}
       }
     },
     "error": {
       "local_mqtt_unavailable": "Trước tiên, kết nối tích hợp MQTT của Home Assistant với broker.",
-      "local_mqtt_station_not_connected": "Đã gửi cài đặt; kiểm tra kết nối trong ứng dụng X-Sense.",
+      "local_mqtt_station_not_connected": "SBS50 chưa báo cáo kết nối với MQTT broker. Các đầu báo của trạm vẫn sử dụng đám mây. Hãy thử lại sau khi kết nối.",
       "local_mqtt_invalid_host": "Nhập địa chỉ IPv4 của broker, không phải tên máy chủ hay URL.",
       "invalid_recording_media_path": "Sử dụng thư mục trong /media.",
       "local_mqtt_failed": "Không thể cấu hình MQTT cục bộ."
@@ -122,7 +122,7 @@
     "abort": {
       "local_mqtt_existing": "Cài đặt trạm vẫn giữ nguyên. Trong mục kết nối thiết bị, chọn chỉ dùng MQTT cục bộ cho các đầu báo được hỗ trợ.",
       "local_mqtt_unavailable": "Trước tiên, kết nối tích hợp MQTT của Home Assistant với broker.",
-      "local_mqtt_station_not_connected": "Đã gửi cài đặt; kiểm tra kết nối trong ứng dụng X-Sense.",
+      "local_mqtt_station_not_connected": "SBS50 chưa báo cáo kết nối với MQTT broker. Các đầu báo của trạm vẫn sử dụng đám mây. Hãy thử lại sau khi kết nối.",
       "no_options": "Không có tùy chọn có thể định cấu hình nào cho tài khoản X-Sense này.",
       "local_mqtt_configured": "Đã gửi cài đặt; kiểm tra kết nối trong ứng dụng X-Sense."
     }
@@ -231,7 +231,7 @@
         "name": "Di\u1ec5n t\u1eadp b\u00e1o \u0111\u1ed9ng carbon monoxide"
       },
       "fire_drill": {
-        "name": "Máy khoan báo động"
+        "name": "Diễn tập báo động"
       },
       "test": {
         "name": "Kiểm tra thiết bị"
@@ -274,16 +274,16 @@
         "name": "Địa chỉ IP"
       },
       "co_reading": {
-        "name": "Đọc CO"
+        "name": "Giá trị CO"
       },
       "co_level": {
-        "name": "Cấp độ CO"
+        "name": "Mức CO"
       },
       "peak_co_level": {
-        "name": "Mức CO cao nhất"
+        "name": "Nồng độ CO cao nhất"
       },
       "peak_co_level_time": {
-        "name": "Thời gian cấp CO cao nhất"
+        "name": "Thời điểm nồng độ CO cao nhất"
       },
       "mcu_sw_version": {
         "name": "Phiên bản phần mềm MCU"
@@ -312,7 +312,7 @@
       "last_self_test": {
         "name": "Kết quả kiểm tra thiết bị",
         "state": {
-          "not_run": "Không chạy",
+          "not_run": "Chưa thực hiện",
           "success": "thành công",
           "failed": "thất bại"
         }

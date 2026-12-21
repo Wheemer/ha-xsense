@@ -408,8 +408,8 @@
       },
       "local_mqtt": {
         "title": "Lokales MQTT (SBS50)",
-        "description": "Wählen Sie eine Basisstation. X-Sense verwendet die vorhandene MQTT-Verbindung von Home Assistant für lokale Meldungen.",
-        "data": {"station": "Basisstation", "change_broker": "Gespeicherte Broker-Einstellungen ändern", "local_only": "Nur lokales MQTT verwenden"}
+        "description": "Nur lokales MQTT gilt für unterstützte Melder dieser SBS50. Ausschließlich über die Cloud verfügbare Steuerungen und Messwerte dieser Melder entfallen; andere Stationen und Kameras behalten ihre Cloud-Verbindung.",
+        "data": {"station": "Basisstation", "change_broker": "Gespeicherte Broker-Einstellungen ändern", "local_only": "Nur lokales MQTT für diese SBS50 verwenden"}
       },
       "local_mqtt_path": {
         "title": "SBS50-MQTT-Einstellungen",
@@ -431,7 +431,7 @@
       },
       "local_mqtt_done": {
         "title": "Lokales MQTT",
-        "description": "Einstellungen gesendet; Verbindung in der X-Sense-App prüfen."
+        "description": "Die SBS50 hat das Speichern der Einstellungen bestätigt. Prüfen Sie ihre MQTT-Broker-Verbindung in der X-Sense-App."
       },
       "local_mqtt_device": {
         "title": "Melder auswählen",
@@ -439,13 +439,13 @@
       },
       "local_mqtt_transport": {
         "title": "Geräteverbindung",
-        "description": "Cloud-Steuerungen sind für diesen Melder nicht verfügbar. Andere Geräte bleiben unverändert.",
+        "description": "Nur lokales MQTT gilt für unterstützte Melder dieser SBS50. Ausschließlich über die Cloud verfügbare Steuerungen und Messwerte dieser Melder entfallen; andere Stationen und Kameras behalten ihre Cloud-Verbindung.",
         "data": {"local_only": "Nur lokales MQTT verwenden"}
       }
     },
     "error": {
       "local_mqtt_unavailable": "Verbinden Sie zuerst die MQTT-Integration von Home Assistant mit Ihrem Broker.",
-      "local_mqtt_station_not_connected": "Einstellungen gesendet; Verbindung in der X-Sense-App prüfen.",
+      "local_mqtt_station_not_connected": "Die SBS50 hat noch keine Verbindung zum MQTT-Broker gemeldet. Ihre Melder verwenden weiterhin die Cloud. Versuchen Sie es nach dem Verbindungsaufbau erneut.",
       "local_mqtt_invalid_host": "Geben Sie die IPv4-Adresse des Brokers ein, keinen Hostnamen und keine URL.",
       "invalid_recording_media_path": "Verwenden Sie einen Ordner unter /media.",
       "local_mqtt_failed": "Lokales MQTT konnte nicht eingerichtet werden."
@@ -453,7 +453,7 @@
     "abort": {
       "local_mqtt_existing": "Die Einstellungen der Basisstation wurden nicht geändert. Unter Geräteverbindung können Sie unterstützte Melder auf lokales MQTT umstellen.",
       "local_mqtt_unavailable": "Verbinden Sie zuerst die MQTT-Integration von Home Assistant mit Ihrem Broker.",
-      "local_mqtt_station_not_connected": "Einstellungen gesendet; Verbindung in der X-Sense-App prüfen.",
+      "local_mqtt_station_not_connected": "Die SBS50 hat noch keine Verbindung zum MQTT-Broker gemeldet. Ihre Melder verwenden weiterhin die Cloud. Versuchen Sie es nach dem Verbindungsaufbau erneut.",
       "no_options": "Für dieses X-Sense-Konto gibt es keine konfigurierbaren Optionen.",
       "local_mqtt_configured": "Einstellungen gesendet; Verbindung in der X-Sense-App prüfen."
     }
@@ -568,7 +568,7 @@
         "name": "Gerätetest"
       },
       "mute": {
-        "name": "Stumm"
+        "name": "Stummschalten"
       },
       "camera_wake": {
         "name": "Aufwecken"
@@ -605,16 +605,16 @@
         "name": "IP-Adresse"
       },
       "co_reading": {
-        "name": "CO Lesung"
+        "name": "CO-Messwert"
       },
       "co_level": {
-        "name": "CO-Ebene"
+        "name": "CO-Stufe"
       },
       "peak_co_level": {
-        "name": "Höchster CO-Level"
+        "name": "CO-Spitzenwert"
       },
       "peak_co_level_time": {
-        "name": "Spitzenzeit des CO-Levels"
+        "name": "Zeitpunkt des CO-Spitzenwerts"
       },
       "mcu_sw_version": {
         "name": "MCU-Softwareversion"
@@ -643,7 +643,7 @@
       "last_self_test": {
         "name": "Gerätetestergebnis",
         "state": {
-          "not_run": "Nicht ausgeführt",
+          "not_run": "Nicht durchgeführt",
           "success": "Erfolg",
           "failed": "Fehlgeschlagen"
         }

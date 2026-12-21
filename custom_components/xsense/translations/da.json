@@ -74,11 +74,11 @@
       },
       "local_mqtt": {
         "title": "Lokal MQTT (SBS50)",
-        "description": "Lokal MQTT: SBS50 → Home Assistant MQTT.",
+        "description": "Kun lokal MQTT gælder understøttede detektorer på denne SBS50. Deres skybaserede funktioner og målinger bliver utilgængelige; andre stationer og kameraer beholder deres skyforbindelse.",
         "data": {
           "station": "Basestation",
           "change_broker": "Skift gemte brokerindstillinger"
-        , "local_only": "Brug kun lokal MQTT"}
+        , "local_only": "Brug kun lokal MQTT for denne SBS50"}
       },
       "local_mqtt_path": {
         "title": "Lokal MQTT (SBS50)",
@@ -100,7 +100,7 @@
       },
       "local_mqtt_done": {
         "title": "Lokal MQTT",
-        "description": "Indstillinger sendt; kontrollér forbindelsen i X-Sense-appen."
+        "description": "SBS50 har bekræftet, at indstillingerne er gemt. Kontrollér dens MQTT-brokerforbindelse i X-Sense-appen."
       },
       "local_mqtt_device": {
         "title": "Vælg en detektor",
@@ -108,13 +108,13 @@
       },
       "local_mqtt_transport": {
         "title": "Enhedsforbindelse",
-        "description": "Cloudstyring bliver utilgængelig for denne detektor. Andre enheder påvirkes ikke.",
+        "description": "Kun lokal MQTT gælder understøttede detektorer på denne SBS50. Deres skybaserede funktioner og målinger bliver utilgængelige; andre stationer og kameraer beholder deres skyforbindelse.",
         "data": {"local_only": "Brug kun lokal MQTT"}
       }
     },
     "error": {
       "local_mqtt_unavailable": "Forbind først Home Assistants MQTT-integration til brokeren.",
-      "local_mqtt_station_not_connected": "Indstillinger sendt; kontrollér forbindelsen i X-Sense-appen.",
+      "local_mqtt_station_not_connected": "SBS50 har endnu ikke meldt forbindelse til MQTT-brokeren. Dens detektorer bruger fortsat skyen. Prøv igen, når forbindelsen er oprettet.",
       "local_mqtt_invalid_host": "Indtast brokerens IPv4-adresse, ikke et værtsnavn eller en URL.",
       "invalid_recording_media_path": "Brug en mappe under /media.",
       "local_mqtt_failed": "Kunne ikke konfigurere lokal MQTT."
@@ -122,7 +122,7 @@
     "abort": {
       "local_mqtt_existing": "Stationens indstillinger er uændrede. Vælg enhedsforbindelse for at bruge kun lokal MQTT på understøttede detektorer.",
       "local_mqtt_unavailable": "Forbind først Home Assistants MQTT-integration til brokeren.",
-      "local_mqtt_station_not_connected": "Indstillinger sendt; kontrollér forbindelsen i X-Sense-appen.",
+      "local_mqtt_station_not_connected": "SBS50 har endnu ikke meldt forbindelse til MQTT-brokeren. Dens detektorer bruger fortsat skyen. Prøv igen, når forbindelsen er oprettet.",
       "no_options": "Der er ingen konfigurerbare muligheder for denne X-Sense-konto.",
       "local_mqtt_configured": "Indstillinger sendt; kontrollér forbindelsen i X-Sense-appen."
     }
@@ -237,7 +237,7 @@
         "name": "Enhedstest"
       },
       "mute": {
-        "name": "Lydløs"
+        "name": "Slå lyden fra"
       },
       "camera_wake": {
         "name": "Væk"
@@ -274,16 +274,16 @@
         "name": "IP-adresse"
       },
       "co_reading": {
-        "name": "CO Læser"
+        "name": "CO-måling"
       },
       "co_level": {
-        "name": "CO Niveau"
+        "name": "CO-niveau"
       },
       "peak_co_level": {
         "name": "Højeste CO-niveau"
       },
       "peak_co_level_time": {
-        "name": "Maksimal CO niveau tid"
+        "name": "Tidspunkt for højeste CO-niveau"
       },
       "mcu_sw_version": {
         "name": "MCU Softwareversion"
@@ -312,7 +312,7 @@
       "last_self_test": {
         "name": "Resultat af enhedens test",
         "state": {
-          "not_run": "Ikke løb",
+          "not_run": "Ikke udført",
           "success": "Succes",
           "failed": "Mislykkedes"
         }

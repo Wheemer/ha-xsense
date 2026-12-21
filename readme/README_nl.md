@@ -125,10 +125,10 @@ Deze integratie ondersteunt meerdere X-Sense-apparaten. Beschikbare entiteiten h
 ### Beschikbare entiteiten en acties
 De integratie maakt Home Assistant-entiteiten alleen voor velden die echt aanwezig zijn in de X-Sense-cloud, MQTT-shadowberichten of camera-API's die aansluiten op het gedrag van de Android-app. Afhankelijk van het apparaat kan dit omvatten:
 
-- Binaire sensoren voor alarm, mute, end-of-life, AC-break, wateralarm, temperatuuralarm, laden, beweging, deur, armed status, warning, reminder, light, PIR en keypad-status.
+- Binaire sensoren voor alarmen, gedempte alarmen, het einde van de levensduur, onderbroken netvoeding, waterlekkage, temperatuur, laadstatus, beweging, deuren, ingeschakelde beveiliging, waarschuwingen, herinneringen, verlichting, PIR en toetsenpaneelstatus.
 - Sensoren voor batterij, RF-signaal, Wi-Fi-signaal, firmware, temperatuur, luchtvochtigheid, CO-niveau, CO-piek, alarmvolume, spraakvolume, pieptoonvolume, herinneringsvolume, waarschuwingsdrempels, stilte-timers, leesbare tijdstempels, tijdzone en andere diagnostische gegevens.
-- Supported camera setup and tuning controls are exposed in Home Assistant when the X-Sense app reports that the feature and account support it.
-- Test-, mute-, fire-drill- en camera wake-knoppen voor modellen waarbij de X-Sense-app de bijbehorende actie aanbiedt.
+- Camera-instellingen en bediening zijn beschikbaar in Home Assistant als de X-Sense-app aangeeft dat het apparaat en het account deze ondersteunen.
+- Knoppen voor een apparaattest, dempen, een brandoefening en het activeren van de camera voor modellen waarbij de X-Sense-app de bijbehorende actie aanbiedt.
 
 Sommige entiteiten zijn diagnostisch of configuratiegerelateerd en worden zo gegroepeerd in Home Assistant. Als een apparaat een bepaald veld niet rapporteert, of als de X-Sense-app de functie als niet ondersteund markeert voor dat apparaat/account, wordt de bijbehorende entiteit niet aangemaakt. Apparaat koppelen, verwijderen, delen, account, betaling, firmware-update, SD-kaart formatteren en andere beheeracties blijven in de X-Sense-app.
 ____________________________________________________________
@@ -167,18 +167,18 @@ actions:
 
 ____________________________________________________________
 
-## SKP0A Coderingsautomatiseringen op toetsenborden
-Het SKP0A-toetsenbord publiceert niet elke individuele toetsaanslag. Het publiceert een toetsenbordgebeurtenis nadat een geldige X-Sense-app-gemaakte code is ingediend met Home, Away of Disarmed. Door de integratie wordt de ingediende codegebeurtenis zichtbaar als `xsense_keypad_code`.
+## Automatiseringen met SKP0A-toegangscodes
+Het SKP0A-toetsenpaneel publiceert niet elke afzonderlijke toetsaanslag. Nadat een geldige toegangscode uit de X-Sense-app met Home, Away of Disarmed is bevestigd, publiceert het een gebeurtenis. De integratie geeft deze door als `xsense_keypad_code`.
 
-Gebruik de meegeleverde blauwdruk met één code om Home Assistant-acties uit te voeren voor één geselecteerde code. U kunt optioneel vereisen dat de Home-, Away- of Disarmed-modusknop wordt gebruikt om de code in te dienen, en optioneel de automatisering beperken tot één serienummer van het bediendeel.
+Gebruik de meegeleverde blauwdruk voor één toegangscode om bij die code Home Assistant-acties uit te voeren. U kunt daarbij een specifieke modusknop (Home, Away of Disarmed) vereisen en de automatisering beperken tot één toetsenpaneel op basis van het serienummer.
 
 [![Blauwdruk importeren](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
 
-Gebruik de routerblauwdruk als u wilt dat één automatisering meerdere toetsenbordcodes toewijst aan verschillende Home Assistant-acties.
+Gebruik de routerblauwdruk om in één automatisering verschillende toegangscodes aan verschillende Home Assistant-acties te koppelen.
 
 [![Routerblauwdruk importeren](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
 
-De toetsenbordmodusknoppen fungeren als verzendknoppen. Als de geselecteerde modus al actief is, publiceert X-Sense mogelijk geen nieuwe gebeurtenis. Kies daarom een ​​van de momenteel inactieve modusknoppen wanneer u een code indient.
+De modusknoppen bevestigen de ingevoerde toegangscode. Als de gekozen modus al actief is, publiceert X-Sense mogelijk geen nieuwe gebeurtenis. Kies daarom bij het bevestigen een modus die nog niet actief is.
 
 ____________________________________________________________
 

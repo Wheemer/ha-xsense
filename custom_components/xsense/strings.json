@@ -412,7 +412,7 @@
       },
       "local_mqtt": {
         "title": "Local MQTT (SBS50)",
-        "description": "Select a base station and its transport. Local MQTT only applies to supported detectors on that SBS50; other stations and cameras keep their cloud path.",
+        "description": "Local MQTT only applies to supported detectors on this SBS50. Cloud-only controls and readings are unavailable for those detectors; other stations and cameras keep their cloud connection.",
         "data": {"station": "Base station", "local_only": "Use Local MQTT only for this SBS50", "change_broker": "Change saved broker settings"}
       },
       "local_mqtt_path": {
@@ -435,7 +435,7 @@
       },
       "local_mqtt_done": {
         "title": "Broker settings saved",
-        "description": "The SBS50 confirmed it saved the settings. Check the broker connection separately in the X-Sense app and look for devices under Home Assistant MQTT."
+        "description": "The SBS50 confirmed it saved the settings. Check its MQTT broker connection in the X-Sense app."
       },
       "local_mqtt_device": {
         "title": "Select a detector",
@@ -443,20 +443,20 @@
       },
       "local_mqtt_transport": {
         "title": "Detector transport",
-        "description": "Set up the SBS50 broker first. Local MQTT only uses the detector's verified local alarm and end-of-life reports. Cloud-only controls and readings for this detector will be unavailable. Other devices keep their cloud connection.",
+        "description": "Local MQTT only applies to supported detectors on this SBS50. Cloud-only controls and readings are unavailable for those detectors; other stations and cameras keep their cloud connection.",
         "data": {"local_only": "Use Local MQTT only"}
       }
     },
     "error": {
       "local_mqtt_unavailable": "Connect Home Assistant's MQTT integration to your broker first.",
-      "local_mqtt_station_not_connected": "The SBS50 has not reported a connection to the broker yet. Its detectors are still using the cloud; try again after the station connects.",
+      "local_mqtt_station_not_connected": "The SBS50 has not reported a broker connection. Its detectors remain on cloud. Try again once it connects.",
       "local_mqtt_invalid_host": "Enter the broker's IPv4 address, not a hostname or URL.",
       "invalid_recording_media_path": "Use a folder under /media.",
       "local_mqtt_failed": "Unable to configure local MQTT. Check the broker settings and base station firmware support."
     },
     "abort": {
       "local_mqtt_existing": "This station's supported detectors are already using Local MQTT only.",
-      "local_mqtt_station_not_connected": "The SBS50 has not reported a broker connection. Its detectors remain on the cloud path.",
+      "local_mqtt_station_not_connected": "The SBS50 has not reported a broker connection. Its detectors remain on cloud. Try again once it connects.",
       "local_mqtt_unavailable": "Connect Home Assistant's MQTT integration to your broker first.",
       "no_options": "There are no configurable options for this X-Sense account.",
       "local_mqtt_configured": "Local MQTT configuration sent."
@@ -653,7 +653,7 @@
       "last_self_test": {
         "name": "Device Test Result",
         "state": {
-          "not_run": "Not Run",
+          "not_run": "Not yet tested",
           "success": "Success",
           "failed": "Failed"
         }

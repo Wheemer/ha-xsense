@@ -74,11 +74,11 @@
       },
       "local_mqtt": {
         "title": "Lokalni MQTT (SBS50)",
-        "description": "Lokalni MQTT: SBS50 → Home Assistant MQTT.",
+        "description": "Način samo lokalnega MQTT velja za podprte detektorje na tej SBS50. Njihovo upravljanje in meritve, ki so na voljo samo v oblaku, ne bodo dosegljivi; druge postaje in kamere ohranijo povezavo z oblakom.",
         "data": {
           "station": "Bazna postaja",
           "change_broker": "Spremeni shranjene nastavitve posrednika"
-        , "local_only": "Uporabi samo lokalni MQTT"}
+        , "local_only": "Za to SBS50 uporabljaj samo lokalni MQTT"}
       },
       "local_mqtt_path": {
         "title": "Lokalni MQTT (SBS50)",
@@ -100,7 +100,7 @@
       },
       "local_mqtt_done": {
         "title": "Lokalni MQTT",
-        "description": "Nastavitve poslane; preverite povezavo v aplikaciji X-Sense."
+        "description": "SBS50 je potrdila shranjevanje nastavitev. V aplikaciji X-Sense preverite njeno povezavo s posrednikom MQTT."
       },
       "local_mqtt_device": {
         "title": "Izberite detektor",
@@ -108,13 +108,13 @@
       },
       "local_mqtt_transport": {
         "title": "Povezava naprave",
-        "description": "Upravljanje tega detektorja prek oblaka ne bo na voljo. Druge naprave ostanejo nespremenjene.",
+        "description": "Način samo lokalnega MQTT velja za podprte detektorje na tej SBS50. Njihovo upravljanje in meritve, ki so na voljo samo v oblaku, ne bodo dosegljivi; druge postaje in kamere ohranijo povezavo z oblakom.",
         "data": {"local_only": "Uporabi samo lokalni MQTT"}
       }
     },
     "error": {
       "local_mqtt_unavailable": "Najprej povežite integracijo MQTT v Home Assistant s posrednikom.",
-      "local_mqtt_station_not_connected": "Nastavitve poslane; preverite povezavo v aplikaciji X-Sense.",
+      "local_mqtt_station_not_connected": "SBS50 še ni sporočila povezave s posrednikom MQTT. Njeni detektorji še vedno uporabljajo oblak. Poskusite znova po vzpostavitvi povezave.",
       "local_mqtt_invalid_host": "Vnesite naslov IPv4 posrednika, ne imena gostitelja ali URL-ja.",
       "invalid_recording_media_path": "Uporabite mapo pod /media.",
       "local_mqtt_failed": "Lokalnega MQTT ni bilo mogoče nastaviti."
@@ -122,7 +122,7 @@
     "abort": {
       "local_mqtt_existing": "Nastavitve postaje niso bile spremenjene. V povezavi naprave lahko za podprte detektorje izberete samo lokalni MQTT.",
       "local_mqtt_unavailable": "Najprej povežite integracijo MQTT v Home Assistant s posrednikom.",
-      "local_mqtt_station_not_connected": "Nastavitve poslane; preverite povezavo v aplikaciji X-Sense.",
+      "local_mqtt_station_not_connected": "SBS50 še ni sporočila povezave s posrednikom MQTT. Njeni detektorji še vedno uporabljajo oblak. Poskusite znova po vzpostavitvi povezave.",
       "no_options": "Za ta račun X-Sense ni nastavljivih možnosti.",
       "local_mqtt_configured": "Nastavitve poslane; preverite povezavo v aplikaciji X-Sense."
     }
@@ -274,16 +274,16 @@
         "name": "IP naslov"
       },
       "co_reading": {
-        "name": "CO Branje"
+        "name": "Izmerjena vrednost CO"
       },
       "co_level": {
-        "name": "Nivo CO"
+        "name": "Raven CO"
       },
       "peak_co_level": {
         "name": "Najvišja raven CO"
       },
       "peak_co_level_time": {
-        "name": "Najvišja raven CO Čas"
+        "name": "Čas najvišje ravni CO"
       },
       "mcu_sw_version": {
         "name": "Različica programske opreme MCU"

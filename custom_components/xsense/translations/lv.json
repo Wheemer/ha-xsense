@@ -74,11 +74,11 @@
       },
       "local_mqtt": {
         "title": "Lokālais MQTT (SBS50)",
-        "description": "Lokālais MQTT: SBS50 → Home Assistant MQTT.",
+        "description": "Tikai lokālā MQTT režīms attiecas uz šīs SBS50 atbalstītajiem detektoriem. To tikai mākonī pieejamā vadība un mērījumi nebūs pieejami; citas stacijas un kameras saglabās mākoņa savienojumu.",
         "data": {
           "station": "Bāzes stacija",
           "change_broker": "Mainīt saglabātos brokera iestatījumus"
-        , "local_only": "Izmantot tikai lokālo MQTT"}
+        , "local_only": "Šai SBS50 izmantot tikai lokālo MQTT"}
       },
       "local_mqtt_path": {
         "title": "Lokālais MQTT (SBS50)",
@@ -100,7 +100,7 @@
       },
       "local_mqtt_done": {
         "title": "Lokālais MQTT",
-        "description": "Iestatījumi nosūtīti; pārbaudiet savienojumu X-Sense lietotnē."
+        "description": "SBS50 apstiprināja iestatījumu saglabāšanu. Pārbaudiet tās savienojumu ar MQTT starpnieku lietotnē X-Sense."
       },
       "local_mqtt_device": {
         "title": "Izvēlieties detektoru",
@@ -108,13 +108,13 @@
       },
       "local_mqtt_transport": {
         "title": "Ierīces savienojums",
-        "description": "Šī detektora vadība mākonī nebūs pieejama. Citas ierīces netiks skartas.",
+        "description": "Tikai lokālā MQTT režīms attiecas uz šīs SBS50 atbalstītajiem detektoriem. To tikai mākonī pieejamā vadība un mērījumi nebūs pieejami; citas stacijas un kameras saglabās mākoņa savienojumu.",
         "data": {"local_only": "Izmantot tikai lokālo MQTT"}
       }
     },
     "error": {
       "local_mqtt_unavailable": "Vispirms savienojiet Home Assistant MQTT integrāciju ar brokeri.",
-      "local_mqtt_station_not_connected": "Iestatījumi nosūtīti; pārbaudiet savienojumu X-Sense lietotnē.",
+      "local_mqtt_station_not_connected": "SBS50 vēl nav ziņojusi par savienojumu ar MQTT starpnieku. Tās detektori joprojām izmanto mākoni. Mēģiniet vēlreiz pēc savienošanās.",
       "local_mqtt_invalid_host": "Ievadiet brokera IPv4 adresi, nevis resursdatora nosaukumu vai URL.",
       "invalid_recording_media_path": "Izmantojiet mapi sadaļā /media.",
       "local_mqtt_failed": "Neizdevās iestatīt lokālo MQTT."
@@ -122,7 +122,7 @@
     "abort": {
       "local_mqtt_existing": "Stacijas iestatījumi nav mainīti. Ierīces savienojuma iestatījumos atbalstītajiem detektoriem var izvēlēties tikai lokālo MQTT.",
       "local_mqtt_unavailable": "Vispirms savienojiet Home Assistant MQTT integrāciju ar brokeri.",
-      "local_mqtt_station_not_connected": "Iestatījumi nosūtīti; pārbaudiet savienojumu X-Sense lietotnē.",
+      "local_mqtt_station_not_connected": "SBS50 vēl nav ziņojusi par savienojumu ar MQTT starpnieku. Tās detektori joprojām izmanto mākoni. Mēģiniet vēlreiz pēc savienošanās.",
       "no_options": "Šim X-Sense kontam nav konfigurējamu opciju.",
       "local_mqtt_configured": "Iestatījumi nosūtīti; pārbaudiet savienojumu X-Sense lietotnē."
     }
@@ -231,7 +231,7 @@
         "name": "Oglek\u013ca monoks\u012bda trauksmes m\u0101c\u012bbas"
       },
       "fire_drill": {
-        "name": "Signalizācijas urbis"
+        "name": "Trauksmes mācības"
       },
       "test": {
         "name": "Ierīces pārbaude"
@@ -274,16 +274,16 @@
         "name": "IP adrese"
       },
       "co_reading": {
-        "name": "KOPLAKTURES Lasīšana"
+        "name": "CO rādījums"
       },
       "co_level": {
-        "name": "CO Līmenis"
+        "name": "CO līmenis"
       },
       "peak_co_level": {
-        "name": "Maksimālais CO līmenis"
+        "name": "Augstākais CO līmenis"
       },
       "peak_co_level_time": {
-        "name": "Maksimālais CO līmeņa laiks"
+        "name": "Augstākā CO līmeņa laiks"
       },
       "mcu_sw_version": {
         "name": "MCU programmatūras versija"
@@ -312,7 +312,7 @@
       "last_self_test": {
         "name": "Ierīces pārbaudes rezultāts",
         "state": {
-          "not_run": "Neskrien",
+          "not_run": "Nav veikts",
           "success": "Panākumi",
           "failed": "Neizdevās"
         }

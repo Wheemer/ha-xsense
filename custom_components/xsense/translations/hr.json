@@ -74,11 +74,11 @@
       },
       "local_mqtt": {
         "title": "Lokalni MQTT (SBS50)",
-        "description": "Lokalni MQTT: SBS50 → Home Assistant MQTT.",
+        "description": "Samo lokalni MQTT odnosi se na podržane detektore ove SBS50. Njihove kontrole i očitanja dostupni isključivo u oblaku neće biti dostupni; ostale stanice i kamere zadržavaju vezu s oblakom.",
         "data": {
           "station": "Bazna stanica",
           "change_broker": "Promijeni spremljene postavke posrednika"
-        , "local_only": "Koristi samo lokalni MQTT"}
+        , "local_only": "Koristi samo lokalni MQTT za ovu SBS50"}
       },
       "local_mqtt_path": {
         "title": "Lokalni MQTT (SBS50)",
@@ -100,7 +100,7 @@
       },
       "local_mqtt_done": {
         "title": "Lokalni MQTT",
-        "description": "Postavke su poslane; provjerite vezu u aplikaciji X-Sense."
+        "description": "SBS50 je potvrdila spremanje postavki. Provjerite njezinu vezu s MQTT posrednikom u aplikaciji X-Sense."
       },
       "local_mqtt_device": {
         "title": "Odaberite detektor",
@@ -108,13 +108,13 @@
       },
       "local_mqtt_transport": {
         "title": "Veza uređaja",
-        "description": "Upravljanje ovim detektorom putem oblaka neće biti dostupno. Ostali uređaji ostaju nepromijenjeni.",
+        "description": "Samo lokalni MQTT odnosi se na podržane detektore ove SBS50. Njihove kontrole i očitanja dostupni isključivo u oblaku neće biti dostupni; ostale stanice i kamere zadržavaju vezu s oblakom.",
         "data": {"local_only": "Koristi samo lokalni MQTT"}
       }
     },
     "error": {
       "local_mqtt_unavailable": "Prvo povežite MQTT integraciju Home Assistanta s posrednikom.",
-      "local_mqtt_station_not_connected": "Postavke su poslane; provjerite vezu u aplikaciji X-Sense.",
+      "local_mqtt_station_not_connected": "SBS50 još nije prijavila vezu s MQTT posrednikom. Njezini detektori i dalje koriste oblak. Pokušajte ponovno nakon povezivanja.",
       "local_mqtt_invalid_host": "Unesite IPv4 adresu posrednika, ne naziv računala ili URL.",
       "invalid_recording_media_path": "Koristite mapu ispod /media.",
       "local_mqtt_failed": "Lokalni MQTT nije moguće postaviti."
@@ -122,7 +122,7 @@
     "abort": {
       "local_mqtt_existing": "Postavke stanice nisu promijenjene. U postavkama veze uređaja odaberite samo lokalni MQTT za podržane detektore.",
       "local_mqtt_unavailable": "Prvo povežite MQTT integraciju Home Assistanta s posrednikom.",
-      "local_mqtt_station_not_connected": "Postavke su poslane; provjerite vezu u aplikaciji X-Sense.",
+      "local_mqtt_station_not_connected": "SBS50 još nije prijavila vezu s MQTT posrednikom. Njezini detektori i dalje koriste oblak. Pokušajte ponovno nakon povezivanja.",
       "no_options": "Nema konfigurabilnih opcija za ovaj X-Sense račun.",
       "local_mqtt_configured": "Postavke su poslane; provjerite vezu u aplikaciji X-Sense."
     }
@@ -160,7 +160,7 @@
         "name": "Kraj životnog vijeka"
       },
       "armed": {
-        "name": "Naoružano"
+        "name": "Zaštita uključena"
       },
       "moved": {
         "name": "Otkriveno kretanje"
@@ -231,7 +231,7 @@
         "name": "Vje\u017eba alarma za ugljikov monoksid"
       },
       "fire_drill": {
-        "name": "Bušilica za alarm"
+        "name": "Vježba alarma"
       },
       "test": {
         "name": "Test uređaja"
@@ -274,16 +274,16 @@
         "name": "IP adresa"
       },
       "co_reading": {
-        "name": "CO Čitanje"
+        "name": "Očitanje CO"
       },
       "co_level": {
-        "name": "CO Razina"
+        "name": "Razina CO"
       },
       "peak_co_level": {
-        "name": "Vrhunska razina CO"
+        "name": "Najviša razina CO"
       },
       "peak_co_level_time": {
-        "name": "Vrh CO Razina Vrijeme"
+        "name": "Vrijeme najviše razine CO"
       },
       "mcu_sw_version": {
         "name": "Verzija softvera MCU"
@@ -312,7 +312,7 @@
       "last_self_test": {
         "name": "Rezultat testiranja uređaja",
         "state": {
-          "not_run": "Ne trči",
+          "not_run": "Nije provedeno",
           "success": "Uspjeh",
           "failed": "neuspješno"
         }

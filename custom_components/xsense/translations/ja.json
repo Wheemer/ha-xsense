@@ -74,11 +74,11 @@
       },
       "local_mqtt": {
         "title": "ローカルMQTT (SBS50)",
-        "description": "ローカルMQTT: SBS50 → Home Assistant MQTT.",
+        "description": "ローカル MQTT のみのモードは、この SBS50 配下の対応する検知器に適用されます。それらのクラウド専用の操作や測定値は利用できなくなります。他のステーションやカメラはクラウド接続を維持します。",
         "data": {
           "station": "ベースステーション",
           "change_broker": "保存済みのブローカー設定を変更"
-        , "local_only": "ローカル MQTT のみを使用"}
+        , "local_only": "この SBS50 でローカル MQTT のみを使用"}
       },
       "local_mqtt_path": {
         "title": "ローカルMQTT (SBS50)",
@@ -100,7 +100,7 @@
       },
       "local_mqtt_done": {
         "title": "ローカルMQTT",
-        "description": "設定を送信しました。X-Senseアプリで接続を確認してください。"
+        "description": "SBS50 が設定の保存を確認しました。X-Sense アプリで MQTT ブローカーへの接続を確認してください。"
       },
       "local_mqtt_device": {
         "title": "検知器を選択",
@@ -108,13 +108,13 @@
       },
       "local_mqtt_transport": {
         "title": "デバイスの接続方式",
-        "description": "この検知器はクラウドから操作できなくなります。他のデバイスには影響しません。",
+        "description": "ローカル MQTT のみのモードは、この SBS50 配下の対応する検知器に適用されます。それらのクラウド専用の操作や測定値は利用できなくなります。他のステーションやカメラはクラウド接続を維持します。",
         "data": {"local_only": "ローカル MQTT のみを使用"}
       }
     },
     "error": {
       "local_mqtt_unavailable": "先に Home Assistant の MQTT 統合をブローカーに接続してください。",
-      "local_mqtt_station_not_connected": "設定を送信しました。X-Senseアプリで接続を確認してください。",
+      "local_mqtt_station_not_connected": "SBS50 から MQTT ブローカーへの接続報告がまだありません。配下の検知器は引き続きクラウドを使用します。接続後にもう一度お試しください。",
       "local_mqtt_invalid_host": "ホスト名や URL ではなく、ブローカーの IPv4 アドレスを入力してください。",
       "invalid_recording_media_path": "/media の下のフォルダーを使用します。",
       "local_mqtt_failed": "ローカルMQTTを設定できませんでした。"
@@ -122,7 +122,7 @@
     "abort": {
       "local_mqtt_existing": "ステーションの設定は変更されていません。対応する検知器をローカル MQTT 専用にするには、機器の接続設定を選択してください。",
       "local_mqtt_unavailable": "先に Home Assistant の MQTT 統合をブローカーに接続してください。",
-      "local_mqtt_station_not_connected": "設定を送信しました。X-Senseアプリで接続を確認してください。",
+      "local_mqtt_station_not_connected": "SBS50 から MQTT ブローカーへの接続報告がまだありません。配下の検知器は引き続きクラウドを使用します。接続後にもう一度お試しください。",
       "no_options": "この X-Sense アカウントには構成可能なオプションはありません。",
       "local_mqtt_configured": "設定を送信しました。X-Senseアプリで接続を確認してください。"
     }
@@ -274,16 +274,16 @@
         "name": "IPアドレス"
       },
       "co_reading": {
-        "name": "CO 読書"
+        "name": "CO 測定値"
       },
       "co_level": {
-        "name": "コップスホルダーレベル"
+        "name": "CO レベル"
       },
       "peak_co_level": {
-        "name": "CO のピークレベル"
+        "name": "CO 最大濃度"
       },
       "peak_co_level_time": {
-        "name": "CO のピーク レベル時間"
+        "name": "CO 最大濃度の時刻"
       },
       "mcu_sw_version": {
         "name": "MCU ソフトウェア バージョン"
@@ -312,7 +312,7 @@
       "last_self_test": {
         "name": "デバイスのテスト結果",
         "state": {
-          "not_run": "実行しない",
+          "not_run": "未実施",
           "success": "成功",
           "failed": "失敗しました"
         }

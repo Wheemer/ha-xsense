@@ -74,11 +74,11 @@
       },
       "local_mqtt": {
         "title": "Lokalny MQTT (SBS50)",
-        "description": "Lokalny MQTT: SBS50 → Home Assistant MQTT.",
+        "description": "Tryb tylko lokalnego MQTT dotyczy obsługiwanych czujników tej SBS50. Ich sterowanie i odczyty dostępne wyłącznie w chmurze nie będą dostępne; inne stacje i kamery zachowają połączenie z chmurą.",
         "data": {
           "station": "Stacja bazowa",
           "change_broker": "Zmień zapisane ustawienia brokera"
-        , "local_only": "Używaj tylko lokalnego MQTT"}
+        , "local_only": "Używaj tylko lokalnego MQTT dla tej SBS50"}
       },
       "local_mqtt_path": {
         "title": "Lokalny MQTT (SBS50)",
@@ -100,7 +100,7 @@
       },
       "local_mqtt_done": {
         "title": "Lokalny MQTT",
-        "description": "Ustawienia wysłane; sprawdź połączenie w aplikacji X-Sense."
+        "description": "SBS50 potwierdziła zapisanie ustawień. Sprawdź jej połączenie z brokerem MQTT w aplikacji X-Sense."
       },
       "local_mqtt_device": {
         "title": "Wybierz czujnik",
@@ -108,13 +108,13 @@
       },
       "local_mqtt_transport": {
         "title": "Połączenie urządzenia",
-        "description": "Sterowanie tym czujnikiem przez chmurę będzie niedostępne. Pozostałe urządzenia nie ulegną zmianie.",
+        "description": "Tryb tylko lokalnego MQTT dotyczy obsługiwanych czujników tej SBS50. Ich sterowanie i odczyty dostępne wyłącznie w chmurze nie będą dostępne; inne stacje i kamery zachowają połączenie z chmurą.",
         "data": {"local_only": "Używaj tylko lokalnego MQTT"}
       }
     },
     "error": {
       "local_mqtt_unavailable": "Najpierw połącz integrację MQTT Home Assistant z brokerem.",
-      "local_mqtt_station_not_connected": "Ustawienia wysłane; sprawdź połączenie w aplikacji X-Sense.",
+      "local_mqtt_station_not_connected": "SBS50 nie zgłosiła jeszcze połączenia z brokerem MQTT. Jej czujniki nadal korzystają z chmury. Spróbuj ponownie po nawiązaniu połączenia.",
       "local_mqtt_invalid_host": "Wpisz adres IPv4 brokera, nie nazwę hosta ani adres URL.",
       "invalid_recording_media_path": "Użyj folderu w obszarze /media.",
       "local_mqtt_failed": "Nie można skonfigurować lokalnego MQTT."
@@ -122,7 +122,7 @@
     "abort": {
       "local_mqtt_existing": "Ustawienia stacji nie zostały zmienione. W ustawieniach połączenia urządzenia można wybrać tylko lokalne MQTT dla obsługiwanych czujników.",
       "local_mqtt_unavailable": "Najpierw połącz integrację MQTT Home Assistant z brokerem.",
-      "local_mqtt_station_not_connected": "Ustawienia wysłane; sprawdź połączenie w aplikacji X-Sense.",
+      "local_mqtt_station_not_connected": "SBS50 nie zgłosiła jeszcze połączenia z brokerem MQTT. Jej czujniki nadal korzystają z chmury. Spróbuj ponownie po nawiązaniu połączenia.",
       "no_options": "Nie ma żadnych konfigurowalnych opcji dla tego konta X-Sense.",
       "local_mqtt_configured": "Ustawienia wysłane; sprawdź połączenie w aplikacji X-Sense."
     }
@@ -231,7 +231,7 @@
         "name": "\u0106wiczenie alarmu tlenku w\u0119gla"
       },
       "fire_drill": {
-        "name": "Wiertarka alarmowa"
+        "name": "Ćwiczenie alarmowe"
       },
       "test": {
         "name": "Test urządzenia"
@@ -274,16 +274,16 @@
         "name": "Adres IP"
       },
       "co_reading": {
-        "name": "CO Czytanie"
+        "name": "Odczyt CO"
       },
       "co_level": {
         "name": "Poziom CO"
       },
       "peak_co_level": {
-        "name": "Szczytowy poziom CO"
+        "name": "Najwyższy poziom CO"
       },
       "peak_co_level_time": {
-        "name": "Szczytowy czas poziomu CO"
+        "name": "Czas najwyższego poziomu CO"
       },
       "mcu_sw_version": {
         "name": "Wersja oprogramowania MCU"
@@ -312,7 +312,7 @@
       "last_self_test": {
         "name": "Wynik testu urządzenia",
         "state": {
-          "not_run": "Nie biegnij",
+          "not_run": "Nie wykonano",
           "success": "Sukces",
           "failed": "Nie udało się"
         }

@@ -2623,7 +2623,7 @@ export const BACKUP_TRANSLATIONS = {
     "Check import": "Preverite uvoz",
     "Restore backup": "Obnovi varnostno kopijo",
     "Keep this export and a full Home Assistant backup before removing the old integration. Keep your automations and configuration files.": "Keep this export and a full Home Assistant backup before removing the old integration. Shranite svoje avtomatizacije in konfiguracijske datoteke.",
-    "Backup files contain private device settings and automation configurations. Do not share them publicly.": "Backup files contain private device settings and automation configurations. Ne delite jih javno.",
+    "Backup files contain private device settings and automation configurations. Do not share them publicly.": "Varnostne kopije vsebujejo zasebne nastavitve naprav in konfiguracije avtomatizacij. Ne delite jih javno.",
     "Loading accounts...": "Nalaganje računov ...",
     "Loading accounts": "Nalaganje računov",
     "No X-Sense account is configured.": "Noben račun X-Sense ni konfiguriran.",

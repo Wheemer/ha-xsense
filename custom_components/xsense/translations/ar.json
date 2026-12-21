@@ -74,11 +74,11 @@
       },
       "local_mqtt": {
         "title": "MQTT المحلي (SBS50)",
-        "description": "MQTT المحلي: SBS50 → Home Assistant MQTT.",
+        "description": "يقتصر MQTT المحلي على الكواشف المدعومة في محطة SBS50 هذه. لن تتوفر لها القراءات وعناصر التحكم السحابية فقط؛ وتحتفظ المحطات الأخرى والكاميرات باتصالها السحابي.",
         "data": {
           "station": "المحطة الأساسية",
           "change_broker": "تغيير إعدادات الوسيط المحفوظة"
-        , "local_only": "استخدام MQTT المحلي فقط"}
+        , "local_only": "استخدام MQTT المحلي فقط لمحطة SBS50 هذه"}
       },
       "local_mqtt_path": {
         "title": "MQTT المحلي (SBS50)",
@@ -100,7 +100,7 @@
       },
       "local_mqtt_done": {
         "title": "MQTT المحلي",
-        "description": "تم إرسال الإعدادات؛ تحقق من الاتصال في تطبيق X-Sense."
+        "description": "أكدت SBS50 حفظ الإعدادات. تحقق من اتصالها بوسيط MQTT في تطبيق X-Sense."
       },
       "local_mqtt_device": {
         "title": "اختر الكاشف",
@@ -108,13 +108,13 @@
       },
       "local_mqtt_transport": {
         "title": "اتصال الجهاز",
-        "description": "لن تتوفر عناصر التحكم السحابية لهذا الكاشف. لا تتأثر الأجهزة الأخرى.",
+        "description": "يقتصر MQTT المحلي على الكواشف المدعومة في محطة SBS50 هذه. لن تتوفر لها القراءات وعناصر التحكم السحابية فقط؛ وتحتفظ المحطات الأخرى والكاميرات باتصالها السحابي.",
         "data": {"local_only": "استخدام MQTT المحلي فقط"}
       }
     },
     "error": {
       "local_mqtt_unavailable": "صِل تكامل MQTT في Home Assistant بالوسيط أولًا.",
-      "local_mqtt_station_not_connected": "تم إرسال الإعدادات؛ تحقق من الاتصال في تطبيق X-Sense.",
+      "local_mqtt_station_not_connected": "لم تبلغ SBS50 عن اتصال بوسيط MQTT. تبقى كواشفها متصلة بالسحابة. حاول مجددًا بعد اتصال المحطة.",
       "local_mqtt_invalid_host": "أدخل عنوان IPv4 للوسيط، وليس اسم مضيف أو رابطًا.",
       "invalid_recording_media_path": "استخدم مجلدًا ضمن /media.",
       "local_mqtt_failed": "تعذر إعداد MQTT المحلي."
@@ -122,7 +122,7 @@
     "abort": {
       "local_mqtt_existing": "لم تتغير إعدادات المحطة. اختر الاتصال بالجهاز لتفعيل MQTT المحلي فقط للأجهزة المدعومة.",
       "local_mqtt_unavailable": "صِل تكامل MQTT في Home Assistant بالوسيط أولًا.",
-      "local_mqtt_station_not_connected": "تم إرسال الإعدادات؛ تحقق من الاتصال في تطبيق X-Sense.",
+      "local_mqtt_station_not_connected": "لم تبلغ SBS50 عن اتصال بوسيط MQTT. تبقى كواشفها متصلة بالسحابة. حاول مجددًا بعد اتصال المحطة.",
       "no_options": "لا توجد خيارات قابلة للتكوين لحساب X-Sense هذا.",
       "local_mqtt_configured": "تم إرسال الإعدادات؛ تحقق من الاتصال في تطبيق X-Sense."
     }
@@ -231,7 +231,7 @@
         "name": "\u062a\u0645\u0631\u064a\u0646 \u0625\u0646\u0630\u0627\u0631 \u0623\u0648\u0644 \u0623\u0643\u0633\u064a\u062f \u0627\u0644\u0643\u0631\u0628\u0648\u0646"
       },
       "fire_drill": {
-        "name": "حفر التنبيه"
+        "name": "تمرين إنذار"
       },
       "test": {
         "name": "اختبار الجهاز"
@@ -265,7 +265,7 @@
         }
       },
       "alarm_vol": {
-        "name": "حجم التنبيه"
+        "name": "مستوى صوت الإنذار"
       },
       "wifi_rssi": {
         "name": "Wi-Fi قوة الإشارة"
@@ -274,16 +274,16 @@
         "name": "عنوان IP"
       },
       "co_reading": {
-        "name": "قراءة المساهم"
+        "name": "قراءة CO"
       },
       "co_level": {
-        "name": "مستوى حامل اللقب"
+        "name": "مستوى CO"
       },
       "peak_co_level": {
-        "name": "مستوى الذروة للحامل"
+        "name": "أعلى مستوى CO"
       },
       "peak_co_level_time": {
-        "name": "وقت الذروة لمستوى حامل الكأس"
+        "name": "وقت أعلى مستوى CO"
       },
       "mcu_sw_version": {
         "name": "إصدار برنامج MCU"
@@ -312,7 +312,7 @@
       "last_self_test": {
         "name": "نتيجة اختبار الجهاز",
         "state": {
-          "not_run": "لا تشغيل",
+          "not_run": "لم يُجرَ الاختبار",
           "success": "النجاح",
           "failed": "فشل"
         }
@@ -488,7 +488,7 @@
         "name": "عتبة الخط الأحمر"
       },
       "alarm_volume": {
-        "name": "حجم التنبيه"
+        "name": "مستوى صوت الإنذار"
       },
       "voice_volume": {
         "name": "حجم الصوت"
@@ -545,7 +545,7 @@
         "name": "سطوع الاستعداد"
       },
       "camera_alarm_volume": {
-        "name": "حجم التنبيه"
+        "name": "مستوى صوت الإنذار"
       },
       "camera_voice_volume": {
         "name": "حجم الصوت"
