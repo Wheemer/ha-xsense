@@ -117,7 +117,13 @@
       "local_mqtt_station_not_connected": "SBS50-এ এতিয়াও MQTT ব্ৰ'কাৰৰ সৈতে সংযোগ নিশ্চিত কৰা নাই। ইয়াৰ ডিটেক্টৰসমূহে ক্লাউড ব্যৱহাৰ কৰি আছে। সংযোগ হোৱাৰ পিছত পুনৰ চেষ্টা কৰক।",
       "local_mqtt_invalid_host": "হ’ষ্টনেম বা URLৰ সলনি ব্ৰ’কাৰৰ IPv4 ঠিকনা দিয়ক।",
       "invalid_recording_media_path": "/media ৰ অন্তৰ্গত এটা ফোল্ডাৰ ব্যৱহাৰ কৰক।",
-      "local_mqtt_failed": "স্থানীয় MQTT ছেট কৰিব পৰা নগ’ল।"
+      "local_mqtt_failed": "স্থানীয় MQTT ছেট কৰিব পৰা নগ’ল।",
+      "local_mqtt_settings_cloud_required": "SBS50ৰ ছেটিংছৰ বাবে সংযুক্ত X-Sense ক্লাউড MQTT ছেছন লাগে।",
+      "local_mqtt_settings_pending": "SBS50ৰ ছেটিংছ পৰিৱৰ্তন ইতিমধ্যে অপেক্ষাৰত আছে।",
+      "local_mqtt_settings_disconnected": "ছেটিংছ সংৰক্ষণৰ আগতে X-Sense ক্লাউড MQTT সংযোগ বিচ্ছিন্ন হ'ল।",
+      "local_mqtt_broker_rejected": "SBS50-এ ব্ৰ'কাৰৰ বিন্যাস নাকচ কৰিলে।",
+      "local_mqtt_broker_unconfirmed": "SBS50-এ ব্ৰ'কাৰৰ ছেটিংছ বা সংযোগ নিশ্চিত কৰা নাই।",
+      "local_mqtt_broker_firmware_required": "স্থানীয় MQTT-ৰ বাবে SBS50 ফাৰ্মৱেৰ 1.7.0 বা নতুন লাগে।"
     },
     "abort": {
       "local_mqtt_existing": "ষ্টেচনৰ ছেটিংছ সলনি কৰা হোৱা নাই। সমৰ্থিত ডিটেক্টৰৰ বাবে ডিভাইচ সংযোগত কেৱল স্থানীয় MQTT বাছক।",
@@ -888,6 +894,120 @@
     },
     "force_arm_request_failed": {
       "message": "X-Sense-ৰ জোৰকৈ সুৰক্ষা সক্ৰিয় কৰাৰ অনুৰোধ ব্যৰ্থ হ'ল।"
+    },
+    "settings_cloud_required": {
+      "message": "{device}ৰ ছেটিংছৰ বাবে সংযুক্ত X-Sense ক্লাউড MQTT ছেছন লাগে।"
+    },
+    "settings_pending": {
+      "message": "{device}ৰ ছেটিংছ পৰিৱৰ্তন ইতিমধ্যে অপেক্ষাৰত আছে।"
+    },
+    "settings_disconnected": {
+      "message": "ছেটিংছ সংৰক্ষণৰ আগতে X-Sense ক্লাউড MQTT সংযোগ বিচ্ছিন্ন হ'ল।"
+    },
+    "broker_rejected": {
+      "message": "SBS50-এ ব্ৰ'কাৰৰ বিন্যাস নাকচ কৰিলে।"
+    },
+    "broker_unconfirmed": {
+      "message": "SBS50-এ ব্ৰ'কাৰৰ ছেটিংছ বা সংযোগ নিশ্চিত কৰা নাই।"
+    },
+    "night_schedule_mqtt_required": {
+      "message": "যোৰ কৰা ডিভাইচৰ নিশাৰ সময়সূচীৰ বাবে X-Sense MQTT লাগে।"
+    },
+    "night_schedule_pending": {
+      "message": "নিশাৰ সময়সূচীৰ এটা পৰিৱৰ্তন ইতিমধ্যে অপেক্ষাৰত আছে।"
+    },
+    "night_schedule_unconfirmed": {
+      "message": "ডিটেক্টৰে নিশাৰ সময়সূচী নিশ্চিত কৰা নাই।"
+    },
+    "setting_unconfirmed": {
+      "message": "{device}-এ ছেটিংছ পৰিৱৰ্তন নিশ্চিত কৰা নাই।"
+    },
+    "invalid_sbs0a_setting": {
+      "message": "অবৈধ SBS0A ছেটিং।"
+    },
+    "local_control_unavailable": {
+      "message": "মিল থকা স্থানীয় MQTT নিয়ন্ত্ৰণ উপলব্ধ নহয়।"
+    },
+    "media_no_camera": {
+      "message": "সমৰ্থিত কেমেৰা অবিহনে X-Sense ৰেকৰ্ডিং উপলব্ধ নহয়।"
+    },
+    "media_unknown_camera": {
+      "message": "অজ্ঞাত X-Sense কেমেৰা।"
+    },
+    "media_unknown_recording": {
+      "message": "অজ্ঞাত X-Sense ৰেকৰ্ডিং।"
+    },
+    "media_unknown_identifier": {
+      "message": "অজ্ঞাত X-Sense ৰেকৰ্ডিং মিডিয়া পৰিচয়।"
+    },
+    "media_invalid_identifier": {
+      "message": "অবৈধ X-Sense ৰেকৰ্ডিং পৰিচয়।"
+    },
+    "media_waiting_sync": {
+      "message": "X-Sense ৰেকৰ্ডিং পটভূমিৰ ছিংকৰ বাবে অপেক্ষাৰত আছে।"
+    },
+    "media_playback_url_missing": {
+      "message": "X-Sense ৰেকৰ্ডিঙৰ প্লেবেক URL উপলব্ধ নহয়।"
+    },
+    "media_cached_unavailable": {
+      "message": "কেশ্বত ৰখা ৰেকৰ্ডিং আৰু উপলব্ধ নহয়।"
+    },
+    "media_direct_url_missing": {
+      "message": "X-Sense ৰেকৰ্ডিঙত প্ৰত্যক্ষ মিডিয়া URL নাছিল।"
+    },
+    "media_not_playable": {
+      "message": "X-Sense ৰেকৰ্ডিং ব্ৰাউজাৰত চলাব পৰা মিডিয়া নাছিল।"
+    },
+    "media_not_hls": {
+      "message": "X-Sense প্ৰত্যক্ষ ৰেকৰ্ডিং HLS প্লেলিষ্ট নাছিল।"
+    },
+    "media_cache_failed": {
+      "message": "X-Sense ৰেকৰ্ডিং মিডিয়া হিচাপে কেশ্ব কৰিব পৰা নগ'ল।"
+    },
+    "media_hls_cache_failed": {
+      "message": "X-Sense HLS ৰেকৰ্ডিং মিডিয়া হিচাপে কেশ্ব কৰিব পৰা নগ'ল।"
+    },
+    "media_hls_cache_empty": {
+      "message": "X-Sense HLS ৰেকৰ্ডিং কেশ্বে মিডিয়া সৃষ্টি নকৰিলে।"
+    },
+    "media_hls_segment_failed": {
+      "message": "X-Sense HLS ৰেকৰ্ডিঙৰ প্ৰথম খণ্ড প্লেবেকৰ বাবে প্ৰস্তুত কৰিব পৰা নগ'ল।"
+    },
+    "webrtc_unsupported": {
+      "message": "কেমেৰাই X-Sense WebRTC সমৰ্থন নকৰে।"
+    },
+    "webrtc_ticket_unavailable": {
+      "message": "X-Sense WebRTC টিকট পাব পৰা নগ'ল।"
+    },
+    "webrtc_ticket_invalid": {
+      "message": "X-Sense WebRTC টিকট বিশ্লেষণ কৰিব পৰা নগ'ল।"
+    },
+    "webrtc_ticket_expired": {
+      "message": "X-Sense WebRTC টিকটৰ ম্যাদ উকলিল।"
+    },
+    "webrtc_start_failed": {
+      "message": "X-Sense WebRTC আৰম্ভ কৰাত বিফল: {error}"
+    },
+    "force_arm_not_pending_home": {
+      "message": "ঘৰত অৱস্থাৰ বাবে X-Senseৰ বলপূৰ্বক সুৰক্ষা সক্ৰিয়কৰণ অপেক্ষাৰত নাই"
+    },
+    "force_arm_not_pending_away": {
+      "message": "বাহিৰত অৱস্থাৰ বাবে X-Senseৰ বলপূৰ্বক সুৰক্ষা সক্ৰিয়কৰণ অপেক্ষাৰত নাই"
+    },
+    "mqtt_subscription_rejected": {
+      "message": "MQTT সদস্যতা নাকচ কৰা হৈছে।"
+    },
+    "fire_drill_firmware_required": {
+      "message": "অগ্নি সতৰ্কতা অনুশীলনৰ বাবে SBS50 ফাৰ্মৱেৰ {version} বা নতুন লাগে।"
+    },
+    "broker_firmware_required": {
+      "message": "স্থানীয় MQTT-ৰ বাবে SBS50 ফাৰ্মৱেৰ {version} বা নতুন লাগে।"
+    },
+    "cloud_command_local_only": {
+      "message": "অগ্নি সতৰ্কতা অনুশীলন ক্লাউড আদেশ; কেৱল স্থানীয় MQTT মোডত উপলব্ধ নহয়।"
+    },
+    "mute_co_state_unsafe": {
+      "message": "প্ৰতিবেদিত CO অৱস্থাত {model}ৰ এলাৰ্ম নিঃশব্দ কৰিব নোৱাৰি।"
     }
   },
   "selector": {
@@ -1260,6 +1380,18 @@
     "unprovided_backup_entities": {
       "title": "আমদানি কৰা X-Sense এণ্টিটি পৰীক্ষা কৰক",
       "description": "আমদানিৰ সময়ত এই এণ্টিটিসমূহ উপলব্ধ নাছিল। সিহঁতৰ ছেটিংছ আৰু উল্লেখ সংৰক্ষণ কৰা হৈছে:\n\n{entities}\n\nসম্পৰ্কিত স্বয়ংক্ৰিয়কৰণ, স্ক্ৰিপ্ট আৰু ডেশ্বব'ৰ্ড পৰীক্ষা কৰক। প্ৰয়োজন নাথাকিলে ছেটিংছ > ডিভাইচ আৰু সেৱা > এণ্টিটিৰ পৰা নিজে আঁতৰাওক। আঁতৰালে উল্লেখ সলনি নহয়। একো স্বয়ংক্ৰিয়ভাৱে আঁতৰোৱা নহয়।"
+    }
+  },
+  "config_panel": {
+    "media": {
+      "recordingsTitle": "X-Sense ৰেকৰ্ডিং",
+      "noCachedRecordings": "এতিয়াও কেশ্বত ৰখা ৰেকৰ্ডিং পোৱা নাই",
+      "noClips": "কোনো ক্লিপ নাই",
+      "noSdCameras": "SD-কাৰ্ডত ৰেকৰ্ডিং সমৰ্থন কৰা X-Sense কেমেৰা পোৱা নগ'ল।",
+      "staleCache": "পুৰণি ৰেকৰ্ডিং কেশ্ব ব্যৱহাৰ কৰা হৈছে: {error}",
+      "refreshFailed": "X-Sense ৰেকৰ্ডিং সতেজ কৰিব পৰা নগ'ল: {error}",
+      "notConfigured": "কোনো X-Sense একাউণ্ট কনফিগাৰ কৰা হোৱা নাই।",
+      "noCamerasFoundSentence": "কোনো কেমেৰা পোৱা নগ’ল।"
     }
   }
 }

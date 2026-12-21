@@ -46,6 +46,7 @@ def check_force_arm_panel(context, root):
                     message:panel.querySelector('p').textContent,
                     expected:state==='invalid'?panel.text('exceptions.force_arm_invalid_link.message'):
                       state==='failed'?panel.text('exceptions.force_arm_request_failed.message'):null,
+                    lang:panel.lang, dir:panel.dir,
                     overflow:nodes.filter(node=>{
                       const r=node.getBoundingClientRect();
                       return r.left < -1 || r.right > innerWidth+1 || node.scrollWidth>node.clientWidth+1;
@@ -55,6 +56,8 @@ def check_force_arm_panel(context, root):
                   };
                 }""", {"state": state})
                 label = (path.stem, width, state, result)
+                assert result["lang"] == path.stem, label
+                assert result["dir"] == ("rtl" if path.stem in {"ar","fa","he"} else "ltr"), label
                 assert result["title"] == localized["services"]["force_arm"]["name"], label
                 assert result["message"], label
                 if result["expected"] is not None:

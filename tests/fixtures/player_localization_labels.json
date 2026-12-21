@@ -1,0 +1,298 @@
+{
+  "en": {
+    "tag": "en",
+    "play": "Play",
+    "pause": "Pause",
+    "mute": "Mute",
+    "unmute": "Unmute",
+    "fullscreen": "Enter fullscreen"
+  },
+  "ar": {
+    "tag": "ar",
+    "play": "تشغيل",
+    "pause": "إيقاف مؤقت",
+    "mute": "كتم الصوت",
+    "unmute": "إلغاء كتم الصوت",
+    "fullscreen": "ملء الشاشة"
+  },
+  "cs": {
+    "tag": "cs",
+    "play": "Přehrát",
+    "pause": "Pozastavit",
+    "mute": "Ztlumit",
+    "unmute": "Zrušit ztlumení",
+    "fullscreen": "Celá obrazovka"
+  },
+  "da": {
+    "tag": "da",
+    "play": "Afspil",
+    "pause": "Pause",
+    "mute": "Slå lyden fra",
+    "unmute": "Slå lyden til",
+    "fullscreen": "Fuld skærm"
+  },
+  "de": {
+    "tag": "de",
+    "play": "Wiedergabe",
+    "pause": "Pause",
+    "mute": "Stummschalten",
+    "unmute": "Ton einschalten",
+    "fullscreen": "Vollbild"
+  },
+  "el": {
+    "tag": "el",
+    "play": "Αναπαραγωγή",
+    "pause": "Παύση",
+    "mute": "Σίγαση",
+    "unmute": "Κατάργηση σίγασης",
+    "fullscreen": "Πλήρης οθόνη"
+  },
+  "es": {
+    "tag": "es",
+    "play": "Reproducir",
+    "pause": "Pausar",
+    "mute": "Silenciar",
+    "unmute": "Activar el sonido",
+    "fullscreen": "Pantalla completa"
+  },
+  "et": {
+    "tag": "et",
+    "play": "Esita",
+    "pause": "Peata",
+    "mute": "Vaigista",
+    "unmute": "Lõpeta vaigistus",
+    "fullscreen": "Täisekraan"
+  },
+  "fa": {
+    "tag": "fa",
+    "play": "پخش",
+    "pause": "توقف موقت",
+    "mute": "بی‌صدا کردن",
+    "unmute": "صدادار کردن",
+    "fullscreen": "تمام‌صفحه"
+  },
+  "fi": {
+    "tag": "fi",
+    "play": "Toista",
+    "pause": "Keskeytä",
+    "mute": "Mykistä",
+    "unmute": "Poista mykistys",
+    "fullscreen": "Siirry koko näytön tilaan"
+  },
+  "fr": {
+    "tag": "fr",
+    "play": "Lecture",
+    "pause": "Pause",
+    "mute": "Couper le son",
+    "unmute": "Activer le son",
+    "fullscreen": "Plein écran"
+  },
+  "he": {
+    "tag": "he",
+    "play": "הפעלה",
+    "pause": "השהיה",
+    "mute": "השתקה",
+    "unmute": "ביטול השתקה",
+    "fullscreen": "הפעלת מסך מלא"
+  },
+  "hi": {
+    "tag": "hi",
+    "play": "चलाएँ",
+    "pause": "रोकें",
+    "mute": "म्यूट करें",
+    "unmute": "अनम्यूट करें",
+    "fullscreen": "पूर्ण स्क्रीन"
+  },
+  "hr": {
+    "tag": "hr",
+    "play": "Reproduciraj",
+    "pause": "Pauziraj",
+    "mute": "Isključi zvuk",
+    "unmute": "Uključi zvuk",
+    "fullscreen": "Cijeli zaslon"
+  },
+  "hu": {
+    "tag": "hu",
+    "play": "Lejátszás",
+    "pause": "Szünet",
+    "mute": "Némítás",
+    "unmute": "Némítás feloldása",
+    "fullscreen": "Teljes képernyő"
+  },
+  "id": {
+    "tag": "id",
+    "play": "Putar",
+    "pause": "Jeda",
+    "mute": "Bisukan",
+    "unmute": "Bunyikan",
+    "fullscreen": "Masuk layar penuh"
+  },
+  "it": {
+    "tag": "it",
+    "play": "Riproduci",
+    "pause": "Pausa",
+    "mute": "Disattiva l’audio",
+    "unmute": "Attiva l’audio",
+    "fullscreen": "Schermo intero"
+  },
+  "ja": {
+    "tag": "ja",
+    "play": "再生",
+    "pause": "一時停止",
+    "mute": "ミュート",
+    "unmute": "ミュート解除",
+    "fullscreen": "全画面表示"
+  },
+  "ko": {
+    "tag": "ko",
+    "play": "재생",
+    "pause": "일시중지",
+    "mute": "음소거",
+    "unmute": "음소거 해제",
+    "fullscreen": "전체 화면"
+  },
+  "lt": {
+    "tag": "lt",
+    "play": "Leisti",
+    "pause": "Pristabdyti",
+    "mute": "Išjungti garsą",
+    "unmute": "Įjungti garsą",
+    "fullscreen": "Visas ekranas"
+  },
+  "lv": {
+    "tag": "lv",
+    "play": "Atskaņot",
+    "pause": "Pauzēt",
+    "mute": "Izslēgt skaņu",
+    "unmute": "Ieslēgt skaņu",
+    "fullscreen": "Pilnekrāna režīms"
+  },
+  "nl": {
+    "tag": "nl",
+    "play": "Afspelen",
+    "pause": "Pauzeren",
+    "mute": "Dempen",
+    "unmute": "Dempen opheffen",
+    "fullscreen": "Volledig scherm"
+  },
+  "no": {
+    "tag": "nb",
+    "play": "Spill av",
+    "pause": "Pause",
+    "mute": "Slå av lyden",
+    "unmute": "Slå på lyden",
+    "fullscreen": "Fullskjerm"
+  },
+  "pl": {
+    "tag": "pl",
+    "play": "Odtwórz",
+    "pause": "Wstrzymaj",
+    "mute": "Wycisz",
+    "unmute": "Wyłącz wyciszenie",
+    "fullscreen": "Pełny ekran"
+  },
+  "pt": {
+    "tag": "pt-PT",
+    "play": "Reproduzir",
+    "pause": "Pausar",
+    "mute": "Desativar som",
+    "unmute": "Ativar som",
+    "fullscreen": "Ecrã inteiro"
+  },
+  "pt-BR": {
+    "tag": "pt-BR",
+    "play": "Reproduzir",
+    "pause": "Pausar",
+    "mute": "Silenciar",
+    "unmute": "Ativar o som",
+    "fullscreen": "Entrar em tela cheia"
+  },
+  "ro": {
+    "tag": "ro",
+    "play": "Redă",
+    "pause": "Pauză",
+    "mute": "Dezactivează sunetul",
+    "unmute": "Activează sunetul",
+    "fullscreen": "Ecran complet"
+  },
+  "ru": {
+    "tag": "ru",
+    "play": "Воспроизвести",
+    "pause": "Приостановить",
+    "mute": "Отключить звук",
+    "unmute": "Включить звук",
+    "fullscreen": "Полноэкранный режим"
+  },
+  "sk": {
+    "tag": "sk",
+    "play": "Prehrať",
+    "pause": "Pozastaviť",
+    "mute": "Stlmiť",
+    "unmute": "Zrušiť stlmenie",
+    "fullscreen": "Režim celej obrazovky"
+  },
+  "sl": {
+    "tag": "sl",
+    "play": "Predvajaj",
+    "pause": "Začasno ustavi",
+    "mute": "Izklopi zvok",
+    "unmute": "Vklopi zvok",
+    "fullscreen": "Celozaslonski prikaz"
+  },
+  "sv": {
+    "tag": "sv",
+    "play": "Spela upp",
+    "pause": "Pausa",
+    "mute": "Ljud av",
+    "unmute": "Ljud på",
+    "fullscreen": "Fullskärm"
+  },
+  "th": {
+    "tag": "th",
+    "play": "เล่น",
+    "pause": "หยุดชั่วคราว",
+    "mute": "ปิดเสียง",
+    "unmute": "เปิดเสียง",
+    "fullscreen": "เต็มหน้าจอ"
+  },
+  "tr": {
+    "tag": "tr",
+    "play": "Oynat",
+    "pause": "Duraklat",
+    "mute": "Sesi kapat",
+    "unmute": "Sesi aç",
+    "fullscreen": "Tam ekran"
+  },
+  "uk": {
+    "tag": "uk",
+    "play": "Відтворити",
+    "pause": "Призупинити",
+    "mute": "Вимкнути звук",
+    "unmute": "Увімкнути звук",
+    "fullscreen": "Повноекранний режим"
+  },
+  "vi": {
+    "tag": "vi",
+    "play": "Phát",
+    "pause": "Tạm dừng",
+    "mute": "Tắt tiếng",
+    "unmute": "Bật tiếng",
+    "fullscreen": "Toàn màn hình"
+  },
+  "zh-CN": {
+    "tag": "zh-CN",
+    "play": "播放",
+    "pause": "暂停",
+    "mute": "静音",
+    "unmute": "取消静音",
+    "fullscreen": "全屏"
+  },
+  "zh-TW": {
+    "tag": "zh-TW",
+    "play": "播放",
+    "pause": "暫停",
+    "mute": "靜音",
+    "unmute": "取消靜音",
+    "fullscreen": "全螢幕"
+  }
+}

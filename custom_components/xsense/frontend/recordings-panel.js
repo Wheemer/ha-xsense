@@ -3,6 +3,15 @@ let playbackUiLibrary;
 
 const TRANSLATIONS = {
   "en": {
+    httpError: "Home Assistant returned HTTP {status}",
+    unreadableError: "Home Assistant did not return a readable error. Check its logs for details.",
+    notConfigured: "No X-Sense account is configured.",
+    recordingsTitle: "X-Sense Recordings",
+    noCachedRecordings: "No cached recordings found yet",
+    noClips: "No clips",
+    noSdCameras: "No X-Sense cameras with SD-card recording support found.",
+    staleCache: "Using stale recordings cache: {error}",
+    refreshFailed: "Could not refresh X-Sense recordings: {error}",
     cacheClearSummary: "{deleted} cached recordings deleted; {remaining} remaining.",
     allCamerasOffline: "All cameras offline",
     allCamerasOnline: "All cameras online",
@@ -55,6 +64,15 @@ const TRANSLATIONS = {
     recordingInUse: "This recording is currently playing. Close it and try again.",
   },
   "as": {
+    httpError: "Home Assistant ঘূৰাই দিলে HTTP {status}",
+    unreadableError: "Home Assistant এ এটা পঢ়িব পৰা ভুল ঘূৰাই নিদিলে। বিৱৰণৰ বাবে ইয়াৰ লগসমূহ পৰীক্ষা কৰক।",
+    notConfigured: "কোনো X-Sense একাউণ্ট কনফিগাৰ কৰা হোৱা নাই।",
+    recordingsTitle: "X-Sense ৰেকৰ্ডিং",
+    noCachedRecordings: "এতিয়াও কেশ্বত ৰখা ৰেকৰ্ডিং পোৱা নাই",
+    noClips: "কোনো ক্লিপ নাই",
+    noSdCameras: "SD-কাৰ্ডত ৰেকৰ্ডিং সমৰ্থন কৰা X-Sense কেমেৰা পোৱা নগ'ল।",
+    staleCache: "পুৰণি ৰেকৰ্ডিং কেশ্ব ব্যৱহাৰ কৰা হৈছে: {error}",
+    refreshFailed: "X-Sense ৰেকৰ্ডিং সতেজ কৰিব পৰা নগ'ল: {error}",
     cacheClearSummary: "\u0995\u09c7\u099b\u09a4 \u09f0\u0996\u09be {deleted} \u099f\u09be \u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0982 \u09ae\u099a\u09bf \u09aa\u09c7\u09b2\u09cb\u09f1\u09be \u09b9\u09c8\u099b\u09c7; {remaining} \u099f\u09be \u09ac\u09be\u0995\u09c0 \u0986\u099b\u09c7\u0964",
     allCamerasOffline: "\u09b8\u0995\u09b2\u09cb \u0995\u09c7\u09ae\u09c7\u09f0\u09be \u0985\u09ab\u09b2\u09be\u0987\u09a8",
     allCamerasOnline: "\u09b8\u0995\u09b2\u09cb \u0995\u09c7\u09ae\u09c7\u09f0\u09be \u0985\u09a8\u09b2\u09be\u0987\u09a8",
@@ -107,6 +125,15 @@ const TRANSLATIONS = {
     recordingInUse: "\u098f\u0987 \u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0982 \u09ac\u09f0\u09cd\u09a4\u09ae\u09be\u09a8 \u09ac\u09be\u099c\u09bf \u0986\u099b\u09c7\u0964 \u09ac\u09a8\u09cd\u09a7 \u0995\u09f0\u0995 \u0986\u09f0\u09c1 \u09aa\u09c1\u09a8\u09f0 \u099a\u09c7\u09b7\u09cd\u099f\u09be \u0995\u09f0\u0995\u0964",
   },
   "ar": {
+    httpError: "تم إرجاع  Home Assistant HTTP {status}",
+    unreadableError: "Home Assistant لم يُرجع خطأً قابلاً للقراءة. تحقق من سجلاتها للحصول على التفاصيل.",
+    notConfigured: "لم يتم تكوين حساب X-Sense.",
+    recordingsTitle: "تسجيلات X-Sense",
+    noCachedRecordings: "لم يُعثر على تسجيلات مخزنة مؤقتًا بعد",
+    noClips: "لا توجد مقاطع",
+    noSdCameras: "لم يُعثر على كاميرات X-Sense تدعم التسجيل على بطاقة SD.",
+    staleCache: "يتم استخدام ذاكرة تسجيلات مؤقتة قديمة: {error}",
+    refreshFailed: "تعذر تحديث تسجيلات X-Sense: {error}",
     cacheClearSummary: "\u062a\u0645 \u062d\u0630\u0641 {deleted} \u0645\u0646 \u0627\u0644\u062a\u0633\u062c\u064a\u0644\u0627\u062a \u0627\u0644\u0645\u062e\u0632\u0646\u0629 \u0645\u0624\u0642\u062a\u064b\u0627\u061b \u0627\u0644\u0645\u062a\u0628\u0642\u064a: {remaining}.",
     allCamerasOffline: "\u062c\u0645\u064a\u0639 \u0627\u0644\u0643\u0627\u0645\u064a\u0631\u0627\u062a \u063a\u064a\u0631 \u0645\u062a\u0635\u0644\u0629 \u0628\u0627\u0644\u0625\u0646\u062a\u0631\u0646\u062a",
     allCamerasOnline: "\u062c\u0645\u064a\u0639 \u0627\u0644\u0643\u0627\u0645\u064a\u0631\u0627\u062a \u0639\u0644\u0649 \u0627\u0644\u0627\u0646\u062a\u0631\u0646\u062a",
@@ -159,6 +186,15 @@ const TRANSLATIONS = {
     recordingInUse: "\u0647\u0630\u0627 \u0627\u0644\u062a\u0633\u062c\u064a\u0644 \u0642\u064a\u062f \u0627\u0644\u062a\u0634\u063a\u064a\u0644 \u062d\u0627\u0644\u064a\u064b\u0627. \u0623\u063a\u0644\u0642\u0647 \u0648\u062d\u0627\u0648\u0644 \u0645\u0631\u0629 \u0623\u062e\u0631\u0649.",
   },
   "cs": {
+    httpError: "Home Assistant vráceno HTTP {status}",
+    unreadableError: "Home Assistant nevrátilo čitelnou chybu. Podrobnosti najdete v jeho protokolech.",
+    notConfigured: "Není nakonfigurován žádný účet X-Sense.",
+    recordingsTitle: "Záznamy X-Sense",
+    noCachedRecordings: "Zatím nebyly nalezeny žádné záznamy v mezipaměti",
+    noClips: "Žádné klipy",
+    noSdCameras: "Nebyly nalezeny kamery X-Sense podporující záznam na SD kartu.",
+    staleCache: "Používá se zastaralá mezipaměť záznamů: {error}",
+    refreshFailed: "Záznamy X-Sense se nepodařilo obnovit: {error}",
     cacheClearSummary: "Smazan\u00e9 z\u00e1znamy z mezipam\u011bti: {deleted}; zb\u00fdvaj\u00edc\u00ed: {remaining}.",
     allCamerasOffline: "V\u0161echny kamery jsou offline",
     allCamerasOnline: "V\u0161echny kamery online",
@@ -211,6 +247,15 @@ const TRANSLATIONS = {
     recordingInUse: "Tato nahr\u00e1vka se pr\u00e1v\u011b p\u0159ehr\u00e1v\u00e1. Zav\u0159ete jej a zkuste to znovu.",
   },
   "da": {
+    httpError: "Home Assistant returnerede HTTP {status}",
+    unreadableError: "Home Assistant returnerede ikke en læsbar fejl. Tjek dens logfiler for detaljer.",
+    notConfigured: "Ingen X-Sense-konto er konfigureret.",
+    recordingsTitle: "X-Sense-optagelser",
+    noCachedRecordings: "Ingen cachede optagelser fundet endnu",
+    noClips: "Ingen klip",
+    noSdCameras: "Ingen X-Sense-kameraer med understøttelse af SD-kortoptagelse fundet.",
+    staleCache: "Bruger forældet optagelsescache: {error}",
+    refreshFailed: "Kunne ikke opdatere X-Sense-optagelser: {error}",
     cacheClearSummary: "{deleted} cachelagrede optagelser slettet; {remaining} tilbage.",
     allCamerasOffline: "Alle kameraer offline",
     allCamerasOnline: "Alle kameraer online",
@@ -263,6 +308,15 @@ const TRANSLATIONS = {
     recordingInUse: "Denne optagelse afspilles i \u00f8jeblikket. Luk den og pr\u00f8v igen.",
   },
   "de": {
+    httpError: "Home Assistant hat HTTP {status} zurückgegeben",
+    unreadableError: "Home Assistant hat keinen lesbaren Fehler zurückgegeben. Weitere Informationen finden Sie in den Protokollen.",
+    notConfigured: "Es ist kein X-Sense-Konto konfiguriert.",
+    recordingsTitle: "X-Sense-Aufnahmen",
+    noCachedRecordings: "Noch keine zwischengespeicherten Aufnahmen gefunden",
+    noClips: "Keine Clips",
+    noSdCameras: "Keine X-Sense-Kameras mit Unterstützung für SD-Kartenaufnahmen gefunden.",
+    staleCache: "Veralteter Aufnahme-Cache wird verwendet: {error}",
+    refreshFailed: "X-Sense-Aufnahmen konnten nicht aktualisiert werden: {error}",
     cacheClearSummary: "{deleted} zwischengespeicherte Aufnahmen gel\u00f6scht; {remaining} verbleibend.",
     allCamerasOffline: "Alle Kameras offline",
     allCamerasOnline: "Alle Kameras online",
@@ -315,6 +369,15 @@ const TRANSLATIONS = {
     recordingInUse: "Diese Aufnahme wird gerade abgespielt. Schlie\u00dfen Sie es und versuchen Sie es erneut.",
   },
   "el": {
+    httpError: "Home Assistant επέστρεψε HTTP {status}",
+    unreadableError: "Home Assistant δεν επέστρεψε ένα αναγνώσιμο σφάλμα. Ελέγξτε τα αρχεία καταγραφής του για λεπτομέρειες.",
+    notConfigured: "Δεν έχει διαμορφωθεί λογαριασμός X-Sense.",
+    recordingsTitle: "Εγγραφές X-Sense",
+    noCachedRecordings: "Δεν βρέθηκαν ακόμη εγγραφές στην κρυφή μνήμη",
+    noClips: "Δεν υπάρχουν αποσπάσματα",
+    noSdCameras: "Δεν βρέθηκαν κάμερες X-Sense με υποστήριξη εγγραφής σε κάρτα SD.",
+    staleCache: "Χρησιμοποιείται παλιά κρυφή μνήμη εγγραφών: {error}",
+    refreshFailed: "Δεν ήταν δυνατή η ανανέωση των εγγραφών X-Sense: {error}",
     cacheClearSummary: "\u0394\u03b9\u03b1\u03b3\u03c1\u03ac\u03c6\u03b7\u03ba\u03b1\u03bd {deleted} \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ad\u03c2 \u03b1\u03c0\u03cc \u03c4\u03b7\u03bd \u03c0\u03c1\u03bf\u03c3\u03c9\u03c1\u03b9\u03bd\u03ae \u03bc\u03bd\u03ae\u03bc\u03b7\u00b7 \u03b1\u03c0\u03bf\u03bc\u03ad\u03bd\u03bf\u03c5\u03bd {remaining}.",
     allCamerasOffline: "\u038c\u03bb\u03b5\u03c2 \u03bf\u03b9 \u03ba\u03ac\u03bc\u03b5\u03c1\u03b5\u03c2 \u03b5\u03ba\u03c4\u03cc\u03c2 \u03c3\u03cd\u03bd\u03b4\u03b5\u03c3\u03b7\u03c2",
     allCamerasOnline: "\u038c\u03bb\u03b5\u03c2 \u03bf\u03b9 \u03ba\u03ac\u03bc\u03b5\u03c1\u03b5\u03c2 online",
@@ -367,6 +430,15 @@ const TRANSLATIONS = {
     recordingInUse: "\u0391\u03c5\u03c4\u03ae \u03b7 \u03b2\u03b9\u03bd\u03c4\u03b5\u03bf\u03c3\u03ba\u03cc\u03c0\u03b7\u03c3\u03b7 \u03b1\u03bd\u03b1\u03c0\u03b1\u03c1\u03ac\u03b3\u03b5\u03c4\u03b1\u03b9 \u03b1\u03c5\u03c4\u03ae\u03bd \u03c4\u03b7 \u03c3\u03c4\u03b9\u03b3\u03bc\u03ae. \u039a\u03bb\u03b5\u03af\u03c3\u03c4\u03b5 \u03c4\u03b7\u03bd \u03ba\u03b1\u03b9 \u03b4\u03bf\u03ba\u03b9\u03bc\u03ac\u03c3\u03c4\u03b5 \u03be\u03b1\u03bd\u03ac.",
   },
   "es": {
+    httpError: "Home Assistant devuelto HTTP {status}",
+    unreadableError: "Home Assistant no devolvió un error legible. Consulte sus registros para obtener más detalles.",
+    notConfigured: "No hay ninguna cuenta X-Sense configurada.",
+    recordingsTitle: "Grabaciones de X-Sense",
+    noCachedRecordings: "Aún no se han encontrado grabaciones en caché",
+    noClips: "No hay clips",
+    noSdCameras: "No se encontraron cámaras X-Sense que admitan grabación en tarjeta SD.",
+    staleCache: "Se está usando una caché de grabaciones desactualizada: {error}",
+    refreshFailed: "No se pudieron actualizar las grabaciones de X-Sense: {error}",
     cacheClearSummary: "{deleted} grabaciones en cach\u00e9 eliminadas; quedan {remaining}.",
     allCamerasOffline: "Todas las c\u00e1maras sin conexi\u00f3n",
     allCamerasOnline: "Todas las c\u00e1maras en l\u00ednea",
@@ -419,6 +491,15 @@ const TRANSLATIONS = {
     recordingInUse: "Esta grabaci\u00f3n se est\u00e1 reproduciendo actualmente. Ci\u00e9rralo y vuelve a intentarlo.",
   },
   "et": {
+    httpError: "Home Assistant tagastati HTTP {status}",
+    unreadableError: "Home Assistant ei tagastanud loetavat viga. Vaadake üksikasju selle logidest.",
+    notConfigured: "X-Sense kontot pole konfigureeritud.",
+    recordingsTitle: "X-Sense'i salvestised",
+    noCachedRecordings: "Vahemällu salvestatud videoid pole veel leitud",
+    noClips: "Klippe pole",
+    noSdCameras: "SD-kaardile salvestamist toetavaid X-Sense'i kaameraid ei leitud.",
+    staleCache: "Kasutatakse aegunud salvestiste vahemälu: {error}",
+    refreshFailed: "X-Sense'i salvestiste värskendamine ebaõnnestus: {error}",
     cacheClearSummary: "Kustutatud vahem\u00e4llu salvestatud salvestisi: {deleted}; alles: {remaining}.",
     allCamerasOffline: "K\u00f5ik kaamerad v\u00f5rgu\u00fchenduseta",
     allCamerasOnline: "K\u00f5ik kaamerad v\u00f5rgus",
@@ -471,6 +552,15 @@ const TRANSLATIONS = {
     recordingInUse: "Seda salvestist esitatakse praegu. Sulgege see ja proovige uuesti.",
   },
   "fa": {
+    httpError: "Home Assistant برگردانده شد HTTP {status}",
+    unreadableError: "Home Assistant یک خطای قابل خواندن برنگرداند. گزارش های آن را برای جزئیات بررسی کنید.",
+    notConfigured: "هیچ حساب X-Sense پیکربندی نشده است.",
+    recordingsTitle: "ضبط‌های X-Sense",
+    noCachedRecordings: "هنوز ضبطی در حافظه نهان یافت نشد",
+    noClips: "کلیپی وجود ندارد",
+    noSdCameras: "هیچ دوربین X-Sense با پشتیبانی از ضبط روی کارت SD یافت نشد.",
+    staleCache: "از حافظه نهان قدیمی ضبط‌ها استفاده می‌شود: {error}",
+    refreshFailed: "تازه‌سازی ضبط‌های X-Sense ممکن نشد: {error}",
     cacheClearSummary: "{deleted} \u0636\u0628\u0637 \u0630\u062e\u06cc\u0631\u0647\u200c\u0634\u062f\u0647 \u062f\u0631 \u062d\u0627\u0641\u0638\u0647 \u067e\u0646\u0647\u0627\u0646 \u062d\u0630\u0641 \u0634\u062f\u061b {remaining} \u0628\u0627\u0642\u06cc \u0645\u0627\u0646\u062f\u0647 \u0627\u0633\u062a.",
     allCamerasOffline: "\u0647\u0645\u0647 \u062f\u0648\u0631\u0628\u06cc\u0646 \u0647\u0627 \u0622\u0641\u0644\u0627\u06cc\u0646",
     allCamerasOnline: "\u0647\u0645\u0647 \u062f\u0648\u0631\u0628\u06cc\u0646 \u0647\u0627 \u0622\u0646\u0644\u0627\u06cc\u0646",
@@ -523,6 +613,15 @@ const TRANSLATIONS = {
     recordingInUse: "\u0627\u06cc\u0646 \u0636\u0628\u0637 \u062f\u0631 \u062d\u0627\u0644 \u062d\u0627\u0636\u0631 \u062f\u0631 \u062d\u0627\u0644 \u067e\u062e\u0634 \u0627\u0633\u062a. \u0622\u0646 \u0631\u0627 \u0628\u0628\u0646\u062f\u06cc\u062f \u0648 \u062f\u0648\u0628\u0627\u0631\u0647 \u0627\u0645\u062a\u062d\u0627\u0646 \u06a9\u0646\u06cc\u062f.",
   },
   "fi": {
+    httpError: "Home Assistant palautettu HTTP {status}",
+    unreadableError: "Home Assistant ei palauttanut luettavissa olevaa virhettä. Tarkista tiedot sen lokeista.",
+    notConfigured: "X-Sense -tiliä ei ole määritetty.",
+    recordingsTitle: "X-Sense-tallenteet",
+    noCachedRecordings: "Välimuistiin tallennettuja videoita ei vielä löytynyt",
+    noClips: "Ei leikkeitä",
+    noSdCameras: "SD-korttitallennusta tukevia X-Sense-kameroita ei löytynyt.",
+    staleCache: "Käytetään vanhentunutta tallenteiden välimuistia: {error}",
+    refreshFailed: "X-Sense-tallenteita ei voitu päivittää: {error}",
     cacheClearSummary: "{deleted} v\u00e4limuistiin tallennettua tallennetta poistettu; {remaining} j\u00e4ljell\u00e4.",
     allCamerasOffline: "Kaikki kamerat offline-tilassa",
     allCamerasOnline: "Kaikki kamerat verkossa",
@@ -575,6 +674,15 @@ const TRANSLATIONS = {
     recordingInUse: "T\u00e4t\u00e4 tallennetta toistetaan parhaillaan. Sulje se ja yrit\u00e4 uudelleen.",
   },
   "fr": {
+    httpError: "Home Assistant a renvoyé HTTP {status}",
+    unreadableError: "Home Assistant n'a pas renvoyé d'erreur lisible. Consultez ses journaux pour plus de détails.",
+    notConfigured: "Aucun compte X-Sense n'est configuré.",
+    recordingsTitle: "Enregistrements X-Sense",
+    noCachedRecordings: "Aucun enregistrement en cache trouvé pour le moment",
+    noClips: "Aucun extrait",
+    noSdCameras: "Aucune caméra X-Sense prenant en charge l’enregistrement sur carte SD n’a été trouvée.",
+    staleCache: "Utilisation d’un cache d’enregistrements périmé : {error}",
+    refreshFailed: "Impossible d’actualiser les enregistrements X-Sense : {error}",
     cacheClearSummary: "{deleted} enregistrements en cache supprim\u00e9s ; {remaining} restants.",
     allCamerasOffline: "Toutes les cam\u00e9ras hors ligne",
     allCamerasOnline: "Toutes les cam\u00e9ras en ligne",
@@ -627,6 +735,15 @@ const TRANSLATIONS = {
     recordingInUse: "Cet enregistrement est en cours de lecture. Fermez-le et r\u00e9essayez.",
   },
   "he": {
+    httpError: "Home Assistant החזירו HTTP {status}",
+    unreadableError: "Home Assistant לא החזיר שגיאה ניתנת לקריאה. בדוק את היומנים שלו לפרטים.",
+    notConfigured: "לא הוגדר חשבון X-Sense.",
+    recordingsTitle: "הקלטות X-Sense",
+    noCachedRecordings: "טרם נמצאו הקלטות במטמון",
+    noClips: "אין קטעים",
+    noSdCameras: "לא נמצאו מצלמות X-Sense התומכות בהקלטה לכרטיס SD.",
+    staleCache: "נעשה שימוש במטמון הקלטות לא עדכני: {error}",
+    refreshFailed: "לא ניתן היה לרענן את הקלטות X-Sense: {error}",
     cacheClearSummary: "\u05e0\u05de\u05d7\u05e7\u05d5 {deleted} \u05d4\u05e7\u05dc\u05d8\u05d5\u05ea \u05de\u05d4\u05de\u05d8\u05de\u05d5\u05df; \u05e0\u05d5\u05ea\u05e8\u05d5 {remaining}.",
     allCamerasOffline: "\u05db\u05dc \u05d4\u05de\u05e6\u05dc\u05de\u05d5\u05ea \u05d1\u05de\u05e6\u05d1 \u05dc\u05d0 \u05de\u05e7\u05d5\u05d5\u05df",
     allCamerasOnline: "\u05db\u05dc \u05d4\u05de\u05e6\u05dc\u05de\u05d5\u05ea \u05d1\u05d0\u05d9\u05e0\u05d8\u05e8\u05e0\u05d8",
@@ -679,6 +796,15 @@ const TRANSLATIONS = {
     recordingInUse: "\u05d4\u05d4\u05e7\u05dc\u05d8\u05d4 \u05d4\u05d6\u05d5 \u05e4\u05d5\u05e2\u05dc\u05ea \u05db\u05e2\u05ea. \u05e1\u05d2\u05d5\u05e8 \u05d0\u05d5\u05ea\u05d5 \u05d5\u05e0\u05e1\u05d4 \u05e9\u05d5\u05d1.",
   },
   "hi": {
+    httpError: "Home Assistant लौटाया गया HTTP {status}",
+    unreadableError: "Home Assistant ने पढ़ने योग्य त्रुटि नहीं लौटाई। विवरण के लिए इसके लॉग जांचें.",
+    notConfigured: "कोई भी X-Sense खाता कॉन्फ़िगर नहीं किया गया है।",
+    recordingsTitle: "X-Sense रिकॉर्डिंग",
+    noCachedRecordings: "अभी तक कैश की गई रिकॉर्डिंग नहीं मिली",
+    noClips: "कोई क्लिप नहीं",
+    noSdCameras: "SD कार्ड पर रिकॉर्डिंग का समर्थन करने वाला कोई X-Sense कैमरा नहीं मिला।",
+    staleCache: "पुराना रिकॉर्डिंग कैश इस्तेमाल किया जा रहा है: {error}",
+    refreshFailed: "X-Sense रिकॉर्डिंग रीफ़्रेश नहीं की जा सकीं: {error}",
     cacheClearSummary: "\u0915\u0948\u0936 \u092e\u0947\u0902 \u0930\u0916\u0940 {deleted} \u0930\u093f\u0915\u0949\u0930\u094d\u0921\u093f\u0902\u0917 \u0939\u091f\u093e\u0908 \u0917\u0908\u0902; {remaining} \u0936\u0947\u0937 \u0939\u0948\u0902\u0964",
     allCamerasOffline: "\u0938\u092d\u0940 \u0915\u0948\u092e\u0930\u0947 \u0911\u092b\u093c\u0932\u093e\u0907\u0928",
     allCamerasOnline: "\u0938\u092d\u0940 \u0915\u0948\u092e\u0930\u0947 \u0911\u0928\u0932\u093e\u0907\u0928",
@@ -731,6 +857,15 @@ const TRANSLATIONS = {
     recordingInUse: "\u092f\u0939 \u0930\u093f\u0915\u0949\u0930\u094d\u0921\u093f\u0902\u0917 \u0905\u092d\u0940 \u091a\u0932 \u0930\u0939\u0940 \u0939\u0948. \u0907\u0938\u0947 \u092c\u0902\u0926 \u0915\u0930\u0947\u0902 \u0914\u0930 \u092a\u0941\u0928\u0903 \u092a\u094d\u0930\u092f\u093e\u0938 \u0915\u0930\u0947\u0902.",
   },
   "hr": {
+    httpError: "Home Assistant vraćeno HTTP {status}",
+    unreadableError: "Home Assistant nije vratio čitljivu pogrešku. Za pojedinosti provjerite zapisnike.",
+    notConfigured: "X-Sense račun nije konfiguriran.",
+    recordingsTitle: "Snimke X-Sense",
+    noCachedRecordings: "Još nisu pronađene predmemorirane snimke",
+    noClips: "Nema isječaka",
+    noSdCameras: "Nisu pronađene kamere X-Sense s podrškom za snimanje na SD karticu.",
+    staleCache: "Upotrebljava se zastarjela predmemorija snimki: {error}",
+    refreshFailed: "Nije moguće osvježiti snimke X-Sense: {error}",
     cacheClearSummary: "Izbrisane snimke iz predmemorije: {deleted}; preostalo: {remaining}.",
     allCamerasOffline: "Sve kamere su izvan mre\u017ee",
     allCamerasOnline: "Sve kamere online",
@@ -783,6 +918,15 @@ const TRANSLATIONS = {
     recordingInUse: "Ova snimka se trenutno reproducira. Zatvorite ga i poku\u0161ajte ponovno.",
   },
   "hu": {
+    httpError: "Home Assistant visszaküldve: HTTP {status}",
+    unreadableError: "Home Assistant nem adott vissza olvasható hibát. A részletekért ellenőrizze a naplóit.",
+    notConfigured: "Nincs X-Sense fiók konfigurálva.",
+    recordingsTitle: "X-Sense felvételek",
+    noCachedRecordings: "Még nem találhatók gyorsítótárazott felvételek",
+    noClips: "Nincsenek klipek",
+    noSdCameras: "Nem található SD-kártyás rögzítést támogató X-Sense kamera.",
+    staleCache: "Elavult felvétel-gyorsítótár használata: {error}",
+    refreshFailed: "Nem sikerült frissíteni az X-Sense felvételeket: {error}",
     cacheClearSummary: "T\u00f6r\u00f6lt gyors\u00edt\u00f3t\u00e1razott felv\u00e9telek: {deleted}; h\u00e1tral\u00e9v\u0151: {remaining}.",
     allCamerasOffline: "Minden kamera offline",
     allCamerasOnline: "Minden kamera online",
@@ -835,6 +979,15 @@ const TRANSLATIONS = {
     recordingInUse: "Ez a felv\u00e9tel jelenleg lej\u00e1tsz\u00e1s alatt \u00e1ll. Z\u00e1rja be, \u00e9s pr\u00f3b\u00e1lja \u00fajra.",
   },
   "id": {
+    httpError: "Home Assistant dikembalikan HTTP {status}",
+    unreadableError: "Home Assistant tidak menghasilkan kesalahan yang dapat dibaca. Periksa lognya untuk detailnya.",
+    notConfigured: "Tidak ada X-Sense akun yang dikonfigurasi.",
+    recordingsTitle: "Rekaman X-Sense",
+    noCachedRecordings: "Belum ditemukan rekaman yang di-cache",
+    noClips: "Tidak ada klip",
+    noSdCameras: "Tidak ditemukan kamera X-Sense yang mendukung perekaman ke kartu SD.",
+    staleCache: "Menggunakan cache rekaman yang sudah usang: {error}",
+    refreshFailed: "Tidak dapat memperbarui rekaman X-Sense: {error}",
     cacheClearSummary: "{deleted} rekaman dalam cache dihapus; {remaining} tersisa.",
     allCamerasOffline: "Semua kamera offline",
     allCamerasOnline: "Semua kamera online",
@@ -887,6 +1040,15 @@ const TRANSLATIONS = {
     recordingInUse: "Rekaman ini sedang diputar. Tutup dan coba lagi.",
   },
   "it": {
+    httpError: "Home Assistant ha restituito HTTP {status}",
+    unreadableError: "Home Assistant non ha restituito un errore leggibile. Controlla i suoi log per i dettagli.",
+    notConfigured: "Nessun account X-Sense configurato.",
+    recordingsTitle: "Registrazioni X-Sense",
+    noCachedRecordings: "Nessuna registrazione in cache trovata per ora",
+    noClips: "Nessun filmato",
+    noSdCameras: "Nessuna videocamera X-Sense con supporto alla registrazione su scheda SD trovata.",
+    staleCache: "Utilizzo della cache delle registrazioni non aggiornata: {error}",
+    refreshFailed: "Impossibile aggiornare le registrazioni X-Sense: {error}",
     cacheClearSummary: "{deleted} registrazioni nella cache eliminate; {remaining} rimanenti.",
     allCamerasOffline: "Tutte le telecamere offline",
     allCamerasOnline: "Tutte le telecamere online",
@@ -939,6 +1101,15 @@ const TRANSLATIONS = {
     recordingInUse: "Questa registrazione \u00e8 attualmente in riproduzione. Chiudilo e riprova.",
   },
   "ja": {
+    httpError: "Home Assistant が HTTP {status} を返しました",
+    unreadableError: "Home Assistant は読み取り可能なエラーを返しませんでした。詳細についてはログを確認してください。",
+    notConfigured: "X-Sense アカウントが設定されていません。",
+    recordingsTitle: "X-Sense 録画",
+    noCachedRecordings: "キャッシュ済みの録画はまだ見つかりません",
+    noClips: "クリップなし",
+    noSdCameras: "SD カード録画に対応した X-Sense カメラが見つかりません。",
+    staleCache: "古い録画キャッシュを使用しています: {error}",
+    refreshFailed: "X-Sense 録画を更新できませんでした: {error}",
     cacheClearSummary: "\u30ad\u30e3\u30c3\u30b7\u30e5\u3055\u308c\u305f\u9332\u753b\u3092{deleted}\u4ef6\u524a\u9664\u3057\u307e\u3057\u305f\u3002\u6b8b\u308a{remaining}\u4ef6\u3002",
     allCamerasOffline: "\u3059\u3079\u3066\u306e\u30ab\u30e1\u30e9\u304c\u30aa\u30d5\u30e9\u30a4\u30f3",
     allCamerasOnline: "\u3059\u3079\u3066\u306e\u30ab\u30e1\u30e9\u304c\u30aa\u30f3\u30e9\u30a4\u30f3\u306b",
@@ -991,6 +1162,15 @@ const TRANSLATIONS = {
     recordingInUse: "\u3053\u306e\u9332\u753b\u306f\u73fe\u5728\u518d\u751f\u4e2d\u3067\u3059\u3002\u9589\u3058\u3066\u3001\u3082\u3046\u4e00\u5ea6\u8a66\u3057\u3066\u304f\u3060\u3055\u3044\u3002",
   },
   "ko": {
+    httpError: "Home Assistant 반환됨 HTTP {status}",
+    unreadableError: "Home Assistant 읽을 수 있는 오류를 반환하지 않았습니다. 자세한 내용은 로그를 확인하세요.",
+    notConfigured: "X-Sense 계정이 구성되어 있지 않습니다.",
+    recordingsTitle: "X-Sense 녹화",
+    noCachedRecordings: "아직 캐시된 녹화를 찾지 못했습니다",
+    noClips: "클립 없음",
+    noSdCameras: "SD 카드 녹화를 지원하는 X-Sense 카메라를 찾을 수 없습니다.",
+    staleCache: "오래된 녹화 캐시를 사용 중입니다: {error}",
+    refreshFailed: "X-Sense 녹화를 새로 고칠 수 없습니다: {error}",
     cacheClearSummary: "\uce90\uc2dc\ub41c \ub179\ud654 {deleted}\uac1c \uc0ad\uc81c\ub428; {remaining}\uac1c \ub0a8\uc74c.",
     allCamerasOffline: "\ubaa8\ub4e0 \uce74\uba54\ub77c \uc624\ud504\ub77c\uc778",
     allCamerasOnline: "\ubaa8\ub4e0 \uce74\uba54\ub77c \uc628\ub77c\uc778",
@@ -1043,6 +1223,15 @@ const TRANSLATIONS = {
     recordingInUse: "\ud604\uc7ac \ub179\ud654\uc774 \uc7ac\uc0dd \uc911\uc785\ub2c8\ub2e4. \ub2eb\uace0 \ub2e4\uc2dc \uc2dc\ub3c4\ud558\uc2ed\uc2dc\uc624.",
   },
   "lt": {
+    httpError: "Home Assistant grąžino HTTP {status}",
+    unreadableError: "Home Assistant nepateikė skaitomos klaidos. Išsamesnės informacijos ieškokite jo žurnaluose.",
+    notConfigured: "X-Sense paskyra nesukonfigūruota.",
+    recordingsTitle: "X-Sense įrašai",
+    noCachedRecordings: "Talpykloje dar nerasta įrašų",
+    noClips: "Vaizdo įrašų nėra",
+    noSdCameras: "Nerasta X-Sense kamerų, palaikančių įrašymą į SD kortelę.",
+    staleCache: "Naudojama pasenusi įrašų talpykla: {error}",
+    refreshFailed: "Nepavyko atnaujinti X-Sense įrašų: {error}",
     cacheClearSummary: "I\u0161trinti pod\u0117lyje saugoti \u012fra\u0161ai: {deleted}; liko: {remaining}.",
     allCamerasOffline: "Visos kameros neprisijungusios",
     allCamerasOnline: "Visos kameros internetu",
@@ -1095,6 +1284,15 @@ const TRANSLATIONS = {
     recordingInUse: "\u0160iuo metu leid\u017eiamas \u0161is \u012fra\u0161as. U\u017edarykite j\u012f ir bandykite dar kart\u0105.",
   },
   "lv": {
+    httpError: "Home Assistant atgriezās HTTP {status}",
+    unreadableError: "Home Assistant neatgrieza lasāmu kļūdu. Sīkāku informāciju skatiet tās žurnālos.",
+    notConfigured: "nav konfigurēts neviens X-Sense konts.",
+    recordingsTitle: "X-Sense ieraksti",
+    noCachedRecordings: "Kešatmiņā vēl nav atrasts neviens ieraksts",
+    noClips: "Nav klipu",
+    noSdCameras: "Nav atrasta neviena X-Sense kamera ar SD kartes ierakstīšanas atbalstu.",
+    staleCache: "Tiek izmantota novecojusi ierakstu kešatmiņa: {error}",
+    refreshFailed: "Neizdevās atsvaidzināt X-Sense ierakstus: {error}",
     cacheClearSummary: "Izdz\u0113sti ke\u0161atmi\u0146\u0101 saglab\u0101tie ieraksti: {deleted}; atliku\u0161i: {remaining}.",
     allCamerasOffline: "Visas kameras bezsaist\u0113",
     allCamerasOnline: "Visas kameras tie\u0161saist\u0113",
@@ -1147,6 +1345,15 @@ const TRANSLATIONS = {
     recordingInUse: "\u0160is ieraksts pa\u0161laik tiek atska\u0146ots. Aizveriet to un m\u0113\u0123iniet v\u0113lreiz.",
   },
   "nl": {
+    httpError: "Home Assistant heeft HTTP {status} geretourneerd",
+    unreadableError: "Home Assistant heeft geen leesbare fout geretourneerd. Controleer de logboeken voor details.",
+    notConfigured: "Er is geen X-Sense-account geconfigureerd.",
+    recordingsTitle: "X-Sense-opnamen",
+    noCachedRecordings: "Nog geen opnamen in de cache gevonden",
+    noClips: "Geen clips",
+    noSdCameras: "Geen X-Sense-camera’s met ondersteuning voor opnemen op een SD-kaart gevonden.",
+    staleCache: "Verouderde opnamecache wordt gebruikt: {error}",
+    refreshFailed: "X-Sense-opnamen konden niet worden vernieuwd: {error}",
     cacheClearSummary: "{deleted} opnamen uit de cache verwijderd; {remaining} resterend.",
     allCamerasOffline: "Alle camera's offline",
     allCamerasOnline: "Alle camera's online",
@@ -1199,6 +1406,15 @@ const TRANSLATIONS = {
     recordingInUse: "Deze opname wordt momenteel afgespeeld. Sluit het en probeer het opnieuw.",
   },
   "no": {
+    httpError: "Home Assistant returnerte HTTP {status}",
+    unreadableError: "Home Assistant returnerte ikke en lesbar feil. Sjekk loggene for detaljer.",
+    notConfigured: "Ingen X-Sense-konto er konfigurert.",
+    recordingsTitle: "X-Sense-opptak",
+    noCachedRecordings: "Ingen mellomlagrede opptak funnet ennå",
+    noClips: "Ingen klipp",
+    noSdCameras: "Ingen X-Sense-kameraer med støtte for SD-kortopptak funnet.",
+    staleCache: "Bruker utdatert opptaksbuffer: {error}",
+    refreshFailed: "Kunne ikke oppdatere X-Sense-opptak: {error}",
     cacheClearSummary: "{deleted} hurtigbufrede opptak slettet; {remaining} gjenst\u00e5r.",
     allCamerasOffline: "Alle kameraer er offline",
     allCamerasOnline: "Alle kameraer p\u00e5 nett",
@@ -1251,6 +1467,15 @@ const TRANSLATIONS = {
     recordingInUse: "Dette opptaket spilles av. Lukk den og pr\u00f8v igjen.",
   },
   "pl": {
+    httpError: "Home Assistant wróciło HTTP {status}",
+    unreadableError: "Home Assistant nie zwróciło czytelnego błędu. Sprawdź jego dzienniki, aby uzyskać szczegółowe informacje.",
+    notConfigured: "Nie skonfigurowano konta X-Sense.",
+    recordingsTitle: "Nagrania X-Sense",
+    noCachedRecordings: "Nie znaleziono jeszcze nagrań w pamięci podręcznej",
+    noClips: "Brak klipów",
+    noSdCameras: "Nie znaleziono kamer X-Sense obsługujących nagrywanie na karcie SD.",
+    staleCache: "Używana jest nieaktualna pamięć podręczna nagrań: {error}",
+    refreshFailed: "Nie udało się odświeżyć nagrań X-Sense: {error}",
     cacheClearSummary: "Usuni\u0119te nagrania z pami\u0119ci podr\u0119cznej: {deleted}; pozosta\u0142o: {remaining}.",
     allCamerasOffline: "Wszystkie kamery offline",
     allCamerasOnline: "Wszystkie kamery online",
@@ -1303,6 +1528,15 @@ const TRANSLATIONS = {
     recordingInUse: "To nagranie jest obecnie odtwarzane. Zamknij i spr\u00f3buj ponownie.",
   },
   "pt": {
+    httpError: "Home Assistant retornou HTTP {status}",
+    unreadableError: "Home Assistant não retornou um erro legível. Verifique seus registros para obter detalhes.",
+    notConfigured: "Nenhuma conta X-Sense está configurada.",
+    recordingsTitle: "Gravações X-Sense",
+    noCachedRecordings: "Ainda não foram encontradas gravações em cache",
+    noClips: "Sem clipes",
+    noSdCameras: "Não foram encontradas câmaras X-Sense com suporte para gravação em cartão SD.",
+    staleCache: "A utilizar uma cache de gravações desatualizada: {error}",
+    refreshFailed: "Não foi possível atualizar as gravações X-Sense: {error}",
     cacheClearSummary: "{deleted} grava\u00e7\u00f5es em cache eliminadas; {remaining} restantes.",
     allCamerasOffline: "Todas as c\u00e2meras off-line",
     allCamerasOnline: "Todas as c\u00e2meras on-line",
@@ -1355,6 +1589,15 @@ const TRANSLATIONS = {
     recordingInUse: "Esta grava\u00e7\u00e3o est\u00e1 sendo reproduzida no momento. Feche-o e tente novamente.",
   },
   "pt-BR": {
+    httpError: "Home Assistant retornou HTTP {status}",
+    unreadableError: "Home Assistant não retornou um erro legível. Verifique seus registros para obter detalhes.",
+    notConfigured: "Nenhuma conta X-Sense está configurada.",
+    recordingsTitle: "Gravações X-Sense",
+    noCachedRecordings: "Nenhuma gravação em cache encontrada ainda",
+    noClips: "Sem clipes",
+    noSdCameras: "Nenhuma câmera X-Sense com suporte a gravação em cartão SD foi encontrada.",
+    staleCache: "Usando cache de gravações desatualizado: {error}",
+    refreshFailed: "Não foi possível atualizar as gravações X-Sense: {error}",
     cacheClearSummary: "{deleted} grava\u00e7\u00f5es em cache exclu\u00eddas; {remaining} restantes.",
     allCamerasOffline: "Todas as c\u00e2meras off-line",
     allCamerasOnline: "Todas as c\u00e2meras on-line",
@@ -1407,6 +1650,15 @@ const TRANSLATIONS = {
     recordingInUse: "Esta grava\u00e7\u00e3o est\u00e1 sendo reproduzida no momento. Feche-o e tente novamente.",
   },
   "ro": {
+    httpError: "Home Assistant returnat HTTP {status}",
+    unreadableError: "Home Assistant nu a returnat o eroare care poate fi citită. Verificați jurnalele pentru detalii.",
+    notConfigured: "Nu este configurat niciun cont X-Sense.",
+    recordingsTitle: "Înregistrări X-Sense",
+    noCachedRecordings: "Nu s-au găsit încă înregistrări în cache",
+    noClips: "Niciun clip",
+    noSdCameras: "Nu s-au găsit camere X-Sense cu suport pentru înregistrare pe card SD.",
+    staleCache: "Se utilizează un cache de înregistrări neactualizat: {error}",
+    refreshFailed: "Nu s-au putut reîmprospăta înregistrările X-Sense: {error}",
     cacheClearSummary: "{deleted} \u00eenregistr\u0103ri din cache \u0219terse; {remaining} r\u0103mase.",
     allCamerasOffline: "Toate camerele offline",
     allCamerasOnline: "Toate camerele online",
@@ -1459,6 +1711,15 @@ const TRANSLATIONS = {
     recordingInUse: "Aceast\u0103 \u00eenregistrare este \u00een curs de redare. \u00cenchide\u021bi-l \u0219i \u00eencerca\u021bi din nou.",
   },
   "ru": {
+    httpError: "Home Assistant вернулся HTTP {status}",
+    unreadableError: "Home Assistant не вернул читаемую ошибку. Подробности проверьте в его журналах.",
+    notConfigured: "Учетная запись X-Sense не настроена.",
+    recordingsTitle: "Записи X-Sense",
+    noCachedRecordings: "Кэшированные записи пока не найдены",
+    noClips: "Нет клипов",
+    noSdCameras: "Камеры X-Sense с поддержкой записи на SD-карту не найдены.",
+    staleCache: "Используется устаревший кэш записей: {error}",
+    refreshFailed: "Не удалось обновить записи X-Sense: {error}",
     cacheClearSummary: "\u0423\u0434\u0430\u043b\u0435\u043d\u043e \u0437\u0430\u043f\u0438\u0441\u0435\u0439 \u0438\u0437 \u043a\u044d\u0448\u0430: {deleted}; \u043e\u0441\u0442\u0430\u043b\u043e\u0441\u044c: {remaining}.",
     allCamerasOffline: "\u0412\u0441\u0435 \u043a\u0430\u043c\u0435\u0440\u044b \u043e\u0444\u0444\u043b\u0430\u0439\u043d",
     allCamerasOnline: "\u0412\u0441\u0435 \u043a\u0430\u043c\u0435\u0440\u044b \u043e\u043d\u043b\u0430\u0439\u043d",
@@ -1511,6 +1772,15 @@ const TRANSLATIONS = {
     recordingInUse: "\u042d\u0442\u0430 \u0437\u0430\u043f\u0438\u0441\u044c \u0441\u0435\u0439\u0447\u0430\u0441 \u0432\u043e\u0441\u043f\u0440\u043e\u0438\u0437\u0432\u043e\u0434\u0438\u0442\u0441\u044f. \u0417\u0430\u043a\u0440\u043e\u0439\u0442\u0435 \u0435\u0433\u043e \u0438 \u043f\u043e\u043f\u0440\u043e\u0431\u0443\u0439\u0442\u0435 \u0435\u0449\u0435 \u0440\u0430\u0437.",
   },
   "sk": {
+    httpError: "Home Assistant vrátené HTTP {status}",
+    unreadableError: "Home Assistant nevrátilo čitateľnú chybu. Podrobnosti nájdete v jeho protokoloch.",
+    notConfigured: "Nie je nakonfigurovaný žiadny účet X-Sense.",
+    recordingsTitle: "Záznamy X-Sense",
+    noCachedRecordings: "Zatiaľ sa nenašli žiadne záznamy vo vyrovnávacej pamäti",
+    noClips: "Žiadne klipy",
+    noSdCameras: "Nenašli sa kamery X-Sense podporujúce záznam na SD kartu.",
+    staleCache: "Používa sa zastaraná vyrovnávacia pamäť záznamov: {error}",
+    refreshFailed: "Záznamy X-Sense sa nepodarilo obnoviť: {error}",
     cacheClearSummary: "Vymazan\u00e9 z\u00e1znamy z vyrovn\u00e1vacej pam\u00e4te: {deleted}; zost\u00e1va: {remaining}.",
     allCamerasOffline: "V\u0161etky kamery s\u00fa offline",
     allCamerasOnline: "V\u0161etky kamery online",
@@ -1563,6 +1833,15 @@ const TRANSLATIONS = {
     recordingInUse: "T\u00e1to nahr\u00e1vka sa pr\u00e1ve prehr\u00e1va. Zatvorte ho a sk\u00faste to znova.",
   },
   "sl": {
+    httpError: "Home Assistant vrnjeno HTTP {status}",
+    unreadableError: "Home Assistant ni vrnil berljive napake. Za podrobnosti preverite njegove dnevnike.",
+    notConfigured: "Noben račun X-Sense ni konfiguriran.",
+    recordingsTitle: "Posnetki X-Sense",
+    noCachedRecordings: "Predpomnjeni posnetki še niso najdeni",
+    noClips: "Ni izsekov",
+    noSdCameras: "Ni najdenih kamer X-Sense s podporo za snemanje na kartico SD.",
+    staleCache: "Uporablja se zastarel predpomnilnik posnetkov: {error}",
+    refreshFailed: "Posnetkov X-Sense ni bilo mogoče osvežiti: {error}",
     cacheClearSummary: "Izbrisani posnetki iz predpomnilnika: {deleted}; preostalo: {remaining}.",
     allCamerasOffline: "Vse kamere brez povezave",
     allCamerasOnline: "Vse kamere na spletu",
@@ -1615,6 +1894,15 @@ const TRANSLATIONS = {
     recordingInUse: "Ta posnetek se trenutno predvaja. Zaprite in poskusite znova.",
   },
   "sv": {
+    httpError: "Home Assistant returnerade HTTP {status}",
+    unreadableError: "Home Assistant returnerade inte ett läsbart fel. Kontrollera dess loggar för detaljer.",
+    notConfigured: "Inget X-Sense-konto är konfigurerat.",
+    recordingsTitle: "X-Sense-inspelningar",
+    noCachedRecordings: "Inga cachade inspelningar hittades ännu",
+    noClips: "Inga klipp",
+    noSdCameras: "Inga X-Sense-kameror med stöd för SD-kortinspelning hittades.",
+    staleCache: "Använder föråldrad inspelningscache: {error}",
+    refreshFailed: "Kunde inte uppdatera X-Sense-inspelningar: {error}",
     cacheClearSummary: "{deleted} cachelagrade inspelningar raderade; {remaining} \u00e5terst\u00e5r.",
     allCamerasOffline: "Alla kameror offline",
     allCamerasOnline: "Alla kameror online",
@@ -1667,6 +1955,15 @@ const TRANSLATIONS = {
     recordingInUse: "Den h\u00e4r inspelningen spelas f\u00f6r n\u00e4rvarande. St\u00e4ng den och f\u00f6rs\u00f6k igen.",
   },
   "th": {
+    httpError: "Home Assistant ส่งคืน HTTP {status}",
+    unreadableError: "Home Assistant ไม่ส่งคืนข้อผิดพลาดที่อ่านได้ ตรวจสอบบันทึกเพื่อดูรายละเอียด",
+    notConfigured: "ไม่มีการกำหนดค่าบัญชี X-Sense",
+    recordingsTitle: "วิดีโอที่บันทึกของ X-Sense",
+    noCachedRecordings: "ยังไม่พบวิดีโอที่บันทึกไว้ในแคช",
+    noClips: "ไม่มีคลิป",
+    noSdCameras: "ไม่พบกล้อง X-Sense ที่รองรับการบันทึกลงการ์ด SD",
+    staleCache: "กำลังใช้แคชวิดีโอที่บันทึกซึ่งล้าสมัย: {error}",
+    refreshFailed: "ไม่สามารถรีเฟรชวิดีโอที่บันทึกของ X-Sense: {error}",
     cacheClearSummary: "\u0e25\u0e1a\u0e01\u0e32\u0e23\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e17\u0e35\u0e48\u0e41\u0e04\u0e0a\u0e44\u0e27\u0e49 {deleted} \u0e23\u0e32\u0e22\u0e01\u0e32\u0e23; \u0e40\u0e2b\u0e25\u0e37\u0e2d {remaining} \u0e23\u0e32\u0e22\u0e01\u0e32\u0e23",
     allCamerasOffline: "\u0e01\u0e25\u0e49\u0e2d\u0e07\u0e17\u0e31\u0e49\u0e07\u0e2b\u0e21\u0e14\u0e2d\u0e2d\u0e1f\u0e44\u0e25\u0e19\u0e4c",
     allCamerasOnline: "\u0e01\u0e25\u0e49\u0e2d\u0e07\u0e17\u0e31\u0e49\u0e07\u0e2b\u0e21\u0e14\u0e2d\u0e2d\u0e19\u0e44\u0e25\u0e19\u0e4c",
@@ -1719,6 +2016,15 @@ const TRANSLATIONS = {
     recordingInUse: "\u0e01\u0e33\u0e25\u0e31\u0e07\u0e40\u0e25\u0e48\u0e19\u0e01\u0e32\u0e23\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e19\u0e35\u0e49\u0e2d\u0e22\u0e39\u0e48 \u0e1b\u0e34\u0e14\u0e41\u0e25\u0e49\u0e27\u0e25\u0e2d\u0e07\u0e2d\u0e35\u0e01\u0e04\u0e23\u0e31\u0e49\u0e07",
   },
   "tr": {
+    httpError: "Home Assistant döndürdü HTTP {status}",
+    unreadableError: "Home Assistant okunabilir bir hata döndürmedi. Ayrıntılar için günlüklerini kontrol edin.",
+    notConfigured: "Hiçbir X-Sense hesabı yapılandırılmadı.",
+    recordingsTitle: "X-Sense Kayıtları",
+    noCachedRecordings: "Henüz önbelleğe alınmış kayıt bulunamadı",
+    noClips: "Klip yok",
+    noSdCameras: "SD kart kaydını destekleyen X-Sense kamerası bulunamadı.",
+    staleCache: "Güncel olmayan kayıt önbelleği kullanılıyor: {error}",
+    refreshFailed: "X-Sense kayıtları yenilenemedi: {error}",
     cacheClearSummary: "\u00d6nbellekteki {deleted} kay\u0131t silindi; {remaining} kay\u0131t kald\u0131.",
     allCamerasOffline: "T\u00fcm kameralar \u00e7evrimd\u0131\u015f\u0131",
     allCamerasOnline: "T\u00fcm kameralar \u00e7evrimi\u00e7i",
@@ -1771,6 +2077,15 @@ const TRANSLATIONS = {
     recordingInUse: "Bu kay\u0131t \u015fu anda oynat\u0131l\u0131yor. Kapat\u0131p tekrar deneyin.",
   },
   "uk": {
+    httpError: "Home Assistant повернуто HTTP {status}",
+    unreadableError: "Home Assistant не повернув читабельну помилку. Подробиці перевірте в журналах.",
+    notConfigured: "обліковий запис X-Sense не налаштовано.",
+    recordingsTitle: "Записи X-Sense",
+    noCachedRecordings: "Кешовані записи поки не знайдено",
+    noClips: "Немає кліпів",
+    noSdCameras: "Не знайдено камер X-Sense з підтримкою запису на SD-картку.",
+    staleCache: "Використовується застарілий кеш записів: {error}",
+    refreshFailed: "Не вдалося оновити записи X-Sense: {error}",
     cacheClearSummary: "\u0412\u0438\u0434\u0430\u043b\u0435\u043d\u043e \u0437\u0430\u043f\u0438\u0441\u0456\u0432 \u0456\u0437 \u043a\u0435\u0448\u0443: {deleted}; \u0437\u0430\u043b\u0438\u0448\u0438\u043b\u043e\u0441\u044f: {remaining}.",
     allCamerasOffline: "\u0423\u0441\u0456 \u043a\u0430\u043c\u0435\u0440\u0438 \u043e\u0444\u043b\u0430\u0439\u043d",
     allCamerasOnline: "\u0412\u0441\u0456 \u043a\u0430\u043c\u0435\u0440\u0438 \u043e\u043d\u043b\u0430\u0439\u043d",
@@ -1823,6 +2138,15 @@ const TRANSLATIONS = {
     recordingInUse: "\u0426\u0435\u0439 \u0437\u0430\u043f\u0438\u0441 \u0437\u0430\u0440\u0430\u0437 \u0432\u0456\u0434\u0442\u0432\u043e\u0440\u044e\u0454\u0442\u044c\u0441\u044f. \u0417\u0430\u043a\u0440\u0438\u0439\u0442\u0435 \u0439\u043e\u0433\u043e \u0442\u0430 \u043f\u043e\u0432\u0442\u043e\u0440\u0456\u0442\u044c \u0441\u043f\u0440\u043e\u0431\u0443.",
   },
   "vi": {
+    httpError: "Home Assistant trả về HTTP {status}",
+    unreadableError: "Home Assistant không trả về lỗi có thể đọc được. Kiểm tra nhật ký của nó để biết chi tiết.",
+    notConfigured: "Không có tài khoản X-Sense nào được định cấu hình.",
+    recordingsTitle: "Bản ghi X-Sense",
+    noCachedRecordings: "Chưa tìm thấy bản ghi được lưu trong bộ nhớ đệm",
+    noClips: "Không có đoạn video",
+    noSdCameras: "Không tìm thấy camera X-Sense hỗ trợ ghi vào thẻ SD.",
+    staleCache: "Đang sử dụng bộ nhớ đệm bản ghi đã cũ: {error}",
+    refreshFailed: "Không thể làm mới bản ghi X-Sense: {error}",
     cacheClearSummary: "\u0110\u00e3 x\u00f3a {deleted} b\u1ea3n ghi trong b\u1ed9 nh\u1edb \u0111\u1ec7m; c\u00f2n l\u1ea1i {remaining}.",
     allCamerasOffline: "T\u1ea5t c\u1ea3 camera ngo\u1ea1i tuy\u1ebfn",
     allCamerasOnline: "T\u1ea5t c\u1ea3 c\u00e1c m\u00e1y \u1ea3nh tr\u1ef1c tuy\u1ebfn",
@@ -1875,6 +2199,15 @@ const TRANSLATIONS = {
     recordingInUse: "B\u1ea3n ghi n\u00e0y hi\u1ec7n \u0111ang ph\u00e1t. H\u00e3y \u0111\u00f3ng n\u00f3 l\u1ea1i v\u00e0 th\u1eed l\u1ea1i.",
   },
   "zh-CN": {
+    httpError: "Home Assistant 返回了 HTTP {status}",
+    unreadableError: "Home Assistant 未返回可读错误。检查其日志以获取详细信息。",
+    notConfigured: "未配置X-Sense帐户。",
+    recordingsTitle: "X-Sense 录像",
+    noCachedRecordings: "尚未找到已缓存的录像",
+    noClips: "无片段",
+    noSdCameras: "未找到支持 SD 卡录像的 X-Sense 摄像头。",
+    staleCache: "正在使用过期的录像缓存：{error}",
+    refreshFailed: "无法刷新 X-Sense 录像：{error}",
     cacheClearSummary: "\u5df2\u5220\u9664 {deleted} \u6761\u7f13\u5b58\u5f55\u50cf\uff1b\u5269\u4f59 {remaining} \u6761\u3002",
     allCamerasOffline: "\u6240\u6709\u6444\u50cf\u673a\u79bb\u7ebf",
     allCamerasOnline: "\u6240\u6709\u6444\u50cf\u673a\u5728\u7ebf",
@@ -1927,6 +2260,15 @@ const TRANSLATIONS = {
     recordingInUse: "\u8be5\u5f55\u50cf\u5f53\u524d\u6b63\u5728\u64ad\u653e\u3002\u5173\u95ed\u5b83\u5e76\u91cd\u8bd5\u3002",
   },
   "zh-TW": {
+    httpError: "Home Assistant 回傳了 HTTP {status}",
+    unreadableError: "Home Assistant 未回傳可讀錯誤。檢查其日誌以獲取詳細資訊。",
+    notConfigured: "未配置X-Sense帳戶。",
+    recordingsTitle: "X-Sense 錄影",
+    noCachedRecordings: "尚未找到已快取的錄影",
+    noClips: "無片段",
+    noSdCameras: "找不到支援 SD 卡錄影的 X-Sense 攝影機。",
+    staleCache: "正在使用過期的錄影快取：{error}",
+    refreshFailed: "無法重新整理 X-Sense 錄影：{error}",
     cacheClearSummary: "\u5df2\u522a\u9664 {deleted} \u7b46\u5feb\u53d6\u9304\u5f71\uff1b\u5269\u9918 {remaining} \u7b46\u3002",
     allCamerasOffline: "\u6240\u6709\u651d\u5f71\u6a5f\u96e2\u7dda",
     allCamerasOnline: "\u6240\u6709\u651d\u5f71\u6a5f\u5728\u7dda",
@@ -2039,6 +2381,7 @@ class XSenseRecordingsPanel extends HTMLElement {
   }
 
   set hass(value) {
+    const hadHass = Boolean(this._hass);
     const previousTimeZone = this.timeZone();
     const previousLocale = this._displayLocaleKey ?? this.displayLocaleKey();
     this._hass = value;
@@ -2053,8 +2396,9 @@ class XSenseRecordingsPanel extends HTMLElement {
       }).catch(() => undefined);
       this.renderTimezoneChange();
     }
-    if (this.data && previousLocale !== this._displayLocaleKey) this.renderLocaleChange();
-    if (!this.data && !this.loading && !this.deleting) {
+    const localeChanged = hadHass && previousLocale !== this._displayLocaleKey;
+    if (localeChanged) this.renderLocaleChange();
+    if (!this.data && !this.loading && !this.deleting && !localeChanged) {
       this.loadData();
     }
   }
@@ -2111,7 +2455,7 @@ class XSenseRecordingsPanel extends HTMLElement {
       }
       return isCurrent();
     } catch (err) {
-      if (isCurrent()) this.error = err?.message || String(err);
+      if (isCurrent()) this.error = this.apiErrorValue(err);
       return false;
     } finally {
       if (isCurrent()) {
@@ -2459,9 +2803,28 @@ class XSenseRecordingsPanel extends HTMLElement {
   }
 
   renderMessages() {
-    return `${this.error || this.routeError ? `<div class="error" role="alert">${this.escape(this.error || this.routeError)}</div>` : ""}
-      ${this.data?.warning ? `<div class="notice" role="status">${this.escape(this.data.warning)}</div>` : ""}
-      ${this.notice ? `<div class="notice" role="status">${this.escape(this.notice)}</div>` : ""}`;
+    return `${this.error || this.routeError ? `<div class="error" role="alert">${this.escape(this.messageText(this.error || this.routeError))}</div>` : ""}
+      ${this.data?.warning ? `<div class="notice" role="status">${this.escape(this.messageText(this.data.warning))}</div>` : ""}
+      ${this.notice ? `<div class="notice" role="status">${this.escape(this.messageText(this.notice))}</div>` : ""}`;
+  }
+
+  messageText(value) {
+    if (value?.key) return this.t(value.key, value.params);
+    const message = String(value || "");
+    const parts = message.split(/; (?=(?:No X-Sense cameras|X-Sense is not configured|Using stale recordings cache:|Could not refresh X-Sense recordings:))/);
+    if (parts.length > 1) return parts.map(part => this.messageText(part)).join("; ");
+    const known = {
+      "X-Sense is not configured.": "notConfigured",
+      "No X-Sense cameras configured.": "noCamerasFoundSentence",
+      "No X-Sense cameras with SD-card recording support found.": "noSdCameras",
+    };
+    if (known[message]) return this.t(known[message]);
+    for (const [prefix, key] of [["Using stale recordings cache: ", "staleCache"],
+      ["Could not refresh X-Sense recordings: ", "refreshFailed"]]) {
+      if (message.startsWith(prefix)) return this.t(key, {error: message.slice(prefix.length)});
+    }
+    // Preserve specific errors supplied by Home Assistant, the browser, or X-Sense.
+    return message;
   }
 
   renderPlaybackUpdate() {
@@ -2483,7 +2846,17 @@ class XSenseRecordingsPanel extends HTMLElement {
   }
 
   playbackErrorValue(error) {
-    return error?.translation || error?.message || String(error);
+    return this.apiErrorValue(error);
+  }
+
+  apiErrorValue(error) {
+    if (error?.translation) return error.translation;
+    for (const value of [error?.body?.message, error?.error?.message, error?.message,
+      error?.body?.error, error?.error, typeof error === "string" ? error : null]) {
+      if (typeof value === "string" && value.trim()) return value;
+    }
+    const status = error?.status_code || error?.status;
+    return status ? {key: "httpError", params: {status}} : {key: "unreadableError"};
   }
 
   renderTimezoneChange() {
@@ -2502,6 +2875,8 @@ class XSenseRecordingsPanel extends HTMLElement {
   }
 
   renderLocaleChange() {
+    const messages = this.shadowRoot.getElementById("messages");
+    if (messages) messages.innerHTML = this.renderMessages();
     if (!this.selectedClip || !this.shadowRoot.getElementById("viewer-video")) {
       this.render();
       return;
@@ -2570,7 +2945,7 @@ class XSenseRecordingsPanel extends HTMLElement {
     const playbackUrl = this.playbackUrls.get(clipKey) || "";
     const playbackType = this.playbackTypes.get(clipKey) || "";
     const storedError = this.playbackErrors.get(clipKey);
-    const playbackError = storedError?.key ? this.t(storedError.key, storedError.params) : storedError || "";
+    const playbackError = this.messageText(storedError);
     const preparing = this.playbackLoadingKey === clipKey;
     const videoSourceAttrs = playbackType === "hls"
       ? `data-hls-url="${this.escape(playbackUrl)}" data-playback-key="${this.escape(clipKey)}"`
@@ -2583,7 +2958,7 @@ class XSenseRecordingsPanel extends HTMLElement {
           <button id="delete-viewer" class="icon-button" type="button" title="${this.escape(this.t("deleteCachedRecording"))}" aria-label="${this.escape(this.t("deleteCachedRecording"))}" ${clip.cached ? "" : "disabled"}><ha-icon icon="mdi:delete-outline"></ha-icon></button>
         </div>
         <div class="viewer-frame">
-          ${playbackUrl ? `<div class="video-surface"><media-i18n lang="${this.escape(this.language())}"><video-player><video-neutral-skin><video id="viewer-video" controls playsinline disablepictureinpicture disableremoteplayback controlsList="nodownload noplaybackrate noremoteplayback" preload="auto" ${videoSourceAttrs}></video></video-neutral-skin></video-player></media-i18n></div>` : `<div class="no-video">${this.escape(playbackError || (preparing ? this.t("preparingRecording") : this.t("selectRecordingToPlay")))}</div>`}
+          ${playbackUrl ? `<div class="video-surface"><media-i18n lang="${this.escape(this.playerLanguage())}"><video-player><video-neutral-skin><video id="viewer-video" controls playsinline disablepictureinpicture disableremoteplayback controlsList="nodownload noplaybackrate noremoteplayback" preload="auto" ${videoSourceAttrs}></video></video-neutral-skin></video-player></media-i18n></div>` : `<div class="no-video">${this.escape(playbackError || (preparing ? this.t("preparingRecording") : this.t("selectRecordingToPlay")))}</div>`}
           <div id="playback-status" class="playback-status" role="status" hidden></div>
         </div>
         ${playbackUrl ? this.renderTimeline() : ""}
@@ -2624,7 +2999,7 @@ class XSenseRecordingsPanel extends HTMLElement {
       if (!window.XSensePlaybackUI) {
         if (!playbackUiLibrary) playbackUiLibrary = new Promise((resolve, reject) => {
           const script = document.createElement("script");
-          script.src = "/xsense_recordings_static/recordings-player.js?v=20261212";
+          script.src = "/xsense_recordings_static/recordings-player.js?v=20261221-l10n1";
           script.onload = () => { if (window.XSensePlaybackUI) resolve(); else script.onerror(); };
           script.onerror = () => { script.remove(); playbackUiLibrary = null; reject(new Error("Player unavailable")); };
           document.head.append(script);
@@ -2771,16 +3146,16 @@ class XSenseRecordingsPanel extends HTMLElement {
       );
       if (!await this.loadData({ afterDelete: true })) return;
       this.notice = result?.remaining_items || result?.skipped_active
-        ? this.t("cacheClearSummary", {
-          deleted: this.formatNumber(result.deleted_items),
-          remaining: this.formatNumber(result.remaining_items),
-        })
-        : this.t("cacheCleared");
+        ? {key: "cacheClearSummary", params: {
+          deleted: Number(result.deleted_items) || 0,
+          remaining: Number(result.remaining_items) || 0,
+        }}
+        : {key: "cacheCleared"};
     } catch (err) {
       if (this.detached) return;
       this.error = err?.status_code === 409 || err?.status === 409 || String(err?.message || err).includes("409")
-        ? this.t("recordingInUse")
-        : err?.message || String(err);
+        ? {key: "recordingInUse"}
+        : this.apiErrorValue(err);
     } finally {
       this.deleting = false;
       this.loading = false;
@@ -2947,7 +3322,7 @@ class XSenseRecordingsPanel extends HTMLElement {
     const clip = this.findClip(entryId, serial, start, end);
     if (!clip) {
       this.selectedClip = null;
-      this.routeError = this.t("recordingIsNotReady");
+      this.routeError = {key: "recordingIsNotReady"};
       this.logPanelEvent("route_clip_missing", { entry_id: entryId, serial, start, end });
       return;
     }
@@ -3409,7 +3784,9 @@ class XSenseRecordingsPanel extends HTMLElement {
   language() {
     const locale = this._hass?.locale || {};
     const raw = this._hass?.language || locale.language || "en";
-    const normalized = String(raw).toLowerCase().replace("_", "-");
+    const normalized = String(raw).toLowerCase().replaceAll("_", "-");
+    if (normalized.startsWith("zh-hant-") || ["zh-hk", "zh-mo"].includes(normalized)) return "zh-TW";
+    if (normalized.startsWith("zh-hans-") || normalized === "zh-sg") return "zh-CN";
     const aliased = LANGUAGE_ALIASES[normalized];
     if (aliased) return aliased;
     const exact = Object.keys(TRANSLATIONS).find((key) => key.toLowerCase() === normalized);
@@ -3418,11 +3795,16 @@ class XSenseRecordingsPanel extends HTMLElement {
     return LANGUAGE_ALIASES[base] || (TRANSLATIONS[base] ? base : "en");
   }
 
+  playerLanguage() {
+    return {no: "nb", pt: "pt-PT"}[this.language()] || this.language();
+  }
+
   t(key, params = {}) {
     const language = this.language();
     const dictionary = TRANSLATIONS[language] || TRANSLATIONS.en;
     const template = dictionary[key] || TRANSLATIONS.en[key] || key;
-    return template.replace(/\{(\w+)\}/g, (_match, name) => params[name] ?? "");
+    return template.replace(/\{(\w+)\}/g, (_match, name) =>
+      typeof params[name] === "number" ? this.formatNumber(params[name]) : params[name] ?? "");
   }
 
   escape(value) {

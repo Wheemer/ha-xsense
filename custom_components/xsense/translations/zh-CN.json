@@ -117,7 +117,13 @@
       "local_mqtt_station_not_connected": "SBS50 尚未报告已连接到 MQTT 代理服务器。其探测器仍使用云端。请在连接成功后重试。",
       "local_mqtt_invalid_host": "请输入代理服务器的 IPv4 地址，而非主机名或 URL。",
       "invalid_recording_media_path": "请使用 /media 下的文件夹。",
-      "local_mqtt_failed": "无法配置本地MQTT。"
+      "local_mqtt_failed": "无法配置本地MQTT。",
+      "local_mqtt_settings_cloud_required": "SBS50 设置需要已连接的 X-Sense 云端 MQTT 会话。",
+      "local_mqtt_settings_pending": "SBS50 已有设置更改正在等待确认。",
+      "local_mqtt_settings_disconnected": "保存设置前，X-Sense 云端 MQTT 连接已断开。",
+      "local_mqtt_broker_rejected": "SBS50 拒绝了代理服务器配置。",
+      "local_mqtt_broker_unconfirmed": "SBS50 未确认代理服务器设置或连接。",
+      "local_mqtt_broker_firmware_required": "本地 MQTT 需要 SBS50 固件 1.7.0 或更新版本。"
     },
     "abort": {
       "local_mqtt_existing": "基站设置未更改。可在设备连接选项中为受支持的探测器选择仅使用本地 MQTT。",
@@ -888,6 +894,120 @@
     },
     "force_arm_request_failed": {
       "message": "X-Sense 强制布防请求失败。"
+    },
+    "settings_cloud_required": {
+      "message": "{device} 设置需要已连接的 X-Sense 云端 MQTT 会话。"
+    },
+    "settings_pending": {
+      "message": "{device} 已有设置更改正在等待确认。"
+    },
+    "settings_disconnected": {
+      "message": "保存设置前，X-Sense 云端 MQTT 连接已断开。"
+    },
+    "broker_rejected": {
+      "message": "SBS50 拒绝了代理服务器配置。"
+    },
+    "broker_unconfirmed": {
+      "message": "SBS50 未确认代理服务器设置或连接。"
+    },
+    "night_schedule_mqtt_required": {
+      "message": "已配对设备的夜间计划需要 X-Sense MQTT。"
+    },
+    "night_schedule_pending": {
+      "message": "已有夜间计划更改正在等待确认。"
+    },
+    "night_schedule_unconfirmed": {
+      "message": "探测器未确认夜间计划。"
+    },
+    "setting_unconfirmed": {
+      "message": "{device} 未确认设置更改。"
+    },
+    "invalid_sbs0a_setting": {
+      "message": "SBS0A 设置无效。"
+    },
+    "local_control_unavailable": {
+      "message": "对应的本地 MQTT 控件不可用。"
+    },
+    "media_no_camera": {
+      "message": "没有受支持的摄像头，无法使用 X-Sense 录像。"
+    },
+    "media_unknown_camera": {
+      "message": "未知的 X-Sense 摄像头。"
+    },
+    "media_unknown_recording": {
+      "message": "未知的 X-Sense 录像。"
+    },
+    "media_unknown_identifier": {
+      "message": "未知的 X-Sense 录像媒体标识符。"
+    },
+    "media_invalid_identifier": {
+      "message": "X-Sense 录像标识符无效。"
+    },
+    "media_waiting_sync": {
+      "message": "X-Sense 录像正在等待后台同步。"
+    },
+    "media_playback_url_missing": {
+      "message": "X-Sense 录像播放 URL 不可用。"
+    },
+    "media_cached_unavailable": {
+      "message": "已缓存的录像不再可用。"
+    },
+    "media_direct_url_missing": {
+      "message": "X-Sense 录像未包含直接媒体 URL。"
+    },
+    "media_not_playable": {
+      "message": "X-Sense 录像不是浏览器可播放的媒体。"
+    },
+    "media_not_hls": {
+      "message": "X-Sense 直接录像不是 HLS 播放列表。"
+    },
+    "media_cache_failed": {
+      "message": "无法将 X-Sense 录像缓存为媒体。"
+    },
+    "media_hls_cache_failed": {
+      "message": "无法将 X-Sense HLS 录像缓存为媒体。"
+    },
+    "media_hls_cache_empty": {
+      "message": "X-Sense HLS 录像缓存未生成媒体。"
+    },
+    "media_hls_segment_failed": {
+      "message": "无法准备 X-Sense HLS 录像的起始片段以供播放。"
+    },
+    "webrtc_unsupported": {
+      "message": "摄像头不支持 X-Sense WebRTC。"
+    },
+    "webrtc_ticket_unavailable": {
+      "message": "无法获取 X-Sense WebRTC 票据。"
+    },
+    "webrtc_ticket_invalid": {
+      "message": "无法解析 X-Sense WebRTC 票据。"
+    },
+    "webrtc_ticket_expired": {
+      "message": "X-Sense WebRTC 票据已过期。"
+    },
+    "webrtc_start_failed": {
+      "message": "X-Sense WebRTC 启动失败：{error}"
+    },
+    "force_arm_not_pending_home": {
+      "message": "X-Sense 当前没有等待处理的 居家 模式强制布防请求"
+    },
+    "force_arm_not_pending_away": {
+      "message": "X-Sense 当前没有等待处理的 离家 模式强制布防请求"
+    },
+    "mqtt_subscription_rejected": {
+      "message": "MQTT 订阅被拒绝。"
+    },
+    "fire_drill_firmware_required": {
+      "message": "火灾警报演练需要 SBS50 固件 {version} 或更新版本。"
+    },
+    "broker_firmware_required": {
+      "message": "本地 MQTT 需要 SBS50 固件 {version} 或更新版本。"
+    },
+    "cloud_command_local_only": {
+      "message": "火灾警报演练是云端命令，在仅本地 MQTT 模式下不可用。"
+    },
+    "mute_co_state_unsafe": {
+      "message": "在已报告的 CO 状态下，无法将 {model} 警报静音。"
     }
   },
   "selector": {
@@ -1260,6 +1380,18 @@
     "unprovided_backup_entities": {
       "title": "检查导入的 X-Sense 实体",
       "description": "导入时这些实体不可用，其设置和引用已保留：\n\n{entities}\n\n请检查相关的自动化、脚本和仪表盘。如果不再需要，请在“设置 > 设备与服务 > 实体”中手动删除。删除实体不会更新引用。系统不会自动删除任何实体。"
+    }
+  },
+  "config_panel": {
+    "media": {
+      "recordingsTitle": "X-Sense 录像",
+      "noCachedRecordings": "尚未找到已缓存的录像",
+      "noClips": "无片段",
+      "noSdCameras": "未找到支持 SD 卡录像的 X-Sense 摄像头。",
+      "staleCache": "正在使用过期的录像缓存：{error}",
+      "refreshFailed": "无法刷新 X-Sense 录像：{error}",
+      "notConfigured": "未配置X-Sense帐户。",
+      "noCamerasFoundSentence": "没有找到相机。"
     }
   }
 }

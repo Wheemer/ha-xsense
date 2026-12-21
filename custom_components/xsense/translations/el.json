@@ -117,7 +117,13 @@
       "local_mqtt_station_not_connected": "Το SBS50 δεν έχει αναφέρει σύνδεση με τον διαμεσολαβητή MQTT. Οι ανιχνευτές του συνεχίζουν να χρησιμοποιούν το cloud. Δοκιμάστε ξανά μετά τη σύνδεση.",
       "local_mqtt_invalid_host": "Εισαγάγετε τη διεύθυνση IPv4 του διαμεσολαβητή, όχι όνομα υπολογιστή ή URL.",
       "invalid_recording_media_path": "Χρησιμοποιήστε έναν φάκελο στην περιοχή /media.",
-      "local_mqtt_failed": "Αποτυχία ρύθμισης τοπικού MQTT."
+      "local_mqtt_failed": "Αποτυχία ρύθμισης τοπικού MQTT.",
+      "local_mqtt_settings_cloud_required": "Οι ρυθμίσεις του SBS50 απαιτούν συνδεδεμένη συνεδρία MQTT στο cloud X-Sense.",
+      "local_mqtt_settings_pending": "Εκκρεμεί ήδη αλλαγή ρυθμίσεων του SBS50.",
+      "local_mqtt_settings_disconnected": "Το MQTT του cloud X-Sense αποσυνδέθηκε πριν αποθηκευτούν οι ρυθμίσεις.",
+      "local_mqtt_broker_rejected": "Το SBS50 απέρριψε τη διαμόρφωση του διαμεσολαβητή.",
+      "local_mqtt_broker_unconfirmed": "Το SBS50 δεν επιβεβαίωσε τις ρυθμίσεις ή τη σύνδεση του διαμεσολαβητή.",
+      "local_mqtt_broker_firmware_required": "Το τοπικό MQTT απαιτεί υλικολογισμικό SBS50 1.7.0 ή νεότερο."
     },
     "abort": {
       "local_mqtt_existing": "Οι ρυθμίσεις του σταθμού δεν άλλαξαν. Επιλέξτε τη σύνδεση συσκευής για αποκλειστικά τοπικό MQTT στους υποστηριζόμενους ανιχνευτές.",
@@ -888,6 +894,120 @@
     },
     "force_arm_request_failed": {
       "message": "Το αίτημα αναγκαστικής όπλισης X-Sense απέτυχε."
+    },
+    "settings_cloud_required": {
+      "message": "Οι ρυθμίσεις του {device} απαιτούν συνδεδεμένη συνεδρία MQTT στο cloud X-Sense."
+    },
+    "settings_pending": {
+      "message": "Εκκρεμεί ήδη αλλαγή ρυθμίσεων του {device}."
+    },
+    "settings_disconnected": {
+      "message": "Το MQTT του cloud X-Sense αποσυνδέθηκε πριν αποθηκευτούν οι ρυθμίσεις."
+    },
+    "broker_rejected": {
+      "message": "Το SBS50 απέρριψε τη διαμόρφωση του διαμεσολαβητή."
+    },
+    "broker_unconfirmed": {
+      "message": "Το SBS50 δεν επιβεβαίωσε τις ρυθμίσεις ή τη σύνδεση του διαμεσολαβητή."
+    },
+    "night_schedule_mqtt_required": {
+      "message": "Τα νυχτερινά προγράμματα συζευγμένων συσκευών απαιτούν X-Sense MQTT."
+    },
+    "night_schedule_pending": {
+      "message": "Εκκρεμεί ήδη αλλαγή νυχτερινού προγράμματος."
+    },
+    "night_schedule_unconfirmed": {
+      "message": "Ο ανιχνευτής δεν επιβεβαίωσε το νυχτερινό πρόγραμμα."
+    },
+    "setting_unconfirmed": {
+      "message": "Το {device} δεν επιβεβαίωσε την αλλαγή ρυθμίσεων."
+    },
+    "invalid_sbs0a_setting": {
+      "message": "Μη έγκυρη ρύθμιση SBS0A."
+    },
+    "local_control_unavailable": {
+      "message": "Ο αντίστοιχος τοπικός έλεγχος MQTT δεν είναι διαθέσιμος."
+    },
+    "media_no_camera": {
+      "message": "Οι εγγραφές X-Sense δεν είναι διαθέσιμες χωρίς υποστηριζόμενη κάμερα."
+    },
+    "media_unknown_camera": {
+      "message": "Άγνωστη κάμερα X-Sense."
+    },
+    "media_unknown_recording": {
+      "message": "Άγνωστη εγγραφή X-Sense."
+    },
+    "media_unknown_identifier": {
+      "message": "Άγνωστο αναγνωριστικό πολυμέσων εγγραφών X-Sense."
+    },
+    "media_invalid_identifier": {
+      "message": "Μη έγκυρο αναγνωριστικό εγγραφής X-Sense."
+    },
+    "media_waiting_sync": {
+      "message": "Η εγγραφή X-Sense αναμένει συγχρονισμό στο παρασκήνιο."
+    },
+    "media_playback_url_missing": {
+      "message": "Η διεύθυνση URL αναπαραγωγής της εγγραφής X-Sense δεν είναι διαθέσιμη."
+    },
+    "media_cached_unavailable": {
+      "message": "Η εγγραφή στην κρυφή μνήμη δεν είναι πλέον διαθέσιμη."
+    },
+    "media_direct_url_missing": {
+      "message": "Η εγγραφή X-Sense δεν περιείχε απευθείας URL πολυμέσων."
+    },
+    "media_not_playable": {
+      "message": "Η εγγραφή X-Sense δεν ήταν πολυμέσο αναπαραγώγιμο στο πρόγραμμα περιήγησης."
+    },
+    "media_not_hls": {
+      "message": "Η απευθείας εγγραφή X-Sense δεν ήταν λίστα αναπαραγωγής HLS."
+    },
+    "media_cache_failed": {
+      "message": "Δεν ήταν δυνατή η αποθήκευση της εγγραφής X-Sense στην κρυφή μνήμη ως πολυμέσο."
+    },
+    "media_hls_cache_failed": {
+      "message": "Δεν ήταν δυνατή η αποθήκευση της εγγραφής HLS X-Sense στην κρυφή μνήμη ως πολυμέσο."
+    },
+    "media_hls_cache_empty": {
+      "message": "Η κρυφή μνήμη της εγγραφής HLS X-Sense δεν δημιούργησε πολυμέσο."
+    },
+    "media_hls_segment_failed": {
+      "message": "Δεν ήταν δυνατή η προετοιμασία του αρχικού τμήματος της εγγραφής HLS X-Sense για αναπαραγωγή."
+    },
+    "webrtc_unsupported": {
+      "message": "Η κάμερα δεν υποστηρίζει X-Sense WebRTC."
+    },
+    "webrtc_ticket_unavailable": {
+      "message": "Δεν ήταν δυνατή η λήψη εισιτηρίου X-Sense WebRTC."
+    },
+    "webrtc_ticket_invalid": {
+      "message": "Δεν ήταν δυνατή η ανάλυση του εισιτηρίου X-Sense WebRTC."
+    },
+    "webrtc_ticket_expired": {
+      "message": "Το εισιτήριο X-Sense WebRTC έληξε."
+    },
+    "webrtc_start_failed": {
+      "message": "Η εκκίνηση X-Sense WebRTC απέτυχε: {error}"
+    },
+    "force_arm_not_pending_home": {
+      "message": "Δεν εκκρεμεί αναγκαστικός οπλισμός X-Sense για τη λειτουργία Στο σπίτι"
+    },
+    "force_arm_not_pending_away": {
+      "message": "Δεν εκκρεμεί αναγκαστικός οπλισμός X-Sense για τη λειτουργία Εκτός σπιτιού"
+    },
+    "mqtt_subscription_rejected": {
+      "message": "Η συνδρομή MQTT απορρίφθηκε."
+    },
+    "fire_drill_firmware_required": {
+      "message": "Η άσκηση πυρασφάλειας απαιτεί υλικολογισμικό SBS50 {version} ή νεότερο."
+    },
+    "broker_firmware_required": {
+      "message": "Το τοπικό MQTT απαιτεί υλικολογισμικό SBS50 {version} ή νεότερο."
+    },
+    "cloud_command_local_only": {
+      "message": "Η άσκηση πυρασφάλειας είναι εντολή cloud και δεν διατίθεται σε λειτουργία μόνο τοπικού MQTT."
+    },
+    "mute_co_state_unsafe": {
+      "message": "Ο συναγερμός {model} δεν μπορεί να σιγήσει με την αναφερόμενη κατάσταση CO."
     }
   },
   "selector": {
@@ -1260,6 +1380,18 @@
     "unprovided_backup_entities": {
       "title": "Ελέγξτε τις εισαγόμενες οντότητες X-Sense",
       "description": "Αυτές οι οντότητες δεν ήταν διαθέσιμες κατά την εισαγωγή. Οι ρυθμίσεις και οι αναφορές τους διατηρήθηκαν:\n\n{entities}\n\nΕλέγξτε τους σχετικούς αυτοματισμούς, τα σενάρια και τους πίνακες ελέγχου. Αφαιρέστε όσες δεν χρειάζεστε από Ρυθμίσεις > Συσκευές και υπηρεσίες > Οντότητες. Η διαγραφή δεν ενημερώνει τις αναφορές. Τίποτα δεν διαγράφεται αυτόματα."
+    }
+  },
+  "config_panel": {
+    "media": {
+      "recordingsTitle": "Εγγραφές X-Sense",
+      "noCachedRecordings": "Δεν βρέθηκαν ακόμη εγγραφές στην κρυφή μνήμη",
+      "noClips": "Δεν υπάρχουν αποσπάσματα",
+      "noSdCameras": "Δεν βρέθηκαν κάμερες X-Sense με υποστήριξη εγγραφής σε κάρτα SD.",
+      "staleCache": "Χρησιμοποιείται παλιά κρυφή μνήμη εγγραφών: {error}",
+      "refreshFailed": "Δεν ήταν δυνατή η ανανέωση των εγγραφών X-Sense: {error}",
+      "notConfigured": "Δεν έχει διαμορφωθεί λογαριασμός X-Sense.",
+      "noCamerasFoundSentence": "Δεν βρέθηκαν κάμερες."
     }
   }
 }

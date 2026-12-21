@@ -441,6 +441,8 @@ class XSenseAlarmControlPanel(
 
         pending_mode = self._pending_force_arm_mode
         if pending_mode != mode:
+            if mode in ("Home", "Away"):
+                raise xsense_error(f"force_arm_not_pending_{mode.lower()}")
             raise xsense_error("force_arm_not_pending", mode=mode)
 
         await self._async_force_arm_mode(mode)

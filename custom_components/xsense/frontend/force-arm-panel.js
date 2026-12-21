@@ -93,6 +93,9 @@ class XSenseForceArmPanel extends HTMLElement {
   }
 
   render() {
+    const language = this._language || "en";
+    this.setAttribute?.("lang", language);
+    this.setAttribute?.("dir", /^(ar|fa|he)(-|$)/i.test(language) ? "rtl" : "ltr");
     const failed = ["invalid", "failed"].includes(this._status);
     const title = this.text("services.force_arm.name") || "X-Sense";
     let message = this.text("services.force_arm.description");

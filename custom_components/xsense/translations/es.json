@@ -451,7 +451,13 @@
       "local_mqtt_station_not_connected": "La SBS50 aún no ha informado de una conexión con el broker MQTT. Sus detectores siguen usando la nube. Inténtalo de nuevo cuando se conecte.",
       "local_mqtt_invalid_host": "Introduce la dirección IPv4 del bróker, no un nombre de host ni una URL.",
       "invalid_recording_media_path": "Utilice una carpeta en /media.",
-      "local_mqtt_failed": "No se pudo configurar MQTT local."
+      "local_mqtt_failed": "No se pudo configurar MQTT local.",
+      "local_mqtt_settings_cloud_required": "Los ajustes de SBS50 requieren una sesión MQTT conectada a la nube de X-Sense.",
+      "local_mqtt_settings_pending": "Ya hay un cambio de ajustes de SBS50 pendiente.",
+      "local_mqtt_settings_disconnected": "La conexión MQTT con la nube de X-Sense se perdió antes de guardar los ajustes.",
+      "local_mqtt_broker_rejected": "SBS50 rechazó la configuración del bróker.",
+      "local_mqtt_broker_unconfirmed": "SBS50 no confirmó los ajustes del bróker o la conexión.",
+      "local_mqtt_broker_firmware_required": "El MQTT local requiere firmware SBS50 1.7.0 o posterior."
     },
     "abort": {
       "local_mqtt_existing": "No se cambiaron los ajustes de la estación. Usa la opción de conexión del dispositivo para activar solo MQTT local en detectores compatibles.",
@@ -1222,6 +1228,120 @@
     },
     "mqtt_error": {
       "message": "Error al comunicarse con MQTT: {error}"
+    },
+    "settings_cloud_required": {
+      "message": "Los ajustes de {device} requieren una sesión MQTT conectada a la nube de X-Sense."
+    },
+    "settings_pending": {
+      "message": "Ya hay un cambio de ajustes de {device} pendiente."
+    },
+    "settings_disconnected": {
+      "message": "La conexión MQTT con la nube de X-Sense se perdió antes de guardar los ajustes."
+    },
+    "broker_rejected": {
+      "message": "SBS50 rechazó la configuración del bróker."
+    },
+    "broker_unconfirmed": {
+      "message": "SBS50 no confirmó los ajustes del bróker o la conexión."
+    },
+    "night_schedule_mqtt_required": {
+      "message": "Los horarios nocturnos de dispositivos vinculados requieren X-Sense MQTT."
+    },
+    "night_schedule_pending": {
+      "message": "Ya hay un cambio del horario nocturno pendiente."
+    },
+    "night_schedule_unconfirmed": {
+      "message": "El detector no confirmó el horario nocturno."
+    },
+    "setting_unconfirmed": {
+      "message": "{device} no confirmó el cambio de ajustes."
+    },
+    "invalid_sbs0a_setting": {
+      "message": "Ajuste de SBS0A no válido."
+    },
+    "local_control_unavailable": {
+      "message": "El control MQTT local correspondiente no está disponible."
+    },
+    "media_no_camera": {
+      "message": "Las grabaciones de X-Sense no están disponibles sin una cámara compatible."
+    },
+    "media_unknown_camera": {
+      "message": "Cámara X-Sense desconocida."
+    },
+    "media_unknown_recording": {
+      "message": "Grabación de X-Sense desconocida."
+    },
+    "media_unknown_identifier": {
+      "message": "Identificador multimedia de grabaciones de X-Sense desconocido."
+    },
+    "media_invalid_identifier": {
+      "message": "Identificador de grabación de X-Sense no válido."
+    },
+    "media_waiting_sync": {
+      "message": "La grabación de X-Sense está esperando la sincronización en segundo plano."
+    },
+    "media_playback_url_missing": {
+      "message": "La URL de reproducción de la grabación de X-Sense no está disponible."
+    },
+    "media_cached_unavailable": {
+      "message": "La grabación en caché ya no está disponible."
+    },
+    "media_direct_url_missing": {
+      "message": "La grabación de X-Sense no incluía una URL multimedia directa."
+    },
+    "media_not_playable": {
+      "message": "La grabación de X-Sense no era un archivo multimedia reproducible en el navegador."
+    },
+    "media_not_hls": {
+      "message": "La grabación directa de X-Sense no era una lista de reproducción HLS."
+    },
+    "media_cache_failed": {
+      "message": "No se pudo almacenar la grabación de X-Sense en caché como archivo multimedia."
+    },
+    "media_hls_cache_failed": {
+      "message": "No se pudo almacenar la grabación HLS de X-Sense en caché como archivo multimedia."
+    },
+    "media_hls_cache_empty": {
+      "message": "La caché de la grabación HLS de X-Sense no creó ningún archivo multimedia."
+    },
+    "media_hls_segment_failed": {
+      "message": "No se pudo preparar el segmento inicial de la grabación HLS de X-Sense para su reproducción."
+    },
+    "webrtc_unsupported": {
+      "message": "La cámara no admite X-Sense WebRTC."
+    },
+    "webrtc_ticket_unavailable": {
+      "message": "No se pudo obtener un ticket de X-Sense WebRTC."
+    },
+    "webrtc_ticket_invalid": {
+      "message": "No se pudo interpretar el ticket de X-Sense WebRTC."
+    },
+    "webrtc_ticket_expired": {
+      "message": "El ticket de X-Sense WebRTC ha caducado."
+    },
+    "webrtc_start_failed": {
+      "message": "No se pudo iniciar X-Sense WebRTC: {error}"
+    },
+    "force_arm_not_pending_home": {
+      "message": "No hay un armado forzado pendiente de X-Sense para el modo En casa"
+    },
+    "force_arm_not_pending_away": {
+      "message": "No hay un armado forzado pendiente de X-Sense para el modo Fuera"
+    },
+    "mqtt_subscription_rejected": {
+      "message": "Se rechazó la suscripción MQTT."
+    },
+    "fire_drill_firmware_required": {
+      "message": "El simulacro de incendio requiere firmware SBS50 {version} o posterior."
+    },
+    "broker_firmware_required": {
+      "message": "El MQTT local requiere firmware SBS50 {version} o posterior."
+    },
+    "cloud_command_local_only": {
+      "message": "El simulacro de incendio es un comando de la nube y no está disponible en el modo solo MQTT local."
+    },
+    "mute_co_state_unsafe": {
+      "message": "La alarma de {model} no puede silenciarse con el estado de CO notificado."
     }
   },
   "selector": {
@@ -1260,6 +1380,18 @@
     "unprovided_backup_entities": {
       "title": "Revisar entidades importadas de X-Sense",
       "description": "Estas entidades no estaban disponibles al importar. Se conservaron sus ajustes y referencias:\n\n{entities}\n\nRevise las automatizaciones, scripts y paneles relacionados. Si ya no las necesita, elimínelas manualmente en Ajustes > Dispositivos y servicios > Entidades. La eliminación no actualiza las referencias. No se elimina nada automáticamente."
+    }
+  },
+  "config_panel": {
+    "media": {
+      "recordingsTitle": "Grabaciones de X-Sense",
+      "noCachedRecordings": "Aún no se han encontrado grabaciones en caché",
+      "noClips": "No hay clips",
+      "noSdCameras": "No se encontraron cámaras X-Sense que admitan grabación en tarjeta SD.",
+      "staleCache": "Se está usando una caché de grabaciones desactualizada: {error}",
+      "refreshFailed": "No se pudieron actualizar las grabaciones de X-Sense: {error}",
+      "notConfigured": "No hay ninguna cuenta X-Sense configurada.",
+      "noCamerasFoundSentence": "No se encontraron cámaras."
     }
   }
 }

@@ -117,7 +117,13 @@
       "local_mqtt_station_not_connected": "SBS50 vēl nav ziņojusi par savienojumu ar MQTT starpnieku. Tās detektori joprojām izmanto mākoni. Mēģiniet vēlreiz pēc savienošanās.",
       "local_mqtt_invalid_host": "Ievadiet brokera IPv4 adresi, nevis resursdatora nosaukumu vai URL.",
       "invalid_recording_media_path": "Izmantojiet mapi sadaļā /media.",
-      "local_mqtt_failed": "Neizdevās iestatīt lokālo MQTT."
+      "local_mqtt_failed": "Neizdevās iestatīt lokālo MQTT.",
+      "local_mqtt_settings_cloud_required": "SBS50 iestatījumiem ir nepieciešama savienota X-Sense mākoņa MQTT sesija.",
+      "local_mqtt_settings_pending": "SBS50 iestatījumu maiņa jau gaida apstiprinājumu.",
+      "local_mqtt_settings_disconnected": "X-Sense mākoņa MQTT savienojums pārtrūka pirms iestatījumu saglabāšanas.",
+      "local_mqtt_broker_rejected": "SBS50 noraidīja brokera konfigurāciju.",
+      "local_mqtt_broker_unconfirmed": "SBS50 neapstiprināja brokera iestatījumus vai savienojumu.",
+      "local_mqtt_broker_firmware_required": "Lokālajam MQTT nepieciešama SBS50 programmaparatūra 1.7.0 vai jaunāka."
     },
     "abort": {
       "local_mqtt_existing": "Stacijas iestatījumi nav mainīti. Ierīces savienojuma iestatījumos atbalstītajiem detektoriem var izvēlēties tikai lokālo MQTT.",
@@ -888,6 +894,120 @@
     },
     "force_arm_request_failed": {
       "message": "X-Sense piespiedu apsardzes ieslēgšanas pieprasījums neizdevās."
+    },
+    "settings_cloud_required": {
+      "message": "{device} iestatījumiem ir nepieciešama savienota X-Sense mākoņa MQTT sesija."
+    },
+    "settings_pending": {
+      "message": "{device} iestatījumu maiņa jau gaida apstiprinājumu."
+    },
+    "settings_disconnected": {
+      "message": "X-Sense mākoņa MQTT savienojums pārtrūka pirms iestatījumu saglabāšanas."
+    },
+    "broker_rejected": {
+      "message": "SBS50 noraidīja brokera konfigurāciju."
+    },
+    "broker_unconfirmed": {
+      "message": "SBS50 neapstiprināja brokera iestatījumus vai savienojumu."
+    },
+    "night_schedule_mqtt_required": {
+      "message": "Pārī savienoto ierīču nakts grafikiem ir nepieciešams X-Sense MQTT."
+    },
+    "night_schedule_pending": {
+      "message": "Nakts grafika maiņa jau gaida apstiprinājumu."
+    },
+    "night_schedule_unconfirmed": {
+      "message": "Detektors neapstiprināja nakts grafiku."
+    },
+    "setting_unconfirmed": {
+      "message": "{device} neapstiprināja iestatījuma maiņu."
+    },
+    "invalid_sbs0a_setting": {
+      "message": "Nederīgs SBS0A iestatījums."
+    },
+    "local_control_unavailable": {
+      "message": "Atbilstošā lokālā MQTT vadība nav pieejama."
+    },
+    "media_no_camera": {
+      "message": "X-Sense ieraksti nav pieejami bez atbalstītas kameras."
+    },
+    "media_unknown_camera": {
+      "message": "Nezināma X-Sense kamera."
+    },
+    "media_unknown_recording": {
+      "message": "Nezināms X-Sense ieraksts."
+    },
+    "media_unknown_identifier": {
+      "message": "Nezināms X-Sense ierakstu multivides identifikators."
+    },
+    "media_invalid_identifier": {
+      "message": "Nederīgs X-Sense ieraksta identifikators."
+    },
+    "media_waiting_sync": {
+      "message": "X-Sense ieraksts gaida fona sinhronizāciju."
+    },
+    "media_playback_url_missing": {
+      "message": "X-Sense ieraksta atskaņošanas URL nav pieejams."
+    },
+    "media_cached_unavailable": {
+      "message": "Kešatmiņā saglabātais ieraksts vairs nav pieejams."
+    },
+    "media_direct_url_missing": {
+      "message": "X-Sense ierakstā nebija tieša multivides URL."
+    },
+    "media_not_playable": {
+      "message": "X-Sense ieraksts nebija pārlūkā atskaņojama multivide."
+    },
+    "media_not_hls": {
+      "message": "Tiešais X-Sense ieraksts nebija HLS atskaņošanas saraksts."
+    },
+    "media_cache_failed": {
+      "message": "X-Sense ierakstu neizdevās saglabāt kešatmiņā kā multividi."
+    },
+    "media_hls_cache_failed": {
+      "message": "X-Sense HLS ierakstu neizdevās saglabāt kešatmiņā kā multividi."
+    },
+    "media_hls_cache_empty": {
+      "message": "X-Sense HLS ieraksta kešatmiņa neizveidoja multividi."
+    },
+    "media_hls_segment_failed": {
+      "message": "Neizdevās sagatavot X-Sense HLS ieraksta sākuma segmentu atskaņošanai."
+    },
+    "webrtc_unsupported": {
+      "message": "Kamera neatbalsta X-Sense WebRTC."
+    },
+    "webrtc_ticket_unavailable": {
+      "message": "Neizdevās iegūt X-Sense WebRTC biļeti."
+    },
+    "webrtc_ticket_invalid": {
+      "message": "Neizdevās parsēt X-Sense WebRTC biļeti."
+    },
+    "webrtc_ticket_expired": {
+      "message": "X-Sense WebRTC biļetes derīguma termiņš ir beidzies."
+    },
+    "webrtc_start_failed": {
+      "message": "X-Sense WebRTC palaišana neizdevās: {error}"
+    },
+    "force_arm_not_pending_home": {
+      "message": "Režīmam Mājās nav gaidošas X-Sense piespiedu apsardzes ieslēgšanas"
+    },
+    "force_arm_not_pending_away": {
+      "message": "Režīmam Prom nav gaidošas X-Sense piespiedu apsardzes ieslēgšanas"
+    },
+    "mqtt_subscription_rejected": {
+      "message": "MQTT abonements noraidīts."
+    },
+    "fire_drill_firmware_required": {
+      "message": "Ugunsgrēka trauksmes mācībām nepieciešama SBS50 programmaparatūra {version} vai jaunāka."
+    },
+    "broker_firmware_required": {
+      "message": "Lokālajam MQTT nepieciešama SBS50 programmaparatūra {version} vai jaunāka."
+    },
+    "cloud_command_local_only": {
+      "message": "Ugunsgrēka trauksmes mācības ir mākoņa komanda, kas nav pieejama tikai lokālā MQTT režīmā."
+    },
+    "mute_co_state_unsafe": {
+      "message": "Ziņotajā CO stāvoklī {model} trauksmi nevar apklusināt."
     }
   },
   "selector": {
@@ -1260,6 +1380,18 @@
     "unprovided_backup_entities": {
       "title": "Pārskatiet importētās X-Sense entītijas",
       "description": "Importēšanas laikā šīs entītijas nebija pieejamas. To iestatījumi un atsauces ir saglabātas:\n\n{entities}\n\nPārbaudiet saistītās automatizācijas, skriptus un paneļus. Nevajadzīgās entītijas noņemiet pats sadaļā Iestatījumi > Ierīces un pakalpojumi > Entītijas. Dzēšana neatjaunina atsauces. Nekas netiek dzēsts automātiski."
+    }
+  },
+  "config_panel": {
+    "media": {
+      "recordingsTitle": "X-Sense ieraksti",
+      "noCachedRecordings": "Kešatmiņā vēl nav atrasts neviens ieraksts",
+      "noClips": "Nav klipu",
+      "noSdCameras": "Nav atrasta neviena X-Sense kamera ar SD kartes ierakstīšanas atbalstu.",
+      "staleCache": "Tiek izmantota novecojusi ierakstu kešatmiņa: {error}",
+      "refreshFailed": "Neizdevās atsvaidzināt X-Sense ierakstus: {error}",
+      "notConfigured": "nav konfigurēts neviens X-Sense konts.",
+      "noCamerasFoundSentence": "Nav atrasta neviena kamera."
     }
   }
 }

@@ -4308,7 +4308,7 @@ def test_recording_media_source_sync_rejects_uncached_resolve(monkeypatch, tmp_p
     monkeypatch.setattr(source, "_async_cached_playback_url", cached_url)
     monkeypatch.setattr(media_source, "_path_ready", lambda path: False)
 
-    with pytest.raises(Unresolvable, match="waiting for background sync"):
+    with pytest.raises(Unresolvable) as error:
         asyncio.run(
             source.async_resolve_media(
                 SimpleNamespace(
@@ -4322,6 +4322,10 @@ def test_recording_media_source_sync_rejects_uncached_resolve(monkeypatch, tmp_p
                 )
             )
         )
+
+
+    assert error.value.translation_domain == "xsense"
+    assert error.value.translation_key == "media_waiting_sync"
 
 
 def test_recording_media_source_cache_path_uses_safe_filename():

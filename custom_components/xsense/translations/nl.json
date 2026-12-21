@@ -117,7 +117,13 @@
       "local_mqtt_station_not_connected": "De SBS50 heeft nog geen verbinding met de MQTT-broker gemeld. De gekoppelde melders blijven de cloud gebruiken. Probeer het opnieuw zodra de verbinding tot stand is gebracht.",
       "local_mqtt_invalid_host": "Vul het IPv4-adres van de broker in, geen hostnaam of URL.",
       "invalid_recording_media_path": "Gebruik een map onder /media.",
-      "local_mqtt_failed": "Lokale MQTT kon niet worden ingesteld."
+      "local_mqtt_failed": "Lokale MQTT kon niet worden ingesteld.",
+      "local_mqtt_settings_cloud_required": "De instellingen van SBS50 vereisen een verbonden X-Sense-cloud-MQTT-sessie.",
+      "local_mqtt_settings_pending": "Er wacht al een instellingenwijziging voor SBS50 op bevestiging.",
+      "local_mqtt_settings_disconnected": "De X-Sense-cloud-MQTT-verbinding werd verbroken voordat de instellingen waren opgeslagen.",
+      "local_mqtt_broker_rejected": "SBS50 heeft de brokerconfiguratie geweigerd.",
+      "local_mqtt_broker_unconfirmed": "SBS50 heeft de brokerinstellingen of verbinding niet bevestigd.",
+      "local_mqtt_broker_firmware_required": "Lokale MQTT vereist SBS50-firmware 1.7.0 of nieuwer."
     },
     "abort": {
       "local_mqtt_existing": "De stationsinstellingen zijn niet gewijzigd. Kies bij apparaatverbinding voor alleen lokale MQTT op ondersteunde melders.",
@@ -888,6 +894,120 @@
     },
     "force_arm_request_failed": {
       "message": "Het X-Sense-verzoek voor geforceerd inschakelen is mislukt."
+    },
+    "settings_cloud_required": {
+      "message": "De instellingen van {device} vereisen een verbonden X-Sense-cloud-MQTT-sessie."
+    },
+    "settings_pending": {
+      "message": "Er wacht al een instellingenwijziging voor {device} op bevestiging."
+    },
+    "settings_disconnected": {
+      "message": "De X-Sense-cloud-MQTT-verbinding werd verbroken voordat de instellingen waren opgeslagen."
+    },
+    "broker_rejected": {
+      "message": "SBS50 heeft de brokerconfiguratie geweigerd."
+    },
+    "broker_unconfirmed": {
+      "message": "SBS50 heeft de brokerinstellingen of verbinding niet bevestigd."
+    },
+    "night_schedule_mqtt_required": {
+      "message": "Nachtschema’s voor gekoppelde apparaten vereisen X-Sense MQTT."
+    },
+    "night_schedule_pending": {
+      "message": "Er wacht al een wijziging van het nachtschema op bevestiging."
+    },
+    "night_schedule_unconfirmed": {
+      "message": "De melder heeft het nachtschema niet bevestigd."
+    },
+    "setting_unconfirmed": {
+      "message": "{device} heeft de instellingenwijziging niet bevestigd."
+    },
+    "invalid_sbs0a_setting": {
+      "message": "Ongeldige SBS0A-instelling."
+    },
+    "local_control_unavailable": {
+      "message": "De bijbehorende lokale MQTT-bediening is niet beschikbaar."
+    },
+    "media_no_camera": {
+      "message": "X-Sense-opnamen zijn niet beschikbaar zonder ondersteunde camera."
+    },
+    "media_unknown_camera": {
+      "message": "Onbekende X-Sense-camera."
+    },
+    "media_unknown_recording": {
+      "message": "Onbekende X-Sense-opname."
+    },
+    "media_unknown_identifier": {
+      "message": "Onbekende media-identificatie voor X-Sense-opnamen."
+    },
+    "media_invalid_identifier": {
+      "message": "Ongeldige identificatie van X-Sense-opname."
+    },
+    "media_waiting_sync": {
+      "message": "De X-Sense-opname wacht op synchronisatie op de achtergrond."
+    },
+    "media_playback_url_missing": {
+      "message": "De afspeel-URL van de X-Sense-opname is niet beschikbaar."
+    },
+    "media_cached_unavailable": {
+      "message": "De opname in de cache is niet meer beschikbaar."
+    },
+    "media_direct_url_missing": {
+      "message": "De X-Sense-opname bevatte geen directe media-URL."
+    },
+    "media_not_playable": {
+      "message": "De X-Sense-opname was geen media die in de browser kan worden afgespeeld."
+    },
+    "media_not_hls": {
+      "message": "De directe X-Sense-opname was geen HLS-afspeellijst."
+    },
+    "media_cache_failed": {
+      "message": "De X-Sense-opname kon niet als media in de cache worden opgeslagen."
+    },
+    "media_hls_cache_failed": {
+      "message": "De X-Sense-HLS-opname kon niet als media in de cache worden opgeslagen."
+    },
+    "media_hls_cache_empty": {
+      "message": "Het cachen van de X-Sense-HLS-opname heeft geen media opgeleverd."
+    },
+    "media_hls_segment_failed": {
+      "message": "Het eerste segment van de X-Sense-HLS-opname kon niet worden voorbereid voor afspelen."
+    },
+    "webrtc_unsupported": {
+      "message": "De camera ondersteunt X-Sense WebRTC niet."
+    },
+    "webrtc_ticket_unavailable": {
+      "message": "Het X-Sense-WebRTC-ticket kon niet worden opgehaald."
+    },
+    "webrtc_ticket_invalid": {
+      "message": "Het X-Sense-WebRTC-ticket kon niet worden verwerkt."
+    },
+    "webrtc_ticket_expired": {
+      "message": "Het X-Sense-WebRTC-ticket is verlopen."
+    },
+    "webrtc_start_failed": {
+      "message": "X-Sense WebRTC kon niet worden gestart: {error}"
+    },
+    "force_arm_not_pending_home": {
+      "message": "Er staat geen geforceerde X-Sense-inschakeling open voor modus Thuis"
+    },
+    "force_arm_not_pending_away": {
+      "message": "Er staat geen geforceerde X-Sense-inschakeling open voor modus Afwezig"
+    },
+    "mqtt_subscription_rejected": {
+      "message": "Het MQTT-abonnement is geweigerd."
+    },
+    "fire_drill_firmware_required": {
+      "message": "De brandoefening vereist SBS50-firmware {version} of nieuwer."
+    },
+    "broker_firmware_required": {
+      "message": "Lokale MQTT vereist SBS50-firmware {version} of nieuwer."
+    },
+    "cloud_command_local_only": {
+      "message": "De brandoefening is een cloudopdracht en is niet beschikbaar in de modus Alleen lokale MQTT."
+    },
+    "mute_co_state_unsafe": {
+      "message": "Het alarm van {model} kan bij de gemelde CO-status niet worden gedempt."
     }
   },
   "selector": {
@@ -1260,6 +1380,18 @@
     "unprovided_backup_entities": {
       "title": "Geïmporteerde X-Sense-entiteiten controleren",
       "description": "Deze entiteiten waren bij het importeren niet beschikbaar. Hun instellingen en verwijzingen zijn behouden:\n\n{entities}\n\nControleer bijbehorende automatiseringen, scripts en dashboards. Verwijder onnodige entiteiten zelf via Instellingen > Apparaten en diensten > Entiteiten. Verwijderen werkt verwijzingen niet bij. Er wordt niets automatisch verwijderd."
+    }
+  },
+  "config_panel": {
+    "media": {
+      "recordingsTitle": "X-Sense-opnamen",
+      "noCachedRecordings": "Nog geen opnamen in de cache gevonden",
+      "noClips": "Geen clips",
+      "noSdCameras": "Geen X-Sense-camera’s met ondersteuning voor opnemen op een SD-kaart gevonden.",
+      "staleCache": "Verouderde opnamecache wordt gebruikt: {error}",
+      "refreshFailed": "X-Sense-opnamen konden niet worden vernieuwd: {error}",
+      "notConfigured": "Er is geen X-Sense-account geconfigureerd.",
+      "noCamerasFoundSentence": "Geen camera's gevonden."
     }
   }
 }

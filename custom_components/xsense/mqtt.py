@@ -647,7 +647,7 @@ class XSenseMQTT:
                         generation != self._connection_generation
                         and not await self._async_wait_for_replacement_suback(subscription)
                     ):
-                        raise xsense_error("mqtt_error", error="MQTT subscription rejected")
+                        raise xsense_error("mqtt_subscription_rejected")
             except BaseException:
                 if self._is_tracked_subscription(subscription):
                     self._async_remove(subscription)
@@ -914,7 +914,7 @@ class XSenseMQTT:
             return
         if any(getattr(reason, "value", reason) >= 128 for reason in reason_codes):
             future.set_exception(
-                xsense_error("mqtt_error", error="MQTT subscription rejected")
+                xsense_error("mqtt_subscription_rejected")
             )
         else:
             future.set_result(None)

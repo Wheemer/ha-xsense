@@ -117,7 +117,13 @@
       "local_mqtt_station_not_connected": "SBS50 から MQTT ブローカーへの接続報告がまだありません。配下の検知器は引き続きクラウドを使用します。接続後にもう一度お試しください。",
       "local_mqtt_invalid_host": "ホスト名や URL ではなく、ブローカーの IPv4 アドレスを入力してください。",
       "invalid_recording_media_path": "/media の下のフォルダーを使用します。",
-      "local_mqtt_failed": "ローカルMQTTを設定できませんでした。"
+      "local_mqtt_failed": "ローカルMQTTを設定できませんでした。",
+      "local_mqtt_settings_cloud_required": "SBS50 の設定には、接続済みの X-Sense クラウド MQTT セッションが必要です。",
+      "local_mqtt_settings_pending": "SBS50 の設定変更はすでに確認待ちです。",
+      "local_mqtt_settings_disconnected": "設定を保存する前に X-Sense クラウド MQTT の接続が切断されました。",
+      "local_mqtt_broker_rejected": "SBS50 がブローカー設定を拒否しました。",
+      "local_mqtt_broker_unconfirmed": "SBS50 がブローカー設定または接続を確認しませんでした。",
+      "local_mqtt_broker_firmware_required": "ローカル MQTT には SBS50 ファームウェア 1.7.0 以降が必要です。"
     },
     "abort": {
       "local_mqtt_existing": "ステーションの設定は変更されていません。対応する検知器をローカル MQTT 専用にするには、機器の接続設定を選択してください。",
@@ -888,6 +894,120 @@
     },
     "force_arm_request_failed": {
       "message": "X-Senseの強制警戒設定要求に失敗しました。"
+    },
+    "settings_cloud_required": {
+      "message": "{device} の設定には、接続済みの X-Sense クラウド MQTT セッションが必要です。"
+    },
+    "settings_pending": {
+      "message": "{device} の設定変更はすでに確認待ちです。"
+    },
+    "settings_disconnected": {
+      "message": "設定を保存する前に X-Sense クラウド MQTT の接続が切断されました。"
+    },
+    "broker_rejected": {
+      "message": "SBS50 がブローカー設定を拒否しました。"
+    },
+    "broker_unconfirmed": {
+      "message": "SBS50 がブローカー設定または接続を確認しませんでした。"
+    },
+    "night_schedule_mqtt_required": {
+      "message": "ペアリングされたデバイスの夜間スケジュールには X-Sense MQTT が必要です。"
+    },
+    "night_schedule_pending": {
+      "message": "夜間スケジュールの変更はすでに確認待ちです。"
+    },
+    "night_schedule_unconfirmed": {
+      "message": "検知器が夜間スケジュールを確認しませんでした。"
+    },
+    "setting_unconfirmed": {
+      "message": "{device} が設定変更を確認しませんでした。"
+    },
+    "invalid_sbs0a_setting": {
+      "message": "SBS0A の設定が無効です。"
+    },
+    "local_control_unavailable": {
+      "message": "対応するローカル MQTT コントロールを利用できません。"
+    },
+    "media_no_camera": {
+      "message": "対応するカメラがないため、X-Sense 録画を利用できません。"
+    },
+    "media_unknown_camera": {
+      "message": "不明な X-Sense カメラです。"
+    },
+    "media_unknown_recording": {
+      "message": "不明な X-Sense 録画です。"
+    },
+    "media_unknown_identifier": {
+      "message": "不明な X-Sense 録画メディア識別子です。"
+    },
+    "media_invalid_identifier": {
+      "message": "X-Sense 録画識別子が無効です。"
+    },
+    "media_waiting_sync": {
+      "message": "X-Sense 録画はバックグラウンド同期を待機しています。"
+    },
+    "media_playback_url_missing": {
+      "message": "X-Sense 録画の再生 URL を利用できません。"
+    },
+    "media_cached_unavailable": {
+      "message": "キャッシュされた録画は利用できなくなりました。"
+    },
+    "media_direct_url_missing": {
+      "message": "X-Sense 録画に直接メディア URL が含まれていませんでした。"
+    },
+    "media_not_playable": {
+      "message": "X-Sense 録画はブラウザーで再生できるメディアではありませんでした。"
+    },
+    "media_not_hls": {
+      "message": "X-Sense の直接録画は HLS プレイリストではありませんでした。"
+    },
+    "media_cache_failed": {
+      "message": "X-Sense 録画をメディアとしてキャッシュできませんでした。"
+    },
+    "media_hls_cache_failed": {
+      "message": "X-Sense HLS 録画をメディアとしてキャッシュできませんでした。"
+    },
+    "media_hls_cache_empty": {
+      "message": "X-Sense HLS 録画のキャッシュでメディアが作成されませんでした。"
+    },
+    "media_hls_segment_failed": {
+      "message": "X-Sense HLS 録画の先頭セグメントを再生用に準備できませんでした。"
+    },
+    "webrtc_unsupported": {
+      "message": "カメラは X-Sense WebRTC に対応していません。"
+    },
+    "webrtc_ticket_unavailable": {
+      "message": "X-Sense WebRTC チケットを取得できませんでした。"
+    },
+    "webrtc_ticket_invalid": {
+      "message": "X-Sense WebRTC チケットを解析できませんでした。"
+    },
+    "webrtc_ticket_expired": {
+      "message": "X-Sense WebRTC チケットの有効期限が切れました。"
+    },
+    "webrtc_start_failed": {
+      "message": "X-Sense WebRTC の起動に失敗しました: {error}"
+    },
+    "force_arm_not_pending_home": {
+      "message": "在宅モードでX-Senseの強制警戒設定は保留されていません"
+    },
+    "force_arm_not_pending_away": {
+      "message": "外出モードでX-Senseの強制警戒設定は保留されていません"
+    },
+    "mqtt_subscription_rejected": {
+      "message": "MQTT サブスクリプションが拒否されました。"
+    },
+    "fire_drill_firmware_required": {
+      "message": "火災警報訓練には SBS50 ファームウェア {version} 以降が必要です。"
+    },
+    "broker_firmware_required": {
+      "message": "ローカル MQTT には SBS50 ファームウェア {version} 以降が必要です。"
+    },
+    "cloud_command_local_only": {
+      "message": "火災警報訓練はクラウドコマンドのため、ローカル MQTT のみのモードでは利用できません。"
+    },
+    "mute_co_state_unsafe": {
+      "message": "報告された CO の状態では、{model} の警報を消音できません。"
     }
   },
   "selector": {
@@ -1260,6 +1380,18 @@
     "unprovided_backup_entities": {
       "title": "インポートしたX-Senseエンティティの確認",
       "description": "これらのエンティティはインポート時に利用できませんでした。設定と参照は保持されています。\n\n{entities}\n\n関連するオートメーション、スクリプト、ダッシュボードを確認してください。不要なものは「設定 > デバイスとサービス > エンティティ」から手動で削除してください。削除しても参照は更新されません。自動的に削除されるものはありません。"
+    }
+  },
+  "config_panel": {
+    "media": {
+      "recordingsTitle": "X-Sense 録画",
+      "noCachedRecordings": "キャッシュ済みの録画はまだ見つかりません",
+      "noClips": "クリップなし",
+      "noSdCameras": "SD カード録画に対応した X-Sense カメラが見つかりません。",
+      "staleCache": "古い録画キャッシュを使用しています: {error}",
+      "refreshFailed": "X-Sense 録画を更新できませんでした: {error}",
+      "notConfigured": "X-Sense アカウントが設定されていません。",
+      "noCamerasFoundSentence": "カメラが見つかりませんでした。"
     }
   }
 }

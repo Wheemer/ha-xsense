@@ -8,8 +8,8 @@ camera-gated in ``__init__.py`` without breaking platform discovery on reload.
 from __future__ import annotations
 
 from homeassistant.core import HomeAssistant
-from homeassistant.exceptions import HomeAssistantError
 
+from .errors import xsense_error
 from .recordings_gate import has_any_camera_entities
 from .recordings_media import XSenseRecordingsMediaSource
 
@@ -17,7 +17,5 @@ from .recordings_media import XSenseRecordingsMediaSource
 async def async_get_media_source(hass: HomeAssistant) -> XSenseRecordingsMediaSource:
     """Return the X-Sense recordings media source when cameras are available."""
     if not has_any_camera_entities(hass):
-        raise HomeAssistantError(
-            "X-Sense recordings are unavailable without a supported camera"
-        )
+        raise xsense_error("media_no_camera")
     return XSenseRecordingsMediaSource(hass)

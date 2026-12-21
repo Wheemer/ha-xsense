@@ -117,7 +117,13 @@
       "local_mqtt_station_not_connected": "SBS50가 아직 MQTT 브로커 연결을 보고하지 않았습니다. 연결된 감지기는 계속 클라우드를 사용합니다. 연결된 후 다시 시도하세요.",
       "local_mqtt_invalid_host": "호스트 이름이나 URL이 아닌 브로커의 IPv4 주소를 입력하세요.",
       "invalid_recording_media_path": "/media 아래의 폴더를 사용하세요.",
-      "local_mqtt_failed": "로컬 MQTT를 설정할 수 없습니다."
+      "local_mqtt_failed": "로컬 MQTT를 설정할 수 없습니다.",
+      "local_mqtt_settings_cloud_required": "SBS50 설정에는 연결된 X-Sense 클라우드 MQTT 세션이 필요합니다.",
+      "local_mqtt_settings_pending": "SBS50 설정 변경이 이미 확인을 기다리고 있습니다.",
+      "local_mqtt_settings_disconnected": "설정을 저장하기 전에 X-Sense 클라우드 MQTT 연결이 끊어졌습니다.",
+      "local_mqtt_broker_rejected": "SBS50이 브로커 설정을 거부했습니다.",
+      "local_mqtt_broker_unconfirmed": "SBS50이 브로커 설정 또는 연결을 확인하지 않았습니다.",
+      "local_mqtt_broker_firmware_required": "로컬 MQTT에는 SBS50 펌웨어 1.7.0 이상이 필요합니다."
     },
     "abort": {
       "local_mqtt_existing": "스테이션 설정은 변경되지 않았습니다. 지원되는 감지기의 기기 연결 설정에서 로컬 MQTT 전용을 선택할 수 있습니다.",
@@ -888,6 +894,120 @@
     },
     "force_arm_request_failed": {
       "message": "X-Sense 강제 경계 설정 요청이 실패했습니다."
+    },
+    "settings_cloud_required": {
+      "message": "{device} 설정에는 연결된 X-Sense 클라우드 MQTT 세션이 필요합니다."
+    },
+    "settings_pending": {
+      "message": "{device} 설정 변경이 이미 확인을 기다리고 있습니다."
+    },
+    "settings_disconnected": {
+      "message": "설정을 저장하기 전에 X-Sense 클라우드 MQTT 연결이 끊어졌습니다."
+    },
+    "broker_rejected": {
+      "message": "SBS50이 브로커 설정을 거부했습니다."
+    },
+    "broker_unconfirmed": {
+      "message": "SBS50이 브로커 설정 또는 연결을 확인하지 않았습니다."
+    },
+    "night_schedule_mqtt_required": {
+      "message": "페어링된 기기의 야간 일정에는 X-Sense MQTT가 필요합니다."
+    },
+    "night_schedule_pending": {
+      "message": "야간 일정 변경이 이미 확인을 기다리고 있습니다."
+    },
+    "night_schedule_unconfirmed": {
+      "message": "감지기가 야간 일정을 확인하지 않았습니다."
+    },
+    "setting_unconfirmed": {
+      "message": "{device}이(가) 설정 변경을 확인하지 않았습니다."
+    },
+    "invalid_sbs0a_setting": {
+      "message": "SBS0A 설정이 잘못되었습니다."
+    },
+    "local_control_unavailable": {
+      "message": "해당 로컬 MQTT 제어를 사용할 수 없습니다."
+    },
+    "media_no_camera": {
+      "message": "지원되는 카메라가 없으면 X-Sense 녹화를 사용할 수 없습니다."
+    },
+    "media_unknown_camera": {
+      "message": "알 수 없는 X-Sense 카메라입니다."
+    },
+    "media_unknown_recording": {
+      "message": "알 수 없는 X-Sense 녹화입니다."
+    },
+    "media_unknown_identifier": {
+      "message": "알 수 없는 X-Sense 녹화 미디어 식별자입니다."
+    },
+    "media_invalid_identifier": {
+      "message": "X-Sense 녹화 식별자가 잘못되었습니다."
+    },
+    "media_waiting_sync": {
+      "message": "X-Sense 녹화가 백그라운드 동기화를 기다리고 있습니다."
+    },
+    "media_playback_url_missing": {
+      "message": "X-Sense 녹화 재생 URL을 사용할 수 없습니다."
+    },
+    "media_cached_unavailable": {
+      "message": "캐시된 녹화를 더 이상 사용할 수 없습니다."
+    },
+    "media_direct_url_missing": {
+      "message": "X-Sense 녹화에 직접 미디어 URL이 포함되지 않았습니다."
+    },
+    "media_not_playable": {
+      "message": "X-Sense 녹화가 브라우저에서 재생할 수 있는 미디어가 아니었습니다."
+    },
+    "media_not_hls": {
+      "message": "X-Sense 직접 녹화가 HLS 재생 목록이 아니었습니다."
+    },
+    "media_cache_failed": {
+      "message": "X-Sense 녹화를 미디어로 캐시할 수 없습니다."
+    },
+    "media_hls_cache_failed": {
+      "message": "X-Sense HLS 녹화를 미디어로 캐시할 수 없습니다."
+    },
+    "media_hls_cache_empty": {
+      "message": "X-Sense HLS 녹화 캐시가 미디어를 만들지 못했습니다."
+    },
+    "media_hls_segment_failed": {
+      "message": "X-Sense HLS 녹화의 시작 세그먼트를 재생용으로 준비할 수 없습니다."
+    },
+    "webrtc_unsupported": {
+      "message": "카메라가 X-Sense WebRTC를 지원하지 않습니다."
+    },
+    "webrtc_ticket_unavailable": {
+      "message": "X-Sense WebRTC 티켓을 가져올 수 없습니다."
+    },
+    "webrtc_ticket_invalid": {
+      "message": "X-Sense WebRTC 티켓을 해석할 수 없습니다."
+    },
+    "webrtc_ticket_expired": {
+      "message": "X-Sense WebRTC 티켓이 만료되었습니다."
+    },
+    "webrtc_start_failed": {
+      "message": "X-Sense WebRTC 시작에 실패했습니다: {error}"
+    },
+    "force_arm_not_pending_home": {
+      "message": "재택 모드에 대기 중인 X-Sense 강제 경계 설정이 없습니다"
+    },
+    "force_arm_not_pending_away": {
+      "message": "외출 모드에 대기 중인 X-Sense 강제 경계 설정이 없습니다"
+    },
+    "mqtt_subscription_rejected": {
+      "message": "MQTT 구독이 거부되었습니다."
+    },
+    "fire_drill_firmware_required": {
+      "message": "화재 경보 훈련에는 SBS50 펌웨어 {version} 이상이 필요합니다."
+    },
+    "broker_firmware_required": {
+      "message": "로컬 MQTT에는 SBS50 펌웨어 {version} 이상이 필요합니다."
+    },
+    "cloud_command_local_only": {
+      "message": "화재 경보 훈련은 클라우드 명령이므로 로컬 MQTT 전용 모드에서는 사용할 수 없습니다."
+    },
+    "mute_co_state_unsafe": {
+      "message": "보고된 CO 상태에서는 {model} 경보를 음소거할 수 없습니다."
     }
   },
   "selector": {
@@ -1260,6 +1380,18 @@
     "unprovided_backup_entities": {
       "title": "가져온 X-Sense 엔티티 검토",
       "description": "가져오기 당시 이 엔티티를 사용할 수 없었습니다. 설정과 참조는 보존되었습니다.\n\n{entities}\n\n관련 자동화, 스크립트 및 대시보드를 검토하세요. 불필요한 엔티티는 설정 > 기기 및 서비스 > 엔티티에서 직접 삭제하세요. 삭제해도 참조는 갱신되지 않습니다. 아무것도 자동으로 삭제되지 않습니다."
+    }
+  },
+  "config_panel": {
+    "media": {
+      "recordingsTitle": "X-Sense 녹화",
+      "noCachedRecordings": "아직 캐시된 녹화를 찾지 못했습니다",
+      "noClips": "클립 없음",
+      "noSdCameras": "SD 카드 녹화를 지원하는 X-Sense 카메라를 찾을 수 없습니다.",
+      "staleCache": "오래된 녹화 캐시를 사용 중입니다: {error}",
+      "refreshFailed": "X-Sense 녹화를 새로 고칠 수 없습니다: {error}",
+      "notConfigured": "X-Sense 계정이 구성되어 있지 않습니다.",
+      "noCamerasFoundSentence": "카메라를 찾을 수 없습니다."
     }
   }
 }

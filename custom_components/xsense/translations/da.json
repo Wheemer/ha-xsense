@@ -117,7 +117,13 @@
       "local_mqtt_station_not_connected": "SBS50 har endnu ikke meldt forbindelse til MQTT-brokeren. Dens detektorer bruger fortsat skyen. Prøv igen, når forbindelsen er oprettet.",
       "local_mqtt_invalid_host": "Indtast brokerens IPv4-adresse, ikke et værtsnavn eller en URL.",
       "invalid_recording_media_path": "Brug en mappe under /media.",
-      "local_mqtt_failed": "Kunne ikke konfigurere lokal MQTT."
+      "local_mqtt_failed": "Kunne ikke konfigurere lokal MQTT.",
+      "local_mqtt_settings_cloud_required": "Indstillinger for SBS50 kræver en tilsluttet X-Sense-cloud-MQTT-session.",
+      "local_mqtt_settings_pending": "En indstillingsændring for SBS50 afventer allerede bekræftelse.",
+      "local_mqtt_settings_disconnected": "X-Sense-cloud-MQTT blev afbrudt, før indstillingerne blev gemt.",
+      "local_mqtt_broker_rejected": "SBS50 afviste mæglerkonfigurationen.",
+      "local_mqtt_broker_unconfirmed": "SBS50 bekræftede ikke mæglerindstillingerne eller forbindelsen.",
+      "local_mqtt_broker_firmware_required": "Lokal MQTT kræver SBS50-firmware 1.7.0 eller nyere."
     },
     "abort": {
       "local_mqtt_existing": "Stationens indstillinger er uændrede. Vælg enhedsforbindelse for at bruge kun lokal MQTT på understøttede detektorer.",
@@ -888,6 +894,120 @@
     },
     "force_arm_request_failed": {
       "message": "X-Sense-anmodningen om tvungen tilkobling mislykkedes."
+    },
+    "settings_cloud_required": {
+      "message": "Indstillinger for {device} kræver en tilsluttet X-Sense-cloud-MQTT-session."
+    },
+    "settings_pending": {
+      "message": "En indstillingsændring for {device} afventer allerede bekræftelse."
+    },
+    "settings_disconnected": {
+      "message": "X-Sense-cloud-MQTT blev afbrudt, før indstillingerne blev gemt."
+    },
+    "broker_rejected": {
+      "message": "SBS50 afviste mæglerkonfigurationen."
+    },
+    "broker_unconfirmed": {
+      "message": "SBS50 bekræftede ikke mæglerindstillingerne eller forbindelsen."
+    },
+    "night_schedule_mqtt_required": {
+      "message": "Natplaner for parrede enheder kræver X-Sense MQTT."
+    },
+    "night_schedule_pending": {
+      "message": "En ændring af natplanen afventer allerede bekræftelse."
+    },
+    "night_schedule_unconfirmed": {
+      "message": "Detektoren bekræftede ikke natplanen."
+    },
+    "setting_unconfirmed": {
+      "message": "{device} bekræftede ikke indstillingsændringen."
+    },
+    "invalid_sbs0a_setting": {
+      "message": "Ugyldig SBS0A-indstilling."
+    },
+    "local_control_unavailable": {
+      "message": "Den tilsvarende lokale MQTT-styring er ikke tilgængelig."
+    },
+    "media_no_camera": {
+      "message": "X-Sense-optagelser er ikke tilgængelige uden et understøttet kamera."
+    },
+    "media_unknown_camera": {
+      "message": "Ukendt X-Sense-kamera."
+    },
+    "media_unknown_recording": {
+      "message": "Ukendt X-Sense-optagelse."
+    },
+    "media_unknown_identifier": {
+      "message": "Ukendt medie-id for X-Sense-optagelser."
+    },
+    "media_invalid_identifier": {
+      "message": "Ugyldigt X-Sense-optagelses-id."
+    },
+    "media_waiting_sync": {
+      "message": "X-Sense-optagelsen venter på baggrundssynkronisering."
+    },
+    "media_playback_url_missing": {
+      "message": "Afspilnings-URL til X-Sense-optagelsen er ikke tilgængelig."
+    },
+    "media_cached_unavailable": {
+      "message": "Den cachede optagelse er ikke længere tilgængelig."
+    },
+    "media_direct_url_missing": {
+      "message": "X-Sense-optagelsen indeholdt ikke en direkte medie-URL."
+    },
+    "media_not_playable": {
+      "message": "X-Sense-optagelsen kunne ikke afspilles som medie i browseren."
+    },
+    "media_not_hls": {
+      "message": "Den direkte X-Sense-optagelse var ikke en HLS-afspilningsliste."
+    },
+    "media_cache_failed": {
+      "message": "X-Sense-optagelsen kunne ikke caches som medie."
+    },
+    "media_hls_cache_failed": {
+      "message": "X-Sense-HLS-optagelsen kunne ikke caches som medie."
+    },
+    "media_hls_cache_empty": {
+      "message": "X-Sense-HLS-optagelsescachen oprettede intet medie."
+    },
+    "media_hls_segment_failed": {
+      "message": "Det første segment af X-Sense-HLS-optagelsen kunne ikke forberedes til afspilning."
+    },
+    "webrtc_unsupported": {
+      "message": "Kameraet understøtter ikke X-Sense WebRTC."
+    },
+    "webrtc_ticket_unavailable": {
+      "message": "Kunne ikke hente en X-Sense-WebRTC-billet."
+    },
+    "webrtc_ticket_invalid": {
+      "message": "Kunne ikke fortolke X-Sense-WebRTC-billetten."
+    },
+    "webrtc_ticket_expired": {
+      "message": "X-Sense-WebRTC-billetten er udløbet."
+    },
+    "webrtc_start_failed": {
+      "message": "X-Sense WebRTC kunne ikke starte: {error}"
+    },
+    "force_arm_not_pending_home": {
+      "message": "X-Sense afventer ikke tvungen tilkobling i tilstanden Hjemme"
+    },
+    "force_arm_not_pending_away": {
+      "message": "X-Sense afventer ikke tvungen tilkobling i tilstanden Ude"
+    },
+    "mqtt_subscription_rejected": {
+      "message": "MQTT-abonnementet blev afvist."
+    },
+    "fire_drill_firmware_required": {
+      "message": "Brandøvelsen kræver SBS50-firmware {version} eller nyere."
+    },
+    "broker_firmware_required": {
+      "message": "Lokal MQTT kræver SBS50-firmware {version} eller nyere."
+    },
+    "cloud_command_local_only": {
+      "message": "Brandøvelsen er en cloudkommando, som ikke er tilgængelig i tilstanden kun lokal MQTT."
+    },
+    "mute_co_state_unsafe": {
+      "message": "Alarmen på {model} kan ikke gøres lydløs med den rapporterede CO-tilstand."
     }
   },
   "selector": {
@@ -1260,6 +1380,18 @@
     "unprovided_backup_entities": {
       "title": "Gennemgå importerede X-Sense-entiteter",
       "description": "Disse entiteter var ikke tilgængelige ved importen. Deres indstillinger og referencer blev bevaret:\n\n{entities}\n\nGennemgå tilknyttede automatiseringer, scripts og dashboards. Fjern selv unødvendige entiteter under Indstillinger > Enheder og tjenester > Entiteter. Sletning opdaterer ikke referencer. Intet slettes automatisk."
+    }
+  },
+  "config_panel": {
+    "media": {
+      "recordingsTitle": "X-Sense-optagelser",
+      "noCachedRecordings": "Ingen cachede optagelser fundet endnu",
+      "noClips": "Ingen klip",
+      "noSdCameras": "Ingen X-Sense-kameraer med understøttelse af SD-kortoptagelse fundet.",
+      "staleCache": "Bruger forældet optagelsescache: {error}",
+      "refreshFailed": "Kunne ikke opdatere X-Sense-optagelser: {error}",
+      "notConfigured": "Ingen X-Sense-konto er konfigureret.",
+      "noCamerasFoundSentence": "Ingen kameraer fundet."
     }
   }
 }
