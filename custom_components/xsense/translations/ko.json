@@ -74,11 +74,11 @@
       },
       "local_mqtt": {
         "title": "로컬 MQTT (SBS50)",
-        "description": "로컬 MQTT: SBS50 → Home Assistant MQTT.",
+        "description": "로컬 MQTT 전용 모드는 이 SBS50의 지원되는 감지기에 적용됩니다. 해당 감지기의 클라우드 전용 제어 및 측정값은 사용할 수 없습니다. 다른 스테이션과 카메라는 클라우드 연결을 유지합니다.",
         "data": {
           "station": "베이스 스테이션",
           "change_broker": "저장된 브로커 설정 변경"
-        , "local_only": "로컬 MQTT만 사용"}
+        , "local_only": "이 SBS50에 로컬 MQTT만 사용"}
       },
       "local_mqtt_path": {
         "title": "로컬 MQTT (SBS50)",
@@ -100,7 +100,7 @@
       },
       "local_mqtt_done": {
         "title": "로컬 MQTT",
-        "description": "설정을 전송했습니다. X-Sense 앱에서 연결을 확인하세요."
+        "description": "SBS50가 설정 저장을 확인했습니다. X-Sense 앱에서 MQTT 브로커 연결을 확인하세요."
       },
       "local_mqtt_device": {
         "title": "감지기 선택",
@@ -108,13 +108,13 @@
       },
       "local_mqtt_transport": {
         "title": "기기 연결 방식",
-        "description": "이 감지기는 클라우드에서 제어할 수 없습니다. 다른 기기에는 영향이 없습니다.",
+        "description": "로컬 MQTT 전용 모드는 이 SBS50의 지원되는 감지기에 적용됩니다. 해당 감지기의 클라우드 전용 제어 및 측정값은 사용할 수 없습니다. 다른 스테이션과 카메라는 클라우드 연결을 유지합니다.",
         "data": {"local_only": "로컬 MQTT만 사용"}
       }
     },
     "error": {
       "local_mqtt_unavailable": "먼저 Home Assistant의 MQTT 통합을 브로커에 연결하세요.",
-      "local_mqtt_station_not_connected": "설정을 전송했습니다. X-Sense 앱에서 연결을 확인하세요.",
+      "local_mqtt_station_not_connected": "SBS50가 아직 MQTT 브로커 연결을 보고하지 않았습니다. 연결된 감지기는 계속 클라우드를 사용합니다. 연결된 후 다시 시도하세요.",
       "local_mqtt_invalid_host": "호스트 이름이나 URL이 아닌 브로커의 IPv4 주소를 입력하세요.",
       "invalid_recording_media_path": "/media 아래의 폴더를 사용하세요.",
       "local_mqtt_failed": "로컬 MQTT를 설정할 수 없습니다."
@@ -122,7 +122,7 @@
     "abort": {
       "local_mqtt_existing": "스테이션 설정은 변경되지 않았습니다. 지원되는 감지기의 기기 연결 설정에서 로컬 MQTT 전용을 선택할 수 있습니다.",
       "local_mqtt_unavailable": "먼저 Home Assistant의 MQTT 통합을 브로커에 연결하세요.",
-      "local_mqtt_station_not_connected": "설정을 전송했습니다. X-Sense 앱에서 연결을 확인하세요.",
+      "local_mqtt_station_not_connected": "SBS50가 아직 MQTT 브로커 연결을 보고하지 않았습니다. 연결된 감지기는 계속 클라우드를 사용합니다. 연결된 후 다시 시도하세요.",
       "no_options": "이 X-Sense 계정에 대해 구성 가능한 옵션이 없습니다.",
       "local_mqtt_configured": "설정을 전송했습니다. X-Sense 앱에서 연결을 확인하세요."
     }
@@ -133,7 +133,7 @@
         "name": "연결됨"
       },
       "mute_status": {
-        "name": "장치가 침묵됨"
+        "name": "장치 음소거됨"
       },
       "activate": {
         "name": "활성화됨"
@@ -193,7 +193,7 @@
         "name": "기기 테스트 진행 중"
       },
       "mute": {
-        "name": "장치가 침묵됨"
+        "name": "장치 음소거됨"
       },
       "alarm_sound_enabled": {
         "name": "경보음"
@@ -231,7 +231,7 @@
         "name": "\uc77c\uc0b0\ud654\ud0c4\uc18c \uacbd\ubcf4 \ud6c8\ub828"
       },
       "fire_drill": {
-        "name": "알람 드릴"
+        "name": "경보 훈련"
       },
       "test": {
         "name": "장치 테스트"
@@ -274,16 +274,16 @@
         "name": "IP 주소"
       },
       "co_reading": {
-        "name": "CO 읽기"
+        "name": "CO 측정값"
       },
       "co_level": {
-        "name": "대체자 수준"
+        "name": "CO 레벨"
       },
       "peak_co_level": {
-        "name": "피크 CO 레벨"
+        "name": "CO 최고 농도"
       },
       "peak_co_level_time": {
-        "name": "최고 CO 레벨 시간"
+        "name": "CO 최고 농도 시각"
       },
       "mcu_sw_version": {
         "name": "MCU 소프트웨어 버전"
@@ -312,7 +312,7 @@
       "last_self_test": {
         "name": "장치 테스트 결과",
         "state": {
-          "not_run": "실행되지 않음",
+          "not_run": "미실시",
           "success": "성공",
           "failed": "실패"
         }

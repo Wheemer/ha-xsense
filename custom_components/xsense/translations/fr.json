@@ -408,11 +408,11 @@
       },
       "local_mqtt": {
         "title": "MQTT local (SBS50)",
-        "description": "MQTT local: SBS50 → Home Assistant MQTT.",
+        "description": "Le mode MQTT local uniquement concerne les détecteurs compatibles de cette SBS50. Leurs commandes et mesures exclusivement disponibles dans le cloud seront indisponibles ; les autres stations et caméras conserveront leur connexion au cloud.",
         "data": {
           "station": "Station de base",
           "change_broker": "Modifier les réglages enregistrés du courtier"
-        , "local_only": "Utiliser uniquement le MQTT local"}
+        , "local_only": "Utiliser uniquement le MQTT local pour cette SBS50"}
       },
       "local_mqtt_path": {
         "title": "MQTT local (SBS50)",
@@ -434,7 +434,7 @@
       },
       "local_mqtt_done": {
         "title": "MQTT local",
-        "description": "Paramètres envoyés ; vérifiez la connexion dans l’application X-Sense."
+        "description": "La SBS50 a confirmé l'enregistrement des paramètres. Vérifiez sa connexion au courtier MQTT dans l'application X-Sense."
       },
       "local_mqtt_device": {
         "title": "Sélectionner un détecteur",
@@ -442,13 +442,13 @@
       },
       "local_mqtt_transport": {
         "title": "Connexion de l’appareil",
-        "description": "Les commandes via le cloud seront indisponibles pour ce détecteur. Les autres appareils ne sont pas affectés.",
+        "description": "Le mode MQTT local uniquement concerne les détecteurs compatibles de cette SBS50. Leurs commandes et mesures exclusivement disponibles dans le cloud seront indisponibles ; les autres stations et caméras conserveront leur connexion au cloud.",
         "data": {"local_only": "Utiliser uniquement le MQTT local"}
       }
     },
     "error": {
       "local_mqtt_unavailable": "Connectez d’abord l’intégration MQTT de Home Assistant au courtier.",
-      "local_mqtt_station_not_connected": "Paramètres envoyés ; vérifiez la connexion dans l’application X-Sense.",
+      "local_mqtt_station_not_connected": "La SBS50 n'a pas encore signalé de connexion au courtier MQTT. Ses détecteurs utilisent toujours le cloud. Réessayez après sa connexion.",
       "local_mqtt_invalid_host": "Saisissez l’adresse IPv4 du courtier, pas un nom d’hôte ni une URL.",
       "invalid_recording_media_path": "Utilisez un dossier sous /media.",
       "local_mqtt_failed": "Impossible de configurer MQTT local."
@@ -456,7 +456,7 @@
     "abort": {
       "local_mqtt_existing": "Les réglages de la station n’ont pas été modifiés. Dans la connexion de l’appareil, choisissez MQTT local uniquement pour les détecteurs compatibles.",
       "local_mqtt_unavailable": "Connectez d’abord l’intégration MQTT de Home Assistant au courtier.",
-      "local_mqtt_station_not_connected": "Paramètres envoyés ; vérifiez la connexion dans l’application X-Sense.",
+      "local_mqtt_station_not_connected": "La SBS50 n'a pas encore signalé de connexion au courtier MQTT. Ses détecteurs utilisent toujours le cloud. Réessayez après sa connexion.",
       "no_options": "Il n'existe aucune option configurable pour ce compte X-Sense.",
       "local_mqtt_configured": "Paramètres envoyés ; vérifiez la connexion dans l’application X-Sense."
     }
@@ -571,7 +571,7 @@
         "name": "Test de l'appareil"
       },
       "mute": {
-        "name": "Muet"
+        "name": "Couper le son"
       },
       "camera_wake": {
         "name": "Réveiller"
@@ -608,16 +608,16 @@
         "name": "Adresse IP"
       },
       "co_reading": {
-        "name": "CO Lecture"
+        "name": "Mesure de CO"
       },
       "co_level": {
-        "name": "Niveau CO"
+        "name": "Niveau de CO"
       },
       "peak_co_level": {
-        "name": "Niveau maximal de CO"
+        "name": "Pic de CO"
       },
       "peak_co_level_time": {
-        "name": "Temps de pointe du niveau CO"
+        "name": "Heure du pic de CO"
       },
       "mcu_sw_version": {
         "name": "Version du logiciel MCU"
@@ -646,7 +646,7 @@
       "last_self_test": {
         "name": "Résultat du test de l'appareil",
         "state": {
-          "not_run": "Ne pas courir",
+          "not_run": "Non effectué",
           "success": "Succès",
           "failed": "Échec"
         }

@@ -74,11 +74,11 @@
       },
       "local_mqtt": {
         "title": "MQTT מקומי (SBS50)",
-        "description": "MQTT מקומי: SBS50 → Home Assistant MQTT.",
+        "description": "מצב MQTT מקומי בלבד חל על הגלאים הנתמכים בתחנת SBS50 זו. הפקדים והמדידות שלהם הזמינים רק בענן לא יהיו זמינים; תחנות אחרות ומצלמות ישמרו על החיבור לענן.",
         "data": {
           "station": "תחנת בסיס",
           "change_broker": "שינוי הגדרות המתווך השמורות"
-        , "local_only": "שימוש ב־MQTT מקומי בלבד"}
+        , "local_only": "שימוש ב-MQTT מקומי בלבד עבור SBS50 זו"}
       },
       "local_mqtt_path": {
         "title": "MQTT מקומי (SBS50)",
@@ -100,7 +100,7 @@
       },
       "local_mqtt_done": {
         "title": "MQTT מקומי",
-        "description": "ההגדרות נשלחו; יש לבדוק את החיבור באפליקציית X-Sense."
+        "description": "תחנת SBS50 אישרה שההגדרות נשמרו. בדקו את החיבור שלה למתווך MQTT ביישום X-Sense."
       },
       "local_mqtt_device": {
         "title": "בחירת גלאי",
@@ -108,13 +108,13 @@
       },
       "local_mqtt_transport": {
         "title": "חיבור המכשיר",
-        "description": "בקרות הענן לא יהיו זמינות לגלאי זה. שאר המכשירים לא יושפעו.",
+        "description": "מצב MQTT מקומי בלבד חל על הגלאים הנתמכים בתחנת SBS50 זו. הפקדים והמדידות שלהם הזמינים רק בענן לא יהיו זמינים; תחנות אחרות ומצלמות ישמרו על החיבור לענן.",
         "data": {"local_only": "שימוש ב־MQTT מקומי בלבד"}
       }
     },
     "error": {
       "local_mqtt_unavailable": "תחילה חברו את שילוב MQTT של Home Assistant למתווך.",
-      "local_mqtt_station_not_connected": "ההגדרות נשלחו; יש לבדוק את החיבור באפליקציית X-Sense.",
+      "local_mqtt_station_not_connected": "תחנת SBS50 טרם דיווחה על חיבור למתווך MQTT. הגלאים שלה ממשיכים להשתמש בענן. נסו שוב לאחר החיבור.",
       "local_mqtt_invalid_host": "הזינו את כתובת ה־IPv4 של המתווך, לא שם מארח או כתובת URL.",
       "invalid_recording_media_path": "השתמש בתיקייה תחת /media.",
       "local_mqtt_failed": "הגדרת MQTT מקומי נכשלה."
@@ -122,7 +122,7 @@
     "abort": {
       "local_mqtt_existing": "הגדרות התחנה לא שונו. בהגדרות חיבור ההתקן בחרו MQTT מקומי בלבד עבור גלאים נתמכים.",
       "local_mqtt_unavailable": "תחילה חברו את שילוב MQTT של Home Assistant למתווך.",
-      "local_mqtt_station_not_connected": "ההגדרות נשלחו; יש לבדוק את החיבור באפליקציית X-Sense.",
+      "local_mqtt_station_not_connected": "תחנת SBS50 טרם דיווחה על חיבור למתווך MQTT. הגלאים שלה ממשיכים להשתמש בענן. נסו שוב לאחר החיבור.",
       "no_options": "אין אפשרויות הניתנות להגדרה עבור חשבון X-Sense זה.",
       "local_mqtt_configured": "ההגדרות נשלחו; יש לבדוק את החיבור באפליקציית X-Sense."
     }
@@ -274,16 +274,16 @@
         "name": "כתובת IP"
       },
       "co_reading": {
-        "name": "מחזיק משרה קורא"
+        "name": "קריאת CO"
       },
       "co_level": {
         "name": "רמת CO"
       },
       "peak_co_level": {
-        "name": "שיא רמת CO"
+        "name": "רמת CO מרבית"
       },
       "peak_co_level_time": {
-        "name": "זמן שיא רמת CO"
+        "name": "מועד רמת CO המרבית"
       },
       "mcu_sw_version": {
         "name": "גרסת תוכנה MCU"
@@ -312,7 +312,7 @@
       "last_self_test": {
         "name": "תוצאת בדיקת המכשיר",
         "state": {
-          "not_run": "לא לרוץ",
+          "not_run": "הבדיקה טרם בוצעה",
           "success": "הצלחה",
           "failed": "נכשל"
         }

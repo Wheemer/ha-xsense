@@ -128,7 +128,7 @@ ____________________________________________________________
 
 - 用于 alarm、mute、end-of-life、AC-break、水浸报警、温度报警、充电、运动、门、布防状态、warning、reminder、light、PIR 和 keypad 状态的二进制传感器。
 - 电池、RF 信号、Wi-Fi 信号、固件、温度、湿度、CO 浓度、CO 峰值、警报音量、语音音量、提示音音量、提醒音量、警告阈值、静音计时器、可读时间戳、时区以及其他诊断传感器。
-- Supported camera setup and tuning controls are exposed in Home Assistant when the X-Sense app reports that the feature and account support it.
+- 当 X-Sense 应用确认设备和账户支持相应功能时，Home Assistant 会提供摄像头设置和控制。
 - 当 X-Sense 应用为该型号提供相应操作时，创建 test、mute、fire-drill 和 camera wake 按钮。
 
 部分实体属于诊断或配置类，会在 Home Assistant 中按相应类别分组。如果设备未上报某个字段，或 X-Sense 应用标记该设备/账号不支持该功能，则不会创建对应实体。设备绑定、删除、共享、账号、支付、固件更新、SD 卡格式化以及其他管理操作仍保留在 X-Sense 应用中。
@@ -168,18 +168,18 @@ actions:
 
 ____________________________________________________________
 
-## SKP0A 键盘代码自动化
-SKP0A 键盘不会发布每个单独的按键。在使用 Home、Away 或 Disarmed 提交有效的 X-Sense 应用程序创建的代码后，它会发布键盘事件。集成将提交的代码事件公开为 `xsense_keypad_code`。
+## 使用 SKP0A 键盘密码触发自动化
+SKP0A 键盘不会逐次发送按键事件。在输入 X-Sense 应用中创建的有效密码并按下 Home、Away 或 Disarmed 后，键盘会发送一个事件。集成通过 `xsense_keypad_code` 提供该密码提交事件。
 
-使用随附的单代码蓝图为选定的代码运行 Home Assistant 操作。您可以选择要求使用 Home、Away 或 Disarmed 模式按钮来提交代码，也可以选择将自动化限制为一个键盘序列号。
+使用附带的单密码蓝图，在提交指定密码时执行 Home Assistant 操作。您可以要求使用指定的模式按钮（Home、Away 或 Disarmed），也可以通过序列号将自动化限定为一个键盘。
 
 [![导入蓝图](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_action.yaml)
 
-当您希望通过自动化将多个键盘代码映射到不同的 Home Assistant 操作时，请使用路由器蓝图。
+如果要在一个自动化中将多个键盘密码分别关联到不同的 Home Assistant 操作，请使用密码路由蓝图。
 
 [![导入路由器蓝图](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FWheemer%2Fha-xsense%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fxsense%2Fkeypad_code_router.yaml)
 
-键盘模式按钮充当提交按钮。如果所选模式已处于活动状态，X-Sense 可能不会发布新事件，因此在提交代码时选择当前非活动模式按钮之一。
+模式按钮用于确认输入的密码。如果所选模式已经启用，X-Sense 可能不会发送新事件。因此，确认密码时应选择当前尚未启用的模式按钮。
 
 ____________________________________________________________
 

@@ -74,11 +74,11 @@
       },
       "local_mqtt": {
         "title": "Paikallinen MQTT (SBS50)",
-        "description": "Paikallinen MQTT: SBS50 → Home Assistant MQTT.",
+        "description": "Vain paikallinen MQTT koskee tämän SBS50:n tuettuja ilmaisimia. Niiden vain pilvessä toimivat ohjaukset ja mittaustiedot eivät ole käytettävissä; muut asemat ja kamerat säilyttävät pilviyhteytensä.",
         "data": {
           "station": "Tukiasema",
           "change_broker": "Muuta tallennettuja välittäjäasetuksia"
-        , "local_only": "Käytä vain paikallista MQTT:tä"}
+        , "local_only": "Käytä vain paikallista MQTT:tä tälle SBS50:lle"}
       },
       "local_mqtt_path": {
         "title": "Paikallinen MQTT (SBS50)",
@@ -100,7 +100,7 @@
       },
       "local_mqtt_done": {
         "title": "Paikallinen MQTT",
-        "description": "Asetukset lähetetty; tarkista yhteys X-Sense-sovelluksessa."
+        "description": "SBS50 vahvisti asetusten tallennuksen. Tarkista sen MQTT-yhteys X-Sense-sovelluksessa."
       },
       "local_mqtt_device": {
         "title": "Valitse ilmaisin",
@@ -108,13 +108,13 @@
       },
       "local_mqtt_transport": {
         "title": "Laitteen yhteys",
-        "description": "Tämän ilmaisimen pilviohjaus ei ole käytettävissä. Muihin laitteisiin ei tule muutoksia.",
+        "description": "Vain paikallinen MQTT koskee tämän SBS50:n tuettuja ilmaisimia. Niiden vain pilvessä toimivat ohjaukset ja mittaustiedot eivät ole käytettävissä; muut asemat ja kamerat säilyttävät pilviyhteytensä.",
         "data": {"local_only": "Käytä vain paikallista MQTT:tä"}
       }
     },
     "error": {
       "local_mqtt_unavailable": "Yhdistä ensin Home Assistantin MQTT-integraatio välittäjään.",
-      "local_mqtt_station_not_connected": "Asetukset lähetetty; tarkista yhteys X-Sense-sovelluksessa.",
+      "local_mqtt_station_not_connected": "SBS50 ei ole vielä ilmoittanut yhteydestä MQTT-välittäjään. Sen ilmaisimet käyttävät edelleen pilveä. Yritä uudelleen yhteyden muodostuttua.",
       "local_mqtt_invalid_host": "Anna välittäjän IPv4-osoite, älä isäntänimeä tai URL-osoitetta.",
       "invalid_recording_media_path": "Käytä /media-kohdassa olevaa kansiota.",
       "local_mqtt_failed": "Paikallisen MQTT:n määritys epäonnistui."
@@ -122,7 +122,7 @@
     "abort": {
       "local_mqtt_existing": "Aseman asetuksia ei muutettu. Valitse laitteen yhteysasetuksissa vain paikallinen MQTT tuetuille ilmaisimille.",
       "local_mqtt_unavailable": "Yhdistä ensin Home Assistantin MQTT-integraatio välittäjään.",
-      "local_mqtt_station_not_connected": "Asetukset lähetetty; tarkista yhteys X-Sense-sovelluksessa.",
+      "local_mqtt_station_not_connected": "SBS50 ei ole vielä ilmoittanut yhteydestä MQTT-välittäjään. Sen ilmaisimet käyttävät edelleen pilveä. Yritä uudelleen yhteyden muodostuttua.",
       "no_options": "Tälle X-Sense-tilille ei ole määritettäviä vaihtoehtoja.",
       "local_mqtt_configured": "Asetukset lähetetty; tarkista yhteys X-Sense-sovelluksessa."
     }
@@ -231,7 +231,7 @@
         "name": "H\u00e4k\u00e4h\u00e4lytysharjoitus"
       },
       "fire_drill": {
-        "name": "Hälytysporaus"
+        "name": "Hälytysharjoitus"
       },
       "test": {
         "name": "Laitteen testi"
@@ -274,16 +274,16 @@
         "name": "IP-osoite"
       },
       "co_reading": {
-        "name": "KORKEANPITO Lukeminen"
+        "name": "CO-lukema"
       },
       "co_level": {
-        "name": "CO Taso"
+        "name": "CO-taso"
       },
       "peak_co_level": {
-        "name": "KORKEANPIDIKKEEN huipputaso"
+        "name": "CO-huippupitoisuus"
       },
       "peak_co_level_time": {
-        "name": "KORKEAKSIHOIDJAN huipputasoaika"
+        "name": "CO-huippupitoisuuden aika"
       },
       "mcu_sw_version": {
         "name": "MCU ohjelmistoversio"
@@ -312,7 +312,7 @@
       "last_self_test": {
         "name": "Laitetestin tulos",
         "state": {
-          "not_run": "Ei Juokse",
+          "not_run": "Ei suoritettu",
           "success": "Menestystä",
           "failed": "Epäonnistui"
         }

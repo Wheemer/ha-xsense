@@ -74,11 +74,11 @@
       },
       "local_mqtt": {
         "title": "Vietinis MQTT (SBS50)",
-        "description": "Vietinis MQTT: SBS50 → Home Assistant MQTT.",
+        "description": "Tik vietinio MQTT režimas taikomas šios SBS50 palaikomiems detektoriams. Jų tik debesyje pasiekiamas valdymas ir rodmenys bus neprieinami; kitos stotys ir kameros išlaikys ryšį su debesimi.",
         "data": {
           "station": "Bazinė stotis",
           "change_broker": "Keisti įrašytus brokerio nustatymus"
-        , "local_only": "Naudoti tik vietinį MQTT"}
+        , "local_only": "Šiai SBS50 naudoti tik vietinį MQTT"}
       },
       "local_mqtt_path": {
         "title": "Vietinis MQTT (SBS50)",
@@ -100,7 +100,7 @@
       },
       "local_mqtt_done": {
         "title": "Vietinis MQTT",
-        "description": "Nustatymai išsiųsti; patikrinkite ryšį X-Sense programėlėje."
+        "description": "SBS50 patvirtino nustatymų išsaugojimą. Patikrinkite jos ryšį su MQTT tarpininku X-Sense programėlėje."
       },
       "local_mqtt_device": {
         "title": "Pasirinkite detektorių",
@@ -108,13 +108,13 @@
       },
       "local_mqtt_transport": {
         "title": "Įrenginio ryšys",
-        "description": "Šio detektoriaus valdymas per debesiją bus nepasiekiamas. Kiti įrenginiai nesikeis.",
+        "description": "Tik vietinio MQTT režimas taikomas šios SBS50 palaikomiems detektoriams. Jų tik debesyje pasiekiamas valdymas ir rodmenys bus neprieinami; kitos stotys ir kameros išlaikys ryšį su debesimi.",
         "data": {"local_only": "Naudoti tik vietinį MQTT"}
       }
     },
     "error": {
       "local_mqtt_unavailable": "Pirmiausia prijunkite Home Assistant MQTT integraciją prie brokerio.",
-      "local_mqtt_station_not_connected": "Nustatymai išsiųsti; patikrinkite ryšį X-Sense programėlėje.",
+      "local_mqtt_station_not_connected": "SBS50 dar nepranešė apie ryšį su MQTT tarpininku. Jos detektoriai vis dar naudoja debesį. Bandykite dar kartą prisijungus.",
       "local_mqtt_invalid_host": "Įveskite brokerio IPv4 adresą, ne kompiuterio vardą ar URL.",
       "invalid_recording_media_path": "Naudokite aplanką, esantį /media.",
       "local_mqtt_failed": "Nepavyko nustatyti vietinio MQTT."
@@ -122,7 +122,7 @@
     "abort": {
       "local_mqtt_existing": "Stoties nustatymai nepakeisti. Įrenginio ryšio nustatymuose galite pasirinkti tik vietinį MQTT palaikomiems detektoriams.",
       "local_mqtt_unavailable": "Pirmiausia prijunkite Home Assistant MQTT integraciją prie brokerio.",
-      "local_mqtt_station_not_connected": "Nustatymai išsiųsti; patikrinkite ryšį X-Sense programėlėje.",
+      "local_mqtt_station_not_connected": "SBS50 dar nepranešė apie ryšį su MQTT tarpininku. Jos detektoriai vis dar naudoja debesį. Bandykite dar kartą prisijungus.",
       "no_options": "Nėra konfigūruojamų šios X-Sense paskyros parinkčių.",
       "local_mqtt_configured": "Nustatymai išsiųsti; patikrinkite ryšį X-Sense programėlėje."
     }
@@ -231,7 +231,7 @@
         "name": "Anglies monoksido pavojaus pratybos"
       },
       "fire_drill": {
-        "name": "Signalizacijos gręžtuvas"
+        "name": "Pavojaus signalo pratybos"
       },
       "test": {
         "name": "Įrenginio testas"
@@ -274,16 +274,16 @@
         "name": "IP adresas"
       },
       "co_reading": {
-        "name": "CO Skaitymas"
+        "name": "CO rodmuo"
       },
       "co_level": {
-        "name": "CO Lygis"
+        "name": "CO lygis"
       },
       "peak_co_level": {
         "name": "Didžiausias CO lygis"
       },
       "peak_co_level_time": {
-        "name": "Didžiausias CO lygio laikas"
+        "name": "Didžiausio CO lygio laikas"
       },
       "mcu_sw_version": {
         "name": "MCU programinės įrangos versija"
@@ -312,7 +312,7 @@
       "last_self_test": {
         "name": "Įrenginio testo rezultatas",
         "state": {
-          "not_run": "Ne Bėgti",
+          "not_run": "Neatlikta",
           "success": "Sėkmės",
           "failed": "Nepavyko"
         }

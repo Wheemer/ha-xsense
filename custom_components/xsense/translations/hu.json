@@ -74,11 +74,11 @@
       },
       "local_mqtt": {
         "title": "Helyi MQTT (SBS50)",
-        "description": "Helyi MQTT: SBS50 → Home Assistant MQTT.",
+        "description": "A csak helyi MQTT mód ennek az SBS50-nek a támogatott érzékelőire vonatkozik. A kizárólag felhőn elérhető vezérléseik és méréseik nem lesznek elérhetők; a többi állomás és kamera megtartja felhőkapcsolatát.",
         "data": {
           "station": "Bázisállomás",
           "change_broker": "Mentett brokerbeállítások módosítása"
-        , "local_only": "Csak helyi MQTT használata"}
+        , "local_only": "Csak helyi MQTT használata ehhez az SBS50-hez"}
       },
       "local_mqtt_path": {
         "title": "Helyi MQTT (SBS50)",
@@ -100,7 +100,7 @@
       },
       "local_mqtt_done": {
         "title": "Helyi MQTT",
-        "description": "Beállítások elküldve; ellenőrizze a kapcsolatot az X-Sense alkalmazásban."
+        "description": "Az SBS50 megerősítette a beállítások mentését. Ellenőrizze az MQTT-kiszolgálóval való kapcsolatát az X-Sense alkalmazásban."
       },
       "local_mqtt_device": {
         "title": "Válasszon érzékelőt",
@@ -108,13 +108,13 @@
       },
       "local_mqtt_transport": {
         "title": "Eszközkapcsolat",
-        "description": "Ennél az érzékelőnél nem lesz elérhető a felhőalapú vezérlés. A többi eszköz nem változik.",
+        "description": "A csak helyi MQTT mód ennek az SBS50-nek a támogatott érzékelőire vonatkozik. A kizárólag felhőn elérhető vezérléseik és méréseik nem lesznek elérhetők; a többi állomás és kamera megtartja felhőkapcsolatát.",
         "data": {"local_only": "Csak helyi MQTT használata"}
       }
     },
     "error": {
       "local_mqtt_unavailable": "Először csatlakoztassa a Home Assistant MQTT-integrációját a brokerhez.",
-      "local_mqtt_station_not_connected": "Beállítások elküldve; ellenőrizze a kapcsolatot az X-Sense alkalmazásban.",
+      "local_mqtt_station_not_connected": "Az SBS50 még nem jelzett kapcsolatot az MQTT-kiszolgálóval. Az érzékelői továbbra is a felhőt használják. Próbálja újra a csatlakozás után.",
       "local_mqtt_invalid_host": "A broker IPv4-címét adja meg, ne gépnevet vagy URL-t.",
       "invalid_recording_media_path": "Használjon egy mappát a /media alatt.",
       "local_mqtt_failed": "A helyi MQTT beállítása sikertelen."
@@ -122,7 +122,7 @@
     "abort": {
       "local_mqtt_existing": "Az állomás beállításai nem változtak. Az eszköz kapcsolatánál állítható be a csak helyi MQTT a támogatott érzékelőkhöz.",
       "local_mqtt_unavailable": "Először csatlakoztassa a Home Assistant MQTT-integrációját a brokerhez.",
-      "local_mqtt_station_not_connected": "Beállítások elküldve; ellenőrizze a kapcsolatot az X-Sense alkalmazásban.",
+      "local_mqtt_station_not_connected": "Az SBS50 még nem jelzett kapcsolatot az MQTT-kiszolgálóval. Az érzékelői továbbra is a felhőt használják. Próbálja újra a csatlakozás után.",
       "no_options": "Ehhez az X-Sense-fiókhoz nincsenek konfigurálható beállítások.",
       "local_mqtt_configured": "Beállítások elküldve; ellenőrizze a kapcsolatot az X-Sense alkalmazásban."
     }
@@ -231,7 +231,7 @@
         "name": "Sz\u00e9n-monoxid-riaszt\u00e1si gyakorlat"
       },
       "fire_drill": {
-        "name": "Riasztófúró"
+        "name": "Riasztási gyakorlat"
       },
       "test": {
         "name": "Eszközteszt"
@@ -274,16 +274,16 @@
         "name": "IP-cím"
       },
       "co_reading": {
-        "name": "KÉSZTARTÓ Olvasás"
+        "name": "CO-mérési érték"
       },
       "co_level": {
-        "name": "CO Szint"
+        "name": "CO-szint"
       },
       "peak_co_level": {
-        "name": "Csúcs KAPCSOLÓ Szint"
+        "name": "Legmagasabb CO-szint"
       },
       "peak_co_level_time": {
-        "name": "KAPCSOLÓTARTÓ csúcsidő"
+        "name": "Legmagasabb CO-szint időpontja"
       },
       "mcu_sw_version": {
         "name": "MCU szoftververzió"
@@ -312,7 +312,7 @@
       "last_self_test": {
         "name": "Eszközteszt eredménye",
         "state": {
-          "not_run": "Nem fuss",
+          "not_run": "Még nem történt meg",
           "success": "Siker",
           "failed": "Sikertelen"
         }

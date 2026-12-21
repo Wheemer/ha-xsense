@@ -74,11 +74,11 @@
       },
       "local_mqtt": {
         "title": "Lokal MQTT (SBS50)",
-        "description": "Lokal MQTT: SBS50 → Home Assistant MQTT.",
+        "description": "Bare lokal MQTT gjelder støttede detektorer på denne SBS50. Deres kontroller og målinger som bare finnes i skyen, blir utilgjengelige; andre stasjoner og kameraer beholder skyforbindelsen.",
         "data": {
           "station": "Basestasjon",
           "change_broker": "Endre lagrede meglerinnstillinger"
-        , "local_only": "Bruk bare lokal MQTT"}
+        , "local_only": "Bruk bare lokal MQTT for denne SBS50"}
       },
       "local_mqtt_path": {
         "title": "Lokal MQTT (SBS50)",
@@ -100,7 +100,7 @@
       },
       "local_mqtt_done": {
         "title": "Lokal MQTT",
-        "description": "Innstillinger sendt; kontroller forbindelsen i X-Sense-appen."
+        "description": "SBS50 bekreftet at innstillingene er lagret. Kontroller MQTT-meglerforbindelsen i X-Sense-appen."
       },
       "local_mqtt_device": {
         "title": "Velg en detektor",
@@ -108,13 +108,13 @@
       },
       "local_mqtt_transport": {
         "title": "Enhetstilkobling",
-        "description": "Skystyring blir utilgjengelig for denne detektoren. Andre enheter påvirkes ikke.",
+        "description": "Bare lokal MQTT gjelder støttede detektorer på denne SBS50. Deres kontroller og målinger som bare finnes i skyen, blir utilgjengelige; andre stasjoner og kameraer beholder skyforbindelsen.",
         "data": {"local_only": "Bruk bare lokal MQTT"}
       }
     },
     "error": {
       "local_mqtt_unavailable": "Koble først Home Assistants MQTT-integrasjon til megleren.",
-      "local_mqtt_station_not_connected": "Innstillinger sendt; kontroller forbindelsen i X-Sense-appen.",
+      "local_mqtt_station_not_connected": "SBS50 har ikke meldt om forbindelse til MQTT-megleren ennå. Detektorene bruker fortsatt skyen. Prøv igjen etter tilkobling.",
       "local_mqtt_invalid_host": "Skriv inn meglerens IPv4-adresse, ikke et vertsnavn eller en URL.",
       "invalid_recording_media_path": "Bruk en mappe under /media.",
       "local_mqtt_failed": "Kunne ikke konfigurere lokal MQTT."
@@ -122,7 +122,7 @@
     "abort": {
       "local_mqtt_existing": "Stasjonens innstillinger er uendret. Velg enhetstilkobling for å bruke bare lokal MQTT på støttede detektorer.",
       "local_mqtt_unavailable": "Koble først Home Assistants MQTT-integrasjon til megleren.",
-      "local_mqtt_station_not_connected": "Innstillinger sendt; kontroller forbindelsen i X-Sense-appen.",
+      "local_mqtt_station_not_connected": "SBS50 har ikke meldt om forbindelse til MQTT-megleren ennå. Detektorene bruker fortsatt skyen. Prøv igjen etter tilkobling.",
       "no_options": "Det er ingen konfigurerbare alternativer for denne X-Sense-kontoen.",
       "local_mqtt_configured": "Innstillinger sendt; kontroller forbindelsen i X-Sense-appen."
     }
@@ -133,7 +133,7 @@
         "name": "Tilkoblet"
       },
       "mute_status": {
-        "name": "Enheten er lydløst"
+        "name": "Enheten er dempet"
       },
       "activate": {
         "name": "Aktivert"
@@ -193,7 +193,7 @@
         "name": "Enhetstest pågår"
       },
       "mute": {
-        "name": "Enheten er lydløst"
+        "name": "Enheten er dempet"
       },
       "alarm_sound_enabled": {
         "name": "Alarmlyd"
@@ -274,16 +274,16 @@
         "name": "IP-adresse"
       },
       "co_reading": {
-        "name": "CO Lesing"
+        "name": "CO-måling"
       },
       "co_level": {
-        "name": "CO Nivå"
+        "name": "CO-nivå"
       },
       "peak_co_level": {
-        "name": "Topp CO-nivå"
+        "name": "Høyeste CO-nivå"
       },
       "peak_co_level_time": {
-        "name": "Topp CO nivå tid"
+        "name": "Tidspunkt for høyeste CO-nivå"
       },
       "mcu_sw_version": {
         "name": "MCU programvareversjon"
@@ -312,7 +312,7 @@
       "last_self_test": {
         "name": "Resultat av enhetstest",
         "state": {
-          "not_run": "Ikke løp",
+          "not_run": "Ikke utført",
           "success": "Suksess",
           "failed": "Mislyktes"
         }

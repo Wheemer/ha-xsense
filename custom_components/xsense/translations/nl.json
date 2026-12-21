@@ -74,11 +74,11 @@
       },
       "local_mqtt": {
         "title": "Lokale MQTT (SBS50)",
-        "description": "Lokale MQTT: SBS50 → Home Assistant MQTT.",
+        "description": "Alleen lokale MQTT geldt voor de ondersteunde melders op deze SBS50. Bediening en meetwaarden die uitsluitend via de cloud beschikbaar zijn, vervallen voor die melders; andere basisstations en camera's behouden hun cloudverbinding.",
         "data": {
           "station": "Basisstation",
           "change_broker": "Opgeslagen brokerinstellingen wijzigen"
-        , "local_only": "Alleen lokale MQTT gebruiken"}
+        , "local_only": "Alleen lokale MQTT gebruiken voor deze SBS50"}
       },
       "local_mqtt_path": {
         "title": "Lokale MQTT (SBS50)",
@@ -100,7 +100,7 @@
       },
       "local_mqtt_done": {
         "title": "Lokale MQTT",
-        "description": "Instellingen verzonden; controleer de verbinding in de X-Sense-app."
+        "description": "De SBS50 heeft bevestigd dat de instellingen zijn opgeslagen. Controleer de verbinding met de MQTT-broker in de X-Sense-app."
       },
       "local_mqtt_device": {
         "title": "Selecteer een melder",
@@ -108,13 +108,13 @@
       },
       "local_mqtt_transport": {
         "title": "Apparaatverbinding",
-        "description": "Cloudbediening is niet beschikbaar voor deze melder. Andere apparaten blijven ongewijzigd.",
+        "description": "Alleen lokale MQTT geldt voor de ondersteunde melders op deze SBS50. Bediening en meetwaarden die uitsluitend via de cloud beschikbaar zijn, vervallen voor die melders; andere basisstations en camera's behouden hun cloudverbinding.",
         "data": {"local_only": "Alleen lokale MQTT gebruiken"}
       }
     },
     "error": {
       "local_mqtt_unavailable": "Verbind eerst de MQTT-integratie van Home Assistant met de broker.",
-      "local_mqtt_station_not_connected": "Instellingen verzonden; controleer de verbinding in de X-Sense-app.",
+      "local_mqtt_station_not_connected": "De SBS50 heeft nog geen verbinding met de MQTT-broker gemeld. De gekoppelde melders blijven de cloud gebruiken. Probeer het opnieuw zodra de verbinding tot stand is gebracht.",
       "local_mqtt_invalid_host": "Vul het IPv4-adres van de broker in, geen hostnaam of URL.",
       "invalid_recording_media_path": "Gebruik een map onder /media.",
       "local_mqtt_failed": "Lokale MQTT kon niet worden ingesteld."
@@ -122,7 +122,7 @@
     "abort": {
       "local_mqtt_existing": "De stationsinstellingen zijn niet gewijzigd. Kies bij apparaatverbinding voor alleen lokale MQTT op ondersteunde melders.",
       "local_mqtt_unavailable": "Verbind eerst de MQTT-integratie van Home Assistant met de broker.",
-      "local_mqtt_station_not_connected": "Instellingen verzonden; controleer de verbinding in de X-Sense-app.",
+      "local_mqtt_station_not_connected": "De SBS50 heeft nog geen verbinding met de MQTT-broker gemeld. De gekoppelde melders blijven de cloud gebruiken. Probeer het opnieuw zodra de verbinding tot stand is gebracht.",
       "no_options": "Er zijn geen configureerbare opties voor dit X-Sense-account.",
       "local_mqtt_configured": "Instellingen verzonden; controleer de verbinding in de X-Sense-app."
     }
@@ -160,7 +160,7 @@
         "name": "Einde levensduur"
       },
       "armed": {
-        "name": "Ingeschakeld"
+        "name": "Beveiliging ingeschakeld"
       },
       "moved": {
         "name": "Beweging gedetecteerd"
@@ -199,10 +199,10 @@
         "name": "Alarmgeluid"
       },
       "app_tip_enabled": {
-        "name": "App tips aan"
+        "name": "Appmeldingen"
       },
       "schedule_tip_enabled": {
-        "name": "Schema tips aan"
+        "name": "Schemameldingen"
       },
       "water_alarm_status": {
         "name": "Waterlekalarm"
@@ -274,13 +274,13 @@
         "name": "IP-adres"
       },
       "co_reading": {
-        "name": "CO lezen"
+        "name": "CO-meetwaarde"
       },
       "co_level": {
         "name": "CO-niveau"
       },
       "peak_co_level": {
-        "name": "Piek CO-niveau"
+        "name": "Hoogste CO-niveau"
       },
       "peak_co_level_time": {
         "name": "Tijdstip CO-piek"
@@ -399,7 +399,7 @@
         "name": "Apparaattijdzone"
       },
       "smoke_edition": {
-        "name": "Rookmeldermodel"
+        "name": "Rookmeldervariant"
       },
       "standard": {
         "name": "CO-alarmnorm"
@@ -420,7 +420,7 @@
         "name": "Tijdstip dempen temperatuuralarm"
       },
       "water_mute_time": {
-        "name": "Tijdstip waterlekalarm"
+        "name": "Tijdstip dempen waterlekalarm"
       },
       "short_warning": {
         "name": "Kortetermijnwaarschuwing CO"

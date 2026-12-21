@@ -74,11 +74,11 @@
       },
       "local_mqtt": {
         "title": "স্থানীয় MQTT (SBS50)",
-        "description": "স্থানীয় MQTT: SBS50 → Home Assistant MQTT.",
+        "description": "কেৱল স্থানীয় MQTT এই SBS50-ৰ সমৰ্থিত ডিটেক্টৰসমূহৰ বাবেহে প্ৰযোজ্য। সেইবোৰৰ কেৱল ক্লাউডত উপলব্ধ নিয়ন্ত্ৰণ আৰু পঢ়নসমূহ উপলব্ধ নহ'ব; আন ষ্টেচন আৰু কেমেৰাৰ ক্লাউড সংযোগ অক্ষুণ্ণ থাকিব।",
         "data": {
           "station": "বেচ ষ্টেচন",
           "change_broker": "সংৰক্ষিত ব্ৰ’কাৰ ছেটিংছ সলনি কৰক"
-        , "local_only": "কেৱল স্থানীয় MQTT ব্যৱহাৰ কৰক"}
+        , "local_only": "এই SBS50-ৰ বাবে কেৱল স্থানীয় MQTT ব্যৱহাৰ কৰক"}
       },
       "local_mqtt_path": {
         "title": "স্থানীয় MQTT (SBS50)",
@@ -100,7 +100,7 @@
       },
       "local_mqtt_done": {
         "title": "স্থানীয় MQTT",
-        "description": "ছেটিংছ পঠোৱা হৈছে; X-Sense এপত সংযোগ পৰীক্ষা কৰক।"
+        "description": "SBS50-এ ছেটিংছ সংৰক্ষণ কৰা নিশ্চিত কৰিছে। X-Sense এপত ইয়াৰ MQTT ব্ৰ'কাৰ সংযোগ পৰীক্ষা কৰক।"
       },
       "local_mqtt_device": {
         "title": "ডিটেক্টৰ বাছক",
@@ -108,13 +108,13 @@
       },
       "local_mqtt_transport": {
         "title": "ডিভাইচৰ সংযোগ",
-        "description": "এই ডিটেক্টৰৰ ক্লাউড নিয়ন্ত্ৰণ উপলব্ধ নহ’ব। আন ডিভাইচত কোনো পৰিৱৰ্তন নহ’ব।",
+        "description": "কেৱল স্থানীয় MQTT এই SBS50-ৰ সমৰ্থিত ডিটেক্টৰসমূহৰ বাবেহে প্ৰযোজ্য। সেইবোৰৰ কেৱল ক্লাউডত উপলব্ধ নিয়ন্ত্ৰণ আৰু পঢ়নসমূহ উপলব্ধ নহ'ব; আন ষ্টেচন আৰু কেমেৰাৰ ক্লাউড সংযোগ অক্ষুণ্ণ থাকিব।",
         "data": {"local_only": "কেৱল স্থানীয় MQTT ব্যৱহাৰ কৰক"}
       }
     },
     "error": {
       "local_mqtt_unavailable": "প্ৰথমে Home Assistantৰ MQTT সংযোগ ব্ৰ’কাৰৰ সৈতে স্থাপন কৰক।",
-      "local_mqtt_station_not_connected": "ছেটিংছ পঠোৱা হৈছে; X-Sense এপত সংযোগ পৰীক্ষা কৰক।",
+      "local_mqtt_station_not_connected": "SBS50-এ এতিয়াও MQTT ব্ৰ'কাৰৰ সৈতে সংযোগ নিশ্চিত কৰা নাই। ইয়াৰ ডিটেক্টৰসমূহে ক্লাউড ব্যৱহাৰ কৰি আছে। সংযোগ হোৱাৰ পিছত পুনৰ চেষ্টা কৰক।",
       "local_mqtt_invalid_host": "হ’ষ্টনেম বা URLৰ সলনি ব্ৰ’কাৰৰ IPv4 ঠিকনা দিয়ক।",
       "invalid_recording_media_path": "/media ৰ অন্তৰ্গত এটা ফোল্ডাৰ ব্যৱহাৰ কৰক।",
       "local_mqtt_failed": "স্থানীয় MQTT ছেট কৰিব পৰা নগ’ল।"
@@ -122,7 +122,7 @@
     "abort": {
       "local_mqtt_existing": "ষ্টেচনৰ ছেটিংছ সলনি কৰা হোৱা নাই। সমৰ্থিত ডিটেক্টৰৰ বাবে ডিভাইচ সংযোগত কেৱল স্থানীয় MQTT বাছক।",
       "local_mqtt_unavailable": "প্ৰথমে Home Assistantৰ MQTT সংযোগ ব্ৰ’কাৰৰ সৈতে স্থাপন কৰক।",
-      "local_mqtt_station_not_connected": "ছেটিংছ পঠোৱা হৈছে; X-Sense এপত সংযোগ পৰীক্ষা কৰক।",
+      "local_mqtt_station_not_connected": "SBS50-এ এতিয়াও MQTT ব্ৰ'কাৰৰ সৈতে সংযোগ নিশ্চিত কৰা নাই। ইয়াৰ ডিটেক্টৰসমূহে ক্লাউড ব্যৱহাৰ কৰি আছে। সংযোগ হোৱাৰ পিছত পুনৰ চেষ্টা কৰক।",
       "no_options": "এই X-Sense একাউণ্টৰ বাবে কোনো বিন্যাসযোগ্য বিকল্প নাই ।",
       "local_mqtt_configured": "ছেটিংছ পঠোৱা হৈছে; X-Sense এপত সংযোগ পৰীক্ষা কৰক।"
     }
@@ -231,13 +231,13 @@
         "name": "\u0995\u09be\u09f0\u09cd\u09ac\u09a8 \u09ae\u09a8\u09cb\u0995\u09cd\u09b8\u09be\u0987\u09a1 \u098f\u09b2\u09be\u09f0\u09cd\u09ae\u09f0 \u0985\u09a8\u09c1\u09b6\u09c0\u09b2\u09a8"
       },
       "fire_drill": {
-        "name": "এলাৰ্ম ড্ৰিল"
+        "name": "এলাৰ্মৰ অনুশীলন"
       },
       "test": {
         "name": "ডিভাইচ পৰীক্ষা"
       },
       "mute": {
-        "name": "নিস্তব্ধ"
+        "name": "শব্দ বন্ধ কৰক"
       },
       "camera_wake": {
         "name": "জগাওক"
@@ -274,16 +274,16 @@
         "name": "আই পি ঠিকনা"
       },
       "co_reading": {
-        "name": "CO পঢ়া"
+        "name": "CO পৰিমাপ"
       },
       "co_level": {
         "name": "CO স্তৰ"
       },
       "peak_co_level": {
-        "name": "শীৰ্ষ CO স্তৰ"
+        "name": "সৰ্বোচ্চ CO স্তৰ"
       },
       "peak_co_level_time": {
-        "name": "শীৰ্ষ CO স্তৰৰ সময়"
+        "name": "সৰ্বোচ্চ CO স্তৰৰ সময়"
       },
       "mcu_sw_version": {
         "name": "MCU চফ্টৱেৰ সংস্কৰণ"
@@ -312,7 +312,7 @@
       "last_self_test": {
         "name": "ডিভাইচ পৰীক্ষাৰ ফলাফল",
         "state": {
-          "not_run": "ৰান নহয়",
+          "not_run": "পৰীক্ষা কৰা হোৱা নাই",
           "success": "সফলতা",
           "failed": "বিফল হ'ল"
         }
