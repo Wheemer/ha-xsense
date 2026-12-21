@@ -193,7 +193,7 @@
         "name": "Apparaattest actief"
       },
       "mute": {
-        "name": "Dempen"
+        "name": "Apparaat gedempt"
       },
       "alarm_sound_enabled": {
         "name": "Alarmgeluid"
