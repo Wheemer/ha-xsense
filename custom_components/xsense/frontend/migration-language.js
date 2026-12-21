@@ -4,7 +4,7 @@ const {BACKUP_TRANSLATIONS} = await import(catalogModule.href);
 
 export function backupLanguage(hass) {
   const raw = String(hass?.language || hass?.locale?.language || "en").replaceAll("_", "-").toLowerCase();
-  const aliases = {nb:"no", "nb-no":"no", "zh-hans":"zh-CN", "zh-hant":"zh-TW", "zh-sg":"zh-CN", "zh-hk":"zh-TW", "zh-mo":"zh-TW"};
+  const aliases = {nb:"no", "nb-no":"no", "nn":"no", "nn-no":"no", "zh-hans":"zh-CN", "zh-hant":"zh-TW", "zh-sg":"zh-CN", "zh-hk":"zh-TW", "zh-mo":"zh-TW"};
   if (raw.startsWith("zh-hant-")) return "zh-TW";
   if (raw.startsWith("zh-hans-")) return "zh-CN";
   const exact = aliases[raw] || Object.keys(BACKUP_TRANSLATIONS).find(key => key.toLowerCase() === raw);

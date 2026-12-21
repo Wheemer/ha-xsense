@@ -117,7 +117,13 @@
       "local_mqtt_station_not_connected": "Az SBS50 még nem jelzett kapcsolatot az MQTT-kiszolgálóval. Az érzékelői továbbra is a felhőt használják. Próbálja újra a csatlakozás után.",
       "local_mqtt_invalid_host": "A broker IPv4-címét adja meg, ne gépnevet vagy URL-t.",
       "invalid_recording_media_path": "Használjon egy mappát a /media alatt.",
-      "local_mqtt_failed": "A helyi MQTT beállítása sikertelen."
+      "local_mqtt_failed": "A helyi MQTT beállítása sikertelen.",
+      "local_mqtt_settings_cloud_required": "A(z) SBS50 beállításaihoz csatlakoztatott X-Sense felhőbeli MQTT-munkamenet szükséges.",
+      "local_mqtt_settings_pending": "A(z) SBS50 egyik beállításmódosítása már megerősítésre vár.",
+      "local_mqtt_settings_disconnected": "Az X-Sense felhő MQTT-kapcsolata megszakadt a beállítások mentése előtt.",
+      "local_mqtt_broker_rejected": "Az SBS50 elutasította a közvetítő beállításait.",
+      "local_mqtt_broker_unconfirmed": "Az SBS50 nem erősítette meg a közvetítő beállításait vagy a kapcsolatot.",
+      "local_mqtt_broker_firmware_required": "A helyi MQTT-hez SBS50 1.7.0 vagy újabb firmware szükséges."
     },
     "abort": {
       "local_mqtt_existing": "Az állomás beállításai nem változtak. Az eszköz kapcsolatánál állítható be a csak helyi MQTT a támogatott érzékelőkhöz.",
@@ -888,6 +894,120 @@
     },
     "force_arm_request_failed": {
       "message": "Az X-Sense kényszerített élesítési kérelme sikertelen."
+    },
+    "settings_cloud_required": {
+      "message": "A(z) {device} beállításaihoz csatlakoztatott X-Sense felhőbeli MQTT-munkamenet szükséges."
+    },
+    "settings_pending": {
+      "message": "A(z) {device} egyik beállításmódosítása már megerősítésre vár."
+    },
+    "settings_disconnected": {
+      "message": "Az X-Sense felhő MQTT-kapcsolata megszakadt a beállítások mentése előtt."
+    },
+    "broker_rejected": {
+      "message": "Az SBS50 elutasította a közvetítő beállításait."
+    },
+    "broker_unconfirmed": {
+      "message": "Az SBS50 nem erősítette meg a közvetítő beállításait vagy a kapcsolatot."
+    },
+    "night_schedule_mqtt_required": {
+      "message": "A párosított eszközök éjszakai ütemezéséhez X-Sense MQTT szükséges."
+    },
+    "night_schedule_pending": {
+      "message": "Egy éjszakai ütemezés módosítása már megerősítésre vár."
+    },
+    "night_schedule_unconfirmed": {
+      "message": "Az érzékelő nem erősítette meg az éjszakai ütemezést."
+    },
+    "setting_unconfirmed": {
+      "message": "A(z) {device} nem erősítette meg a beállítás módosítását."
+    },
+    "invalid_sbs0a_setting": {
+      "message": "Érvénytelen SBS0A-beállítás."
+    },
+    "local_control_unavailable": {
+      "message": "A megfelelő helyi MQTT-vezérlő nem érhető el."
+    },
+    "media_no_camera": {
+      "message": "Az X-Sense felvételek támogatott kamera nélkül nem érhetők el."
+    },
+    "media_unknown_camera": {
+      "message": "Ismeretlen X-Sense kamera."
+    },
+    "media_unknown_recording": {
+      "message": "Ismeretlen X-Sense felvétel."
+    },
+    "media_unknown_identifier": {
+      "message": "Ismeretlen X-Sense felvételi médiaazonosító."
+    },
+    "media_invalid_identifier": {
+      "message": "Érvénytelen X-Sense felvételazonosító."
+    },
+    "media_waiting_sync": {
+      "message": "Az X-Sense felvétel háttérszinkronizálásra vár."
+    },
+    "media_playback_url_missing": {
+      "message": "Az X-Sense felvétel lejátszási URL-je nem érhető el."
+    },
+    "media_cached_unavailable": {
+      "message": "A gyorsítótárazott felvétel már nem érhető el."
+    },
+    "media_direct_url_missing": {
+      "message": "Az X-Sense felvétel nem tartalmazott közvetlen média-URL-t."
+    },
+    "media_not_playable": {
+      "message": "Az X-Sense felvétel nem volt böngészőben lejátszható média."
+    },
+    "media_not_hls": {
+      "message": "A közvetlen X-Sense felvétel nem HLS lejátszási lista volt."
+    },
+    "media_cache_failed": {
+      "message": "Az X-Sense felvételt nem sikerült médiaként gyorsítótárazni."
+    },
+    "media_hls_cache_failed": {
+      "message": "Az X-Sense HLS felvételt nem sikerült médiaként gyorsítótárazni."
+    },
+    "media_hls_cache_empty": {
+      "message": "Az X-Sense HLS felvétel gyorsítótára nem hozott létre médiát."
+    },
+    "media_hls_segment_failed": {
+      "message": "Az X-Sense HLS felvétel kezdő szegmensét nem sikerült előkészíteni a lejátszáshoz."
+    },
+    "webrtc_unsupported": {
+      "message": "A kamera nem támogatja az X-Sense WebRTC-t."
+    },
+    "webrtc_ticket_unavailable": {
+      "message": "Nem sikerült lekérni az X-Sense WebRTC-jegyet."
+    },
+    "webrtc_ticket_invalid": {
+      "message": "Nem sikerült feldolgozni az X-Sense WebRTC-jegyet."
+    },
+    "webrtc_ticket_expired": {
+      "message": "Az X-Sense WebRTC-jegy lejárt."
+    },
+    "webrtc_start_failed": {
+      "message": "Az X-Sense WebRTC indítása sikertelen: {error}"
+    },
+    "force_arm_not_pending_home": {
+      "message": "Nincs függőben kényszerített X-Sense-élesítés a(z) Otthon módhoz"
+    },
+    "force_arm_not_pending_away": {
+      "message": "Nincs függőben kényszerített X-Sense-élesítés a(z) Távol módhoz"
+    },
+    "mqtt_subscription_rejected": {
+      "message": "Az MQTT-feliratkozás elutasítva."
+    },
+    "fire_drill_firmware_required": {
+      "message": "A tűzriadógyakorlathoz SBS50 {version} vagy újabb firmware szükséges."
+    },
+    "broker_firmware_required": {
+      "message": "A helyi MQTT-hez SBS50 {version} vagy újabb firmware szükséges."
+    },
+    "cloud_command_local_only": {
+      "message": "A tűzriadógyakorlat felhőparancs, csak helyi MQTT módban nem érhető el."
+    },
+    "mute_co_state_unsafe": {
+      "message": "A(z) {model} riasztása a jelentett CO-állapot mellett nem némítható el."
     }
   },
   "selector": {
@@ -1260,6 +1380,18 @@
     "unprovided_backup_entities": {
       "title": "Importált X-Sense-entitások ellenőrzése",
       "description": "Ezek az entitások nem voltak elérhetők az importáláskor. Beállításaikat és hivatkozásaikat megőriztük:\n\n{entities}\n\nEllenőrizze a kapcsolódó automatizálásokat, szkripteket és irányítópultokat. A felesleges entitásokat saját maga távolítsa el a Beállítások > Eszközök és szolgáltatások > Entitások alatt. A törlés nem frissíti a hivatkozásokat. Semmi nem törlődik automatikusan."
+    }
+  },
+  "config_panel": {
+    "media": {
+      "recordings_title": "X-Sense felvételek",
+      "no_cached_recordings": "Még nem találhatók gyorsítótárazott felvételek",
+      "no_clips": "Nincsenek klipek",
+      "no_sd_cameras": "Nem található SD-kártyás rögzítést támogató X-Sense kamera.",
+      "stale_cache": "Elavult felvétel-gyorsítótár használata: {error}",
+      "refresh_failed": "Nem sikerült frissíteni az X-Sense felvételeket: {error}",
+      "not_configured": "Nincs X-Sense fiók konfigurálva.",
+      "no_cameras_found_sentence": "Nem található kamera."
     }
   }
 }

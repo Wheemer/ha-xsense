@@ -117,7 +117,13 @@
       "local_mqtt_station_not_connected": "SBS50 ще не повідомила про підключення до MQTT-брокера. Її датчики продовжують використовувати хмару. Повторіть спробу після підключення.",
       "local_mqtt_invalid_host": "Введіть IPv4-адресу брокера, а не ім’я хоста чи URL.",
       "invalid_recording_media_path": "Використовуйте папку під /media.",
-      "local_mqtt_failed": "Не вдалося налаштувати локальний MQTT."
+      "local_mqtt_failed": "Не вдалося налаштувати локальний MQTT.",
+      "local_mqtt_settings_cloud_required": "Для налаштування SBS50 потрібен підключений сеанс MQTT хмари X-Sense.",
+      "local_mqtt_settings_pending": "Зміна налаштувань SBS50 уже очікує підтвердження.",
+      "local_mqtt_settings_disconnected": "З’єднання MQTT з хмарою X-Sense перервано до збереження налаштувань.",
+      "local_mqtt_broker_rejected": "SBS50 відхилила конфігурацію брокера.",
+      "local_mqtt_broker_unconfirmed": "SBS50 не підтвердила налаштування брокера або з’єднання.",
+      "local_mqtt_broker_firmware_required": "Локальний MQTT потребує прошивку SBS50 1.7.0 або новішу."
     },
     "abort": {
       "local_mqtt_existing": "Налаштування станції не змінено. Для підтримуваних сповіщувачів у параметрах підключення пристрою можна вибрати лише локальний MQTT.",
@@ -888,6 +894,120 @@
     },
     "force_arm_request_failed": {
       "message": "Не вдалося виконати запит на примусове взяття X-Sense під охорону."
+    },
+    "settings_cloud_required": {
+      "message": "Для налаштування {device} потрібен підключений сеанс MQTT хмари X-Sense."
+    },
+    "settings_pending": {
+      "message": "Зміна налаштувань {device} уже очікує підтвердження."
+    },
+    "settings_disconnected": {
+      "message": "З’єднання MQTT з хмарою X-Sense перервано до збереження налаштувань."
+    },
+    "broker_rejected": {
+      "message": "SBS50 відхилила конфігурацію брокера."
+    },
+    "broker_unconfirmed": {
+      "message": "SBS50 не підтвердила налаштування брокера або з’єднання."
+    },
+    "night_schedule_mqtt_required": {
+      "message": "Нічні розклади сполучених пристроїв потребують X-Sense MQTT."
+    },
+    "night_schedule_pending": {
+      "message": "Зміна нічного розкладу вже очікує підтвердження."
+    },
+    "night_schedule_unconfirmed": {
+      "message": "Сповіщувач не підтвердив нічний розклад."
+    },
+    "setting_unconfirmed": {
+      "message": "{device} не підтвердило зміну налаштування."
+    },
+    "invalid_sbs0a_setting": {
+      "message": "Неприпустиме налаштування SBS0A."
+    },
+    "local_control_unavailable": {
+      "message": "Відповідне локальне керування MQTT недоступне."
+    },
+    "media_no_camera": {
+      "message": "Записи X-Sense недоступні без підтримуваної камери."
+    },
+    "media_unknown_camera": {
+      "message": "Невідома камера X-Sense."
+    },
+    "media_unknown_recording": {
+      "message": "Невідомий запис X-Sense."
+    },
+    "media_unknown_identifier": {
+      "message": "Невідомий ідентифікатор медіа записів X-Sense."
+    },
+    "media_invalid_identifier": {
+      "message": "Неприпустимий ідентифікатор запису X-Sense."
+    },
+    "media_waiting_sync": {
+      "message": "Запис X-Sense очікує фонової синхронізації."
+    },
+    "media_playback_url_missing": {
+      "message": "URL відтворення запису X-Sense недоступна."
+    },
+    "media_cached_unavailable": {
+      "message": "Кешований запис більше недоступний."
+    },
+    "media_direct_url_missing": {
+      "message": "Запис X-Sense не містив прямої URL медіа."
+    },
+    "media_not_playable": {
+      "message": "Запис X-Sense не був медіафайлом, придатним для відтворення в браузері."
+    },
+    "media_not_hls": {
+      "message": "Прямий запис X-Sense не був списком відтворення HLS."
+    },
+    "media_cache_failed": {
+      "message": "Не вдалося кешувати запис X-Sense як медіа."
+    },
+    "media_hls_cache_failed": {
+      "message": "Не вдалося кешувати запис HLS X-Sense як медіа."
+    },
+    "media_hls_cache_empty": {
+      "message": "Під час кешування запису HLS X-Sense медіафайл не було створено."
+    },
+    "media_hls_segment_failed": {
+      "message": "Не вдалося підготувати початковий сегмент запису HLS X-Sense до відтворення."
+    },
+    "webrtc_unsupported": {
+      "message": "Камера не підтримує X-Sense WebRTC."
+    },
+    "webrtc_ticket_unavailable": {
+      "message": "Не вдалося отримати квиток X-Sense WebRTC."
+    },
+    "webrtc_ticket_invalid": {
+      "message": "Не вдалося обробити квиток X-Sense WebRTC."
+    },
+    "webrtc_ticket_expired": {
+      "message": "Термін дії квитка X-Sense WebRTC минув."
+    },
+    "webrtc_start_failed": {
+      "message": "Не вдалося запустити X-Sense WebRTC: {error}"
+    },
+    "force_arm_not_pending_home": {
+      "message": "Примусове взяття X-Sense під охорону не очікується для режиму Вдома"
+    },
+    "force_arm_not_pending_away": {
+      "message": "Примусове взяття X-Sense під охорону не очікується для режиму Поза домом"
+    },
+    "mqtt_subscription_rejected": {
+      "message": "Підписку MQTT відхилено."
+    },
+    "fire_drill_firmware_required": {
+      "message": "Навчальна пожежна тривога потребує прошивку SBS50 {version} або новішу."
+    },
+    "broker_firmware_required": {
+      "message": "Локальний MQTT потребує прошивку SBS50 {version} або новішу."
+    },
+    "cloud_command_local_only": {
+      "message": "Навчальна пожежна тривога є хмарною командою і недоступна в режимі лише локального MQTT."
+    },
+    "mute_co_state_unsafe": {
+      "message": "Звуковий сигнал тривоги {model} не можна вимкнути за повідомленого стану CO."
     }
   },
   "selector": {
@@ -1260,6 +1380,18 @@
     "unprovided_backup_entities": {
       "title": "Перевірте імпортовані сутності X-Sense",
       "description": "Ці сутності були недоступні під час імпорту. Їхні налаштування та посилання збережено:\n\n{entities}\n\nПеревірте пов’язані автоматизації, скрипти й панелі. Непотрібні сутності видаліть самостійно в Налаштування > Пристрої та служби > Сутності. Видалення не оновлює посилання. Нічого не видаляється автоматично."
+    }
+  },
+  "config_panel": {
+    "media": {
+      "recordings_title": "Записи X-Sense",
+      "no_cached_recordings": "Кешовані записи поки не знайдено",
+      "no_clips": "Немає кліпів",
+      "no_sd_cameras": "Не знайдено камер X-Sense з підтримкою запису на SD-картку.",
+      "stale_cache": "Використовується застарілий кеш записів: {error}",
+      "refresh_failed": "Не вдалося оновити записи X-Sense: {error}",
+      "not_configured": "обліковий запис X-Sense не налаштовано.",
+      "no_cameras_found_sentence": "Камери не знайдено."
     }
   }
 }

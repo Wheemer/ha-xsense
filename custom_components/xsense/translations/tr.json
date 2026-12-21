@@ -117,7 +117,13 @@
       "local_mqtt_station_not_connected": "SBS50 henüz MQTT aracısına bağlantı bildirmedi. Dedektörleri bulutu kullanmaya devam ediyor. Bağlandıktan sonra yeniden deneyin.",
       "local_mqtt_invalid_host": "Ana makine adı veya URL değil, aracının IPv4 adresini girin.",
       "invalid_recording_media_path": "/media altında bir klasör kullanın.",
-      "local_mqtt_failed": "Yerel MQTT yapılandırılamadı."
+      "local_mqtt_failed": "Yerel MQTT yapılandırılamadı.",
+      "local_mqtt_settings_cloud_required": "SBS50 ayarları, bağlı bir X-Sense bulut MQTT oturumu gerektirir.",
+      "local_mqtt_settings_pending": "Bir SBS50 ayar değişikliği zaten onay bekliyor.",
+      "local_mqtt_settings_disconnected": "Ayarlar kaydedilmeden önce X-Sense bulut MQTT bağlantısı kesildi.",
+      "local_mqtt_broker_rejected": "SBS50, aracı yapılandırmasını reddetti.",
+      "local_mqtt_broker_unconfirmed": "SBS50, aracı ayarlarını veya bağlantıyı onaylamadı.",
+      "local_mqtt_broker_firmware_required": "Yerel MQTT, SBS50 1.7.0 veya daha yeni ürün yazılımı gerektirir."
     },
     "abort": {
       "local_mqtt_existing": "İstasyon ayarları değiştirilmedi. Desteklenen dedektörlerde yalnızca yerel MQTT kullanmak için cihaz bağlantısı ayarını seçin.",
@@ -888,6 +894,120 @@
     },
     "force_arm_request_failed": {
       "message": "X-Sense zorla kurma isteği başarısız oldu."
+    },
+    "settings_cloud_required": {
+      "message": "{device} ayarları, bağlı bir X-Sense bulut MQTT oturumu gerektirir."
+    },
+    "settings_pending": {
+      "message": "Bir {device} ayar değişikliği zaten onay bekliyor."
+    },
+    "settings_disconnected": {
+      "message": "Ayarlar kaydedilmeden önce X-Sense bulut MQTT bağlantısı kesildi."
+    },
+    "broker_rejected": {
+      "message": "SBS50, aracı yapılandırmasını reddetti."
+    },
+    "broker_unconfirmed": {
+      "message": "SBS50, aracı ayarlarını veya bağlantıyı onaylamadı."
+    },
+    "night_schedule_mqtt_required": {
+      "message": "Eşleştirilmiş cihazların gece programları X-Sense MQTT gerektirir."
+    },
+    "night_schedule_pending": {
+      "message": "Bir gece programı değişikliği zaten onay bekliyor."
+    },
+    "night_schedule_unconfirmed": {
+      "message": "Dedektör gece programını onaylamadı."
+    },
+    "setting_unconfirmed": {
+      "message": "{device} ayar değişikliğini onaylamadı."
+    },
+    "invalid_sbs0a_setting": {
+      "message": "Geçersiz SBS0A ayarı."
+    },
+    "local_control_unavailable": {
+      "message": "İlgili yerel MQTT kontrolü kullanılamıyor."
+    },
+    "media_no_camera": {
+      "message": "X-Sense kayıtları desteklenen bir kamera olmadan kullanılamaz."
+    },
+    "media_unknown_camera": {
+      "message": "Bilinmeyen X-Sense kamerası."
+    },
+    "media_unknown_recording": {
+      "message": "Bilinmeyen X-Sense kaydı."
+    },
+    "media_unknown_identifier": {
+      "message": "Bilinmeyen X-Sense kayıt medya tanımlayıcısı."
+    },
+    "media_invalid_identifier": {
+      "message": "Geçersiz X-Sense kayıt tanımlayıcısı."
+    },
+    "media_waiting_sync": {
+      "message": "X-Sense kaydı arka plan eşitlemesini bekliyor."
+    },
+    "media_playback_url_missing": {
+      "message": "X-Sense kaydının oynatma URL’si kullanılamıyor."
+    },
+    "media_cached_unavailable": {
+      "message": "Önbelleğe alınmış kayıt artık kullanılamıyor."
+    },
+    "media_direct_url_missing": {
+      "message": "X-Sense kaydı doğrudan medya URL’si içermiyordu."
+    },
+    "media_not_playable": {
+      "message": "X-Sense kaydı tarayıcıda oynatılabilir medya değildi."
+    },
+    "media_not_hls": {
+      "message": "X-Sense doğrudan kaydı bir HLS oynatma listesi değildi."
+    },
+    "media_cache_failed": {
+      "message": "X-Sense kaydı medya olarak önbelleğe alınamadı."
+    },
+    "media_hls_cache_failed": {
+      "message": "X-Sense HLS kaydı medya olarak önbelleğe alınamadı."
+    },
+    "media_hls_cache_empty": {
+      "message": "X-Sense HLS kayıt önbelleği medya oluşturmadı."
+    },
+    "media_hls_segment_failed": {
+      "message": "X-Sense HLS kaydının başlangıç bölümü oynatma için hazırlanamadı."
+    },
+    "webrtc_unsupported": {
+      "message": "Kamera X-Sense WebRTC’yi desteklemiyor."
+    },
+    "webrtc_ticket_unavailable": {
+      "message": "X-Sense WebRTC bileti alınamadı."
+    },
+    "webrtc_ticket_invalid": {
+      "message": "X-Sense WebRTC bileti ayrıştırılamadı."
+    },
+    "webrtc_ticket_expired": {
+      "message": "X-Sense WebRTC biletinin süresi doldu."
+    },
+    "webrtc_start_failed": {
+      "message": "X-Sense WebRTC başlatılamadı: {error}"
+    },
+    "force_arm_not_pending_home": {
+      "message": "Evde modu için bekleyen X-Sense zorla kurma işlemi yok"
+    },
+    "force_arm_not_pending_away": {
+      "message": "Dışarıda modu için bekleyen X-Sense zorla kurma işlemi yok"
+    },
+    "mqtt_subscription_rejected": {
+      "message": "MQTT aboneliği reddedildi."
+    },
+    "fire_drill_firmware_required": {
+      "message": "Yangın alarmı tatbikatı SBS50 {version} veya daha yeni ürün yazılımı gerektirir."
+    },
+    "broker_firmware_required": {
+      "message": "Yerel MQTT, SBS50 {version} veya daha yeni ürün yazılımı gerektirir."
+    },
+    "cloud_command_local_only": {
+      "message": "Yangın alarmı tatbikatı bir bulut komutudur ve yalnızca yerel MQTT modunda kullanılamaz."
+    },
+    "mute_co_state_unsafe": {
+      "message": "Bildirilen CO durumunda {model} alarmı susturulamaz."
     }
   },
   "selector": {
@@ -1260,6 +1380,18 @@
     "unprovided_backup_entities": {
       "title": "İçe aktarılan X-Sense varlıklarını inceleyin",
       "description": "Bu varlıklar içe aktarma sırasında kullanılamıyordu. Ayarları ve başvuruları korundu:\n\n{entities}\n\nİlgili otomasyonları, betikleri ve panoları inceleyin. Gereksiz varlıkları Ayarlar > Cihazlar ve hizmetler > Varlıklar bölümünden kendiniz kaldırın. Silme işlemi başvuruları güncellemez. Hiçbir şey otomatik olarak silinmez."
+    }
+  },
+  "config_panel": {
+    "media": {
+      "recordings_title": "X-Sense Kayıtları",
+      "no_cached_recordings": "Henüz önbelleğe alınmış kayıt bulunamadı",
+      "no_clips": "Klip yok",
+      "no_sd_cameras": "SD kart kaydını destekleyen X-Sense kamerası bulunamadı.",
+      "stale_cache": "Güncel olmayan kayıt önbelleği kullanılıyor: {error}",
+      "refresh_failed": "X-Sense kayıtları yenilenemedi: {error}",
+      "not_configured": "Hiçbir X-Sense hesabı yapılandırılmadı.",
+      "no_cameras_found_sentence": "Kamera bulunamadı."
     }
   }
 }

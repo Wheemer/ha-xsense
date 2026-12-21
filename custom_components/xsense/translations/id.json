@@ -117,7 +117,13 @@
       "local_mqtt_station_not_connected": "SBS50 belum melaporkan koneksi ke broker MQTT. Detektornya masih menggunakan cloud. Coba lagi setelah terhubung.",
       "local_mqtt_invalid_host": "Masukkan alamat IPv4 broker, bukan nama host atau URL.",
       "invalid_recording_media_path": "Gunakan folder di bawah /media.",
-      "local_mqtt_failed": "Tidak dapat mengonfigurasi MQTT lokal."
+      "local_mqtt_failed": "Tidak dapat mengonfigurasi MQTT lokal.",
+      "local_mqtt_settings_cloud_required": "Pengaturan SBS50 memerlukan sesi MQTT cloud X-Sense yang terhubung.",
+      "local_mqtt_settings_pending": "Perubahan pengaturan SBS50 sudah menunggu konfirmasi.",
+      "local_mqtt_settings_disconnected": "MQTT cloud X-Sense terputus sebelum pengaturan disimpan.",
+      "local_mqtt_broker_rejected": "SBS50 menolak konfigurasi broker.",
+      "local_mqtt_broker_unconfirmed": "SBS50 tidak mengonfirmasi pengaturan broker atau koneksi.",
+      "local_mqtt_broker_firmware_required": "MQTT lokal memerlukan firmware SBS50 1.7.0 atau lebih baru."
     },
     "abort": {
       "local_mqtt_existing": "Pengaturan stasiun tidak berubah. Pilih koneksi perangkat untuk memakai MQTT lokal saja pada detektor yang didukung.",
@@ -888,6 +894,120 @@
     },
     "force_arm_request_failed": {
       "message": "Permintaan pengaktifan paksa X-Sense gagal."
+    },
+    "settings_cloud_required": {
+      "message": "Pengaturan {device} memerlukan sesi MQTT cloud X-Sense yang terhubung."
+    },
+    "settings_pending": {
+      "message": "Perubahan pengaturan {device} sudah menunggu konfirmasi."
+    },
+    "settings_disconnected": {
+      "message": "MQTT cloud X-Sense terputus sebelum pengaturan disimpan."
+    },
+    "broker_rejected": {
+      "message": "SBS50 menolak konfigurasi broker."
+    },
+    "broker_unconfirmed": {
+      "message": "SBS50 tidak mengonfirmasi pengaturan broker atau koneksi."
+    },
+    "night_schedule_mqtt_required": {
+      "message": "Jadwal malam perangkat yang dipasangkan memerlukan X-Sense MQTT."
+    },
+    "night_schedule_pending": {
+      "message": "Perubahan jadwal malam sudah menunggu konfirmasi."
+    },
+    "night_schedule_unconfirmed": {
+      "message": "Detektor tidak mengonfirmasi jadwal malam."
+    },
+    "setting_unconfirmed": {
+      "message": "{device} tidak mengonfirmasi perubahan pengaturan."
+    },
+    "invalid_sbs0a_setting": {
+      "message": "Pengaturan SBS0A tidak valid."
+    },
+    "local_control_unavailable": {
+      "message": "Kontrol MQTT lokal yang sesuai tidak tersedia."
+    },
+    "media_no_camera": {
+      "message": "Rekaman X-Sense tidak tersedia tanpa kamera yang didukung."
+    },
+    "media_unknown_camera": {
+      "message": "Kamera X-Sense tidak dikenal."
+    },
+    "media_unknown_recording": {
+      "message": "Rekaman X-Sense tidak dikenal."
+    },
+    "media_unknown_identifier": {
+      "message": "Pengenal media rekaman X-Sense tidak dikenal."
+    },
+    "media_invalid_identifier": {
+      "message": "Pengenal rekaman X-Sense tidak valid."
+    },
+    "media_waiting_sync": {
+      "message": "Rekaman X-Sense menunggu sinkronisasi latar belakang."
+    },
+    "media_playback_url_missing": {
+      "message": "URL pemutaran rekaman X-Sense tidak tersedia."
+    },
+    "media_cached_unavailable": {
+      "message": "Rekaman yang di-cache tidak lagi tersedia."
+    },
+    "media_direct_url_missing": {
+      "message": "Rekaman X-Sense tidak menyertakan URL media langsung."
+    },
+    "media_not_playable": {
+      "message": "Rekaman X-Sense bukan media yang dapat diputar di browser."
+    },
+    "media_not_hls": {
+      "message": "Rekaman langsung X-Sense bukan daftar putar HLS."
+    },
+    "media_cache_failed": {
+      "message": "Rekaman X-Sense tidak dapat di-cache sebagai media."
+    },
+    "media_hls_cache_failed": {
+      "message": "Rekaman HLS X-Sense tidak dapat di-cache sebagai media."
+    },
+    "media_hls_cache_empty": {
+      "message": "Cache rekaman HLS X-Sense tidak membuat media."
+    },
+    "media_hls_segment_failed": {
+      "message": "Segmen awal rekaman HLS X-Sense tidak dapat disiapkan untuk pemutaran."
+    },
+    "webrtc_unsupported": {
+      "message": "Kamera tidak mendukung X-Sense WebRTC."
+    },
+    "webrtc_ticket_unavailable": {
+      "message": "Tidak dapat memperoleh tiket X-Sense WebRTC."
+    },
+    "webrtc_ticket_invalid": {
+      "message": "Tidak dapat mengurai tiket X-Sense WebRTC."
+    },
+    "webrtc_ticket_expired": {
+      "message": "Tiket X-Sense WebRTC kedaluwarsa."
+    },
+    "webrtc_start_failed": {
+      "message": "X-Sense WebRTC gagal dimulai: {error}"
+    },
+    "force_arm_not_pending_home": {
+      "message": "Pengaktifan paksa X-Sense tidak tertunda untuk mode Di rumah"
+    },
+    "force_arm_not_pending_away": {
+      "message": "Pengaktifan paksa X-Sense tidak tertunda untuk mode Pergi"
+    },
+    "mqtt_subscription_rejected": {
+      "message": "Langganan MQTT ditolak."
+    },
+    "fire_drill_firmware_required": {
+      "message": "Latihan alarm kebakaran memerlukan firmware SBS50 {version} atau lebih baru."
+    },
+    "broker_firmware_required": {
+      "message": "MQTT lokal memerlukan firmware SBS50 {version} atau lebih baru."
+    },
+    "cloud_command_local_only": {
+      "message": "Latihan alarm kebakaran adalah perintah cloud dan tidak tersedia dalam mode hanya MQTT lokal."
+    },
+    "mute_co_state_unsafe": {
+      "message": "Alarm {model} tidak dapat dibisukan dengan status CO yang dilaporkan."
     }
   },
   "selector": {
@@ -1260,6 +1380,18 @@
     "unprovided_backup_entities": {
       "title": "Tinjau entitas X-Sense yang diimpor",
       "description": "Entitas ini tidak tersedia saat diimpor. Pengaturan dan referensinya telah dipertahankan:\n\n{entities}\n\nPeriksa otomatisasi, skrip, dan dasbor terkait. Hapus sendiri entitas yang tidak diperlukan melalui Pengaturan > Perangkat dan layanan > Entitas. Penghapusan tidak memperbarui referensi. Tidak ada yang dihapus secara otomatis."
+    }
+  },
+  "config_panel": {
+    "media": {
+      "recordings_title": "Rekaman X-Sense",
+      "no_cached_recordings": "Belum ditemukan rekaman yang di-cache",
+      "no_clips": "Tidak ada klip",
+      "no_sd_cameras": "Tidak ditemukan kamera X-Sense yang mendukung perekaman ke kartu SD.",
+      "stale_cache": "Menggunakan cache rekaman yang sudah usang: {error}",
+      "refresh_failed": "Tidak dapat memperbarui rekaman X-Sense: {error}",
+      "not_configured": "Tidak ada X-Sense akun yang dikonfigurasi.",
+      "no_cameras_found_sentence": "Tidak ada kamera yang ditemukan."
     }
   }
 }

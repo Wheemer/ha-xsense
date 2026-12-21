@@ -117,7 +117,13 @@
       "local_mqtt_station_not_connected": "SBS50 har ikke meldt om forbindelse til MQTT-megleren ennå. Detektorene bruker fortsatt skyen. Prøv igjen etter tilkobling.",
       "local_mqtt_invalid_host": "Skriv inn meglerens IPv4-adresse, ikke et vertsnavn eller en URL.",
       "invalid_recording_media_path": "Bruk en mappe under /media.",
-      "local_mqtt_failed": "Kunne ikke konfigurere lokal MQTT."
+      "local_mqtt_failed": "Kunne ikke konfigurere lokal MQTT.",
+      "local_mqtt_settings_cloud_required": "Innstillinger for SBS50 krever en tilkoblet X-Sense-sky-MQTT-økt.",
+      "local_mqtt_settings_pending": "En innstillingsendring for SBS50 venter allerede på bekreftelse.",
+      "local_mqtt_settings_disconnected": "X-Sense-sky-MQTT ble frakoblet før innstillingene ble lagret.",
+      "local_mqtt_broker_rejected": "SBS50 avviste meglerkonfigurasjonen.",
+      "local_mqtt_broker_unconfirmed": "SBS50 bekreftet ikke meglerinnstillingene eller tilkoblingen.",
+      "local_mqtt_broker_firmware_required": "Lokal MQTT krever SBS50-fastvare 1.7.0 eller nyere."
     },
     "abort": {
       "local_mqtt_existing": "Stasjonens innstillinger er uendret. Velg enhetstilkobling for å bruke bare lokal MQTT på støttede detektorer.",
@@ -888,6 +894,120 @@
     },
     "force_arm_request_failed": {
       "message": "Forespørselen om tvangsaktivering av X-Sense mislyktes."
+    },
+    "settings_cloud_required": {
+      "message": "Innstillinger for {device} krever en tilkoblet X-Sense-sky-MQTT-økt."
+    },
+    "settings_pending": {
+      "message": "En innstillingsendring for {device} venter allerede på bekreftelse."
+    },
+    "settings_disconnected": {
+      "message": "X-Sense-sky-MQTT ble frakoblet før innstillingene ble lagret."
+    },
+    "broker_rejected": {
+      "message": "SBS50 avviste meglerkonfigurasjonen."
+    },
+    "broker_unconfirmed": {
+      "message": "SBS50 bekreftet ikke meglerinnstillingene eller tilkoblingen."
+    },
+    "night_schedule_mqtt_required": {
+      "message": "Nattplaner for parede enheter krever X-Sense MQTT."
+    },
+    "night_schedule_pending": {
+      "message": "En endring av nattplanen venter allerede på bekreftelse."
+    },
+    "night_schedule_unconfirmed": {
+      "message": "Detektoren bekreftet ikke nattplanen."
+    },
+    "setting_unconfirmed": {
+      "message": "{device} bekreftet ikke innstillingsendringen."
+    },
+    "invalid_sbs0a_setting": {
+      "message": "Ugyldig SBS0A-innstilling."
+    },
+    "local_control_unavailable": {
+      "message": "Den tilsvarende lokale MQTT-styringen er utilgjengelig."
+    },
+    "media_no_camera": {
+      "message": "X-Sense-opptak er utilgjengelige uten et støttet kamera."
+    },
+    "media_unknown_camera": {
+      "message": "Ukjent X-Sense-kamera."
+    },
+    "media_unknown_recording": {
+      "message": "Ukjent X-Sense-opptak."
+    },
+    "media_unknown_identifier": {
+      "message": "Ukjent medieidentifikator for X-Sense-opptak."
+    },
+    "media_invalid_identifier": {
+      "message": "Ugyldig X-Sense-opptaksidentifikator."
+    },
+    "media_waiting_sync": {
+      "message": "X-Sense-opptaket venter på bakgrunnssynkronisering."
+    },
+    "media_playback_url_missing": {
+      "message": "Avspillings-URL for X-Sense-opptaket er utilgjengelig."
+    },
+    "media_cached_unavailable": {
+      "message": "Det mellomlagrede opptaket er ikke lenger tilgjengelig."
+    },
+    "media_direct_url_missing": {
+      "message": "X-Sense-opptaket inneholdt ingen direkte medie-URL."
+    },
+    "media_not_playable": {
+      "message": "X-Sense-opptaket var ikke nettleseravspillbare medier."
+    },
+    "media_not_hls": {
+      "message": "Det direkte X-Sense-opptaket var ikke en HLS-spilleliste."
+    },
+    "media_cache_failed": {
+      "message": "X-Sense-opptaket kunne ikke mellomlagres som medier."
+    },
+    "media_hls_cache_failed": {
+      "message": "X-Sense-HLS-opptaket kunne ikke mellomlagres som medier."
+    },
+    "media_hls_cache_empty": {
+      "message": "X-Sense-HLS-opptaksbufferen opprettet ingen medier."
+    },
+    "media_hls_segment_failed": {
+      "message": "Det første segmentet av X-Sense-HLS-opptaket kunne ikke klargjøres for avspilling."
+    },
+    "webrtc_unsupported": {
+      "message": "Kameraet støtter ikke X-Sense WebRTC."
+    },
+    "webrtc_ticket_unavailable": {
+      "message": "Kunne ikke hente en X-Sense-WebRTC-billett."
+    },
+    "webrtc_ticket_invalid": {
+      "message": "Kunne ikke tolke X-Sense-WebRTC-billetten."
+    },
+    "webrtc_ticket_expired": {
+      "message": "X-Sense-WebRTC-billetten er utløpt."
+    },
+    "webrtc_start_failed": {
+      "message": "X-Sense WebRTC kunne ikke starte: {error}"
+    },
+    "force_arm_not_pending_home": {
+      "message": "Ingen tvungen X-Sense-aktivering venter for modusen Hjemme"
+    },
+    "force_arm_not_pending_away": {
+      "message": "Ingen tvungen X-Sense-aktivering venter for modusen Borte"
+    },
+    "mqtt_subscription_rejected": {
+      "message": "MQTT-abonnementet ble avvist."
+    },
+    "fire_drill_firmware_required": {
+      "message": "Brannøvelsen krever SBS50-fastvare {version} eller nyere."
+    },
+    "broker_firmware_required": {
+      "message": "Lokal MQTT krever SBS50-fastvare {version} eller nyere."
+    },
+    "cloud_command_local_only": {
+      "message": "Brannøvelsen er en skykommando og er utilgjengelig i modusen kun lokal MQTT."
+    },
+    "mute_co_state_unsafe": {
+      "message": "Alarmen på {model} kan ikke dempes med den rapporterte CO-tilstanden."
     }
   },
   "selector": {
@@ -1260,6 +1380,18 @@
     "unprovided_backup_entities": {
       "title": "Se gjennom importerte X-Sense-entiteter",
       "description": "Disse entitetene var ikke tilgjengelige ved import. Innstillingene og referansene deres er bevart:\n\n{entities}\n\nKontroller tilknyttede automasjoner, skript og kontrollpaneler. Fjern unødvendige entiteter selv under Innstillinger > Enheter og tjenester > Entiteter. Sletting oppdaterer ikke referanser. Ingenting slettes automatisk."
+    }
+  },
+  "config_panel": {
+    "media": {
+      "recordings_title": "X-Sense-opptak",
+      "no_cached_recordings": "Ingen mellomlagrede opptak funnet ennå",
+      "no_clips": "Ingen klipp",
+      "no_sd_cameras": "Ingen X-Sense-kameraer med støtte for SD-kortopptak funnet.",
+      "stale_cache": "Bruker utdatert opptaksbuffer: {error}",
+      "refresh_failed": "Kunne ikke oppdatere X-Sense-opptak: {error}",
+      "not_configured": "Ingen X-Sense-konto er konfigurert.",
+      "no_cameras_found_sentence": "Ingen kameraer funnet."
     }
   }
 }

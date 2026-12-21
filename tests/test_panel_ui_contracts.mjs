@@ -141,7 +141,8 @@ test("deletion invalidates old loads and reports a partial cleanup", async () =>
   old.resolve(data(1));
   await pending;
   assert.equal(panel.data.generation, 2);
-  assert.deepEqual(JSON.parse(panel.notice), { key: "cacheClearSummary", params: { deleted: "1", remaining: "2" } });
+  assert.deepEqual(JSON.parse(panel.messageText(panel.notice)),
+    { key: "cacheClearSummary", params: { deleted: 1, remaining: 2 } });
 });
 
 test("failed deletion reload never shows the success notice", async () => {
@@ -173,7 +174,32 @@ test("structured HTTP conflict displays the existing localized message", async (
   const { panel } = fixture();
   panel._hass.callApi = async () => { throw { status_code: 409, message: "Conflict" }; };
   await panel.deleteCache("clip", "entry");
-  assert.equal(panel.error, panel.t("recordingInUse"));
+  assert.equal(panel.messageText(panel.error), panel.t("recordingInUse"));
+});
+
+test("stored notices and deletion conflicts retranslate without repeating a request", async () => {
+  const { panel } = fixture();
+  panel._hass.callApi = async () => { throw {status_code:409}; };
+  await panel.deleteCache("clip", "entry");
+  panel.notice = {key:"cacheClearSummary",params:{deleted:2,remaining:3}};
+  const before = panel.renderMessages();
+  panel._hass.language = "de";
+  const after = panel.renderMessages();
+  assert.notEqual(after, before);
+  assert.ok(after.includes(panel.t("recordingInUse")));
+  assert.ok(after.includes(panel.t("cacheClearSummary", {deleted:2,remaining:3})));
+  assert.ok(!after.includes("[object Object]"));
+});
+
+test("changing language after an initial API failure updates the message without a reload", () => {
+  const {panel} = fixture();
+  panel.error = panel.apiErrorValue({});
+  panel._displayLocaleKey = panel.displayLocaleKey();
+  let loads = 0;
+  panel.loadData = () => {loads++;};
+  panel.hass = {...panel._hass,language:"de"};
+  assert.equal(loads, 0);
+  assert.ok(panel.renderMessages().includes(panel.t("unreadableError")));
 });
 
 test("valid and empty routes clear only the missing-route error", () => {

@@ -452,7 +452,13 @@
       "local_mqtt_station_not_connected": "The SBS50 has not reported a broker connection. Its detectors remain on cloud. Try again once it connects.",
       "local_mqtt_invalid_host": "Enter the broker's IPv4 address, not a hostname or URL.",
       "invalid_recording_media_path": "Use a folder under /media.",
-      "local_mqtt_failed": "Unable to configure local MQTT. Check the broker settings and base station firmware support."
+      "local_mqtt_failed": "Unable to configure local MQTT. Check the broker settings and base station firmware support.",
+      "local_mqtt_settings_cloud_required": "SBS50 settings require a connected X-Sense cloud MQTT session.",
+      "local_mqtt_settings_pending": "A settings change for SBS50 is already pending.",
+      "local_mqtt_settings_disconnected": "X-Sense cloud MQTT disconnected before saving settings.",
+      "local_mqtt_broker_rejected": "SBS50 rejected the broker configuration.",
+      "local_mqtt_broker_unconfirmed": "SBS50 did not confirm the broker settings or connection.",
+      "local_mqtt_broker_firmware_required": "Local MQTT requires SBS50 firmware 1.7.0 or newer."
     },
     "abort": {
       "local_mqtt_existing": "This station's supported detectors are already using Local MQTT only.",
@@ -1229,6 +1235,120 @@
     },
     "mqtt_error": {
       "message": "Error talking to MQTT: {error}"
+    },
+    "settings_cloud_required": {
+      "message": "{device} settings require a connected X-Sense cloud MQTT session."
+    },
+    "settings_pending": {
+      "message": "A settings change for {device} is already pending."
+    },
+    "settings_disconnected": {
+      "message": "X-Sense cloud MQTT disconnected before saving settings."
+    },
+    "broker_rejected": {
+      "message": "SBS50 rejected the broker configuration."
+    },
+    "broker_unconfirmed": {
+      "message": "SBS50 did not confirm the broker settings or connection."
+    },
+    "night_schedule_mqtt_required": {
+      "message": "Paired night schedules require X-Sense MQTT."
+    },
+    "night_schedule_pending": {
+      "message": "A night schedule change is already pending."
+    },
+    "night_schedule_unconfirmed": {
+      "message": "The detector did not confirm the night schedule."
+    },
+    "setting_unconfirmed": {
+      "message": "{device} did not confirm the setting change."
+    },
+    "invalid_sbs0a_setting": {
+      "message": "Invalid SBS0A setting."
+    },
+    "local_control_unavailable": {
+      "message": "The matching local MQTT control is unavailable."
+    },
+    "media_no_camera": {
+      "message": "X-Sense recordings are unavailable without a supported camera."
+    },
+    "media_unknown_camera": {
+      "message": "Unknown X-Sense camera."
+    },
+    "media_unknown_recording": {
+      "message": "Unknown X-Sense recording."
+    },
+    "media_unknown_identifier": {
+      "message": "Unknown X-Sense recordings media identifier."
+    },
+    "media_invalid_identifier": {
+      "message": "Invalid X-Sense recording identifier."
+    },
+    "media_waiting_sync": {
+      "message": "X-Sense recording is waiting for background sync."
+    },
+    "media_playback_url_missing": {
+      "message": "X-Sense recording playback URL is unavailable."
+    },
+    "media_cached_unavailable": {
+      "message": "The cached recording is no longer available."
+    },
+    "media_direct_url_missing": {
+      "message": "X-Sense recording did not include a direct media URL."
+    },
+    "media_not_playable": {
+      "message": "X-Sense recording was not browser-playable media."
+    },
+    "media_not_hls": {
+      "message": "X-Sense direct recording was not an HLS playlist."
+    },
+    "media_cache_failed": {
+      "message": "X-Sense recording could not be cached as media."
+    },
+    "media_hls_cache_failed": {
+      "message": "X-Sense HLS recording could not be cached as media."
+    },
+    "media_hls_cache_empty": {
+      "message": "X-Sense HLS recording cache did not create media."
+    },
+    "media_hls_segment_failed": {
+      "message": "X-Sense HLS recording leading segment could not be prepared for playback."
+    },
+    "webrtc_unsupported": {
+      "message": "Camera does not support X-Sense WebRTC."
+    },
+    "webrtc_ticket_unavailable": {
+      "message": "Unable to get an X-Sense WebRTC ticket."
+    },
+    "webrtc_ticket_invalid": {
+      "message": "Unable to parse the X-Sense WebRTC ticket."
+    },
+    "webrtc_ticket_expired": {
+      "message": "X-Sense WebRTC ticket expired."
+    },
+    "webrtc_start_failed": {
+      "message": "X-Sense WebRTC startup failed: {error}"
+    },
+    "force_arm_not_pending_home": {
+      "message": "X-Sense force arm is not pending for Home mode"
+    },
+    "force_arm_not_pending_away": {
+      "message": "X-Sense force arm is not pending for Away mode"
+    },
+    "mqtt_subscription_rejected": {
+      "message": "MQTT subscription rejected."
+    },
+    "fire_drill_firmware_required": {
+      "message": "Fire drill requires SBS50 firmware {version} or newer."
+    },
+    "broker_firmware_required": {
+      "message": "Local MQTT requires SBS50 firmware {version} or newer."
+    },
+    "cloud_command_local_only": {
+      "message": "Fire drill is a cloud command, unavailable in Local MQTT only mode."
+    },
+    "mute_co_state_unsafe": {
+      "message": "The {model} alarm cannot be silenced with the reported CO state."
     }
   },
   "selector": {
@@ -1261,6 +1381,18 @@
         "ascending": "Ascending",
         "descending": "Descending"
       }
+    }
+  },
+  "config_panel": {
+    "media": {
+      "recordings_title": "X-Sense Recordings",
+      "no_cached_recordings": "No cached recordings found yet",
+      "no_clips": "No clips",
+      "no_sd_cameras": "No X-Sense cameras with SD-card recording support found.",
+      "stale_cache": "Using stale recordings cache: {error}",
+      "refresh_failed": "Could not refresh X-Sense recordings: {error}",
+      "not_configured": "No X-Sense account is configured.",
+      "no_cameras_found_sentence": "No cameras found."
     }
   }
 }

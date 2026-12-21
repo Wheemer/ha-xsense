@@ -117,7 +117,13 @@
       "local_mqtt_station_not_connected": "SBS50 هنوز اتصال به کارگزار MQTT را گزارش نکرده است. آشکارسازهای آن همچنان از ابر استفاده می‌کنند. پس از اتصال دوباره تلاش کنید.",
       "local_mqtt_invalid_host": "نشانی IPv4 کارگزار را وارد کنید، نه نام میزبان یا URL.",
       "invalid_recording_media_path": "از پوشه ای در زیر /media استفاده کنید.",
-      "local_mqtt_failed": "پیکربندی MQTT محلی ناموفق بود."
+      "local_mqtt_failed": "پیکربندی MQTT محلی ناموفق بود.",
+      "local_mqtt_settings_cloud_required": "تنظیمات SBS50 به نشست MQTT متصل به ابر X-Sense نیاز دارد.",
+      "local_mqtt_settings_pending": "یک تغییر تنظیمات برای SBS50 از قبل در انتظار تأیید است.",
+      "local_mqtt_settings_disconnected": "اتصال MQTT ابر X-Sense پیش از ذخیره تنظیمات قطع شد.",
+      "local_mqtt_broker_rejected": "SBS50 پیکربندی کارگزار را رد کرد.",
+      "local_mqtt_broker_unconfirmed": "SBS50 تنظیمات کارگزار یا اتصال را تأیید نکرد.",
+      "local_mqtt_broker_firmware_required": "MQTT محلی به میان‌افزار SBS50 نسخه 1.7.0 یا جدیدتر نیاز دارد."
     },
     "abort": {
       "local_mqtt_existing": "تنظیمات ایستگاه تغییر نکرد. از بخش اتصال دستگاه، MQTT صرفاً محلی را برای آشکارسازهای پشتیبانی‌شده انتخاب کنید.",
@@ -888,6 +894,120 @@
     },
     "force_arm_request_failed": {
       "message": "درخواست فعال‌سازی اجباری حفاظت X-Sense ناموفق بود."
+    },
+    "settings_cloud_required": {
+      "message": "تنظیمات {device} به نشست MQTT متصل به ابر X-Sense نیاز دارد."
+    },
+    "settings_pending": {
+      "message": "یک تغییر تنظیمات برای {device} از قبل در انتظار تأیید است."
+    },
+    "settings_disconnected": {
+      "message": "اتصال MQTT ابر X-Sense پیش از ذخیره تنظیمات قطع شد."
+    },
+    "broker_rejected": {
+      "message": "SBS50 پیکربندی کارگزار را رد کرد."
+    },
+    "broker_unconfirmed": {
+      "message": "SBS50 تنظیمات کارگزار یا اتصال را تأیید نکرد."
+    },
+    "night_schedule_mqtt_required": {
+      "message": "زمان‌بندی شبانه دستگاه‌های جفت‌شده به X-Sense MQTT نیاز دارد."
+    },
+    "night_schedule_pending": {
+      "message": "یک تغییر زمان‌بندی شبانه از قبل در انتظار تأیید است."
+    },
+    "night_schedule_unconfirmed": {
+      "message": "آشکارساز زمان‌بندی شبانه را تأیید نکرد."
+    },
+    "setting_unconfirmed": {
+      "message": "{device} تغییر تنظیمات را تأیید نکرد."
+    },
+    "invalid_sbs0a_setting": {
+      "message": "تنظیم SBS0A نامعتبر است."
+    },
+    "local_control_unavailable": {
+      "message": "کنترل MQTT محلی مربوطه در دسترس نیست."
+    },
+    "media_no_camera": {
+      "message": "ضبط‌های X-Sense بدون دوربین پشتیبانی‌شده در دسترس نیستند."
+    },
+    "media_unknown_camera": {
+      "message": "دوربین X-Sense ناشناخته است."
+    },
+    "media_unknown_recording": {
+      "message": "ضبط X-Sense ناشناخته است."
+    },
+    "media_unknown_identifier": {
+      "message": "شناسه رسانه ضبط‌های X-Sense ناشناخته است."
+    },
+    "media_invalid_identifier": {
+      "message": "شناسه ضبط X-Sense نامعتبر است."
+    },
+    "media_waiting_sync": {
+      "message": "ضبط X-Sense منتظر همگام‌سازی پس‌زمینه است."
+    },
+    "media_playback_url_missing": {
+      "message": "نشانی پخش ضبط X-Sense در دسترس نیست."
+    },
+    "media_cached_unavailable": {
+      "message": "ضبط ذخیره‌شده در حافظه نهان دیگر در دسترس نیست."
+    },
+    "media_direct_url_missing": {
+      "message": "ضبط X-Sense شامل نشانی مستقیم رسانه نبود."
+    },
+    "media_not_playable": {
+      "message": "ضبط X-Sense رسانه قابل پخش در مرورگر نبود."
+    },
+    "media_not_hls": {
+      "message": "ضبط مستقیم X-Sense فهرست پخش HLS نبود."
+    },
+    "media_cache_failed": {
+      "message": "ذخیره ضبط X-Sense به‌عنوان رسانه در حافظه نهان ممکن نشد."
+    },
+    "media_hls_cache_failed": {
+      "message": "ذخیره ضبط HLS مربوط به X-Sense به‌عنوان رسانه در حافظه نهان ممکن نشد."
+    },
+    "media_hls_cache_empty": {
+      "message": "حافظه نهان ضبط HLS مربوط به X-Sense رسانه‌ای ایجاد نکرد."
+    },
+    "media_hls_segment_failed": {
+      "message": "آماده‌سازی قطعه نخست ضبط HLS مربوط به X-Sense برای پخش ممکن نشد."
+    },
+    "webrtc_unsupported": {
+      "message": "دوربین از X-Sense WebRTC پشتیبانی نمی‌کند."
+    },
+    "webrtc_ticket_unavailable": {
+      "message": "دریافت بلیت X-Sense WebRTC ممکن نشد."
+    },
+    "webrtc_ticket_invalid": {
+      "message": "تجزیه بلیت X-Sense WebRTC ممکن نشد."
+    },
+    "webrtc_ticket_expired": {
+      "message": "بلیت X-Sense WebRTC منقضی شده است."
+    },
+    "webrtc_start_failed": {
+      "message": "راه‌اندازی X-Sense WebRTC ناموفق بود: {error}"
+    },
+    "force_arm_not_pending_home": {
+      "message": "مسلح‌سازی اجباری X-Sense برای حالت خانه در انتظار نیست"
+    },
+    "force_arm_not_pending_away": {
+      "message": "مسلح‌سازی اجباری X-Sense برای حالت بیرون در انتظار نیست"
+    },
+    "mqtt_subscription_rejected": {
+      "message": "اشتراک MQTT رد شد."
+    },
+    "fire_drill_firmware_required": {
+      "message": "تمرین هشدار آتش به میان‌افزار SBS50 نسخه {version} یا جدیدتر نیاز دارد."
+    },
+    "broker_firmware_required": {
+      "message": "MQTT محلی به میان‌افزار SBS50 نسخه {version} یا جدیدتر نیاز دارد."
+    },
+    "cloud_command_local_only": {
+      "message": "تمرین هشدار آتش فرمانی ابری است و در حالت فقط MQTT محلی در دسترس نیست."
+    },
+    "mute_co_state_unsafe": {
+      "message": "هشدار {model} با وضعیت CO گزارش‌شده قابل بی‌صدا کردن نیست."
     }
   },
   "selector": {
@@ -1260,6 +1380,18 @@
     "unprovided_backup_entities": {
       "title": "بازبینی موجودیت‌های واردشده X-Sense",
       "description": "این موجودیت‌ها هنگام وارد کردن در دسترس نبودند. تنظیمات و ارجاع‌های آن‌ها حفظ شده‌اند:\n\n{entities}\n\nخودکارسازی‌ها، اسکریپت‌ها و داشبوردهای مرتبط را بررسی کنید. موارد غیرضروری را خودتان از تنظیمات > دستگاه‌ها و سرویس‌ها > موجودیت‌ها حذف کنید. حذف، ارجاع‌ها را به‌روز نمی‌کند. هیچ چیزی خودکار حذف نمی‌شود."
+    }
+  },
+  "config_panel": {
+    "media": {
+      "recordings_title": "ضبط‌های X-Sense",
+      "no_cached_recordings": "هنوز ضبطی در حافظه نهان یافت نشد",
+      "no_clips": "کلیپی وجود ندارد",
+      "no_sd_cameras": "هیچ دوربین X-Sense با پشتیبانی از ضبط روی کارت SD یافت نشد.",
+      "stale_cache": "از حافظه نهان قدیمی ضبط‌ها استفاده می‌شود: {error}",
+      "refresh_failed": "تازه‌سازی ضبط‌های X-Sense ممکن نشد: {error}",
+      "not_configured": "هیچ حساب X-Sense پیکربندی نشده است.",
+      "no_cameras_found_sentence": "هیچ دوربینی پیدا نشد"
     }
   }
 }

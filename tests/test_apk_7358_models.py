@@ -402,8 +402,10 @@ async def test_sbs0a_setting_requires_accepted_write_and_matching_report(key, va
         report(station.sn, value)
         assert not task.done()
         assert key not in station.data
-        with pytest.raises(HomeAssistantError, match="already pending"):
+        with pytest.raises(HomeAssistantError) as error:
             await update(coordinator, station, key, value)
+        assert error.value.translation_key == "settings_pending"
+        assert error.value.translation_placeholders == {"device": "SBS0A"}
         report(station.sn, -1)
         accept_write.set()
         report("other-station", value)

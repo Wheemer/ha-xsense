@@ -117,7 +117,13 @@
       "local_mqtt_station_not_connected": "SBS50 chưa báo cáo kết nối với MQTT broker. Các đầu báo của trạm vẫn sử dụng đám mây. Hãy thử lại sau khi kết nối.",
       "local_mqtt_invalid_host": "Nhập địa chỉ IPv4 của broker, không phải tên máy chủ hay URL.",
       "invalid_recording_media_path": "Sử dụng thư mục trong /media.",
-      "local_mqtt_failed": "Không thể cấu hình MQTT cục bộ."
+      "local_mqtt_failed": "Không thể cấu hình MQTT cục bộ.",
+      "local_mqtt_settings_cloud_required": "Cài đặt SBS50 yêu cầu phiên MQTT đám mây X-Sense đã kết nối.",
+      "local_mqtt_settings_pending": "Đã có thay đổi cài đặt SBS50 đang chờ xác nhận.",
+      "local_mqtt_settings_disconnected": "MQTT đám mây X-Sense đã ngắt kết nối trước khi lưu cài đặt.",
+      "local_mqtt_broker_rejected": "SBS50 đã từ chối cấu hình broker.",
+      "local_mqtt_broker_unconfirmed": "SBS50 không xác nhận cài đặt broker hoặc kết nối.",
+      "local_mqtt_broker_firmware_required": "MQTT cục bộ yêu cầu firmware SBS50 1.7.0 trở lên."
     },
     "abort": {
       "local_mqtt_existing": "Cài đặt trạm vẫn giữ nguyên. Trong mục kết nối thiết bị, chọn chỉ dùng MQTT cục bộ cho các đầu báo được hỗ trợ.",
@@ -888,6 +894,120 @@
     },
     "force_arm_request_failed": {
       "message": "Yêu cầu bắt buộc bật bảo vệ X-Sense thất bại."
+    },
+    "settings_cloud_required": {
+      "message": "Cài đặt {device} yêu cầu phiên MQTT đám mây X-Sense đã kết nối."
+    },
+    "settings_pending": {
+      "message": "Đã có thay đổi cài đặt {device} đang chờ xác nhận."
+    },
+    "settings_disconnected": {
+      "message": "MQTT đám mây X-Sense đã ngắt kết nối trước khi lưu cài đặt."
+    },
+    "broker_rejected": {
+      "message": "SBS50 đã từ chối cấu hình broker."
+    },
+    "broker_unconfirmed": {
+      "message": "SBS50 không xác nhận cài đặt broker hoặc kết nối."
+    },
+    "night_schedule_mqtt_required": {
+      "message": "Lịch ban đêm của thiết bị đã ghép nối yêu cầu X-Sense MQTT."
+    },
+    "night_schedule_pending": {
+      "message": "Đã có thay đổi lịch ban đêm đang chờ xác nhận."
+    },
+    "night_schedule_unconfirmed": {
+      "message": "Đầu báo không xác nhận lịch ban đêm."
+    },
+    "setting_unconfirmed": {
+      "message": "{device} không xác nhận thay đổi cài đặt."
+    },
+    "invalid_sbs0a_setting": {
+      "message": "Cài đặt SBS0A không hợp lệ."
+    },
+    "local_control_unavailable": {
+      "message": "Điều khiển MQTT cục bộ tương ứng không khả dụng."
+    },
+    "media_no_camera": {
+      "message": "Không thể sử dụng bản ghi X-Sense nếu không có camera được hỗ trợ."
+    },
+    "media_unknown_camera": {
+      "message": "Camera X-Sense không xác định."
+    },
+    "media_unknown_recording": {
+      "message": "Bản ghi X-Sense không xác định."
+    },
+    "media_unknown_identifier": {
+      "message": "Mã định danh phương tiện bản ghi X-Sense không xác định."
+    },
+    "media_invalid_identifier": {
+      "message": "Mã định danh bản ghi X-Sense không hợp lệ."
+    },
+    "media_waiting_sync": {
+      "message": "Bản ghi X-Sense đang chờ đồng bộ hóa nền."
+    },
+    "media_playback_url_missing": {
+      "message": "URL phát bản ghi X-Sense không khả dụng."
+    },
+    "media_cached_unavailable": {
+      "message": "Bản ghi trong bộ nhớ đệm không còn khả dụng."
+    },
+    "media_direct_url_missing": {
+      "message": "Bản ghi X-Sense không có URL phương tiện trực tiếp."
+    },
+    "media_not_playable": {
+      "message": "Bản ghi X-Sense không phải phương tiện có thể phát trong trình duyệt."
+    },
+    "media_not_hls": {
+      "message": "Bản ghi trực tiếp X-Sense không phải danh sách phát HLS."
+    },
+    "media_cache_failed": {
+      "message": "Không thể lưu bản ghi X-Sense vào bộ nhớ đệm dưới dạng phương tiện."
+    },
+    "media_hls_cache_failed": {
+      "message": "Không thể lưu bản ghi HLS X-Sense vào bộ nhớ đệm dưới dạng phương tiện."
+    },
+    "media_hls_cache_empty": {
+      "message": "Bộ nhớ đệm bản ghi HLS X-Sense không tạo ra phương tiện."
+    },
+    "media_hls_segment_failed": {
+      "message": "Không thể chuẩn bị phân đoạn đầu của bản ghi HLS X-Sense để phát."
+    },
+    "webrtc_unsupported": {
+      "message": "Camera không hỗ trợ X-Sense WebRTC."
+    },
+    "webrtc_ticket_unavailable": {
+      "message": "Không thể lấy vé X-Sense WebRTC."
+    },
+    "webrtc_ticket_invalid": {
+      "message": "Không thể phân tích vé X-Sense WebRTC."
+    },
+    "webrtc_ticket_expired": {
+      "message": "Vé X-Sense WebRTC đã hết hạn."
+    },
+    "webrtc_start_failed": {
+      "message": "Không thể khởi động X-Sense WebRTC: {error}"
+    },
+    "force_arm_not_pending_home": {
+      "message": "Không có yêu cầu bắt buộc bật bảo vệ X-Sense đang chờ cho chế độ Ở nhà"
+    },
+    "force_arm_not_pending_away": {
+      "message": "Không có yêu cầu bắt buộc bật bảo vệ X-Sense đang chờ cho chế độ Vắng nhà"
+    },
+    "mqtt_subscription_rejected": {
+      "message": "Đăng ký MQTT bị từ chối."
+    },
+    "fire_drill_firmware_required": {
+      "message": "Diễn tập báo cháy yêu cầu firmware SBS50 {version} trở lên."
+    },
+    "broker_firmware_required": {
+      "message": "MQTT cục bộ yêu cầu firmware SBS50 {version} trở lên."
+    },
+    "cloud_command_local_only": {
+      "message": "Diễn tập báo cháy là lệnh đám mây, không khả dụng ở chế độ chỉ MQTT cục bộ."
+    },
+    "mute_co_state_unsafe": {
+      "message": "Không thể tắt tiếng báo động {model} với trạng thái CO được báo cáo."
     }
   },
   "selector": {
@@ -1260,6 +1380,18 @@
     "unprovided_backup_entities": {
       "title": "Kiểm tra các thực thể X-Sense đã nhập",
       "description": "Các thực thể này không khả dụng khi nhập. Cài đặt và tham chiếu của chúng đã được giữ lại:\n\n{entities}\n\nKiểm tra các tự động hóa, tập lệnh và bảng điều khiển liên quan. Nếu không cần nữa, hãy tự xóa trong Cài đặt > Thiết bị và dịch vụ > Thực thể. Việc xóa không cập nhật tham chiếu. Không có gì bị xóa tự động."
+    }
+  },
+  "config_panel": {
+    "media": {
+      "recordings_title": "Bản ghi X-Sense",
+      "no_cached_recordings": "Chưa tìm thấy bản ghi được lưu trong bộ nhớ đệm",
+      "no_clips": "Không có đoạn video",
+      "no_sd_cameras": "Không tìm thấy camera X-Sense hỗ trợ ghi vào thẻ SD.",
+      "stale_cache": "Đang sử dụng bộ nhớ đệm bản ghi đã cũ: {error}",
+      "refresh_failed": "Không thể làm mới bản ghi X-Sense: {error}",
+      "not_configured": "Không có tài khoản X-Sense nào được định cấu hình.",
+      "no_cameras_found_sentence": "Không tìm thấy máy ảnh."
     }
   }
 }

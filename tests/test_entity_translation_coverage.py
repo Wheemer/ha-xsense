@@ -126,7 +126,24 @@ def test_alarm_control_panel_uses_translation_key():
 def test_action_exception_translation_keys_are_registered():
     exceptions = _strings()["exceptions"]
 
-    assert set(exceptions) == EXPECTED_EXCEPTION_KEYS
+    expected = EXPECTED_EXCEPTION_KEYS | {
+        "settings_cloud_required", "settings_pending", "settings_disconnected",
+        "broker_rejected", "broker_unconfirmed", "night_schedule_mqtt_required",
+        "night_schedule_pending", "night_schedule_unconfirmed",
+        "setting_unconfirmed", "invalid_sbs0a_setting", "local_control_unavailable",
+        "media_no_camera", "media_unknown_camera", "media_unknown_recording",
+        "media_unknown_identifier", "media_invalid_identifier", "media_waiting_sync",
+        "media_playback_url_missing", "media_cached_unavailable", "media_direct_url_missing",
+        "media_not_playable", "media_not_hls", "media_cache_failed",
+        "media_hls_cache_failed", "media_hls_cache_empty", "media_hls_segment_failed",
+        "webrtc_unsupported", "webrtc_ticket_unavailable", "webrtc_ticket_invalid",
+        "webrtc_ticket_expired", "webrtc_start_failed",
+        "force_arm_not_pending_home", "force_arm_not_pending_away",
+        "mqtt_subscription_rejected",
+        "fire_drill_firmware_required", "broker_firmware_required",
+        "cloud_command_local_only", "mute_co_state_unsafe",
+    }
+    assert set(exceptions) == expected
     assert all(exceptions[key]["message"] for key in EXPECTED_EXCEPTION_KEYS)
 
 

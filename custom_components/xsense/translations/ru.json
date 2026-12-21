@@ -117,7 +117,13 @@
       "local_mqtt_station_not_connected": "SBS50 ещё не сообщила о подключении к MQTT-брокеру. Её датчики продолжают использовать облако. Повторите попытку после подключения.",
       "local_mqtt_invalid_host": "Введите IPv4-адрес брокера, а не имя хоста или URL.",
       "invalid_recording_media_path": "Используйте папку в разделе /media.",
-      "local_mqtt_failed": "Не удалось настроить локальный MQTT."
+      "local_mqtt_failed": "Не удалось настроить локальный MQTT.",
+      "local_mqtt_settings_cloud_required": "Для настройки SBS50 требуется подключённый сеанс MQTT облака X-Sense.",
+      "local_mqtt_settings_pending": "Изменение настроек SBS50 уже ожидает подтверждения.",
+      "local_mqtt_settings_disconnected": "Подключение MQTT к облаку X-Sense прервано до сохранения настроек.",
+      "local_mqtt_broker_rejected": "SBS50 отклонила конфигурацию брокера.",
+      "local_mqtt_broker_unconfirmed": "SBS50 не подтвердила настройки брокера или подключение.",
+      "local_mqtt_broker_firmware_required": "Локальный MQTT требует прошивку SBS50 1.7.0 или новее."
     },
     "abort": {
       "local_mqtt_existing": "Настройки станции не изменены. В настройках подключения устройства можно включить только локальный MQTT для поддерживаемых извещателей.",
@@ -888,6 +894,120 @@
     },
     "force_arm_request_failed": {
       "message": "Не удалось выполнить запрос на принудительную постановку X-Sense на охрану."
+    },
+    "settings_cloud_required": {
+      "message": "Для настройки {device} требуется подключённый сеанс MQTT облака X-Sense."
+    },
+    "settings_pending": {
+      "message": "Изменение настроек {device} уже ожидает подтверждения."
+    },
+    "settings_disconnected": {
+      "message": "Подключение MQTT к облаку X-Sense прервано до сохранения настроек."
+    },
+    "broker_rejected": {
+      "message": "SBS50 отклонила конфигурацию брокера."
+    },
+    "broker_unconfirmed": {
+      "message": "SBS50 не подтвердила настройки брокера или подключение."
+    },
+    "night_schedule_mqtt_required": {
+      "message": "Ночные расписания сопряжённых устройств требуют X-Sense MQTT."
+    },
+    "night_schedule_pending": {
+      "message": "Изменение ночного расписания уже ожидает подтверждения."
+    },
+    "night_schedule_unconfirmed": {
+      "message": "Извещатель не подтвердил ночное расписание."
+    },
+    "setting_unconfirmed": {
+      "message": "{device} не подтвердило изменение настройки."
+    },
+    "invalid_sbs0a_setting": {
+      "message": "Недопустимая настройка SBS0A."
+    },
+    "local_control_unavailable": {
+      "message": "Соответствующее локальное управление MQTT недоступно."
+    },
+    "media_no_camera": {
+      "message": "Записи X-Sense недоступны без поддерживаемой камеры."
+    },
+    "media_unknown_camera": {
+      "message": "Неизвестная камера X-Sense."
+    },
+    "media_unknown_recording": {
+      "message": "Неизвестная запись X-Sense."
+    },
+    "media_unknown_identifier": {
+      "message": "Неизвестный идентификатор медиа записей X-Sense."
+    },
+    "media_invalid_identifier": {
+      "message": "Недопустимый идентификатор записи X-Sense."
+    },
+    "media_waiting_sync": {
+      "message": "Запись X-Sense ожидает фоновой синхронизации."
+    },
+    "media_playback_url_missing": {
+      "message": "URL воспроизведения записи X-Sense недоступен."
+    },
+    "media_cached_unavailable": {
+      "message": "Кэшированная запись больше недоступна."
+    },
+    "media_direct_url_missing": {
+      "message": "Запись X-Sense не содержала прямой URL медиа."
+    },
+    "media_not_playable": {
+      "message": "Запись X-Sense не была медиафайлом, воспроизводимым в браузере."
+    },
+    "media_not_hls": {
+      "message": "Прямая запись X-Sense не была плейлистом HLS."
+    },
+    "media_cache_failed": {
+      "message": "Не удалось кэшировать запись X-Sense как медиа."
+    },
+    "media_hls_cache_failed": {
+      "message": "Не удалось кэшировать запись HLS X-Sense как медиа."
+    },
+    "media_hls_cache_empty": {
+      "message": "При кэшировании записи HLS X-Sense медиафайл не был создан."
+    },
+    "media_hls_segment_failed": {
+      "message": "Не удалось подготовить начальный сегмент записи HLS X-Sense к воспроизведению."
+    },
+    "webrtc_unsupported": {
+      "message": "Камера не поддерживает X-Sense WebRTC."
+    },
+    "webrtc_ticket_unavailable": {
+      "message": "Не удалось получить билет X-Sense WebRTC."
+    },
+    "webrtc_ticket_invalid": {
+      "message": "Не удалось обработать билет X-Sense WebRTC."
+    },
+    "webrtc_ticket_expired": {
+      "message": "Срок действия билета X-Sense WebRTC истёк."
+    },
+    "webrtc_start_failed": {
+      "message": "Не удалось запустить X-Sense WebRTC: {error}"
+    },
+    "force_arm_not_pending_home": {
+      "message": "Принудительная постановка X-Sense на охрану не ожидается для режима Дома"
+    },
+    "force_arm_not_pending_away": {
+      "message": "Принудительная постановка X-Sense на охрану не ожидается для режима Вне дома"
+    },
+    "mqtt_subscription_rejected": {
+      "message": "Подписка MQTT отклонена."
+    },
+    "fire_drill_firmware_required": {
+      "message": "Учебная пожарная тревога требует прошивку SBS50 {version} или новее."
+    },
+    "broker_firmware_required": {
+      "message": "Локальный MQTT требует прошивку SBS50 {version} или новее."
+    },
+    "cloud_command_local_only": {
+      "message": "Учебная пожарная тревога является облачной командой и недоступна в режиме только локального MQTT."
+    },
+    "mute_co_state_unsafe": {
+      "message": "Звуковой сигнал тревоги {model} нельзя отключить при сообщённом состоянии CO."
     }
   },
   "selector": {
@@ -1260,6 +1380,18 @@
     "unprovided_backup_entities": {
       "title": "Проверьте импортированные сущности X-Sense",
       "description": "Эти сущности были недоступны при импорте. Их настройки и ссылки сохранены:\n\n{entities}\n\nПроверьте связанные автоматизации, скрипты и панели. Ненужные сущности удалите вручную в Настройки > Устройства и службы > Сущности. Удаление не обновляет ссылки. Ничего не удаляется автоматически."
+    }
+  },
+  "config_panel": {
+    "media": {
+      "recordings_title": "Записи X-Sense",
+      "no_cached_recordings": "Кэшированные записи пока не найдены",
+      "no_clips": "Нет клипов",
+      "no_sd_cameras": "Камеры X-Sense с поддержкой записи на SD-карту не найдены.",
+      "stale_cache": "Используется устаревший кэш записей: {error}",
+      "refresh_failed": "Не удалось обновить записи X-Sense: {error}",
+      "not_configured": "Учетная запись X-Sense не настроена.",
+      "no_cameras_found_sentence": "Камеры не найдены."
     }
   }
 }

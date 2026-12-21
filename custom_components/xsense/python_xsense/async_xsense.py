@@ -19,7 +19,7 @@ from .base import XSenseBase, house_shadow_pages, shadow_update_body
 from .entity import Entity
 from .environment import latest_environment_samples, sample_time
 from .entity_map import EntityType
-from .exceptions import APIFailure, SessionExpired, XSenseError
+from .exceptions import APIFailure, FeatureUnavailable, SessionExpired, XSenseError
 from .house import House
 from .mapping import bool_state, safe_float, safe_float_list, safe_int
 from .station import Station
@@ -2911,7 +2911,10 @@ class AsyncXSense(XSenseBase):
 
             match = re.fullmatch(r"v?(\d+)\.(\d+)\.(\d+)", str(firmware).strip())
             if match and tuple(map(int, match.groups())) < (1, 7, 0):
-                raise XSenseError("Local MQTT requires SBS50 firmware 1.7.0 or newer")
+                raise FeatureUnavailable(
+                    "Local MQTT requires SBS50 firmware 1.7.0 or newer",
+                    reason="broker_firmware_required", version="1.7.0",
+                )
         if not isinstance(enabled, bool):
             raise XSenseError("Enabled must be a boolean")
         if not isinstance(host, str):
@@ -3025,7 +3028,10 @@ class AsyncXSense(XSenseBase):
         if entity.type != "XS01-M" or station is None or station.type != "SBS50" or not definition:
             raise XSenseError("This drill command requires an XS01-M connected to an SBS50")
         if getattr(entity, "local_mqtt_only", False):
-            raise XSenseError("Fire drill is a cloud command, unavailable in Local MQTT only mode")
+            raise FeatureUnavailable(
+                "Fire drill is a cloud command, unavailable in Local MQTT only mode",
+                reason="cloud_command_local_only",
+            )
         if type(duration) is not int or duration not in FIRE_DRILL_DURATIONS:
             raise XSenseError("Drill duration must be 30, 60, 90, 120, 180 or 300 seconds")
         if type(active) is not bool:
@@ -3038,9 +3044,15 @@ class AsyncXSense(XSenseBase):
                 # firmware that is missing or older than the drill threshold.
                 await self.get_station_state(station)
             if getattr(entity, "local_mqtt_only", False):
-                raise XSenseError("Fire drill is unavailable in Local MQTT only mode")
+                raise FeatureUnavailable(
+                    "Fire drill is unavailable in Local MQTT only mode",
+                    reason="cloud_command_local_only",
+                )
             if not _sbs50_drill_firmware_supported(station):
-                raise XSenseError("Fire drill requires SBS50 firmware 1.4.7 or newer")
+                raise FeatureUnavailable(
+                    "Fire drill requires SBS50 firmware 1.4.7 or newer",
+                    reason="fire_drill_firmware_required", version="1.4.7",
+                )
         # Both the start page and its standalone stop action construct this bean.
         # deviceSN is the station serial, not the selected detector serial.
         values = dict(definition["data"](entity))
@@ -3887,7 +3899,10 @@ class AsyncXSense(XSenseBase):
             standard = str(entity.data.get("standard"))
             ppm = safe_int(entity.data.get("coPpm"))
             if standard not in {"0", "1"} or (standard == "0" and (ppm is None or ppm > 210)):
-                raise XSenseError(f"{entity.type} alarm cannot be silenced with the reported CO state")
+                raise FeatureUnavailable(
+                    f"{entity.type} alarm cannot be silenced with the reported CO state",
+                    reason="mute_co_state_unsafe", model=entity.type,
+                )
 
         topic = action_def.get("topic")
         if callable(topic):

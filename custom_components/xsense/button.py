@@ -26,6 +26,7 @@ from .entity import (
     setup_dynamic_entities,
 )
 from .errors import xsense_error
+from .python_xsense.exceptions import FeatureUnavailable
 from .native_mqtt import NativeMQTTEntity
 from .python_xsense.async_xsense import (
     FIRE_DRILL_DURATIONS,
@@ -215,7 +216,10 @@ class XSenseButtonEntity(NativeMQTTEntity, XSenseEntity, ButtonEntity):
             raise xsense_error("entity_unavailable")
         if device is None or self.entity_description.key != "fire_drill" or not self.available:
             raise xsense_error("entity_unavailable")
-        await self.coordinator.xsense.request_xs01m_drill(device, duration=duration, active=active)
+        try:
+            await self.coordinator.xsense.request_xs01m_drill(device, duration=duration, active=active)
+        except FeatureUnavailable as err:
+            raise xsense_error(err.reason, **err.details) from err
 
     async def async_start_fire_drill(self, duration: int = 30) -> None:
         """Request the station-scoped smoke drill with an APK-supported duration."""
@@ -249,6 +253,8 @@ class XSenseButtonEntity(NativeMQTTEntity, XSenseEntity, ButtonEntity):
                     device, self.entity_description.key, error=type(err).__name__
                 ),
             )
+            if isinstance(err, FeatureUnavailable):
+                raise xsense_error(err.reason, **err.details) from err
             raise
         LOGGER.debug(
             "X-Sense button action completed: %s",

@@ -16,13 +16,14 @@ import aiohttp
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_EMAIL, CONF_PASSWORD, EVENT_HOMEASSISTANT_STARTED
 from homeassistant.core import HomeAssistant, callback
-from homeassistant.exceptions import ConfigEntryAuthFailed, HomeAssistantError
+from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.event import async_call_later, async_track_time_interval
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from homeassistant.util.logging import catch_log_exception
 
 from .callback_timing import CallbackTiming, StateWriteProbe
+from .errors import xsense_error
 from .const import (
     CAMERA_AI_HISTORY_SCAN_INTERVAL,
     CAMERA_AI_SERVICE_AVAILABLE,
@@ -90,6 +91,7 @@ from .python_xsense.event_parser import (
 from .python_xsense.exceptions import (
     APIFailure,
     AuthFailed,
+    FeatureUnavailable,
     NotFoundError,
     SessionExpired,
 )
@@ -304,13 +306,13 @@ class XSenseDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             xsense = self.xsense
             mqtt = self.mqtt_server(station.house.mqtt_server)
             if xsense is None or mqtt is None or not mqtt.connected:
-                raise HomeAssistantError("SBS50 settings require a connected X-Sense cloud session")
+                raise xsense_error("settings_cloud_required", device="SBS50")
 
             topic = f"$aws/things/{station.shadow_name}{_LOCAL_MQTT_SETTINGS_REPORT}"
             link_topic = f"$aws/things/{station.shadow_name}{_LOCAL_MQTT_LINK_REPORT}"
             pending = self._pending_local_mqtt_reports
             if topic in pending or link_topic in pending:
-                raise HomeAssistantError("An SBS50 MQTT settings change is already pending")
+                raise xsense_error("settings_pending", device="SBS50")
             confirmed = asyncio.Event()
             linked = asyncio.Event()
             submitted = None
@@ -362,19 +364,21 @@ class XSenseDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                         on_shadow, DEFAULT_SUBSCRIBE_QOS, encoding=DEFAULT_ENCODING,
                     )
                     if not mqtt.connected:
-                        raise HomeAssistantError("X-Sense cloud MQTT disconnected before saving settings")
+                        raise xsense_error("settings_disconnected")
                     submitted = datetime.now(UTC).strftime("%Y%m%d%H%M%S")
                     result = await xsense.configure_local_mqtt(
                         station, enabled=enabled, host=host, port=port,
                         username=username, password=password, request_time=submitted,
                     )
                     if isinstance(result, dict) and result.get("code"):
-                        raise HomeAssistantError("SBS50 rejected the broker configuration")
+                        raise xsense_error("broker_rejected")
                     await confirmed.wait()
                     if enabled:
                         await linked.wait()
+            except FeatureUnavailable as err:
+                raise xsense_error(err.reason, **err.details) from err
             except TimeoutError as err:
-                raise HomeAssistantError("SBS50 did not confirm the broker settings or connection") from err
+                raise xsense_error("broker_unconfirmed") from err
             finally:
                 pending.pop(topic, None)
                 pending.pop(link_topic, None)
@@ -393,9 +397,9 @@ class XSenseDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         identity = (house.house_id, station.entity_id, device.entity_id)
         mqtt = self.mqtt_server(house.mqtt_server)
         if mqtt is None or not mqtt.connected:
-            raise HomeAssistantError("Paired night schedules require X-Sense MQTT")
+            raise xsense_error("night_schedule_mqtt_required")
         if identity in self._pending_paired_schedules:
-            raise HomeAssistantError("A night schedule change is already pending")
+            raise xsense_error("night_schedule_pending")
         self._pending_paired_schedules.add(identity)
         reports = asyncio.Queue(maxsize=16)
         submitted = False
@@ -439,7 +443,7 @@ class XSenseDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             device.set_data({"pairedNightMode": {**schedule, "isEnable": str(int(enabled))}})
             self.async_update_listeners()
         except TimeoutError as err:
-            raise HomeAssistantError("Detector did not confirm the night schedule") from err
+            raise xsense_error("night_schedule_unconfirmed") from err
         finally:
             self._pending_paired_schedules.discard(identity)
             if unsubscribe is not None:
@@ -461,14 +465,14 @@ class XSenseDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             "languageIndex": range(1, 5),
         }
         if station.type != "SBS0A" or not station.sn or value not in allowed.get(key, ()):
-            raise HomeAssistantError("Invalid SBS0A setting")
+            raise xsense_error("invalid_sbs0a_setting")
         house = station.house
         identity = (house.house_id, station.sn)
         mqtt = self.mqtt_server(house.mqtt_server)
         if mqtt is None or not mqtt.connected:
-            raise HomeAssistantError("SBS0A settings require a connected X-Sense MQTT session")
+            raise xsense_error("settings_cloud_required", device="SBS0A")
         if identity in self._sbs0a_pending_settings:
-            raise HomeAssistantError("An SBS0A setting change is already pending")
+            raise xsense_error("settings_pending", device="SBS0A")
 
         self._sbs0a_pending_settings.add(identity)
         reported_match = asyncio.Event()
@@ -512,7 +516,7 @@ class XSenseDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             station.set_data({key: wire_value})
             self.async_update_listeners()
         except TimeoutError as err:
-            raise HomeAssistantError("SBS0A did not confirm the setting change") from err
+            raise xsense_error("setting_unconfirmed", device="SBS0A") from err
         finally:
             self._sbs0a_pending_settings.discard(identity)
             if unsubscribe is not None:

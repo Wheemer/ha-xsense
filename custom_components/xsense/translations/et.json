@@ -117,7 +117,13 @@
       "local_mqtt_station_not_connected": "SBS50 pole veel teatanud ühendusest MQTT vahendajaga. Selle andurid kasutavad endiselt pilve. Proovi pärast ühenduse loomist uuesti.",
       "local_mqtt_invalid_host": "Sisesta maakleri IPv4-aadress, mitte hostinimi ega URL.",
       "invalid_recording_media_path": "Kasutage /media all olevat kausta.",
-      "local_mqtt_failed": "Kohaliku MQTT seadistamine ebaõnnestus."
+      "local_mqtt_failed": "Kohaliku MQTT seadistamine ebaõnnestus.",
+      "local_mqtt_settings_cloud_required": "SBS50 seadistamine nõuab ühendatud X-Sense'i pilve MQTT-seanssi.",
+      "local_mqtt_settings_pending": "SBS50 seadistuse muudatus ootab juba kinnitust.",
+      "local_mqtt_settings_disconnected": "X-Sense'i pilve MQTT-ühendus katkes enne seadistuse salvestamist.",
+      "local_mqtt_broker_rejected": "SBS50 lükkas maakleri seadistuse tagasi.",
+      "local_mqtt_broker_unconfirmed": "SBS50 ei kinnitanud maakleri seadistust või ühendust.",
+      "local_mqtt_broker_firmware_required": "Kohalik MQTT nõuab SBS50 püsivara 1.7.0 või uuemat."
     },
     "abort": {
       "local_mqtt_existing": "Jaama seadeid ei muudetud. Toetatud andurite puhul vali seadme ühenduse alt ainult kohalik MQTT.",
@@ -888,6 +894,120 @@
     },
     "force_arm_request_failed": {
       "message": "X-Sense'i sundvalvestamise taotlus ebaõnnestus."
+    },
+    "settings_cloud_required": {
+      "message": "{device} seadistamine nõuab ühendatud X-Sense'i pilve MQTT-seanssi."
+    },
+    "settings_pending": {
+      "message": "{device} seadistuse muudatus ootab juba kinnitust."
+    },
+    "settings_disconnected": {
+      "message": "X-Sense'i pilve MQTT-ühendus katkes enne seadistuse salvestamist."
+    },
+    "broker_rejected": {
+      "message": "SBS50 lükkas maakleri seadistuse tagasi."
+    },
+    "broker_unconfirmed": {
+      "message": "SBS50 ei kinnitanud maakleri seadistust või ühendust."
+    },
+    "night_schedule_mqtt_required": {
+      "message": "Seotud seadmete öised ajakavad nõuavad X-Sense MQTT-ühendust."
+    },
+    "night_schedule_pending": {
+      "message": "Öise ajakava muudatus ootab juba kinnitust."
+    },
+    "night_schedule_unconfirmed": {
+      "message": "Andur ei kinnitanud öist ajakava."
+    },
+    "setting_unconfirmed": {
+      "message": "{device} ei kinnitanud seadistuse muudatust."
+    },
+    "invalid_sbs0a_setting": {
+      "message": "Vigane SBS0A seadistus."
+    },
+    "local_control_unavailable": {
+      "message": "Vastav kohalik MQTT-juhtimine pole saadaval."
+    },
+    "media_no_camera": {
+      "message": "X-Sense'i salvestised pole toetatud kaamerata saadaval."
+    },
+    "media_unknown_camera": {
+      "message": "Tundmatu X-Sense'i kaamera."
+    },
+    "media_unknown_recording": {
+      "message": "Tundmatu X-Sense'i salvestis."
+    },
+    "media_unknown_identifier": {
+      "message": "Tundmatu X-Sense'i salvestiste meediaidentifikaator."
+    },
+    "media_invalid_identifier": {
+      "message": "Vigane X-Sense'i salvestise identifikaator."
+    },
+    "media_waiting_sync": {
+      "message": "X-Sense'i salvestis ootab taustal sünkroonimist."
+    },
+    "media_playback_url_missing": {
+      "message": "X-Sense'i salvestise taasesituse URL pole saadaval."
+    },
+    "media_cached_unavailable": {
+      "message": "Vahemällu salvestatud video pole enam saadaval."
+    },
+    "media_direct_url_missing": {
+      "message": "X-Sense'i salvestis ei sisaldanud otsest meedia-URL-i."
+    },
+    "media_not_playable": {
+      "message": "X-Sense'i salvestis polnud brauseris esitatav meedia."
+    },
+    "media_not_hls": {
+      "message": "X-Sense'i otsene salvestis polnud HLS-esitusloend."
+    },
+    "media_cache_failed": {
+      "message": "X-Sense'i salvestist ei saanud meediana vahemällu salvestada."
+    },
+    "media_hls_cache_failed": {
+      "message": "X-Sense'i HLS-salvestist ei saanud meediana vahemällu salvestada."
+    },
+    "media_hls_cache_empty": {
+      "message": "X-Sense'i HLS-salvestise vahemälu ei loonud meediat."
+    },
+    "media_hls_segment_failed": {
+      "message": "X-Sense'i HLS-salvestise algussegmenti ei saanud taasesituseks ette valmistada."
+    },
+    "webrtc_unsupported": {
+      "message": "Kaamera ei toeta X-Sense WebRTC-d."
+    },
+    "webrtc_ticket_unavailable": {
+      "message": "X-Sense WebRTC pääset ei õnnestunud hankida."
+    },
+    "webrtc_ticket_invalid": {
+      "message": "X-Sense WebRTC pääset ei õnnestunud töödelda."
+    },
+    "webrtc_ticket_expired": {
+      "message": "X-Sense WebRTC pääse on aegunud."
+    },
+    "webrtc_start_failed": {
+      "message": "X-Sense WebRTC käivitamine ebaõnnestus: {error}"
+    },
+    "force_arm_not_pending_home": {
+      "message": "X-Sense'i sundvalvestamine pole režiimis Kodus ootel"
+    },
+    "force_arm_not_pending_away": {
+      "message": "X-Sense'i sundvalvestamine pole režiimis Eemal ootel"
+    },
+    "mqtt_subscription_rejected": {
+      "message": "MQTT tellimus lükati tagasi."
+    },
+    "fire_drill_firmware_required": {
+      "message": "Tulekahjuõppus nõuab SBS50 püsivara {version} või uuemat."
+    },
+    "broker_firmware_required": {
+      "message": "Kohalik MQTT nõuab SBS50 püsivara {version} või uuemat."
+    },
+    "cloud_command_local_only": {
+      "message": "Tulekahjuõppus on pilvekäsk ega ole saadaval ainult kohaliku MQTT režiimis."
+    },
+    "mute_co_state_unsafe": {
+      "message": "{model} häiret ei saa teatatud CO olekus vaigistada."
     }
   },
   "selector": {
@@ -1260,6 +1380,18 @@
     "unprovided_backup_entities": {
       "title": "Vaadake üle imporditud X-Sense'i olemid",
       "description": "Need olemid polnud importimisel saadaval. Nende seaded ja viited säilitati:\n\n{entities}\n\nKontrollige seotud automaatikaid, skripte ja töölaudu. Eemaldage mittevajalikud olemid ise jaotisest Seaded > Seadmed ja teenused > Olemid. Kustutamine ei uuenda viiteid. Midagi ei kustutata automaatselt."
+    }
+  },
+  "config_panel": {
+    "media": {
+      "recordings_title": "X-Sense'i salvestised",
+      "no_cached_recordings": "Vahemällu salvestatud videoid pole veel leitud",
+      "no_clips": "Klippe pole",
+      "no_sd_cameras": "SD-kaardile salvestamist toetavaid X-Sense'i kaameraid ei leitud.",
+      "stale_cache": "Kasutatakse aegunud salvestiste vahemälu: {error}",
+      "refresh_failed": "X-Sense'i salvestiste värskendamine ebaõnnestus: {error}",
+      "not_configured": "X-Sense kontot pole konfigureeritud.",
+      "no_cameras_found_sentence": "Kaameraid ei leitud."
     }
   }
 }

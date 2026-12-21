@@ -29,6 +29,7 @@ from webrtc_models import RTCIceCandidateInit
 
 from .runtime import get_entry_coordinator
 from .const import DOMAIN, LOGGER
+from .errors import async_error_message
 from .coordinator import XSenseDataUpdateCoordinator
 from .entity import (
     DEVICE_ENTITY_WITHOUT_STATION,
@@ -301,7 +302,10 @@ class XSenseWebRTCCameraEntity(XSenseCameraEntity):
             send_message(
                 WebRTCError(
                     "xsense_webrtc_unsupported",
-                    "Camera does not support X-Sense WebRTC",
+                    await async_error_message(
+                        self.hass, "webrtc_unsupported",
+                        fallback="Camera does not support X-Sense WebRTC.",
+                    ),
                 )
             )
             return
@@ -340,7 +344,10 @@ class XSenseWebRTCCameraEntity(XSenseCameraEntity):
             send_message(
                 WebRTCError(
                     "xsense_webrtc_ticket_failed",
-                    "Unable to get X-Sense WebRTC ticket",
+                    await async_error_message(
+                        self.hass, "webrtc_ticket_unavailable",
+                        fallback="Unable to get an X-Sense WebRTC ticket.",
+                    ),
                 )
             )
             return
@@ -354,7 +361,10 @@ class XSenseWebRTCCameraEntity(XSenseCameraEntity):
             send_message(
                 WebRTCError(
                     "xsense_webrtc_ticket_failed",
-                    "Unable to get X-Sense WebRTC ticket",
+                    await async_error_message(
+                        self.hass, "webrtc_ticket_unavailable",
+                        fallback="Unable to get an X-Sense WebRTC ticket.",
+                    ),
                 )
             )
             self._pending_webrtc_candidates.pop(session_id, None)
@@ -382,7 +392,10 @@ class XSenseWebRTCCameraEntity(XSenseCameraEntity):
             send_message(
                 WebRTCError(
                     "xsense_webrtc_ticket_failed",
-                    "Unable to parse X-Sense WebRTC ticket",
+                    await async_error_message(
+                        self.hass, "webrtc_ticket_invalid",
+                        fallback="Unable to parse the X-Sense WebRTC ticket.",
+                    ),
                 )
             )
             self._pending_webrtc_candidates.pop(session_id, None)
@@ -395,7 +408,10 @@ class XSenseWebRTCCameraEntity(XSenseCameraEntity):
             send_message(
                 WebRTCError(
                     "xsense_webrtc_ticket_expired",
-                    "X-Sense WebRTC ticket expired",
+                    await async_error_message(
+                        self.hass, "webrtc_ticket_expired",
+                        fallback="X-Sense WebRTC ticket expired.",
+                    ),
                 )
             )
             self._pending_webrtc_candidates.pop(session_id, None)
@@ -445,7 +461,13 @@ class XSenseWebRTCCameraEntity(XSenseCameraEntity):
                     close_reason="startup_failed",
                 ),
             )
-            send_message(WebRTCError("xsense_webrtc_start_failed", str(err)))
+            send_message(WebRTCError(
+                "xsense_webrtc_start_failed",
+                await async_error_message(
+                    self.hass, "webrtc_start_failed", error=str(err),
+                    fallback="X-Sense WebRTC startup failed: {error}",
+                ),
+            ))
             return
 
         if self._webrtc_sessions.get(session_id) is not session:

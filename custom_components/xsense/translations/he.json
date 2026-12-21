@@ -117,7 +117,13 @@
       "local_mqtt_station_not_connected": "תחנת SBS50 טרם דיווחה על חיבור למתווך MQTT. הגלאים שלה ממשיכים להשתמש בענן. נסו שוב לאחר החיבור.",
       "local_mqtt_invalid_host": "הזינו את כתובת ה־IPv4 של המתווך, לא שם מארח או כתובת URL.",
       "invalid_recording_media_path": "השתמש בתיקייה תחת /media.",
-      "local_mqtt_failed": "הגדרת MQTT מקומי נכשלה."
+      "local_mqtt_failed": "הגדרת MQTT מקומי נכשלה.",
+      "local_mqtt_settings_cloud_required": "הגדרות SBS50 דורשות הפעלת MQTT מחוברת לענן X-Sense.",
+      "local_mqtt_settings_pending": "שינוי הגדרות של SBS50 כבר ממתין לאישור.",
+      "local_mqtt_settings_disconnected": "חיבור MQTT לענן X-Sense נותק לפני שמירת ההגדרות.",
+      "local_mqtt_broker_rejected": "SBS50 דחה את תצורת שרת התיווך.",
+      "local_mqtt_broker_unconfirmed": "SBS50 לא אישר את הגדרות שרת התיווך או את החיבור.",
+      "local_mqtt_broker_firmware_required": "MQTT מקומי דורש קושחת SBS50 בגרסה 1.7.0 או חדשה יותר."
     },
     "abort": {
       "local_mqtt_existing": "הגדרות התחנה לא שונו. בהגדרות חיבור ההתקן בחרו MQTT מקומי בלבד עבור גלאים נתמכים.",
@@ -888,6 +894,120 @@
     },
     "force_arm_request_failed": {
       "message": "הבקשה לדריכה כפויה של X-Sense נכשלה."
+    },
+    "settings_cloud_required": {
+      "message": "הגדרות {device} דורשות הפעלת MQTT מחוברת לענן X-Sense."
+    },
+    "settings_pending": {
+      "message": "שינוי הגדרות של {device} כבר ממתין לאישור."
+    },
+    "settings_disconnected": {
+      "message": "חיבור MQTT לענן X-Sense נותק לפני שמירת ההגדרות."
+    },
+    "broker_rejected": {
+      "message": "SBS50 דחה את תצורת שרת התיווך."
+    },
+    "broker_unconfirmed": {
+      "message": "SBS50 לא אישר את הגדרות שרת התיווך או את החיבור."
+    },
+    "night_schedule_mqtt_required": {
+      "message": "לוחות זמנים ליליים של מכשירים מצומדים דורשים X-Sense MQTT."
+    },
+    "night_schedule_pending": {
+      "message": "שינוי לוח זמנים לילי כבר ממתין לאישור."
+    },
+    "night_schedule_unconfirmed": {
+      "message": "הגלאי לא אישר את לוח הזמנים הלילי."
+    },
+    "setting_unconfirmed": {
+      "message": "{device} לא אישר את שינוי ההגדרה."
+    },
+    "invalid_sbs0a_setting": {
+      "message": "הגדרת SBS0A אינה תקינה."
+    },
+    "local_control_unavailable": {
+      "message": "פקודת MQTT המקומית המתאימה אינה זמינה."
+    },
+    "media_no_camera": {
+      "message": "הקלטות X-Sense אינן זמינות ללא מצלמה נתמכת."
+    },
+    "media_unknown_camera": {
+      "message": "מצלמת X-Sense לא מוכרת."
+    },
+    "media_unknown_recording": {
+      "message": "הקלטת X-Sense לא מוכרת."
+    },
+    "media_unknown_identifier": {
+      "message": "מזהה מדיה של הקלטות X-Sense לא מוכר."
+    },
+    "media_invalid_identifier": {
+      "message": "מזהה הקלטת X-Sense אינו תקין."
+    },
+    "media_waiting_sync": {
+      "message": "הקלטת X-Sense ממתינה לסנכרון ברקע."
+    },
+    "media_playback_url_missing": {
+      "message": "כתובת הניגון של הקלטת X-Sense אינה זמינה."
+    },
+    "media_cached_unavailable": {
+      "message": "ההקלטה שבמטמון אינה זמינה עוד."
+    },
+    "media_direct_url_missing": {
+      "message": "הקלטת X-Sense לא כללה כתובת מדיה ישירה."
+    },
+    "media_not_playable": {
+      "message": "הקלטת X-Sense לא הייתה מדיה שניתן לנגן בדפדפן."
+    },
+    "media_not_hls": {
+      "message": "ההקלטה הישירה של X-Sense לא הייתה רשימת ניגון HLS."
+    },
+    "media_cache_failed": {
+      "message": "לא ניתן היה לשמור את הקלטת X-Sense במטמון כמדיה."
+    },
+    "media_hls_cache_failed": {
+      "message": "לא ניתן היה לשמור את הקלטת HLS של X-Sense במטמון כמדיה."
+    },
+    "media_hls_cache_empty": {
+      "message": "מטמון הקלטת HLS של X-Sense לא יצר מדיה."
+    },
+    "media_hls_segment_failed": {
+      "message": "לא ניתן היה להכין את המקטע הראשון של הקלטת HLS של X-Sense לניגון."
+    },
+    "webrtc_unsupported": {
+      "message": "המצלמה אינה תומכת ב-X-Sense WebRTC."
+    },
+    "webrtc_ticket_unavailable": {
+      "message": "לא ניתן היה לקבל כרטיס X-Sense WebRTC."
+    },
+    "webrtc_ticket_invalid": {
+      "message": "לא ניתן היה לפענח את כרטיס X-Sense WebRTC."
+    },
+    "webrtc_ticket_expired": {
+      "message": "תוקף כרטיס X-Sense WebRTC פג."
+    },
+    "webrtc_start_failed": {
+      "message": "הפעלת X-Sense WebRTC נכשלה: {error}"
+    },
+    "force_arm_not_pending_home": {
+      "message": "אין דריכה כפויה ממתינה ב-X-Sense למצב בבית"
+    },
+    "force_arm_not_pending_away": {
+      "message": "אין דריכה כפויה ממתינה ב-X-Sense למצב מחוץ לבית"
+    },
+    "mqtt_subscription_rejected": {
+      "message": "מנוי MQTT נדחה."
+    },
+    "fire_drill_firmware_required": {
+      "message": "תרגיל אזעקת אש דורש קושחת SBS50 בגרסה {version} או חדשה יותר."
+    },
+    "broker_firmware_required": {
+      "message": "MQTT מקומי דורש קושחת SBS50 בגרסה {version} או חדשה יותר."
+    },
+    "cloud_command_local_only": {
+      "message": "תרגיל אזעקת אש הוא פקודת ענן שאינה זמינה במצב MQTT מקומי בלבד."
+    },
+    "mute_co_state_unsafe": {
+      "message": "לא ניתן להשתיק את אזעקת {model} במצב CO שדווח."
     }
   },
   "selector": {
@@ -1260,6 +1380,18 @@
     "unprovided_backup_entities": {
       "title": "בדיקת ישויות X-Sense שיובאו",
       "description": "ישויות אלו לא היו זמינות בזמן הייבוא. ההגדרות וההפניות שלהן נשמרו:\n\n{entities}\n\nיש לבדוק אוטומציות, סקריפטים ולוחות בקרה מקושרים. אם אין בהן צורך, יש להסיר אותן ידנית דרך הגדרות > מכשירים ושירותים > ישויות. ההסרה אינה מעדכנת הפניות. דבר אינו נמחק אוטומטית."
+    }
+  },
+  "config_panel": {
+    "media": {
+      "recordings_title": "הקלטות X-Sense",
+      "no_cached_recordings": "טרם נמצאו הקלטות במטמון",
+      "no_clips": "אין קטעים",
+      "no_sd_cameras": "לא נמצאו מצלמות X-Sense התומכות בהקלטה לכרטיס SD.",
+      "stale_cache": "נעשה שימוש במטמון הקלטות לא עדכני: {error}",
+      "refresh_failed": "לא ניתן היה לרענן את הקלטות X-Sense: {error}",
+      "not_configured": "לא הוגדר חשבון X-Sense.",
+      "no_cameras_found_sentence": "לא נמצאו מצלמות."
     }
   }
 }

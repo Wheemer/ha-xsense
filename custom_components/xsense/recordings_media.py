@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import json
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -1079,13 +1080,57 @@ class XSenseRecordingsMediaSource(MediaSource):
         """Initialize the media source."""
         super().__init__(DOMAIN)
         self.hass = hass
+        self._media_translations = {}
+
+    async def _async_load_media_translations(self) -> None:
+        """Load native Media Browser captions through HA's translation API."""
+        from homeassistant.helpers.translation import async_get_translations
+
+        language = getattr(getattr(self.hass, "config", None), "language", "en") or "en"
+        try:
+            self._media_translations = await async_get_translations(
+                self.hass, language, "config_panel", {DOMAIN}
+            )
+        except Exception:
+            LOGGER.debug("Could not load X-Sense Media Browser translations", exc_info=True)
+            self._media_translations = {}
+        self.name = self._media_text("recordings_title", "X-Sense Recordings")
+
+    def _media_text(self, key: str, fallback: str, **values) -> str:
+        template = self._media_translations.get(
+            f"component.{DOMAIN}.config_panel.media.{key}", fallback
+        )
+        return template.format(**values)
+
+    def _media_warning(self, message: str) -> str:
+        """Translate our warning while preserving the specific upstream failure."""
+        parts = re.split(
+            r"; (?=(?:No X-Sense cameras|X-Sense is not configured|"
+            r"Using stale recordings cache:|Could not refresh X-Sense recordings:))", message,
+        )
+        if len(parts) > 1:
+            return "; ".join(self._media_warning(part) for part in parts)
+        known = {
+            "No X-Sense cameras configured.": ("no_cameras_found_sentence", message),
+            "No X-Sense cameras with SD-card recording support found.": ("no_sd_cameras", message),
+            "X-Sense is not configured.": ("not_configured", message),
+        }
+        if message in known:
+            key, fallback = known[message]
+            return self._media_text(key, fallback)
+        for prefix, key in (("Using stale recordings cache: ", "stale_cache"),
+                            ("Could not refresh X-Sense recordings: ", "refresh_failed")):
+            if message.startswith(prefix):
+                return self._media_text(key, prefix + "{error}", error=message[len(prefix):])
+        return message
 
     async def async_browse_media(
         self, item: MediaSourceItem
     ) -> BrowseMediaSource:
         """Browse X-Sense cameras, recording dates, and clips."""
+        await self._async_load_media_translations()
         if not has_any_camera_entities(self.hass):
-            raise Unresolvable("X-Sense recordings are unavailable without cameras")
+            raise Unresolvable(translation_domain=DOMAIN, translation_key="media_no_camera")
         index = await self._async_load_index()
         identifier = item.identifier or ""
         query = parse_identifier(identifier)
@@ -1113,7 +1158,7 @@ class XSenseRecordingsMediaSource(MediaSource):
 
         camera = self._find_camera(index, entry_id, serial)
         if camera is None:
-            raise Unresolvable("Unknown X-Sense camera")
+            raise Unresolvable(translation_domain=DOMAIN, translation_key="media_unknown_camera")
 
         if entry_id and serial and not clip_date and not start:
             dated_clips = await self._async_browse_clips(
@@ -1147,7 +1192,7 @@ class XSenseRecordingsMediaSource(MediaSource):
                                 "empty": "1",
                             }
                         ),
-                        "No cached recordings found yet",
+                        self._media_text("no_cached_recordings", "No cached recordings found yet"),
                         can_expand=False,
                     )
                 ]
@@ -1195,9 +1240,9 @@ class XSenseRecordingsMediaSource(MediaSource):
         if entry_id and serial and start:
             clip = self._find_clip(camera, int(start))
             if clip is None:
-                raise Unresolvable("Unknown X-Sense recording")
+                raise Unresolvable(translation_domain=DOMAIN, translation_key="media_unknown_recording")
             if not await self._async_clip_visible_for_media_mode(entry_id, clip):
-                raise Unresolvable("X-Sense recording is waiting for background sync")
+                raise Unresolvable(translation_domain=DOMAIN, translation_key="media_waiting_sync")
             can_play = _clip_media_playable(clip)
             return BrowseMediaSource(
                 domain=DOMAIN,
@@ -1212,37 +1257,40 @@ class XSenseRecordingsMediaSource(MediaSource):
             )
 
         if query.get("empty"):
-            return self._directory_node(identifier=identifier, title="No clips", children=[])
+            return self._directory_node(
+                identifier=identifier,
+                title=self._media_text("no_clips", "No clips"), children=[],
+            )
 
-        raise Unresolvable("Unknown X-Sense recordings media identifier")
+        raise Unresolvable(translation_domain=DOMAIN, translation_key="media_unknown_identifier")
 
     async def async_resolve_media(self, item: MediaSourceItem) -> PlayMedia:
         """Resolve one X-Sense recording to a playable HA URL."""
         if not has_any_camera_entities(self.hass):
-            raise Unresolvable("X-Sense recordings are unavailable without cameras")
+            raise Unresolvable(translation_domain=DOMAIN, translation_key="media_no_camera")
         index = await self._async_load_index()
         query = parse_identifier(item.identifier or "")
         entry_id = query.get("entry_id", "")
         serial = query.get("serial", "")
         camera = self._find_camera(index, entry_id, serial)
         if camera is None:
-            raise Unresolvable("Unknown X-Sense camera")
+            raise Unresolvable(translation_domain=DOMAIN, translation_key="media_unknown_camera")
         try:
             start = int(query.get("start") or "")
         except ValueError as exc:
-            raise Unresolvable("Invalid X-Sense recording identifier") from exc
+            raise Unresolvable(translation_domain=DOMAIN, translation_key="media_invalid_identifier") from exc
 
         clip = self._find_clip(camera, start)
         if clip is None:
-            raise Unresolvable("Unknown X-Sense recording")
+            raise Unresolvable(translation_domain=DOMAIN, translation_key="media_unknown_recording")
         if _recording_media_sync_enabled(
             self.hass, entry_id
         ) and not await self._async_cached_media_ready(clip):
-            raise Unresolvable("X-Sense recording is waiting for background sync")
+            raise Unresolvable(translation_domain=DOMAIN, translation_key="media_waiting_sync")
         if not _recording_cache_retained(self.hass, entry_id):
             resolved_url = recording_playback_api_url(clip)
             if not resolved_url:
-                raise Unresolvable("X-Sense recording playback URL is unavailable")
+                raise Unresolvable(translation_domain=DOMAIN, translation_key="media_playback_url_missing")
             return _play_media(resolved_url, HLS_MIME_TYPE)
 
         resolved_url = await self._async_cached_playback_url(clip)
@@ -1264,12 +1312,12 @@ class XSenseRecordingsMediaSource(MediaSource):
             else:
                 url = await self._async_file_job(_disk_cached_playback_url, clip, False)
             if not url:
-                raise Unresolvable("The cached recording is no longer available")
+                raise Unresolvable(translation_domain=DOMAIN, translation_key="media_cached_unavailable")
             await _async_claim_recording_cache(self.hass, clip, activate=True, required=True)
             return url
         direct_url = str(clip.get("playback_url") or "")
         if clip.get("source") != "video_url" or not direct_url:
-            raise Unresolvable("X-Sense recording did not include a direct media URL")
+            raise Unresolvable(translation_domain=DOMAIN, translation_key="media_direct_url_missing")
 
         return await self._async_cached_direct_playback_url(clip, direct_url)
 
@@ -1312,9 +1360,7 @@ class XSenseRecordingsMediaSource(MediaSource):
                     "Could not cache X-Sense HLS recording: %s",
                     {**_clip_log_context(clip), "error": str(exc)},
                 )
-                raise Unresolvable(
-                    "X-Sense HLS recording could not be cached as media"
-                ) from exc
+                raise Unresolvable(translation_domain=DOMAIN, translation_key="media_hls_cache_failed") from exc
             else:
                 LOGGER.debug(
                     "X-Sense HLS recording cache ready: %s",
@@ -1347,7 +1393,7 @@ class XSenseRecordingsMediaSource(MediaSource):
                 "Could not cache X-Sense direct recording: %s",
                 {**_clip_log_context(clip), "error": str(exc)},
             )
-            raise Unresolvable("X-Sense recording could not be cached as media") from exc
+            raise Unresolvable(translation_domain=DOMAIN, translation_key="media_cache_failed") from exc
 
         if await self._async_mp4_ready(output_path):
             output_bytes = await self._async_file_size(output_path)
@@ -1372,9 +1418,7 @@ class XSenseRecordingsMediaSource(MediaSource):
                     "Could not cache X-Sense HLS recording: %s",
                     {**_clip_log_context(clip), "error": str(exc)},
                 )
-                raise Unresolvable(
-                    "X-Sense HLS recording could not be cached as media"
-                ) from exc
+                raise Unresolvable(translation_domain=DOMAIN, translation_key="media_hls_cache_failed") from exc
             else:
                 LOGGER.debug(
                     "X-Sense HLS recording cache ready: %s",
@@ -1401,7 +1445,7 @@ class XSenseRecordingsMediaSource(MediaSource):
             },
         )
         await self._async_file_job(_unlink_missing_ok, output_path)
-        raise Unresolvable("X-Sense recording was not browser-playable media")
+        raise Unresolvable(translation_domain=DOMAIN, translation_key="media_not_playable")
 
     async def _async_download_direct_clip(
         self, url: str, output_path: Path
@@ -1456,7 +1500,7 @@ class XSenseRecordingsMediaSource(MediaSource):
                 staging_dir,
                 staging_dir / "index.m3u8",
             ):
-                raise Unresolvable("X-Sense HLS recording cache did not create media")
+                raise Unresolvable(translation_domain=DOMAIN, translation_key="media_hls_cache_empty")
             await self._async_file_job(_replace_hls_cache_dir, staging_dir, cache_dir)
         except BaseException:
             await self._async_file_job(_remove_directory, staging_dir)
@@ -1483,7 +1527,7 @@ class XSenseRecordingsMediaSource(MediaSource):
             content_type = response.headers.get("content-type", "")
             playlist_text = await response.text()
         if "#EXTM3U" not in playlist_text[:256]:
-            raise Unresolvable("X-Sense direct recording was not an HLS playlist")
+            raise Unresolvable(translation_domain=DOMAIN, translation_key="media_not_hls")
 
         state["playlists"] = int(state.get("playlists") or 0) + 1
         rewritten: list[str] = []
@@ -1848,7 +1892,7 @@ class XSenseRecordingsMediaSource(MediaSource):
         self, children: list[BrowseMediaSource], index: dict[str, Any]
     ) -> BrowseMediaSource:
         if not children and index.get("warning"):
-            children = [self._directory("warning", str(index["warning"]), can_expand=False)]
+            children = [self._directory("warning", self._media_warning(str(index["warning"])), can_expand=False)]
         return BrowseMediaSource(
             domain=DOMAIN,
             identifier=None,
@@ -3153,9 +3197,7 @@ def _prepare_hls_proxy_leading_segment(
         )
         profile["repair"] = repair
         if not created:
-            raise Unresolvable(
-                "X-Sense HLS recording leading segment could not be prepared for playback"
-            )
+            raise Unresolvable(translation_domain=DOMAIN, translation_key="media_hls_segment_failed")
         playback_path = _hls_leading_playback_segment_path(leading_path)
         profile["playback_mode"] = HLS_PLAYBACK_MODE_IGNORE_LEADING_AAC
         profile["leading_playback_verified"] = (
@@ -3211,9 +3253,7 @@ def _categorize_hls_leading_segment(
         )
         profile["repair"] = repair
         if not created:
-            raise Unresolvable(
-                "X-Sense HLS recording leading segment could not be prepared for playback"
-            )
+            raise Unresolvable(translation_domain=DOMAIN, translation_key="media_hls_segment_failed")
         profile["leading_playback_segment"] = _hls_leading_playback_segment_path(
             segment_path
         ).name

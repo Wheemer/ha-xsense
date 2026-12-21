@@ -518,8 +518,46 @@ async def test_local_mqtt_reload_during_configuration_returns_form():
     flow.hass.data["xsense"].clear()
     result = await flow.async_step_local_mqtt_broker({
         "host": "192.168.1.2", "port": 1883, "username": "user", "password": "secret"})
-    assert result["errors"] == {"base": "local_mqtt_failed"}
+    assert result["errors"] == {"base": "local_mqtt_settings_cloud_required"}
     client.configure_local_mqtt.assert_not_called()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("key", [
+    "settings_cloud_required", "settings_pending", "settings_disconnected",
+    "broker_rejected", "broker_unconfirmed", "broker_firmware_required",
+])
+async def test_broker_form_preserves_specific_translatable_failures(key, caplog):
+    from custom_components.xsense.errors import xsense_error
+
+    flow, entry, client, _ = make_flow()
+    await flow.async_step_local_mqtt({"station": "s"})
+    client.configure_local_mqtt.side_effect = xsense_error(key, device="SBS50", version="1.7.0")
+    result = await flow.async_step_local_mqtt_broker({
+        "host": "192.168.1.2", "port": 1883, "username": "user", "password": "private-value",
+    })
+    assert result["step_id"] == "local_mqtt_broker"
+    assert result["errors"] == {"base": f"local_mqtt_{key}"}
+    assert "private-value" not in repr(result) + caplog.text
+    assert entry.options == {"existing": "kept"}
+
+
+@pytest.mark.asyncio
+async def test_broker_firmware_restriction_is_translated_and_cleans_up_pending_reports():
+    from custom_components.xsense.python_xsense.exceptions import FeatureUnavailable
+
+    coordinator, station = make_provisioning_coordinator()
+    failure = FeatureUnavailable(
+        "Local MQTT requires SBS50 firmware 1.7.0 or newer",
+        reason="broker_firmware_required", version="1.7.0",
+    )
+    coordinator.xsense.configure_local_mqtt = AsyncMock(side_effect=failure)
+    with pytest.raises(HomeAssistantError) as error:
+        await coordinator.async_configure_local_mqtt(station, **_BROKER_SETTINGS)
+    assert error.value.translation_key == "broker_firmware_required"
+    assert error.value.translation_placeholders == {"version":"1.7.0"}
+    assert error.value.__cause__ is failure
+    assert not coordinator._pending_local_mqtt_reports
 
 
 def make_provisioning_coordinator():
@@ -651,8 +689,9 @@ async def test_saved_settings_without_fresh_station_link_do_not_complete(monkeyp
                 "stationSN": station.sn, "linkStatus": "0", "time": "20200101000000",
             }}}).encode(),
         )
-        with pytest.raises(HomeAssistantError, match="connection"):
+        with pytest.raises(HomeAssistantError) as error:
             await pending
+        assert error.value.translation_key == "broker_unconfirmed"
     finally:
         pending.cancel()
         await asyncio.gather(pending, return_exceptions=True)
@@ -664,8 +703,9 @@ async def test_local_mqtt_cleans_up_timeout_or_rejected_write(monkeypatch, code)
     coordinator, station = make_provisioning_coordinator()
     monkeypatch.setattr(coordinator_module, "_LOCAL_MQTT_CONFIRM_TIMEOUT", 0.02)
     coordinator.xsense.configure_local_mqtt = AsyncMock(return_value={"code": code})
-    with pytest.raises(HomeAssistantError, match="did not confirm|rejected"):
+    with pytest.raises(HomeAssistantError) as error:
         await coordinator.async_configure_local_mqtt(station, **_BROKER_SETTINGS)
+    assert error.value.translation_key == ("broker_rejected" if code else "broker_unconfirmed")
     assert not coordinator._pending_local_mqtt_reports
 
 
@@ -673,8 +713,10 @@ async def test_local_mqtt_offline_does_not_send_unconfirmable_write():
     coordinator, station = make_provisioning_coordinator()
     coordinator.xsense.configure_local_mqtt = AsyncMock()
     coordinator.mqtt_servers.clear()
-    with pytest.raises(HomeAssistantError, match="connected X-Sense cloud session"):
+    with pytest.raises(HomeAssistantError) as error:
         await coordinator.async_configure_local_mqtt(station, **_BROKER_SETTINGS)
+    assert error.value.translation_key == "settings_cloud_required"
+    assert error.value.translation_placeholders == {"device": "SBS50"}
     coordinator.xsense.configure_local_mqtt.assert_not_awaited()
 
 

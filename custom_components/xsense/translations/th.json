@@ -117,7 +117,13 @@
       "local_mqtt_station_not_connected": "SBS50 ยังไม่ได้รายงานการเชื่อมต่อกับโบรกเกอร์ MQTT เครื่องตรวจจับที่เชื่อมต่อยังใช้คลาวด์อยู่ โปรดลองอีกครั้งหลังจากเชื่อมต่อแล้ว",
       "local_mqtt_invalid_host": "ป้อนที่อยู่ IPv4 ของโบรกเกอร์ ไม่ใช่ชื่อโฮสต์หรือ URL",
       "invalid_recording_media_path": "ใช้โฟลเดอร์ภายใต้ /media",
-      "local_mqtt_failed": "ไม่สามารถตั้งค่า MQTT ภายในเครือข่ายได้"
+      "local_mqtt_failed": "ไม่สามารถตั้งค่า MQTT ภายในเครือข่ายได้",
+      "local_mqtt_settings_cloud_required": "การตั้งค่า SBS50 ต้องใช้เซสชัน MQTT ที่เชื่อมต่อกับคลาวด์ X-Sense",
+      "local_mqtt_settings_pending": "มีการเปลี่ยนการตั้งค่า SBS50 ที่รอการยืนยันอยู่แล้ว",
+      "local_mqtt_settings_disconnected": "MQTT ของคลาวด์ X-Sense ถูกตัดการเชื่อมต่อก่อนบันทึกการตั้งค่า",
+      "local_mqtt_broker_rejected": "SBS50 ปฏิเสธการกำหนดค่าโบรกเกอร์",
+      "local_mqtt_broker_unconfirmed": "SBS50 ไม่ได้ยืนยันการตั้งค่าโบรกเกอร์หรือการเชื่อมต่อ",
+      "local_mqtt_broker_firmware_required": "MQTT ภายในต้องใช้เฟิร์มแวร์ SBS50 1.7.0 หรือใหม่กว่า"
     },
     "abort": {
       "local_mqtt_existing": "ไม่ได้เปลี่ยนการตั้งค่าของสถานี เลือกการเชื่อมต่ออุปกรณ์เพื่อใช้เฉพาะ MQTT ในเครื่องกับเครื่องตรวจจับที่รองรับ",
@@ -888,6 +894,120 @@
     },
     "force_arm_request_failed": {
       "message": "คำขอบังคับเปิดระบบป้องกัน X-Sense ล้มเหลว"
+    },
+    "settings_cloud_required": {
+      "message": "การตั้งค่า {device} ต้องใช้เซสชัน MQTT ที่เชื่อมต่อกับคลาวด์ X-Sense"
+    },
+    "settings_pending": {
+      "message": "มีการเปลี่ยนการตั้งค่า {device} ที่รอการยืนยันอยู่แล้ว"
+    },
+    "settings_disconnected": {
+      "message": "MQTT ของคลาวด์ X-Sense ถูกตัดการเชื่อมต่อก่อนบันทึกการตั้งค่า"
+    },
+    "broker_rejected": {
+      "message": "SBS50 ปฏิเสธการกำหนดค่าโบรกเกอร์"
+    },
+    "broker_unconfirmed": {
+      "message": "SBS50 ไม่ได้ยืนยันการตั้งค่าโบรกเกอร์หรือการเชื่อมต่อ"
+    },
+    "night_schedule_mqtt_required": {
+      "message": "ตารางเวลากลางคืนของอุปกรณ์ที่จับคู่ต้องใช้ X-Sense MQTT"
+    },
+    "night_schedule_pending": {
+      "message": "มีการเปลี่ยนตารางเวลากลางคืนที่รอการยืนยันอยู่แล้ว"
+    },
+    "night_schedule_unconfirmed": {
+      "message": "เครื่องตรวจจับไม่ได้ยืนยันตารางเวลากลางคืน"
+    },
+    "setting_unconfirmed": {
+      "message": "{device} ไม่ได้ยืนยันการเปลี่ยนการตั้งค่า"
+    },
+    "invalid_sbs0a_setting": {
+      "message": "การตั้งค่า SBS0A ไม่ถูกต้อง"
+    },
+    "local_control_unavailable": {
+      "message": "การควบคุม MQTT ภายในที่ตรงกันไม่พร้อมใช้งาน"
+    },
+    "media_no_camera": {
+      "message": "วิดีโอที่บันทึกของ X-Sense ไม่พร้อมใช้งานหากไม่มีกล้องที่รองรับ"
+    },
+    "media_unknown_camera": {
+      "message": "ไม่รู้จักกล้อง X-Sense"
+    },
+    "media_unknown_recording": {
+      "message": "ไม่รู้จักวิดีโอที่บันทึกของ X-Sense"
+    },
+    "media_unknown_identifier": {
+      "message": "ไม่รู้จักตัวระบุสื่อวิดีโอที่บันทึกของ X-Sense"
+    },
+    "media_invalid_identifier": {
+      "message": "ตัวระบุวิดีโอที่บันทึกของ X-Sense ไม่ถูกต้อง"
+    },
+    "media_waiting_sync": {
+      "message": "วิดีโอที่บันทึกของ X-Sense กำลังรอการซิงค์เบื้องหลัง"
+    },
+    "media_playback_url_missing": {
+      "message": "URL สำหรับเล่นวิดีโอที่บันทึกของ X-Sense ไม่พร้อมใช้งาน"
+    },
+    "media_cached_unavailable": {
+      "message": "วิดีโอที่บันทึกไว้ในแคชไม่พร้อมใช้งานแล้ว"
+    },
+    "media_direct_url_missing": {
+      "message": "วิดีโอที่บันทึกของ X-Sense ไม่มี URL สื่อโดยตรง"
+    },
+    "media_not_playable": {
+      "message": "วิดีโอที่บันทึกของ X-Sense ไม่ใช่สื่อที่เล่นในเบราว์เซอร์ได้"
+    },
+    "media_not_hls": {
+      "message": "วิดีโอที่บันทึกโดยตรงของ X-Sense ไม่ใช่เพลย์ลิสต์ HLS"
+    },
+    "media_cache_failed": {
+      "message": "ไม่สามารถแคชวิดีโอที่บันทึกของ X-Sense เป็นสื่อได้"
+    },
+    "media_hls_cache_failed": {
+      "message": "ไม่สามารถแคชวิดีโอ HLS ที่บันทึกของ X-Sense เป็นสื่อได้"
+    },
+    "media_hls_cache_empty": {
+      "message": "แคชวิดีโอ HLS ที่บันทึกของ X-Sense ไม่ได้สร้างสื่อ"
+    },
+    "media_hls_segment_failed": {
+      "message": "ไม่สามารถเตรียมส่วนเริ่มต้นของวิดีโอ HLS ที่บันทึกของ X-Sense สำหรับเล่นได้"
+    },
+    "webrtc_unsupported": {
+      "message": "กล้องไม่รองรับ X-Sense WebRTC"
+    },
+    "webrtc_ticket_unavailable": {
+      "message": "ไม่สามารถรับตั๋ว X-Sense WebRTC"
+    },
+    "webrtc_ticket_invalid": {
+      "message": "ไม่สามารถแยกวิเคราะห์ตั๋ว X-Sense WebRTC"
+    },
+    "webrtc_ticket_expired": {
+      "message": "ตั๋ว X-Sense WebRTC หมดอายุ"
+    },
+    "webrtc_start_failed": {
+      "message": "เริ่ม X-Sense WebRTC ไม่สำเร็จ: {error}"
+    },
+    "force_arm_not_pending_home": {
+      "message": "ไม่มีการบังคับเปิดระบบป้องกัน X-Sense ที่รอดำเนินการสำหรับโหมด อยู่บ้าน"
+    },
+    "force_arm_not_pending_away": {
+      "message": "ไม่มีการบังคับเปิดระบบป้องกัน X-Sense ที่รอดำเนินการสำหรับโหมด ไม่อยู่บ้าน"
+    },
+    "mqtt_subscription_rejected": {
+      "message": "การสมัครรับข้อมูล MQTT ถูกปฏิเสธ"
+    },
+    "fire_drill_firmware_required": {
+      "message": "การซ้อมสัญญาณเตือนไฟไหม้ต้องใช้เฟิร์มแวร์ SBS50 {version} หรือใหม่กว่า"
+    },
+    "broker_firmware_required": {
+      "message": "MQTT ภายในต้องใช้เฟิร์มแวร์ SBS50 {version} หรือใหม่กว่า"
+    },
+    "cloud_command_local_only": {
+      "message": "การซ้อมสัญญาณเตือนไฟไหม้เป็นคำสั่งคลาวด์และไม่พร้อมใช้งานในโหมด MQTT ภายในเท่านั้น"
+    },
+    "mute_co_state_unsafe": {
+      "message": "ไม่สามารถปิดเสียงสัญญาณเตือนของ {model} ในสถานะ CO ที่รายงาน"
     }
   },
   "selector": {
@@ -1260,6 +1380,18 @@
     "unprovided_backup_entities": {
       "title": "ตรวจสอบเอนทิตี X-Sense ที่นำเข้า",
       "description": "เอนทิตีเหล่านี้ไม่พร้อมใช้งานขณะนำเข้า โดยเก็บการตั้งค่าและการอ้างอิงไว้แล้ว:\n\n{entities}\n\nตรวจสอบระบบอัตโนมัติ สคริปต์ และแดชบอร์ดที่เกี่ยวข้อง หากไม่ต้องการแล้ว ให้ลบเองใน การตั้งค่า > อุปกรณ์และบริการ > เอนทิตี การลบจะไม่อัปเดตการอ้างอิง ไม่มีการลบสิ่งใดโดยอัตโนมัติ"
+    }
+  },
+  "config_panel": {
+    "media": {
+      "recordings_title": "วิดีโอที่บันทึกของ X-Sense",
+      "no_cached_recordings": "ยังไม่พบวิดีโอที่บันทึกไว้ในแคช",
+      "no_clips": "ไม่มีคลิป",
+      "no_sd_cameras": "ไม่พบกล้อง X-Sense ที่รองรับการบันทึกลงการ์ด SD",
+      "stale_cache": "กำลังใช้แคชวิดีโอที่บันทึกซึ่งล้าสมัย: {error}",
+      "refresh_failed": "ไม่สามารถรีเฟรชวิดีโอที่บันทึกของ X-Sense: {error}",
+      "not_configured": "ไม่มีการกำหนดค่าบัญชี X-Sense",
+      "no_cameras_found_sentence": "ไม่พบกล้อง"
     }
   }
 }

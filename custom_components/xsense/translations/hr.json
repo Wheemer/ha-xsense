@@ -117,7 +117,13 @@
       "local_mqtt_station_not_connected": "SBS50 još nije prijavila vezu s MQTT posrednikom. Njezini detektori i dalje koriste oblak. Pokušajte ponovno nakon povezivanja.",
       "local_mqtt_invalid_host": "Unesite IPv4 adresu posrednika, ne naziv računala ili URL.",
       "invalid_recording_media_path": "Koristite mapu ispod /media.",
-      "local_mqtt_failed": "Lokalni MQTT nije moguće postaviti."
+      "local_mqtt_failed": "Lokalni MQTT nije moguće postaviti.",
+      "local_mqtt_settings_cloud_required": "Postavke za SBS50 zahtijevaju povezanu sesiju MQTT s oblakom X-Sense.",
+      "local_mqtt_settings_pending": "Promjena postavki za SBS50 već čeka potvrdu.",
+      "local_mqtt_settings_disconnected": "Veza MQTT s oblakom X-Sense prekinuta je prije spremanja postavki.",
+      "local_mqtt_broker_rejected": "SBS50 je odbio konfiguraciju posrednika.",
+      "local_mqtt_broker_unconfirmed": "SBS50 nije potvrdio postavke posrednika ili vezu.",
+      "local_mqtt_broker_firmware_required": "Lokalni MQTT zahtijeva SBS50 firmware 1.7.0 ili noviji."
     },
     "abort": {
       "local_mqtt_existing": "Postavke stanice nisu promijenjene. U postavkama veze uređaja odaberite samo lokalni MQTT za podržane detektore.",
@@ -888,6 +894,120 @@
     },
     "force_arm_request_failed": {
       "message": "Zahtjev za prisilno uključivanje zaštite X-Sense nije uspio."
+    },
+    "settings_cloud_required": {
+      "message": "Postavke za {device} zahtijevaju povezanu sesiju MQTT s oblakom X-Sense."
+    },
+    "settings_pending": {
+      "message": "Promjena postavki za {device} već čeka potvrdu."
+    },
+    "settings_disconnected": {
+      "message": "Veza MQTT s oblakom X-Sense prekinuta je prije spremanja postavki."
+    },
+    "broker_rejected": {
+      "message": "SBS50 je odbio konfiguraciju posrednika."
+    },
+    "broker_unconfirmed": {
+      "message": "SBS50 nije potvrdio postavke posrednika ili vezu."
+    },
+    "night_schedule_mqtt_required": {
+      "message": "Noćni rasporedi uparenih uređaja zahtijevaju X-Sense MQTT."
+    },
+    "night_schedule_pending": {
+      "message": "Promjena noćnog rasporeda već čeka potvrdu."
+    },
+    "night_schedule_unconfirmed": {
+      "message": "Detektor nije potvrdio noćni raspored."
+    },
+    "setting_unconfirmed": {
+      "message": "{device} nije potvrdio promjenu postavke."
+    },
+    "invalid_sbs0a_setting": {
+      "message": "Nevaljana postavka SBS0A."
+    },
+    "local_control_unavailable": {
+      "message": "Odgovarajuće lokalno upravljanje MQTT nije dostupno."
+    },
+    "media_no_camera": {
+      "message": "Snimke X-Sense nisu dostupne bez podržane kamere."
+    },
+    "media_unknown_camera": {
+      "message": "Nepoznata kamera X-Sense."
+    },
+    "media_unknown_recording": {
+      "message": "Nepoznata snimka X-Sense."
+    },
+    "media_unknown_identifier": {
+      "message": "Nepoznat medijski identifikator snimki X-Sense."
+    },
+    "media_invalid_identifier": {
+      "message": "Nevaljan identifikator snimke X-Sense."
+    },
+    "media_waiting_sync": {
+      "message": "Snimka X-Sense čeka sinkronizaciju u pozadini."
+    },
+    "media_playback_url_missing": {
+      "message": "URL za reprodukciju snimke X-Sense nije dostupan."
+    },
+    "media_cached_unavailable": {
+      "message": "Predmemorirana snimka više nije dostupna."
+    },
+    "media_direct_url_missing": {
+      "message": "Snimka X-Sense nije sadržavala izravan medijski URL."
+    },
+    "media_not_playable": {
+      "message": "Snimka X-Sense nije bila medij koji se može reproducirati u pregledniku."
+    },
+    "media_not_hls": {
+      "message": "Izravna snimka X-Sense nije bila HLS popis za reprodukciju."
+    },
+    "media_cache_failed": {
+      "message": "Snimku X-Sense nije moguće predmemorirati kao medij."
+    },
+    "media_hls_cache_failed": {
+      "message": "HLS snimku X-Sense nije moguće predmemorirati kao medij."
+    },
+    "media_hls_cache_empty": {
+      "message": "Predmemorija HLS snimke X-Sense nije stvorila medij."
+    },
+    "media_hls_segment_failed": {
+      "message": "Početni segment HLS snimke X-Sense nije moguće pripremiti za reprodukciju."
+    },
+    "webrtc_unsupported": {
+      "message": "Kamera ne podržava X-Sense WebRTC."
+    },
+    "webrtc_ticket_unavailable": {
+      "message": "Nije moguće dohvatiti ulaznicu X-Sense WebRTC."
+    },
+    "webrtc_ticket_invalid": {
+      "message": "Nije moguće obraditi ulaznicu X-Sense WebRTC."
+    },
+    "webrtc_ticket_expired": {
+      "message": "Ulaznica X-Sense WebRTC je istekla."
+    },
+    "webrtc_start_failed": {
+      "message": "Pokretanje X-Sense WebRTC nije uspjelo: {error}"
+    },
+    "force_arm_not_pending_home": {
+      "message": "Prisilno uključivanje zaštite X-Sense nije na čekanju za način Kod kuće"
+    },
+    "force_arm_not_pending_away": {
+      "message": "Prisilno uključivanje zaštite X-Sense nije na čekanju za način Odsutan"
+    },
+    "mqtt_subscription_rejected": {
+      "message": "Pretplata MQTT je odbijena."
+    },
+    "fire_drill_firmware_required": {
+      "message": "Vježba požarnog alarma zahtijeva SBS50 firmware {version} ili noviji."
+    },
+    "broker_firmware_required": {
+      "message": "Lokalni MQTT zahtijeva SBS50 firmware {version} ili noviji."
+    },
+    "cloud_command_local_only": {
+      "message": "Vježba požarnog alarma je naredba u oblaku, nedostupna u načinu rada samo s lokalnim MQTT-om."
+    },
+    "mute_co_state_unsafe": {
+      "message": "Alarm uređaja {model} nije moguće utišati uz prijavljeno stanje CO."
     }
   },
   "selector": {
@@ -1260,6 +1380,18 @@
     "unprovided_backup_entities": {
       "title": "Pregledajte uvezene X-Sense entitete",
       "description": "Ovi entiteti nisu bili dostupni tijekom uvoza. Njihove postavke i reference su sačuvane:\n\n{entities}\n\nProvjerite povezane automatizacije, skripte i nadzorne ploče. Nepotrebne entitete uklonite sami u Postavke > Uređaji i usluge > Entiteti. Brisanje ne ažurira reference. Ništa se ne briše automatski."
+    }
+  },
+  "config_panel": {
+    "media": {
+      "recordings_title": "Snimke X-Sense",
+      "no_cached_recordings": "Još nisu pronađene predmemorirane snimke",
+      "no_clips": "Nema isječaka",
+      "no_sd_cameras": "Nisu pronađene kamere X-Sense s podrškom za snimanje na SD karticu.",
+      "stale_cache": "Upotrebljava se zastarjela predmemorija snimki: {error}",
+      "refresh_failed": "Nije moguće osvježiti snimke X-Sense: {error}",
+      "not_configured": "X-Sense račun nije konfiguriran.",
+      "no_cameras_found_sentence": "Nema pronađenih kamera."
     }
   }
 }

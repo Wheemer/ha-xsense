@@ -117,7 +117,13 @@
       "local_mqtt_station_not_connected": "لم تبلغ SBS50 عن اتصال بوسيط MQTT. تبقى كواشفها متصلة بالسحابة. حاول مجددًا بعد اتصال المحطة.",
       "local_mqtt_invalid_host": "أدخل عنوان IPv4 للوسيط، وليس اسم مضيف أو رابطًا.",
       "invalid_recording_media_path": "استخدم مجلدًا ضمن /media.",
-      "local_mqtt_failed": "تعذر إعداد MQTT المحلي."
+      "local_mqtt_failed": "تعذر إعداد MQTT المحلي.",
+      "local_mqtt_settings_cloud_required": "تتطلب إعدادات SBS50 جلسة MQTT متصلة بسحابة X-Sense.",
+      "local_mqtt_settings_pending": "يوجد تغيير إعدادات SBS50 قيد الانتظار بالفعل.",
+      "local_mqtt_settings_disconnected": "انقطع اتصال MQTT بسحابة X-Sense قبل حفظ الإعدادات.",
+      "local_mqtt_broker_rejected": "رفض SBS50 إعدادات الوسيط.",
+      "local_mqtt_broker_unconfirmed": "لم يؤكد SBS50 إعدادات الوسيط أو الاتصال.",
+      "local_mqtt_broker_firmware_required": "يتطلب MQTT المحلي برنامج SBS50 الثابت بالإصدار 1.7.0 أو أحدث."
     },
     "abort": {
       "local_mqtt_existing": "لم تتغير إعدادات المحطة. اختر الاتصال بالجهاز لتفعيل MQTT المحلي فقط للأجهزة المدعومة.",
@@ -888,6 +894,120 @@
     },
     "force_arm_request_failed": {
       "message": "فشل طلب التسليح الإجباري في X-Sense."
+    },
+    "settings_cloud_required": {
+      "message": "تتطلب إعدادات {device} جلسة MQTT متصلة بسحابة X-Sense."
+    },
+    "settings_pending": {
+      "message": "يوجد تغيير إعدادات {device} قيد الانتظار بالفعل."
+    },
+    "settings_disconnected": {
+      "message": "انقطع اتصال MQTT بسحابة X-Sense قبل حفظ الإعدادات."
+    },
+    "broker_rejected": {
+      "message": "رفض SBS50 إعدادات الوسيط."
+    },
+    "broker_unconfirmed": {
+      "message": "لم يؤكد SBS50 إعدادات الوسيط أو الاتصال."
+    },
+    "night_schedule_mqtt_required": {
+      "message": "تتطلب الجداول الليلية للأجهزة المقترنة اتصال X-Sense MQTT."
+    },
+    "night_schedule_pending": {
+      "message": "يوجد تغيير في الجدول الليلي قيد الانتظار بالفعل."
+    },
+    "night_schedule_unconfirmed": {
+      "message": "لم يؤكد الكاشف الجدول الليلي."
+    },
+    "setting_unconfirmed": {
+      "message": "لم يؤكد {device} تغيير الإعدادات."
+    },
+    "invalid_sbs0a_setting": {
+      "message": "إعداد SBS0A غير صالح."
+    },
+    "local_control_unavailable": {
+      "message": "عنصر التحكم المطابق عبر MQTT المحلي غير متاح."
+    },
+    "media_no_camera": {
+      "message": "تسجيلات X-Sense غير متاحة دون كاميرا مدعومة."
+    },
+    "media_unknown_camera": {
+      "message": "كاميرا X-Sense غير معروفة."
+    },
+    "media_unknown_recording": {
+      "message": "تسجيل X-Sense غير معروف."
+    },
+    "media_unknown_identifier": {
+      "message": "معرف وسائط تسجيلات X-Sense غير معروف."
+    },
+    "media_invalid_identifier": {
+      "message": "معرف تسجيل X-Sense غير صالح."
+    },
+    "media_waiting_sync": {
+      "message": "تسجيل X-Sense ينتظر المزامنة في الخلفية."
+    },
+    "media_playback_url_missing": {
+      "message": "رابط تشغيل تسجيل X-Sense غير متاح."
+    },
+    "media_cached_unavailable": {
+      "message": "التسجيل المخزن مؤقتًا لم يعد متاحًا."
+    },
+    "media_direct_url_missing": {
+      "message": "لم يتضمن تسجيل X-Sense رابط وسائط مباشرًا."
+    },
+    "media_not_playable": {
+      "message": "تسجيل X-Sense ليس وسائط قابلة للتشغيل في المتصفح."
+    },
+    "media_not_hls": {
+      "message": "تسجيل X-Sense المباشر ليس قائمة تشغيل HLS."
+    },
+    "media_cache_failed": {
+      "message": "تعذر تخزين تسجيل X-Sense مؤقتًا كوسائط."
+    },
+    "media_hls_cache_failed": {
+      "message": "تعذر تخزين تسجيل HLS من X-Sense مؤقتًا كوسائط."
+    },
+    "media_hls_cache_empty": {
+      "message": "لم ينشئ التخزين المؤقت لتسجيل HLS من X-Sense أي وسائط."
+    },
+    "media_hls_segment_failed": {
+      "message": "تعذر تحضير المقطع الأول من تسجيل HLS من X-Sense للتشغيل."
+    },
+    "webrtc_unsupported": {
+      "message": "الكاميرا لا تدعم X-Sense WebRTC."
+    },
+    "webrtc_ticket_unavailable": {
+      "message": "تعذر الحصول على تذكرة X-Sense WebRTC."
+    },
+    "webrtc_ticket_invalid": {
+      "message": "تعذر تحليل تذكرة X-Sense WebRTC."
+    },
+    "webrtc_ticket_expired": {
+      "message": "انتهت صلاحية تذكرة X-Sense WebRTC."
+    },
+    "webrtc_start_failed": {
+      "message": "فشل بدء X-Sense WebRTC: {error}"
+    },
+    "force_arm_not_pending_home": {
+      "message": "لا يوجد طلب تفعيل إجباري معلّق في X-Sense للوضع المنزل"
+    },
+    "force_arm_not_pending_away": {
+      "message": "لا يوجد طلب تفعيل إجباري معلّق في X-Sense للوضع الغياب"
+    },
+    "mqtt_subscription_rejected": {
+      "message": "تم رفض اشتراك MQTT."
+    },
+    "fire_drill_firmware_required": {
+      "message": "يتطلب تدريب إنذار الحريق برنامج SBS50 الثابت بالإصدار {version} أو أحدث."
+    },
+    "broker_firmware_required": {
+      "message": "يتطلب MQTT المحلي برنامج SBS50 الثابت بالإصدار {version} أو أحدث."
+    },
+    "cloud_command_local_only": {
+      "message": "تدريب إنذار الحريق أمر سحابي غير متاح في وضع MQTT المحلي فقط."
+    },
+    "mute_co_state_unsafe": {
+      "message": "لا يمكن إسكات إنذار {model} مع حالة CO المبلغ عنها."
     }
   },
   "selector": {
@@ -1260,6 +1380,18 @@
     "unprovided_backup_entities": {
       "title": "مراجعة كيانات X-Sense المستوردة",
       "description": "لم تكن هذه الكيانات متاحة عند الاستيراد. تم الاحتفاظ بإعداداتها ومراجعها:\n\n{entities}\n\nراجع الأتمتة والبرامج النصية ولوحات المعلومات المرتبطة بها. إن لم تعد بحاجة إليها، احذفها بنفسك من الإعدادات > الأجهزة والخدمات > الكيانات. الحذف لا يحدّث المراجع. لا يُحذف أي شيء تلقائيًا."
+    }
+  },
+  "config_panel": {
+    "media": {
+      "recordings_title": "تسجيلات X-Sense",
+      "no_cached_recordings": "لم يُعثر على تسجيلات مخزنة مؤقتًا بعد",
+      "no_clips": "لا توجد مقاطع",
+      "no_sd_cameras": "لم يُعثر على كاميرات X-Sense تدعم التسجيل على بطاقة SD.",
+      "stale_cache": "يتم استخدام ذاكرة تسجيلات مؤقتة قديمة: {error}",
+      "refresh_failed": "تعذر تحديث تسجيلات X-Sense: {error}",
+      "not_configured": "لم يتم تكوين حساب X-Sense.",
+      "no_cameras_found_sentence": "لم يتم العثور على كاميرات."
     }
   }
 }

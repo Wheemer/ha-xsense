@@ -117,7 +117,13 @@
       "local_mqtt_station_not_connected": "SBS50 ei ole vielä ilmoittanut yhteydestä MQTT-välittäjään. Sen ilmaisimet käyttävät edelleen pilveä. Yritä uudelleen yhteyden muodostuttua.",
       "local_mqtt_invalid_host": "Anna välittäjän IPv4-osoite, älä isäntänimeä tai URL-osoitetta.",
       "invalid_recording_media_path": "Käytä /media-kohdassa olevaa kansiota.",
-      "local_mqtt_failed": "Paikallisen MQTT:n määritys epäonnistui."
+      "local_mqtt_failed": "Paikallisen MQTT:n määritys epäonnistui.",
+      "local_mqtt_settings_cloud_required": "Laitteen SBS50 asetukset edellyttävät yhdistettyä X-Sense-pilven MQTT-istuntoa.",
+      "local_mqtt_settings_pending": "Laitteen SBS50 asetusmuutos odottaa jo vahvistusta.",
+      "local_mqtt_settings_disconnected": "X-Sense-pilven MQTT-yhteys katkesi ennen asetusten tallentamista.",
+      "local_mqtt_broker_rejected": "SBS50 hylkäsi välittäjän määritykset.",
+      "local_mqtt_broker_unconfirmed": "SBS50 ei vahvistanut välittäjän asetuksia tai yhteyttä.",
+      "local_mqtt_broker_firmware_required": "Paikallinen MQTT edellyttää SBS50-laiteohjelmistoa 1.7.0 tai uudempaa."
     },
     "abort": {
       "local_mqtt_existing": "Aseman asetuksia ei muutettu. Valitse laitteen yhteysasetuksissa vain paikallinen MQTT tuetuille ilmaisimille.",
@@ -888,6 +894,120 @@
     },
     "force_arm_request_failed": {
       "message": "X-Sensen pakotetun virityksen pyyntö epäonnistui."
+    },
+    "settings_cloud_required": {
+      "message": "Laitteen {device} asetukset edellyttävät yhdistettyä X-Sense-pilven MQTT-istuntoa."
+    },
+    "settings_pending": {
+      "message": "Laitteen {device} asetusmuutos odottaa jo vahvistusta."
+    },
+    "settings_disconnected": {
+      "message": "X-Sense-pilven MQTT-yhteys katkesi ennen asetusten tallentamista."
+    },
+    "broker_rejected": {
+      "message": "SBS50 hylkäsi välittäjän määritykset."
+    },
+    "broker_unconfirmed": {
+      "message": "SBS50 ei vahvistanut välittäjän asetuksia tai yhteyttä."
+    },
+    "night_schedule_mqtt_required": {
+      "message": "Paritettujen laitteiden yöaikataulut edellyttävät X-Sense MQTT -yhteyttä."
+    },
+    "night_schedule_pending": {
+      "message": "Yöaikataulun muutos odottaa jo vahvistusta."
+    },
+    "night_schedule_unconfirmed": {
+      "message": "Ilmaisin ei vahvistanut yöaikataulua."
+    },
+    "setting_unconfirmed": {
+      "message": "{device} ei vahvistanut asetusmuutosta."
+    },
+    "invalid_sbs0a_setting": {
+      "message": "Virheellinen SBS0A-asetus."
+    },
+    "local_control_unavailable": {
+      "message": "Vastaava paikallinen MQTT-ohjaus ei ole käytettävissä."
+    },
+    "media_no_camera": {
+      "message": "X-Sense-tallenteet eivät ole käytettävissä ilman tuettua kameraa."
+    },
+    "media_unknown_camera": {
+      "message": "Tuntematon X-Sense-kamera."
+    },
+    "media_unknown_recording": {
+      "message": "Tuntematon X-Sense-tallenne."
+    },
+    "media_unknown_identifier": {
+      "message": "Tuntematon X-Sense-tallenteiden mediatunniste."
+    },
+    "media_invalid_identifier": {
+      "message": "Virheellinen X-Sense-tallenteen tunniste."
+    },
+    "media_waiting_sync": {
+      "message": "X-Sense-tallenne odottaa taustasynkronointia."
+    },
+    "media_playback_url_missing": {
+      "message": "X-Sense-tallenteen toisto-URL ei ole saatavilla."
+    },
+    "media_cached_unavailable": {
+      "message": "Välimuistiin tallennettu video ei ole enää saatavilla."
+    },
+    "media_direct_url_missing": {
+      "message": "X-Sense-tallenne ei sisältänyt suoraa media-URL-osoitetta."
+    },
+    "media_not_playable": {
+      "message": "X-Sense-tallenne ei ollut selaimessa toistettavaa mediaa."
+    },
+    "media_not_hls": {
+      "message": "Suora X-Sense-tallenne ei ollut HLS-soittolista."
+    },
+    "media_cache_failed": {
+      "message": "X-Sense-tallennetta ei voitu tallentaa välimuistiin mediana."
+    },
+    "media_hls_cache_failed": {
+      "message": "X-Sense-HLS-tallennetta ei voitu tallentaa välimuistiin mediana."
+    },
+    "media_hls_cache_empty": {
+      "message": "X-Sense-HLS-tallenteen välimuisti ei luonut mediaa."
+    },
+    "media_hls_segment_failed": {
+      "message": "X-Sense-HLS-tallenteen ensimmäistä segmenttiä ei voitu valmistella toistettavaksi."
+    },
+    "webrtc_unsupported": {
+      "message": "Kamera ei tue X-Sense WebRTC:tä."
+    },
+    "webrtc_ticket_unavailable": {
+      "message": "X-Sense WebRTC -lippua ei voitu hakea."
+    },
+    "webrtc_ticket_invalid": {
+      "message": "X-Sense WebRTC -lippua ei voitu jäsentää."
+    },
+    "webrtc_ticket_expired": {
+      "message": "X-Sense WebRTC -lippu on vanhentunut."
+    },
+    "webrtc_start_failed": {
+      "message": "X-Sense WebRTC:n käynnistys epäonnistui: {error}"
+    },
+    "force_arm_not_pending_home": {
+      "message": "X-Sense ei odota pakotettua valvonnan kytkentää tilassa Kotona"
+    },
+    "force_arm_not_pending_away": {
+      "message": "X-Sense ei odota pakotettua valvonnan kytkentää tilassa Poissa"
+    },
+    "mqtt_subscription_rejected": {
+      "message": "MQTT-tilaus hylättiin."
+    },
+    "fire_drill_firmware_required": {
+      "message": "Palohälytysharjoitus edellyttää SBS50-laiteohjelmistoa {version} tai uudempaa."
+    },
+    "broker_firmware_required": {
+      "message": "Paikallinen MQTT edellyttää SBS50-laiteohjelmistoa {version} tai uudempaa."
+    },
+    "cloud_command_local_only": {
+      "message": "Palohälytysharjoitus on pilvikomento, joka ei ole käytettävissä vain paikallista MQTT:tä käyttävässä tilassa."
+    },
+    "mute_co_state_unsafe": {
+      "message": "Laitteen {model} hälytystä ei voi vaimentaa ilmoitetussa CO-tilassa."
     }
   },
   "selector": {
@@ -1260,6 +1380,18 @@
     "unprovided_backup_entities": {
       "title": "Tarkista tuodut X-Sense-entiteetit",
       "description": "Nämä entiteetit eivät olleet käytettävissä tuonnin aikana. Niiden asetukset ja viittaukset säilytettiin:\n\n{entities}\n\nTarkista liittyvät automaatiot, skriptit ja kojelaudat. Poista tarpeettomat entiteetit itse kohdasta Asetukset > Laitteet ja palvelut > Entiteetit. Poistaminen ei päivitä viittauksia. Mitään ei poisteta automaattisesti."
+    }
+  },
+  "config_panel": {
+    "media": {
+      "recordings_title": "X-Sense-tallenteet",
+      "no_cached_recordings": "Välimuistiin tallennettuja videoita ei vielä löytynyt",
+      "no_clips": "Ei leikkeitä",
+      "no_sd_cameras": "SD-korttitallennusta tukevia X-Sense-kameroita ei löytynyt.",
+      "stale_cache": "Käytetään vanhentunutta tallenteiden välimuistia: {error}",
+      "refresh_failed": "X-Sense-tallenteita ei voitu päivittää: {error}",
+      "not_configured": "X-Sense -tiliä ei ole määritetty.",
+      "no_cameras_found_sentence": "Kameroita ei löytynyt."
     }
   }
 }

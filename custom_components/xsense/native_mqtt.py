@@ -8,10 +8,11 @@ import re
 
 from homeassistant.const import STATE_UNAVAILABLE, STATE_UNKNOWN
 from homeassistant.core import callback
-from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 from homeassistant.util.unit_conversion import TemperatureConverter
+
+from .errors import xsense_error
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -348,7 +349,7 @@ class NativeMQTTEntity:
 
     async def _native_command(self, service, data=None):
         if not self._native_available() or (target := self._native_target()) is None:
-            raise HomeAssistantError("The matching local MQTT control is unavailable")
+            raise xsense_error("local_control_unavailable")
         await self.hass.services.async_call(
             self._native_domain,
             service,

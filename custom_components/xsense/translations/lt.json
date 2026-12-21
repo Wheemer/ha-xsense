@@ -117,7 +117,13 @@
       "local_mqtt_station_not_connected": "SBS50 dar nepranešė apie ryšį su MQTT tarpininku. Jos detektoriai vis dar naudoja debesį. Bandykite dar kartą prisijungus.",
       "local_mqtt_invalid_host": "Įveskite brokerio IPv4 adresą, ne kompiuterio vardą ar URL.",
       "invalid_recording_media_path": "Naudokite aplanką, esantį /media.",
-      "local_mqtt_failed": "Nepavyko nustatyti vietinio MQTT."
+      "local_mqtt_failed": "Nepavyko nustatyti vietinio MQTT.",
+      "local_mqtt_settings_cloud_required": "SBS50 nustatymams reikalingas prijungtas X-Sense debesijos MQTT seansas.",
+      "local_mqtt_settings_pending": "SBS50 nustatymų pakeitimas jau laukia patvirtinimo.",
+      "local_mqtt_settings_disconnected": "X-Sense debesijos MQTT ryšys nutrūko prieš išsaugant nustatymus.",
+      "local_mqtt_broker_rejected": "SBS50 atmetė tarpininko konfigūraciją.",
+      "local_mqtt_broker_unconfirmed": "SBS50 nepatvirtino tarpininko nustatymų arba ryšio.",
+      "local_mqtt_broker_firmware_required": "Vietiniam MQTT reikalinga SBS50 programinė aparatinė įranga 1.7.0 arba naujesnė."
     },
     "abort": {
       "local_mqtt_existing": "Stoties nustatymai nepakeisti. Įrenginio ryšio nustatymuose galite pasirinkti tik vietinį MQTT palaikomiems detektoriams.",
@@ -888,6 +894,120 @@
     },
     "force_arm_request_failed": {
       "message": "X-Sense priverstinio apsaugos įjungimo užklausa nepavyko."
+    },
+    "settings_cloud_required": {
+      "message": "{device} nustatymams reikalingas prijungtas X-Sense debesijos MQTT seansas."
+    },
+    "settings_pending": {
+      "message": "{device} nustatymų pakeitimas jau laukia patvirtinimo."
+    },
+    "settings_disconnected": {
+      "message": "X-Sense debesijos MQTT ryšys nutrūko prieš išsaugant nustatymus."
+    },
+    "broker_rejected": {
+      "message": "SBS50 atmetė tarpininko konfigūraciją."
+    },
+    "broker_unconfirmed": {
+      "message": "SBS50 nepatvirtino tarpininko nustatymų arba ryšio."
+    },
+    "night_schedule_mqtt_required": {
+      "message": "Susietų įrenginių naktiniams tvarkaraščiams reikalingas X-Sense MQTT."
+    },
+    "night_schedule_pending": {
+      "message": "Naktinio tvarkaraščio pakeitimas jau laukia patvirtinimo."
+    },
+    "night_schedule_unconfirmed": {
+      "message": "Detektorius nepatvirtino naktinio tvarkaraščio."
+    },
+    "setting_unconfirmed": {
+      "message": "{device} nepatvirtino nustatymo pakeitimo."
+    },
+    "invalid_sbs0a_setting": {
+      "message": "Netinkamas SBS0A nustatymas."
+    },
+    "local_control_unavailable": {
+      "message": "Atitinkamas vietinis MQTT valdymas nepasiekiamas."
+    },
+    "media_no_camera": {
+      "message": "X-Sense įrašai nepasiekiami be palaikomos kameros."
+    },
+    "media_unknown_camera": {
+      "message": "Nežinoma X-Sense kamera."
+    },
+    "media_unknown_recording": {
+      "message": "Nežinomas X-Sense įrašas."
+    },
+    "media_unknown_identifier": {
+      "message": "Nežinomas X-Sense įrašų medijos identifikatorius."
+    },
+    "media_invalid_identifier": {
+      "message": "Netinkamas X-Sense įrašo identifikatorius."
+    },
+    "media_waiting_sync": {
+      "message": "X-Sense įrašas laukia foninio sinchronizavimo."
+    },
+    "media_playback_url_missing": {
+      "message": "X-Sense įrašo atkūrimo URL nepasiekiamas."
+    },
+    "media_cached_unavailable": {
+      "message": "Talpykloje esantis įrašas nebepasiekiamas."
+    },
+    "media_direct_url_missing": {
+      "message": "X-Sense įrašas neturėjo tiesioginio medijos URL."
+    },
+    "media_not_playable": {
+      "message": "X-Sense įrašas nebuvo naršyklėje atkuriama medija."
+    },
+    "media_not_hls": {
+      "message": "Tiesioginis X-Sense įrašas nebuvo HLS grojaraštis."
+    },
+    "media_cache_failed": {
+      "message": "Nepavyko X-Sense įrašo išsaugoti talpykloje kaip medijos."
+    },
+    "media_hls_cache_failed": {
+      "message": "Nepavyko X-Sense HLS įrašo išsaugoti talpykloje kaip medijos."
+    },
+    "media_hls_cache_empty": {
+      "message": "X-Sense HLS įrašo talpykla nesukūrė medijos."
+    },
+    "media_hls_segment_failed": {
+      "message": "Nepavyko paruošti pradinio X-Sense HLS įrašo segmento atkūrimui."
+    },
+    "webrtc_unsupported": {
+      "message": "Kamera nepalaiko X-Sense WebRTC."
+    },
+    "webrtc_ticket_unavailable": {
+      "message": "Nepavyko gauti X-Sense WebRTC bilieto."
+    },
+    "webrtc_ticket_invalid": {
+      "message": "Nepavyko išanalizuoti X-Sense WebRTC bilieto."
+    },
+    "webrtc_ticket_expired": {
+      "message": "X-Sense WebRTC bilietas nebegalioja."
+    },
+    "webrtc_start_failed": {
+      "message": "Nepavyko paleisti X-Sense WebRTC: {error}"
+    },
+    "force_arm_not_pending_home": {
+      "message": "Nėra laukiančio priverstinio X-Sense apsaugos įjungimo režimui Namuose"
+    },
+    "force_arm_not_pending_away": {
+      "message": "Nėra laukiančio priverstinio X-Sense apsaugos įjungimo režimui Išvykus"
+    },
+    "mqtt_subscription_rejected": {
+      "message": "MQTT prenumerata atmesta."
+    },
+    "fire_drill_firmware_required": {
+      "message": "Gaisro pavojaus pratyboms reikalinga SBS50 programinė aparatinė įranga {version} arba naujesnė."
+    },
+    "broker_firmware_required": {
+      "message": "Vietiniam MQTT reikalinga SBS50 programinė aparatinė įranga {version} arba naujesnė."
+    },
+    "cloud_command_local_only": {
+      "message": "Gaisro pavojaus pratybos yra debesijos komanda, nepasiekiama tik vietinio MQTT režimu."
+    },
+    "mute_co_state_unsafe": {
+      "message": "Esant praneštai CO būsenai, {model} pavojaus signalo nutildyti negalima."
     }
   },
   "selector": {
@@ -1260,6 +1380,18 @@
     "unprovided_backup_entities": {
       "title": "Peržiūrėkite importuotus X-Sense objektus",
       "description": "Importuojant šie objektai nebuvo pasiekiami. Jų nustatymai ir nuorodos išsaugoti:\n\n{entities}\n\nPatikrinkite susijusias automatizacijas, scenarijus ir skydelius. Nereikalingus objektus pašalinkite patys skiltyje Nustatymai > Įrenginiai ir paslaugos > Objektai. Pašalinimas neatnaujina nuorodų. Niekas nepašalinama automatiškai."
+    }
+  },
+  "config_panel": {
+    "media": {
+      "recordings_title": "X-Sense įrašai",
+      "no_cached_recordings": "Talpykloje dar nerasta įrašų",
+      "no_clips": "Vaizdo įrašų nėra",
+      "no_sd_cameras": "Nerasta X-Sense kamerų, palaikančių įrašymą į SD kortelę.",
+      "stale_cache": "Naudojama pasenusi įrašų talpykla: {error}",
+      "refresh_failed": "Nepavyko atnaujinti X-Sense įrašų: {error}",
+      "not_configured": "X-Sense paskyra nesukonfigūruota.",
+      "no_cameras_found_sentence": "Nerasta jokių kamerų."
     }
   }
 }

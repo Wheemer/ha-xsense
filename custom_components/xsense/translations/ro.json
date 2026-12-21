@@ -117,7 +117,13 @@
       "local_mqtt_station_not_connected": "SBS50 nu a raportat încă o conexiune la brokerul MQTT. Detectoarele sale folosesc în continuare cloudul. Încearcă din nou după conectare.",
       "local_mqtt_invalid_host": "Introduceți adresa IPv4 a brokerului, nu un nume de gazdă sau un URL.",
       "invalid_recording_media_path": "Utilizați un folder sub /media.",
-      "local_mqtt_failed": "Nu s-a putut configura MQTT local."
+      "local_mqtt_failed": "Nu s-a putut configura MQTT local.",
+      "local_mqtt_settings_cloud_required": "Setările pentru SBS50 necesită o sesiune MQTT conectată la cloudul X-Sense.",
+      "local_mqtt_settings_pending": "O modificare a setărilor pentru SBS50 așteaptă deja confirmarea.",
+      "local_mqtt_settings_disconnected": "Conexiunea MQTT la cloudul X-Sense s-a întrerupt înainte de salvarea setărilor.",
+      "local_mqtt_broker_rejected": "SBS50 a respins configurația brokerului.",
+      "local_mqtt_broker_unconfirmed": "SBS50 nu a confirmat setările brokerului sau conexiunea.",
+      "local_mqtt_broker_firmware_required": "MQTT local necesită firmware SBS50 1.7.0 sau mai nou."
     },
     "abort": {
       "local_mqtt_existing": "Setările stației nu au fost schimbate. În conexiunea dispozitivului puteți alege doar MQTT local pentru detectoarele compatibile.",
@@ -888,6 +894,120 @@
     },
     "force_arm_request_failed": {
       "message": "Cererea de armare forțată X-Sense a eșuat."
+    },
+    "settings_cloud_required": {
+      "message": "Setările pentru {device} necesită o sesiune MQTT conectată la cloudul X-Sense."
+    },
+    "settings_pending": {
+      "message": "O modificare a setărilor pentru {device} așteaptă deja confirmarea."
+    },
+    "settings_disconnected": {
+      "message": "Conexiunea MQTT la cloudul X-Sense s-a întrerupt înainte de salvarea setărilor."
+    },
+    "broker_rejected": {
+      "message": "SBS50 a respins configurația brokerului."
+    },
+    "broker_unconfirmed": {
+      "message": "SBS50 nu a confirmat setările brokerului sau conexiunea."
+    },
+    "night_schedule_mqtt_required": {
+      "message": "Programele de noapte ale dispozitivelor asociate necesită X-Sense MQTT."
+    },
+    "night_schedule_pending": {
+      "message": "O modificare a programului de noapte așteaptă deja confirmarea."
+    },
+    "night_schedule_unconfirmed": {
+      "message": "Detectorul nu a confirmat programul de noapte."
+    },
+    "setting_unconfirmed": {
+      "message": "{device} nu a confirmat modificarea setării."
+    },
+    "invalid_sbs0a_setting": {
+      "message": "Setare SBS0A nevalidă."
+    },
+    "local_control_unavailable": {
+      "message": "Controlul MQTT local corespunzător nu este disponibil."
+    },
+    "media_no_camera": {
+      "message": "Înregistrările X-Sense nu sunt disponibile fără o cameră acceptată."
+    },
+    "media_unknown_camera": {
+      "message": "Cameră X-Sense necunoscută."
+    },
+    "media_unknown_recording": {
+      "message": "Înregistrare X-Sense necunoscută."
+    },
+    "media_unknown_identifier": {
+      "message": "Identificator media al înregistrărilor X-Sense necunoscut."
+    },
+    "media_invalid_identifier": {
+      "message": "Identificator de înregistrare X-Sense nevalid."
+    },
+    "media_waiting_sync": {
+      "message": "Înregistrarea X-Sense așteaptă sincronizarea în fundal."
+    },
+    "media_playback_url_missing": {
+      "message": "URL-ul de redare al înregistrării X-Sense nu este disponibil."
+    },
+    "media_cached_unavailable": {
+      "message": "Înregistrarea din cache nu mai este disponibilă."
+    },
+    "media_direct_url_missing": {
+      "message": "Înregistrarea X-Sense nu conținea un URL media direct."
+    },
+    "media_not_playable": {
+      "message": "Înregistrarea X-Sense nu era un fișier media redabil în browser."
+    },
+    "media_not_hls": {
+      "message": "Înregistrarea directă X-Sense nu era o listă de redare HLS."
+    },
+    "media_cache_failed": {
+      "message": "Înregistrarea X-Sense nu a putut fi salvată în cache ca fișier media."
+    },
+    "media_hls_cache_failed": {
+      "message": "Înregistrarea HLS X-Sense nu a putut fi salvată în cache ca fișier media."
+    },
+    "media_hls_cache_empty": {
+      "message": "Cache-ul înregistrării HLS X-Sense nu a creat fișiere media."
+    },
+    "media_hls_segment_failed": {
+      "message": "Segmentul inițial al înregistrării HLS X-Sense nu a putut fi pregătit pentru redare."
+    },
+    "webrtc_unsupported": {
+      "message": "Camera nu acceptă X-Sense WebRTC."
+    },
+    "webrtc_ticket_unavailable": {
+      "message": "Nu s-a putut obține un tichet X-Sense WebRTC."
+    },
+    "webrtc_ticket_invalid": {
+      "message": "Nu s-a putut interpreta tichetul X-Sense WebRTC."
+    },
+    "webrtc_ticket_expired": {
+      "message": "Tichetul X-Sense WebRTC a expirat."
+    },
+    "webrtc_start_failed": {
+      "message": "Pornirea X-Sense WebRTC a eșuat: {error}"
+    },
+    "force_arm_not_pending_home": {
+      "message": "Armarea forțată X-Sense nu este în așteptare pentru modul Acasă"
+    },
+    "force_arm_not_pending_away": {
+      "message": "Armarea forțată X-Sense nu este în așteptare pentru modul Plecat"
+    },
+    "mqtt_subscription_rejected": {
+      "message": "Abonamentul MQTT a fost respins."
+    },
+    "fire_drill_firmware_required": {
+      "message": "Exercițiul de alarmă de incendiu necesită firmware SBS50 {version} sau mai nou."
+    },
+    "broker_firmware_required": {
+      "message": "MQTT local necesită firmware SBS50 {version} sau mai nou."
+    },
+    "cloud_command_local_only": {
+      "message": "Exercițiul de alarmă de incendiu este o comandă cloud, indisponibilă în modul doar MQTT local."
+    },
+    "mute_co_state_unsafe": {
+      "message": "Alarma {model} nu poate fi dezactivată sonor cu starea CO raportată."
     }
   },
   "selector": {
@@ -1260,6 +1380,18 @@
     "unprovided_backup_entities": {
       "title": "Verificați entitățile X-Sense importate",
       "description": "Aceste entități nu erau disponibile la import. Setările și referințele lor au fost păstrate:\n\n{entities}\n\nVerificați automatizările, scripturile și tablourile de bord asociate. Eliminați manual entitățile inutile din Setări > Dispozitive și servicii > Entități. Ștergerea nu actualizează referințele. Nimic nu este șters automat."
+    }
+  },
+  "config_panel": {
+    "media": {
+      "recordings_title": "Înregistrări X-Sense",
+      "no_cached_recordings": "Nu s-au găsit încă înregistrări în cache",
+      "no_clips": "Niciun clip",
+      "no_sd_cameras": "Nu s-au găsit camere X-Sense cu suport pentru înregistrare pe card SD.",
+      "stale_cache": "Se utilizează un cache de înregistrări neactualizat: {error}",
+      "refresh_failed": "Nu s-au putut reîmprospăta înregistrările X-Sense: {error}",
+      "not_configured": "Nu este configurat niciun cont X-Sense.",
+      "no_cameras_found_sentence": "Nu au fost găsite camere."
     }
   }
 }

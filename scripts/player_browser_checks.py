@@ -1,5 +1,6 @@
 """Real media/player checks using generated video, without camera access."""
 
+import json
 import os
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -177,6 +178,43 @@ def check_recordings_player(context, root):
     page.wait_for_function("document.fullscreenElement !== null")
     page.evaluate("document.exitFullscreen()")
     page.wait_for_function("document.fullscreenElement === null")
+    # Test actual Video.js controls, not just our wrapper's translated labels.
+    labels = json.loads((root / "tests/fixtures/player_localization_labels.json").read_text())
+    page.evaluate("""() => {
+      window.localizedVideo=panel.shadowRoot.getElementById('viewer-video');
+      localizedVideo.pause();
+    }""")
+    for language, expected in labels.items():
+        page.evaluate("""language => {
+          panel.hass={...panel._hass,language,locale:{...panel._hass.locale,language}};
+          panel.error={key:'recordingInUse'};
+          panel.notice={key:'cacheClearSummary',params:{deleted:2,remaining:3}};
+          panel.data.warning='Using stale recordings cache: DNS_DETAIL_123';
+          panel.renderLocaleChange();
+        }""", language)
+        page.wait_for_function("""expected => {
+          const skin=panel.shadowRoot.querySelector('video-neutral-skin')?.shadowRoot;
+          return skin?.querySelector('media-play-button')?.getAttribute('aria-label')===expected.play &&
+            skin?.querySelector('media-fullscreen-button')?.getAttribute('aria-label')===expected.fullscreen;
+        }""", arg=expected)
+        assert page.evaluate("panel.shadowRoot.querySelector('media-i18n').lang") == expected["tag"], language
+        assert page.evaluate("localizedVideo===panel.shadowRoot.getElementById('viewer-video')"), language
+        actual_mute = page.evaluate("""() =>
+          panel.shadowRoot.querySelector('video-neutral-skin').shadowRoot
+            .querySelector('media-mute-button')?.getAttribute('aria-label')""")
+        if actual_mute is not None:
+            assert actual_mute in {expected["mute"], expected["unmute"]}, (language, actual_mute)
+        assert page.evaluate("""() => {
+          const text=panel.shadowRoot.getElementById('messages').textContent;
+          return text.includes(panel.t('recordingInUse')) &&
+            text.includes(panel.t('staleCache',{error:'DNS_DETAIL_123'})) &&
+            !text.includes('[object Object]');
+        }"""), language
+    page.evaluate("""() => {
+      panel.error='';panel.notice='';delete panel.data.warning;
+      panel.hass={...panel._hass,language:'en',locale:{...panel._hass.locale,language:'en'}};
+    }""")
+    print(f"Passed native Video.js controls and live warnings in {len(labels)} HA-supported languages")
     for width in (1440, 768, 390, 320):
         page.set_viewport_size({"width": width, "height": 900})
         for dark in (False, True):

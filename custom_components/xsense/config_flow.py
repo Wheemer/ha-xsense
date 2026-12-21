@@ -55,8 +55,14 @@ from .local_transport import (
 from .python_xsense import AsyncXSense
 from .python_xsense.async_xsense import is_camera_entity
 from .python_xsense.exceptions import APIFailure, AuthFailed, XSenseError
+from .errors import xsense_error
 
 _LOGGER = logging.getLogger(__name__)
+_LOCAL_MQTT_PROVISION_ERRORS = frozenset({
+    "settings_cloud_required", "settings_pending", "settings_disconnected",
+    "broker_rejected", "broker_unconfirmed",
+    "broker_firmware_required",
+})
 
 _MQTT_LAN_NETWORKS = tuple(
     IPv4Network(network) for network in ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16")
@@ -776,7 +782,7 @@ class XSenseOptionsFlow(config_entries.OptionsFlow):
                 try:
                     coordinator = get_entry_coordinator(self.hass, self._entry_id)
                     if coordinator is None:
-                        raise HomeAssistantError("X-Sense session is not ready")
+                        raise xsense_error("settings_cloud_required", device="SBS50")
                     await coordinator.async_configure_local_mqtt(
                         station, enabled=True, host=host, port=user_input["port"],
                         username=user_input["username"], password=user_input["password"],
@@ -784,7 +790,13 @@ class XSenseOptionsFlow(config_entries.OptionsFlow):
                     self._local_mqtt_link_confirmed = True
                 except (XSenseError, HomeAssistantError, ValueError, OSError, aiohttp.ClientError) as err:
                     _LOGGER.debug("SBS50 broker provisioning did not complete: %s", type(err).__name__)
-                    errors["base"] = "local_mqtt_failed"
+                    key = getattr(err, "translation_key", None)
+                    errors["base"] = (
+                        f"local_mqtt_{key}"
+                        if getattr(err, "translation_domain", None) == DOMAIN
+                        and key in _LOCAL_MQTT_PROVISION_ERRORS
+                        else "local_mqtt_failed"
+                    )
                 else:
                     return self.async_show_form(
                         step_id="local_mqtt_done", data_schema=vol.Schema({})

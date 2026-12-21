@@ -33,3 +33,20 @@ altering automation examples, screenshots, or links.
 Run the semantic, donor-reuse, release-metadata, documentation, and frontend
 localization tests. They guard known mistakes and rendering contracts; they do
 not replace a fluent speaker's review of natural wording and meaning.
+
+## Runtime UI
+
+Use Home Assistant exception translation keys for user-visible failures, including
+Unresolvable errors in the Media Browser. Keep distinct failure reasons distinct.
+The setup flow must not reduce known provisioning errors to a generic failure.
+
+Custom panel content follows the active frontend user's language. Native Media
+Browser captions and WebRTC's text-only error API use Core's configured language.
+Keep technical identifiers, device/account names, and upstream diagnostic details
+unchanged; translate the integration's surrounding explanation.
+
+Store panel notices as keys and parameters until rendering, so changing language
+also updates an existing notice without restarting playback or repeating requests.
+Map our locale aliases to the player library's supported tags before updating its
+language provider. The browser checks verify actual player labels as well as our
+own controls.

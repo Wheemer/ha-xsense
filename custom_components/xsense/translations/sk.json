@@ -117,7 +117,13 @@
       "local_mqtt_station_not_connected": "SBS50 zatiaľ neoznámila pripojenie k MQTT brokeru. Jej detektory naďalej používajú cloud. Skúste to znova po pripojení.",
       "local_mqtt_invalid_host": "Zadajte adresu IPv4 brokera, nie názov hostiteľa ani URL.",
       "invalid_recording_media_path": "Použite priečinok pod /media.",
-      "local_mqtt_failed": "Lokálne MQTT sa nepodarilo nastaviť."
+      "local_mqtt_failed": "Lokálne MQTT sa nepodarilo nastaviť.",
+      "local_mqtt_settings_cloud_required": "Nastavenia SBS50 vyžadujú pripojenú cloudovú reláciu X-Sense MQTT.",
+      "local_mqtt_settings_pending": "Zmena nastavení SBS50 už čaká na potvrdenie.",
+      "local_mqtt_settings_disconnected": "Cloudové MQTT X-Sense sa odpojilo pred uložením nastavení.",
+      "local_mqtt_broker_rejected": "SBS50 odmietla konfiguráciu brokera.",
+      "local_mqtt_broker_unconfirmed": "SBS50 nepotvrdila nastavenia brokera alebo pripojenie.",
+      "local_mqtt_broker_firmware_required": "Miestne MQTT vyžaduje firmvér SBS50 1.7.0 alebo novší."
     },
     "abort": {
       "local_mqtt_existing": "Nastavenia stanice sa nezmenili. V nastavení pripojenia zariadenia môžete pre podporované detektory zapnúť iba lokálne MQTT.",
@@ -888,6 +894,120 @@
     },
     "force_arm_request_failed": {
       "message": "Požiadavka na vynútené zabezpečenie X-Sense zlyhala."
+    },
+    "settings_cloud_required": {
+      "message": "Nastavenia {device} vyžadujú pripojenú cloudovú reláciu X-Sense MQTT."
+    },
+    "settings_pending": {
+      "message": "Zmena nastavení {device} už čaká na potvrdenie."
+    },
+    "settings_disconnected": {
+      "message": "Cloudové MQTT X-Sense sa odpojilo pred uložením nastavení."
+    },
+    "broker_rejected": {
+      "message": "SBS50 odmietla konfiguráciu brokera."
+    },
+    "broker_unconfirmed": {
+      "message": "SBS50 nepotvrdila nastavenia brokera alebo pripojenie."
+    },
+    "night_schedule_mqtt_required": {
+      "message": "Nočné plány spárovaných zariadení vyžadujú X-Sense MQTT."
+    },
+    "night_schedule_pending": {
+      "message": "Zmena nočného plánu už čaká na potvrdenie."
+    },
+    "night_schedule_unconfirmed": {
+      "message": "Detektor nepotvrdil nočný plán."
+    },
+    "setting_unconfirmed": {
+      "message": "{device} nepotvrdilo zmenu nastavenia."
+    },
+    "invalid_sbs0a_setting": {
+      "message": "Neplatné nastavenie SBS0A."
+    },
+    "local_control_unavailable": {
+      "message": "Zodpovedajúce miestne ovládanie MQTT nie je dostupné."
+    },
+    "media_no_camera": {
+      "message": "Záznamy X-Sense nie sú dostupné bez podporovanej kamery."
+    },
+    "media_unknown_camera": {
+      "message": "Neznáma kamera X-Sense."
+    },
+    "media_unknown_recording": {
+      "message": "Neznámy záznam X-Sense."
+    },
+    "media_unknown_identifier": {
+      "message": "Neznámy identifikátor médií záznamov X-Sense."
+    },
+    "media_invalid_identifier": {
+      "message": "Neplatný identifikátor záznamu X-Sense."
+    },
+    "media_waiting_sync": {
+      "message": "Záznam X-Sense čaká na synchronizáciu na pozadí."
+    },
+    "media_playback_url_missing": {
+      "message": "URL na prehrávanie záznamu X-Sense nie je dostupná."
+    },
+    "media_cached_unavailable": {
+      "message": "Záznam vo vyrovnávacej pamäti už nie je dostupný."
+    },
+    "media_direct_url_missing": {
+      "message": "Záznam X-Sense neobsahoval priamu URL média."
+    },
+    "media_not_playable": {
+      "message": "Záznam X-Sense nebol médiom prehrateľným v prehliadači."
+    },
+    "media_not_hls": {
+      "message": "Priamy záznam X-Sense nebol zoznamom skladieb HLS."
+    },
+    "media_cache_failed": {
+      "message": "Záznam X-Sense sa nepodarilo uložiť do vyrovnávacej pamäti ako médium."
+    },
+    "media_hls_cache_failed": {
+      "message": "Záznam HLS X-Sense sa nepodarilo uložiť do vyrovnávacej pamäti ako médium."
+    },
+    "media_hls_cache_empty": {
+      "message": "Vyrovnávacia pamäť záznamu HLS X-Sense nevytvorila médium."
+    },
+    "media_hls_segment_failed": {
+      "message": "Úvodný segment záznamu HLS X-Sense sa nepodarilo pripraviť na prehrávanie."
+    },
+    "webrtc_unsupported": {
+      "message": "Kamera nepodporuje X-Sense WebRTC."
+    },
+    "webrtc_ticket_unavailable": {
+      "message": "Nepodarilo sa získať lístok X-Sense WebRTC."
+    },
+    "webrtc_ticket_invalid": {
+      "message": "Nepodarilo sa spracovať lístok X-Sense WebRTC."
+    },
+    "webrtc_ticket_expired": {
+      "message": "Platnosť lístka X-Sense WebRTC vypršala."
+    },
+    "webrtc_start_failed": {
+      "message": "Spustenie X-Sense WebRTC zlyhalo: {error}"
+    },
+    "force_arm_not_pending_home": {
+      "message": "Vynútené zabezpečenie X-Sense nečaká na režim Doma"
+    },
+    "force_arm_not_pending_away": {
+      "message": "Vynútené zabezpečenie X-Sense nečaká na režim Mimo domu"
+    },
+    "mqtt_subscription_rejected": {
+      "message": "Odber MQTT bol odmietnutý."
+    },
+    "fire_drill_firmware_required": {
+      "message": "Cvičenie požiarneho poplachu vyžaduje firmvér SBS50 {version} alebo novší."
+    },
+    "broker_firmware_required": {
+      "message": "Miestne MQTT vyžaduje firmvér SBS50 {version} alebo novší."
+    },
+    "cloud_command_local_only": {
+      "message": "Cvičenie požiarneho poplachu je cloudový príkaz, nedostupný v režime iba miestneho MQTT."
+    },
+    "mute_co_state_unsafe": {
+      "message": "Poplach {model} nemožno pri hlásenom stave CO stíšiť."
     }
   },
   "selector": {
@@ -1260,6 +1380,18 @@
     "unprovided_backup_entities": {
       "title": "Skontrolujte importované entity X-Sense",
       "description": "Tieto entity neboli pri importe dostupné. Ich nastavenia a odkazy boli zachované:\n\n{entities}\n\nSkontrolujte súvisiace automatizácie, skripty a panely. Nepotrebné entity odstráňte sami v Nastavenia > Zariadenia a služby > Entity. Odstránenie neaktualizuje odkazy. Nič sa neodstraňuje automaticky."
+    }
+  },
+  "config_panel": {
+    "media": {
+      "recordings_title": "Záznamy X-Sense",
+      "no_cached_recordings": "Zatiaľ sa nenašli žiadne záznamy vo vyrovnávacej pamäti",
+      "no_clips": "Žiadne klipy",
+      "no_sd_cameras": "Nenašli sa kamery X-Sense podporujúce záznam na SD kartu.",
+      "stale_cache": "Používa sa zastaraná vyrovnávacia pamäť záznamov: {error}",
+      "refresh_failed": "Záznamy X-Sense sa nepodarilo obnoviť: {error}",
+      "not_configured": "Nie je nakonfigurovaný žiadny účet X-Sense.",
+      "no_cameras_found_sentence": "Nenašli sa žiadne kamery."
     }
   }
 }

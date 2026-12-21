@@ -50,7 +50,7 @@
     if (!library) library = new Promise((resolve, reject) => {
       const script = document.createElement("script");
       script.type = "module";
-      script.src = `${asset}videojs.min.js?v=10.9.0&attempt=${loadAttempt++}`;
+      script.src = `${asset}videojs.min.js?v=10.10.0&attempt=${loadAttempt++}`;
       script.onload = () => { if (ready()) resolve(); else script.onerror(); };
       script.onerror = () => { script.remove(); library = null; reject(new Error("Player unavailable")); };
       document.head.append(script);
@@ -158,7 +158,7 @@
     };
     function refresh() {
       if (!current() || !slider) return;
-      video.closest("media-i18n")?.setAttribute("lang", panel.language());
+      video.closest("media-i18n")?.setAttribute("lang", panel.playerLanguage?.() || panel.language());
       const records = clips();
       if (!records.length) return;
       const first = records[0].start, last = records.reduce((end, clip) => Math.max(end, clip.end), first);

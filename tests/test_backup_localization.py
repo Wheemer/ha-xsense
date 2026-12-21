@@ -13,8 +13,10 @@ def test_backup_catalog_covers_all_migration_error_templates():
     for filename in ("migration.py", "migration_http.py"):
         tree = ast.parse((ROOT / "custom_components/xsense" / filename).read_text())
         for node in ast.walk(tree):
-            if not (isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
-                    and node.func.id == "MigrationError" and node.args):
+            if not isinstance(node, ast.Call) or not node.args:
+                continue
+            name = node.func.id if isinstance(node.func, ast.Name) else getattr(node.func, "attr", "")
+            if name not in {"MigrationError", "json_message"}:
                 continue
             value = node.args[0]
             if isinstance(value, ast.Constant):

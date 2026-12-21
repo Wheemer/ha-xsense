@@ -14,9 +14,11 @@ const dictionaries = context.dictionaries;
 const english = dictionaries.en;
 const tokens = (value) => [...value.matchAll(/\{(\w+)\}/g)].map((match) => match[1]).sort();
 
-test("all 38 dictionaries contain the same 50 keys", () => {
+test("all 38 dictionaries contain the same localized UI and warning keys", () => {
   assert.equal(Object.keys(dictionaries).length, 38);
-  assert.equal(Object.keys(english).length, 50);
+  for (const key of ["recordingsTitle", "noCachedRecordings", "noClips", "noSdCameras", "staleCache", "refreshFailed"]) {
+    assert.ok(Object.hasOwn(english, key), key);
+  }
   for (const dictionary of Object.values(dictionaries)) {
     assert.deepEqual(Object.keys(dictionary).sort(), Object.keys(english).sort());
   }
@@ -37,6 +39,62 @@ function panel(locale) {
   instance.language = () => locale;
   return instance;
 }
+
+for (const locale of Object.keys(dictionaries)) {
+  test(locale + ": warnings retain the specific cause and follow language changes", () => {
+    const instance = panel(locale);
+    const cause = "DNS_DETAIL_123; request_id=456";
+    for (const [prefix, key] of [["Using stale recordings cache: ", "staleCache"],
+      ["Could not refresh X-Sense recordings: ", "refreshFailed"]]) {
+      assert.equal(instance.messageText(prefix + cause), instance.t(key, {error: cause}));
+      assert.ok(instance.messageText(prefix + cause).includes(cause));
+    }
+    assert.equal(instance.messageText("No X-Sense cameras with SD-card recording support found."),
+      instance.t("noSdCameras"));
+    assert.equal(instance.messageText("Specific upstream failure 123"), "Specific upstream failure 123");
+    const stored = {key: "recordingInUse"};
+    assert.equal(instance.messageText(stored), instance.t("recordingInUse"));
+    instance.language = () => "de";
+    assert.equal(instance.messageText(stored), dictionaries.de.recordingInUse);
+  });
+  test(locale + ": structured API errors never show object Object", () => {
+    const instance = panel(locale);
+    assert.equal(instance.apiErrorValue({body:{message:"Specific error 123"}}), "Specific error 123");
+    assert.equal(instance.apiErrorValue({error:{message:"Specific error 456"}}), "Specific error 456");
+    assert.equal(instance.messageText(instance.apiErrorValue({status:503})),
+      instance.t("httpError", {status:503}));
+    assert.equal(instance.messageText(instance.apiErrorValue({})), instance.t("unreadableError"));
+  });
+  test(locale + ": Media Browser and panel captions use the same translations", () => {
+    const backend = JSON.parse(readFileSync(new URL(
+      "../custom_components/xsense/translations/" + locale + ".json", import.meta.url), "utf8"));
+    const names = {
+      recordings_title:"recordingsTitle", no_cached_recordings:"noCachedRecordings",
+      no_clips:"noClips", no_sd_cameras:"noSdCameras", stale_cache:"staleCache",
+      refresh_failed:"refreshFailed", not_configured:"notConfigured",
+      no_cameras_found_sentence:"noCamerasFoundSentence",
+    };
+    for (const [key, value] of Object.entries(backend.config_panel.media)) {
+      assert.ok(Object.hasOwn(names, key), key);
+      assert.equal(dictionaries[locale][names[key]], value, key);
+    }
+  });
+}
+
+test("regional aliases resolve identically for messages and Video.js controls", () => {
+  const instance = Object.create(Panel.prototype);
+  for (const [input, expected, video] of [
+    ["nb-NO","no","nb"], ["no","no","nb"], ["pt-PT","pt","pt-PT"],
+    ["pt_BR","pt-BR","pt-BR"], ["zh-Hant-HK","zh-TW","zh-TW"],
+    ["zh_Hans_CN","zh-CN","zh-CN"], ["zh-HK","zh-TW","zh-TW"],
+    ["zh-MO","zh-TW","zh-TW"], ["zh-SG","zh-CN","zh-CN"],
+    ["de-DE","de","de"], ["xx-YY","en","en"],
+  ]) {
+    instance._hass = {language:input};
+    assert.equal(instance.language(), expected, input);
+    assert.equal(instance.playerLanguage(), video, input);
+  }
+});
 
 test("Hindi t() interpolates offline count and shown/total/state", () => {
   const instance = panel("hi");

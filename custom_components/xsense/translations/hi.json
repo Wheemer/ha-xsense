@@ -117,7 +117,13 @@
       "local_mqtt_station_not_connected": "SBS50 ने अभी तक MQTT ब्रोकर से जुड़ने की सूचना नहीं दी है। इसके डिटेक्टर अभी भी क्लाउड का उपयोग कर रहे हैं। कनेक्ट होने के बाद फिर प्रयास करें।",
       "local_mqtt_invalid_host": "ब्रोकर का IPv4 पता डालें, होस्टनाम या URL नहीं।",
       "invalid_recording_media_path": "/media के अंतर्गत एक फ़ोल्डर का उपयोग करें।",
-      "local_mqtt_failed": "स्थानीय MQTT सेट नहीं हो सका।"
+      "local_mqtt_failed": "स्थानीय MQTT सेट नहीं हो सका।",
+      "local_mqtt_settings_cloud_required": "SBS50 की सेटिंग के लिए X-Sense क्लाउड से जुड़ा MQTT सत्र आवश्यक है।",
+      "local_mqtt_settings_pending": "SBS50 की सेटिंग में बदलाव पहले से लंबित है।",
+      "local_mqtt_settings_disconnected": "सेटिंग सहेजने से पहले X-Sense क्लाउड MQTT का कनेक्शन टूट गया।",
+      "local_mqtt_broker_rejected": "SBS50 ने ब्रोकर कॉन्फ़िगरेशन अस्वीकार कर दिया।",
+      "local_mqtt_broker_unconfirmed": "SBS50 ने ब्रोकर सेटिंग या कनेक्शन की पुष्टि नहीं की।",
+      "local_mqtt_broker_firmware_required": "स्थानीय MQTT के लिए SBS50 फ़र्मवेयर 1.7.0 या नया आवश्यक है।"
     },
     "abort": {
       "local_mqtt_existing": "स्टेशन की सेटिंग नहीं बदली गई। समर्थित डिटेक्टर के लिए डिवाइस कनेक्शन में केवल स्थानीय MQTT चुनें।",
@@ -888,6 +894,120 @@
     },
     "force_arm_request_failed": {
       "message": "X-Sense का बलपूर्वक सुरक्षा सक्रियण अनुरोध विफल हुआ।"
+    },
+    "settings_cloud_required": {
+      "message": "{device} की सेटिंग के लिए X-Sense क्लाउड से जुड़ा MQTT सत्र आवश्यक है।"
+    },
+    "settings_pending": {
+      "message": "{device} की सेटिंग में बदलाव पहले से लंबित है।"
+    },
+    "settings_disconnected": {
+      "message": "सेटिंग सहेजने से पहले X-Sense क्लाउड MQTT का कनेक्शन टूट गया।"
+    },
+    "broker_rejected": {
+      "message": "SBS50 ने ब्रोकर कॉन्फ़िगरेशन अस्वीकार कर दिया।"
+    },
+    "broker_unconfirmed": {
+      "message": "SBS50 ने ब्रोकर सेटिंग या कनेक्शन की पुष्टि नहीं की।"
+    },
+    "night_schedule_mqtt_required": {
+      "message": "युग्मित डिवाइसों की रात्रि समय-सारणी के लिए X-Sense MQTT आवश्यक है।"
+    },
+    "night_schedule_pending": {
+      "message": "रात्रि समय-सारणी में बदलाव पहले से लंबित है।"
+    },
+    "night_schedule_unconfirmed": {
+      "message": "डिटेक्टर ने रात्रि समय-सारणी की पुष्टि नहीं की।"
+    },
+    "setting_unconfirmed": {
+      "message": "{device} ने सेटिंग के बदलाव की पुष्टि नहीं की।"
+    },
+    "invalid_sbs0a_setting": {
+      "message": "अमान्य SBS0A सेटिंग।"
+    },
+    "local_control_unavailable": {
+      "message": "संबंधित स्थानीय MQTT नियंत्रण उपलब्ध नहीं है।"
+    },
+    "media_no_camera": {
+      "message": "समर्थित कैमरे के बिना X-Sense रिकॉर्डिंग उपलब्ध नहीं हैं।"
+    },
+    "media_unknown_camera": {
+      "message": "अज्ञात X-Sense कैमरा।"
+    },
+    "media_unknown_recording": {
+      "message": "अज्ञात X-Sense रिकॉर्डिंग।"
+    },
+    "media_unknown_identifier": {
+      "message": "अज्ञात X-Sense रिकॉर्डिंग मीडिया पहचानकर्ता।"
+    },
+    "media_invalid_identifier": {
+      "message": "अमान्य X-Sense रिकॉर्डिंग पहचानकर्ता।"
+    },
+    "media_waiting_sync": {
+      "message": "X-Sense रिकॉर्डिंग बैकग्राउंड सिंक की प्रतीक्षा कर रही है।"
+    },
+    "media_playback_url_missing": {
+      "message": "X-Sense रिकॉर्डिंग का प्लेबैक URL उपलब्ध नहीं है।"
+    },
+    "media_cached_unavailable": {
+      "message": "कैश की गई रिकॉर्डिंग अब उपलब्ध नहीं है।"
+    },
+    "media_direct_url_missing": {
+      "message": "X-Sense रिकॉर्डिंग में सीधा मीडिया URL शामिल नहीं था।"
+    },
+    "media_not_playable": {
+      "message": "X-Sense रिकॉर्डिंग ब्राउज़र में चलाने योग्य मीडिया नहीं थी।"
+    },
+    "media_not_hls": {
+      "message": "X-Sense की सीधी रिकॉर्डिंग HLS प्लेलिस्ट नहीं थी।"
+    },
+    "media_cache_failed": {
+      "message": "X-Sense रिकॉर्डिंग को मीडिया के रूप में कैश नहीं किया जा सका।"
+    },
+    "media_hls_cache_failed": {
+      "message": "X-Sense HLS रिकॉर्डिंग को मीडिया के रूप में कैश नहीं किया जा सका।"
+    },
+    "media_hls_cache_empty": {
+      "message": "X-Sense HLS रिकॉर्डिंग कैश ने मीडिया नहीं बनाया।"
+    },
+    "media_hls_segment_failed": {
+      "message": "X-Sense HLS रिकॉर्डिंग का पहला खंड प्लेबैक के लिए तैयार नहीं किया जा सका।"
+    },
+    "webrtc_unsupported": {
+      "message": "कैमरा X-Sense WebRTC का समर्थन नहीं करता।"
+    },
+    "webrtc_ticket_unavailable": {
+      "message": "X-Sense WebRTC टिकट प्राप्त नहीं किया जा सका।"
+    },
+    "webrtc_ticket_invalid": {
+      "message": "X-Sense WebRTC टिकट पार्स नहीं किया जा सका।"
+    },
+    "webrtc_ticket_expired": {
+      "message": "X-Sense WebRTC टिकट की समय-सीमा समाप्त हो गई।"
+    },
+    "webrtc_start_failed": {
+      "message": "X-Sense WebRTC शुरू नहीं हो सका: {error}"
+    },
+    "force_arm_not_pending_home": {
+      "message": "घर पर मोड के लिए X-Sense का बलपूर्वक सुरक्षा सक्रियण लंबित नहीं है"
+    },
+    "force_arm_not_pending_away": {
+      "message": "बाहर मोड के लिए X-Sense का बलपूर्वक सुरक्षा सक्रियण लंबित नहीं है"
+    },
+    "mqtt_subscription_rejected": {
+      "message": "MQTT सदस्यता अस्वीकार कर दी गई।"
+    },
+    "fire_drill_firmware_required": {
+      "message": "अग्नि अलार्म अभ्यास के लिए SBS50 फ़र्मवेयर {version} या नया आवश्यक है।"
+    },
+    "broker_firmware_required": {
+      "message": "स्थानीय MQTT के लिए SBS50 फ़र्मवेयर {version} या नया आवश्यक है।"
+    },
+    "cloud_command_local_only": {
+      "message": "अग्नि अलार्म अभ्यास एक क्लाउड कमांड है और केवल स्थानीय MQTT मोड में उपलब्ध नहीं है।"
+    },
+    "mute_co_state_unsafe": {
+      "message": "रिपोर्ट की गई CO स्थिति में {model} का अलार्म शांत नहीं किया जा सकता।"
     }
   },
   "selector": {
@@ -1260,6 +1380,18 @@
     "unprovided_backup_entities": {
       "title": "आयात की गई X-Sense इकाइयों की समीक्षा करें",
       "description": "आयात के समय ये इकाइयाँ उपलब्ध नहीं थीं। उनकी सेटिंग और संदर्भ सुरक्षित रखे गए हैं:\n\n{entities}\n\nसंबंधित स्वचालन, स्क्रिप्ट और डैशबोर्ड जाँचें। अनावश्यक इकाइयाँ स्वयं सेटिंग > उपकरण और सेवाएँ > इकाइयाँ से हटाएँ। हटाने से संदर्भ अपडेट नहीं होते। कुछ भी अपने-आप नहीं हटाया जाता।"
+    }
+  },
+  "config_panel": {
+    "media": {
+      "recordings_title": "X-Sense रिकॉर्डिंग",
+      "no_cached_recordings": "अभी तक कैश की गई रिकॉर्डिंग नहीं मिली",
+      "no_clips": "कोई क्लिप नहीं",
+      "no_sd_cameras": "SD कार्ड पर रिकॉर्डिंग का समर्थन करने वाला कोई X-Sense कैमरा नहीं मिला।",
+      "stale_cache": "पुराना रिकॉर्डिंग कैश इस्तेमाल किया जा रहा है: {error}",
+      "refresh_failed": "X-Sense रिकॉर्डिंग रीफ़्रेश नहीं की जा सकीं: {error}",
+      "not_configured": "कोई भी X-Sense खाता कॉन्फ़िगर नहीं किया गया है।",
+      "no_cameras_found_sentence": "कोई कैमरा नहीं मिला."
     }
   }
 }
