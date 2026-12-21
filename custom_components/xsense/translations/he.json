@@ -1384,14 +1384,14 @@
   },
   "config_panel": {
     "media": {
-      "recordingsTitle": "הקלטות X-Sense",
-      "noCachedRecordings": "טרם נמצאו הקלטות במטמון",
-      "noClips": "אין קטעים",
-      "noSdCameras": "לא נמצאו מצלמות X-Sense התומכות בהקלטה לכרטיס SD.",
-      "staleCache": "נעשה שימוש במטמון הקלטות לא עדכני: {error}",
-      "refreshFailed": "לא ניתן היה לרענן את הקלטות X-Sense: {error}",
-      "notConfigured": "לא הוגדר חשבון X-Sense.",
-      "noCamerasFoundSentence": "לא נמצאו מצלמות."
+      "recordings_title": "הקלטות X-Sense",
+      "no_cached_recordings": "טרם נמצאו הקלטות במטמון",
+      "no_clips": "אין קטעים",
+      "no_sd_cameras": "לא נמצאו מצלמות X-Sense התומכות בהקלטה לכרטיס SD.",
+      "stale_cache": "נעשה שימוש במטמון הקלטות לא עדכני: {error}",
+      "refresh_failed": "לא ניתן היה לרענן את הקלטות X-Sense: {error}",
+      "not_configured": "לא הוגדר חשבון X-Sense.",
+      "no_cameras_found_sentence": "לא נמצאו מצלמות."
     }
   }
 }

@@ -1384,14 +1384,14 @@
   },
   "config_panel": {
     "media": {
-      "recordingsTitle": "X-Sense-inspelningar",
-      "noCachedRecordings": "Inga cachade inspelningar hittades ännu",
-      "noClips": "Inga klipp",
-      "noSdCameras": "Inga X-Sense-kameror med stöd för SD-kortinspelning hittades.",
-      "staleCache": "Använder föråldrad inspelningscache: {error}",
-      "refreshFailed": "Kunde inte uppdatera X-Sense-inspelningar: {error}",
-      "notConfigured": "Inget X-Sense-konto är konfigurerat.",
-      "noCamerasFoundSentence": "Inga kameror hittades."
+      "recordings_title": "X-Sense-inspelningar",
+      "no_cached_recordings": "Inga cachade inspelningar hittades ännu",
+      "no_clips": "Inga klipp",
+      "no_sd_cameras": "Inga X-Sense-kameror med stöd för SD-kortinspelning hittades.",
+      "stale_cache": "Använder föråldrad inspelningscache: {error}",
+      "refresh_failed": "Kunde inte uppdatera X-Sense-inspelningar: {error}",
+      "not_configured": "Inget X-Sense-konto är konfigurerat.",
+      "no_cameras_found_sentence": "Inga kameror hittades."
     }
   }
 }

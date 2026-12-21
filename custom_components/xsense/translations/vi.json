@@ -1384,14 +1384,14 @@
   },
   "config_panel": {
     "media": {
-      "recordingsTitle": "Bản ghi X-Sense",
-      "noCachedRecordings": "Chưa tìm thấy bản ghi được lưu trong bộ nhớ đệm",
-      "noClips": "Không có đoạn video",
-      "noSdCameras": "Không tìm thấy camera X-Sense hỗ trợ ghi vào thẻ SD.",
-      "staleCache": "Đang sử dụng bộ nhớ đệm bản ghi đã cũ: {error}",
-      "refreshFailed": "Không thể làm mới bản ghi X-Sense: {error}",
-      "notConfigured": "Không có tài khoản X-Sense nào được định cấu hình.",
-      "noCamerasFoundSentence": "Không tìm thấy máy ảnh."
+      "recordings_title": "Bản ghi X-Sense",
+      "no_cached_recordings": "Chưa tìm thấy bản ghi được lưu trong bộ nhớ đệm",
+      "no_clips": "Không có đoạn video",
+      "no_sd_cameras": "Không tìm thấy camera X-Sense hỗ trợ ghi vào thẻ SD.",
+      "stale_cache": "Đang sử dụng bộ nhớ đệm bản ghi đã cũ: {error}",
+      "refresh_failed": "Không thể làm mới bản ghi X-Sense: {error}",
+      "not_configured": "Không có tài khoản X-Sense nào được định cấu hình.",
+      "no_cameras_found_sentence": "Không tìm thấy máy ảnh."
     }
   }
 }

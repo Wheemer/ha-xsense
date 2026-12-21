@@ -1384,14 +1384,14 @@
   },
   "config_panel": {
     "media": {
-      "recordingsTitle": "X-Sense Kayıtları",
-      "noCachedRecordings": "Henüz önbelleğe alınmış kayıt bulunamadı",
-      "noClips": "Klip yok",
-      "noSdCameras": "SD kart kaydını destekleyen X-Sense kamerası bulunamadı.",
-      "staleCache": "Güncel olmayan kayıt önbelleği kullanılıyor: {error}",
-      "refreshFailed": "X-Sense kayıtları yenilenemedi: {error}",
-      "notConfigured": "Hiçbir X-Sense hesabı yapılandırılmadı.",
-      "noCamerasFoundSentence": "Kamera bulunamadı."
+      "recordings_title": "X-Sense Kayıtları",
+      "no_cached_recordings": "Henüz önbelleğe alınmış kayıt bulunamadı",
+      "no_clips": "Klip yok",
+      "no_sd_cameras": "SD kart kaydını destekleyen X-Sense kamerası bulunamadı.",
+      "stale_cache": "Güncel olmayan kayıt önbelleği kullanılıyor: {error}",
+      "refresh_failed": "X-Sense kayıtları yenilenemedi: {error}",
+      "not_configured": "Hiçbir X-Sense hesabı yapılandırılmadı.",
+      "no_cameras_found_sentence": "Kamera bulunamadı."
     }
   }
 }

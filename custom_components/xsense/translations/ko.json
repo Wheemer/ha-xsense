@@ -1384,14 +1384,14 @@
   },
   "config_panel": {
     "media": {
-      "recordingsTitle": "X-Sense 녹화",
-      "noCachedRecordings": "아직 캐시된 녹화를 찾지 못했습니다",
-      "noClips": "클립 없음",
-      "noSdCameras": "SD 카드 녹화를 지원하는 X-Sense 카메라를 찾을 수 없습니다.",
-      "staleCache": "오래된 녹화 캐시를 사용 중입니다: {error}",
-      "refreshFailed": "X-Sense 녹화를 새로 고칠 수 없습니다: {error}",
-      "notConfigured": "X-Sense 계정이 구성되어 있지 않습니다.",
-      "noCamerasFoundSentence": "카메라를 찾을 수 없습니다."
+      "recordings_title": "X-Sense 녹화",
+      "no_cached_recordings": "아직 캐시된 녹화를 찾지 못했습니다",
+      "no_clips": "클립 없음",
+      "no_sd_cameras": "SD 카드 녹화를 지원하는 X-Sense 카메라를 찾을 수 없습니다.",
+      "stale_cache": "오래된 녹화 캐시를 사용 중입니다: {error}",
+      "refresh_failed": "X-Sense 녹화를 새로 고칠 수 없습니다: {error}",
+      "not_configured": "X-Sense 계정이 구성되어 있지 않습니다.",
+      "no_cameras_found_sentence": "카메라를 찾을 수 없습니다."
     }
   }
 }

@@ -1384,14 +1384,14 @@
   },
   "config_panel": {
     "media": {
-      "recordingsTitle": "X-Sense 錄影",
-      "noCachedRecordings": "尚未找到已快取的錄影",
-      "noClips": "無片段",
-      "noSdCameras": "找不到支援 SD 卡錄影的 X-Sense 攝影機。",
-      "staleCache": "正在使用過期的錄影快取：{error}",
-      "refreshFailed": "無法重新整理 X-Sense 錄影：{error}",
-      "notConfigured": "未配置X-Sense帳戶。",
-      "noCamerasFoundSentence": "沒有找到相機。"
+      "recordings_title": "X-Sense 錄影",
+      "no_cached_recordings": "尚未找到已快取的錄影",
+      "no_clips": "無片段",
+      "no_sd_cameras": "找不到支援 SD 卡錄影的 X-Sense 攝影機。",
+      "stale_cache": "正在使用過期的錄影快取：{error}",
+      "refresh_failed": "無法重新整理 X-Sense 錄影：{error}",
+      "not_configured": "未配置X-Sense帳戶。",
+      "no_cameras_found_sentence": "沒有找到相機。"
     }
   }
 }

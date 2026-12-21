@@ -1384,14 +1384,14 @@
   },
   "config_panel": {
     "media": {
-      "recordingsTitle": "Nagrania X-Sense",
-      "noCachedRecordings": "Nie znaleziono jeszcze nagrań w pamięci podręcznej",
-      "noClips": "Brak klipów",
-      "noSdCameras": "Nie znaleziono kamer X-Sense obsługujących nagrywanie na karcie SD.",
-      "staleCache": "Używana jest nieaktualna pamięć podręczna nagrań: {error}",
-      "refreshFailed": "Nie udało się odświeżyć nagrań X-Sense: {error}",
-      "notConfigured": "Nie skonfigurowano konta X-Sense.",
-      "noCamerasFoundSentence": "Nie znaleziono kamer."
+      "recordings_title": "Nagrania X-Sense",
+      "no_cached_recordings": "Nie znaleziono jeszcze nagrań w pamięci podręcznej",
+      "no_clips": "Brak klipów",
+      "no_sd_cameras": "Nie znaleziono kamer X-Sense obsługujących nagrywanie na karcie SD.",
+      "stale_cache": "Używana jest nieaktualna pamięć podręczna nagrań: {error}",
+      "refresh_failed": "Nie udało się odświeżyć nagrań X-Sense: {error}",
+      "not_configured": "Nie skonfigurowano konta X-Sense.",
+      "no_cameras_found_sentence": "Nie znaleziono kamer."
     }
   }
 }

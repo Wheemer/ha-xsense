@@ -1384,14 +1384,14 @@
   },
   "config_panel": {
     "media": {
-      "recordingsTitle": "X-Sense-optagelser",
-      "noCachedRecordings": "Ingen cachede optagelser fundet endnu",
-      "noClips": "Ingen klip",
-      "noSdCameras": "Ingen X-Sense-kameraer med understøttelse af SD-kortoptagelse fundet.",
-      "staleCache": "Bruger forældet optagelsescache: {error}",
-      "refreshFailed": "Kunne ikke opdatere X-Sense-optagelser: {error}",
-      "notConfigured": "Ingen X-Sense-konto er konfigureret.",
-      "noCamerasFoundSentence": "Ingen kameraer fundet."
+      "recordings_title": "X-Sense-optagelser",
+      "no_cached_recordings": "Ingen cachede optagelser fundet endnu",
+      "no_clips": "Ingen klip",
+      "no_sd_cameras": "Ingen X-Sense-kameraer med understøttelse af SD-kortoptagelse fundet.",
+      "stale_cache": "Bruger forældet optagelsescache: {error}",
+      "refresh_failed": "Kunne ikke opdatere X-Sense-optagelser: {error}",
+      "not_configured": "Ingen X-Sense-konto er konfigureret.",
+      "no_cameras_found_sentence": "Ingen kameraer fundet."
     }
   }
 }

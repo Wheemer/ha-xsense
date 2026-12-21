@@ -1384,14 +1384,14 @@
   },
   "config_panel": {
     "media": {
-      "recordingsTitle": "X-Sense रिकॉर्डिंग",
-      "noCachedRecordings": "अभी तक कैश की गई रिकॉर्डिंग नहीं मिली",
-      "noClips": "कोई क्लिप नहीं",
-      "noSdCameras": "SD कार्ड पर रिकॉर्डिंग का समर्थन करने वाला कोई X-Sense कैमरा नहीं मिला।",
-      "staleCache": "पुराना रिकॉर्डिंग कैश इस्तेमाल किया जा रहा है: {error}",
-      "refreshFailed": "X-Sense रिकॉर्डिंग रीफ़्रेश नहीं की जा सकीं: {error}",
-      "notConfigured": "कोई भी X-Sense खाता कॉन्फ़िगर नहीं किया गया है।",
-      "noCamerasFoundSentence": "कोई कैमरा नहीं मिला."
+      "recordings_title": "X-Sense रिकॉर्डिंग",
+      "no_cached_recordings": "अभी तक कैश की गई रिकॉर्डिंग नहीं मिली",
+      "no_clips": "कोई क्लिप नहीं",
+      "no_sd_cameras": "SD कार्ड पर रिकॉर्डिंग का समर्थन करने वाला कोई X-Sense कैमरा नहीं मिला।",
+      "stale_cache": "पुराना रिकॉर्डिंग कैश इस्तेमाल किया जा रहा है: {error}",
+      "refresh_failed": "X-Sense रिकॉर्डिंग रीफ़्रेश नहीं की जा सकीं: {error}",
+      "not_configured": "कोई भी X-Sense खाता कॉन्फ़िगर नहीं किया गया है।",
+      "no_cameras_found_sentence": "कोई कैमरा नहीं मिला."
     }
   }
 }

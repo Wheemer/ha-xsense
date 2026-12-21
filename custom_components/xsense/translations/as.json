@@ -1384,14 +1384,14 @@
   },
   "config_panel": {
     "media": {
-      "recordingsTitle": "X-Sense ৰেকৰ্ডিং",
-      "noCachedRecordings": "এতিয়াও কেশ্বত ৰখা ৰেকৰ্ডিং পোৱা নাই",
-      "noClips": "কোনো ক্লিপ নাই",
-      "noSdCameras": "SD-কাৰ্ডত ৰেকৰ্ডিং সমৰ্থন কৰা X-Sense কেমেৰা পোৱা নগ'ল।",
-      "staleCache": "পুৰণি ৰেকৰ্ডিং কেশ্ব ব্যৱহাৰ কৰা হৈছে: {error}",
-      "refreshFailed": "X-Sense ৰেকৰ্ডিং সতেজ কৰিব পৰা নগ'ল: {error}",
-      "notConfigured": "কোনো X-Sense একাউণ্ট কনফিগাৰ কৰা হোৱা নাই।",
-      "noCamerasFoundSentence": "কোনো কেমেৰা পোৱা নগ’ল।"
+      "recordings_title": "X-Sense ৰেকৰ্ডিং",
+      "no_cached_recordings": "এতিয়াও কেশ্বত ৰখা ৰেকৰ্ডিং পোৱা নাই",
+      "no_clips": "কোনো ক্লিপ নাই",
+      "no_sd_cameras": "SD-কাৰ্ডত ৰেকৰ্ডিং সমৰ্থন কৰা X-Sense কেমেৰা পোৱা নগ'ল।",
+      "stale_cache": "পুৰণি ৰেকৰ্ডিং কেশ্ব ব্যৱহাৰ কৰা হৈছে: {error}",
+      "refresh_failed": "X-Sense ৰেকৰ্ডিং সতেজ কৰিব পৰা নগ'ল: {error}",
+      "not_configured": "কোনো X-Sense একাউণ্ট কনফিগাৰ কৰা হোৱা নাই।",
+      "no_cameras_found_sentence": "কোনো কেমেৰা পোৱা নগ’ল।"
     }
   }
 }

@@ -1384,14 +1384,14 @@
   },
   "config_panel": {
     "media": {
-      "recordingsTitle": "X-Sense'i salvestised",
-      "noCachedRecordings": "Vahemällu salvestatud videoid pole veel leitud",
-      "noClips": "Klippe pole",
-      "noSdCameras": "SD-kaardile salvestamist toetavaid X-Sense'i kaameraid ei leitud.",
-      "staleCache": "Kasutatakse aegunud salvestiste vahemälu: {error}",
-      "refreshFailed": "X-Sense'i salvestiste värskendamine ebaõnnestus: {error}",
-      "notConfigured": "X-Sense kontot pole konfigureeritud.",
-      "noCamerasFoundSentence": "Kaameraid ei leitud."
+      "recordings_title": "X-Sense'i salvestised",
+      "no_cached_recordings": "Vahemällu salvestatud videoid pole veel leitud",
+      "no_clips": "Klippe pole",
+      "no_sd_cameras": "SD-kaardile salvestamist toetavaid X-Sense'i kaameraid ei leitud.",
+      "stale_cache": "Kasutatakse aegunud salvestiste vahemälu: {error}",
+      "refresh_failed": "X-Sense'i salvestiste värskendamine ebaõnnestus: {error}",
+      "not_configured": "X-Sense kontot pole konfigureeritud.",
+      "no_cameras_found_sentence": "Kaameraid ei leitud."
     }
   }
 }

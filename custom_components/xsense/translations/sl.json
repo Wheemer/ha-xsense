@@ -1384,14 +1384,14 @@
   },
   "config_panel": {
     "media": {
-      "recordingsTitle": "Posnetki X-Sense",
-      "noCachedRecordings": "Predpomnjeni posnetki še niso najdeni",
-      "noClips": "Ni izsekov",
-      "noSdCameras": "Ni najdenih kamer X-Sense s podporo za snemanje na kartico SD.",
-      "staleCache": "Uporablja se zastarel predpomnilnik posnetkov: {error}",
-      "refreshFailed": "Posnetkov X-Sense ni bilo mogoče osvežiti: {error}",
-      "notConfigured": "Noben račun X-Sense ni konfiguriran.",
-      "noCamerasFoundSentence": "Najdena ni bila nobena kamera."
+      "recordings_title": "Posnetki X-Sense",
+      "no_cached_recordings": "Predpomnjeni posnetki še niso najdeni",
+      "no_clips": "Ni izsekov",
+      "no_sd_cameras": "Ni najdenih kamer X-Sense s podporo za snemanje na kartico SD.",
+      "stale_cache": "Uporablja se zastarel predpomnilnik posnetkov: {error}",
+      "refresh_failed": "Posnetkov X-Sense ni bilo mogoče osvežiti: {error}",
+      "not_configured": "Noben račun X-Sense ni konfiguriran.",
+      "no_cameras_found_sentence": "Najdena ni bila nobena kamera."
     }
   }
 }

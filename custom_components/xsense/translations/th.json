@@ -1384,14 +1384,14 @@
   },
   "config_panel": {
     "media": {
-      "recordingsTitle": "วิดีโอที่บันทึกของ X-Sense",
-      "noCachedRecordings": "ยังไม่พบวิดีโอที่บันทึกไว้ในแคช",
-      "noClips": "ไม่มีคลิป",
-      "noSdCameras": "ไม่พบกล้อง X-Sense ที่รองรับการบันทึกลงการ์ด SD",
-      "staleCache": "กำลังใช้แคชวิดีโอที่บันทึกซึ่งล้าสมัย: {error}",
-      "refreshFailed": "ไม่สามารถรีเฟรชวิดีโอที่บันทึกของ X-Sense: {error}",
-      "notConfigured": "ไม่มีการกำหนดค่าบัญชี X-Sense",
-      "noCamerasFoundSentence": "ไม่พบกล้อง"
+      "recordings_title": "วิดีโอที่บันทึกของ X-Sense",
+      "no_cached_recordings": "ยังไม่พบวิดีโอที่บันทึกไว้ในแคช",
+      "no_clips": "ไม่มีคลิป",
+      "no_sd_cameras": "ไม่พบกล้อง X-Sense ที่รองรับการบันทึกลงการ์ด SD",
+      "stale_cache": "กำลังใช้แคชวิดีโอที่บันทึกซึ่งล้าสมัย: {error}",
+      "refresh_failed": "ไม่สามารถรีเฟรชวิดีโอที่บันทึกของ X-Sense: {error}",
+      "not_configured": "ไม่มีการกำหนดค่าบัญชี X-Sense",
+      "no_cameras_found_sentence": "ไม่พบกล้อง"
     }
   }
 }

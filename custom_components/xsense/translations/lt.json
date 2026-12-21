@@ -1384,14 +1384,14 @@
   },
   "config_panel": {
     "media": {
-      "recordingsTitle": "X-Sense įrašai",
-      "noCachedRecordings": "Talpykloje dar nerasta įrašų",
-      "noClips": "Vaizdo įrašų nėra",
-      "noSdCameras": "Nerasta X-Sense kamerų, palaikančių įrašymą į SD kortelę.",
-      "staleCache": "Naudojama pasenusi įrašų talpykla: {error}",
-      "refreshFailed": "Nepavyko atnaujinti X-Sense įrašų: {error}",
-      "notConfigured": "X-Sense paskyra nesukonfigūruota.",
-      "noCamerasFoundSentence": "Nerasta jokių kamerų."
+      "recordings_title": "X-Sense įrašai",
+      "no_cached_recordings": "Talpykloje dar nerasta įrašų",
+      "no_clips": "Vaizdo įrašų nėra",
+      "no_sd_cameras": "Nerasta X-Sense kamerų, palaikančių įrašymą į SD kortelę.",
+      "stale_cache": "Naudojama pasenusi įrašų talpykla: {error}",
+      "refresh_failed": "Nepavyko atnaujinti X-Sense įrašų: {error}",
+      "not_configured": "X-Sense paskyra nesukonfigūruota.",
+      "no_cameras_found_sentence": "Nerasta jokių kamerų."
     }
   }
 }

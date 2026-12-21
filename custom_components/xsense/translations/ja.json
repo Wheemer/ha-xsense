@@ -1384,14 +1384,14 @@
   },
   "config_panel": {
     "media": {
-      "recordingsTitle": "X-Sense 録画",
-      "noCachedRecordings": "キャッシュ済みの録画はまだ見つかりません",
-      "noClips": "クリップなし",
-      "noSdCameras": "SD カード録画に対応した X-Sense カメラが見つかりません。",
-      "staleCache": "古い録画キャッシュを使用しています: {error}",
-      "refreshFailed": "X-Sense 録画を更新できませんでした: {error}",
-      "notConfigured": "X-Sense アカウントが設定されていません。",
-      "noCamerasFoundSentence": "カメラが見つかりませんでした。"
+      "recordings_title": "X-Sense 録画",
+      "no_cached_recordings": "キャッシュ済みの録画はまだ見つかりません",
+      "no_clips": "クリップなし",
+      "no_sd_cameras": "SD カード録画に対応した X-Sense カメラが見つかりません。",
+      "stale_cache": "古い録画キャッシュを使用しています: {error}",
+      "refresh_failed": "X-Sense 録画を更新できませんでした: {error}",
+      "not_configured": "X-Sense アカウントが設定されていません。",
+      "no_cameras_found_sentence": "カメラが見つかりませんでした。"
     }
   }
 }

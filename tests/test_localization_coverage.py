@@ -2,6 +2,7 @@
 
 import ast
 import json
+import re
 import string
 from pathlib import Path
 from types import SimpleNamespace
@@ -41,6 +42,8 @@ def fields(text):
 @pytest.mark.parametrize("path", LOCALES, ids=lambda path: path.stem)
 def test_specific_errors_exist_in_every_supported_catalog(path):
     catalog = json.loads(path.read_text())
+    for key in catalog["config_panel"]["media"]:
+        assert re.fullmatch(r"[a-z0-9]+(?:[_-][a-z0-9]+)*", key), (path.stem, key)
     for key in NEW_EXCEPTIONS:
         source = SOURCE["exceptions"][key]["message"]
         localized = catalog["exceptions"][key]["message"]
@@ -104,10 +107,10 @@ async def test_media_browser_captions_and_warnings_follow_core_language(monkeypa
     monkeypatch.setattr(translation, "async_get_translations", load)
     media = XSenseRecordingsMediaSource(SimpleNamespace(config=SimpleNamespace(language=path.stem)))
     await media._async_load_media_translations()
-    assert media.name == catalog["recordingsTitle"]
-    assert media._media_text("noClips", "No clips") == catalog["noClips"]
-    for prefix, key in (("Using stale recordings cache: ", "staleCache"),
-                        ("Could not refresh X-Sense recordings: ", "refreshFailed")):
+    assert media.name == catalog["recordings_title"]
+    assert media._media_text("no_clips", "No clips") == catalog["no_clips"]
+    for prefix, key in (("Using stale recordings cache: ", "stale_cache"),
+                        ("Could not refresh X-Sense recordings: ", "refresh_failed")):
         text = media._media_warning(prefix + "DNS_DETAIL_123")
         assert text == catalog[key].format(error="DNS_DETAIL_123")
     assert media._media_warning("Specific upstream diagnostic") == "Specific upstream diagnostic"

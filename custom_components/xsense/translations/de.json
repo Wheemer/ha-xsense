@@ -1381,14 +1381,14 @@
   },
   "config_panel": {
     "media": {
-      "recordingsTitle": "X-Sense-Aufnahmen",
-      "noCachedRecordings": "Noch keine zwischengespeicherten Aufnahmen gefunden",
-      "noClips": "Keine Clips",
-      "noSdCameras": "Keine X-Sense-Kameras mit Unterstützung für SD-Kartenaufnahmen gefunden.",
-      "staleCache": "Veralteter Aufnahme-Cache wird verwendet: {error}",
-      "refreshFailed": "X-Sense-Aufnahmen konnten nicht aktualisiert werden: {error}",
-      "notConfigured": "Es ist kein X-Sense-Konto konfiguriert.",
-      "noCamerasFoundSentence": "Keine Kameras gefunden."
+      "recordings_title": "X-Sense-Aufnahmen",
+      "no_cached_recordings": "Noch keine zwischengespeicherten Aufnahmen gefunden",
+      "no_clips": "Keine Clips",
+      "no_sd_cameras": "Keine X-Sense-Kameras mit Unterstützung für SD-Kartenaufnahmen gefunden.",
+      "stale_cache": "Veralteter Aufnahme-Cache wird verwendet: {error}",
+      "refresh_failed": "X-Sense-Aufnahmen konnten nicht aktualisiert werden: {error}",
+      "not_configured": "Es ist kein X-Sense-Konto konfiguriert.",
+      "no_cameras_found_sentence": "Keine Kameras gefunden."
     }
   }
 }

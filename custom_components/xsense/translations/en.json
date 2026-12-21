@@ -1385,14 +1385,14 @@
   },
   "config_panel": {
     "media": {
-      "recordingsTitle": "X-Sense Recordings",
-      "noCachedRecordings": "No cached recordings found yet",
-      "noClips": "No clips",
-      "noSdCameras": "No X-Sense cameras with SD-card recording support found.",
-      "staleCache": "Using stale recordings cache: {error}",
-      "refreshFailed": "Could not refresh X-Sense recordings: {error}",
-      "notConfigured": "No X-Sense account is configured.",
-      "noCamerasFoundSentence": "No cameras found."
+      "recordings_title": "X-Sense Recordings",
+      "no_cached_recordings": "No cached recordings found yet",
+      "no_clips": "No clips",
+      "no_sd_cameras": "No X-Sense cameras with SD-card recording support found.",
+      "stale_cache": "Using stale recordings cache: {error}",
+      "refresh_failed": "Could not refresh X-Sense recordings: {error}",
+      "not_configured": "No X-Sense account is configured.",
+      "no_cameras_found_sentence": "No cameras found."
     }
   }
 }

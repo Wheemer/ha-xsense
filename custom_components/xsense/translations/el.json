@@ -1384,14 +1384,14 @@
   },
   "config_panel": {
     "media": {
-      "recordingsTitle": "Εγγραφές X-Sense",
-      "noCachedRecordings": "Δεν βρέθηκαν ακόμη εγγραφές στην κρυφή μνήμη",
-      "noClips": "Δεν υπάρχουν αποσπάσματα",
-      "noSdCameras": "Δεν βρέθηκαν κάμερες X-Sense με υποστήριξη εγγραφής σε κάρτα SD.",
-      "staleCache": "Χρησιμοποιείται παλιά κρυφή μνήμη εγγραφών: {error}",
-      "refreshFailed": "Δεν ήταν δυνατή η ανανέωση των εγγραφών X-Sense: {error}",
-      "notConfigured": "Δεν έχει διαμορφωθεί λογαριασμός X-Sense.",
-      "noCamerasFoundSentence": "Δεν βρέθηκαν κάμερες."
+      "recordings_title": "Εγγραφές X-Sense",
+      "no_cached_recordings": "Δεν βρέθηκαν ακόμη εγγραφές στην κρυφή μνήμη",
+      "no_clips": "Δεν υπάρχουν αποσπάσματα",
+      "no_sd_cameras": "Δεν βρέθηκαν κάμερες X-Sense με υποστήριξη εγγραφής σε κάρτα SD.",
+      "stale_cache": "Χρησιμοποιείται παλιά κρυφή μνήμη εγγραφών: {error}",
+      "refresh_failed": "Δεν ήταν δυνατή η ανανέωση των εγγραφών X-Sense: {error}",
+      "not_configured": "Δεν έχει διαμορφωθεί λογαριασμός X-Sense.",
+      "no_cameras_found_sentence": "Δεν βρέθηκαν κάμερες."
     }
   }
 }

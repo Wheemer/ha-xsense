@@ -1384,14 +1384,14 @@
   },
   "config_panel": {
     "media": {
-      "recordingsTitle": "Rekaman X-Sense",
-      "noCachedRecordings": "Belum ditemukan rekaman yang di-cache",
-      "noClips": "Tidak ada klip",
-      "noSdCameras": "Tidak ditemukan kamera X-Sense yang mendukung perekaman ke kartu SD.",
-      "staleCache": "Menggunakan cache rekaman yang sudah usang: {error}",
-      "refreshFailed": "Tidak dapat memperbarui rekaman X-Sense: {error}",
-      "notConfigured": "Tidak ada X-Sense akun yang dikonfigurasi.",
-      "noCamerasFoundSentence": "Tidak ada kamera yang ditemukan."
+      "recordings_title": "Rekaman X-Sense",
+      "no_cached_recordings": "Belum ditemukan rekaman yang di-cache",
+      "no_clips": "Tidak ada klip",
+      "no_sd_cameras": "Tidak ditemukan kamera X-Sense yang mendukung perekaman ke kartu SD.",
+      "stale_cache": "Menggunakan cache rekaman yang sudah usang: {error}",
+      "refresh_failed": "Tidak dapat memperbarui rekaman X-Sense: {error}",
+      "not_configured": "Tidak ada X-Sense akun yang dikonfigurasi.",
+      "no_cameras_found_sentence": "Tidak ada kamera yang ditemukan."
     }
   }
 }

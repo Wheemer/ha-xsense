@@ -1384,14 +1384,14 @@
   },
   "config_panel": {
     "media": {
-      "recordingsTitle": "X-Sense ieraksti",
-      "noCachedRecordings": "Kešatmiņā vēl nav atrasts neviens ieraksts",
-      "noClips": "Nav klipu",
-      "noSdCameras": "Nav atrasta neviena X-Sense kamera ar SD kartes ierakstīšanas atbalstu.",
-      "staleCache": "Tiek izmantota novecojusi ierakstu kešatmiņa: {error}",
-      "refreshFailed": "Neizdevās atsvaidzināt X-Sense ierakstus: {error}",
-      "notConfigured": "nav konfigurēts neviens X-Sense konts.",
-      "noCamerasFoundSentence": "Nav atrasta neviena kamera."
+      "recordings_title": "X-Sense ieraksti",
+      "no_cached_recordings": "Kešatmiņā vēl nav atrasts neviens ieraksts",
+      "no_clips": "Nav klipu",
+      "no_sd_cameras": "Nav atrasta neviena X-Sense kamera ar SD kartes ierakstīšanas atbalstu.",
+      "stale_cache": "Tiek izmantota novecojusi ierakstu kešatmiņa: {error}",
+      "refresh_failed": "Neizdevās atsvaidzināt X-Sense ierakstus: {error}",
+      "not_configured": "nav konfigurēts neviens X-Sense konts.",
+      "no_cameras_found_sentence": "Nav atrasta neviena kamera."
     }
   }
 }

@@ -68,8 +68,15 @@ for (const locale of Object.keys(dictionaries)) {
   test(locale + ": Media Browser and panel captions use the same translations", () => {
     const backend = JSON.parse(readFileSync(new URL(
       "../custom_components/xsense/translations/" + locale + ".json", import.meta.url), "utf8"));
+    const names = {
+      recordings_title:"recordingsTitle", no_cached_recordings:"noCachedRecordings",
+      no_clips:"noClips", no_sd_cameras:"noSdCameras", stale_cache:"staleCache",
+      refresh_failed:"refreshFailed", not_configured:"notConfigured",
+      no_cameras_found_sentence:"noCamerasFoundSentence",
+    };
     for (const [key, value] of Object.entries(backend.config_panel.media)) {
-      assert.equal(dictionaries[locale][key], value, key);
+      assert.ok(Object.hasOwn(names, key), key);
+      assert.equal(dictionaries[locale][names[key]], value, key);
     }
   });
 }

@@ -1384,14 +1384,14 @@
   },
   "config_panel": {
     "media": {
-      "recordingsTitle": "X-Sense 录像",
-      "noCachedRecordings": "尚未找到已缓存的录像",
-      "noClips": "无片段",
-      "noSdCameras": "未找到支持 SD 卡录像的 X-Sense 摄像头。",
-      "staleCache": "正在使用过期的录像缓存：{error}",
-      "refreshFailed": "无法刷新 X-Sense 录像：{error}",
-      "notConfigured": "未配置X-Sense帐户。",
-      "noCamerasFoundSentence": "没有找到相机。"
+      "recordings_title": "X-Sense 录像",
+      "no_cached_recordings": "尚未找到已缓存的录像",
+      "no_clips": "无片段",
+      "no_sd_cameras": "未找到支持 SD 卡录像的 X-Sense 摄像头。",
+      "stale_cache": "正在使用过期的录像缓存：{error}",
+      "refresh_failed": "无法刷新 X-Sense 录像：{error}",
+      "not_configured": "未配置X-Sense帐户。",
+      "no_cameras_found_sentence": "没有找到相机。"
     }
   }
 }

@@ -1384,14 +1384,14 @@
   },
   "config_panel": {
     "media": {
-      "recordingsTitle": "X-Sense-opnamen",
-      "noCachedRecordings": "Nog geen opnamen in de cache gevonden",
-      "noClips": "Geen clips",
-      "noSdCameras": "Geen X-Sense-camera’s met ondersteuning voor opnemen op een SD-kaart gevonden.",
-      "staleCache": "Verouderde opnamecache wordt gebruikt: {error}",
-      "refreshFailed": "X-Sense-opnamen konden niet worden vernieuwd: {error}",
-      "notConfigured": "Er is geen X-Sense-account geconfigureerd.",
-      "noCamerasFoundSentence": "Geen camera's gevonden."
+      "recordings_title": "X-Sense-opnamen",
+      "no_cached_recordings": "Nog geen opnamen in de cache gevonden",
+      "no_clips": "Geen clips",
+      "no_sd_cameras": "Geen X-Sense-camera’s met ondersteuning voor opnemen op een SD-kaart gevonden.",
+      "stale_cache": "Verouderde opnamecache wordt gebruikt: {error}",
+      "refresh_failed": "X-Sense-opnamen konden niet worden vernieuwd: {error}",
+      "not_configured": "Er is geen X-Sense-account geconfigureerd.",
+      "no_cameras_found_sentence": "Geen camera's gevonden."
     }
   }
 }

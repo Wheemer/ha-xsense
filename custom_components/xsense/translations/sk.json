@@ -1384,14 +1384,14 @@
   },
   "config_panel": {
     "media": {
-      "recordingsTitle": "Záznamy X-Sense",
-      "noCachedRecordings": "Zatiaľ sa nenašli žiadne záznamy vo vyrovnávacej pamäti",
-      "noClips": "Žiadne klipy",
-      "noSdCameras": "Nenašli sa kamery X-Sense podporujúce záznam na SD kartu.",
-      "staleCache": "Používa sa zastaraná vyrovnávacia pamäť záznamov: {error}",
-      "refreshFailed": "Záznamy X-Sense sa nepodarilo obnoviť: {error}",
-      "notConfigured": "Nie je nakonfigurovaný žiadny účet X-Sense.",
-      "noCamerasFoundSentence": "Nenašli sa žiadne kamery."
+      "recordings_title": "Záznamy X-Sense",
+      "no_cached_recordings": "Zatiaľ sa nenašli žiadne záznamy vo vyrovnávacej pamäti",
+      "no_clips": "Žiadne klipy",
+      "no_sd_cameras": "Nenašli sa kamery X-Sense podporujúce záznam na SD kartu.",
+      "stale_cache": "Používa sa zastaraná vyrovnávacia pamäť záznamov: {error}",
+      "refresh_failed": "Záznamy X-Sense sa nepodarilo obnoviť: {error}",
+      "not_configured": "Nie je nakonfigurovaný žiadny účet X-Sense.",
+      "no_cameras_found_sentence": "Nenašli sa žiadne kamery."
     }
   }
 }

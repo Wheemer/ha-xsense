@@ -1384,14 +1384,14 @@
   },
   "config_panel": {
     "media": {
-      "recordingsTitle": "ضبط‌های X-Sense",
-      "noCachedRecordings": "هنوز ضبطی در حافظه نهان یافت نشد",
-      "noClips": "کلیپی وجود ندارد",
-      "noSdCameras": "هیچ دوربین X-Sense با پشتیبانی از ضبط روی کارت SD یافت نشد.",
-      "staleCache": "از حافظه نهان قدیمی ضبط‌ها استفاده می‌شود: {error}",
-      "refreshFailed": "تازه‌سازی ضبط‌های X-Sense ممکن نشد: {error}",
-      "notConfigured": "هیچ حساب X-Sense پیکربندی نشده است.",
-      "noCamerasFoundSentence": "هیچ دوربینی پیدا نشد"
+      "recordings_title": "ضبط‌های X-Sense",
+      "no_cached_recordings": "هنوز ضبطی در حافظه نهان یافت نشد",
+      "no_clips": "کلیپی وجود ندارد",
+      "no_sd_cameras": "هیچ دوربین X-Sense با پشتیبانی از ضبط روی کارت SD یافت نشد.",
+      "stale_cache": "از حافظه نهان قدیمی ضبط‌ها استفاده می‌شود: {error}",
+      "refresh_failed": "تازه‌سازی ضبط‌های X-Sense ممکن نشد: {error}",
+      "not_configured": "هیچ حساب X-Sense پیکربندی نشده است.",
+      "no_cameras_found_sentence": "هیچ دوربینی پیدا نشد"
     }
   }
 }

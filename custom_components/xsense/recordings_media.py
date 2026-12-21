@@ -1094,7 +1094,7 @@ class XSenseRecordingsMediaSource(MediaSource):
         except Exception:
             LOGGER.debug("Could not load X-Sense Media Browser translations", exc_info=True)
             self._media_translations = {}
-        self.name = self._media_text("recordingsTitle", "X-Sense Recordings")
+        self.name = self._media_text("recordings_title", "X-Sense Recordings")
 
     def _media_text(self, key: str, fallback: str, **values) -> str:
         template = self._media_translations.get(
@@ -1111,15 +1111,15 @@ class XSenseRecordingsMediaSource(MediaSource):
         if len(parts) > 1:
             return "; ".join(self._media_warning(part) for part in parts)
         known = {
-            "No X-Sense cameras configured.": ("noCamerasFoundSentence", message),
-            "No X-Sense cameras with SD-card recording support found.": ("noSdCameras", message),
-            "X-Sense is not configured.": ("notConfigured", message),
+            "No X-Sense cameras configured.": ("no_cameras_found_sentence", message),
+            "No X-Sense cameras with SD-card recording support found.": ("no_sd_cameras", message),
+            "X-Sense is not configured.": ("not_configured", message),
         }
         if message in known:
             key, fallback = known[message]
             return self._media_text(key, fallback)
-        for prefix, key in (("Using stale recordings cache: ", "staleCache"),
-                            ("Could not refresh X-Sense recordings: ", "refreshFailed")):
+        for prefix, key in (("Using stale recordings cache: ", "stale_cache"),
+                            ("Could not refresh X-Sense recordings: ", "refresh_failed")):
             if message.startswith(prefix):
                 return self._media_text(key, prefix + "{error}", error=message[len(prefix):])
         return message
@@ -1192,7 +1192,7 @@ class XSenseRecordingsMediaSource(MediaSource):
                                 "empty": "1",
                             }
                         ),
-                        self._media_text("noCachedRecordings", "No cached recordings found yet"),
+                        self._media_text("no_cached_recordings", "No cached recordings found yet"),
                         can_expand=False,
                     )
                 ]
@@ -1259,7 +1259,7 @@ class XSenseRecordingsMediaSource(MediaSource):
         if query.get("empty"):
             return self._directory_node(
                 identifier=identifier,
-                title=self._media_text("noClips", "No clips"), children=[],
+                title=self._media_text("no_clips", "No clips"), children=[],
             )
 
         raise Unresolvable(translation_domain=DOMAIN, translation_key="media_unknown_identifier")

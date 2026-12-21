@@ -1384,14 +1384,14 @@
   },
   "config_panel": {
     "media": {
-      "recordingsTitle": "X-Sense felvételek",
-      "noCachedRecordings": "Még nem találhatók gyorsítótárazott felvételek",
-      "noClips": "Nincsenek klipek",
-      "noSdCameras": "Nem található SD-kártyás rögzítést támogató X-Sense kamera.",
-      "staleCache": "Elavult felvétel-gyorsítótár használata: {error}",
-      "refreshFailed": "Nem sikerült frissíteni az X-Sense felvételeket: {error}",
-      "notConfigured": "Nincs X-Sense fiók konfigurálva.",
-      "noCamerasFoundSentence": "Nem található kamera."
+      "recordings_title": "X-Sense felvételek",
+      "no_cached_recordings": "Még nem találhatók gyorsítótárazott felvételek",
+      "no_clips": "Nincsenek klipek",
+      "no_sd_cameras": "Nem található SD-kártyás rögzítést támogató X-Sense kamera.",
+      "stale_cache": "Elavult felvétel-gyorsítótár használata: {error}",
+      "refresh_failed": "Nem sikerült frissíteni az X-Sense felvételeket: {error}",
+      "not_configured": "Nincs X-Sense fiók konfigurálva.",
+      "no_cameras_found_sentence": "Nem található kamera."
     }
   }
 }

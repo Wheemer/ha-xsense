@@ -1384,14 +1384,14 @@
   },
   "config_panel": {
     "media": {
-      "recordingsTitle": "Înregistrări X-Sense",
-      "noCachedRecordings": "Nu s-au găsit încă înregistrări în cache",
-      "noClips": "Niciun clip",
-      "noSdCameras": "Nu s-au găsit camere X-Sense cu suport pentru înregistrare pe card SD.",
-      "staleCache": "Se utilizează un cache de înregistrări neactualizat: {error}",
-      "refreshFailed": "Nu s-au putut reîmprospăta înregistrările X-Sense: {error}",
-      "notConfigured": "Nu este configurat niciun cont X-Sense.",
-      "noCamerasFoundSentence": "Nu au fost găsite camere."
+      "recordings_title": "Înregistrări X-Sense",
+      "no_cached_recordings": "Nu s-au găsit încă înregistrări în cache",
+      "no_clips": "Niciun clip",
+      "no_sd_cameras": "Nu s-au găsit camere X-Sense cu suport pentru înregistrare pe card SD.",
+      "stale_cache": "Se utilizează un cache de înregistrări neactualizat: {error}",
+      "refresh_failed": "Nu s-au putut reîmprospăta înregistrările X-Sense: {error}",
+      "not_configured": "Nu este configurat niciun cont X-Sense.",
+      "no_cameras_found_sentence": "Nu au fost găsite camere."
     }
   }
 }

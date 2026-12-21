@@ -1384,14 +1384,14 @@
   },
   "config_panel": {
     "media": {
-      "recordingsTitle": "Gravações X-Sense",
-      "noCachedRecordings": "Nenhuma gravação em cache encontrada ainda",
-      "noClips": "Sem clipes",
-      "noSdCameras": "Nenhuma câmera X-Sense com suporte a gravação em cartão SD foi encontrada.",
-      "staleCache": "Usando cache de gravações desatualizado: {error}",
-      "refreshFailed": "Não foi possível atualizar as gravações X-Sense: {error}",
-      "notConfigured": "Nenhuma conta X-Sense está configurada.",
-      "noCamerasFoundSentence": "Nenhuma câmera encontrada."
+      "recordings_title": "Gravações X-Sense",
+      "no_cached_recordings": "Nenhuma gravação em cache encontrada ainda",
+      "no_clips": "Sem clipes",
+      "no_sd_cameras": "Nenhuma câmera X-Sense com suporte a gravação em cartão SD foi encontrada.",
+      "stale_cache": "Usando cache de gravações desatualizado: {error}",
+      "refresh_failed": "Não foi possível atualizar as gravações X-Sense: {error}",
+      "not_configured": "Nenhuma conta X-Sense está configurada.",
+      "no_cameras_found_sentence": "Nenhuma câmera encontrada."
     }
   }
 }

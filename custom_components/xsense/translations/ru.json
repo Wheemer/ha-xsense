@@ -1384,14 +1384,14 @@
   },
   "config_panel": {
     "media": {
-      "recordingsTitle": "Записи X-Sense",
-      "noCachedRecordings": "Кэшированные записи пока не найдены",
-      "noClips": "Нет клипов",
-      "noSdCameras": "Камеры X-Sense с поддержкой записи на SD-карту не найдены.",
-      "staleCache": "Используется устаревший кэш записей: {error}",
-      "refreshFailed": "Не удалось обновить записи X-Sense: {error}",
-      "notConfigured": "Учетная запись X-Sense не настроена.",
-      "noCamerasFoundSentence": "Камеры не найдены."
+      "recordings_title": "Записи X-Sense",
+      "no_cached_recordings": "Кэшированные записи пока не найдены",
+      "no_clips": "Нет клипов",
+      "no_sd_cameras": "Камеры X-Sense с поддержкой записи на SD-карту не найдены.",
+      "stale_cache": "Используется устаревший кэш записей: {error}",
+      "refresh_failed": "Не удалось обновить записи X-Sense: {error}",
+      "not_configured": "Учетная запись X-Sense не настроена.",
+      "no_cameras_found_sentence": "Камеры не найдены."
     }
   }
 }

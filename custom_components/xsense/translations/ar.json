@@ -1384,14 +1384,14 @@
   },
   "config_panel": {
     "media": {
-      "recordingsTitle": "تسجيلات X-Sense",
-      "noCachedRecordings": "لم يُعثر على تسجيلات مخزنة مؤقتًا بعد",
-      "noClips": "لا توجد مقاطع",
-      "noSdCameras": "لم يُعثر على كاميرات X-Sense تدعم التسجيل على بطاقة SD.",
-      "staleCache": "يتم استخدام ذاكرة تسجيلات مؤقتة قديمة: {error}",
-      "refreshFailed": "تعذر تحديث تسجيلات X-Sense: {error}",
-      "notConfigured": "لم يتم تكوين حساب X-Sense.",
-      "noCamerasFoundSentence": "لم يتم العثور على كاميرات."
+      "recordings_title": "تسجيلات X-Sense",
+      "no_cached_recordings": "لم يُعثر على تسجيلات مخزنة مؤقتًا بعد",
+      "no_clips": "لا توجد مقاطع",
+      "no_sd_cameras": "لم يُعثر على كاميرات X-Sense تدعم التسجيل على بطاقة SD.",
+      "stale_cache": "يتم استخدام ذاكرة تسجيلات مؤقتة قديمة: {error}",
+      "refresh_failed": "تعذر تحديث تسجيلات X-Sense: {error}",
+      "not_configured": "لم يتم تكوين حساب X-Sense.",
+      "no_cameras_found_sentence": "لم يتم العثور على كاميرات."
     }
   }
 }
