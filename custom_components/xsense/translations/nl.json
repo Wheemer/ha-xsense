@@ -133,7 +133,7 @@
         "name": "Verbonden"
       },
       "mute_status": {
-        "name": "Apparaat stilgezet"
+        "name": "Apparaat gedempt"
       },
       "activate": {
         "name": "Geactiveerd"
@@ -193,16 +193,16 @@
         "name": "Apparaattest actief"
       },
       "mute": {
-        "name": "Apparaat stilgezet"
+        "name": "Apparaat gedempt"
       },
       "alarm_sound_enabled": {
         "name": "Alarmgeluid"
       },
       "app_tip_enabled": {
-        "name": "Appmeldingen"
+        "name": "App tips aan"
       },
       "schedule_tip_enabled": {
-        "name": "Schemameldingen"
+        "name": "Schema tips aan"
       },
       "water_alarm_status": {
         "name": "Waterlekalarm"
@@ -217,10 +217,10 @@
         "name": "Temperatuuralarm gedempt"
       },
       "timezone_enabled": {
-        "name": "Apparaattijdzone ingeschakeld"
+        "name": "Tijdzone ingeschakeld"
       },
       "timezone_valid": {
-        "name": "Apparaattijdzone geldig"
+        "name": "Tijdzone geldig"
       }
     },
     "button": {
@@ -231,7 +231,7 @@
         "name": "Koolmonoxidealarmoefening"
       },
       "fire_drill": {
-        "name": "Alarmboor"
+        "name": "Brandoefening"
       },
       "test": {
         "name": "Apparaattest"
@@ -274,7 +274,7 @@
         "name": "IP-adres"
       },
       "co_reading": {
-        "name": "CO Lezen"
+        "name": "CO lezen"
       },
       "co_level": {
         "name": "CO-niveau"
@@ -283,7 +283,7 @@
         "name": "Piek CO-niveau"
       },
       "peak_co_level_time": {
-        "name": "Piek CO-niveautijd"
+        "name": "Tijdstip CO-piek"
       },
       "mcu_sw_version": {
         "name": "MCU-softwareversie"
@@ -310,9 +310,9 @@
         "name": "Wi-Fi-module Firmwareversie"
       },
       "last_self_test": {
-        "name": "Apparaattestresultaat",
+        "name": "Resultaat zelftest",
         "state": {
-          "not_run": "Niet rennen",
+          "not_run": "Niet uitgevoerd",
           "success": "Succes",
           "failed": "Mislukt"
         }
@@ -342,7 +342,7 @@
         "name": "Piekradonniveau"
       },
       "radon_peak_time": {
-        "name": "Piekradonniveautijd"
+        "name": "Tijdstip radon-piek"
       },
       "camera_battery": {
         "name": "Batterijniveau"
@@ -399,7 +399,7 @@
         "name": "Apparaattijdzone"
       },
       "smoke_edition": {
-        "name": "Rookmeldermodelvariant"
+        "name": "Rookmeldermodel"
       },
       "standard": {
         "name": "CO-alarmnorm"
@@ -414,25 +414,25 @@
         "name": "Sensorgevoeligheid"
       },
       "silence_time": {
-        "name": "Demptijdstip"
+        "name": "Tijdstip dempen"
       },
       "temperature_mute_time": {
-        "name": "Demptijdstip temperatuuralarm"
+        "name": "Tijdstip dempen temperatuuralarm"
       },
       "water_mute_time": {
-        "name": "Demptijdstip waterlekalarm"
+        "name": "Tijdstip waterlekalarm"
       },
       "short_warning": {
         "name": "Kortetermijnwaarschuwing CO"
       },
       "short_warning_co": {
-        "name": "Waarschuwingsniveau CO op korte termijn"
+        "name": "Waarschuwingsniveau CO korte termijn"
       },
       "long_warning": {
         "name": "Langetermijnwaarschuwing CO"
       },
       "long_warning_co": {
-        "name": "Waarschuwingsniveau CO op lange termijn"
+        "name": "Waarschuwingsniveau CO lange termijn"
       },
       "alarm_occur": {
         "name": "Alarmgebeurtenis"
