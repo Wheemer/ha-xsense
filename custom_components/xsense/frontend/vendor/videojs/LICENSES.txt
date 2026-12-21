@@ -31,7 +31,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ----------
 
-@videojs/core@10.9.0
+@videojs/core@10.10.0
    Copyright 2025-present Video.js contributors
 
    Licensed under the Apache License, Version 2.0 (the "License");
@@ -56,7 +56,7 @@ governed by the Video.js Technical Steering Committee.
 
 ----------
 
-@videojs/element@10.9.0
+@videojs/element@10.10.0
    Copyright 2025-present Video.js contributors
 
    Licensed under the Apache License, Version 2.0 (the "License");
@@ -81,7 +81,7 @@ governed by the Video.js Technical Steering Committee.
 
 ----------
 
-@videojs/html@10.9.0
+@videojs/html@10.10.0
    Copyright 2025-present Video.js contributors
 
    Licensed under the Apache License, Version 2.0 (the "License");
@@ -106,7 +106,7 @@ governed by the Video.js Technical Steering Committee.
 
 ----------
 
-@videojs/media@10.9.0
+@videojs/media@10.10.0
    Copyright 2025-present Video.js contributors
 
    Licensed under the Apache License, Version 2.0 (the "License");
@@ -131,7 +131,7 @@ governed by the Video.js Technical Steering Committee.
 
 ----------
 
-@videojs/store@10.9.0
+@videojs/store@10.10.0
    Copyright 2025-present Video.js contributors
 
    Licensed under the Apache License, Version 2.0 (the "License");
@@ -156,7 +156,7 @@ governed by the Video.js Technical Steering Committee.
 
 ----------
 
-@videojs/utils@10.9.0
+@videojs/utils@10.10.0
    Copyright 2025-present Video.js contributors
 
    Licensed under the Apache License, Version 2.0 (the "License");
