@@ -149,11 +149,11 @@ async def test_http_acceptance_never_sets_or_clears_reported_state():
 
     api, station, device = setup_drill()
     coordinator = make_coordinator(station)
-    await api.request_xs01m_drill(device, duration=120)
+    await api.request_fire_drill(device, duration=120)
     assert DESCRIPTION.value_fn(station) is None
     report(coordinator, station, "1")
     assert DESCRIPTION.value_fn(station) is True
-    await api.request_xs01m_drill(device, active=False)
+    await api.request_fire_drill(device, active=False)
     assert DESCRIPTION.value_fn(station) is True
     report(coordinator, station, "0")
     assert DESCRIPTION.value_fn(station) is False

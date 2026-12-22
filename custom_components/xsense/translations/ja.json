@@ -998,7 +998,7 @@
       "message": "MQTT サブスクリプションが拒否されました。"
     },
     "fire_drill_firmware_required": {
-      "message": "火災警報訓練には SBS50 ファームウェア {version} 以降が必要です。"
+      "message": "火災警報訓練には {station} ファームウェア {version} 以降が必要です。"
     },
     "broker_firmware_required": {
       "message": "ローカル MQTT には SBS50 ファームウェア {version} 以降が必要です。"
@@ -1040,22 +1040,38 @@
         "home": "在宅",
         "away": "外出"
       }
+    },
+    "drill_alarm_type": {
+      "options": {
+        "smoke": "煙",
+        "co": "一酸化炭素警報訓練",
+        "gas": "ガス警報訓練"
+      }
     }
   },
   "services": {
     "start_fire_drill": {
       "name": "火災訓練を開始",
-      "description": "XS01-M を通じて SBS50 の煙訓練を要求します。クラウド接続が必要で、他の連動する検知器も鳴る場合があります。",
+      "description": "対応する検知器で訓練を開始します。連動する警報器が鳴る場合があります。クラウドへの接続が必要です。",
       "fields": {
         "duration": {
           "name": "継続時間（秒）",
           "description": "継続時間（秒）: 30, 60, 90, 120, 180, 300."
+        },
+        "alarm_type": {
+          "name": "警報の種類",
+          "description": "煙 / CO / ガス."
         }
       }
     },
     "stop_fire_drill": {
       "name": "火災訓練を停止",
-      "description": "SBS50 の訓練を停止します。実際の煙警報を消音する操作ではありません。"
+      "description": "SBS50/SBS0A/Wi-Fi の訓練を停止します。実際の煙警報を消音する操作ではありません。",
+      "fields": {
+        "alarm_type": {
+          "name": "警報の種類"
+        }
+      }
     },
     "set_night_schedule": {
       "name": "\u591c\u9593\u30e2\u30fc\u30c9",

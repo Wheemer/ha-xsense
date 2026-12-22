@@ -998,7 +998,7 @@
       "message": "Az MQTT-feliratkozás elutasítva."
     },
     "fire_drill_firmware_required": {
-      "message": "A tűzriadógyakorlathoz SBS50 {version} vagy újabb firmware szükséges."
+      "message": "A tűzriadógyakorlathoz {station} {version} vagy újabb firmware szükséges."
     },
     "broker_firmware_required": {
       "message": "A helyi MQTT-hez SBS50 {version} vagy újabb firmware szükséges."
@@ -1040,22 +1040,38 @@
         "home": "Otthon",
         "away": "Távol"
       }
+    },
+    "drill_alarm_type": {
+      "options": {
+        "smoke": "Füst",
+        "co": "Szén-monoxid-riasztási gyakorlat",
+        "gas": "Gázriasztási gyakorlat"
+      }
     }
   },
   "services": {
     "start_fire_drill": {
       "name": "Tűzriadógyakorlat indítása",
-      "description": "SBS50 füstjelzési gyakorlat kérése XS01-M eszközön keresztül. Felhőt igényel, és más kapcsolt érzékelők is megszólalhatnak.",
+      "description": "Indítson gyakorlatot kompatibilis érzékelővel. Az összekapcsolt riasztók is megszólalhatnak; felhőkapcsolat szükséges.",
       "fields": {
         "duration": {
           "name": "Időtartam másodpercben",
           "description": "Időtartam másodpercben: 30, 60, 90, 120, 180, 300."
+        },
+        "alarm_type": {
+          "name": "Riasztás típusa",
+          "description": "Füst / CO / Gáz."
         }
       }
     },
     "stop_fire_drill": {
       "name": "Tűzriadógyakorlat leállítása",
-      "description": "Az SBS50 gyakorlat leállítása, nem valódi füstriasztás némítása."
+      "description": "Az SBS50/SBS0A/Wi-Fi gyakorlat leállítása, nem valódi füstriasztás némítása.",
+      "fields": {
+        "alarm_type": {
+          "name": "Riasztás típusa"
+        }
+      }
     },
     "set_night_schedule": {
       "name": "\u00c9jszakai m\u00f3d",

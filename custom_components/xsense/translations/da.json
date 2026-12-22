@@ -998,7 +998,7 @@
       "message": "MQTT-abonnementet blev afvist."
     },
     "fire_drill_firmware_required": {
-      "message": "Brandøvelsen kræver SBS50-firmware {version} eller nyere."
+      "message": "Brandøvelsen kræver {station}-firmware {version} eller nyere."
     },
     "broker_firmware_required": {
       "message": "Lokal MQTT kræver SBS50-firmware {version} eller nyere."
@@ -1040,22 +1040,38 @@
         "home": "Hjemme",
         "away": "Ude"
       }
+    },
+    "drill_alarm_type": {
+      "options": {
+        "smoke": "Røg",
+        "co": "Kuliltealarmsøvelse",
+        "gas": "Gasalarmsøvelse"
+      }
     }
   },
   "services": {
     "start_fire_drill": {
       "name": "Start brandøvelse",
-      "description": "Anmod om en SBS50-røgøvelse via XS01-M. Kræver cloud og kan aktivere andre tilsluttede detektorer.",
+      "description": "Start en alarmøvelse med en kompatibel detektor. Forbundne alarmer kan lyde; adgang til skyen er påkrævet.",
       "fields": {
         "duration": {
           "name": "Varighed i sekunder",
           "description": "Varighed i sekunder: 30, 60, 90, 120, 180, 300."
+        },
+        "alarm_type": {
+          "name": "Alarmtype",
+          "description": "Røg / CO / Gas."
         }
       }
     },
     "stop_fire_drill": {
       "name": "Stop brandøvelse",
-      "description": "Stop SBS50-øvelsen, ikke en rigtig røgalarm."
+      "description": "Stop SBS50/SBS0A/Wi-Fi-øvelsen, ikke en rigtig røgalarm.",
+      "fields": {
+        "alarm_type": {
+          "name": "Alarmtype"
+        }
+      }
     },
     "set_night_schedule": {
       "name": "Nattilstand",

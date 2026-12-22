@@ -998,7 +998,7 @@
       "message": "MQTT-tilaus hylättiin."
     },
     "fire_drill_firmware_required": {
-      "message": "Palohälytysharjoitus edellyttää SBS50-laiteohjelmistoa {version} tai uudempaa."
+      "message": "Palohälytysharjoitus edellyttää {station}-laiteohjelmistoa {version} tai uudempaa."
     },
     "broker_firmware_required": {
       "message": "Paikallinen MQTT edellyttää SBS50-laiteohjelmistoa {version} tai uudempaa."
@@ -1040,22 +1040,38 @@
         "home": "Kotona",
         "away": "Poissa"
       }
+    },
+    "drill_alarm_type": {
+      "options": {
+        "smoke": "Savu",
+        "co": "Häkähälytysharjoitus",
+        "gas": "Kaasuhälytysharjoitus"
+      }
     }
   },
   "services": {
     "start_fire_drill": {
       "name": "Käynnistä paloharjoitus",
-      "description": "Pyydä SBS50-savuharjoitus XS01-M:n kautta. Vaatii pilven ja voi käynnistää muita yhdistettyjä ilmaisimia.",
+      "description": "Käynnistä harjoitus yhteensopivan ilmaisimen kautta. Yhdistetyt hälyttimet voivat soida; pilviyhteys tarvitaan.",
       "fields": {
         "duration": {
           "name": "Kesto sekunteina",
           "description": "Kesto sekunteina: 30, 60, 90, 120, 180, 300."
+        },
+        "alarm_type": {
+          "name": "Hälytyksen tyyppi",
+          "description": "Savu / CO / Kaasu."
         }
       }
     },
     "stop_fire_drill": {
       "name": "Pysäytä paloharjoitus",
-      "description": "Pysäytä SBS50-harjoitus, älä vaimenna todellista savuhälytystä."
+      "description": "Pysäytä SBS50/SBS0A/Wi-Fi-harjoitus, älä vaimenna todellista savuhälytystä.",
+      "fields": {
+        "alarm_type": {
+          "name": "Hälytyksen tyyppi"
+        }
+      }
     },
     "set_night_schedule": {
       "name": "Y\u00f6tila",

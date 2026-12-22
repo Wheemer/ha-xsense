@@ -998,7 +998,7 @@
       "message": "Het MQTT-abonnement is geweigerd."
     },
     "fire_drill_firmware_required": {
-      "message": "De brandoefening vereist SBS50-firmware {version} of nieuwer."
+      "message": "De brandoefening vereist {station}-firmware {version} of nieuwer."
     },
     "broker_firmware_required": {
       "message": "Lokale MQTT vereist SBS50-firmware {version} of nieuwer."
@@ -1040,22 +1040,38 @@
         "home": "Thuis",
         "away": "Afwezig"
       }
+    },
+    "drill_alarm_type": {
+      "options": {
+        "smoke": "Rook",
+        "co": "Koolmonoxidealarmoefening",
+        "gas": "Gasalarmoefening"
+      }
     }
   },
   "services": {
     "start_fire_drill": {
       "name": "Brandoefening starten",
-      "description": "Vraag een SBS50-rookoefening aan via XS01-M. Vereist de cloud en kan andere gekoppelde melders laten afgaan.",
+      "description": "Start een alarmoefening via een compatibele melder. Gekoppelde melders kunnen afgaan; cloudtoegang is vereist.",
       "fields": {
         "duration": {
           "name": "Duur in seconden",
           "description": "Duur in seconden: 30, 60, 90, 120, 180, 300."
+        },
+        "alarm_type": {
+          "name": "Alarmtype",
+          "description": "Rook / CO / Gas."
         }
       }
     },
     "stop_fire_drill": {
       "name": "Brandoefening stoppen",
-      "description": "Stop de SBS50-oefening, niet een echte rookmelding."
+      "description": "Stop de SBS50/SBS0A/Wi-Fi-oefening, niet een echte rookmelding.",
+      "fields": {
+        "alarm_type": {
+          "name": "Alarmtype"
+        }
+      }
     },
     "set_night_schedule": {
       "name": "Nachtmodus",

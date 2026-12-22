@@ -998,7 +998,7 @@
       "message": "Pretplata MQTT je odbijena."
     },
     "fire_drill_firmware_required": {
-      "message": "Vježba požarnog alarma zahtijeva SBS50 firmware {version} ili noviji."
+      "message": "Vježba požarnog alarma zahtijeva {station} firmware {version} ili noviji."
     },
     "broker_firmware_required": {
       "message": "Lokalni MQTT zahtijeva SBS50 firmware {version} ili noviji."
@@ -1040,22 +1040,38 @@
         "home": "Kod kuće",
         "away": "Odsutan"
       }
+    },
+    "drill_alarm_type": {
+      "options": {
+        "smoke": "Dim",
+        "co": "Vježba alarma za ugljikov monoksid",
+        "gas": "Vježba alarma za plin"
+      }
     }
   },
   "services": {
     "start_fire_drill": {
       "name": "Pokreni protupožarnu vježbu",
-      "description": "Zatraži dimnu vježbu SBS50 putem XS01-M. Zahtijeva oblak i može aktivirati druge povezane detektore.",
+      "description": "Pokrenite vježbu putem kompatibilnog detektora. Povezani alarmi mogu se oglasiti; potreban je pristup oblaku.",
       "fields": {
         "duration": {
           "name": "Trajanje u sekundama",
           "description": "Trajanje u sekundama: 30, 60, 90, 120, 180, 300."
+        },
+        "alarm_type": {
+          "name": "Vrsta alarma",
+          "description": "Dim / CO / Plin."
         }
       }
     },
     "stop_fire_drill": {
       "name": "Zaustavi protupožarnu vježbu",
-      "description": "Zaustavi vježbu SBS50, ne utišavaj pravi dimni alarm."
+      "description": "Zaustavi vježbu SBS50/SBS0A/Wi-Fi, ne utišavaj pravi dimni alarm.",
+      "fields": {
+        "alarm_type": {
+          "name": "Vrsta alarma"
+        }
+      }
     },
     "set_night_schedule": {
       "name": "No\u0107ni na\u010din rada",

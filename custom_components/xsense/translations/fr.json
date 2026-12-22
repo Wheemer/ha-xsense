@@ -2,17 +2,26 @@
   "services": {
     "start_fire_drill": {
       "name": "Démarrer l’exercice incendie",
-      "description": "Demander un exercice fumée SBS50 via XS01-M. Nécessite le cloud et peut faire sonner d’autres détecteurs liés.",
+      "description": "Démarre un exercice avec un détecteur compatible. Les alarmes associées peuvent retentir ; un accès au cloud est nécessaire.",
       "fields": {
         "duration": {
           "name": "Durée en secondes",
           "description": "Durée en secondes: 30, 60, 90, 120, 180, 300."
+        },
+        "alarm_type": {
+          "name": "Type d’alarme",
+          "description": "Fumée / CO / Gaz."
         }
       }
     },
     "stop_fire_drill": {
       "name": "Arrêter l’exercice incendie",
-      "description": "Arrêter l’exercice SBS50, sans couper une véritable alarme incendie."
+      "description": "Arrêter l’exercice SBS50/SBS0A/Wi-Fi, sans couper une véritable alarme incendie.",
+      "fields": {
+        "alarm_type": {
+          "name": "Type d’alarme"
+        }
+      }
     },
     "set_night_schedule": {
       "name": "Mode nuit",
@@ -1332,7 +1341,7 @@
       "message": "L’abonnement MQTT a été refusé."
     },
     "fire_drill_firmware_required": {
-      "message": "L’exercice d’alarme incendie nécessite le micrologiciel SBS50 {version} ou ultérieur."
+      "message": "L’exercice d’alarme incendie nécessite le micrologiciel {station} {version} ou ultérieur."
     },
     "broker_firmware_required": {
       "message": "Le MQTT local nécessite le micrologiciel SBS50 {version} ou ultérieur."
@@ -1373,6 +1382,13 @@
       "options": {
         "playback_only": "Lecture uniquement",
         "retained": "Conserver les enregistrements locaux"
+      }
+    },
+    "drill_alarm_type": {
+      "options": {
+        "smoke": "Fumée",
+        "co": "Exercice d’alarme de monoxyde de carbone",
+        "gas": "Exercice d’alarme de gaz"
       }
     }
   },

@@ -998,7 +998,7 @@
       "message": "Abonamentul MQTT a fost respins."
     },
     "fire_drill_firmware_required": {
-      "message": "Exercițiul de alarmă de incendiu necesită firmware SBS50 {version} sau mai nou."
+      "message": "Exercițiul de alarmă de incendiu necesită firmware {station} {version} sau mai nou."
     },
     "broker_firmware_required": {
       "message": "MQTT local necesită firmware SBS50 {version} sau mai nou."
@@ -1040,22 +1040,38 @@
         "home": "Acasă",
         "away": "Plecat"
       }
+    },
+    "drill_alarm_type": {
+      "options": {
+        "smoke": "Fum",
+        "co": "Exercițiu de alarmă de monoxid de carbon",
+        "gas": "Exercițiu de alarmă de gaz"
+      }
     }
   },
   "services": {
     "start_fire_drill": {
       "name": "Pornește exercițiul de incendiu",
-      "description": "Solicită un exercițiu de fum SBS50 prin XS01-M. Necesită cloud și poate activa alte detectoare conectate.",
+      "description": "Pornește un exercițiu printr-un detector compatibil. Alarmele conectate pot suna; este necesar accesul la cloud.",
       "fields": {
         "duration": {
           "name": "Durata în secunde",
           "description": "Durata în secunde: 30, 60, 90, 120, 180, 300."
+        },
+        "alarm_type": {
+          "name": "Tip de alarmă",
+          "description": "Fum / CO / Gaz."
         }
       }
     },
     "stop_fire_drill": {
       "name": "Oprește exercițiul de incendiu",
-      "description": "Oprește exercițiul SBS50, nu o alarmă de fum reală."
+      "description": "Oprește exercițiul SBS50/SBS0A/Wi-Fi, nu o alarmă de fum reală.",
+      "fields": {
+        "alarm_type": {
+          "name": "Tip de alarmă"
+        }
+      }
     },
     "set_night_schedule": {
       "name": "Mod de noapte",

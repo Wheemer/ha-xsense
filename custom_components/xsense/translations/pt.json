@@ -998,7 +998,7 @@
       "message": "A subscrição MQTT foi rejeitada."
     },
     "fire_drill_firmware_required": {
-      "message": "O exercício de alarme de incêndio requer firmware SBS50 {version} ou posterior."
+      "message": "O exercício de alarme de incêndio requer firmware {station} {version} ou posterior."
     },
     "broker_firmware_required": {
       "message": "O MQTT local requer firmware SBS50 {version} ou posterior."
@@ -1040,22 +1040,38 @@
         "home": "Em casa",
         "away": "Ausente"
       }
+    },
+    "drill_alarm_type": {
+      "options": {
+        "smoke": "Fumo",
+        "co": "Simulacro de alarme de monóxido de carbono",
+        "gas": "Simulacro de alarme de gás"
+      }
     }
   },
   "services": {
     "start_fire_drill": {
       "name": "Iniciar simulação de incêndio",
-      "description": "Pedir uma simulação de fumo SBS50 através do XS01-M. Requer a nuvem e pode fazer soar outros detetores ligados.",
+      "description": "Inicia um exercício através de um detetor compatível. Os alarmes associados podem soar; é necessário acesso à nuvem.",
       "fields": {
         "duration": {
           "name": "Duração em segundos",
           "description": "Duração em segundos: 30, 60, 90, 120, 180, 300."
+        },
+        "alarm_type": {
+          "name": "Tipo de alarme",
+          "description": "Fumo / CO / Gás."
         }
       }
     },
     "stop_fire_drill": {
       "name": "Parar simulação de incêndio",
-      "description": "Parar a simulação SBS50, não silenciar um alarme de fumo real."
+      "description": "Parar a simulação SBS50/SBS0A/Wi-Fi, não silenciar um alarme de fumo real.",
+      "fields": {
+        "alarm_type": {
+          "name": "Tipo de alarme"
+        }
+      }
     },
     "set_night_schedule": {
       "name": "Modo noturno",

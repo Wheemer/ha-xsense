@@ -998,7 +998,7 @@
       "message": "MQTT সদস্যতা নাকচ কৰা হৈছে।"
     },
     "fire_drill_firmware_required": {
-      "message": "অগ্নি সতৰ্কতা অনুশীলনৰ বাবে SBS50 ফাৰ্মৱেৰ {version} বা নতুন লাগে।"
+      "message": "অগ্নি সতৰ্কতা অনুশীলনৰ বাবে {station} ফাৰ্মৱেৰ {version} বা নতুন লাগে।"
     },
     "broker_firmware_required": {
       "message": "স্থানীয় MQTT-ৰ বাবে SBS50 ফাৰ্মৱেৰ {version} বা নতুন লাগে।"
@@ -1040,22 +1040,38 @@
         "home": "ঘৰত",
         "away": "বাহিৰত"
       }
+    },
+    "drill_alarm_type": {
+      "options": {
+        "smoke": "ধোঁৱা",
+        "co": "কাৰ্বন মনোক্সাইড এলাৰ্মৰ অনুশীলন",
+        "gas": "গেছ এলাৰ্মৰ অনুশীলন"
+      }
     }
   },
   "services": {
     "start_fire_drill": {
       "name": "অগ্নিকাণ্ডৰ অনুশীলন আৰম্ভ কৰক",
-      "description": "XS01-M-ৰ জৰিয়তে SBS50 ধোঁৱাৰ অনুশীলনৰ অনুৰোধ কৰক। cloud প্ৰয়োজন আৰু অন্য সংযুক্ত detector-ও বাজিব পাৰে।",
+      "description": "সুসংগত ডিটেক্টৰেৰে অনুশীলন আৰম্ভ কৰক। সংযুক্ত এলাৰ্ম বাজিব পাৰে; ক্লাউড সংযোগ প্ৰয়োজন।",
       "fields": {
         "duration": {
           "name": "সময় ছেকেণ্ডত",
           "description": "সময় ছেকেণ্ডত: 30, 60, 90, 120, 180, 300."
+        },
+        "alarm_type": {
+          "name": "এলাৰ্মৰ প্ৰকাৰ",
+          "description": "ধোঁৱা / CO / গেছ."
         }
       }
     },
     "stop_fire_drill": {
       "name": "অগ্নিকাণ্ডৰ অনুশীলন বন্ধ কৰক",
-      "description": "SBS50 অনুশীলন বন্ধ কৰে, প্ৰকৃত ধোঁৱাৰ alarm নীৰৱ নকৰে।"
+      "description": "SBS50/SBS0A/Wi-Fi অনুশীলন বন্ধ কৰে, প্ৰকৃত ধোঁৱাৰ alarm নীৰৱ নকৰে।",
+      "fields": {
+        "alarm_type": {
+          "name": "এলাৰ্মৰ প্ৰকাৰ"
+        }
+      }
     },
     "set_night_schedule": {
       "name": "\u09f0\u09be\u09a4\u09bf\u09f0 \u09ae\u09cb\u09a1",

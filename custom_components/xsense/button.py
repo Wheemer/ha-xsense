@@ -150,10 +150,13 @@ async def async_setup_entry(
             "start_fire_drill",
             {vol.Optional("duration", default=30): vol.All(
                 cv.string, vol.In([str(value) for value in FIRE_DRILL_DURATIONS]), vol.Coerce(int)
-            )},
+            ), vol.Optional("alarm_type"): vol.In(["smoke", "co", "gas"])},
             "async_start_fire_drill",
         )
-        platform.async_register_entity_service("stop_fire_drill", {}, "async_stop_fire_drill")
+        platform.async_register_entity_service(
+            "stop_fire_drill", {vol.Optional("alarm_type"): vol.In(["smoke", "co", "gas"])},
+            "async_stop_fire_drill",
+        )
 
     def _entities(should_add, discovery_devices) -> list[Device]:
         devices: list[Device] = []
@@ -210,24 +213,30 @@ class XSenseButtonEntity(NativeMQTTEntity, XSenseEntity, ButtonEntity):
             and self.entity_description.available_fn(device)
         )
 
-    async def _async_request_drill(self, *, active: bool, duration: int = 30) -> None:
+    async def _async_request_drill(
+        self, *, active: bool, duration: int = 30, alarm_type: str | None = None,
+    ) -> None:
         device = self._current_entity()
         if getattr(self, "_native_local_only", False) or getattr(device, "local_mqtt_only", False):
             raise xsense_error("entity_unavailable")
-        if device is None or self.entity_description.key != "fire_drill" or not self.available:
+        key = self.entity_description.key
+        if device is None or key not in {"fire_drill", "gas_drill", "co_drill"} or not self.available:
             raise xsense_error("entity_unavailable")
         try:
-            await self.coordinator.xsense.request_xs01m_drill(device, duration=duration, active=active)
+            await self.coordinator.xsense.request_fire_drill(
+                device, duration=duration, active=active, alarm_type=alarm_type,
+                action="firedrill" if key == "fire_drill" else key,
+            )
         except FeatureUnavailable as err:
             raise xsense_error(err.reason, **err.details) from err
 
-    async def async_start_fire_drill(self, duration: int = 30) -> None:
-        """Request the station-scoped smoke drill with an APK-supported duration."""
-        await self._async_request_drill(active=True, duration=duration)
+    async def async_start_fire_drill(self, duration: int = 30, alarm_type: str | None = None) -> None:
+        """Request a drill using the APK route, duration, and alarm type."""
+        await self._async_request_drill(active=True, duration=duration, alarm_type=alarm_type)
 
-    async def async_stop_fire_drill(self) -> None:
+    async def async_stop_fire_drill(self, alarm_type: str | None = None) -> None:
         """Request stop, including drills started outside Home Assistant."""
-        await self._async_request_drill(active=False)
+        await self._async_request_drill(active=False, alarm_type=alarm_type)
 
     async def async_press(self) -> None:
         """Press the button."""

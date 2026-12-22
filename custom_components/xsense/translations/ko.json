@@ -998,7 +998,7 @@
       "message": "MQTT 구독이 거부되었습니다."
     },
     "fire_drill_firmware_required": {
-      "message": "화재 경보 훈련에는 SBS50 펌웨어 {version} 이상이 필요합니다."
+      "message": "화재 경보 훈련에는 {station} 펌웨어 {version} 이상이 필요합니다."
     },
     "broker_firmware_required": {
       "message": "로컬 MQTT에는 SBS50 펌웨어 {version} 이상이 필요합니다."
@@ -1040,22 +1040,38 @@
         "home": "재택",
         "away": "외출"
       }
+    },
+    "drill_alarm_type": {
+      "options": {
+        "smoke": "연기",
+        "co": "일산화탄소 경보 훈련",
+        "gas": "가스 경보 훈련"
+      }
     }
   },
   "services": {
     "start_fire_drill": {
       "name": "화재 훈련 시작",
-      "description": "XS01-M을 통해 SBS50 연기 훈련을 요청합니다. 클라우드가 필요하며 다른 연결된 감지기도 울릴 수 있습니다.",
+      "description": "호환되는 감지기로 훈련을 시작합니다. 연결된 경보기가 울릴 수 있으며 클라우드 연결이 필요합니다.",
       "fields": {
         "duration": {
           "name": "지속 시간(초)",
           "description": "지속 시간(초): 30, 60, 90, 120, 180, 300."
+        },
+        "alarm_type": {
+          "name": "경보 유형",
+          "description": "연기 / CO / 가스."
         }
       }
     },
     "stop_fire_drill": {
       "name": "화재 훈련 중지",
-      "description": "SBS50 훈련을 중지합니다. 실제 연기 경보를 끄는 기능이 아닙니다."
+      "description": "SBS50/SBS0A/Wi-Fi 훈련을 중지합니다. 실제 연기 경보를 끄는 기능이 아닙니다.",
+      "fields": {
+        "alarm_type": {
+          "name": "경보 유형"
+        }
+      }
     },
     "set_night_schedule": {
       "name": "\uc57c\uac04 \ubaa8\ub4dc",

@@ -998,7 +998,7 @@
       "message": "Sottoscrizione MQTT rifiutata."
     },
     "fire_drill_firmware_required": {
-      "message": "L’esercitazione antincendio richiede il firmware SBS50 {version} o successivo."
+      "message": "L’esercitazione antincendio richiede il firmware {station} {version} o successivo."
     },
     "broker_firmware_required": {
       "message": "MQTT locale richiede il firmware SBS50 {version} o successivo."
@@ -1040,22 +1040,38 @@
         "home": "In casa",
         "away": "Fuori casa"
       }
+    },
+    "drill_alarm_type": {
+      "options": {
+        "smoke": "Fumo",
+        "co": "Esercitazione di allarme monossido di carbonio",
+        "gas": "Esercitazione di allarme gas"
+      }
     }
   },
   "services": {
     "start_fire_drill": {
       "name": "Avvia esercitazione antincendio",
-      "description": "Richiede un’esercitazione fumo SBS50 tramite XS01-M. Serve il cloud e possono suonare altri rilevatori collegati.",
+      "description": "Avvia un’esercitazione tramite un rilevatore compatibile. Possono suonare gli allarmi collegati; è necessario l’accesso al cloud.",
       "fields": {
         "duration": {
           "name": "Durata in secondi",
           "description": "Durata in secondi: 30, 60, 90, 120, 180, 300."
+        },
+        "alarm_type": {
+          "name": "Tipo di allarme",
+          "description": "Fumo / CO / Gas."
         }
       }
     },
     "stop_fire_drill": {
       "name": "Ferma esercitazione antincendio",
-      "description": "Ferma l’esercitazione SBS50, senza silenziare un vero allarme fumo."
+      "description": "Ferma l’esercitazione SBS50/SBS0A/Wi-Fi, senza silenziare un vero allarme fumo.",
+      "fields": {
+        "alarm_type": {
+          "name": "Tipo di allarme"
+        }
+      }
     },
     "set_night_schedule": {
       "name": "Modalit\u00e0 notturna",
