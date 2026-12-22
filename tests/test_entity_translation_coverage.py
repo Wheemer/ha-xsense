@@ -71,6 +71,7 @@ EXPECTED_EXCEPTION_KEYS = {
     "unsupported_option",
 }
 EXPECTED_SELECTOR_KEYS = {
+    "drill_alarm_type": {"smoke", "co", "gas"},
     "force_arm_mode": {"home", "away"},
     "recording_cache_mode": {"playback_only", "retained"},
     "recording_media_clips_order": {"ascending", "descending"},

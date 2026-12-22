@@ -998,7 +998,7 @@
       "message": "מנוי MQTT נדחה."
     },
     "fire_drill_firmware_required": {
-      "message": "תרגיל אזעקת אש דורש קושחת SBS50 בגרסה {version} או חדשה יותר."
+      "message": "תרגיל אזעקת אש דורש קושחת {station} בגרסה {version} או חדשה יותר."
     },
     "broker_firmware_required": {
       "message": "MQTT מקומי דורש קושחת SBS50 בגרסה {version} או חדשה יותר."
@@ -1040,22 +1040,38 @@
         "home": "בבית",
         "away": "מחוץ לבית"
       }
+    },
+    "drill_alarm_type": {
+      "options": {
+        "smoke": "עשן",
+        "co": "תרגיל אזעקת פחמן חד־חמצני",
+        "gas": "תרגיל אזעקת גז"
+      }
     }
   },
   "services": {
     "start_fire_drill": {
       "name": "התחלת תרגיל אש",
-      "description": "בקשת תרגיל עשן SBS50 דרך XS01-M. נדרש ענן וייתכן שיופעלו גלאים מחוברים נוספים.",
+      "description": "התחילו תרגול באמצעות גלאי תואם. אזעקות מקושרות עשויות לפעול; נדרשת גישה לענן.",
       "fields": {
         "duration": {
           "name": "משך בשניות",
           "description": "משך בשניות: 30, 60, 90, 120, 180, 300."
+        },
+        "alarm_type": {
+          "name": "סוג אזעקה",
+          "description": "עשן / CO / גז."
         }
       }
     },
     "stop_fire_drill": {
       "name": "עצירת תרגיל אש",
-      "description": "עצירת תרגיל SBS50, לא השתקת אזעקת עשן אמיתית."
+      "description": "עצירת תרגיל SBS50/SBS0A/Wi-Fi, לא השתקת אזעקת עשן אמיתית.",
+      "fields": {
+        "alarm_type": {
+          "name": "סוג אזעקה"
+        }
+      }
     },
     "set_night_schedule": {
       "name": "\u05de\u05e6\u05d1 \u05dc\u05d9\u05dc\u05d4",

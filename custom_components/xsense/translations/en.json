@@ -2,17 +2,26 @@
   "services": {
     "start_fire_drill": {
       "name": "Start fire drill",
-      "description": "Request an SBS50 smoke drill through an XS01-M fire-drill button. Cloud access is required and other linked alarms may sound.",
+      "description": "Start a drill using a compatible detector. Linked alarms may sound; cloud access is required.",
       "fields": {
         "duration": {
           "name": "Duration in seconds",
           "description": "Choose 30, 60, 90, 120, 180 or 300 seconds."
+        },
+        "alarm_type": {
+          "name": "Alarm type",
+          "description": "Smoke / CO / Gas."
         }
       }
     },
     "stop_fire_drill": {
       "name": "Stop fire drill",
-      "description": "Request stop for the SBS50 drill, not silence for a real smoke alarm."
+      "description": "Request stop for the SBS50/SBS0A/Wi-Fi drill, not silence for a real smoke alarm.",
+      "fields": {
+        "alarm_type": {
+          "name": "Alarm type"
+        }
+      }
     },
     "set_night_schedule": {
       "name": "Night mode",
@@ -1339,7 +1348,7 @@
       "message": "MQTT subscription rejected."
     },
     "fire_drill_firmware_required": {
-      "message": "Fire drill requires SBS50 firmware {version} or newer."
+      "message": "Fire drill requires {station} firmware {version} or newer."
     },
     "broker_firmware_required": {
       "message": "Local MQTT requires SBS50 firmware {version} or newer."
@@ -1380,6 +1389,13 @@
       "options": {
         "ascending": "Ascending",
         "descending": "Descending"
+      }
+    },
+    "drill_alarm_type": {
+      "options": {
+        "smoke": "Smoke",
+        "co": "Carbon monoxide alarm drill",
+        "gas": "Gas alarm drill"
       }
     }
   },

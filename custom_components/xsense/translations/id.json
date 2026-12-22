@@ -998,7 +998,7 @@
       "message": "Langganan MQTT ditolak."
     },
     "fire_drill_firmware_required": {
-      "message": "Latihan alarm kebakaran memerlukan firmware SBS50 {version} atau lebih baru."
+      "message": "Latihan alarm kebakaran memerlukan firmware {station} {version} atau lebih baru."
     },
     "broker_firmware_required": {
       "message": "MQTT lokal memerlukan firmware SBS50 {version} atau lebih baru."
@@ -1040,22 +1040,38 @@
         "home": "Di rumah",
         "away": "Pergi"
       }
+    },
+    "drill_alarm_type": {
+      "options": {
+        "smoke": "Asap",
+        "co": "Simulasi alarm karbon monoksida",
+        "gas": "Simulasi alarm gas"
+      }
     }
   },
   "services": {
     "start_fire_drill": {
       "name": "Mulai latihan kebakaran",
-      "description": "Minta latihan asap SBS50 melalui XS01-M. Memerlukan cloud dan dapat membunyikan detektor terhubung lainnya.",
+      "description": "Mulai latihan melalui detektor yang kompatibel. Alarm yang terhubung dapat berbunyi; akses cloud diperlukan.",
       "fields": {
         "duration": {
           "name": "Durasi dalam detik",
           "description": "Durasi dalam detik: 30, 60, 90, 120, 180, 300."
+        },
+        "alarm_type": {
+          "name": "Jenis alarm",
+          "description": "Asap / CO / Gas."
         }
       }
     },
     "stop_fire_drill": {
       "name": "Hentikan latihan kebakaran",
-      "description": "Hentikan latihan SBS50, bukan membisukan alarm asap sungguhan."
+      "description": "Hentikan latihan SBS50/SBS0A/Wi-Fi, bukan membisukan alarm asap sungguhan.",
+      "fields": {
+        "alarm_type": {
+          "name": "Jenis alarm"
+        }
+      }
     },
     "set_night_schedule": {
       "name": "Mode malam",

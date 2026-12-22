@@ -50,7 +50,7 @@ def test_specific_errors_exist_in_every_supported_catalog(path):
         assert localized.strip()
         assert fields(localized) == fields(source), (path.stem, key)
         assert not fields(localized.format(
-            device="SBS50", error="SIGNAL_DETAIL_123", version="1.7.0", model="XC0M-MR",
+            device="SBS50", error="SIGNAL_DETAIL_123", version="1.7.0", model="XC0M-MR", station="SBS50",
         ))
         if path.stem != "en":
             assert localized != source, (path.stem, key)
@@ -206,20 +206,21 @@ def test_player_control_browser_fixtures_cover_all_ha_supported_catalog_language
 
 
 @pytest.mark.asyncio
-async def test_drill_firmware_failure_stays_specific_at_the_ha_boundary():
+@pytest.mark.parametrize("station_type,version", [("SBS50", "1.4.7"), ("SBS0A", "1.0.0")])
+async def test_drill_firmware_failure_stays_specific_at_the_ha_boundary(station_type, version):
     from homeassistant.exceptions import HomeAssistantError
     from test_fire_drill_controls import make_button, setup_drill
     from custom_components.xsense.python_xsense.exceptions import FeatureUnavailable
 
-    api, station, device = setup_drill()
-    station.set_data({"sw": "1.0.0"})
+    api, station, device = setup_drill(station_type=station_type)
+    station.set_data({"sw": "0.0.1"})
     control = make_button(api, station, device)
     with pytest.raises(HomeAssistantError) as error:
         await control.async_start_fire_drill()
     assert error.value.translation_key == "fire_drill_firmware_required"
-    assert error.value.translation_placeholders == {"version": "1.4.7"}
+    assert error.value.translation_placeholders == {"version": version, "station": station_type}
     assert isinstance(error.value.__cause__, FeatureUnavailable)
-    assert "firmware 1.4.7" in str(error.value.__cause__)
+    assert f"{station_type} firmware {version}" in str(error.value.__cause__)
     api.do_thing.assert_not_awaited()
 
 
@@ -249,7 +250,12 @@ def test_device_library_feature_reason_codes_have_native_ha_translations():
         if (isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
                 and node.func.id == "FeatureUnavailable"):
             reason = next(item.value.value for item in node.keywords if item.arg == "reason")
-            assert reason in NEW_EXCEPTIONS
+            assert reason in SOURCE["exceptions"]
+            for path in LOCALES:
+                catalog = json.loads(path.read_text())
+                assert fields(catalog["exceptions"][reason]["message"]) == fields(
+                    SOURCE["exceptions"][reason]["message"])
             found.add(reason)
     assert found == {"fire_drill_firmware_required", "broker_firmware_required",
-                     "cloud_command_local_only", "mute_co_state_unsafe"}
+                     "cloud_command_local_only", "mute_co_state_unsafe",
+                     "entity_unavailable", "unsupported_option"}

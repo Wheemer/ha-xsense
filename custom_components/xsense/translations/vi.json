@@ -998,7 +998,7 @@
       "message": "Đăng ký MQTT bị từ chối."
     },
     "fire_drill_firmware_required": {
-      "message": "Diễn tập báo cháy yêu cầu firmware SBS50 {version} trở lên."
+      "message": "Diễn tập báo cháy yêu cầu firmware {station} {version} trở lên."
     },
     "broker_firmware_required": {
       "message": "MQTT cục bộ yêu cầu firmware SBS50 {version} trở lên."
@@ -1040,22 +1040,38 @@
         "home": "Ở nhà",
         "away": "Vắng nhà"
       }
+    },
+    "drill_alarm_type": {
+      "options": {
+        "smoke": "Khói",
+        "co": "Diễn tập báo động carbon monoxide",
+        "gas": "Diễn tập báo động khí đốt"
+      }
     }
   },
   "services": {
     "start_fire_drill": {
       "name": "Bắt đầu diễn tập cháy",
-      "description": "Yêu cầu diễn tập khói SBS50 qua XS01-M. Cần đám mây và có thể làm các đầu báo liên kết khác phát còi.",
+      "description": "Bắt đầu diễn tập qua đầu báo tương thích. Các báo động liên kết có thể kêu; cần kết nối đám mây.",
       "fields": {
         "duration": {
           "name": "Thời lượng theo giây",
           "description": "Thời lượng theo giây: 30, 60, 90, 120, 180, 300."
+        },
+        "alarm_type": {
+          "name": "Loại báo động",
+          "description": "Khói / CO / Khí gas."
         }
       }
     },
     "stop_fire_drill": {
       "name": "Dừng diễn tập cháy",
-      "description": "Dừng diễn tập SBS50, không tắt báo động khói thực sự."
+      "description": "Dừng diễn tập SBS50/SBS0A/Wi-Fi, không tắt báo động khói thực sự.",
+      "fields": {
+        "alarm_type": {
+          "name": "Loại báo động"
+        }
+      }
     },
     "set_night_schedule": {
       "name": "Ch\u1ebf \u0111\u1ed9 ban \u0111\u00eam",

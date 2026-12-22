@@ -47,7 +47,7 @@ Dieses Repository enthält die Home Assistant-Integration für X-Sense-Geräte. 
 | [Recordings](readme/RECORDINGS.md) | Timeline, seeking, next-clip playback, and storage. |
 | [SBS50 intrusion events](readme/SBS50_INTRUSION_EVENTS.md) | Alarm panel behavior and intrusion automations. |
 | [Entity changes](ENTITY_CHANGES.md) | Entity changes that may affect dashboards or automations. |
-| [XS01-M fire drill](readme/FIRE_DRILL.md) | Supported drill durations and start/stop actions for SBS50-connected XS01-M detectors. |
+| [Alarm drills](readme/FIRE_DRILL.md) | Supported models, drill durations, alarm types, and start/stop actions. |
 | [Changelog](CHANGELOG.md) | Release notes for published versions. |
 
 ### Recent Improvements / Aktuelle Verbesserungen

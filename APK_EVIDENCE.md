@@ -289,6 +289,31 @@ being presented as official APK controls.
   a new station record/reload and keeps the existing entity key. Existing
   station shadow wildcard subscriptions already include this report topic.
 
-The added parameterized actions are scoped to SBS50-connected XS01-M devices.
-Other model actions and the existing 30-second button remain unchanged. This
-source trace does not constitute physical-device validation.
+### Shared Drill Controls (APK 7657)
+
+`j3.h.isAlarmDrillDeviceSmoke`, `isAlarmDrillDeviceCO`, and
+`isAlarmDrillDeviceCompound` classify the models documented in
+[Alarm Drills](readme/FIRE_DRILL.md). `S1.f.isDeviceXP0AMR` expands the XP0A-MR
+family to CB0T-3B and LP/R-SCA(VL)-0G. This is an explicit model list, not an
+inference from a product name or entity class.
+
+- XS0B-MR's `Sbs50Xs0bmrSettingActivity` calls `checkSupportDrillStation` and
+  opens `AlarmDrillActivity`, as do the XS01-M, XS0D-MR, SD11-MR, XS0AD-MN,
+  XP02S-MR, XS0F-PMA, XH02-M, XC01-M, and XP0A-MR settings routes. The shared
+  activity's device picker filters the station's devices using the same classifier.
+- `AlarmDrillActivity.w` and its smoke/CO selector use alarmType 1/2. Start and
+  standalone stop use drill 1/0, the same six durations, station serial in both
+  serial fields, volume 75, tone 1, and location fallback 17.
+- `j3.h.b` requires version 147 for SBS50 and 100 for SBS0A, with the same
+  fresh-info fallback. The device settings route does not require isFireDrill.
+- `WiFiAlarmDrillActivity.w` uses the same durations and smoke/CO modes but adds
+  deviceType. Its presenter calls `setDrillWiFi` with `deviceType-stationSN`,
+  rather than the station thing. It does not perform the SBS50 firmware gate.
+  XS0AE-iA reaches this activity through `S5.a`.
+- `Xcg0aiaAlarmDrillActivity.w` uses the same duration list, separate gas/CO
+  protocol types 3/2, deviceType, and the Wi-Fi presenter for start and stop.
+
+Parameterized actions now share these verified routes rather than checking only
+XS01-M. Existing button IDs and default 30-second actions are preserved. Requests
+do not synthesize sounding state or bypass Local MQTT only restrictions. These
+source traces and regression tests do not constitute physical-device validation.

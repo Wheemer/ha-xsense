@@ -998,7 +998,7 @@
       "message": "Odběr MQTT byl odmítnut."
     },
     "fire_drill_firmware_required": {
-      "message": "Požární cvičení vyžaduje firmware SBS50 verze {version} nebo novější."
+      "message": "Požární cvičení vyžaduje firmware {station} verze {version} nebo novější."
     },
     "broker_firmware_required": {
       "message": "Místní MQTT vyžaduje firmware SBS50 verze {version} nebo novější."
@@ -1040,22 +1040,38 @@
         "home": "Doma",
         "away": "Pryč"
       }
+    },
+    "drill_alarm_type": {
+      "options": {
+        "smoke": "Kouř",
+        "co": "Nácvik poplachu oxidu uhelnatého",
+        "gas": "Nácvik plynového poplachu"
+      }
     }
   },
   "services": {
     "start_fire_drill": {
       "name": "Spustit požární cvičení",
-      "description": "Vyžádat kouřové cvičení SBS50 přes XS01-M. Vyžaduje cloud a může spustit další připojené detektory.",
+      "description": "Spusťte cvičný poplach pomocí kompatibilního detektoru. Propojené alarmy mohou zaznít; je vyžadován přístup ke cloudu.",
       "fields": {
         "duration": {
           "name": "Doba v sekundách",
           "description": "Doba v sekundách: 30, 60, 90, 120, 180, 300."
+        },
+        "alarm_type": {
+          "name": "Typ poplachu",
+          "description": "Kouř / CO / Plyn."
         }
       }
     },
     "stop_fire_drill": {
       "name": "Zastavit požární cvičení",
-      "description": "Zastavit cvičení SBS50, nikoli ztišit skutečný kouřový alarm."
+      "description": "Zastavit cvičení SBS50/SBS0A/Wi-Fi, nikoli ztišit skutečný kouřový alarm.",
+      "fields": {
+        "alarm_type": {
+          "name": "Typ poplachu"
+        }
+      }
     },
     "set_night_schedule": {
       "name": "No\u010dn\u00ed re\u017eim",

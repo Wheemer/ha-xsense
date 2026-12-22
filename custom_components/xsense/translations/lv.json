@@ -998,7 +998,7 @@
       "message": "MQTT abonements noraidīts."
     },
     "fire_drill_firmware_required": {
-      "message": "Ugunsgrēka trauksmes mācībām nepieciešama SBS50 programmaparatūra {version} vai jaunāka."
+      "message": "Ugunsgrēka trauksmes mācībām nepieciešama {station} programmaparatūra {version} vai jaunāka."
     },
     "broker_firmware_required": {
       "message": "Lokālajam MQTT nepieciešama SBS50 programmaparatūra {version} vai jaunāka."
@@ -1040,22 +1040,38 @@
         "home": "Mājās",
         "away": "Prom"
       }
+    },
+    "drill_alarm_type": {
+      "options": {
+        "smoke": "Dūmi",
+        "co": "Oglekļa monoksīda trauksmes mācības",
+        "gas": "Gāzes trauksmes mācības"
+      }
     }
   },
   "services": {
     "start_fire_drill": {
       "name": "Sākt ugunsgrēka mācības",
-      "description": "Pieprasīt SBS50 dūmu mācības ar XS01-M. Nepieciešams mākonis; var ieslēgties citi savienotie detektori.",
+      "description": "Sāciet mācību trauksmi ar saderīgu detektoru. Saistītās trauksmes ierīces var skanēt; nepieciešama piekļuve mākonim.",
       "fields": {
         "duration": {
           "name": "Ilgums sekundēs",
           "description": "Ilgums sekundēs: 30, 60, 90, 120, 180, 300."
+        },
+        "alarm_type": {
+          "name": "Trauksmes veids",
+          "description": "Dūmi / CO / Gāze."
         }
       }
     },
     "stop_fire_drill": {
       "name": "Apturēt ugunsgrēka mācības",
-      "description": "Apturēt SBS50 mācības, nevis apklusināt īstu dūmu trauksmi."
+      "description": "Apturēt SBS50/SBS0A/Wi-Fi mācības, nevis apklusināt īstu dūmu trauksmi.",
+      "fields": {
+        "alarm_type": {
+          "name": "Trauksmes veids"
+        }
+      }
     },
     "set_night_schedule": {
       "name": "Nakts re\u017e\u012bms",

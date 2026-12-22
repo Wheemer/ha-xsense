@@ -150,6 +150,7 @@ def _wifi_thing_target(entity):
 
 
 _WIFI_FIRE_DRILL_TYPES = {
+    "XCG0A-iA",
     "SC07-iA",
     "XP0J-iA",
     "XP0S-iA",
@@ -158,6 +159,7 @@ _WIFI_FIRE_DRILL_TYPES = {
     "XP0W-iA",
     "XS0AA-iA",
     "XS0AB-iA",
+    "XS0AE-iA",
     "XS0R-iA",
 }
 
@@ -199,7 +201,8 @@ def FireDrillAction(*, action="firedrill", alarm_type=None, device_type=None):
             "drill": "1",
             "drillTime": "30",
             "location": "17",
-            **({"deviceType": device_type} if device_type else {}),
+            **({"deviceType": device_type or entity.type}
+               if device_type or entity.type in _WIFI_FIRE_DRILL_TYPES else {}),
         },
     }
 

@@ -998,7 +998,7 @@
       "message": "Naročnina MQTT je bila zavrnjena."
     },
     "fire_drill_firmware_required": {
-      "message": "Vaja požarnega alarma zahteva strojno programsko opremo SBS50 {version} ali novejšo."
+      "message": "Vaja požarnega alarma zahteva strojno programsko opremo {station} {version} ali novejšo."
     },
     "broker_firmware_required": {
       "message": "Lokalni MQTT zahteva strojno programsko opremo SBS50 {version} ali novejšo."
@@ -1040,22 +1040,38 @@
         "home": "Doma",
         "away": "Odsoten"
       }
+    },
+    "drill_alarm_type": {
+      "options": {
+        "smoke": "Dim",
+        "co": "Vaja ob alarmu za ogljikov monoksid",
+        "gas": "Vaja ob plinskem alarmu"
+      }
     }
   },
   "services": {
     "start_fire_drill": {
       "name": "Zaženi požarno vajo",
-      "description": "Zahtevaj dimno vajo SBS50 prek XS01-M. Zahteva oblak in lahko sproži druge povezane detektorje.",
+      "description": "Zažene vajo prek združljivega detektorja. Povezani alarmi se lahko oglasijo; potreben je dostop do oblaka.",
       "fields": {
         "duration": {
           "name": "Trajanje v sekundah",
           "description": "Trajanje v sekundah: 30, 60, 90, 120, 180, 300."
+        },
+        "alarm_type": {
+          "name": "Vrsta alarma",
+          "description": "Dim / CO / Plin."
         }
       }
     },
     "stop_fire_drill": {
       "name": "Ustavi požarno vajo",
-      "description": "Ustavi vajo SBS50, ne utišaj pravega dimnega alarma."
+      "description": "Ustavi vajo SBS50/SBS0A/Wi-Fi, ne utišaj pravega dimnega alarma.",
+      "fields": {
+        "alarm_type": {
+          "name": "Vrsta alarma"
+        }
+      }
     },
     "set_night_schedule": {
       "name": "No\u010dni na\u010din",

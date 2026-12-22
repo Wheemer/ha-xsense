@@ -998,7 +998,7 @@
       "message": "MQTT prenumerata atmesta."
     },
     "fire_drill_firmware_required": {
-      "message": "Gaisro pavojaus pratyboms reikalinga SBS50 programinė aparatinė įranga {version} arba naujesnė."
+      "message": "Gaisro pavojaus pratyboms reikalinga {station} programinė aparatinė įranga {version} arba naujesnė."
     },
     "broker_firmware_required": {
       "message": "Vietiniam MQTT reikalinga SBS50 programinė aparatinė įranga {version} arba naujesnė."
@@ -1040,22 +1040,38 @@
         "home": "Namuose",
         "away": "Išvykus"
       }
+    },
+    "drill_alarm_type": {
+      "options": {
+        "smoke": "Dūmai",
+        "co": "Anglies monoksido pavojaus pratybos",
+        "gas": "Dujų pavojaus pratybos"
+      }
     }
   },
   "services": {
     "start_fire_drill": {
       "name": "Pradėti gaisro pratybas",
-      "description": "Prašyti SBS50 dūmų pratybų per XS01-M. Reikia debesies; gali suveikti kiti prijungti detektoriai.",
+      "description": "Pradėkite pratybas naudodami suderinamą detektorių. Susieti signalizatoriai gali suskambėti; reikalinga prieiga prie debesijos.",
       "fields": {
         "duration": {
           "name": "Trukmė sekundėmis",
           "description": "Trukmė sekundėmis: 30, 60, 90, 120, 180, 300."
+        },
+        "alarm_type": {
+          "name": "Pavojaus signalo tipas",
+          "description": "Dūmai / CO / Dujos."
         }
       }
     },
     "stop_fire_drill": {
       "name": "Sustabdyti gaisro pratybas",
-      "description": "Sustabdyti SBS50 pratybas, o ne nutildyti tikrą dūmų aliarmą."
+      "description": "Sustabdyti SBS50/SBS0A/Wi-Fi pratybas, o ne nutildyti tikrą dūmų aliarmą.",
+      "fields": {
+        "alarm_type": {
+          "name": "Pavojaus signalo tipas"
+        }
+      }
     },
     "set_night_schedule": {
       "name": "Naktinis re\u017eimas",

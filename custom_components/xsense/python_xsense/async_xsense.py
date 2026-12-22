@@ -27,13 +27,27 @@ from .webrtc_trace import trace_host, trace_id
 
 LOGGER = logging.getLogger(__name__)
 FIRE_DRILL_DURATIONS = (30, 60, 90, 120, 180, 300)
+# APK 7657 j3.h classifies the devices using the shared station drill screen.
+STATION_SMOKE_DRILL_MODELS = frozenset({
+    "XS01-M", "XS0D-MR", "SD11-MR", "SD19-MN", "XS0AD-MN", "XS0X-MN",
+    "SK0Z-3S", "LP/N-SA-0B", "XS0B-MR", "XP02S-MR", "XS0F-PMA", "XH02-M",
+})
+STATION_CO_DRILL_MODELS = frozenset({"XC01-M", "XC0C-MR", "XC0M-MR"})
+STATION_COMBO_DRILL_MODELS = frozenset({
+    "XP0A-MR", "CB0T-3B", "LP/R-SCA(VL)-0G", "XP0H-MR", "SC01-MN",
+    "CB0Z-3S", "LP/N-SCA-0A", "SC01-MR", "XP0P-MR", "SC07-MR",
+})
+WIFI_SMOKE_DRILL_MODELS = frozenset({"XS0R-iA", "XS0AA-iA", "XS0AB-iA", "XS0AE-iA"})
+WIFI_COMBO_DRILL_MODELS = frozenset({"SC07-iA", "XP0J-iA", "XP0S-iA", "XP0T-iA", "XP0V-iA", "XP0W-iA"})
+WIFI_DRILL_MODELS = WIFI_SMOKE_DRILL_MODELS | WIFI_COMBO_DRILL_MODELS | {"XCG0A-iA"}
+STATION_DRILL_MODELS = STATION_SMOKE_DRILL_MODELS | STATION_CO_DRILL_MODELS | STATION_COMBO_DRILL_MODELS
 XC0M_HISTORY_REFRESH_TIMEOUT = 10
 
 
-def _sbs50_drill_firmware_supported(station: Station) -> bool:
+def _station_drill_firmware_supported(station: Station) -> bool:
     firmware = str(station.data.get("sw") or "")
     return bool(re.fullmatch(r"[vV]?\d+\.\d+\.\d+", firmware)) and (
-        int(firmware.lstrip("vV").replace(".", "")) >= 147
+        int(firmware.lstrip("vV").replace(".", "")) >= (100 if station.type == "SBS0A" else 147)
     )
 
 
@@ -3021,12 +3035,31 @@ class AsyncXSense(XSenseBase):
         )
         return await self.do_thing(station, "alarmcancel", data)
 
-    async def request_xs01m_drill(self, entity: Entity, *, duration: int = 30, active: bool = True):
-        """Request the APK's station-scoped smoke drill, without fabricating state."""
-        station = getattr(entity, "station", None)
-        definition = self.action_definition(entity, "firedrill")
-        if entity.type != "XS01-M" or station is None or station.type != "SBS50" or not definition:
-            raise XSenseError("This drill command requires an XS01-M connected to an SBS50")
+    async def request_fire_drill(
+        self, entity: Entity, *, duration: int = 30, active: bool = True,
+        alarm_type: str | None = None, action: str = "firedrill",
+    ):
+        """Request an APK-verified drill using its station or Wi-Fi route."""
+        station = getattr(entity, "station", entity)
+        wifi = entity.type in WIFI_DRILL_MODELS
+        definition = self.action_definition(entity, action)
+        valid_action = (action in {"gas_drill", "co_drill"} if entity.type == "XCG0A-iA"
+                        else action == "firedrill")
+        if (not valid_action or not definition or not getattr(station, "sn", None)
+                or (not wifi and (entity.type not in STATION_DRILL_MODELS
+                                  or station.type not in {"SBS50", "SBS0A"}))):
+            raise FeatureUnavailable(
+                "This drill command requires a compatible detector",
+                reason="entity_unavailable",
+            )
+        modes = ({"gas", "co"} if entity.type == "XCG0A-iA" else
+                 {"smoke", "co"} if entity.type in STATION_COMBO_DRILL_MODELS | WIFI_COMBO_DRILL_MODELS else
+                 {"co"} if entity.type in STATION_CO_DRILL_MODELS else {"smoke"})
+        if alarm_type is not None and (not isinstance(alarm_type, str) or alarm_type not in modes):
+            raise FeatureUnavailable(
+                "The selected alarm type is not supported by this detector",
+                reason="unsupported_option", option=f"alarm_type={alarm_type}",
+            )
         if getattr(entity, "local_mqtt_only", False):
             raise FeatureUnavailable(
                 "Fire drill is a cloud command, unavailable in Local MQTT only mode",
@@ -3036,10 +3069,10 @@ class AsyncXSense(XSenseBase):
             raise XSenseError("Drill duration must be 30, 60, 90, 120, 180 or 300 seconds")
         if type(active) is not bool:
             raise XSenseError("Drill active must be a boolean")
-        if active:
-            # XS01-M settings call checkSupportDrillStation directly, not the
+        if active and not wifi:
+            # Device settings call checkSupportDrillStation directly, not the
             # separate checkSupportDrill wrapper that requires isFireDrill.
-            if not _sbs50_drill_firmware_supported(station):
+            if not _station_drill_firmware_supported(station):
                 # APK C3669h checks fresh station info before rejecting cached
                 # firmware that is missing or older than the drill threshold.
                 await self.get_station_state(station)
@@ -3048,15 +3081,18 @@ class AsyncXSense(XSenseBase):
                     "Fire drill is unavailable in Local MQTT only mode",
                     reason="cloud_command_local_only",
                 )
-            if not _sbs50_drill_firmware_supported(station):
+            if not _station_drill_firmware_supported(station):
+                version = "1.0.0" if station.type == "SBS0A" else "1.4.7"
                 raise FeatureUnavailable(
-                    "Fire drill requires SBS50 firmware 1.4.7 or newer",
-                    reason="fire_drill_firmware_required", version="1.4.7",
+                    f"Fire drill requires {station.type} firmware {version} or newer",
+                    reason="fire_drill_firmware_required", version=version, station=station.type,
                 )
         # Both the start page and its standalone stop action construct this bean.
         # deviceSN is the station serial, not the selected detector serial.
         values = dict(definition["data"](entity))
         values.update(drillTime=str(duration), drill="1" if active else "0")
+        if alarm_type is not None:
+            values["alarmType"] = {"smoke": "1", "co": "2", "gas": "3"}[alarm_type]
         return await self.set_state(entity, "appFireDrill", "2nd_firedrill", {**definition, "data": values})
 
     async def set_fire_drill(

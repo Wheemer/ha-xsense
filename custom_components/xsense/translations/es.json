@@ -2,17 +2,26 @@
   "services": {
     "start_fire_drill": {
       "name": "Iniciar simulacro de incendio",
-      "description": "Solicitar un simulacro de humo SBS50 mediante XS01-M. Requiere la nube y puede activar otros detectores vinculados.",
+      "description": "Inicia un simulacro mediante un detector compatible. Pueden sonar las alarmas vinculadas; se requiere acceso a la nube.",
       "fields": {
         "duration": {
           "name": "Duración en segundos",
           "description": "Duración en segundos: 30, 60, 90, 120, 180, 300."
+        },
+        "alarm_type": {
+          "name": "Tipo de alarma",
+          "description": "Humo / CO / Gas."
         }
       }
     },
     "stop_fire_drill": {
       "name": "Detener simulacro de incendio",
-      "description": "Detener el simulacro SBS50, no silenciar una alarma de humo real."
+      "description": "Detener el simulacro SBS50/SBS0A/Wi-Fi, no silenciar una alarma de humo real.",
+      "fields": {
+        "alarm_type": {
+          "name": "Tipo de alarma"
+        }
+      }
     },
     "set_night_schedule": {
       "name": "Modo nocturno",
@@ -1332,7 +1341,7 @@
       "message": "Se rechazó la suscripción MQTT."
     },
     "fire_drill_firmware_required": {
-      "message": "El simulacro de incendio requiere firmware SBS50 {version} o posterior."
+      "message": "El simulacro de incendio requiere firmware {station} {version} o posterior."
     },
     "broker_firmware_required": {
       "message": "El MQTT local requiere firmware SBS50 {version} o posterior."
@@ -1373,6 +1382,13 @@
       "options": {
         "playback_only": "Solo reproducción",
         "retained": "Conservar grabaciones locales"
+      }
+    },
+    "drill_alarm_type": {
+      "options": {
+        "smoke": "Humo",
+        "co": "Simulacro de alarma de monóxido de carbono",
+        "gas": "Simulacro de alarma de gas"
       }
     }
   },

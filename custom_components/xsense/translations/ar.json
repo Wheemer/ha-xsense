@@ -998,7 +998,7 @@
       "message": "تم رفض اشتراك MQTT."
     },
     "fire_drill_firmware_required": {
-      "message": "يتطلب تدريب إنذار الحريق برنامج SBS50 الثابت بالإصدار {version} أو أحدث."
+      "message": "يتطلب تدريب إنذار الحريق برنامج {station} الثابت بالإصدار {version} أو أحدث."
     },
     "broker_firmware_required": {
       "message": "يتطلب MQTT المحلي برنامج SBS50 الثابت بالإصدار {version} أو أحدث."
@@ -1040,22 +1040,38 @@
         "home": "المنزل",
         "away": "الغياب"
       }
+    },
+    "drill_alarm_type": {
+      "options": {
+        "smoke": "دخان",
+        "co": "تمرين إنذار أول أكسيد الكربون",
+        "gas": "تمرين إنذار الغاز"
+      }
     }
   },
   "services": {
     "start_fire_drill": {
       "name": "بدء تدريب الحريق",
-      "description": "طلب تدريب دخان SBS50 عبر XS01-M. يتطلب السحابة وقد يُطلق كواشف أخرى متصلة.",
+      "description": "ابدأ تدريبًا باستخدام كاشف متوافق. قد تعمل أجهزة الإنذار المرتبطة؛ يلزم الاتصال بالخدمة السحابية.",
       "fields": {
         "duration": {
           "name": "المدة بالثواني",
           "description": "المدة بالثواني: 30, 60, 90, 120, 180, 300."
+        },
+        "alarm_type": {
+          "name": "نوع الإنذار",
+          "description": "دخان / CO / غاز."
         }
       }
     },
     "stop_fire_drill": {
       "name": "إيقاف تدريب الحريق",
-      "description": "إيقاف تدريب SBS50، وليس إسكات إنذار دخان حقيقي."
+      "description": "إيقاف تدريب SBS50/SBS0A/Wi-Fi، وليس إسكات إنذار دخان حقيقي.",
+      "fields": {
+        "alarm_type": {
+          "name": "نوع الإنذار"
+        }
+      }
     },
     "set_night_schedule": {
       "name": "\u0627\u0644\u0648\u0636\u0639 \u0627\u0644\u0644\u064a\u0644\u064a",

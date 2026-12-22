@@ -998,7 +998,7 @@
       "message": "Subskrypcja MQTT została odrzucona."
     },
     "fire_drill_firmware_required": {
-      "message": "Ćwiczenie alarmu pożarowego wymaga firmware SBS50 w wersji {version} lub nowszej."
+      "message": "Ćwiczenie alarmu pożarowego wymaga firmware {station} w wersji {version} lub nowszej."
     },
     "broker_firmware_required": {
       "message": "Lokalne MQTT wymaga firmware SBS50 w wersji {version} lub nowszej."
@@ -1040,22 +1040,38 @@
         "home": "W domu",
         "away": "Poza domem"
       }
+    },
+    "drill_alarm_type": {
+      "options": {
+        "smoke": "Dym",
+        "co": "Ćwiczenie alarmu tlenku węgla",
+        "gas": "Ćwiczenie alarmu gazowego"
+      }
     }
   },
   "services": {
     "start_fire_drill": {
       "name": "Uruchom próbny alarm pożarowy",
-      "description": "Zażądaj próbnego alarmu dymowego SBS50 przez XS01-M. Wymaga chmury i może uruchomić inne połączone czujniki.",
+      "description": "Uruchamia ćwiczenie przez zgodny czujnik. Połączone alarmy mogą się włączyć; wymagany jest dostęp do chmury.",
       "fields": {
         "duration": {
           "name": "Czas trwania w sekundach",
           "description": "Czas trwania w sekundach: 30, 60, 90, 120, 180, 300."
+        },
+        "alarm_type": {
+          "name": "Typ alarmu",
+          "description": "Dym / CO / Gaz."
         }
       }
     },
     "stop_fire_drill": {
       "name": "Zatrzymaj próbny alarm pożarowy",
-      "description": "Zatrzymaj ćwiczenie SBS50, nie wyciszaj prawdziwego alarmu dymowego."
+      "description": "Zatrzymaj ćwiczenie SBS50/SBS0A/Wi-Fi, nie wyciszaj prawdziwego alarmu dymowego.",
+      "fields": {
+        "alarm_type": {
+          "name": "Typ alarmu"
+        }
+      }
     },
     "set_night_schedule": {
       "name": "Tryb nocny",

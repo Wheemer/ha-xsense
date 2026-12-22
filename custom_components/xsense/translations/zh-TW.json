@@ -998,7 +998,7 @@
       "message": "MQTT 訂閱遭拒。"
     },
     "fire_drill_firmware_required": {
-      "message": "火災警報演練需要 SBS50 韌體 {version} 或更新版本。"
+      "message": "火災警報演練需要 {station} 韌體 {version} 或更新版本。"
     },
     "broker_firmware_required": {
       "message": "本機 MQTT 需要 SBS50 韌體 {version} 或更新版本。"
@@ -1040,22 +1040,38 @@
         "home": "居家",
         "away": "離家"
       }
+    },
+    "drill_alarm_type": {
+      "options": {
+        "smoke": "煙霧",
+        "co": "一氧化碳警報演練",
+        "gas": "瓦斯警報演練"
+      }
     }
   },
   "services": {
     "start_fire_drill": {
       "name": "開始火災演習",
-      "description": "透過 XS01-M 請求 SBS50 煙霧演習。需要雲端連線，也可能使其他關聯偵測器鳴響。",
+      "description": "透過相容的探測器啟動演習。連動警報器可能鳴響，需要連線至雲端服務。",
       "fields": {
         "duration": {
           "name": "持續時間（秒）",
           "description": "持續時間（秒）: 30, 60, 90, 120, 180, 300."
+        },
+        "alarm_type": {
+          "name": "警報類型",
+          "description": "煙霧 / CO / 燃氣."
         }
       }
     },
     "stop_fire_drill": {
       "name": "停止火災演習",
-      "description": "停止 SBS50 演習，而不是消除真實的煙霧警報。"
+      "description": "停止 SBS50/SBS0A/Wi-Fi 演習，而不是消除真實的煙霧警報。",
+      "fields": {
+        "alarm_type": {
+          "name": "警報類型"
+        }
+      }
     },
     "set_night_schedule": {
       "name": "\u591c\u9593\u6a21\u5f0f",

@@ -998,7 +998,7 @@
       "message": "MQTT aboneliği reddedildi."
     },
     "fire_drill_firmware_required": {
-      "message": "Yangın alarmı tatbikatı SBS50 {version} veya daha yeni ürün yazılımı gerektirir."
+      "message": "Yangın alarmı tatbikatı {station} {version} veya daha yeni ürün yazılımı gerektirir."
     },
     "broker_firmware_required": {
       "message": "Yerel MQTT, SBS50 {version} veya daha yeni ürün yazılımı gerektirir."
@@ -1040,22 +1040,38 @@
         "home": "Evde",
         "away": "Dışarıda"
       }
+    },
+    "drill_alarm_type": {
+      "options": {
+        "smoke": "Duman",
+        "co": "Karbonmonoksit alarmı tatbikatı",
+        "gas": "Gaz alarmı tatbikatı"
+      }
     }
   },
   "services": {
     "start_fire_drill": {
       "name": "Yangın tatbikatını başlat",
-      "description": "XS01-M üzerinden SBS50 duman tatbikatı isteyin. Bulut gerekir ve diğer bağlı dedektörler de çalabilir.",
+      "description": "Uyumlu bir dedektör üzerinden tatbikat başlatır. Bağlı alarmlar çalabilir; bulut erişimi gereklidir.",
       "fields": {
         "duration": {
           "name": "Saniye cinsinden süre",
           "description": "Saniye cinsinden süre: 30, 60, 90, 120, 180, 300."
+        },
+        "alarm_type": {
+          "name": "Alarm türü",
+          "description": "Duman / CO / Gaz."
         }
       }
     },
     "stop_fire_drill": {
       "name": "Yangın tatbikatını durdur",
-      "description": "SBS50 tatbikatını durdurur; gerçek duman alarmını susturmaz."
+      "description": "SBS50/SBS0A/Wi-Fi tatbikatını durdurur; gerçek duman alarmını susturmaz.",
+      "fields": {
+        "alarm_type": {
+          "name": "Alarm türü"
+        }
+      }
     },
     "set_night_schedule": {
       "name": "Gece modu",
