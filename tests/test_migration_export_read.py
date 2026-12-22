@@ -50,6 +50,48 @@ def test_saved_disabled_and_blueprint_automations_are_included_once():
     assert result["yaml_automations"] == []
 
 
+@pytest.mark.asyncio
+@pytest.mark.parametrize("action", ["preview", "restore_plan", "settings"])
+@pytest.mark.parametrize("account", [None, "different-fingerprint", "early"])
+async def test_import_actions_ignore_email_fingerprint_metadata(monkeypatch, action, account):
+    from hashlib import sha256
+
+    # Account serialization used by Jarnsen exporter commit 91ce3e4.
+    source = {"format": "xsense-migration", "version": 1, "instance": "original-ha",
+              "account": sha256(b"original-ha:person@example.com").hexdigest(),
+              "entities": [], "devices": [], "settings": {}}
+    current = {**source, "version": 2, "instance": "new-ha",
+               "account": sha256(b"person@example.com").hexdigest(),
+               "legacy_account": sha256(b"new-ha:person@example.com").hexdigest()}
+    if account is None:
+        source.pop("account")
+    elif account != "early":
+        source["account"] = account
+    entry = SimpleNamespace(entry_id="entry", title="Account", options={},
+                            data={"email": "  Person@Example.COM "})
+    async def execute(function, *args):
+        return function(*args)
+    hass = SimpleNamespace(data={}, config=SimpleNamespace(path=lambda name: name),
+                           async_add_executor_job=execute,
+                           config_entries=SimpleNamespace(async_update_entry=lambda *args, **kwargs: None))
+    monkeypatch.setattr(module, "snapshot", AsyncMock(return_value=current))
+    monkeypatch.setattr(module, "async_hass_config_yaml", AsyncMock(return_value={}))
+    monkeypatch.setattr(module, "_read_editable_automations", lambda path: [])
+    monkeypatch.setattr(module, "validate_settings", AsyncMock())
+    monkeypatch.setattr(module.er, "async_get", lambda hass: SimpleNamespace(entities={}))
+    from homeassistant.helpers import issue_registry as ir
+    monkeypatch.setattr(ir, "async_delete_issue", lambda *args: None)
+    view = module.MigrationView(hass)
+    monkeypatch.setattr(view, "_entry", lambda identifier: entry)
+    class Request(dict):
+        content_length = 100
+        async def json(self):
+            return {"action": action, "entry_id": "entry", "source": source}
+    response = await view.post(Request(hass_user=SimpleNamespace(is_admin=True)))
+    assert response.status == 200, response.text
+    assert current["legacy_account"] == sha256(b"new-ha:person@example.com").hexdigest()
+
+
 def test_unrelated_package_is_not_fatal_but_related_package_is_not_omitted():
     config = {"automation package": [{"id": "package", "actions": [{"entity_id": "light.kitchen"}]}]}
     assert module._automation_exports(config, [], ["sensor.smoke"]) == {"automations": [], "yaml_automations": []}

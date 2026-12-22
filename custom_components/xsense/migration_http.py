@@ -86,8 +86,8 @@ async def snapshot(hass, entry):
     return {
         "format": FORMAT, "version": VERSION, "instance": instance, "title": entry.title,
         "account": hashlib.sha256(email.encode()).hexdigest(),
-        # Validate exports made before the account fingerprint was decoupled
-        # from the HA instance. Importers use this only for legacy files.
+        # Retain account metadata for older importers. Restore targets are
+        # matched by device and entity registry identities, not login email.
         "legacy_account": hashlib.sha256(f"{instance}:{email}".encode()).hexdigest(),
         "settings": exported_options,
         "preferences": {"pref_disable_new_entities": entry.pref_disable_new_entities,

@@ -181,6 +181,21 @@ async def main():
             }
         else:
             raise AssertionError("The old importer failure was not reproduced")
+        if os.environ.get("XSENSE_TEST_LEGACY_ACCOUNT") == "1":
+            from hashlib import sha256
+            exported.update(version=1, instance="original-instance",
+                            account=sha256(b"original-instance:private@example.com").hexdigest())
+            exported.pop("legacy_account", None)
+        elif os.environ.get("XSENSE_TEST_LEGACY_ACCOUNT") == "2":
+            # Released Jarnsen v1.6.9/v1.6.10 use email-only IDs in format 1.
+            exported["version"] = 1
+            assert exported["instance"] == current["instance"]
+            assert exported["account"] == current["account"]
+        elif os.environ.get("XSENSE_TEST_LEGACY_ACCOUNT") == "3":
+            exported.update(account="old-export-identifier", legacy_account="old-legacy-identifier")
+        elif os.environ.get("XSENSE_TEST_LEGACY_ACCOUNT") == "4":
+            exported.pop("account", None)
+            exported.pop("legacy_account", None)
         station = SimpleNamespace(
             type="SBS50", sn="123", entity_id="SBS50:123", data={},
             devices={"combo": SimpleNamespace(type="XP0A-MR")},

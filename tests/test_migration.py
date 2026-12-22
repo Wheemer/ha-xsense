@@ -146,11 +146,39 @@ async def test_import_rechecks_automation_file_ownership_without_yaml_writes(mon
     assert source["automations"][0]["config"] == config
 
 
-@pytest.mark.parametrize("field", ["account", "version", "format"])
+@pytest.mark.parametrize("field", ["version", "format"])
 def test_wrong_source_rejected(field):
     source, current = pair()
     source[field] = "wrong"
     with pytest.raises(MigrationError):
+        build_plan(source, current, set())
+
+
+@pytest.mark.parametrize("version", [1, 2])
+@pytest.mark.parametrize("account", [None, "", "different-fingerprint"])
+def test_matching_devices_restore_without_email_fingerprint_gate(version, account):
+    source, current = pair()
+    source["version"] = version
+    if account is None:
+        source.pop("account")
+    else:
+        source["account"] = account
+    before_source, before_current = deepcopy(source), deepcopy(current)
+    plan = build_plan(source, current, set())
+    assert plan["replacements"]["old-device"] == "new-device"
+    entity_update = plan["operations"][1]["apply"]
+    assert entity_update["new_entity_id"] == "binary_sensor.hall_smoke"
+    assert entity_update["name"] == "My Smoke"
+    restored = remap_references({"device_id": "old-device", "entity_id": "old-registry"},
+                               plan["replacements"])
+    assert restored == {"device_id": "new-device", "entity_id": "new-registry"}
+    assert source == before_source and current == before_current
+
+
+def test_matching_email_does_not_allow_import_onto_different_devices():
+    source, current = pair()
+    current["devices"][0]["identifiers"] = [["xsense", "different-detector"]]
+    with pytest.raises(MigrationError, match="device is missing or has conflicting identities"):
         build_plan(source, current, set())
 
 
@@ -537,12 +565,15 @@ async def test_export_retries_when_settings_change_during_normalization(monkeypa
 
 @pytest.mark.parametrize("route_changed", [False, True])
 @pytest.mark.parametrize("obsolete_panel", [False, True])
-def test_real_core_export_remove_recreate_restore(route_changed, obsolete_panel):
+@pytest.mark.parametrize("legacy_account", [0, 1, 2, 3, 4],
+                         ids=["current", "early", "released-v1", "different-fingerprint", "no-fingerprint"])
+def test_real_core_export_remove_recreate_restore(route_changed, obsolete_panel, legacy_account):
     root = Path(__file__).resolve().parents[1]
     result = subprocess.run(
         [sys.executable, str(root / "tests/migration_real_registry_check.py")],
         cwd=root, env={**os.environ, "PYTHONPATH": str(root), "XSENSE_TEST_ROUTE_CHANGE": str(int(route_changed)),
-                       "XSENSE_TEST_OBSOLETE_PANEL": str(int(obsolete_panel))},
+                       "XSENSE_TEST_OBSOLETE_PANEL": str(int(obsolete_panel)),
+                       "XSENSE_TEST_LEGACY_ACCOUNT": str(int(legacy_account))},
         capture_output=True, text=True, timeout=90, check=False,
     )
     assert result.returncode == 0, result.stdout + result.stderr
