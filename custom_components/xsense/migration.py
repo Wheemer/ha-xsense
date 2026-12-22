@@ -147,10 +147,6 @@ def build_plan(source, current, occupied_entity_ids):
     """Match registry identities and create reversible supported API operations."""
     if source.get("format") != FORMAT or source.get("version") not in (1, VERSION):
         raise MigrationError("Unsupported migration file")
-    account_matches = source.get("account") == current.get("account")
-    legacy_matches = source.get("account") == current.get("legacy_account")
-    if not account_matches and not legacy_matches:
-        raise MigrationError("This backup belongs to a different X-Sense account")
     old_entities = _unique(source["entities"], _entity_key, "export entity identity")
     new_entities = _unique(current["entities"], _entity_key, "destination entity identity")
     old_devices = _unique(source["devices"], lambda item: item["id"], "export device ID")

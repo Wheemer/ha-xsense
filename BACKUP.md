@@ -74,7 +74,9 @@ Choose the exported file,
 select **Check import**, review the result, and choose **Restore backup**.
 Close other configuration editors while importing.
 
-The importer matches stable registry identities, restores entity IDs and settings,
+The importer matches devices and entities by their stable registry identities;
+login-email fingerprints do not block restoration onto matching devices.
+It restores entity IDs and settings,
 and rewrites exact internal device/entity registry references in saved automations.
 It does not blindly replace text inside templates. Ambiguous identities, occupied
 entity IDs, missing physical devices, changed automations, embedded IDs, or incompatible

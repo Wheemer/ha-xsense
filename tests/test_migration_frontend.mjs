@@ -260,6 +260,36 @@ test('unchanged IDs do not hide a deleted automation during import', async () =>
   await assert.rejects(applyPlan(f.hass,f.plan,async()=>{}),/not found/);
   assert.deepEqual(f.writes,[]);
 });
+
+test('export and preview preserve account metadata and the selected entry', async () => {
+  for (const version of [1, 2]) {
+    const backup = {format:'xsense-migration', version, instance:'unchanged-ha',
+      account:'saved-account-identifier', legacy_account:'saved-legacy-identifier',
+      devices:[], entities:[], automations:[]};
+    const requests = [];
+    const hass = {callApi:async (method, path, body) => {
+      requests.push({method, path, body});
+      return method === 'GET' ? structuredClone(backup) : {automations:[]};
+    }};
+    const selected = 'second account/id';
+    const saved = JSON.parse(JSON.stringify(await exportData(hass, selected)));
+    assert.equal(requests[0].path, `xsense/migration?entry_id=${encodeURIComponent(selected)}`);
+    for (const key of ['account','legacy_account','instance','version']) {
+      assert.deepEqual(saved[key], backup[key]);
+    }
+    const panel = new Panel();
+    panel._hass = hass;
+    panel.selectedEntry = selected;
+    panel.status = () => {};
+    panel.shadowRoot = {getElementById:id => {
+      assert.equal(id, 'file');
+      return {files:[{size:100, text:async () => JSON.stringify(saved)}]};
+    }};
+    await panel.preview();
+    assert.equal(requests[1].body.entry_id, selected);
+    assert.deepEqual(requests[1].body.source, saved);
+  }
+});
 test('Home Assistant plain-object errors retain their actual message', async () => {
   const failure={status_code:404,body:{message:'Resource not found'}};
   assert.equal(errorText(failure),'Resource not found');
