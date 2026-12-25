@@ -60,6 +60,8 @@ def manager(monkeypatch, model, fields):
         ("SDS0A", [("binary_sensor", "door", "Door")]),
         ("SMS0A", [("binary_sensor", "motion", "Motion")]),
         ("SMA51", [("binary_sensor", "opening", "Mailbox")]),
+        ("XS0F-PMA", [("binary_sensor", "smoke", "Smoke")]),
+        ("XC0C-MR", [("binary_sensor", "carbon_monoxide", "CO")]),
     ],
 )
 def test_only_discovered_family_with_connectivity_can_be_persisted(
@@ -111,6 +113,46 @@ def test_combo_alarm_channels_never_bypass_existing_replay_guards(monkeypatch):
     hass, _, _ = manager(monkeypatch, "SC07-MR", [("binary_sensor", "smoke", "Smoke")])
     for key in ("alarm_status", "smoke_alarm_status", "co_alarm_status"):
         assert native.binding(hass, device("SC07-MR"), "binary_sensor", key) is None
+
+
+@pytest.mark.parametrize("model,alarm_class", [("XS0F-PMA", "smoke"), ("XC0C-MR", "carbon_monoxide")])
+def test_additional_alarm_models_require_correct_unambiguous_alarm_class(monkeypatch, model, alarm_class):
+    wrong_class = "carbon_monoxide" if alarm_class == "smoke" else "smoke"
+    hass, index, entries = manager(monkeypatch, model, [
+        ("binary_sensor", wrong_class, "Alarm"),
+        ("binary_sensor", "connectivity", "Online"),
+    ])
+    child = device(model)
+    assert local_device_key(native.mark_device(hass, child)) is None
+    entries["binary_sensor.source_0"].original_device_class = alarm_class
+    entries["binary_sensor.duplicate"] = NS(**(
+        vars(entries["binary_sensor.source_0"]) | {"entity_id": "binary_sensor.duplicate"}))
+    index._index = None
+    assert local_device_key(native.mark_device(hass, child)) is None
+    del entries["binary_sensor.duplicate"]
+    entries["binary_sensor.source_0"].disabled_by = "user"
+    index._index = None
+    assert local_device_key(native.mark_device(hass, child)) is None
+    entries["binary_sensor.source_0"].disabled_by = None
+    index._index = None
+    assert local_device_key(native.mark_device(hass, child)) == "1234abcd:00000001"
+
+
+@pytest.mark.parametrize("model,alarm_class", [("XS0F-PMA", "smoke"), ("XC0C-MR", "carbon_monoxide")])
+def test_station_setup_includes_discovery_verified_models(monkeypatch, model, alarm_class):
+    from custom_components.xsense import config_flow
+
+    hass, _, _ = manager(monkeypatch, model, [
+        ("binary_sensor", alarm_class, "Alarm"),
+        ("binary_sensor", "connectivity", "Online"),
+    ])
+    child = device(model)
+    coordinator = NS(data={"devices": {"child": child}})
+    monkeypatch.setattr(config_flow, "get_entry_coordinator", lambda *_: coordinator)
+    flow = object.__new__(config_flow.XSenseOptionsFlow)
+    flow.hass = hass
+    flow._entry_id = "account"
+    assert flow._local_mqtt_devices() == {"1234abcd:00000001": child}
 
 
 @pytest.mark.parametrize("wrong_class", ["smoke", "motion", "carbon_monoxide"])

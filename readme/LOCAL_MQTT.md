@@ -89,6 +89,27 @@ primary reading or alarm and connectivity entity. This is capability-based, not
 a claim that every model or firmware publishes those entities. The exact SBS50
 serial, child serial and model must match the cloud device inventory.
 
+XS0F-PMA (smoke) and XC0C-MR (CO) use this discovery-backed path. They do not
+need a hard-coded alarm topic: Home Assistant interprets the station's advertised
+topic and payloads. Each requires a matching alarm binary sensor of the correct
+device class and a matching connectivity binary sensor. Their discovery bridge
+has been tested through Mosquitto with synthetic discovery and state messages;
+this is not confirmation that a particular station firmware publishes them.
+
+X-Sense explicitly lists [XC0C-MR as Home Assistant compatible](https://www.x-sense.com/products/xc0c-mr-interconnected-smart-carbon-monoxide-alarm).
+For XS0F-PMA, the [Benelux product page](https://xsensepro.nl/product/x-sense-xs0f-pma-rookmelder-230v/)
+confirms SBS50 connectivity with the optional RFM2300ZW-B module, but does not
+explicitly document Home Assistant compatibility. These manufacturer statements
+are separate from the synthetic discovery tests above.
+
+The APK enables the SBS50 Home Assistant setup at firmware 1.7.0 or newer.
+That is the setup gate, not a guarantee of publishing for every child model.
+Before the first switch, either model stays cloud-backed until its required
+discovery entities exist. Once switched, missing local sources make it
+unavailable; they do not enable a cloud fallback. Check the station setup,
+broker connection, discovery settings and firmware before attributing missing
+discovery to a model limitation.
+
 ### Discovery-backed Readings and Controls
 
 In local-only mode, existing X-Sense entities can mirror matching native MQTT
