@@ -675,6 +675,8 @@ def test_only_newer_explicit_cloud_clear_recovers_missed_local_clear(monkeypatch
         pytest.param("SC07-MR", False, True, id="sc07mr-discovery-local-only-cold-start"),
         pytest.param("SC07-MR", False, False, id="sc07mr-discovery-independent-clears"),
         pytest.param("native-parity", False, True, id="native-readings-and-controls"),
+        pytest.param("XS0F-PMA", False, True, id="xs0fpma-native-alarm"),
+        pytest.param("XC0C-MR", False, True, id="xc0cmr-native-alarm"),
     ],
 )
 async def test_captured_sbs50_topics_through_mosquitto(tmp_path, monkeypatch, model, late, local_only):
@@ -740,13 +742,16 @@ async def test_captured_sbs50_topics_through_mosquitto(tmp_path, monkeypatch, mo
             version=1, minor_version=1, options={},
             discovery_keys={}, subentries_data=(), unique_id=None,
             data={"broker": "127.0.0.1", "port": port, "protocol": "5",
-                  "discovery": model is None or model in {"SC07-MR", "native-parity"}},
+                  "discovery": model is None or model in {"SC07-MR", "native-parity", "XS0F-PMA", "XC0C-MR"}},
         )
         if not late:
             await hass.config_entries.async_add(entry)
             assert entry.state is config_entries.ConfigEntryState.LOADED
         await hass.async_start()
         monkeypatch.setattr(XSenseEntity, "async_added_to_hass", AsyncMock())
+        if model in {"XS0F-PMA", "XC0C-MR"}:
+            await _exercise_native_alarm_model(hass, entry, port, publisher, remove, model)
+            return
         if model == "native-parity":
             await _exercise_native_readings_and_controls(hass, entry, port, publisher, remove)
             return
@@ -872,6 +877,86 @@ async def test_captured_sbs50_topics_through_mosquitto(tmp_path, monkeypatch, mo
             if process.returncode is None:
                 process.terminate()
             await process.wait()
+
+
+async def _exercise_native_alarm_model(hass, entry, port, publisher, remove, model):
+    """Synthetic native discovery, not a captured firmware publishing claim."""
+    from custom_components.xsense.native_mqtt import NativeMQTTEntity, binding, index, mark_device
+
+    child = detector(model=model)
+    node = "SBS501234ABCD_00000001"
+    alarm_class = "smoke" if model == "XS0F-PMA" else "carbon_monoxide"
+
+    async def publish(topic, payload, retain=False):
+        proc = await asyncio.create_subprocess_exec(
+            publisher, "-h", "127.0.0.1", "-p", str(port), "-q", "1",
+            *(("-r",) if retain else ()), "-t", topic, "-m", payload,
+        )
+        assert await proc.wait() == 0
+
+    async def wait_for(predicate):
+        async with asyncio.timeout(10):
+            while not predicate():
+                await asyncio.sleep(0.02)
+
+    # No model-specific topic or command is inferred: HA interprets discovery.
+    assert local_device_key(mark_device(hass, child)) is None
+    for field, device_class in (("alarm_status", alarm_class), ("connected", "connectivity")):
+        config = {
+            "name": field, "unique_id": f"{node}_{field}",
+            "device_class": device_class, "state_topic": f"contract/{field}",
+            "availability_topic": "contract/availability",
+            "payload_on": "Raised", "payload_off": "Ended",
+            "device": {"identifiers": [node], "model": model},
+        }
+        await publish(f"homeassistant/binary_sensor/{node}/{field}/config", json.dumps(config), True)
+        await wait_for(lambda: index(hass).find(child, "binary_sensor", field) is not None)
+        if field == "alarm_status":
+            assert local_device_key(mark_device(hass, child)) is None
+
+    assert local_device_key(mark_device(hass, child)) == "1234abcd:00000001"
+    assert binding(hass, detector(model=model, child_sn="00000002"), "binary_sensor", "alarm_status") is None
+    other_model = "XC0C-MR" if model == "XS0F-PMA" else "XS0F-PMA"
+    assert binding(hass, detector(model=other_model), "binary_sensor", "alarm_status") is None
+    identity = _serial_identity(child)
+    saved = {CONF_LOCAL_MQTT_ONLY: {local_device_key(child): local_device_record(child)}}
+    child = next(iter(restore_local_devices(saved).values()))
+    assert _serial_identity(child) == identity
+    assert child.local_mqtt_only
+    assert child.data == {}  # A cold local-only start needs no cloud state.
+
+    mirrors = {}
+    for key in ("alarm_status", "connected"):
+        entity = object.__new__(XSenseBinarySensorEntity)
+        entity.hass = hass
+        entity.entity_description = SimpleNamespace(key=key)
+        entity._native_local_only = entity._local_only = True
+        entity._local_only_discovery = entity._local_topic = entity._local_state = None
+        entity._current_entity = lambda: child
+        entity.async_write_ha_state = Mock()
+        entity.async_on_remove = remove.append
+        await NativeMQTTEntity.async_added_to_hass(entity)
+        mirrors[key] = entity
+
+    alarm, connected = mirrors["alarm_status"], mirrors["connected"]
+    await publish("contract/alarm_status", "Raised", True)
+    await publish("contract/connected", "Raised", True)
+    assert not alarm.available
+    await publish("contract/availability", "online", True)
+    await wait_for(lambda: alarm.available and connected.available and alarm.is_on is True)
+    await publish("contract/alarm_status", "Ended")
+    await wait_for(lambda: alarm.is_on is False)
+    await publish("contract/availability", "offline")
+    await wait_for(lambda: not alarm.available and not connected.available)
+    await publish("contract/availability", "online", True)
+    await publish("contract/alarm_status", "Raised", True)
+    await wait_for(lambda: alarm.available and alarm.is_on is True)
+    assert await hass.config_entries.async_reload(entry.entry_id)
+    await wait_for(lambda: alarm.available and alarm.is_on is True)
+    await publish("contract/alarm_status", "Ended")
+    await wait_for(lambda: alarm.is_on is False)
+    assert binding(hass, child, "button", "test") is None
+    assert binding(hass, child, "button", "mute") is None
 
 
 async def _exercise_native_readings_and_controls(hass, entry, port, publisher, remove):

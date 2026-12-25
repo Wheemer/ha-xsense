@@ -289,6 +289,21 @@ being presented as official APK controls.
   a new station record/reload and keeps the existing entity key. Existing
   station shadow wildcard subscriptions already include this report topic.
 
+### Additional SBS50 MQTT Models (APK 7657)
+
+`S1.f.isRfSmoke` includes XS0F-PMA; `isRfCoDevice` includes XC0C-MR.
+The Home Assistant setup is station-scoped: `S2.e` writes `2nd_haparam`,
+`S2.c` reads `2nd_haparamup`, and `S2.f.isSupportSbs50Sw` gates SBS50
+setup at version 170. These paths do not define per-child MQTT alarm topics
+or prove that a particular firmware publishes a child's discovery.
+
+Both models already qualify for the integration's capability-based bridge
+when native MQTT discovery supplies the exact station/child/model identity,
+the appropriate alarm class (smoke or carbon_monoxide), and connectivity.
+Synthetic discovery and state tests through Mosquitto exercise this existing
+path, including persistence and broker reload; no model-specific payload or
+unadvertised control is inferred from the APK's cloud command support.
+
 ### XR0A-iR Environmental History (APK 7657)
 
 `Q5.C1191v.invokeSuspend` requests operation `104026` with `houseId`,
