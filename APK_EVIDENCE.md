@@ -289,6 +289,16 @@ being presented as official APK controls.
   a new station record/reload and keeps the existing entity key. Existing
   station shadow wildcard subscriptions already include this report topic.
 
+### XR0A-iR Environmental History (APK 7657)
+
+`Q5.C1191v.invokeSuspend` requests operation `104026` with `houseId`,
+`stationId`, `lastTime`, and optional `nextToken`. `Q5.y` follows the returned
+cursor pair. `P5.b.handleSource` parses UTC date-key/time rows with temperature
+at column 1, humidity at column 2, and radon at column 3. Temperature/humidity
+can therefore use the existing independently timestamped environmental merge;
+the radon history column must not overwrite the live radon summary or alarm.
+This differs from XC0M-iR's operation `104020` despite the shared CSV layout.
+
 ### Shared Drill Controls (APK 7657)
 
 `j3.h.isAlarmDrillDeviceSmoke`, `isAlarmDrillDeviceCO`, and

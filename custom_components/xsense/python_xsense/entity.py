@@ -66,7 +66,7 @@ class Entity:
         self.room_id = kwargs.get("roomId")
         self._data = {}
         self._online_from_explicit_flag = False
-        if self.type == "XC0M-iR":
+        if self.type in {"XC0M-iR", "XR0A-iR"}:
             self._environment_samples = {}
 
         entity = entities.get(self.type, {})
@@ -133,7 +133,7 @@ class Entity:
             reported = sample_time(mapped.get("onlineTime"))
             if reported is not None:
                 mapped["time"] = reported.strftime("%Y%m%d%H%M%S")
-        if self.type == "XC0M-iR":
+        if self.type in {"XC0M-iR", "XR0A-iR"}:
             timestamp = sample_time(mapped.get("time")) or datetime.now(UTC)
             self._merge_environment_samples(mapped, timestamp, "shadow")
         if self.type in {"XS0E-iR", "XC0M-iR"} and "time" in mapped:
@@ -163,7 +163,7 @@ class Entity:
 
     def set_environment_history(self, samples: dict[str, tuple[datetime, float]]) -> None:
         """Merge historical measurements without changing connection/alarm state."""
-        if self.type != "XC0M-iR":
+        if self.type not in {"XC0M-iR", "XR0A-iR"}:
             return
         for key, (timestamp, value) in samples.items():
             if key not in {"temperature", "humidity"}:

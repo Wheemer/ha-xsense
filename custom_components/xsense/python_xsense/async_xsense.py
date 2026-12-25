@@ -1360,7 +1360,8 @@ class AsyncXSense(XSenseBase):
         }
         if next_token:
             payload["nextToken"] = next_token
-        data = await self.api_call("104020", **payload)
+        operation = "104026" if station.type == "XR0A-iR" else "104020"
+        data = await self.api_call(operation, **payload)
         return data if isinstance(data, dict) else {}
 
     async def get_dispatch_history(
@@ -2631,7 +2632,7 @@ class AsyncXSense(XSenseBase):
         await self.refresh_xcg_night_mode(station)
 
     async def get_state(self, station: Station):
-        if station.type == "XC0M-iR":
+        if station.type in {"XC0M-iR", "XR0A-iR"}:
             await self.refresh_xc0mir_environment(station)
         for page in _station_state_shadow_names(station):
             res = await self.get_thing(station, page)
@@ -2660,7 +2661,7 @@ class AsyncXSense(XSenseBase):
 
     async def refresh_xc0mir_environment(self, station: Station) -> None:
         """Poll the APK chart source separately from the Wi-Fi alarm shadow."""
-        if station.type != "XC0M-iR" or not station.entity_id or not station.house.house_id:
+        if station.type not in {"XC0M-iR", "XR0A-iR"} or not station.entity_id or not station.house.house_id:
             return
         async with station.__dict__.setdefault("_environment_history_lock", asyncio.Lock()):
             cursor = station.__dict__.setdefault("_environment_history_cursor", ("0", None))
@@ -2693,7 +2694,7 @@ class AsyncXSense(XSenseBase):
                         if not cursor[1]:
                             break
             except (APIFailure, aiohttp.ClientError, TimeoutError):
-                LOGGER.debug("XC0M-iR temperature/humidity history unavailable", exc_info=True)
+                LOGGER.debug("%s temperature/humidity history unavailable", station.type, exc_info=True)
 
     async def refresh_paired_night_schedules(self, station: Station) -> None:
         """Read the SBS50 night schedule table for supported children only."""

@@ -2476,6 +2476,7 @@ async def test_get_station_state_does_not_guess_second_info_for_unknown_types():
 @pytest.mark.parametrize("station_type", ["STH0C", "XR0A-iR"])
 async def test_get_state_skips_house_level_standalone_device_shadows(station_type):
     client = async_xsense.AsyncXSense()
+    client.refresh_xc0mir_environment = AsyncMock()
     station = FakeStation(station_type)
     calls = []
 
@@ -2489,6 +2490,10 @@ async def test_get_state_skips_house_level_standalone_device_shadows(station_typ
 
     assert calls == []
     assert station.parsed == []
+    if station_type == "XR0A-iR":
+        client.refresh_xc0mir_environment.assert_awaited_once_with(station)
+    else:
+        client.refresh_xc0mir_environment.assert_not_awaited()
 
 
 @pytest.mark.asyncio
