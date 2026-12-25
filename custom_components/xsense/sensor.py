@@ -953,7 +953,7 @@ class XSenseSensorEntity(NativeMQTTEntity, XSenseEntity, SensorEntity):
         if key not in {"temperature", "humidity"}:
             return None
         device = self._current_entity()
-        if device is not None and device.type == "XC0M-iR":
+        if device is not None and device.type in {"XC0M-iR", "XR0A-iR"}:
             if sample := getattr(device, "_environment_samples", {}).get(key):
                 return {"sample_time": sample[0].isoformat(), "source": sample[1]}
         return None
