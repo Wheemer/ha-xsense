@@ -1,7 +1,7 @@
 {
   "domain": "xsense",
   "name": "X-Sense Home Security",
-  "after_dependencies": ["mqtt"],
+  "after_dependencies": ["mqtt", "recorder"],
   "codeowners": [
     "@Wheemer",
     "@Jarnsen",

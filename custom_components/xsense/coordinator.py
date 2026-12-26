@@ -1634,6 +1634,13 @@ class XSenseDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
 
     async def _async_refresh_station_state(self, station) -> None:
         """Reconcile active alarms against the fresh SBS50 main-page shadow."""
+        hass = getattr(self, "hass", None)
+        if station.type == "XR0A-iR" and "recorder" in getattr(getattr(hass, "config", None), "components", ()):
+            from .history_statistics import XSenseHistoryStatistics
+
+            if not hasattr(self, "_history_statistics"):
+                self._history_statistics = XSenseHistoryStatistics(hass)
+            self.xsense.environment_history_callback = self._history_statistics.async_import_page
         active = self.active_intrusion_sensors
         snapshot = active.get(station.sn) if station.type == "SBS50" else None
         reported = await self.xsense.get_state(station)

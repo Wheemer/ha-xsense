@@ -2688,6 +2688,9 @@ class AsyncXSense(XSenseBase):
                         if rows is None and not last_time:
                             raise APIFailure("Temperature/humidity history omitted data and cursor")
                         station.set_environment_history(latest_environment_samples(rows))
+                        if station.type == "XR0A-iR" and (import_history := getattr(self, "environment_history_callback", None)):
+                            if await import_history(station, rows) is False:
+                                return  # Retry this page without losing a failed import.
                         # APK saves lastTime/nextToken together during backfill.
                         cursor = (last_time or cursor[0], token or None)
                         station._environment_history_cursor = cursor
