@@ -1,6 +1,7 @@
 # Changelog
 
 Release notes for each published X-Sense Home Security version.
+- [1.7.16](.github/release-notes/1.7.16.md)
 - [1.7.15](.github/release-notes/1.7.15.md)
 - [1.7.14](.github/release-notes/1.7.14.md)
 - [1.7.13](.github/release-notes/1.7.13.md)
