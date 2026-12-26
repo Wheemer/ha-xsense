@@ -48,6 +48,7 @@ Dieses Repository enthält die Home Assistant-Integration für X-Sense-Geräte. 
 | [SBS50 intrusion events](readme/SBS50_INTRUSION_EVENTS.md) | Alarm panel behavior and intrusion automations. |
 | [Entity changes](ENTITY_CHANGES.md) | Entity changes that may affect dashboards or automations. |
 | [Alarm drills](readme/FIRE_DRILL.md) | Supported models, drill durations, alarm types, and start/stop actions. |
+| [XR0A-iR history / Verlauf](readme/HISTORY.md) | Historical temperature, humidity, and radon statistics, separate from live readings. |
 | [Changelog](CHANGELOG.md) | Release notes for published versions. |
 
 ### Recent Improvements / Aktuelle Verbesserungen

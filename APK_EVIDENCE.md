@@ -314,6 +314,13 @@ can therefore use the existing independently timestamped environmental merge;
 the radon history column must not overwrite the live radon summary or alarm.
 This differs from XC0M-iR's operation `104020` despite the shared CSV layout.
 
+For historical statistics, `P5.c.bqmToPciDouble` divides the chart's raw radon
+value by 37 only when rendering pCi/L. The chart also converts raw temperature
+from Celsius for Fahrenheit display. Imported history therefore uses Celsius,
+percent humidity, and Bq/m³ independent of the device's selected display units.
+Recorder imports use separate external `xsense:` statistics with hourly
+arithmetic mean/min/max; historical rows never enter the live state pipeline.
+
 ### Shared Drill Controls (APK 7657)
 
 `j3.h.isAlarmDrillDeviceSmoke`, `isAlarmDrillDeviceCO`, and
