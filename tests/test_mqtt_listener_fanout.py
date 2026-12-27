@@ -483,12 +483,14 @@ def test_sbs50_availability_report_updates_controls_without_rewriting_sibling_te
     for index, item in enumerate(controls):
         item.entity_id = f"button.fixture_{index}"
     published = {}
-    for item in controls:
+    for index, item in enumerate(alarms):
+        item.entity_id = f"binary_sensor.fixture_{index}"
+    for item in [*controls, *alarms]:
         item.hass = SimpleNamespace(states=SimpleNamespace(get=published.get))
 
     def write(item):
         writes.append(item)
-        if item in controls:
+        if item in controls or item in alarms:
             published[item.entity_id] = SimpleNamespace(
                 state="unknown" if item.available else "unavailable"
             )
@@ -514,7 +516,7 @@ def test_sbs50_availability_report_updates_controls_without_rewriting_sibling_te
     updated = [connected, batteries[0], alarms[0]]
     if child_offline:
         deliver(True)
-        assert writes == updated + controls
+        assert writes == updated + alarms[1:] + controls
         published[controls[0].entity_id] = SimpleNamespace(state="unknown")
         deliver(False)
         assert writes == updated + controls[:1]
@@ -523,14 +525,14 @@ def test_sbs50_availability_report_updates_controls_without_rewriting_sibling_te
         assert writes == updated
         sibling._set_online(True)
         deliver(True)
-        assert writes == updated + controls
+        assert writes == updated + alarms[1:] + controls
         return
 
     deliver(False)
-    assert writes == updated + controls
+    assert writes == updated + alarms[1:] + controls
     published[controls[0].entity_id] = SimpleNamespace(state="unknown")
     deliver(True)
-    assert writes == updated + controls
+    assert writes == updated + alarms[1:] + controls
     deliver(True)
     assert writes == updated
     published[controls[0].entity_id] = SimpleNamespace(state="unavailable")
@@ -543,7 +545,7 @@ def test_sbs50_availability_report_updates_controls_without_rewriting_sibling_te
 
     station._online_from_explicit_flag = False
     deliver(True)
-    assert writes == updated + controls
+    assert writes == updated + alarms[1:] + controls
 
     replacement = station_with_children().devices["1"]
     replacement.station = station
@@ -552,7 +554,7 @@ def test_sbs50_availability_report_updates_controls_without_rewriting_sibling_te
     })
     coordinator.data["devices"][sibling.entity_id] = replacement
     deliver(True)
-    assert writes == updated + controls
+    assert writes == updated + alarms[1:] + controls
 
 
 @pytest.mark.parametrize("children", [None, {}, [], {"missing": {}}, {"0": 1}, {"0": {}, "missing": {}}])
@@ -669,7 +671,7 @@ async def test_availability_shadow_preserves_alarm_and_status_changes(monkeypatc
 
     def write(entity):
         writes.add(entity.entity_id.split(".", 1)[1])
-        hass.states.async_set(entity.entity_id, entity.state)
+        hass.states.async_set(entity.entity_id, entity.state if entity.available else "unavailable")
 
     monkeypatch.setattr(CoordinatorEntity, "_handle_coordinator_update", write)
     coordinator.async_update_listeners = lambda: [entity._handle_coordinator_update() for entity in targets.values()]
@@ -689,10 +691,11 @@ async def test_availability_shadow_preserves_alarm_and_status_changes(monkeypatc
 
     assert state("time") == "2026-11-22T11:00:00+00:00"
     deliver("0", {"alarmStatus": False, "batInfo": 3})
-    assert writes == {"child_alarm", "mute", "device_status"}
+    assert writes == {"station_alarm", "child_alarm", "mute", "life_end", "device_status"}
+    assert all(state(name) == "unavailable" for name in writes)
 
     # A fresh packet with identical data still reports these observations to HA.
-    reported_ids = {targets[name].entity_id for name in writes}
+    reported_ids = {targets[name].entity_id for name in ("child_alarm", "mute", "device_status")}
     all_ids = {entity.entity_id for entity in targets.values()}
     previous = {
         entity_id: (hass.states.get(entity_id).last_changed, hass.states.get(entity_id).last_reported)
@@ -721,14 +724,17 @@ async def test_availability_shadow_preserves_alarm_and_status_changes(monkeypatc
             assert current.last_reported == last_reported
 
     deliver("1", {"alarmStatus": True, "batInfo": 1})
-    assert writes == {"child_alarm", "mute", "device_status"}
+    assert writes == {"station_alarm", "child_alarm", "mute", "life_end", "device_status"}
     assert (state("child_alarm"), state("mute"), state("device_status")) == ("on", "on", "low_battery")
 
     hass.states.async_set(targets["station_alarm"].entity_id, "unavailable")
     hass.states.async_remove(targets["life_end"].entity_id)
     hass.states.async_set(targets["last_self_test_time"].entity_id, "unknown")
     deliver("0", {"alarmStatus": True, "batInfo": 1})
-    assert writes == {"station_alarm", "child_alarm", "mute", "life_end", "device_status", "last_self_test_time"}
+    # The station alarm was already published unavailable; only missing or
+    # changed states need writes on this disconnect.
+    assert writes == {"child_alarm", "mute", "life_end", "device_status", "last_self_test_time"}
+    assert state("station_alarm") == "unavailable"
 
     deliver("1", {
         "status": {"isLifeEnd": True}, "alarmStatus": False, "time": "20261122113000",

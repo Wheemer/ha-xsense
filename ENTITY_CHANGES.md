@@ -10,6 +10,19 @@ This file tracks user-visible entity changes that may affect dashboards, automat
 
 ## Recent Changes
 
+### Unreleased
+
+Thanks to [@GilbyDettori](https://github.com/GilbyDettori) for the original
+offline-sensor availability fix in
+[Jarnsen/ha-xsense-component_test#511](https://github.com/Jarnsen/ha-xsense-component_test/pull/511).
+
+- Cloud alarm, security and device-health states become unavailable after an
+  authoritative detector or parent-station disconnect, and recover on reconnect.
+  Existing alarm values are retained rather than changed to a false clear state.
+- Local MQTT only entities continue to use their broker/discovery availability.
+  Cached diagnostic measurements such as battery, Wi-Fi and report time remain
+  readable while an individual detector is offline.
+
 ### 1.7.17
 
 - STH0A/STH0B/STH0C gain dew point and vapor pressure deficit when reported by

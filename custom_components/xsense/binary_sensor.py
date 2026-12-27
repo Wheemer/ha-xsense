@@ -14,7 +14,13 @@ from homeassistant.components.binary_sensor import (
     BinarySensorEntity,
     BinarySensorEntityDescription,
 )
-from homeassistant.const import STATE_OFF, STATE_ON, STATE_UNKNOWN, EntityCategory
+from homeassistant.const import (
+    STATE_OFF,
+    STATE_ON,
+    STATE_UNAVAILABLE,
+    STATE_UNKNOWN,
+    EntityCategory,
+)
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
@@ -480,6 +486,16 @@ def _xcg_low_co_warning(entity: Entity) -> bool | None:
 
 _CO_WARNING_MODELS = frozenset({"XC0C-MR", "XC0M-MR", "XC0M-iR"})
 
+# Current alarm, security and device-health states require a live cloud device.
+# Local-only entities keep their broker/discovery availability instead.
+_ONLINE_STATE_KEYS = frozenset({
+    "alarm_status", "smoke_alarm_status", "co_alarm_status", "gas_alarm_status",
+    "water_alarm_status", "temperature_alarm_status", "low_co_warning",
+    "initiative_alarm", "fire_drill_active", "alarm_active", "activate",
+    "door", "moved", "armed", "mute_status", "water_mute_status", "temperature_mute_status",
+    "fault_status", "ac_break", "base_removed", "is_life_end", "battery_end_of_use", "battery_low",
+})
+
 
 def low_co_warning(entity: Entity) -> bool | None:
     """Mirror the per-model APK indicator without changing the main alarm."""
@@ -867,6 +883,7 @@ class XSenseBinarySensorEntity(NativeMQTTEntity, XSenseEntity, BinarySensorEntit
         self.entity_description = entity_description
         self._attr_available = False  # This overrides the default
         self._local_only = getattr(entity, "local_mqtt_only", False)
+        self._mqtt_parent_availability_independent = self._local_only or entity_description.key not in _ONLINE_STATE_KEYS
         self._local_state: bool | None = None
         self._local_alarm_at: datetime | None = None
         self._local_topic: str | None = None
@@ -882,6 +899,8 @@ class XSenseBinarySensorEntity(NativeMQTTEntity, XSenseEntity, BinarySensorEntit
             return False
         if self._local_state is not None:
             return False
+        if not self.available:
+            return self._mqtt_observation_state_is_published(STATE_UNAVAILABLE)
         value = self.entity_description.value_fn(current)
         expected = STATE_UNKNOWN if value is None else STATE_ON if value else STATE_OFF
         return self._mqtt_observation_state_is_published(expected)
@@ -1166,6 +1185,8 @@ class XSenseBinarySensorEntity(NativeMQTTEntity, XSenseEntity, BinarySensorEntit
                 )
                 and (self._local_availability_topic is None or self._local_online is True)
             )
+        if self.entity_description.key in _ONLINE_STATE_KEYS and not self._current_entity_is_online():
+            return False
         if self.entity_description.key in ("smoke_alarm_status", "co_alarm_status"):
             device = self._current_entity()
             if supports_local_alarm_discovery(device, self.entity_description.key):

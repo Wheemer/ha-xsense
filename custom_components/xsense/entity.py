@@ -449,7 +449,7 @@ class XSenseEntity(CoordinatorEntity):
                             current, available=dedup[1],
                         ):
                             return
-                    if scope is not None and self._mqtt_parent_availability_independent:
+                    if scope is not None:
                         observations = getattr(self.coordinator, "_mqtt_availability_observations", None)
                         if (
                             observations is not None and observations[0] is scope
@@ -493,10 +493,13 @@ class XSenseEntity(CoordinatorEntity):
         return False
 
     def _mqtt_observation_state_is_published(self, expected: str) -> bool:
-        if expected == STATE_UNAVAILABLE or self.hass is None or self.entity_id is None:
+        if self.hass is None or self.entity_id is None:
             return False
         published = self.hass.states.get(self.entity_id)
-        return published is not None and published.state == expected and self.available
+        return (
+            published is not None and published.state == expected
+            and self.available is (expected != STATE_UNAVAILABLE)
+        )
 
     def _current_entity_is_online(self) -> bool:
         """Return if the current X-Sense entity and parent station are online."""
