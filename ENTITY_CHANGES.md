@@ -10,7 +10,7 @@ This file tracks user-visible entity changes that may affect dashboards, automat
 
 ## Recent Changes
 
-### Unreleased
+### 1.7.17
 
 - STH0A/STH0B/STH0C gain dew point and vapor pressure deficit when reported by
   the app's chart endpoint. STH0C also retrieves chart temperature/humidity.
