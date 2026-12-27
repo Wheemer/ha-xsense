@@ -10,7 +10,7 @@ This file tracks user-visible entity changes that may affect dashboards, automat
 
 ## Recent Changes
 
-### Unreleased
+### 1.7.18-1
 
 Thanks to [@GilbyDettori](https://github.com/GilbyDettori) for the original
 offline-sensor availability fix in
