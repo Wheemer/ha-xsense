@@ -138,13 +138,15 @@ def test_sc07mr_requires_matching_discovery_and_independent_live_clears(first_cl
 @pytest.mark.parametrize(("code", "expected"), [("0", False), ("1", True), ("2", True), ("3", True)])
 def test_sc07mr_cloud_combined_alarm_is_unchanged_without_local_only(monkeypatch, code, expected):
     device = detector(model="SC07-MR")
+    device.station.entity_id = "station"
+    device.station._set_online(True)
+    device._set_online(True)
     device.set_data({"alarmStatus": code})
-    sensor = object.__new__(XSenseBinarySensorEntity)
-    sensor.entity_description = next(desc for desc in SENSORS if desc.key == "alarm_status")
-    sensor._current_entity = Mock(return_value=device)
-    sensor._local_state = sensor._local_topic = sensor._local_discovery = None
-    sensor._local_only = False
-    monkeypatch.setattr(XSenseEntity, "available", property(lambda _: True))
+    coordinator = SimpleNamespace(last_update_success=True, data={
+        "stations": {device.station.entity_id: device.station}, "devices": {device.entity_id: device},
+    })
+    sensor = XSenseBinarySensorEntity(coordinator, device,
+        next(desc for desc in SENSORS if desc.key == "alarm_status"), device.station.entity_id)
     assert sensor.is_on is expected
     assert sensor.available
     # APK-coded cloud channels work without local discovery.
@@ -257,7 +259,6 @@ async def _exercise_discovered_alarms(hass, entry, port, publisher, remove, monk
     sensors = {}
     config_topics = {}
     state_topics = {}
-    monkeypatch.setattr(XSenseEntity, "available", property(lambda _: True))
 
     async def publish(topic, payload, *, retain=False):
         process = await asyncio.create_subprocess_exec(
@@ -290,13 +291,17 @@ async def _exercise_discovered_alarms(hass, entry, port, publisher, remove, monk
         ("co", combo_model, "00000022", "co_alarm_status", "carbon_monoxide", "CO high", "Cleared"),
     ):
         device = detector(child_sn=child, model=model)
+        device.station.entity_id = "station"
+        device.station._set_online(True)
+        device._set_online(True)
         device.set_data({"alarmStatus": False})
-        sensor = object.__new__(XSenseBinarySensorEntity)
+        coordinator = SimpleNamespace(last_update_success=True, data={
+            "stations": {device.station.entity_id: device.station}, "devices": {device.entity_id: device},
+        })
+        description = next(desc for desc in SENSORS if desc.key == key)
+        assert description.exists_fn(device)
+        sensor = XSenseBinarySensorEntity(coordinator, device, description, device.station.entity_id)
         sensor.hass = hass
-        sensor.entity_description = next(desc for desc in SENSORS if desc.key == key)
-        assert sensor.entity_description.exists_fn(device)
-        sensor._current_entity = Mock(return_value=device)
-        sensor._local_state = sensor._local_topic = None
         sensor.async_on_remove = remove.append
         sensor.async_write_ha_state = (
             lambda name=label, entity=sensor: updates.put_nowait((name, entity.is_on))

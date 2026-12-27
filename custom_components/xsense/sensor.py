@@ -891,7 +891,11 @@ class XSenseSensorEntity(NativeMQTTEntity, XSenseEntity, SensorEntity):
 
     @property
     def available(self):
-        return self._native_available() if getattr(self, "_native_local_only", False) else super().available
+        if getattr(self, "_native_local_only", False):
+            return self._native_available()
+        if self.entity_description.key == "device_status":
+            return self._current_entity_is_online()
+        return super().available
     _mqtt_child_state_only = True
     _mqtt_parent_availability_independent = True
 
@@ -906,6 +910,9 @@ class XSenseSensorEntity(NativeMQTTEntity, XSenseEntity, SensorEntity):
         self._station_id = station_id
         self.entity_description = entity_description
         self._attr_available = False  # This overrides the default
+        self._mqtt_parent_availability_independent = (
+            entity_description.key != "device_status" or getattr(entity, "local_mqtt_only", False)
+        )
 
         super().__init__(coordinator, entity, station_id)
 
@@ -941,6 +948,8 @@ class XSenseSensorEntity(NativeMQTTEntity, XSenseEntity, SensorEntity):
                 return False
         elif key not in _AVAILABILITY_CHILD_SCALAR_SENSORS and key not in _AVAILABILITY_CHILD_TIMESTAMP_SENSORS:
             return False
+        if not self.available:
+            return self._mqtt_observation_state_is_published(ha_const.STATE_UNAVAILABLE)
         value = self.entity_description.value_fn(current)
         if value is None:
             return self._mqtt_observation_state_is_published(ha_const.STATE_UNKNOWN)
