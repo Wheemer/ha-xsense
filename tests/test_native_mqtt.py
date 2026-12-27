@@ -115,6 +115,29 @@ def test_combo_alarm_channels_never_bypass_existing_replay_guards(monkeypatch):
         assert native.binding(hass, device("SC07-MR"), "binary_sensor", key) is None
 
 
+@pytest.mark.parametrize("model", ["XC0C-MR", "XS0B-MR"])
+def test_reported_cloud_fault_does_not_override_native_fault_source(monkeypatch, model):
+    from custom_components.xsense.binary_sensor import SENSORS, XSenseBinarySensorEntity
+
+    hass, _, _ = manager(monkeypatch, model, [("binary_sensor", "problem", "Fault")])
+    child = device(model)
+    child.local_mqtt_only = True
+    child.set_data({"faultStatus": "1"})
+    state = NS(state="off", attributes={})
+    hass.states = NS(get=lambda _: state)
+    entity = object.__new__(XSenseBinarySensorEntity)
+    entity.hass = hass
+    entity.entity_description = next(item for item in SENSORS if item.key == "fault_status")
+    entity._current_entity = lambda: child
+    entity._native_local_only = True
+    assert entity.is_on is False
+    child.set_data({"faultStatus": "0"})
+    state.state = "on"
+    assert entity.is_on is True
+    state.state = "unavailable"
+    assert entity.is_on is None
+
+
 @pytest.mark.parametrize("model,alarm_class", [("XS0F-PMA", "smoke"), ("XC0C-MR", "carbon_monoxide")])
 def test_additional_alarm_models_require_correct_unambiguous_alarm_class(monkeypatch, model, alarm_class):
     wrong_class = "carbon_monoxide" if alarm_class == "smoke" else "smoke"

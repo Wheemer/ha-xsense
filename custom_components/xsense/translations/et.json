@@ -135,6 +135,9 @@
   },
   "entity": {
     "binary_sensor": {
+      "fault_status": {
+        "name": "Talitlushäire"
+      },
       "connected": {
         "name": "Ühendatud"
       },
@@ -261,6 +264,12 @@
       }
     },
     "sensor": {
+      "dew_point": {
+        "name": "Kastepunkt"
+      },
+      "vapor_pressure_deficit": {
+        "name": "VPD"
+      },
       "device_status": {
         "name": "Seadme olek",
         "state": {

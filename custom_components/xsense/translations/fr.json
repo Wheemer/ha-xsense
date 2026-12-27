@@ -478,6 +478,9 @@
   },
   "entity": {
     "binary_sensor": {
+      "fault_status": {
+        "name": "Dysfonctionnement"
+      },
       "connected": {
         "name": "Connecté"
       },
@@ -604,6 +607,12 @@
       }
     },
     "sensor": {
+      "dew_point": {
+        "name": "Point de rosée"
+      },
+      "vapor_pressure_deficit": {
+        "name": "VPD"
+      },
       "device_status": {
         "name": "État de l'appareil",
         "state": {

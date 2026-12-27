@@ -1,8 +1,11 @@
-"""XC0M-iR chart samples as parsed by APK 7657 p308x4.b.handleSource."""
+"""Environmental chart samples as parsed by APK 7657 p308x4.b.handleSource."""
 
 from datetime import UTC, datetime
 
 from .mapping import safe_float
+
+DERIVED_ENVIRONMENT_MODELS = frozenset({"STH0A", "STH0B", "STH0C"})
+ENVIRONMENT_HISTORY_MODELS = DERIVED_ENVIRONMENT_MODELS | {"XC0M-iR", "XR0A-iR"}
 
 
 def sample_time(value: object) -> datetime | None:
@@ -16,7 +19,7 @@ def sample_time(value: object) -> datetime | None:
         return None
 
 
-def latest_environment_samples(data: object) -> dict[str, tuple[datetime, float]]:
+def latest_environment_samples(data: object, *, derived: bool = False) -> dict[str, tuple[datetime, float]]:
     """Select the latest valid sample per channel, independent of row order."""
     result = {}
     if not isinstance(data, dict):
@@ -30,9 +33,11 @@ def latest_environment_samples(data: object) -> dict[str, tuple[datetime, float]
             fields = row.split(",")
             if len(fields) < 3 or (timestamp := sample_time(prefix + fields[0])) is None:
                 continue
-            for key, raw in zip(("temperature", "humidity"), fields[1:3], strict=True):
+            keys = ("temperature", "humidity", "dew_point", "vapor_pressure_deficit") if derived and len(fields) >= 5 else ("temperature", "humidity")
+            for key, raw in zip(keys, fields[1:1 + len(keys)], strict=True):
                 value = safe_float(raw)
-                if value is None or (key == "humidity" and not 0 <= value <= 100):
+                if (value is None or (key == "humidity" and not 0 <= value <= 100)
+                    or (key == "vapor_pressure_deficit" and value < 0)):
                     continue
                 if key not in result or timestamp > result[key][0]:
                     result[key] = (timestamp, value)

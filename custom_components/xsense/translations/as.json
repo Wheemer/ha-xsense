@@ -135,6 +135,9 @@
   },
   "entity": {
     "binary_sensor": {
+      "fault_status": {
+        "name": "বিজুতি"
+      },
       "connected": {
         "name": "সংযোগ কৰা হৈছে"
       },
@@ -261,6 +264,12 @@
       }
     },
     "sensor": {
+      "dew_point": {
+        "name": "শিশিৰাঙ্ক"
+      },
+      "vapor_pressure_deficit": {
+        "name": "VPD"
+      },
       "device_status": {
         "name": "ডিভাইচৰ অৱস্থা",
         "state": {

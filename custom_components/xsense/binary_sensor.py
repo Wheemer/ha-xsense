@@ -19,9 +19,7 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-
-from .runtime import get_entry_coordinator
-from .const import DOMAIN, NON_ENTITY_DIAGNOSTIC_BINARY_SENSOR_KEYS
+from .const import NON_ENTITY_DIAGNOSTIC_BINARY_SENSOR_KEYS
 from .coordinator import XSenseDataUpdateCoordinator
 from .entity import (
     XSenseEntity,
@@ -43,10 +41,11 @@ from .python_xsense.device import Device
 from .python_xsense.entity import Entity
 from .python_xsense.entity_map import EntityType, entities
 from .python_xsense.mapping import RF_COMBO_ALARM_MODELS
+from .runtime import get_entry_coordinator
 
 PARALLEL_UPDATES = 0
-from .python_xsense.station import Station
 from .native_mqtt import NativeMQTTEntity
+from .python_xsense.station import Station
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -479,13 +478,31 @@ def _xcg_low_co_warning(entity: Entity) -> bool | None:
     return warning == 1 and entity.online is True and not active_alarm
 
 
+_CO_WARNING_MODELS = frozenset({"XC0C-MR", "XC0M-MR", "XC0M-iR"})
+
+
+def low_co_warning(entity: Entity) -> bool | None:
+    """Mirror the per-model APK indicator without changing the main alarm."""
+    if entity.type == "XCG0A-iA":
+        return _xcg_low_co_warning(entity)
+    if entity.type not in _CO_WARNING_MODELS:
+        return None
+    warnings = [status_code(entity.data[key]) for key in ("warnShort", "warnLong") if key in entity.data]
+    if not warnings or (1 not in warnings and any(value not in {0, 1} for value in warnings)):
+        return None
+    # P1.K/L/M hide this warning while the full CO alarm indicator is active.
+    full_alarm = status_code(entity.data.get("alarmStatus")) == 1 and status_code(entity.data.get("muteStatus")) == 1
+    return 1 in warnings and not full_alarm
+
+
 _ALL_SENSORS: tuple[XSenseBinarySensorEntityDescription, ...] = (
     XSenseBinarySensorEntityDescription(
         key="low_co_warning",
         translation_key="low_co_warning",
         icon="mdi:molecule-co",
-        exists_fn=lambda entity: entity.type == "XCG0A-iA" and "warnLong" in entity.data,
-        value_fn=_xcg_low_co_warning,
+        exists_fn=lambda entity: (entity.type == "XCG0A-iA" and "warnLong" in entity.data)
+        or (entity.type in _CO_WARNING_MODELS and any(key in entity.data for key in ("warnShort", "warnLong"))),
+        value_fn=low_co_warning,
     ),
     XSenseBinarySensorEntityDescription(
         key="gas_alarm_status",
@@ -735,14 +752,25 @@ _ALL_SENSORS: tuple[XSenseBinarySensorEntityDescription, ...] = (
     ),
 )
 
+def reported_fault_status(entity: Entity) -> bool | None:
+    """APK C2048p treats a reported nonzero faultStatus as a device fault."""
+    value = entity.data.get("faultStatus")
+    if value is None or (isinstance(value, str) and not value.strip()):
+        return None
+    if isinstance(value, bool):
+        return value
+    return str(value).strip() != "0"
+
+
 SENSORS = (
     XSenseBinarySensorEntityDescription(
         key="battery_low", name="Battery low", device_class=BinarySensorDeviceClass.BATTERY,
         entity_category=EntityCategory.DIAGNOSTIC, exists_fn=lambda _: False, value_fn=lambda _: None,
     ),
     XSenseBinarySensorEntityDescription(
-        key="fault_status", name="Fault", device_class=BinarySensorDeviceClass.PROBLEM,
-        entity_category=EntityCategory.DIAGNOSTIC, exists_fn=lambda _: False, value_fn=lambda _: None,
+        key="fault_status", translation_key="fault_status", device_class=BinarySensorDeviceClass.PROBLEM,
+        entity_category=EntityCategory.DIAGNOSTIC,
+        exists_fn=has_data("faultStatus"), value_fn=reported_fault_status,
     ),
     XSenseBinarySensorEntityDescription(
         key="connected", translation_key="connected", device_class=BinarySensorDeviceClass.CONNECTIVITY,

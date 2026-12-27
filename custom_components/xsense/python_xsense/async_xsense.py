@@ -17,8 +17,13 @@ import aiohttp
 from .aws_signer import AWSSigner
 from .base import XSenseBase, house_shadow_pages, shadow_update_body
 from .entity import Entity
-from .environment import latest_environment_samples, sample_time
 from .entity_map import EntityType
+from .environment import (
+    DERIVED_ENVIRONMENT_MODELS,
+    ENVIRONMENT_HISTORY_MODELS,
+    latest_environment_samples,
+    sample_time,
+)
 from .exceptions import APIFailure, FeatureUnavailable, SessionExpired, XSenseError
 from .house import House
 from .mapping import bool_state, safe_float, safe_float_list, safe_int
@@ -1347,20 +1352,24 @@ class AsyncXSense(XSenseBase):
 
     async def get_temperature_history(
         self,
-        station: Station,
+        station: Entity,
         last_time: str,
         *,
         next_token: str | None = None,
     ) -> dict:
         """Return temperature/humidity chart history through the APK endpoint."""
+        parent = getattr(station, "station", station)
         payload: dict[str, Any] = {
-            "houseId": station.house.house_id,
-            "stationId": station.entity_id,
+            "houseId": parent.house.house_id,
+            "stationId": parent.entity_id,
             "lastTime": last_time,
         }
         if next_token:
             payload["nextToken"] = next_token
         operation = "104026" if station.type == "XR0A-iR" else "104020"
+        if parent is not station:
+            payload["deviceId"] = station.entity_id
+            operation = "104013"
         data = await self.api_call(operation, **payload)
         return data if isinstance(data, dict) else {}
 
@@ -2632,8 +2641,9 @@ class AsyncXSense(XSenseBase):
         await self.refresh_xcg_night_mode(station)
 
     async def get_state(self, station: Station):
-        if station.type in {"XC0M-iR", "XR0A-iR"}:
+        if station.type in ENVIRONMENT_HISTORY_MODELS:
             await self.refresh_xc0mir_environment(station)
+        reported = None
         for page in _station_state_shadow_names(station):
             res = await self.get_thing(station, page)
 
@@ -2652,16 +2662,38 @@ class AsyncXSense(XSenseBase):
                         await self.refresh_paired_night_schedules(station)
                     except APIFailure:
                         LOGGER.debug("Paired smoke detector night schedules unavailable")
-                return reported
+                break
 
-            text = await self._lastres.text()
-            raise APIFailure(
-                f"Unable to retrieve station data: {self._lastres.status}/{text}"
-            )
+            else:
+                text = await self._lastres.text()
+                raise APIFailure(
+                    f"Unable to retrieve station data: {self._lastres.status}/{text}"
+                )
 
-    async def refresh_xc0mir_environment(self, station: Station) -> None:
-        """Poll the APK chart source separately from the Wi-Fi alarm shadow."""
-        if station.type not in {"XC0M-iR", "XR0A-iR"} or not station.entity_id or not station.house.house_id:
+        children = tuple(
+            child for child in getattr(station, "devices", {}).values()
+            if child.type in {"STH0A", "STH0B"} and not getattr(child, "local_mqtt_only", False)
+        )
+        if children:
+            start = getattr(station, "_environment_child_offset", 0) % len(children)
+            try:
+                # Current station/alarm state takes priority over optional charts.
+                # Share one deadline and rotate after each attempt to avoid starvation.
+                async with asyncio.timeout(XC0M_HISTORY_REFRESH_TIMEOUT):
+                    for index in range(len(children)):
+                        offset = (start + index) % len(children)
+                        station._environment_child_offset = (offset + 1) % len(children)
+                        await self.refresh_xc0mir_environment(children[offset])
+            except TimeoutError:
+                LOGGER.debug("Paired climate history refresh reached its time limit")
+        return reported
+
+    async def refresh_xc0mir_environment(self, station: Entity) -> None:
+        """Poll the APK chart source for a station or paired climate sensor."""
+        parent = getattr(station, "station", station)
+        if (station.type not in ENVIRONMENT_HISTORY_MODELS or not station.entity_id
+            or not parent.entity_id or not parent.house.house_id
+            or getattr(station, "local_mqtt_only", False)):
             return
         async with station.__dict__.setdefault("_environment_history_lock", asyncio.Lock()):
             cursor = station.__dict__.setdefault("_environment_history_cursor", ("0", None))
@@ -2670,10 +2702,14 @@ class AsyncXSense(XSenseBase):
                 # Bound optional backfill by time and pages; resume saved progress.
                 async with asyncio.timeout(XC0M_HISTORY_REFRESH_TIMEOUT):
                     for _ in range(4):
+                        if getattr(station, "local_mqtt_only", False):
+                            return
                         if cursor in seen:
                             raise APIFailure("Temperature/humidity history repeated its cursor")
                         seen.add(cursor)
                         result = await self.get_temperature_history(station, cursor[0], next_token=cursor[1])
+                        if getattr(station, "local_mqtt_only", False):
+                            return
                         rows = result.get("dataList")
                         if rows is not None and not isinstance(rows, dict):
                             raise APIFailure("Temperature/humidity history returned invalid dataList")
@@ -2687,7 +2723,8 @@ class AsyncXSense(XSenseBase):
                             raise APIFailure("Temperature/humidity history returned an invalid page token")
                         if rows is None and not last_time:
                             raise APIFailure("Temperature/humidity history omitted data and cursor")
-                        station.set_environment_history(latest_environment_samples(rows))
+                        station.set_environment_history(latest_environment_samples(
+                            rows, derived=station.type in DERIVED_ENVIRONMENT_MODELS))
                         if station.type == "XR0A-iR" and (import_history := getattr(self, "environment_history_callback", None)):
                             if await import_history(station, rows) is False:
                                 return  # Retry this page without losing a failed import.

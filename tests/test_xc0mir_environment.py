@@ -217,7 +217,7 @@ async def test_session_expiry_is_not_swallowed_as_missing_history():
 @pytest.mark.asyncio
 async def test_other_models_are_not_polled_for_xc0mir_history():
     client = api()
-    for model in ("XC0C-iR", "XP0A-iR", "STH0C", "SSC0A"):
+    for model in ("XC0C-iR", "XP0A-iR", "STH51", "SSC0A"):
         await client.refresh_xc0mir_environment(station(model))
     client.api_call.assert_not_awaited()
 
