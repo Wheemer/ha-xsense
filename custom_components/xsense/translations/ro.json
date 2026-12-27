@@ -135,6 +135,9 @@
   },
   "entity": {
     "binary_sensor": {
+      "fault_status": {
+        "name": "Defecțiune"
+      },
       "connected": {
         "name": "Conectat"
       },
@@ -261,6 +264,12 @@
       }
     },
     "sensor": {
+      "dew_point": {
+        "name": "Punct de rouă"
+      },
+      "vapor_pressure_deficit": {
+        "name": "VPD"
+      },
       "device_status": {
         "name": "Stare dispozitiv",
         "state": {

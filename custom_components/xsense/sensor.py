@@ -25,8 +25,7 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.typing import StateType
 
-from .runtime import get_entry_coordinator
-from .const import DOMAIN, NON_ENTITY_DIAGNOSTIC_SENSOR_KEYS, STATE_SIGNAL
+from .const import NON_ENTITY_DIAGNOSTIC_SENSOR_KEYS, STATE_SIGNAL
 from .entity import (
     XSenseEntity,
     coordinator_stations,
@@ -38,7 +37,9 @@ from .python_xsense.async_xsense import is_camera_entity
 from .python_xsense.device import Device
 from .python_xsense.entity import Entity
 from .python_xsense.entity_map import EntityType, entities
+from .python_xsense.environment import ENVIRONMENT_HISTORY_MODELS
 from .python_xsense.mapping import bool_state
+from .runtime import get_entry_coordinator
 
 PARALLEL_UPDATES = 0
 
@@ -430,6 +431,19 @@ _ALL_SENSORS: tuple[XSenseSensorEntityDescription, ...] = (
         state_class=SensorStateClass.MEASUREMENT,
         value_fn=optional_data_value("humidity"),
         exists_fn=lambda device: "humidity" in device.data,
+    ),
+    XSenseSensorEntityDescription(
+        key="dew_point", translation_key="dew_point",
+        native_unit_of_measurement=UnitOfTemperature.CELSIUS,
+        device_class=SensorDeviceClass.TEMPERATURE,
+        state_class=SensorStateClass.MEASUREMENT,
+        value_fn=optional_data_value("dew_point"), exists_fn=has_data("dew_point"),
+    ),
+    XSenseSensorEntityDescription(
+        key="vapor_pressure_deficit", translation_key="vapor_pressure_deficit",
+        native_unit_of_measurement="kPa", device_class=SensorDeviceClass.PRESSURE,
+        state_class=SensorStateClass.MEASUREMENT,
+        value_fn=optional_data_value("vapor_pressure_deficit"), exists_fn=has_data("vapor_pressure_deficit"),
     ),
     XSenseSensorEntityDescription(
         key="battery",
@@ -949,11 +963,13 @@ class XSenseSensorEntity(NativeMQTTEntity, XSenseEntity, SensorEntity):
 
     @property
     def extra_state_attributes(self):
+        if getattr(self, "_native_local_only", False):
+            return None
         key = self.entity_description.key
-        if key not in {"temperature", "humidity"}:
+        if key not in {"temperature", "humidity", "dew_point", "vapor_pressure_deficit"}:
             return None
         device = self._current_entity()
-        if device is not None and device.type in {"XC0M-iR", "XR0A-iR"}:
+        if device is not None and device.type in ENVIRONMENT_HISTORY_MODELS:
             if sample := getattr(device, "_environment_samples", {}).get(key):
                 return {"sample_time": sample[0].isoformat(), "source": sample[1]}
         return None

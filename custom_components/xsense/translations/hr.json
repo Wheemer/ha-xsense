@@ -135,6 +135,9 @@
   },
   "entity": {
     "binary_sensor": {
+      "fault_status": {
+        "name": "Kvar"
+      },
       "connected": {
         "name": "Povezan"
       },
@@ -261,6 +264,12 @@
       }
     },
     "sensor": {
+      "dew_point": {
+        "name": "Rosište"
+      },
+      "vapor_pressure_deficit": {
+        "name": "VPD"
+      },
       "device_status": {
         "name": "Status uređaja",
         "state": {

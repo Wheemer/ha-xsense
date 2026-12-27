@@ -135,6 +135,9 @@
   },
   "entity": {
     "binary_sensor": {
+      "fault_status": {
+        "name": "Feil"
+      },
       "connected": {
         "name": "Tilkoblet"
       },
@@ -261,6 +264,12 @@
       }
     },
     "sensor": {
+      "dew_point": {
+        "name": "Duggpunkt"
+      },
+      "vapor_pressure_deficit": {
+        "name": "VPD"
+      },
       "device_status": {
         "name": "Enhetsstatus",
         "state": {

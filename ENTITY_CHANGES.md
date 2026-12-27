@@ -10,6 +10,18 @@ This file tracks user-visible entity changes that may affect dashboards, automat
 
 ## Recent Changes
 
+### Unreleased
+
+- STH0A/STH0B/STH0C gain dew point and vapor pressure deficit when reported by
+  the app's chart endpoint. STH0C also retrieves chart temperature/humidity.
+  Older history cannot replace a newer measurement; missing columns remain unknown.
+- Devices reporting `faultStatus` can expose the existing fault binary sensor.
+  Existing entity IDs and alarm channels are unchanged.
+- XC0C-MR/XC0M-MR/XC0M-iR expose the app's reported low-CO warning state,
+  separately from the full CO alarm. Notification preferences remain in the app.
+- See [the product sensor audit](PRODUCT_SENSOR_AUDIT.md) for model coverage and
+  source evidence. These additions do not imply new Local MQTT capabilities.
+
 ### 1.7.4
 
 - XC0M-iR temperature and humidity use the app's chart-data endpoint and the existing sensor entities. Sample timestamps prevent older history from replacing newer readings. Both readings are included in diagnostic exports.

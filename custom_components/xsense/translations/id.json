@@ -135,6 +135,9 @@
   },
   "entity": {
     "binary_sensor": {
+      "fault_status": {
+        "name": "Kerusakan"
+      },
       "connected": {
         "name": "Terhubung"
       },
@@ -261,6 +264,12 @@
       }
     },
     "sensor": {
+      "dew_point": {
+        "name": "Titik embun"
+      },
+      "vapor_pressure_deficit": {
+        "name": "VPD"
+      },
       "device_status": {
         "name": "Status Perangkat",
         "state": {

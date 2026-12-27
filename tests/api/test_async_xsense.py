@@ -2490,10 +2490,7 @@ async def test_get_state_skips_house_level_standalone_device_shadows(station_typ
 
     assert calls == []
     assert station.parsed == []
-    if station_type == "XR0A-iR":
-        client.refresh_xc0mir_environment.assert_awaited_once_with(station)
-    else:
-        client.refresh_xc0mir_environment.assert_not_awaited()
+    client.refresh_xc0mir_environment.assert_awaited_once_with(station)
 
 
 @pytest.mark.asyncio
