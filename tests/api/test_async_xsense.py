@@ -67,7 +67,7 @@ def test_mqtt_helper_defers_tls_context_loading_until_connect_setup(monkeypatch)
         calls.append("created")
         return "ssl-context"
 
-    monkeypatch.setattr(mqtt_helper.mqtt_client, "Client", FakeClient)
+    monkeypatch.setattr(mqtt_helper, "EventLoopMQTTClient", FakeClient)
     monkeypatch.setattr(
         mqtt_helper.ssl, "create_default_context", fake_create_default_context
     )

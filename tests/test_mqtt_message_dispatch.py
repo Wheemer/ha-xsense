@@ -14,11 +14,12 @@ from test_mqtt_callback_pipeline import publish_packet
 from custom_components.xsense import mqtt as mqtt_module
 from custom_components.xsense.coordinator import DataUpdateCoordinator
 from custom_components.xsense.mqtt import XSenseMQTT
+from custom_components.xsense.python_xsense.mqtt_helper import EventLoopMQTTClient
 
 
 def make_client():
     loop = asyncio.get_running_loop()
-    client = paho.Client(paho.CallbackAPIVersion.VERSION2)
+    client = EventLoopMQTTClient(paho.CallbackAPIVersion.VERSION2)
     mqtt = XSenseMQTT(NS(loop=loop), NS(title="Offline test"), NS(client=client))
     mqtt.init_client()
     return mqtt
@@ -41,13 +42,14 @@ async def test_real_packet_burst_yields_between_application_messages():
         right.sendall(b"".join(publish_packet("test", {"sequence": i}) for i in range(20)))
         mqtt._async_reader_callback(mqtt._mqttc)
         assert delivered == []
-        assert mqtt.callback_diagnostics["max_messages_per_read"] == 20
-        assert mqtt.callback_diagnostics["max_queued_messages"] == 20
+        assert mqtt.callback_diagnostics["max_messages_per_read"] == 1
+        assert mqtt.callback_diagnostics["max_queued_messages"] == 1
         asyncio.get_running_loop().call_soon(lambda: heartbeats.append(len(delivered)))
         await asyncio.sleep(0)
         assert heartbeats == [1]
         assert len(delivered) == 1
         for _ in range(19):
+            mqtt._async_reader_callback(mqtt._mqttc)
             await asyncio.sleep(0)
         assert delivered == [f'{{"sequence": {i}}}'.encode() for i in range(20)]
     finally:
@@ -142,7 +144,7 @@ async def test_real_sustained_batches_preserve_all_messages_and_protocol_ack():
             await asyncio.sleep(0)
         assert delivered == list(range(60))
         assert completed.done()
-        assert mqtt.callback_diagnostics["max_queued_messages"] <= 20
+        assert mqtt.callback_diagnostics["max_queued_messages"] == 1
         assert not mqtt._message_queue
         assert mqtt._message_dispatch_handle is None
         assert mqtt._reader_resume_handle is None
@@ -566,7 +568,9 @@ async def test_real_connack_on_replacement_socket_cannot_overtake_received_messa
     try:
         old_right.sendall(b"".join(publish_packet("test", {"sequence": i}) for i in range(old_count)))
         mqtt.connected = True
-        mqtt._async_reader_callback(mqtt._mqttc)
+        # Seed an already-received backlog independently of the reader budget.
+        # Reconnect must preserve every queued message even for a larger batch.
+        assert mqtt._mqttc.loop_read(old_count) == paho.MQTT_ERR_SUCCESS
         assert len(mqtt._message_queue) == old_count
         mqtt._async_on_disconnect(128)
         mqtt._mqttc._sock = new_left
