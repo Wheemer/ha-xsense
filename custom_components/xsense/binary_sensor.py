@@ -491,9 +491,10 @@ _CO_WARNING_MODELS = frozenset({"XC0C-MR", "XC0M-MR", "XC0M-iR"})
 _ONLINE_STATE_KEYS = frozenset({
     "alarm_status", "smoke_alarm_status", "co_alarm_status", "gas_alarm_status",
     "water_alarm_status", "temperature_alarm_status", "low_co_warning",
-    "initiative_alarm", "fire_drill_active", "alarm_active", "activate",
+    "initiative_alarm", "fire_drill_active", "activate",
     "door", "moved", "armed", "mute_status", "water_mute_status", "temperature_mute_status",
     "fault_status", "ac_break", "base_removed", "is_life_end", "battery_end_of_use", "battery_low",
+    "test_active", "camera_sleeping", "charging", "usb_charge", "mailbox_schedule_active",
 })
 
 
