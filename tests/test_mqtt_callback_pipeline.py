@@ -30,6 +30,7 @@ from custom_components.xsense import (
 from custom_components.xsense.entity import XSenseEntity, _serial_identity
 from custom_components.xsense.mqtt import XSenseMQTT
 from custom_components.xsense.python_xsense.async_xsense import AsyncXSense
+from custom_components.xsense.python_xsense.mqtt_helper import EventLoopMQTTClient
 
 
 def publish_packet(topic, report):
@@ -139,9 +140,15 @@ async def test_socket_callback_preserves_alarm_transitions_without_reconstructio
     alarm.async_write_ha_state()
     assert alarm.entity_id in writes
     coordinator._mqtt_child_write_scope = None
-    mqtt = XSenseMQTT(hass, NS(title="Offline test"), NS(client=paho.Client(paho.CallbackAPIVersion.VERSION2)))
+    mqtt = XSenseMQTT(hass, NS(title="Offline test"), NS(client=EventLoopMQTTClient(paho.CallbackAPIVersion.VERSION2)))
     mqtt.init_client()
     mqtt.on_data = coordinator.async_event_received
+    # Paho's stock loop_read ignores its argument when QoS work is in flight.
+    for mid in range(1, 501):
+        message = paho.MQTTMessage(mid)
+        message.qos = 1
+        message.state = paho.mqtt_ms_wait_for_puback
+        mqtt._mqttc._out_messages[mid] = message
     left, right = socket.socketpair()
     if websocket == "tls":
         cert = tmp_path / "loopback.pem"
@@ -256,6 +263,8 @@ async def test_socket_callback_preserves_alarm_transitions_without_reconstructio
             mqtt._async_reader_callback(mqtt._mqttc)
             await asyncio.sleep(0)
         assert delivered == ["off", "on", "off"]
+        assert mqtt.callback_diagnostics["max_messages_per_read"] == 1
+        assert mqtt.callback_diagnostics["max_queued_messages"] == 1
         # A missing sibling still needs its unavailable state written.
         sibling_key = "new-1" if rollover else "1"
         missing = coordinator.data["devices"].pop(sibling_key)
