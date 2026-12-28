@@ -10,6 +10,18 @@ This file tracks user-visible entity changes that may affect dashboards, automat
 
 ## Recent Changes
 
+### 1.7.18
+
+- Cloud temperature, humidity, dew point, VPD, CO and radon measurements become
+  unavailable when the device or parent station disconnects and recover their
+  cached readings on reconnect. Existing entity IDs are unchanged.
+- Test Active, Camera Sleeping, Charging, USB Charge and Mailbox Schedule Active
+  also follow cloud connectivity. Diagnostic-only fields do not become entities.
+- Battery, Wi-Fi RSSI, SSID, IP address and report time remain readable offline.
+  Local MQTT entities retain their native broker/discovery availability.
+- Includes the alarm, security and device-health availability changes described
+  below for 1.7.18-1, with cached alarm values preserved during disconnects.
+
 ### 1.7.18-1
 
 Thanks to [@GilbyDettori](https://github.com/GilbyDettori) for the original
