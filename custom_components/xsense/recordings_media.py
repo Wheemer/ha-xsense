@@ -90,6 +90,21 @@ from .recordings_io import (
 
 MIME_TYPE = "video/mp4"
 HLS_MIME_TYPE = "application/vnd.apple.mpegurl"
+RECORDING_RESOURCE_MAX_BYTES = 64 * 1024 * 1024
+
+
+async def _async_read_cache_resource(response) -> bytes:
+    """Bound decoded bytes as well as declared length before writing a cache file."""
+    if (response.content_length or 0) > RECORDING_RESOURCE_MAX_BYTES:
+        raise RuntimeError("X-Sense media resource exceeds cache size limit")
+    payload = bytearray()
+    async for chunk in response.content.iter_chunked(64 * 1024):
+        if len(payload) + len(chunk) > RECORDING_RESOURCE_MAX_BYTES:
+            raise RuntimeError("X-Sense media resource exceeds cache size limit")
+        payload.extend(chunk)
+    return bytes(payload)
+
+
 RECORDING_CACHE_VERSION = 1
 RECORDING_CACHE_TTL = timedelta(minutes=5)
 RECORDING_LOOKBACK_DAYS = 7
@@ -1525,7 +1540,9 @@ class XSenseRecordingsMediaSource(MediaSource):
         async with async_recording_get(self.hass, session, url) as response:
             response.raise_for_status()
             content_type = response.headers.get("content-type", "")
-            playlist_text = await response.text()
+            playlist_text = (await _async_read_cache_resource(response)).decode(
+                getattr(response, "charset", None) or "utf-8"
+            )
         if "#EXTM3U" not in playlist_text[:256]:
             raise Unresolvable(translation_domain=DOMAIN, translation_key="media_not_hls")
 
@@ -1673,7 +1690,7 @@ class XSenseRecordingsMediaSource(MediaSource):
         session = async_get_clientsession(self.hass)
         async with async_recording_get(self.hass, session, url) as response:
             response.raise_for_status()
-            return await response.read()
+            return await _async_read_cache_resource(response)
 
     async def _async_cache_thumbnail(self, clip: dict[str, Any]) -> bool:
         """Cache one recording thumbnail when X-Sense provides a direct image URL."""
@@ -1701,7 +1718,7 @@ class XSenseRecordingsMediaSource(MediaSource):
         async with async_recording_get(self.hass, session, url) as response:
             response.raise_for_status()
             content_type = response.headers.get("content-type", "")
-            payload = await response.read()
+            payload = await _async_read_cache_resource(response)
         await self.hass.async_add_executor_job(_write_cache_file, output_path, payload)
         return {"content_type": content_type, "bytes": len(payload)}
 

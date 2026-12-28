@@ -883,6 +883,13 @@ async def async_setup_entry(
     setup_dynamic_entities(entry, coordinator, async_add_entities, _entities, include_local_only=True, native_domain="sensor")
 
 
+_ONLINE_STATE_KEYS = frozenset({
+    "device_status", "temperature", "humidity", "dew_point", "vapor_pressure_deficit",
+    "co", "co_level", "co_peak", "radon", "radon_peak", "radon_1_day",
+    "radon_7_day", "radon_30_day", "radon_90_day",
+})
+
+
 class XSenseSensorEntity(NativeMQTTEntity, XSenseEntity, SensorEntity):
     """Representation of a xsense device."""
 
@@ -893,7 +900,7 @@ class XSenseSensorEntity(NativeMQTTEntity, XSenseEntity, SensorEntity):
     def available(self):
         if getattr(self, "_native_local_only", False):
             return self._native_available()
-        if self.entity_description.key == "device_status":
+        if self.entity_description.key in _ONLINE_STATE_KEYS:
             return self._current_entity_is_online()
         return super().available
     _mqtt_child_state_only = True
@@ -911,7 +918,7 @@ class XSenseSensorEntity(NativeMQTTEntity, XSenseEntity, SensorEntity):
         self.entity_description = entity_description
         self._attr_available = False  # This overrides the default
         self._mqtt_parent_availability_independent = (
-            entity_description.key != "device_status" or getattr(entity, "local_mqtt_only", False)
+            entity_description.key not in _ONLINE_STATE_KEYS or getattr(entity, "local_mqtt_only", False)
         )
 
         super().__init__(coordinator, entity, station_id)

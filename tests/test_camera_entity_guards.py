@@ -2844,6 +2844,13 @@ def test_recording_media_source_does_not_fall_back_to_sd_when_direct_download_no
     }
     class Response:
         headers = {"content-type": "text/html"}
+        content_length = None
+
+        def __init__(self):
+            self.content = self
+
+        async def iter_chunked(self, size):
+            yield b"<html>expired</html>"
 
         async def __aenter__(self):
             return self
@@ -2934,6 +2941,8 @@ def test_recording_media_source_caches_hd_hls_without_sd_fallback(
         def __init__(self, url):
             self.content_type, self.payload = responses[url]
             self.headers = {"content-type": self.content_type}
+            self.content_length = len(self.payload)
+            self.content = self
 
         async def __aenter__(self):
             return self
@@ -2946,6 +2955,10 @@ def test_recording_media_source_caches_hd_hls_without_sd_fallback(
 
         async def read(self):
             return self.payload
+
+        async def iter_chunked(self, size):
+            for start in range(0, len(self.payload), size):
+                yield self.payload[start:start + size]
 
         async def text(self):
             return self.payload.decode()
@@ -3041,6 +3054,8 @@ def test_recording_media_source_preserves_original_leading_hls_ts_segment(
         def __init__(self, url):
             self.content_type, self.payload = responses[url]
             self.headers = {"content-type": self.content_type}
+            self.content_length = len(self.payload)
+            self.content = self
 
         async def __aenter__(self):
             return self
@@ -3053,6 +3068,10 @@ def test_recording_media_source_preserves_original_leading_hls_ts_segment(
 
         async def read(self):
             return self.payload
+
+        async def iter_chunked(self, size):
+            for start in range(0, len(self.payload), size):
+                yield self.payload[start:start + size]
 
         async def text(self):
             return self.payload.decode()
@@ -3178,6 +3197,8 @@ def test_recording_media_source_prepares_broken_leading_hls_segment_for_playback
         def __init__(self, url):
             self.content_type, self.payload = responses[url]
             self.headers = {"content-type": self.content_type}
+            self.content_length = len(self.payload)
+            self.content = self
 
         async def __aenter__(self):
             return self
@@ -3190,6 +3211,10 @@ def test_recording_media_source_prepares_broken_leading_hls_segment_for_playback
 
         async def read(self):
             return self.payload
+
+        async def iter_chunked(self, size):
+            for start in range(0, len(self.payload), size):
+                yield self.payload[start:start + size]
 
         async def text(self):
             return self.payload.decode()

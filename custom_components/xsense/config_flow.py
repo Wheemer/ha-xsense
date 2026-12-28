@@ -386,7 +386,7 @@ class XSenseConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         errors: dict[str, str] = {}
 
         if user_input is not None:
-            email = user_input[CONF_EMAIL]
+            email = user_input[CONF_EMAIL].strip().lower()
             password = user_input[CONF_PASSWORD]
             try:
                 info = await validate_input(self.hass, email, password)
@@ -400,6 +400,9 @@ class XSenseConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             else:
                 await self.async_set_unique_id(email)
                 self._abort_if_unique_id_configured()
+                if any(isinstance(entry.unique_id, str) and entry.unique_id.strip().lower() == email
+                       for entry in self._async_current_entries()):
+                    raise AbortFlow("already_configured")
 
                 return self.async_create_entry(
                     title=info["title"],
@@ -422,7 +425,7 @@ class XSenseConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         entry = self._get_reauth_entry()
 
         if user_input is not None:
-            email = user_input[CONF_EMAIL]
+            email = user_input[CONF_EMAIL].strip().lower()
             password = user_input[CONF_PASSWORD]
             try:
                 _ = await validate_input(self.hass, email, password)
@@ -435,9 +438,11 @@ class XSenseConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 errors["base"] = "unknown"
             else:
                 await self.async_set_unique_id(email)
-                self._abort_if_unique_id_mismatch()
+                if not isinstance(entry.unique_id, str) or entry.unique_id.strip().lower() != email:
+                    self._abort_if_unique_id_mismatch()
                 return self.async_update_and_abort(
                     entry,
+                    unique_id=email,
                     data_updates={CONF_EMAIL: email, CONF_PASSWORD: password},
                 )
 
@@ -455,7 +460,7 @@ class XSenseConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         entry = self._get_reconfigure_entry()
 
         if user_input is not None:
-            email = user_input[CONF_EMAIL]
+            email = user_input[CONF_EMAIL].strip().lower()
             password = user_input[CONF_PASSWORD]
             try:
                 _ = await validate_input(self.hass, email, password)
@@ -468,9 +473,11 @@ class XSenseConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 errors["base"] = "unknown"
             else:
                 await self.async_set_unique_id(email)
-                self._abort_if_unique_id_mismatch()
+                if not isinstance(entry.unique_id, str) or entry.unique_id.strip().lower() != email:
+                    self._abort_if_unique_id_mismatch()
                 return self.async_update_and_abort(
                     entry,
+                    unique_id=email,
                     data_updates={CONF_EMAIL: email, CONF_PASSWORD: password},
                 )
 
