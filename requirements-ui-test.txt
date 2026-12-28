@@ -1,2 +1,2 @@
-playwright==1.66.0
+playwright==1.66.1
 home-assistant-frontend==20261125.6
