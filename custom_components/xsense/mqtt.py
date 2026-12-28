@@ -50,7 +50,7 @@ DEFAULT_SUBSCRIBE_QOS = 1
 MAX_SUBSCRIBES_PER_CALL = 500
 MAX_UNSUBSCRIBES_PER_CALL = 500
 
-MAX_PACKETS_TO_READ = 500
+MAX_PACKETS_TO_READ = 1
 
 type SocketType = mqtt.WebsocketWrapper | Any
 type PublishPayloadType = str | bytes | int | float | None
@@ -189,8 +189,12 @@ class XSenseMQTT:
         try:
             if (status := client.loop_read(MAX_PACKETS_TO_READ)) != 0:
                 self._async_on_disconnect(status)
-            elif not self._message_queue and self._has_buffered_socket_data():
-                # An ignored message or protocol packet may not queue dispatch.
+            elif not self._message_queue and (
+                getattr(client, "read_budget_exhausted", False)
+                or self._has_buffered_socket_data()
+            ):
+                # Yield even for ignored/protocol packets; TLS/WebSocket data
+                # already buffered in userspace need not produce another fd edge.
                 self._async_schedule_reader_resume()
         finally:
             self._reader_callback_count += 1
@@ -811,8 +815,8 @@ class XSenseMQTT:
             return
 
         if self.on_data is not None and not self._message_dispatch_stopped and not self._message_stopping_drains:
-            # Paho can read many packets per loop_read despite its max_packets
-            # argument. Preserve every message, but yield between HA updates.
+            # Keep application delivery separate from protocol handling and
+            # yield between HA updates, including reentrant message arrivals.
             self._message_queue.append((self.on_data, topic, msg.payload))
             self._application_message_count += 1
             self._max_message_queue = max(self._max_message_queue, len(self._message_queue))

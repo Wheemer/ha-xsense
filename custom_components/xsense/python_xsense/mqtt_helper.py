@@ -61,6 +61,29 @@ def should_ignore_shadow_topic(topic: str) -> bool:
     return topic.endswith(ignored_suffixes)
 
 
+class EventLoopMQTTClient(mqtt_client.Client):
+    """Honor the packet budget that Paho's loop_read currently ignores."""
+
+    read_budget_exhausted = False
+
+    def loop_read(self, max_packets: int = 1) -> mqtt_client.MQTTErrorCode:
+        self.read_budget_exhausted = False
+        if self._sock is None:
+            return mqtt_client.MQTT_ERR_NO_CONN
+        # Keep Paho's parser, partial-packet state and error/disconnect handling.
+        # Its public implementation replaces max_packets with the in-flight count.
+        for _ in range(max(1, max_packets)):
+            if self._sock is None:
+                return mqtt_client.MQTT_ERR_NO_CONN
+            status = self._packet_read()
+            if status > 0:
+                return self._loop_rc_handle(status)
+            if status == mqtt_client.MQTT_ERR_AGAIN:
+                return mqtt_client.MQTT_ERR_SUCCESS
+        self.read_budget_exhausted = True
+        return mqtt_client.MQTT_ERR_SUCCESS
+
+
 class MQTTHelper:
     def _get_path(self):
         if (
@@ -86,7 +109,7 @@ class MQTTHelper:
         self._mqtt_path = None
         self._sig_age = None
 
-        self.client = mqtt_client.Client(
+        self.client = EventLoopMQTTClient(
             callback_api_version=mqtt_client.CallbackAPIVersion.VERSION2,
             client_id=str(uuid.uuid4()),
             reconnect_on_failure=False,
