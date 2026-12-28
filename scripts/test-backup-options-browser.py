@@ -8,7 +8,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from playwright.sync_api import sync_playwright
-from stock_options_harness import OPEN_OPTIONS_DIALOG
+from stock_options_harness import OPEN_OPTIONS_DIALOG, instrument_frontend_app
 
 
 def main():
@@ -31,6 +31,7 @@ def main():
     translations = json.loads((package / f"custom_components/xsense/translations/{language}.json").read_text())
     labels = translations["options"]["step"]["init"]["menu_options"]
     app = next((frontend / "frontend_latest").glob("app.*.js"))
+    app_source = instrument_frontend_app(app.read_text())
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=True, args=["--no-sandbox"])
         page = browser.new_page(viewport={"width": int(os.environ.get("UI_WIDTH", "1100")), "height": 900})
@@ -44,11 +45,7 @@ def main():
                 return
             target = frontend / path
             if target == app:
-                code = target.read_text()
-                hook = "var n=r(89018);"
-                assert code.count(hook) == 1
-                code = code.replace("var n=o[e]={exports:{}};return a[e].call", "if(!a[e])throw Error('Missing frontend module '+e);var n=o[e]={exports:{}};return a[e].call")
-                request.fulfill(body=code.replace(hook, "window.testFrontendRequire=r;" + hook),
+                request.fulfill(body=app_source,
                                 content_type="text/javascript")
             elif target.is_file():
                 request.fulfill(path=str(target))
