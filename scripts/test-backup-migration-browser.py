@@ -11,7 +11,7 @@ from urllib.parse import urlparse
 
 from playwright.sync_api import sync_playwright
 
-from stock_options_harness import OPEN_OPTIONS_DIALOG
+from stock_options_harness import OPEN_OPTIONS_DIALOG, instrument_frontend_app
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -57,6 +57,7 @@ def check(browser, frontend, width, warm_cache):
     version = json.loads((ROOT / "custom_components/xsense/manifest.json").read_text())["version"]
     tag = "xsense-backup-panel-" + version.replace(".", "-")
     app = next((frontend / "frontend_latest").glob("app.*.js"))
+    app_source = instrument_frontend_app(app.read_text())
     translations = json.loads((ROOT / "custom_components/xsense/translations/en.json").read_text())
     fixture = {"rpc": True, "noAutoOpen": True, "language": "en", "translations": translations}
     with tempfile.TemporaryDirectory(prefix="xsense-browser-core-") as directory:
@@ -80,10 +81,7 @@ def check(browser, frontend, width, warm_cache):
             target = (ROOT / "custom_components/xsense/frontend" / path.removeprefix("xsense_migration_static/")
                       if path.startswith("xsense_migration_static/") else frontend / path)
             if target == app:
-                source = target.read_text()
-                hook = "var n=r(89018);"
-                assert source.count(hook) == 1
-                request.fulfill(body=source.replace(hook, "window.testFrontendRequire=r;" + hook), content_type="text/javascript")
+                request.fulfill(body=app_source, content_type="text/javascript")
             elif target.is_file():
                 request.fulfill(path=str(target))
             else:

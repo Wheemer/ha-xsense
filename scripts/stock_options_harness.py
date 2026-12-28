@@ -1,9 +1,35 @@
 """Stock Home Assistant options dialog fixture shared by browser regressions."""
 
-OPEN_OPTIONS_DIALOG = r"""async data => {
+import re
+
+
+def instrument_frontend_app(source: str) -> str:
+    """Expose the pinned frontend's runtime, failing before browser navigation."""
+    bootstrap = re.search(r"var n=r\((\d+)\);n=await n;", source)
+    if bootstrap is None:
+        raise ValueError("Unsupported frontend bootstrap in stock options fixture")
+    # The test fixture supports both Core 2026.12.2's frontend and the updated
+    # UI-test dependency. These are compiled test entry points, not production APIs.
+    entrypoints = {
+        "89018": ([94582, 65350], 99415),
+        "24860": ([70763, 16749], 19361),
+    }
+    if bootstrap[1] not in entrypoints:
+        raise ValueError(f"Unsupported frontend entry point: {bootstrap[1]}")
+    chunks, module = entrypoints[bootstrap[1]]
+    prefix = (f"window.testFrontendRequire=r;window.testOptionsFlow="
+              f"{{chunks:{chunks},module:{module}}};")
+    result = source[:bootstrap.start()] + prefix + source[bootstrap.start():]
+    return result.replace("var n=o[e]={exports:{}};return a[e].call",
+                          "if(!a[e])throw Error('Missing frontend module '+e);var n=o[e]={exports:{}};return a[e].call")
+
+OPEN_OPTIONS_DIALOG = r"""data => Promise.race([(async () => {
+          window.dialogFixtureStage='load chunks';
           const req=window.testFrontendRequire;
-          await Promise.all([req.e(94582),req.e(65350)]);
-          const showOptions=req(99415).Q;
+          const fixture=window.testOptionsFlow;
+          await Promise.all(fixture.chunks.map(id=>req.e(id)));
+          window.dialogFixtureStage='load options module';
+          const showOptions=req(fixture.module).Q;
           const flatten=(object,prefix,out={})=>{
             for(const [key,value] of Object.entries(object)){
               if(value && typeof value==='object')flatten(value,`${prefix}.${key}`,out);
@@ -39,9 +65,24 @@ OPEN_OPTIONS_DIALOG = r"""async data => {
           shell.hass=hass;
           shell._updateResources=async(language,resources)=>{Object.assign(dictionary,resources);return hass.localize;};
           hass.loadBackendTranslation=(category,domain)=>shell._loadHassTranslations(data.language,category,domain);
+          document.body.addEventListener('context-request',event=>{
+            const values={hassApi:{callApi:hass.callApi,callWS:hass.callWS},
+              hassInternationalization:{localize:hass.localize,language:hass.language,
+                locale:hass.locale,loadBackendTranslation:hass.loadBackendTranslation,
+                loadFragmentTranslation:hass.loadFragmentTranslation},
+              hassConnection:{connected:true,connection:hass.connection},
+              hassUi:{narrow:false},hassConfig:{config:hass.config,auth:{}},
+              states:hass.states,entities:hass.entities,devices:hass.devices,
+              localize:hass.localize,locale:hass.locale,config:hass.config,
+              user:hass.user,narrowViewport:false};
+            if(Object.hasOwn(values,event.context)){
+              event.stopPropagation();event.callback(values[event.context],()=>{});
+            }
+          });
           if(data.stale){
             for(const key of Object.keys(dictionary))delete dictionary[key];
             backendResources=oldResources;
+            window.dialogFixtureStage='load stale translations';
             await hass.loadBackendTranslation('options','xsense');
             backendResources=flatten(data.translations,'component.xsense');
             shell._refetchCachedHassTranslations(true,false);
@@ -61,4 +102,5 @@ OPEN_OPTIONS_DIALOG = r"""async data => {
           window.coreReconnected=()=>shell._refetchCachedHassTranslations(true,false);
           if(!data.noAutoOpen)window.openOptions('fixture');
           return 'Opened stock options dialog';
-        }"""
+        })(),new Promise((_,reject)=>setTimeout(()=>reject(Error(
+          'Stock options fixture timed out: '+window.dialogFixtureStage)),15000))])"""
