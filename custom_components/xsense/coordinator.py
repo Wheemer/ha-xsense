@@ -120,6 +120,11 @@ _FLAT_AVAILABILITY_CHILD_FIELDS = frozenset({"alarmStatus", "batInfo"})
 _SBS50_MODE_ONLY_FIELDS = frozenset({
     "stationSN", "stationSn", "safeMode", "safeModeAim", "forceReason", "exitDelay",
 })
+_MQTT_SCOPED_REPORT_METADATA = frozenset({
+    "utcTime", "eventTime", "time", "lastTime", "clientToken", "version",
+    "timestamp", "msgId", "messageId",
+})
+_STATION_SCALAR_SCOPE_FIELDS = frozenset({"coLevel", "groupId"})
 
 KEYPAD_CODE_EVENT_TYPE = "xsense_keypad_code"
 SELF_TEST_EVENT_TYPE = "xsense_self_test"
@@ -956,6 +961,8 @@ class XSenseDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
 
         if self.xsense and self.xsense.houses:
             for h in self.xsense.houses.values():
+                if not _house_needs_cloud_mqtt(h):
+                    continue
                 mqtt = self.mqtt_server(h.mqtt_server)
                 if not mqtt:
                     mqtt = self.setup_mqtt(h)
@@ -2127,6 +2134,9 @@ class XSenseDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         refresh_parent_availability = False
         skip_published_availability = None
         availability_observations = None
+        station_field_deltas = False
+        child_payload_deltas = False
+        partial_child_report = False
         if target_device_sn and target_device_sn != station.sn:
             get_device_by_sn = getattr(station, "get_device_by_sn", None)
             if callable(get_device_by_sn):
@@ -2139,8 +2149,11 @@ class XSenseDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             # This parser branch applies every field to this child, not the
             # station. Use that same target for discovery and state writes.
             station_data.pop("devs", None)
+            wrapped_child_report = {"devs": {target_device_sn: station_data}}
+            child_payload_deltas = _mqtt_child_report_has_deltas(station, wrapped_child_report)
+            partial_child_report = _mqtt_partial_child_report(station, wrapped_child_report)
             child_write_scope = _mqtt_child_write_scope(
-                station, {"devs": {target_device_sn: station_data}}
+                station, wrapped_child_report
             )
             self.xsense.parse_get_state(
                 station,
@@ -2165,6 +2178,11 @@ class XSenseDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     # Keep writes for controls that recover, even if HA still
                     # shows an available state from before the disconnect.
                     skip_published_availability = False
+            station_field_deltas = _mqtt_station_fields_differ(station, station_data)
+            child_payload_deltas = _mqtt_child_report_has_deltas(station, station_data)
+            if _mqtt_coordinator_device_index_drift(self, station):
+                child_payload_deltas = True
+            partial_child_report = _mqtt_partial_child_report(station, station_data)
             child_write_scope = _mqtt_child_write_scope(
                 station, station_data, published=published,
                 allow_parent_availability=refresh_parent_availability,
@@ -2201,7 +2219,15 @@ class XSenseDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             station if child_write_scope is not None and (not child_write_scope or refresh_parent_availability) else None
         )
         try:
-            self._async_notify_mqtt_station(station)
+            if not _mqtt_skip_station_listener_notify(
+                child_write_scope,
+                refresh_parent_availability=refresh_parent_availability,
+                station_field_deltas=station_field_deltas,
+                child_payload_deltas=child_payload_deltas,
+                partial_child_report=partial_child_report,
+                availability_observations=availability_observations,
+            ):
+                self._async_notify_mqtt_station(station)
         finally:
             self._mqtt_child_write_scope = previous_scope
             self._mqtt_rssi_write_station = previous_rssi_station
@@ -2421,6 +2447,129 @@ class XSenseDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             )
 
 
+
+
+def _station_uses_cloud_mqtt(station) -> bool:
+    """True when this station should keep an AWS IoT MQTT session."""
+    if is_camera_entity(station):
+        return True
+    if _second_generation_hub(station):
+        return bool(getattr(station, "devices", None))
+    return True
+
+
+def _house_needs_cloud_mqtt(house) -> bool:
+    stations = getattr(house, "stations", None) or {}
+    if not stations:
+        return True
+    return any(_station_uses_cloud_mqtt(station) for station in stations.values())
+
+
+def _mqtt_station_fields_differ(station, fields: dict) -> bool:
+    if not isinstance(fields, dict):
+        return False
+    data = getattr(station, "data", {}) or {}
+    for key, value in fields.items():
+        if key == "devs" or key in _MQTT_SCOPED_REPORT_METADATA:
+            continue
+        if key in _SCOPED_STATION_FIELDS | _STATION_SCALAR_SCOPE_FIELDS:
+            if data.get(key) != value:
+                return True
+            continue
+        if key in ("safeMode", "online", "onLine"):
+            if data.get(key) != value:
+                return True
+            continue
+        if key in ("stationSN", "stationSn"):
+            continue
+        return True
+    return False
+
+
+
+
+def _mqtt_partial_child_report(station, fields: dict) -> bool:
+    station_children = getattr(station, "devices", None) or {}
+    if len(station_children) < 2:
+        return False
+    children = fields.get("devs")
+    if isinstance(children, (dict, list)):
+        reported = 0
+        for key, state in _child_state_items(children):
+            if not isinstance(state, dict):
+                continue
+            child = _state_child_device(station, key, state)
+            if child is not None:
+                reported += 1
+        return 0 < reported < len(station_children)
+    target_sn = _mqtt_target_device_sn(fields)
+    if target_sn not in (None, "", getattr(station, "sn", None)):
+        return True
+    return False
+
+
+def _mqtt_child_report_has_deltas(station, fields: dict) -> bool:
+    children = fields.get("devs")
+    if not isinstance(children, (dict, list)):
+        return False
+    for key, state in _child_state_items(children):
+        if not isinstance(state, dict):
+            return True
+        child = _state_child_device(station, key, state)
+        if child is None:
+            return True
+        if _child_mqtt_payload_changes_state(child, state):
+            return True
+    return False
+
+
+def _mqtt_coordinator_device_index_drift(coordinator, station) -> bool:
+    coordinator_devices = (getattr(coordinator, "data", None) or {}).get("devices") or {}
+    if not coordinator_devices:
+        return False
+    return any(device_id not in coordinator_devices for device_id in getattr(station, "devices", {}))
+
+
+def _mqtt_skip_station_listener_notify(
+    child_write_scope,
+    *,
+    refresh_parent_availability: bool = False,
+    station_field_deltas: bool = False,
+    child_payload_deltas: bool = False,
+    partial_child_report: bool = False,
+    availability_observations=None,
+) -> bool:
+    if (
+        child_write_scope is None
+        or refresh_parent_availability
+        or availability_observations is not None
+        or child_write_scope
+        or child_payload_deltas
+        or station_field_deltas
+        or partial_child_report
+    ):
+        return False
+    return True
+
+
+def _child_mqtt_payload_changes_state(child, state: dict) -> bool:
+    data = getattr(child, "data", None) or {}
+    for key, value in state.items():
+        existing = data.get(key)
+        if existing == value:
+            continue
+        existing_bool = bool_state(existing)
+        incoming_bool = bool_state(value)
+        if (
+            existing_bool is not None
+            and incoming_bool is not None
+            and existing_bool == incoming_bool
+        ):
+            continue
+        return True
+    return False
+
+
 def _mqtt_child_write_scope(station, report, *, published=False, allow_parent_availability=False):
     """Narrow child writes only for known children or station-only network data."""
     from .entity import _serial_identity
@@ -2443,6 +2592,8 @@ def _mqtt_child_write_scope(station, report, *, published=False, allow_parent_av
         # and parent alarm context.
         for key in fields:
             if key == "devs" or key in _SCOPED_STATION_FIELDS:
+                continue
+            if key in _MQTT_SCOPED_REPORT_METADATA or key in _STATION_SCALAR_SCOPE_FIELDS:
                 continue
             if allow_parent_availability and key in ("online", "onLine"):
                 continue
@@ -2477,6 +2628,20 @@ def _mqtt_child_write_scope(station, report, *, published=False, allow_parent_av
         if identity is None:
             return None
         identities.add(identity)
+    if identities and not allow_parent_availability:
+        changed = set()
+        for key, state in _child_state_items(children):
+            if not isinstance(state, dict):
+                continue
+            child = _state_child_device(station, key, state)
+            if child is None:
+                continue
+            identity = _serial_identity(child)
+            if identity is None or identity not in identities:
+                continue
+            if _child_mqtt_payload_changes_state(child, state):
+                changed.add(identity)
+        identities = changed
     return frozenset(identities)
 
 
