@@ -281,6 +281,12 @@
       },
       "reset_co_peak": {
         "name": "Atur ulang puncak CO"
+      },
+      "trigger_sos": {
+        "name": "Picu alarm SOS"
+      },
+      "cancel_sos": {
+        "name": "Batalkan alarm SOS"
       }
     },
     "event": {

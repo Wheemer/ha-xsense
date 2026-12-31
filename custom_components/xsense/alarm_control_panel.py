@@ -1,4 +1,4 @@
-"""Alarm control panel platform for X-Sense SBS50 burglar alarm mode."""
+"""Alarm control panel for second-generation X-Sense hubs (SBS50, SBS0A)."""
 
 from __future__ import annotations
 
@@ -23,6 +23,7 @@ from homeassistant.helpers.event import async_call_later
 from homeassistant.helpers.translation import async_get_translations
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
+from .python_xsense.entity_map import _SECOND_GENERATION_HUB_TYPES
 from .runtime import get_entry_coordinator
 from .const import DOMAIN, MANUFACTURER
 from .coordinator import XSenseDataUpdateCoordinator
@@ -144,8 +145,8 @@ ALARM_PANEL_SECURITY_DEVICE_TYPES = {"SDS0A", "SMS0A", "SKP0A"}
 
 
 def station_supports_alarm_panel(station) -> bool:
-    """Return whether the APK exposes SBS50 security alarm modes."""
-    if station.type != "SBS50":
+    """Return whether the APK exposes second-gen security alarm modes."""
+    if station.type not in _SECOND_GENERATION_HUB_TYPES:
         return False
 
     return any(
@@ -171,10 +172,9 @@ class XSenseAlarmControlPanel(
     CoordinatorEntity[XSenseDataUpdateCoordinator],
     AlarmControlPanelEntity,
 ):
-    """Alarm control panel for the X-Sense SBS50.
+    """Alarm control panel for SBS50/SBS0A hubs.
 
-    The X-Sense app writes desired state to the `2nd_appmode` AWS IoT shadow.
-    The base station confirms the resulting state through `2nd_safemode`.
+    The app writes desired state to `2nd_appmode` and confirms via `2nd_safemode`.
     """
 
     _attr_supported_features = (

@@ -1,34 +1,34 @@
 {
   "config": {
     "abort": {
-      "already_configured": "Laite on jo määritetty",
+      "already_configured": "Laite on jo m\u00e4\u00e4ritetty",
       "reauth_successful": "Uudelleentodennus onnistui",
-      "reconfigure_successful": "Uudelleenmääritys onnistui",
-      "unique_id_mismatch": "Kirjaudu sisään samalla X-Sense-tilillä, joka on liitetty tähän tietueeseen."
+      "reconfigure_successful": "Uudelleenm\u00e4\u00e4ritys onnistui",
+      "unique_id_mismatch": "Kirjaudu sis\u00e4\u00e4n samalla X-Sense-tilill\u00e4, joka on liitetty t\u00e4h\u00e4n tietueeseen."
     },
     "error": {
-      "cannot_connect": "Yhteyden muodostaminen epäonnistui",
+      "cannot_connect": "Yhteyden muodostaminen ep\u00e4onnistui",
       "invalid_auth": "Virheellinen todennus",
       "unknown": "Odottamaton virhe",
-      "house_required": "Valitse vähintään yksi koti."
+      "house_required": "Valitse v\u00e4hint\u00e4\u00e4n yksi koti."
     },
     "step": {
       "reauth_confirm": {
-        "description": "Kirjaudu uudelleen sisään X-Sense-tililläsi.",
+        "description": "Kirjaudu uudelleen sis\u00e4\u00e4n X-Sense-tilill\u00e4si.",
         "data": {
           "email": "E-mail",
           "password": "Salasana"
         }
       },
       "reconfigure": {
-        "description": "Päivitä tämän integroinnin käyttämä X-Sense-tili.",
+        "description": "P\u00e4ivit\u00e4 t\u00e4m\u00e4n integroinnin k\u00e4ytt\u00e4m\u00e4 X-Sense-tili.",
         "data": {
           "email": "E-mail",
           "password": "Salasana"
         }
       },
       "user": {
-        "description": "Kirjaudu sisään X-Sense-tililläsi.",
+        "description": "Kirjaudu sis\u00e4\u00e4n X-Sense-tilill\u00e4si.",
         "data": {
           "email": "E-mail",
           "password": "Salasana"
@@ -38,35 +38,35 @@
         "data": {
           "house_ids": "Kodit"
         },
-        "description": "Valitse, mitkä X-Sense-kodit ovat saatavilla Home Assistantissa."
+        "description": "Valitse, mitk\u00e4 X-Sense-kodit ovat saatavilla Home Assistantissa."
       }
     }
   },
   "options": {
     "step": {
       "init": {
-        "description": "Oletuksena on vain toisto: tallenteet välitetään Home Assistantin kautta toiston aikana ilman kokonaisten leikkeiden säilyttämistä. Valitse paikallisten tallenteiden säilytys, jos haluat pitää leikkeet Home Assistantin mediassa määritettyjen ikä- ja kokorajojen mukaan. Taustasynkronointi toimii vain säilytystilassa.",
+        "description": "Oletuksena on vain toisto: tallenteet v\u00e4litet\u00e4\u00e4n Home Assistantin kautta toiston aikana ilman kokonaisten leikkeiden s\u00e4ilytt\u00e4mist\u00e4. Valitse paikallisten tallenteiden s\u00e4ilytys, jos haluat pit\u00e4\u00e4 leikkeet Home Assistantin mediassa m\u00e4\u00e4ritettyjen ik\u00e4- ja kokorajojen mukaan. Taustasynkronointi toimii vain s\u00e4ilytystilassa.",
         "data": {
           "recording_media_sync_enabled": "Tallennusmedian synkronointi",
-          "recording_media_sync_hours": "Taustasynkronointiväli",
-          "recording_media_storage_path": "Tallennusvälimuistikansio",
+          "recording_media_sync_hours": "Taustasynkronointiv\u00e4li",
+          "recording_media_storage_path": "Tallennusv\u00e4limuistikansio",
           "recording_notification_quality": "Ilmoituksen tallennuslaatu",
-          "recording_media_days_order": "Tallennuspäivän tilaus",
+          "recording_media_days_order": "Tallennusp\u00e4iv\u00e4n tilaus",
           "recording_media_clips_order": "Tallennusleikkeen tilaus",
-          "recording_cache_retention_days": "Tallennusvälimuistin säilytys",
-          "recording_cache_max_size_mb": "Tallennusvälimuistin enimmäiskoko",
+          "recording_cache_retention_days": "Tallennusv\u00e4limuistin s\u00e4ilytys",
+          "recording_cache_max_size_mb": "Tallennusv\u00e4limuistin enimm\u00e4iskoko",
           "recording_cache_mode": "Tallenteiden tallennustila"
         },
         "data_description": {
-          "recording_media_sync_enabled": "Tallenna viimeisimmät tallenteet automaattisesti välimuistiin. Tämä käyttää tallennustilaa ja saattaa herättää kamerat useammin.",
-          "recording_media_sync_hours": "Kuinka usein normaalin taustasynkronoinnin tulee olla käynnissä. Viimeisimmät tallenteet tarkistetaan muutaman minuutin välein, kun synkronointi on käytössä.",
-          "recording_media_storage_path": "Käytä /media-kohdassa olevaa kansiota. Uudet välimuistissa olevat videot ja pikkukuvat tallennetaan tänne.",
+          "recording_media_sync_enabled": "Tallenna viimeisimm\u00e4t tallenteet automaattisesti v\u00e4limuistiin. T\u00e4m\u00e4 k\u00e4ytt\u00e4\u00e4 tallennustilaa ja saattaa her\u00e4tt\u00e4\u00e4 kamerat useammin.",
+          "recording_media_sync_hours": "Kuinka usein normaalin taustasynkronoinnin tulee olla k\u00e4ynniss\u00e4. Viimeisimm\u00e4t tallenteet tarkistetaan muutaman minuutin v\u00e4lein, kun synkronointi on k\u00e4yt\u00f6ss\u00e4.",
+          "recording_media_storage_path": "K\u00e4yt\u00e4 /media-kohdassa olevaa kansiota. Uudet v\u00e4limuistissa olevat videot ja pikkukuvat tallennetaan t\u00e4nne.",
           "recording_notification_quality": "HD suosii tallenteiden korkeamman resoluution URL-osoitteita. SD suosii vakioresoluutiota, kun X-Sense tarjoaa sen.",
-          "recording_media_days_order": "Valitse, näkyvätkö tallenteiden katseluohjelmassa ensin uudemmat vai vanhemmat päivät.",
-          "recording_media_clips_order": "Valitse, näkyvätkö uudemmat vai vanhemmat leikkeet ensimmäisenä joka päivä.",
-          "recording_cache_retention_days": "Poista paikalliset välimuistitallenteet tämän monen päivän jälkeen. X-Sense-pilvi- ja SD-kortin tallennukset eivät muutu.",
-          "recording_cache_max_size_mb": "Paikallisen välimuistin enimmäiskoko megatavuina. Kun raja saavutetaan, ensin poistetaan tallenteet, joiden viimeisestä katselusta on kulunut eniten aikaa.",
-          "recording_cache_mode": "Vain toisto välittää HLS-median pyydettäessä Home Assistantin kautta säilyttämättä kokonaisia leikkeitä. Säilytystila pitää paikalliset kopiot alla olevien rajojen mukaan."
+          "recording_media_days_order": "Valitse, n\u00e4kyv\u00e4tk\u00f6 tallenteiden katseluohjelmassa ensin uudemmat vai vanhemmat p\u00e4iv\u00e4t.",
+          "recording_media_clips_order": "Valitse, n\u00e4kyv\u00e4tk\u00f6 uudemmat vai vanhemmat leikkeet ensimm\u00e4isen\u00e4 joka p\u00e4iv\u00e4.",
+          "recording_cache_retention_days": "Poista paikalliset v\u00e4limuistitallenteet t\u00e4m\u00e4n monen p\u00e4iv\u00e4n j\u00e4lkeen. X-Sense-pilvi- ja SD-kortin tallennukset eiv\u00e4t muutu.",
+          "recording_cache_max_size_mb": "Paikallisen v\u00e4limuistin enimm\u00e4iskoko megatavuina. Kun raja saavutetaan, ensin poistetaan tallenteet, joiden viimeisest\u00e4 katselusta on kulunut eniten aikaa.",
+          "recording_cache_mode": "Vain toisto v\u00e4litt\u00e4\u00e4 HLS-median pyydett\u00e4ess\u00e4 Home Assistantin kautta s\u00e4ilytt\u00e4m\u00e4tt\u00e4 kokonaisia leikkeit\u00e4. S\u00e4ilytystila pit\u00e4\u00e4 paikalliset kopiot alla olevien rajojen mukaan."
         },
         "menu_options": {
           "backup": "Varmuuskopio",
@@ -80,36 +80,36 @@
         "title": "X-Sense: Varmuuskopio",
         "description": "[Varmuuskopio](/xsense-backup): Vie ja tuo asetuksia.",
         "data": {
-          "backup_panel_enabled": "Näytä varmuuskopiointipaneeli"
+          "backup_panel_enabled": "N\u00e4yt\u00e4 varmuuskopiointipaneeli"
         }
       },
       "confirm_recording_media_storage_path": {
-        "description": "Tallennusvälimuistikansio vaihtuu `{old_path}`-kansiosta `{new_path}`-kansioon. Olemassa olevia välimuistissa olevia videoita ja pikkukuvia ei siirretä automaattisesti. Siirrä ensin olemassa olevat `hls`, `videos`- ja `thumbs`-kansiot, jos haluat säilyttää vanhat välimuistitallenteet."
+        "description": "Tallennusv\u00e4limuistikansio vaihtuu `{old_path}`-kansiosta `{new_path}`-kansioon. Olemassa olevia v\u00e4limuistissa olevia videoita ja pikkukuvia ei siirret\u00e4 automaattisesti. Siirr\u00e4 ensin olemassa olevat `hls`, `videos`- ja `thumbs`-kansiot, jos haluat s\u00e4ilytt\u00e4\u00e4 vanhat v\u00e4limuistitallenteet."
       },
       "local_mqtt": {
         "title": "Paikallinen MQTT (SBS50)",
-        "description": "Vain paikallinen MQTT koskee tämän SBS50:n tuettuja ilmaisimia. Niiden vain pilvessä toimivat ohjaukset ja mittaustiedot eivät ole käytettävissä; muut asemat ja kamerat säilyttävät pilviyhteytensä.",
+        "description": "Vain paikallinen MQTT koskee t\u00e4m\u00e4n SBS50:n tuettuja ilmaisimia. Niiden vain pilvess\u00e4 toimivat ohjaukset ja mittaustiedot eiv\u00e4t ole k\u00e4ytett\u00e4viss\u00e4; muut asemat ja kamerat s\u00e4ilytt\u00e4v\u00e4t pilviyhteytens\u00e4.",
         "data": {
           "station": "Tukiasema",
-          "change_broker": "Muuta tallennettuja välittäjäasetuksia",
-          "local_only": "Käytä vain paikallista MQTT:tä tälle SBS50:lle"
+          "change_broker": "Muuta tallennettuja v\u00e4litt\u00e4j\u00e4asetuksia",
+          "local_only": "K\u00e4yt\u00e4 vain paikallista MQTT:t\u00e4 t\u00e4lle SBS50:lle"
         }
       },
       "local_mqtt_path": {
         "title": "Paikallinen MQTT (SBS50)",
-        "description": "Säilytä nykyiset asetukset, jos asema julkaisee jo Home Assistantin välittäjälle. Muuta niitä vain tarvittaessa.",
+        "description": "S\u00e4ilyt\u00e4 nykyiset asetukset, jos asema julkaisee jo Home Assistantin v\u00e4litt\u00e4j\u00e4lle. Muuta niit\u00e4 vain tarvittaessa.",
         "menu_options": {
-          "local_mqtt_existing": "Käytä nykyisiä asetuksia",
-          "local_mqtt_broker": "Muuta tallennettuja välittäjäasetuksia"
+          "local_mqtt_existing": "K\u00e4yt\u00e4 nykyisi\u00e4 asetuksia",
+          "local_mqtt_broker": "Muuta tallennettuja v\u00e4litt\u00e4j\u00e4asetuksia"
         }
       },
       "local_mqtt_broker": {
         "title": "Paikallinen MQTT (SBS50)",
-        "description": "Käytä SBS50:n tavoittamaa IPv4-osoitetta ja porttia sekä sen välittäjätiliä. Käytä Mosquittossa Home Assistant -isännän LAN-osoitetta ja verkkoasetuksissa avattua porttia.",
+        "description": "K\u00e4yt\u00e4 SBS50:n tavoittamaa IPv4-osoitetta ja porttia sek\u00e4 sen v\u00e4litt\u00e4j\u00e4tili\u00e4. K\u00e4yt\u00e4 Mosquittossa Home Assistant -is\u00e4nn\u00e4n LAN-osoitetta ja verkkoasetuksissa avattua porttia.",
         "data": {
-          "host": "Välittäjän IPv4-osoite",
-          "port": "Välittäjän portti",
-          "username": "Käyttäjätunnus",
+          "host": "V\u00e4litt\u00e4j\u00e4n IPv4-osoite",
+          "port": "V\u00e4litt\u00e4j\u00e4n portti",
+          "username": "K\u00e4ytt\u00e4j\u00e4tunnus",
           "password": "Salasana"
         }
       },
@@ -125,46 +125,46 @@
       },
       "local_mqtt_transport": {
         "title": "Laitteen yhteys",
-        "description": "Vain paikallinen MQTT koskee tämän SBS50:n tuettuja ilmaisimia. Niiden vain pilvessä toimivat ohjaukset ja mittaustiedot eivät ole käytettävissä; muut asemat ja kamerat säilyttävät pilviyhteytensä.",
+        "description": "Vain paikallinen MQTT koskee t\u00e4m\u00e4n SBS50:n tuettuja ilmaisimia. Niiden vain pilvess\u00e4 toimivat ohjaukset ja mittaustiedot eiv\u00e4t ole k\u00e4ytett\u00e4viss\u00e4; muut asemat ja kamerat s\u00e4ilytt\u00e4v\u00e4t pilviyhteytens\u00e4.",
         "data": {
-          "local_only": "Käytä vain paikallista MQTT:tä"
+          "local_only": "K\u00e4yt\u00e4 vain paikallista MQTT:t\u00e4"
         }
       },
       "houses": {
         "data": {
           "house_ids": "Kodit"
         },
-        "description": "Valitse, mitkä X-Sense-kodit pysyvät saatavilla Home Assistantissa."
+        "description": "Valitse, mitk\u00e4 X-Sense-kodit pysyv\u00e4t saatavilla Home Assistantissa."
       }
     },
     "error": {
-      "local_mqtt_unavailable": "Yhdistä ensin Home Assistantin MQTT-integraatio välittäjään.",
-      "local_mqtt_station_not_connected": "SBS50 ei ole vielä ilmoittanut yhteydestä MQTT-välittäjään. Sen ilmaisimet käyttävät edelleen pilveä. Yritä uudelleen yhteyden muodostuttua.",
-      "local_mqtt_invalid_host": "Anna välittäjän IPv4-osoite, älä isäntänimeä tai URL-osoitetta.",
-      "invalid_recording_media_path": "Käytä /media-kohdassa olevaa kansiota.",
-      "local_mqtt_failed": "Paikallisen MQTT:n määritys epäonnistui.",
-      "local_mqtt_settings_cloud_required": "Laitteen SBS50 asetukset edellyttävät yhdistettyä X-Sense-pilven MQTT-istuntoa.",
+      "local_mqtt_unavailable": "Yhdist\u00e4 ensin Home Assistantin MQTT-integraatio v\u00e4litt\u00e4j\u00e4\u00e4n.",
+      "local_mqtt_station_not_connected": "SBS50 ei ole viel\u00e4 ilmoittanut yhteydest\u00e4 MQTT-v\u00e4litt\u00e4j\u00e4\u00e4n. Sen ilmaisimet k\u00e4ytt\u00e4v\u00e4t edelleen pilve\u00e4. Yrit\u00e4 uudelleen yhteyden muodostuttua.",
+      "local_mqtt_invalid_host": "Anna v\u00e4litt\u00e4j\u00e4n IPv4-osoite, \u00e4l\u00e4 is\u00e4nt\u00e4nime\u00e4 tai URL-osoitetta.",
+      "invalid_recording_media_path": "K\u00e4yt\u00e4 /media-kohdassa olevaa kansiota.",
+      "local_mqtt_failed": "Paikallisen MQTT:n m\u00e4\u00e4ritys ep\u00e4onnistui.",
+      "local_mqtt_settings_cloud_required": "Laitteen SBS50 asetukset edellytt\u00e4v\u00e4t yhdistetty\u00e4 X-Sense-pilven MQTT-istuntoa.",
       "local_mqtt_settings_pending": "Laitteen SBS50 asetusmuutos odottaa jo vahvistusta.",
       "local_mqtt_settings_disconnected": "X-Sense-pilven MQTT-yhteys katkesi ennen asetusten tallentamista.",
-      "local_mqtt_broker_rejected": "SBS50 hylkäsi välittäjän määritykset.",
-      "local_mqtt_broker_unconfirmed": "SBS50 ei vahvistanut välittäjän asetuksia tai yhteyttä.",
-      "local_mqtt_broker_firmware_required": "Paikallinen MQTT edellyttää SBS50-laiteohjelmistoa 1.7.0 tai uudempaa.",
-      "house_required": "Valitse vähintään yksi koti."
+      "local_mqtt_broker_rejected": "SBS50 hylk\u00e4si v\u00e4litt\u00e4j\u00e4n m\u00e4\u00e4ritykset.",
+      "local_mqtt_broker_unconfirmed": "SBS50 ei vahvistanut v\u00e4litt\u00e4j\u00e4n asetuksia tai yhteytt\u00e4.",
+      "local_mqtt_broker_firmware_required": "Paikallinen MQTT edellytt\u00e4\u00e4 SBS50-laiteohjelmistoa 1.7.0 tai uudempaa.",
+      "house_required": "Valitse v\u00e4hint\u00e4\u00e4n yksi koti."
     },
     "abort": {
       "local_mqtt_existing": "Aseman asetuksia ei muutettu. Valitse laitteen yhteysasetuksissa vain paikallinen MQTT tuetuille ilmaisimille.",
-      "local_mqtt_unavailable": "Yhdistä ensin Home Assistantin MQTT-integraatio välittäjään.",
-      "local_mqtt_station_not_connected": "SBS50 ei ole vielä ilmoittanut yhteydestä MQTT-välittäjään. Sen ilmaisimet käyttävät edelleen pilveä. Yritä uudelleen yhteyden muodostuttua.",
-      "no_options": "Tälle X-Sense-tilille ei ole määritettäviä vaihtoehtoja.",
-      "local_mqtt_configured": "Asetukset lähetetty; tarkista yhteys X-Sense-sovelluksessa.",
-      "cannot_connect": "Yhteyden muodostaminen epäonnistui",
+      "local_mqtt_unavailable": "Yhdist\u00e4 ensin Home Assistantin MQTT-integraatio v\u00e4litt\u00e4j\u00e4\u00e4n.",
+      "local_mqtt_station_not_connected": "SBS50 ei ole viel\u00e4 ilmoittanut yhteydest\u00e4 MQTT-v\u00e4litt\u00e4j\u00e4\u00e4n. Sen ilmaisimet k\u00e4ytt\u00e4v\u00e4t edelleen pilve\u00e4. Yrit\u00e4 uudelleen yhteyden muodostuttua.",
+      "no_options": "T\u00e4lle X-Sense-tilille ei ole m\u00e4\u00e4ritett\u00e4vi\u00e4 vaihtoehtoja.",
+      "local_mqtt_configured": "Asetukset l\u00e4hetetty; tarkista yhteys X-Sense-sovelluksessa.",
+      "cannot_connect": "Yhteyden muodostaminen ep\u00e4onnistui",
       "invalid_auth": "Virheellinen todennus"
     }
   },
   "entity": {
     "binary_sensor": {
       "fault_status": {
-        "name": "Toimintahäiriö"
+        "name": "Toimintah\u00e4iri\u00f6"
       },
       "connected": {
         "name": "Yhdistetty"
@@ -176,10 +176,10 @@
         "name": "Aktivoitu"
       },
       "low_co_warning": {
-        "name": "Varoitus pienestä häkäpitoisuudesta"
+        "name": "Varoitus pienest\u00e4 h\u00e4k\u00e4pitoisuudesta"
       },
       "alarm_status": {
-        "name": "Hälytyksen tila"
+        "name": "H\u00e4lytyksen tila"
       },
       "door": {
         "name": "Ovi"
@@ -191,16 +191,16 @@
         "name": "Verkkovirta katkaistu"
       },
       "battery_end_of_use": {
-        "name": "Akun käyttöiän loppu"
+        "name": "Akun k\u00e4ytt\u00f6i\u00e4n loppu"
       },
       "is_life_end": {
-        "name": "Käyttöiän loppu"
+        "name": "K\u00e4ytt\u00f6i\u00e4n loppu"
       },
       "armed": {
         "name": "Valvonta kytketty"
       },
       "moved": {
-        "name": "Liikettä havaittu"
+        "name": "Liikett\u00e4 havaittu"
       },
       "usb_charge": {
         "name": "USB-lataus"
@@ -218,22 +218,22 @@
         "name": "Aktivoitu"
       },
       "fire_drill_active": {
-        "name": "Hälytysharjoitus käynnissä"
+        "name": "H\u00e4lytysharjoitus k\u00e4ynniss\u00e4"
       },
       "alarm_active": {
-        "name": "Hälytys aktiivinen"
+        "name": "H\u00e4lytys aktiivinen"
       },
       "initiative_alarm": {
-        "name": "Hälytyksen käynnistänyt laite"
+        "name": "H\u00e4lytyksen k\u00e4ynnist\u00e4nyt laite"
       },
       "test_active": {
-        "name": "Laitetesti käynnissä"
+        "name": "Laitetesti k\u00e4ynniss\u00e4"
       },
       "mute": {
         "name": "Laite hiljennetty"
       },
       "alarm_sound_enabled": {
-        "name": "Hälytysääni"
+        "name": "H\u00e4lytys\u00e4\u00e4ni"
       },
       "app_tip_enabled": {
         "name": "Sovelluksen ilmoitukset"
@@ -242,45 +242,51 @@
         "name": "Aikatauluilmoitukset"
       },
       "water_alarm_status": {
-        "name": "Vesivuotohälytys"
+        "name": "Vesivuotoh\u00e4lytys"
       },
       "water_mute_status": {
-        "name": "Vesivuotohälytys vaimennettu"
+        "name": "Vesivuotoh\u00e4lytys vaimennettu"
       },
       "temperature_alarm_status": {
-        "name": "Lämpötilahälytys"
+        "name": "L\u00e4mp\u00f6tilah\u00e4lytys"
       },
       "temperature_mute_status": {
-        "name": "Lämpötilahälytys vaimennettu"
+        "name": "L\u00e4mp\u00f6tilah\u00e4lytys vaimennettu"
       },
       "timezone_enabled": {
-        "name": "Laitteen aikavyöhyke käytössä"
+        "name": "Laitteen aikavy\u00f6hyke k\u00e4yt\u00f6ss\u00e4"
       },
       "timezone_valid": {
-        "name": "Laitteen aikavyöhyke kelvollinen"
+        "name": "Laitteen aikavy\u00f6hyke kelvollinen"
       }
     },
     "button": {
       "gas_drill": {
-        "name": "Kaasuhälytysharjoitus"
+        "name": "Kaasuh\u00e4lytysharjoitus"
       },
       "co_drill": {
-        "name": "Häkähälytysharjoitus"
+        "name": "H\u00e4k\u00e4h\u00e4lytysharjoitus"
       },
       "fire_drill": {
-        "name": "Hälytysharjoitus"
+        "name": "H\u00e4lytysharjoitus"
       },
       "test": {
         "name": "Laitteen testi"
       },
       "mute": {
-        "name": "Mykistä"
+        "name": "Mykist\u00e4"
       },
       "camera_wake": {
-        "name": "Herätä"
+        "name": "Her\u00e4t\u00e4"
       },
       "reset_co_peak": {
         "name": "Nollaa CO-huippuarvo"
+      },
+      "trigger_sos": {
+        "name": "Laukaise SOS-h\u00e4lytys"
+      },
+      "cancel_sos": {
+        "name": "Peruuta SOS-h\u00e4lytys"
       }
     },
     "event": {
@@ -303,12 +309,12 @@
         "state": {
           "normal": "Normaali",
           "low_battery": "Alhainen akku",
-          "malfunction": "Toimintahäiriö",
-          "end_of_life": "Käyttöiän loppu"
+          "malfunction": "Toimintah\u00e4iri\u00f6",
+          "end_of_life": "K\u00e4ytt\u00f6i\u00e4n loppu"
         }
       },
       "alarm_vol": {
-        "name": "Hälytyksen äänenvoimakkuus"
+        "name": "H\u00e4lytyksen \u00e4\u00e4nenvoimakkuus"
       },
       "wifi_rssi": {
         "name": "Wi-Fi Signaalin voimakkuus"
@@ -337,14 +343,14 @@
           "no_signal": "Ei signaalia",
           "weak": "Heikko",
           "moderate": "Kohtalainen",
-          "good": "Hyvä"
+          "good": "Hyv\u00e4"
         }
       },
       "sw_version": {
         "name": "Ohjelmistoversio"
       },
       "voice_vol": {
-        "name": "Äänenvoimakkuus"
+        "name": "\u00c4\u00e4nenvoimakkuus"
       },
       "wifi_ssid": {
         "name": "SSID"
@@ -356,8 +362,8 @@
         "name": "Laitetestin tulos",
         "state": {
           "not_run": "Ei suoritettu",
-          "success": "Menestystä",
-          "failed": "Epäonnistui"
+          "success": "Menestyst\u00e4",
+          "failed": "Ep\u00e4onnistui"
         }
       },
       "last_self_test_time": {
@@ -367,19 +373,19 @@
         "name": "Radonpitoisuus"
       },
       "radon_long_term_day": {
-        "name": "Pitkän aikavälin radonpäivät"
+        "name": "Pitk\u00e4n aikav\u00e4lin radonp\u00e4iv\u00e4t"
       },
       "radon_1_day": {
-        "name": "1 päivän radonitaso"
+        "name": "1 p\u00e4iv\u00e4n radonitaso"
       },
       "radon_7_day": {
-        "name": "7 päivän radonitaso"
+        "name": "7 p\u00e4iv\u00e4n radonitaso"
       },
       "radon_30_day": {
-        "name": "30 päivän radonitaso"
+        "name": "30 p\u00e4iv\u00e4n radonitaso"
       },
       "radon_90_day": {
-        "name": "90 päivän radonitaso"
+        "name": "90 p\u00e4iv\u00e4n radonitaso"
       },
       "radon_peak": {
         "name": "Radonin huipputaso"
@@ -421,7 +427,7 @@
         "name": "SD-kortin kokonaiskapasiteetti"
       },
       "camera_sd_card_used": {
-        "name": "SD-kortin käytetty tila"
+        "name": "SD-kortin k\u00e4ytetty tila"
       },
       "camera_activated_time": {
         "name": "Kameran aktivointiaika"
@@ -433,25 +439,25 @@
         "name": "Kameran pienoiskuvan aika"
       },
       "camera_dormancy_wake_time": {
-        "name": "Kameran herätysaika"
+        "name": "Kameran her\u00e4tysaika"
       },
       "camera_dormancy_message": {
         "name": "Kameran lepotilaviesti"
       },
       "camera_time_zone_area": {
-        "name": "Laitteen aikavyöhyke"
+        "name": "Laitteen aikavy\u00f6hyke"
       },
       "smoke_edition": {
         "name": "Savuilmaisimen versio"
       },
       "standard": {
-        "name": "CO-hälytysstandardi"
+        "name": "CO-h\u00e4lytysstandardi"
       },
       "check_type": {
         "name": "Tarkistuksen tyyppi"
       },
       "pir_interval": {
-        "name": "PIR-aikaväli"
+        "name": "PIR-aikav\u00e4li"
       },
       "pir_sensitivity": {
         "name": "Anturin herkkyys"
@@ -460,10 +466,10 @@
         "name": "Vaimennusaika"
       },
       "temperature_mute_time": {
-        "name": "Lämpötilahälytyksen vaimennusaika"
+        "name": "L\u00e4mp\u00f6tilah\u00e4lytyksen vaimennusaika"
       },
       "water_mute_time": {
-        "name": "Vesivuotohälytyksen vaimennusaika"
+        "name": "Vesivuotoh\u00e4lytyksen vaimennusaika"
       },
       "short_warning": {
         "name": "Lyhytaikainen CO-varoitus"
@@ -472,19 +478,19 @@
         "name": "Lyhytaikaisen CO-varoituksen taso"
       },
       "long_warning": {
-        "name": "Pitkäaikainen CO-varoitus"
+        "name": "Pitk\u00e4aikainen CO-varoitus"
       },
       "long_warning_co": {
-        "name": "Pitkäaikaisen CO-varoituksen taso"
+        "name": "Pitk\u00e4aikaisen CO-varoituksen taso"
       },
       "alarm_occur": {
-        "name": "Hälytystapahtuma"
+        "name": "H\u00e4lytystapahtuma"
       },
       "alarm_source": {
-        "name": "Hälytyksen lähde"
+        "name": "H\u00e4lytyksen l\u00e4hde"
       },
       "re_alarm": {
-        "name": "Toistuva hälytys"
+        "name": "Toistuva h\u00e4lytys"
       },
       "time": {
         "name": "Raportointiaika"
@@ -496,16 +502,16 @@
         "name": "Laitteen testausaika"
       },
       "timezone": {
-        "name": "Laitteen aikavyöhyke"
+        "name": "Laitteen aikavy\u00f6hyke"
       },
       "zone_name": {
-        "name": "Laitteen aikavyöhyke"
+        "name": "Laitteen aikavy\u00f6hyke"
       },
       "location": {
         "name": "Sijainti"
       },
       "color": {
-        "name": "Väri"
+        "name": "V\u00e4ri"
       },
       "light_event": {
         "name": "Valotapahtuma"
@@ -525,25 +531,25 @@
     },
     "number": {
       "radon_minimum_threshold": {
-        "name": "Vihreän linjan kynnys"
+        "name": "Vihre\u00e4n linjan kynnys"
       },
       "radon_maximum_threshold": {
         "name": "Punaisen viivan kynnys"
       },
       "alarm_volume": {
-        "name": "Hälytyksen äänenvoimakkuus"
+        "name": "H\u00e4lytyksen \u00e4\u00e4nenvoimakkuus"
       },
       "voice_volume": {
-        "name": "Äänenvoimakkuus"
+        "name": "\u00c4\u00e4nenvoimakkuus"
       },
       "chirp_volume": {
-        "name": "Lyhyen merkkiäänen voimakkuus"
+        "name": "Lyhyen merkki\u00e4\u00e4nen voimakkuus"
       },
       "reminder_volume": {
-        "name": "Muistutuksen äänenvoimakkuus"
+        "name": "Muistutuksen \u00e4\u00e4nenvoimakkuus"
       },
       "temperature_adjustment": {
-        "name": "Lämpötilan kalibrointi"
+        "name": "L\u00e4mp\u00f6tilan kalibrointi"
       },
       "humidity_adjustment": {
         "name": "Suhteellisen kosteuden kalibrointi"
@@ -552,10 +558,10 @@
         "name": "Varoitusaika"
       },
       "temperature_min": {
-        "name": "Lämpötila-alue Minimi"
+        "name": "L\u00e4mp\u00f6tila-alue Minimi"
       },
       "temperature_max": {
-        "name": "Lämpötila-alue Maksimi"
+        "name": "L\u00e4mp\u00f6tila-alue Maksimi"
       },
       "humidity_min": {
         "name": "Suhteellinen kosteusalue Minimi"
@@ -564,10 +570,10 @@
         "name": "Suhteellinen kosteusalue Maksimi"
       },
       "temperature_comfort_min": {
-        "name": "Mukavuuslämpötilan minimi"
+        "name": "Mukavuusl\u00e4mp\u00f6tilan minimi"
       },
       "temperature_comfort_max": {
-        "name": "Mukavuuslämpötila Maksimi"
+        "name": "Mukavuusl\u00e4mp\u00f6tila Maksimi"
       },
       "humidity_comfort_min": {
         "name": "Mukavuus Kosteus Minimi"
@@ -588,25 +594,25 @@
         "name": "Valmiustilan kirkkaus"
       },
       "camera_alarm_volume": {
-        "name": "Hälytyksen äänenvoimakkuus"
+        "name": "H\u00e4lytyksen \u00e4\u00e4nenvoimakkuus"
       },
       "camera_voice_volume": {
-        "name": "Äänenvoimakkuus"
+        "name": "\u00c4\u00e4nenvoimakkuus"
       },
       "camera_live_speaker_volume": {
-        "name": "Kaiuttimen äänenvoimakkuus"
+        "name": "Kaiuttimen \u00e4\u00e4nenvoimakkuus"
       },
       "camera_alarm_seconds": {
-        "name": "Hälytyksen kesto"
+        "name": "H\u00e4lytyksen kesto"
       },
       "camera_night_threshold": {
-        "name": "Yönäön herkkyys"
+        "name": "Y\u00f6n\u00e4\u00f6n herkkyys"
       },
       "camera_cry_detection_level": {
         "name": "Itkun tunnistuksen herkkyys"
       },
       "camera_cooldown": {
-        "name": "Tallennusten välinen viive"
+        "name": "Tallennusten v\u00e4linen viive"
       },
       "camera_mechanical_ding_dong_duration": {
         "name": "Mekaanisen ovikellon soittoaika"
@@ -617,28 +623,28 @@
     },
     "select": {
       "alarm_tone": {
-        "name": "Hälytysääni"
+        "name": "H\u00e4lytys\u00e4\u00e4ni"
       },
       "chirp_tone": {
         "name": "Chip Tone"
       },
       "reminder_tone": {
-        "name": "Muistutusääni"
+        "name": "Muistutus\u00e4\u00e4ni"
       },
       "alarm_interval": {
-        "name": "Hälytysväli"
+        "name": "H\u00e4lytysv\u00e4li"
       },
       "reminder_time": {
         "name": "Muistutuksen aika"
       },
       "mailbox_report_interval": {
-        "name": "Tietojen raportointiväli"
+        "name": "Tietojen raportointiv\u00e4li"
       },
       "temperature_unit": {
-        "name": "Lämpötilayksikkö"
+        "name": "L\u00e4mp\u00f6tilayksikk\u00f6"
       },
       "radon_unit": {
-        "name": "Radon-yksikkö"
+        "name": "Radon-yksikk\u00f6"
       },
       "comfort_type": {
         "name": "Mukauta mukavuustasoja"
@@ -674,7 +680,7 @@
         "name": "Videon kesto"
       },
       "camera_antiflicker_rate": {
-        "name": "Välkyntätaajuus"
+        "name": "V\u00e4lkynt\u00e4taajuus"
       },
       "camera_default_codec": {
         "name": "Oletuskoodek"
@@ -683,24 +689,24 @@
         "name": "Liikkeen seuranta"
       },
       "camera_night_vision_mode": {
-        "name": "Yönäkötila"
+        "name": "Y\u00f6n\u00e4k\u00f6tila"
       },
       "camera_cooldown": {
-        "name": "Pilvitallennusten välinen viive"
+        "name": "Pilvitallennusten v\u00e4linen viive"
       },
       "camera_doorbell_ring_key": {
-        "name": "Ovikellon ääni"
+        "name": "Ovikellon \u00e4\u00e4ni"
       },
       "camera_auto_power_on_capacity": {
-        "name": "Akun varaustaso automaattista käynnistystä varten"
+        "name": "Akun varaustaso automaattista k\u00e4ynnistyst\u00e4 varten"
       },
       "radon_alarm_monitor_days": {
-        "name": "Radonin seurantapäivät"
+        "name": "Radonin seurantap\u00e4iv\u00e4t"
       }
     },
     "switch": {
       "xcg_night_mode": {
-        "name": "Yötila"
+        "name": "Y\u00f6tila"
       },
       "led_light": {
         "name": "LED-merkkivalo"
@@ -709,67 +715,67 @@
         "name": "Valo"
       },
       "alarm_enabled": {
-        "name": "Hälytys käytössä"
+        "name": "H\u00e4lytys k\u00e4yt\u00f6ss\u00e4"
       },
       "continued_alarm": {
-        "name": "Jatkuva hälytys"
+        "name": "Jatkuva h\u00e4lytys"
       },
       "mail_notice": {
         "name": "Postimuistutus"
       },
       "chirp_tone_enabled": {
-        "name": "Lyhyt merkkiääni käytössä"
+        "name": "Lyhyt merkki\u00e4\u00e4ni k\u00e4yt\u00f6ss\u00e4"
       },
       "reminder_enabled": {
-        "name": "Muistutus käytössä"
+        "name": "Muistutus k\u00e4yt\u00f6ss\u00e4"
       },
       "reminder_tone_enabled": {
-        "name": "Muistutusääni käytössä"
+        "name": "Muistutus\u00e4\u00e4ni k\u00e4yt\u00f6ss\u00e4"
       },
       "await_enabled": {
-        "name": "Valmiustilan valaistus käytössä"
+        "name": "Valmiustilan valaistus k\u00e4yt\u00f6ss\u00e4"
       },
       "pir_enabled": {
-        "name": "PIR käytössä"
+        "name": "PIR k\u00e4yt\u00f6ss\u00e4"
       },
       "sunshine_enabled": {
-        "name": "Ympäristön valon tunnistus käytössä"
+        "name": "Ymp\u00e4rist\u00f6n valon tunnistus k\u00e4yt\u00f6ss\u00e4"
       },
       "key_sound_enabled": {
-        "name": "Näppäinäänet käytössä"
+        "name": "N\u00e4pp\u00e4in\u00e4\u00e4net k\u00e4yt\u00f6ss\u00e4"
       },
       "warning_enabled": {
-        "name": "Varoitus käytössä"
+        "name": "Varoitus k\u00e4yt\u00f6ss\u00e4"
       },
       "camera_motion_detection": {
         "name": "Liikkeen tunnistus"
       },
       "camera_person_detection": {
-        "name": "Henkilön tunnistus"
+        "name": "Henkil\u00f6n tunnistus"
       },
       "camera_video_recording": {
         "name": "Tallenna video"
       },
       "camera_night_vision": {
-        "name": "Automaattinen yönäkö"
+        "name": "Automaattinen y\u00f6n\u00e4k\u00f6"
       },
       "camera_recording_light": {
         "name": "Tilan LED-merkkivalo"
       },
       "camera_alarm": {
-        "name": "Kameran hälytys"
+        "name": "Kameran h\u00e4lytys"
       },
       "camera_mirror_flip": {
-        "name": "Käännä kuvaa"
+        "name": "K\u00e4\u00e4nn\u00e4 kuvaa"
       },
       "camera_antiflicker": {
-        "name": "Välkynnän esto"
+        "name": "V\u00e4lkynn\u00e4n esto"
       },
       "camera_cry_detection": {
         "name": "Itkun tunnistus"
       },
       "camera_cooldown": {
-        "name": "Tallennusten välinen viive"
+        "name": "Tallennusten v\u00e4linen viive"
       },
       "camera_device_call": {
         "name": "Laitteen puhelut"
@@ -781,87 +787,87 @@
         "name": "Liikkeen seuranta"
       },
       "camera_voice_volume": {
-        "name": "Puheäänen voimakkuus"
+        "name": "Puhe\u00e4\u00e4nen voimakkuus"
       },
       "camera_live_audio": {
-        "name": "Suora ääni"
+        "name": "Suora \u00e4\u00e4ni"
       },
       "camera_recording_audio": {
-        "name": "Tallennuksen ääni"
+        "name": "Tallennuksen \u00e4\u00e4ni"
       },
       "camera_auto_power_on": {
-        "name": "Automaattinen käynnistys"
+        "name": "Automaattinen k\u00e4ynnistys"
       },
       "camera_white_light": {
         "name": "Valkoinen valo"
       },
       "camera_alarm_when_removed": {
-        "name": "Hälytys irrotettaessa"
+        "name": "H\u00e4lytys irrotettaessa"
       },
       "camera_sleep": {
         "name": "Lepotila"
       },
       "camera_ai_notification_person": {
-        "name": "Tekoälyilmoitus: henkilö"
+        "name": "Teko\u00e4lyilmoitus: henkil\u00f6"
       },
       "camera_ai_notification_pet": {
-        "name": "Tekoälyilmoitus: lemmikki"
+        "name": "Teko\u00e4lyilmoitus: lemmikki"
       },
       "camera_ai_notification_vehicle_enter": {
-        "name": "Tekoälyilmoitus: ajoneuvo saapuu"
+        "name": "Teko\u00e4lyilmoitus: ajoneuvo saapuu"
       },
       "camera_ai_notification_vehicle_out": {
-        "name": "Tekoälyilmoitus: ajoneuvo poistuu"
+        "name": "Teko\u00e4lyilmoitus: ajoneuvo poistuu"
       },
       "camera_ai_notification_vehicle_held_up": {
-        "name": "Tekoälyilmoitus: pysäköity ajoneuvo"
+        "name": "Teko\u00e4lyilmoitus: pys\u00e4k\u00f6ity ajoneuvo"
       },
       "camera_ai_notification_package_exist": {
-        "name": "Tekoälyilmoitus: paketti paikalla"
+        "name": "Teko\u00e4lyilmoitus: paketti paikalla"
       },
       "camera_ai_notification_package_drop_off": {
-        "name": "Tekoälyilmoitus: paketti toimitettu"
+        "name": "Teko\u00e4lyilmoitus: paketti toimitettu"
       },
       "camera_ai_notification_package_pick_up": {
-        "name": "Tekoälyilmoitus: paketti noudettu"
+        "name": "Teko\u00e4lyilmoitus: paketti noudettu"
       },
       "camera_ai_notification_other": {
-        "name": "Muut tekoälyilmoitukset"
+        "name": "Muut teko\u00e4lyilmoitukset"
       },
       "camera_ai_assistant_person": {
-        "name": "Tekoälyavustaja: henkilöt"
+        "name": "Teko\u00e4lyavustaja: henkil\u00f6t"
       },
       "camera_ai_assistant_pet": {
-        "name": "Tekoälyavustaja: lemmikit"
+        "name": "Teko\u00e4lyavustaja: lemmikit"
       },
       "camera_ai_assistant_vehicle": {
-        "name": "Tekoälyavustaja: ajoneuvot"
+        "name": "Teko\u00e4lyavustaja: ajoneuvot"
       },
       "camera_ai_assistant_package": {
-        "name": "Tekoälyavustaja: paketit"
+        "name": "Teko\u00e4lyavustaja: paketit"
       },
       "low_temperature_alarm_enabled": {
-        "name": "Alhaisen lämpötilan hälytys"
+        "name": "Alhaisen l\u00e4mp\u00f6tilan h\u00e4lytys"
       },
       "radon_alarm_enabled": {
         "name": "Radonvaroitustila"
       },
       "motion_walk_test": {
-        "name": "Liikkeen kävelytesti"
+        "name": "Liikkeen k\u00e4velytesti"
       }
     },
     "alarm_control_panel": {
       "alarm": {
-        "name": "Hälytys"
+        "name": "H\u00e4lytys"
       }
     }
   },
   "exceptions": {
     "station_unavailable": {
-      "message": "X-Sense-asema ei ole enää käytettävissä"
+      "message": "X-Sense-asema ei ole en\u00e4\u00e4 k\u00e4ytett\u00e4viss\u00e4"
     },
     "entity_unavailable": {
-      "message": "X-Sense-entiteetti ei ole enää käytettävissä"
+      "message": "X-Sense-entiteetti ei ole en\u00e4\u00e4 k\u00e4ytett\u00e4viss\u00e4"
     },
     "mqtt_not_connected": {
       "message": "X-Sense MQTT ei ole yhdistetty"
@@ -870,10 +876,10 @@
       "message": "X-Sense-turvatilan komentoa ei voitu julkaista"
     },
     "force_arm_not_pending": {
-      "message": "X-Sense ei odota pakotettua valvonnan kytkentää tilassa {mode}"
+      "message": "X-Sense ei odota pakotettua valvonnan kytkent\u00e4\u00e4 tilassa {mode}"
     },
     "cooldown_state_unknown": {
-      "message": "X-Sense-tallennusten välisen viiveen käyttötila ei ole tiedossa"
+      "message": "X-Sense-tallennusten v\u00e4lisen viiveen k\u00e4ytt\u00f6tila ei ole tiedossa"
     },
     "unsupported_option": {
       "message": "{option} ei ole tuettu X-Sense-valinta"
@@ -888,7 +894,7 @@
       "message": "X-Sense-alueasetuksen pariarvo puuttuu"
     },
     "minimum_greater_than_maximum": {
-      "message": "X-Sense-minimi ei voi ylittää maksimia"
+      "message": "X-Sense-minimi ei voi ylitt\u00e4\u00e4 maksimia"
     },
     "light_power_switch_required": {
       "message": "X-Sense {service} vaatii valon virtakytkimen"
@@ -906,13 +912,13 @@
       "message": "X-Sense-aikataulun aika on sallitun alueen ulkopuolella"
     },
     "schedule_weekday_required": {
-      "message": "X-Sense-aikataulussa on oltava vähintään yksi viikonpäivä"
+      "message": "X-Sense-aikataulussa on oltava v\u00e4hint\u00e4\u00e4n yksi viikonp\u00e4iv\u00e4"
     },
     "schedule_weekday_range": {
-      "message": "X-Sense-aikataulun viikonpäivien on oltava 1–7"
+      "message": "X-Sense-aikataulun viikonp\u00e4ivien on oltava 1\u20137"
     },
     "ids_required": {
-      "message": "X-Sense {field} -kentässä on oltava vähintään yksi tunniste"
+      "message": "X-Sense {field} -kent\u00e4ss\u00e4 on oltava v\u00e4hint\u00e4\u00e4n yksi tunniste"
     },
     "subscription_remove_twice": {
       "message": "Tilausta ei voi poistaa kahdesti"
@@ -921,19 +927,19 @@
       "message": "Aiheen on oltava merkkijono"
     },
     "mqtt_error": {
-      "message": "Virhe MQTT-yhteydessä: {error}"
+      "message": "Virhe MQTT-yhteydess\u00e4: {error}"
     },
     "recording_cache_failed": {
-      "message": "{failed} tallenteen tallentaminen välimuistiin epäonnistui. {downloaded} tallennetta ladattiin."
+      "message": "{failed} tallenteen tallentaminen v\u00e4limuistiin ep\u00e4onnistui. {downloaded} tallennetta ladattiin."
     },
     "force_arm_invalid_link": {
-      "message": "Tämä X-Sensen pakotetun virityksen linkki on virheellinen."
+      "message": "T\u00e4m\u00e4 X-Sensen pakotetun virityksen linkki on virheellinen."
     },
     "force_arm_request_failed": {
-      "message": "X-Sensen pakotetun virityksen pyyntö epäonnistui."
+      "message": "X-Sensen pakotetun virityksen pyynt\u00f6 ep\u00e4onnistui."
     },
     "settings_cloud_required": {
-      "message": "Laitteen {device} asetukset edellyttävät yhdistettyä X-Sense-pilven MQTT-istuntoa."
+      "message": "Laitteen {device} asetukset edellytt\u00e4v\u00e4t yhdistetty\u00e4 X-Sense-pilven MQTT-istuntoa."
     },
     "settings_pending": {
       "message": "Laitteen {device} asetusmuutos odottaa jo vahvistusta."
@@ -942,19 +948,19 @@
       "message": "X-Sense-pilven MQTT-yhteys katkesi ennen asetusten tallentamista."
     },
     "broker_rejected": {
-      "message": "SBS50 hylkäsi välittäjän määritykset."
+      "message": "SBS50 hylk\u00e4si v\u00e4litt\u00e4j\u00e4n m\u00e4\u00e4ritykset."
     },
     "broker_unconfirmed": {
-      "message": "SBS50 ei vahvistanut välittäjän asetuksia tai yhteyttä."
+      "message": "SBS50 ei vahvistanut v\u00e4litt\u00e4j\u00e4n asetuksia tai yhteytt\u00e4."
     },
     "night_schedule_mqtt_required": {
-      "message": "Paritettujen laitteiden yöaikataulut edellyttävät X-Sense MQTT -yhteyttä."
+      "message": "Paritettujen laitteiden y\u00f6aikataulut edellytt\u00e4v\u00e4t X-Sense MQTT -yhteytt\u00e4."
     },
     "night_schedule_pending": {
-      "message": "Yöaikataulun muutos odottaa jo vahvistusta."
+      "message": "Y\u00f6aikataulun muutos odottaa jo vahvistusta."
     },
     "night_schedule_unconfirmed": {
-      "message": "Ilmaisin ei vahvistanut yöaikataulua."
+      "message": "Ilmaisin ei vahvistanut y\u00f6aikataulua."
     },
     "setting_unconfirmed": {
       "message": "{device} ei vahvistanut asetusmuutosta."
@@ -963,10 +969,10 @@
       "message": "Virheellinen SBS0A-asetus."
     },
     "local_control_unavailable": {
-      "message": "Vastaava paikallinen MQTT-ohjaus ei ole käytettävissä."
+      "message": "Vastaava paikallinen MQTT-ohjaus ei ole k\u00e4ytett\u00e4viss\u00e4."
     },
     "media_no_camera": {
-      "message": "X-Sense-tallenteet eivät ole käytettävissä ilman tuettua kameraa."
+      "message": "X-Sense-tallenteet eiv\u00e4t ole k\u00e4ytett\u00e4viss\u00e4 ilman tuettua kameraa."
     },
     "media_unknown_camera": {
       "message": "Tuntematon X-Sense-kamera."
@@ -987,10 +993,10 @@
       "message": "X-Sense-tallenteen toisto-URL ei ole saatavilla."
     },
     "media_cached_unavailable": {
-      "message": "Välimuistiin tallennettu video ei ole enää saatavilla."
+      "message": "V\u00e4limuistiin tallennettu video ei ole en\u00e4\u00e4 saatavilla."
     },
     "media_direct_url_missing": {
-      "message": "X-Sense-tallenne ei sisältänyt suoraa media-URL-osoitetta."
+      "message": "X-Sense-tallenne ei sis\u00e4lt\u00e4nyt suoraa media-URL-osoitetta."
     },
     "media_not_playable": {
       "message": "X-Sense-tallenne ei ollut selaimessa toistettavaa mediaa."
@@ -999,52 +1005,52 @@
       "message": "Suora X-Sense-tallenne ei ollut HLS-soittolista."
     },
     "media_cache_failed": {
-      "message": "X-Sense-tallennetta ei voitu tallentaa välimuistiin mediana."
+      "message": "X-Sense-tallennetta ei voitu tallentaa v\u00e4limuistiin mediana."
     },
     "media_hls_cache_failed": {
-      "message": "X-Sense-HLS-tallennetta ei voitu tallentaa välimuistiin mediana."
+      "message": "X-Sense-HLS-tallennetta ei voitu tallentaa v\u00e4limuistiin mediana."
     },
     "media_hls_cache_empty": {
-      "message": "X-Sense-HLS-tallenteen välimuisti ei luonut mediaa."
+      "message": "X-Sense-HLS-tallenteen v\u00e4limuisti ei luonut mediaa."
     },
     "media_hls_segment_failed": {
-      "message": "X-Sense-HLS-tallenteen ensimmäistä segmenttiä ei voitu valmistella toistettavaksi."
+      "message": "X-Sense-HLS-tallenteen ensimm\u00e4ist\u00e4 segmentti\u00e4 ei voitu valmistella toistettavaksi."
     },
     "webrtc_unsupported": {
-      "message": "Kamera ei tue X-Sense WebRTC:tä."
+      "message": "Kamera ei tue X-Sense WebRTC:t\u00e4."
     },
     "webrtc_ticket_unavailable": {
       "message": "X-Sense WebRTC -lippua ei voitu hakea."
     },
     "webrtc_ticket_invalid": {
-      "message": "X-Sense WebRTC -lippua ei voitu jäsentää."
+      "message": "X-Sense WebRTC -lippua ei voitu j\u00e4sent\u00e4\u00e4."
     },
     "webrtc_ticket_expired": {
       "message": "X-Sense WebRTC -lippu on vanhentunut."
     },
     "webrtc_start_failed": {
-      "message": "X-Sense WebRTC:n käynnistys epäonnistui: {error}"
+      "message": "X-Sense WebRTC:n k\u00e4ynnistys ep\u00e4onnistui: {error}"
     },
     "force_arm_not_pending_home": {
-      "message": "X-Sense ei odota pakotettua valvonnan kytkentää tilassa Kotona"
+      "message": "X-Sense ei odota pakotettua valvonnan kytkent\u00e4\u00e4 tilassa Kotona"
     },
     "force_arm_not_pending_away": {
-      "message": "X-Sense ei odota pakotettua valvonnan kytkentää tilassa Poissa"
+      "message": "X-Sense ei odota pakotettua valvonnan kytkent\u00e4\u00e4 tilassa Poissa"
     },
     "mqtt_subscription_rejected": {
-      "message": "MQTT-tilaus hylättiin."
+      "message": "MQTT-tilaus hyl\u00e4ttiin."
     },
     "fire_drill_firmware_required": {
-      "message": "Palohälytysharjoitus edellyttää {station}-laiteohjelmistoa {version} tai uudempaa."
+      "message": "Paloh\u00e4lytysharjoitus edellytt\u00e4\u00e4 {station}-laiteohjelmistoa {version} tai uudempaa."
     },
     "broker_firmware_required": {
-      "message": "Paikallinen MQTT edellyttää SBS50-laiteohjelmistoa {version} tai uudempaa."
+      "message": "Paikallinen MQTT edellytt\u00e4\u00e4 SBS50-laiteohjelmistoa {version} tai uudempaa."
     },
     "cloud_command_local_only": {
-      "message": "Palohälytysharjoitus on pilvikomento, joka ei ole käytettävissä vain paikallista MQTT:tä käyttävässä tilassa."
+      "message": "Paloh\u00e4lytysharjoitus on pilvikomento, joka ei ole k\u00e4ytett\u00e4viss\u00e4 vain paikallista MQTT:t\u00e4 k\u00e4ytt\u00e4v\u00e4ss\u00e4 tilassa."
     },
     "mute_co_state_unsafe": {
-      "message": "Laitteen {model} hälytystä ei voi vaimentaa ilmoitetussa CO-tilassa."
+      "message": "Laitteen {model} h\u00e4lytyst\u00e4 ei voi vaimentaa ilmoitetussa CO-tilassa."
     }
   },
   "selector": {
@@ -1069,7 +1075,7 @@
     "recording_cache_mode": {
       "options": {
         "playback_only": "Vain toisto",
-        "retained": "Säilytä paikalliset tallenteet"
+        "retained": "S\u00e4ilyt\u00e4 paikalliset tallenteet"
       }
     },
     "force_arm_mode": {
@@ -1081,41 +1087,41 @@
     "drill_alarm_type": {
       "options": {
         "smoke": "Savu",
-        "co": "Häkähälytysharjoitus",
-        "gas": "Kaasuhälytysharjoitus"
+        "co": "H\u00e4k\u00e4h\u00e4lytysharjoitus",
+        "gas": "Kaasuh\u00e4lytysharjoitus"
       }
     }
   },
   "services": {
     "start_fire_drill": {
-      "name": "Käynnistä paloharjoitus",
-      "description": "Käynnistä harjoitus yhteensopivan ilmaisimen kautta. Yhdistetyt hälyttimet voivat soida; pilviyhteys tarvitaan.",
+      "name": "K\u00e4ynnist\u00e4 paloharjoitus",
+      "description": "K\u00e4ynnist\u00e4 harjoitus yhteensopivan ilmaisimen kautta. Yhdistetyt h\u00e4lyttimet voivat soida; pilviyhteys tarvitaan.",
       "fields": {
         "duration": {
           "name": "Kesto sekunteina",
           "description": "Kesto sekunteina: 30, 60, 90, 120, 180, 300."
         },
         "alarm_type": {
-          "name": "Hälytyksen tyyppi",
+          "name": "H\u00e4lytyksen tyyppi",
           "description": "Savu / CO / Kaasu."
         }
       }
     },
     "stop_fire_drill": {
-      "name": "Pysäytä paloharjoitus",
-      "description": "Pysäytä SBS50/SBS0A/Wi-Fi-harjoitus, älä vaimenna todellista savuhälytystä.",
+      "name": "Pys\u00e4yt\u00e4 paloharjoitus",
+      "description": "Pys\u00e4yt\u00e4 SBS50/SBS0A/Wi-Fi-harjoitus, \u00e4l\u00e4 vaimenna todellista savuh\u00e4lytyst\u00e4.",
       "fields": {
         "alarm_type": {
-          "name": "Hälytyksen tyyppi"
+          "name": "H\u00e4lytyksen tyyppi"
         }
       }
     },
     "set_night_schedule": {
-      "name": "Yötila",
-      "description": "Yötila: Käytössä-tila; Aloitusaika (HH:MM tai HHMM); Lopetusaika (HH:MM tai HHMM); Viikonpäivät (1 = sunnuntai, 7 = lauantai).",
+      "name": "Y\u00f6tila",
+      "description": "Y\u00f6tila: K\u00e4yt\u00f6ss\u00e4-tila; Aloitusaika (HH:MM tai HHMM); Lopetusaika (HH:MM tai HHMM); Viikonp\u00e4iv\u00e4t (1 = sunnuntai, 7 = lauantai).",
       "fields": {
         "enabled": {
-          "name": "Käytössä-tila"
+          "name": "K\u00e4yt\u00f6ss\u00e4-tila"
         },
         "start_time": {
           "name": "Aloitusaika (HH:MM tai HHMM)"
@@ -1124,7 +1130,7 @@
           "name": "Lopetusaika (HH:MM tai HHMM)"
         },
         "days": {
-          "name": "Viikonpäivät (1 = sunnuntai, 7 = lauantai)"
+          "name": "Viikonp\u00e4iv\u00e4t (1 = sunnuntai, 7 = lauantai)"
         }
       }
     },
@@ -1135,7 +1141,7 @@
         }
       },
       "name": "Pakota viritys",
-      "description": "Vahvista odottava virityspyyntö Kotona- tai Poissa-tilaan, jonka avoimet anturit estävät. Avoimet anturit ohitetaan."
+      "description": "Vahvista odottava virityspyynt\u00f6 Kotona- tai Poissa-tilaan, jonka avoimet anturit est\u00e4v\u00e4t. Avoimet anturit ohitetaan."
     },
     "force_arm_now": {
       "fields": {
@@ -1144,58 +1150,58 @@
         }
       },
       "name": "Pakota viritys nyt",
-      "description": "Viritä heti Kotona- tai Poissa-tilaan ja ohita avoimet anturit ilman vahvistuspyyntöä."
+      "description": "Virit\u00e4 heti Kotona- tai Poissa-tilaan ja ohita avoimet anturit ilman vahvistuspyynt\u00f6\u00e4."
     },
     "trigger_sos": {
-      "name": "Laukaise SOS-hälytys",
-      "description": "Laukaise SBS50:n SOS-hälytys välittömästi."
+      "name": "Laukaise SOS-h\u00e4lytys",
+      "description": "Laukaise SBS50:n SOS-h\u00e4lytys v\u00e4litt\u00f6m\u00e4sti."
     },
     "cancel_sos": {
-      "name": "Peruuta SOS-hälytys",
-      "description": "Peruuta SBS50:n aktiivinen SOS-hälytys."
+      "name": "Peruuta SOS-h\u00e4lytys",
+      "description": "Peruuta SBS50:n aktiivinen SOS-h\u00e4lytys."
     },
     "cancel_alarm": {
-      "name": "Peruuta aktiivinen hälytys",
-      "description": "Peruuta SBS50:n aktiivinen anturihälytys."
+      "name": "Peruuta aktiivinen h\u00e4lytys",
+      "description": "Peruuta SBS50:n aktiivinen anturih\u00e4lytys."
     },
     "set_sos_sound": {
       "fields": {
         "audible": {
-          "name": "Äänellinen SOS-hälytys"
+          "name": "\u00c4\u00e4nellinen SOS-h\u00e4lytys"
         }
       },
-      "name": "Aseta SOS-ääni",
-      "description": "Valitse, käyttääkö SOS vain vilkkuvia valoja vai soittaako se myös summeria."
+      "name": "Aseta SOS-\u00e4\u00e4ni",
+      "description": "Valitse, k\u00e4ytt\u00e4\u00e4k\u00f6 SOS vain vilkkuvia valoja vai soittaako se my\u00f6s summeria."
     },
     "refresh_recordings": {
       "fields": {
         "entry_id": {
-          "name": "Määritystietueen tunnus",
-          "description": "Jätä tyhjäksi, jos haluat käyttää kaikkia X-Sense-tilejä."
+          "name": "M\u00e4\u00e4ritystietueen tunnus",
+          "description": "J\u00e4t\u00e4 tyhj\u00e4ksi, jos haluat k\u00e4ytt\u00e4\u00e4 kaikkia X-Sense-tilej\u00e4."
         }
       },
-      "name": "Päivitä tallenteet",
-      "description": "Päivitä sivupalkin ja mediaselaimen käyttämä kameratallenteiden hakemisto."
+      "name": "P\u00e4ivit\u00e4 tallenteet",
+      "description": "P\u00e4ivit\u00e4 sivupalkin ja mediaselaimen k\u00e4ytt\u00e4m\u00e4 kameratallenteiden hakemisto."
     },
     "cache_recordings": {
       "fields": {
         "entry_id": {
-          "name": "Määritystietueen tunnus",
-          "description": "Jätä tyhjäksi, jos haluat käyttää kaikkia X-Sense-tilejä."
+          "name": "M\u00e4\u00e4ritystietueen tunnus",
+          "description": "J\u00e4t\u00e4 tyhj\u00e4ksi, jos haluat k\u00e4ytt\u00e4\u00e4 kaikkia X-Sense-tilej\u00e4."
         }
       },
-      "name": "Tallenna tallenteet välimuistiin",
-      "description": "Lataa kameratallenteita paikallista säilytystä varten. Edellyttää Säilytä paikalliset tallenteet -tilaa."
+      "name": "Tallenna tallenteet v\u00e4limuistiin",
+      "description": "Lataa kameratallenteita paikallista s\u00e4ilytyst\u00e4 varten. Edellytt\u00e4\u00e4 S\u00e4ilyt\u00e4 paikalliset tallenteet -tilaa."
     },
     "clear_recordings_cache": {
       "fields": {
         "entry_id": {
-          "name": "Määritystietueen tunnus",
-          "description": "Jätä tyhjäksi, jos haluat käyttää kaikkia X-Sense-tilejä."
+          "name": "M\u00e4\u00e4ritystietueen tunnus",
+          "description": "J\u00e4t\u00e4 tyhj\u00e4ksi, jos haluat k\u00e4ytt\u00e4\u00e4 kaikkia X-Sense-tilej\u00e4."
         }
       },
-      "name": "Tyhjennä tallenteiden välimuisti",
-      "description": "Poista paikalliset tallenteiden hakemistot, videot ja pikkukuvat. Pilven ja SD-kortin tallenteet säilyvät ennallaan."
+      "name": "Tyhjenn\u00e4 tallenteiden v\u00e4limuisti",
+      "description": "Poista paikalliset tallenteiden hakemistot, videot ja pikkukuvat. Pilven ja SD-kortin tallenteet s\u00e4ilyv\u00e4t ennallaan."
     },
     "query_light_schedules": {
       "name": "Hae valaistusaikataulut",
@@ -1204,7 +1210,7 @@
     "create_light_schedule": {
       "fields": {
         "name": {
-          "name": "Näyttönimi"
+          "name": "N\u00e4ytt\u00f6nimi"
         },
         "start_time": {
           "name": "Aloitusaika (HH:MM tai HHMM)"
@@ -1213,13 +1219,13 @@
           "name": "Lopetusaika (HH:MM tai HHMM)"
         },
         "week_days": {
-          "name": "Viikonpäivät (1 = sunnuntai, 7 = lauantai)"
+          "name": "Viikonp\u00e4iv\u00e4t (1 = sunnuntai, 7 = lauantai)"
         },
         "enabled": {
-          "name": "Käytössä-tila"
+          "name": "K\u00e4yt\u00f6ss\u00e4-tila"
         },
         "time_zone": {
-          "name": "Aikavyöhyke"
+          "name": "Aikavy\u00f6hyke"
         }
       },
       "name": "Luo valaistusaikataulu",
@@ -1237,17 +1243,17 @@
           "name": "Lopetusaika (HH:MM tai HHMM)"
         },
         "week_days": {
-          "name": "Viikonpäivät (1 = sunnuntai, 7 = lauantai)"
+          "name": "Viikonp\u00e4iv\u00e4t (1 = sunnuntai, 7 = lauantai)"
         },
         "enabled": {
-          "name": "Käytössä-tila"
+          "name": "K\u00e4yt\u00f6ss\u00e4-tila"
         },
         "time_zone": {
-          "name": "Aikavyöhyke"
+          "name": "Aikavy\u00f6hyke"
         }
       },
-      "name": "Päivitä valaistusaikataulu",
-      "description": "Päivitä valaistusaikataulu. Valitse kohteeksi SBS50:n valaistuksen virtakytkin."
+      "name": "P\u00e4ivit\u00e4 valaistusaikataulu",
+      "description": "P\u00e4ivit\u00e4 valaistusaikataulu. Valitse kohteeksi SBS50:n valaistuksen virtakytkin."
     },
     "rename_light_schedule": {
       "fields": {
@@ -1255,11 +1261,11 @@
           "name": "Aikataulun tunnus"
         },
         "name": {
-          "name": "Näyttönimi"
+          "name": "N\u00e4ytt\u00f6nimi"
         }
       },
-      "name": "Nimeä valaistusaikataulu uudelleen",
-      "description": "Nimeä valaistusaikataulu uudelleen. Valitse kohteeksi SBS50:n valaistuksen virtakytkin."
+      "name": "Nime\u00e4 valaistusaikataulu uudelleen",
+      "description": "Nime\u00e4 valaistusaikataulu uudelleen. Valitse kohteeksi SBS50:n valaistuksen virtakytkin."
     },
     "delete_light_schedule": {
       "fields": {
@@ -1279,7 +1285,7 @@
       "description": "Postimuistutus (SMA0A). Create a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "name": {
-          "name": "Näyttönimi"
+          "name": "N\u00e4ytt\u00f6nimi"
         },
         "start_time": {
           "name": "Aloitusaika (HH:MM tai HHMM)"
@@ -1288,13 +1294,13 @@
           "name": "Lopetusaika (HH:MM tai HHMM)"
         },
         "week_days": {
-          "name": "Viikonpäivät (1 = sunnuntai, 7 = lauantai)"
+          "name": "Viikonp\u00e4iv\u00e4t (1 = sunnuntai, 7 = lauantai)"
         },
         "enabled": {
-          "name": "Käytössä-tila"
+          "name": "K\u00e4yt\u00f6ss\u00e4-tila"
         },
         "time_zone": {
-          "name": "Aikavyöhyke"
+          "name": "Aikavy\u00f6hyke"
         }
       }
     },
@@ -1312,13 +1318,13 @@
           "name": "Lopetusaika (HH:MM tai HHMM)"
         },
         "week_days": {
-          "name": "Viikonpäivät (1 = sunnuntai, 7 = lauantai)"
+          "name": "Viikonp\u00e4iv\u00e4t (1 = sunnuntai, 7 = lauantai)"
         },
         "enabled": {
-          "name": "Käytössä-tila"
+          "name": "K\u00e4yt\u00f6ss\u00e4-tila"
         },
         "time_zone": {
-          "name": "Aikavyöhyke"
+          "name": "Aikavy\u00f6hyke"
         }
       }
     },
@@ -1330,7 +1336,7 @@
           "name": "Aikataulun tunnus"
         },
         "name": {
-          "name": "Näyttönimi"
+          "name": "N\u00e4ytt\u00f6nimi"
         }
       }
     },
@@ -1344,34 +1350,34 @@
       }
     },
     "query_light_groups": {
-      "name": "Hae valoryhmät",
-      "description": "Hae valoryhmät. Valitse kohteeksi SBS50:n valaistuksen virtakytkin."
+      "name": "Hae valoryhm\u00e4t",
+      "description": "Hae valoryhm\u00e4t. Valitse kohteeksi SBS50:n valaistuksen virtakytkin."
     },
     "create_light_group": {
       "fields": {
         "name": {
-          "name": "Näyttönimi"
+          "name": "N\u00e4ytt\u00f6nimi"
         }
       },
-      "name": "Luo valoryhmä",
-      "description": "Luo valoryhmä. Valitse kohteeksi SBS50:n valaistuksen virtakytkin."
+      "name": "Luo valoryhm\u00e4",
+      "description": "Luo valoryhm\u00e4. Valitse kohteeksi SBS50:n valaistuksen virtakytkin."
     },
     "rename_light_group": {
       "fields": {
         "group_id": {
-          "name": "Ryhmän tunnus"
+          "name": "Ryhm\u00e4n tunnus"
         },
         "name": {
-          "name": "Näyttönimi"
+          "name": "N\u00e4ytt\u00f6nimi"
         }
       },
-      "name": "Nimeä valoryhmä uudelleen",
-      "description": "Nimeä valoryhmä uudelleen. Valitse kohteeksi SBS50:n valaistuksen virtakytkin."
+      "name": "Nime\u00e4 valoryhm\u00e4 uudelleen",
+      "description": "Nime\u00e4 valoryhm\u00e4 uudelleen. Valitse kohteeksi SBS50:n valaistuksen virtakytkin."
     },
     "update_light_group_timer": {
       "fields": {
         "group_id": {
-          "name": "Ryhmän tunnus"
+          "name": "Ryhm\u00e4n tunnus"
         },
         "timer": {
           "name": "Ajastimen tyyppi (pirTime tai appTime)"
@@ -1380,29 +1386,29 @@
           "name": "Ajastimen arvo"
         }
       },
-      "name": "Päivitä valoryhmän ajastin",
-      "description": "Päivitä valoryhmän ajastin. Valitse kohteeksi SBS50:n valaistuksen virtakytkin."
+      "name": "P\u00e4ivit\u00e4 valoryhm\u00e4n ajastin",
+      "description": "P\u00e4ivit\u00e4 valoryhm\u00e4n ajastin. Valitse kohteeksi SBS50:n valaistuksen virtakytkin."
     },
     "bind_light_group": {
       "fields": {
         "name": {
-          "name": "Näyttönimi"
+          "name": "N\u00e4ytt\u00f6nimi"
         },
         "device_ids": {
           "name": "Laitteiden tunnukset"
         }
       },
-      "name": "Yhdistä valoryhmä",
-      "description": "Yhdistä valoryhmä. Valitse kohteeksi SBS50:n valaistuksen virtakytkin."
+      "name": "Yhdist\u00e4 valoryhm\u00e4",
+      "description": "Yhdist\u00e4 valoryhm\u00e4. Valitse kohteeksi SBS50:n valaistuksen virtakytkin."
     },
     "delete_light_group": {
       "fields": {
         "group_id": {
-          "name": "Ryhmän tunnus"
+          "name": "Ryhm\u00e4n tunnus"
         }
       },
-      "name": "Poista valoryhmä",
-      "description": "Poista valoryhmä. Valitse kohteeksi SBS50:n valaistuksen virtakytkin."
+      "name": "Poista valoryhm\u00e4",
+      "description": "Poista valoryhm\u00e4. Valitse kohteeksi SBS50:n valaistuksen virtakytkin."
     },
     "remove_light_group_devices": {
       "fields": {
@@ -1410,41 +1416,41 @@
           "name": "Laitteiden tunnukset"
         }
       },
-      "name": "Poista laitteita valoryhmästä",
-      "description": "Poista laitteita valoryhmästä. Valitse kohteeksi SBS50:n valaistuksen virtakytkin."
+      "name": "Poista laitteita valoryhm\u00e4st\u00e4",
+      "description": "Poista laitteita valoryhm\u00e4st\u00e4. Valitse kohteeksi SBS50:n valaistuksen virtakytkin."
     },
     "set_light_group_power": {
       "fields": {
         "group_id": {
-          "name": "Ryhmän tunnus"
+          "name": "Ryhm\u00e4n tunnus"
         },
         "device_ids": {
           "name": "Laitteiden sarjanumerot"
         },
         "enabled": {
-          "name": "Käytössä-tila"
+          "name": "K\u00e4yt\u00f6ss\u00e4-tila"
         }
       },
-      "name": "Aseta valoryhmän virtatila",
-      "description": "Aseta valoryhmän virtatila. Valitse kohteeksi SBS50:n valaistuksen virtakytkin."
+      "name": "Aseta valoryhm\u00e4n virtatila",
+      "description": "Aseta valoryhm\u00e4n virtatila. Valitse kohteeksi SBS50:n valaistuksen virtakytkin."
     }
   },
   "issues": {
     "unprovided_backup_entities": {
       "title": "Tarkista tuodut X-Sense-entiteetit",
-      "description": "Nämä entiteetit eivät olleet käytettävissä tuonnin aikana. Niiden asetukset ja viittaukset säilytettiin:\n\n{entities}\n\nTarkista liittyvät automaatiot, skriptit ja kojelaudat. Poista tarpeettomat entiteetit itse kohdasta Asetukset > Laitteet ja palvelut > Entiteetit. Poistaminen ei päivitä viittauksia. Mitään ei poisteta automaattisesti."
+      "description": "N\u00e4m\u00e4 entiteetit eiv\u00e4t olleet k\u00e4ytett\u00e4viss\u00e4 tuonnin aikana. Niiden asetukset ja viittaukset s\u00e4ilytettiin:\n\n{entities}\n\nTarkista liittyv\u00e4t automaatiot, skriptit ja kojelaudat. Poista tarpeettomat entiteetit itse kohdasta Asetukset > Laitteet ja palvelut > Entiteetit. Poistaminen ei p\u00e4ivit\u00e4 viittauksia. Mit\u00e4\u00e4n ei poisteta automaattisesti."
     }
   },
   "config_panel": {
     "media": {
       "recordings_title": "X-Sense-tallenteet",
-      "no_cached_recordings": "Välimuistiin tallennettuja videoita ei vielä löytynyt",
-      "no_clips": "Ei leikkeitä",
-      "no_sd_cameras": "SD-korttitallennusta tukevia X-Sense-kameroita ei löytynyt.",
-      "stale_cache": "Käytetään vanhentunutta tallenteiden välimuistia: {error}",
-      "refresh_failed": "X-Sense-tallenteita ei voitu päivittää: {error}",
-      "not_configured": "X-Sense -tiliä ei ole määritetty.",
-      "no_cameras_found_sentence": "Kameroita ei löytynyt."
+      "no_cached_recordings": "V\u00e4limuistiin tallennettuja videoita ei viel\u00e4 l\u00f6ytynyt",
+      "no_clips": "Ei leikkeit\u00e4",
+      "no_sd_cameras": "SD-korttitallennusta tukevia X-Sense-kameroita ei l\u00f6ytynyt.",
+      "stale_cache": "K\u00e4ytet\u00e4\u00e4n vanhentunutta tallenteiden v\u00e4limuistia: {error}",
+      "refresh_failed": "X-Sense-tallenteita ei voitu p\u00e4ivitt\u00e4\u00e4: {error}",
+      "not_configured": "X-Sense -tili\u00e4 ei ole m\u00e4\u00e4ritetty.",
+      "no_cameras_found_sentence": "Kameroita ei l\u00f6ytynyt."
     }
   }
 }

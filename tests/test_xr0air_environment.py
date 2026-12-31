@@ -45,6 +45,9 @@ async def test_radon_chart_pagination_stale_rows_and_failure_retry():
 
 
 @pytest.mark.asyncio
+
+
+@pytest.mark.asyncio
 async def test_radon_chart_columns_do_not_overwrite_live_radon_values():
     client, device = api(), station("XR0A-iR")
     device.set_data({"day1Value": 72, "alarmStatus": "1"})

@@ -1,1050 +1,1056 @@
 {
   "config": {
     "abort": {
-      "already_configured": "장치가 이미 구성되었습니다.",
-      "reauth_successful": "재인증이 성공했습니다",
-      "reconfigure_successful": "재구성에 성공했습니다",
-      "unique_id_mismatch": "이 항목에 연결된 것과 동일한 X-Sense 계정으로 로그인하세요."
+      "already_configured": "\uc7a5\uce58\uac00 \uc774\ubbf8 \uad6c\uc131\ub418\uc5c8\uc2b5\ub2c8\ub2e4.",
+      "reauth_successful": "\uc7ac\uc778\uc99d\uc774 \uc131\uacf5\ud588\uc2b5\ub2c8\ub2e4",
+      "reconfigure_successful": "\uc7ac\uad6c\uc131\uc5d0 \uc131\uacf5\ud588\uc2b5\ub2c8\ub2e4",
+      "unique_id_mismatch": "\uc774 \ud56d\ubaa9\uc5d0 \uc5f0\uacb0\ub41c \uac83\uacfc \ub3d9\uc77c\ud55c X-Sense \uacc4\uc815\uc73c\ub85c \ub85c\uadf8\uc778\ud558\uc138\uc694."
     },
     "error": {
-      "cannot_connect": "연결하지 못했습니다.",
-      "invalid_auth": "잘못된 인증",
-      "unknown": "예상치 못한 오류",
-      "house_required": "최소 하나의 집을 선택하세요."
+      "cannot_connect": "\uc5f0\uacb0\ud558\uc9c0 \ubabb\ud588\uc2b5\ub2c8\ub2e4.",
+      "invalid_auth": "\uc798\ubabb\ub41c \uc778\uc99d",
+      "unknown": "\uc608\uc0c1\uce58 \ubabb\ud55c \uc624\ub958",
+      "house_required": "\ucd5c\uc18c \ud558\ub098\uc758 \uc9d1\uc744 \uc120\ud0dd\ud558\uc138\uc694."
     },
     "step": {
       "reauth_confirm": {
-        "description": "X-Sense 계정으로 다시 로그인하세요.",
+        "description": "X-Sense \uacc4\uc815\uc73c\ub85c \ub2e4\uc2dc \ub85c\uadf8\uc778\ud558\uc138\uc694.",
         "data": {
-          "email": "이메일자리 표시자",
-          "password": "비밀번호"
+          "email": "\uc774\uba54\uc77c\uc790\ub9ac \ud45c\uc2dc\uc790",
+          "password": "\ube44\ubc00\ubc88\ud638"
         }
       },
       "reconfigure": {
-        "description": "이 통합에 사용되는 X-Sense 계정을 업데이트하세요.",
+        "description": "\uc774 \ud1b5\ud569\uc5d0 \uc0ac\uc6a9\ub418\ub294 X-Sense \uacc4\uc815\uc744 \uc5c5\ub370\uc774\ud2b8\ud558\uc138\uc694.",
         "data": {
-          "email": "이메일자리 표시자",
-          "password": "비밀번호"
+          "email": "\uc774\uba54\uc77c\uc790\ub9ac \ud45c\uc2dc\uc790",
+          "password": "\ube44\ubc00\ubc88\ud638"
         }
       },
       "user": {
-        "description": "X-Sense 계정으로 로그인하세요.",
+        "description": "X-Sense \uacc4\uc815\uc73c\ub85c \ub85c\uadf8\uc778\ud558\uc138\uc694.",
         "data": {
-          "email": "이메일자리 표시자",
-          "password": "비밀번호"
+          "email": "\uc774\uba54\uc77c\uc790\ub9ac \ud45c\uc2dc\uc790",
+          "password": "\ube44\ubc00\ubc88\ud638"
         }
       },
       "houses": {
         "data": {
-          "house_ids": "집"
+          "house_ids": "\uc9d1"
         },
-        "description": "Home Assistant에서 사용할 X-Sense 집을 선택하세요."
+        "description": "Home Assistant\uc5d0\uc11c \uc0ac\uc6a9\ud560 X-Sense \uc9d1\uc744 \uc120\ud0dd\ud558\uc138\uc694."
       }
     }
   },
   "options": {
     "step": {
       "init": {
-        "description": "기본값인 재생 전용 모드는 전체 클립을 보관하지 않고 재생할 때 Home Assistant를 통해 녹화를 프록시합니다. 설정된 기간 및 크기 제한에 따라 Home Assistant 미디어에 클립을 저장하려면 로컬 녹화 보관을 선택하세요. 백그라운드 동기화는 보관 모드에서만 실행됩니다.",
+        "description": "\uae30\ubcf8\uac12\uc778 \uc7ac\uc0dd \uc804\uc6a9 \ubaa8\ub4dc\ub294 \uc804\uccb4 \ud074\ub9bd\uc744 \ubcf4\uad00\ud558\uc9c0 \uc54a\uace0 \uc7ac\uc0dd\ud560 \ub54c Home Assistant\ub97c \ud1b5\ud574 \ub179\ud654\ub97c \ud504\ub85d\uc2dc\ud569\ub2c8\ub2e4. \uc124\uc815\ub41c \uae30\uac04 \ubc0f \ud06c\uae30 \uc81c\ud55c\uc5d0 \ub530\ub77c Home Assistant \ubbf8\ub514\uc5b4\uc5d0 \ud074\ub9bd\uc744 \uc800\uc7a5\ud558\ub824\uba74 \ub85c\uceec \ub179\ud654 \ubcf4\uad00\uc744 \uc120\ud0dd\ud558\uc138\uc694. \ubc31\uadf8\ub77c\uc6b4\ub4dc \ub3d9\uae30\ud654\ub294 \ubcf4\uad00 \ubaa8\ub4dc\uc5d0\uc11c\ub9cc \uc2e4\ud589\ub429\ub2c8\ub2e4.",
         "data": {
-          "recording_media_sync_enabled": "녹화 미디어 동기화",
-          "recording_media_sync_hours": "백그라운드 동기화 간격",
-          "recording_media_storage_path": "녹화 캐시 폴더",
-          "recording_notification_quality": "알림 녹음 품질",
-          "recording_media_days_order": "녹화일 순서",
-          "recording_media_clips_order": "녹화 클립 순서",
-          "recording_cache_retention_days": "녹화 캐시 보존",
-          "recording_cache_max_size_mb": "최대 녹화 캐시 크기",
-          "recording_cache_mode": "녹화 저장 모드"
+          "recording_media_sync_enabled": "\ub179\ud654 \ubbf8\ub514\uc5b4 \ub3d9\uae30\ud654",
+          "recording_media_sync_hours": "\ubc31\uadf8\ub77c\uc6b4\ub4dc \ub3d9\uae30\ud654 \uac04\uaca9",
+          "recording_media_storage_path": "\ub179\ud654 \uce90\uc2dc \ud3f4\ub354",
+          "recording_notification_quality": "\uc54c\ub9bc \ub179\uc74c \ud488\uc9c8",
+          "recording_media_days_order": "\ub179\ud654\uc77c \uc21c\uc11c",
+          "recording_media_clips_order": "\ub179\ud654 \ud074\ub9bd \uc21c\uc11c",
+          "recording_cache_retention_days": "\ub179\ud654 \uce90\uc2dc \ubcf4\uc874",
+          "recording_cache_max_size_mb": "\ucd5c\ub300 \ub179\ud654 \uce90\uc2dc \ud06c\uae30",
+          "recording_cache_mode": "\ub179\ud654 \uc800\uc7a5 \ubaa8\ub4dc"
         },
         "data_description": {
-          "recording_media_sync_enabled": "최근 녹음을 자동으로 캐시합니다. 이는 저장 공간을 사용하며 카메라를 더 자주 깨울 수 있습니다.",
-          "recording_media_sync_hours": "일반적인 백그라운드 캐치업 동기화를 실행해야 하는 빈도입니다. 동기화가 활성화되면 최근 녹음은 몇 분마다 확인됩니다.",
-          "recording_media_storage_path": "/media 아래의 폴더를 사용하세요. 새로 캐시된 비디오와 썸네일은 여기에 저장됩니다.",
-          "recording_notification_quality": "HD는 더 높은 해상도의 녹화 URL을 우선합니다. SD는 X-Sense가 제공하는 경우 표준 해상도 URL을 우선합니다.",
-          "recording_media_days_order": "녹음 뷰어에서 최신 날짜 또는 이전 날짜를 먼저 표시할지 선택합니다.",
-          "recording_media_clips_order": "매일 새로운 클립이나 오래된 클립을 먼저 표시할지 선택합니다.",
-          "recording_cache_retention_days": "며칠이 지나면 로컬에 캐시된 녹음을 삭제하세요. X-Sense 클라우드 및 SD 카드 녹화는 변경되지 않습니다.",
-          "recording_cache_max_size_mb": "로컬 캐시의 최대 크기(MB)입니다. 한도에 도달하면 마지막으로 본 시점이 가장 오래된 녹화부터 삭제됩니다.",
-          "recording_cache_mode": "재생 전용 모드는 전체 클립을 보관하지 않고 필요할 때 HLS 미디어를 Home Assistant를 통해 프록시합니다. 보관 모드는 아래 제한에 따라 로컬 사본을 유지합니다."
+          "recording_media_sync_enabled": "\ucd5c\uadfc \ub179\uc74c\uc744 \uc790\ub3d9\uc73c\ub85c \uce90\uc2dc\ud569\ub2c8\ub2e4. \uc774\ub294 \uc800\uc7a5 \uacf5\uac04\uc744 \uc0ac\uc6a9\ud558\uba70 \uce74\uba54\ub77c\ub97c \ub354 \uc790\uc8fc \uae68\uc6b8 \uc218 \uc788\uc2b5\ub2c8\ub2e4.",
+          "recording_media_sync_hours": "\uc77c\ubc18\uc801\uc778 \ubc31\uadf8\ub77c\uc6b4\ub4dc \uce90\uce58\uc5c5 \ub3d9\uae30\ud654\ub97c \uc2e4\ud589\ud574\uc57c \ud558\ub294 \ube48\ub3c4\uc785\ub2c8\ub2e4. \ub3d9\uae30\ud654\uac00 \ud65c\uc131\ud654\ub418\uba74 \ucd5c\uadfc \ub179\uc74c\uc740 \uba87 \ubd84\ub9c8\ub2e4 \ud655\uc778\ub429\ub2c8\ub2e4.",
+          "recording_media_storage_path": "/media \uc544\ub798\uc758 \ud3f4\ub354\ub97c \uc0ac\uc6a9\ud558\uc138\uc694. \uc0c8\ub85c \uce90\uc2dc\ub41c \ube44\ub514\uc624\uc640 \uc378\ub124\uc77c\uc740 \uc5ec\uae30\uc5d0 \uc800\uc7a5\ub429\ub2c8\ub2e4.",
+          "recording_notification_quality": "HD\ub294 \ub354 \ub192\uc740 \ud574\uc0c1\ub3c4\uc758 \ub179\ud654 URL\uc744 \uc6b0\uc120\ud569\ub2c8\ub2e4. SD\ub294 X-Sense\uac00 \uc81c\uacf5\ud558\ub294 \uacbd\uc6b0 \ud45c\uc900 \ud574\uc0c1\ub3c4 URL\uc744 \uc6b0\uc120\ud569\ub2c8\ub2e4.",
+          "recording_media_days_order": "\ub179\uc74c \ubdf0\uc5b4\uc5d0\uc11c \ucd5c\uc2e0 \ub0a0\uc9dc \ub610\ub294 \uc774\uc804 \ub0a0\uc9dc\ub97c \uba3c\uc800 \ud45c\uc2dc\ud560\uc9c0 \uc120\ud0dd\ud569\ub2c8\ub2e4.",
+          "recording_media_clips_order": "\ub9e4\uc77c \uc0c8\ub85c\uc6b4 \ud074\ub9bd\uc774\ub098 \uc624\ub798\ub41c \ud074\ub9bd\uc744 \uba3c\uc800 \ud45c\uc2dc\ud560\uc9c0 \uc120\ud0dd\ud569\ub2c8\ub2e4.",
+          "recording_cache_retention_days": "\uba70\uce60\uc774 \uc9c0\ub098\uba74 \ub85c\uceec\uc5d0 \uce90\uc2dc\ub41c \ub179\uc74c\uc744 \uc0ad\uc81c\ud558\uc138\uc694. X-Sense \ud074\ub77c\uc6b0\ub4dc \ubc0f SD \uce74\ub4dc \ub179\ud654\ub294 \ubcc0\uacbd\ub418\uc9c0 \uc54a\uc2b5\ub2c8\ub2e4.",
+          "recording_cache_max_size_mb": "\ub85c\uceec \uce90\uc2dc\uc758 \ucd5c\ub300 \ud06c\uae30(MB)\uc785\ub2c8\ub2e4. \ud55c\ub3c4\uc5d0 \ub3c4\ub2ec\ud558\uba74 \ub9c8\uc9c0\ub9c9\uc73c\ub85c \ubcf8 \uc2dc\uc810\uc774 \uac00\uc7a5 \uc624\ub798\ub41c \ub179\ud654\ubd80\ud130 \uc0ad\uc81c\ub429\ub2c8\ub2e4.",
+          "recording_cache_mode": "\uc7ac\uc0dd \uc804\uc6a9 \ubaa8\ub4dc\ub294 \uc804\uccb4 \ud074\ub9bd\uc744 \ubcf4\uad00\ud558\uc9c0 \uc54a\uace0 \ud544\uc694\ud560 \ub54c HLS \ubbf8\ub514\uc5b4\ub97c Home Assistant\ub97c \ud1b5\ud574 \ud504\ub85d\uc2dc\ud569\ub2c8\ub2e4. \ubcf4\uad00 \ubaa8\ub4dc\ub294 \uc544\ub798 \uc81c\ud55c\uc5d0 \ub530\ub77c \ub85c\uceec \uc0ac\ubcf8\uc744 \uc720\uc9c0\ud569\ub2c8\ub2e4."
         },
         "menu_options": {
-          "backup": "백업",
-          "recordings": "녹화",
-          "local_mqtt": "로컬 MQTT (SBS50)",
-          "local_mqtt_device": "기기 연결 방식",
-          "homes": "집"
+          "backup": "\ubc31\uc5c5",
+          "recordings": "\ub179\ud654",
+          "local_mqtt": "\ub85c\uceec MQTT (SBS50)",
+          "local_mqtt_device": "\uae30\uae30 \uc5f0\uacb0 \ubc29\uc2dd",
+          "homes": "\uc9d1"
         }
       },
       "backup": {
-        "title": "X-Sense: 백업",
-        "description": "[백업](/xsense-backup): 설정 내보내기 및 가져오기.",
+        "title": "X-Sense: \ubc31\uc5c5",
+        "description": "[\ubc31\uc5c5](/xsense-backup): \uc124\uc815 \ub0b4\ubcf4\ub0b4\uae30 \ubc0f \uac00\uc838\uc624\uae30.",
         "data": {
-          "backup_panel_enabled": "백업 패널 표시"
+          "backup_panel_enabled": "\ubc31\uc5c5 \ud328\ub110 \ud45c\uc2dc"
         }
       },
       "confirm_recording_media_storage_path": {
-        "description": "녹화 캐시 폴더가 `{old_path}`에서 `{new_path}`로 변경됩니다. 기존에 캐시된 비디오와 썸네일은 자동으로 이동되지 않습니다. 오래되고 캐시된 녹화물을 계속 사용하려면 기존 `hls`, `videos` 및 `thumbs` 폴더를 먼저 이동하세요."
+        "description": "\ub179\ud654 \uce90\uc2dc \ud3f4\ub354\uac00 `{old_path}`\uc5d0\uc11c `{new_path}`\ub85c \ubcc0\uacbd\ub429\ub2c8\ub2e4. \uae30\uc874\uc5d0 \uce90\uc2dc\ub41c \ube44\ub514\uc624\uc640 \uc378\ub124\uc77c\uc740 \uc790\ub3d9\uc73c\ub85c \uc774\ub3d9\ub418\uc9c0 \uc54a\uc2b5\ub2c8\ub2e4. \uc624\ub798\ub418\uace0 \uce90\uc2dc\ub41c \ub179\ud654\ubb3c\uc744 \uacc4\uc18d \uc0ac\uc6a9\ud558\ub824\uba74 \uae30\uc874 `hls`, `videos` \ubc0f `thumbs` \ud3f4\ub354\ub97c \uba3c\uc800 \uc774\ub3d9\ud558\uc138\uc694."
       },
       "local_mqtt": {
-        "title": "로컬 MQTT (SBS50)",
-        "description": "로컬 MQTT 전용 모드는 이 SBS50의 지원되는 감지기에 적용됩니다. 해당 감지기의 클라우드 전용 제어 및 측정값은 사용할 수 없습니다. 다른 스테이션과 카메라는 클라우드 연결을 유지합니다.",
+        "title": "\ub85c\uceec MQTT (SBS50)",
+        "description": "\ub85c\uceec MQTT \uc804\uc6a9 \ubaa8\ub4dc\ub294 \uc774 SBS50\uc758 \uc9c0\uc6d0\ub418\ub294 \uac10\uc9c0\uae30\uc5d0 \uc801\uc6a9\ub429\ub2c8\ub2e4. \ud574\ub2f9 \uac10\uc9c0\uae30\uc758 \ud074\ub77c\uc6b0\ub4dc \uc804\uc6a9 \uc81c\uc5b4 \ubc0f \uce21\uc815\uac12\uc740 \uc0ac\uc6a9\ud560 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4. \ub2e4\ub978 \uc2a4\ud14c\uc774\uc158\uacfc \uce74\uba54\ub77c\ub294 \ud074\ub77c\uc6b0\ub4dc \uc5f0\uacb0\uc744 \uc720\uc9c0\ud569\ub2c8\ub2e4.",
         "data": {
-          "station": "베이스 스테이션",
-          "change_broker": "저장된 브로커 설정 변경",
-          "local_only": "이 SBS50에 로컬 MQTT만 사용"
+          "station": "\ubca0\uc774\uc2a4 \uc2a4\ud14c\uc774\uc158",
+          "change_broker": "\uc800\uc7a5\ub41c \ube0c\ub85c\ucee4 \uc124\uc815 \ubcc0\uacbd",
+          "local_only": "\uc774 SBS50\uc5d0 \ub85c\uceec MQTT\ub9cc \uc0ac\uc6a9"
         }
       },
       "local_mqtt_path": {
-        "title": "로컬 MQTT (SBS50)",
-        "description": "스테이션이 이미 Home Assistant 브로커로 보고 중이면 기존 설정을 유지하세요. 필요한 경우에만 변경하세요.",
+        "title": "\ub85c\uceec MQTT (SBS50)",
+        "description": "\uc2a4\ud14c\uc774\uc158\uc774 \uc774\ubbf8 Home Assistant \ube0c\ub85c\ucee4\ub85c \ubcf4\uace0 \uc911\uc774\uba74 \uae30\uc874 \uc124\uc815\uc744 \uc720\uc9c0\ud558\uc138\uc694. \ud544\uc694\ud55c \uacbd\uc6b0\uc5d0\ub9cc \ubcc0\uacbd\ud558\uc138\uc694.",
         "menu_options": {
-          "local_mqtt_existing": "기존 설정 사용",
-          "local_mqtt_broker": "저장된 브로커 설정 변경"
+          "local_mqtt_existing": "\uae30\uc874 \uc124\uc815 \uc0ac\uc6a9",
+          "local_mqtt_broker": "\uc800\uc7a5\ub41c \ube0c\ub85c\ucee4 \uc124\uc815 \ubcc0\uacbd"
         }
       },
       "local_mqtt_broker": {
-        "title": "로컬 MQTT (SBS50)",
-        "description": "SBS50이 접속할 수 있는 IPv4 주소와 포트 및 전용 브로커 계정을 사용하세요. Mosquitto는 Home Assistant 호스트의 LAN 주소와 네트워크 설정에서 공개된 포트를 사용합니다.",
+        "title": "\ub85c\uceec MQTT (SBS50)",
+        "description": "SBS50\uc774 \uc811\uc18d\ud560 \uc218 \uc788\ub294 IPv4 \uc8fc\uc18c\uc640 \ud3ec\ud2b8 \ubc0f \uc804\uc6a9 \ube0c\ub85c\ucee4 \uacc4\uc815\uc744 \uc0ac\uc6a9\ud558\uc138\uc694. Mosquitto\ub294 Home Assistant \ud638\uc2a4\ud2b8\uc758 LAN \uc8fc\uc18c\uc640 \ub124\ud2b8\uc6cc\ud06c \uc124\uc815\uc5d0\uc11c \uacf5\uac1c\ub41c \ud3ec\ud2b8\ub97c \uc0ac\uc6a9\ud569\ub2c8\ub2e4.",
         "data": {
-          "host": "브로커 IPv4 주소",
-          "port": "브로커 포트",
-          "username": "사용자 이름",
-          "password": "비밀번호"
+          "host": "\ube0c\ub85c\ucee4 IPv4 \uc8fc\uc18c",
+          "port": "\ube0c\ub85c\ucee4 \ud3ec\ud2b8",
+          "username": "\uc0ac\uc6a9\uc790 \uc774\ub984",
+          "password": "\ube44\ubc00\ubc88\ud638"
         }
       },
       "local_mqtt_done": {
-        "title": "로컬 MQTT",
-        "description": "SBS50가 설정 저장을 확인했습니다. X-Sense 앱에서 MQTT 브로커 연결을 확인하세요."
+        "title": "\ub85c\uceec MQTT",
+        "description": "SBS50\uac00 \uc124\uc815 \uc800\uc7a5\uc744 \ud655\uc778\ud588\uc2b5\ub2c8\ub2e4. X-Sense \uc571\uc5d0\uc11c MQTT \ube0c\ub85c\ucee4 \uc5f0\uacb0\uc744 \ud655\uc778\ud558\uc138\uc694."
       },
       "local_mqtt_device": {
-        "title": "감지기 선택",
+        "title": "\uac10\uc9c0\uae30 \uc120\ud0dd",
         "data": {
-          "device": "기기"
+          "device": "\uae30\uae30"
         }
       },
       "local_mqtt_transport": {
-        "title": "기기 연결 방식",
-        "description": "로컬 MQTT 전용 모드는 이 SBS50의 지원되는 감지기에 적용됩니다. 해당 감지기의 클라우드 전용 제어 및 측정값은 사용할 수 없습니다. 다른 스테이션과 카메라는 클라우드 연결을 유지합니다.",
+        "title": "\uae30\uae30 \uc5f0\uacb0 \ubc29\uc2dd",
+        "description": "\ub85c\uceec MQTT \uc804\uc6a9 \ubaa8\ub4dc\ub294 \uc774 SBS50\uc758 \uc9c0\uc6d0\ub418\ub294 \uac10\uc9c0\uae30\uc5d0 \uc801\uc6a9\ub429\ub2c8\ub2e4. \ud574\ub2f9 \uac10\uc9c0\uae30\uc758 \ud074\ub77c\uc6b0\ub4dc \uc804\uc6a9 \uc81c\uc5b4 \ubc0f \uce21\uc815\uac12\uc740 \uc0ac\uc6a9\ud560 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4. \ub2e4\ub978 \uc2a4\ud14c\uc774\uc158\uacfc \uce74\uba54\ub77c\ub294 \ud074\ub77c\uc6b0\ub4dc \uc5f0\uacb0\uc744 \uc720\uc9c0\ud569\ub2c8\ub2e4.",
         "data": {
-          "local_only": "로컬 MQTT만 사용"
+          "local_only": "\ub85c\uceec MQTT\ub9cc \uc0ac\uc6a9"
         }
       },
       "houses": {
         "data": {
-          "house_ids": "집"
+          "house_ids": "\uc9d1"
         },
-        "description": "Home Assistant에서 계속 사용할 X-Sense 집을 선택하세요."
+        "description": "Home Assistant\uc5d0\uc11c \uacc4\uc18d \uc0ac\uc6a9\ud560 X-Sense \uc9d1\uc744 \uc120\ud0dd\ud558\uc138\uc694."
       }
     },
     "error": {
-      "local_mqtt_unavailable": "먼저 Home Assistant의 MQTT 통합을 브로커에 연결하세요.",
-      "local_mqtt_station_not_connected": "SBS50가 아직 MQTT 브로커 연결을 보고하지 않았습니다. 연결된 감지기는 계속 클라우드를 사용합니다. 연결된 후 다시 시도하세요.",
-      "local_mqtt_invalid_host": "호스트 이름이나 URL이 아닌 브로커의 IPv4 주소를 입력하세요.",
-      "invalid_recording_media_path": "/media 아래의 폴더를 사용하세요.",
-      "local_mqtt_failed": "로컬 MQTT를 설정할 수 없습니다.",
-      "local_mqtt_settings_cloud_required": "SBS50 설정에는 연결된 X-Sense 클라우드 MQTT 세션이 필요합니다.",
-      "local_mqtt_settings_pending": "SBS50 설정 변경이 이미 확인을 기다리고 있습니다.",
-      "local_mqtt_settings_disconnected": "설정을 저장하기 전에 X-Sense 클라우드 MQTT 연결이 끊어졌습니다.",
-      "local_mqtt_broker_rejected": "SBS50이 브로커 설정을 거부했습니다.",
-      "local_mqtt_broker_unconfirmed": "SBS50이 브로커 설정 또는 연결을 확인하지 않았습니다.",
-      "local_mqtt_broker_firmware_required": "로컬 MQTT에는 SBS50 펌웨어 1.7.0 이상이 필요합니다.",
-      "house_required": "최소 하나의 집을 선택하세요."
+      "local_mqtt_unavailable": "\uba3c\uc800 Home Assistant\uc758 MQTT \ud1b5\ud569\uc744 \ube0c\ub85c\ucee4\uc5d0 \uc5f0\uacb0\ud558\uc138\uc694.",
+      "local_mqtt_station_not_connected": "SBS50\uac00 \uc544\uc9c1 MQTT \ube0c\ub85c\ucee4 \uc5f0\uacb0\uc744 \ubcf4\uace0\ud558\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4. \uc5f0\uacb0\ub41c \uac10\uc9c0\uae30\ub294 \uacc4\uc18d \ud074\ub77c\uc6b0\ub4dc\ub97c \uc0ac\uc6a9\ud569\ub2c8\ub2e4. \uc5f0\uacb0\ub41c \ud6c4 \ub2e4\uc2dc \uc2dc\ub3c4\ud558\uc138\uc694.",
+      "local_mqtt_invalid_host": "\ud638\uc2a4\ud2b8 \uc774\ub984\uc774\ub098 URL\uc774 \uc544\ub2cc \ube0c\ub85c\ucee4\uc758 IPv4 \uc8fc\uc18c\ub97c \uc785\ub825\ud558\uc138\uc694.",
+      "invalid_recording_media_path": "/media \uc544\ub798\uc758 \ud3f4\ub354\ub97c \uc0ac\uc6a9\ud558\uc138\uc694.",
+      "local_mqtt_failed": "\ub85c\uceec MQTT\ub97c \uc124\uc815\ud560 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4.",
+      "local_mqtt_settings_cloud_required": "SBS50 \uc124\uc815\uc5d0\ub294 \uc5f0\uacb0\ub41c X-Sense \ud074\ub77c\uc6b0\ub4dc MQTT \uc138\uc158\uc774 \ud544\uc694\ud569\ub2c8\ub2e4.",
+      "local_mqtt_settings_pending": "SBS50 \uc124\uc815 \ubcc0\uacbd\uc774 \uc774\ubbf8 \ud655\uc778\uc744 \uae30\ub2e4\ub9ac\uace0 \uc788\uc2b5\ub2c8\ub2e4.",
+      "local_mqtt_settings_disconnected": "\uc124\uc815\uc744 \uc800\uc7a5\ud558\uae30 \uc804\uc5d0 X-Sense \ud074\ub77c\uc6b0\ub4dc MQTT \uc5f0\uacb0\uc774 \ub04a\uc5b4\uc84c\uc2b5\ub2c8\ub2e4.",
+      "local_mqtt_broker_rejected": "SBS50\uc774 \ube0c\ub85c\ucee4 \uc124\uc815\uc744 \uac70\ubd80\ud588\uc2b5\ub2c8\ub2e4.",
+      "local_mqtt_broker_unconfirmed": "SBS50\uc774 \ube0c\ub85c\ucee4 \uc124\uc815 \ub610\ub294 \uc5f0\uacb0\uc744 \ud655\uc778\ud558\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4.",
+      "local_mqtt_broker_firmware_required": "\ub85c\uceec MQTT\uc5d0\ub294 SBS50 \ud38c\uc6e8\uc5b4 1.7.0 \uc774\uc0c1\uc774 \ud544\uc694\ud569\ub2c8\ub2e4.",
+      "house_required": "\ucd5c\uc18c \ud558\ub098\uc758 \uc9d1\uc744 \uc120\ud0dd\ud558\uc138\uc694."
     },
     "abort": {
-      "local_mqtt_existing": "스테이션 설정은 변경되지 않았습니다. 지원되는 감지기의 기기 연결 설정에서 로컬 MQTT 전용을 선택할 수 있습니다.",
-      "local_mqtt_unavailable": "먼저 Home Assistant의 MQTT 통합을 브로커에 연결하세요.",
-      "local_mqtt_station_not_connected": "SBS50가 아직 MQTT 브로커 연결을 보고하지 않았습니다. 연결된 감지기는 계속 클라우드를 사용합니다. 연결된 후 다시 시도하세요.",
-      "no_options": "이 X-Sense 계정에 대해 구성 가능한 옵션이 없습니다.",
-      "local_mqtt_configured": "설정을 전송했습니다. X-Sense 앱에서 연결을 확인하세요.",
-      "cannot_connect": "연결하지 못했습니다.",
-      "invalid_auth": "잘못된 인증"
+      "local_mqtt_existing": "\uc2a4\ud14c\uc774\uc158 \uc124\uc815\uc740 \ubcc0\uacbd\ub418\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4. \uc9c0\uc6d0\ub418\ub294 \uac10\uc9c0\uae30\uc758 \uae30\uae30 \uc5f0\uacb0 \uc124\uc815\uc5d0\uc11c \ub85c\uceec MQTT \uc804\uc6a9\uc744 \uc120\ud0dd\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4.",
+      "local_mqtt_unavailable": "\uba3c\uc800 Home Assistant\uc758 MQTT \ud1b5\ud569\uc744 \ube0c\ub85c\ucee4\uc5d0 \uc5f0\uacb0\ud558\uc138\uc694.",
+      "local_mqtt_station_not_connected": "SBS50\uac00 \uc544\uc9c1 MQTT \ube0c\ub85c\ucee4 \uc5f0\uacb0\uc744 \ubcf4\uace0\ud558\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4. \uc5f0\uacb0\ub41c \uac10\uc9c0\uae30\ub294 \uacc4\uc18d \ud074\ub77c\uc6b0\ub4dc\ub97c \uc0ac\uc6a9\ud569\ub2c8\ub2e4. \uc5f0\uacb0\ub41c \ud6c4 \ub2e4\uc2dc \uc2dc\ub3c4\ud558\uc138\uc694.",
+      "no_options": "\uc774 X-Sense \uacc4\uc815\uc5d0 \ub300\ud574 \uad6c\uc131 \uac00\ub2a5\ud55c \uc635\uc158\uc774 \uc5c6\uc2b5\ub2c8\ub2e4.",
+      "local_mqtt_configured": "\uc124\uc815\uc744 \uc804\uc1a1\ud588\uc2b5\ub2c8\ub2e4. X-Sense \uc571\uc5d0\uc11c \uc5f0\uacb0\uc744 \ud655\uc778\ud558\uc138\uc694.",
+      "cannot_connect": "\uc5f0\uacb0\ud558\uc9c0 \ubabb\ud588\uc2b5\ub2c8\ub2e4.",
+      "invalid_auth": "\uc798\ubabb\ub41c \uc778\uc99d"
     }
   },
   "entity": {
     "binary_sensor": {
       "fault_status": {
-        "name": "오작동"
+        "name": "\uc624\uc791\ub3d9"
       },
       "connected": {
-        "name": "연결됨"
+        "name": "\uc5f0\uacb0\ub428"
       },
       "mute_status": {
-        "name": "장치 음소거됨"
+        "name": "\uc7a5\uce58 \uc74c\uc18c\uac70\ub428"
       },
       "activate": {
-        "name": "활성화됨"
+        "name": "\ud65c\uc131\ud654\ub428"
       },
       "low_co_warning": {
-        "name": "저농도 일산화탄소 경고"
+        "name": "\uc800\ub18d\ub3c4 \uc77c\uc0b0\ud654\ud0c4\uc18c \uacbd\uace0"
       },
       "alarm_status": {
-        "name": "알람 상태"
+        "name": "\uc54c\ub78c \uc0c1\ud0dc"
       },
       "door": {
-        "name": "문"
+        "name": "\ubb38"
       },
       "mailbox_schedule_active": {
-        "name": "사서함 일정 활성"
+        "name": "\uc0ac\uc11c\ud568 \uc77c\uc815 \ud65c\uc131"
       },
       "ac_break": {
-        "name": "AC 전원 연결 해제"
+        "name": "AC \uc804\uc6d0 \uc5f0\uacb0 \ud574\uc81c"
       },
       "battery_end_of_use": {
-        "name": "배터리 수명 종료"
+        "name": "\ubc30\ud130\ub9ac \uc218\uba85 \uc885\ub8cc"
       },
       "is_life_end": {
-        "name": "수명 종료"
+        "name": "\uc218\uba85 \uc885\ub8cc"
       },
       "armed": {
-        "name": "경계 설정됨"
+        "name": "\uacbd\uacc4 \uc124\uc815\ub428"
       },
       "moved": {
-        "name": "움직임 감지됨"
+        "name": "\uc6c0\uc9c1\uc784 \uac10\uc9c0\ub428"
       },
       "usb_charge": {
-        "name": "USB 충전 중"
+        "name": "USB \ucda9\uc804 \uc911"
       },
       "charging": {
-        "name": "충전 중"
+        "name": "\ucda9\uc804 \uc911"
       },
       "camera_sleeping": {
-        "name": "절전 중"
+        "name": "\uc808\uc804 \uc911"
       },
       "base_removed": {
-        "name": "장착 브래킷 분리됨"
+        "name": "\uc7a5\ucc29 \ube0c\ub798\ud0b7 \ubd84\ub9ac\ub428"
       },
       "activated": {
-        "name": "활성화됨"
+        "name": "\ud65c\uc131\ud654\ub428"
       },
       "fire_drill_active": {
-        "name": "경보 훈련 진행 중"
+        "name": "\uacbd\ubcf4 \ud6c8\ub828 \uc9c4\ud589 \uc911"
       },
       "alarm_active": {
-        "name": "경보 작동 중"
+        "name": "\uacbd\ubcf4 \uc791\ub3d9 \uc911"
       },
       "initiative_alarm": {
-        "name": "기기에서 시작된 경보"
+        "name": "\uae30\uae30\uc5d0\uc11c \uc2dc\uc791\ub41c \uacbd\ubcf4"
       },
       "test_active": {
-        "name": "기기 테스트 진행 중"
+        "name": "\uae30\uae30 \ud14c\uc2a4\ud2b8 \uc9c4\ud589 \uc911"
       },
       "mute": {
-        "name": "장치 음소거됨"
+        "name": "\uc7a5\uce58 \uc74c\uc18c\uac70\ub428"
       },
       "alarm_sound_enabled": {
-        "name": "경보음"
+        "name": "\uacbd\ubcf4\uc74c"
       },
       "app_tip_enabled": {
-        "name": "앱 알림"
+        "name": "\uc571 \uc54c\ub9bc"
       },
       "schedule_tip_enabled": {
-        "name": "일정 알림"
+        "name": "\uc77c\uc815 \uc54c\ub9bc"
       },
       "water_alarm_status": {
-        "name": "누수 경보"
+        "name": "\ub204\uc218 \uacbd\ubcf4"
       },
       "water_mute_status": {
-        "name": "누수 경보 음소거됨"
+        "name": "\ub204\uc218 \uacbd\ubcf4 \uc74c\uc18c\uac70\ub428"
       },
       "temperature_alarm_status": {
-        "name": "온도 경보"
+        "name": "\uc628\ub3c4 \uacbd\ubcf4"
       },
       "temperature_mute_status": {
-        "name": "온도 경보 음소거됨"
+        "name": "\uc628\ub3c4 \uacbd\ubcf4 \uc74c\uc18c\uac70\ub428"
       },
       "timezone_enabled": {
-        "name": "기기 시간대 활성화됨"
+        "name": "\uae30\uae30 \uc2dc\uac04\ub300 \ud65c\uc131\ud654\ub428"
       },
       "timezone_valid": {
-        "name": "기기 시간대 유효함"
+        "name": "\uae30\uae30 \uc2dc\uac04\ub300 \uc720\ud6a8\ud568"
       }
     },
     "button": {
       "gas_drill": {
-        "name": "가스 경보 훈련"
+        "name": "\uac00\uc2a4 \uacbd\ubcf4 \ud6c8\ub828"
       },
       "co_drill": {
-        "name": "일산화탄소 경보 훈련"
+        "name": "\uc77c\uc0b0\ud654\ud0c4\uc18c \uacbd\ubcf4 \ud6c8\ub828"
       },
       "fire_drill": {
-        "name": "경보 훈련"
+        "name": "\uacbd\ubcf4 \ud6c8\ub828"
       },
       "test": {
-        "name": "장치 테스트"
+        "name": "\uc7a5\uce58 \ud14c\uc2a4\ud2b8"
       },
       "mute": {
-        "name": "음소거"
+        "name": "\uc74c\uc18c\uac70"
       },
       "camera_wake": {
-        "name": "절전 해제"
+        "name": "\uc808\uc804 \ud574\uc81c"
       },
       "reset_co_peak": {
-        "name": "일산화탄소 최고값 초기화"
+        "name": "\uc77c\uc0b0\ud654\ud0c4\uc18c \ucd5c\uace0\uac12 \ucd08\uae30\ud654"
+      },
+      "trigger_sos": {
+        "name": "SOS \uacbd\ubcf4 \uc791\ub3d9"
+      },
+      "cancel_sos": {
+        "name": "SOS \uacbd\ubcf4 \uc911\uc9c0"
       }
     },
     "event": {
       "ai_detection": {
-        "name": "AI 탐지"
+        "name": "AI \ud0d0\uc9c0"
       },
       "motion": {
-        "name": "모션"
+        "name": "\ubaa8\uc158"
       }
     },
     "sensor": {
       "dew_point": {
-        "name": "이슬점"
+        "name": "\uc774\uc2ac\uc810"
       },
       "vapor_pressure_deficit": {
         "name": "VPD"
       },
       "device_status": {
-        "name": "장치 상태",
+        "name": "\uc7a5\uce58 \uc0c1\ud0dc",
         "state": {
-          "normal": "보통",
-          "low_battery": "배터리 부족",
-          "malfunction": "오작동",
-          "end_of_life": "수명 종료"
+          "normal": "\ubcf4\ud1b5",
+          "low_battery": "\ubc30\ud130\ub9ac \ubd80\uc871",
+          "malfunction": "\uc624\uc791\ub3d9",
+          "end_of_life": "\uc218\uba85 \uc885\ub8cc"
         }
       },
       "alarm_vol": {
-        "name": "알람 볼륨"
+        "name": "\uc54c\ub78c \ubcfc\ub968"
       },
       "wifi_rssi": {
-        "name": "Wi-Fi 신호 강도"
+        "name": "Wi-Fi \uc2e0\ud638 \uac15\ub3c4"
       },
       "ip_address": {
-        "name": "IP 주소"
+        "name": "IP \uc8fc\uc18c"
       },
       "co_reading": {
-        "name": "CO 측정값"
+        "name": "CO \uce21\uc815\uac12"
       },
       "co_level": {
-        "name": "CO 레벨"
+        "name": "CO \ub808\ubca8"
       },
       "peak_co_level": {
-        "name": "CO 최고 농도"
+        "name": "CO \ucd5c\uace0 \ub18d\ub3c4"
       },
       "peak_co_level_time": {
-        "name": "CO 최고 농도 시각"
+        "name": "CO \ucd5c\uace0 \ub18d\ub3c4 \uc2dc\uac01"
       },
       "mcu_sw_version": {
-        "name": "MCU 소프트웨어 버전"
+        "name": "MCU \uc18c\ud504\ud2b8\uc6e8\uc5b4 \ubc84\uc804"
       },
       "rf_level": {
-        "name": "신호 강도",
+        "name": "\uc2e0\ud638 \uac15\ub3c4",
         "state": {
-          "no_signal": "신호 없음",
-          "weak": "약함",
-          "moderate": "보통",
-          "good": "좋음"
+          "no_signal": "\uc2e0\ud638 \uc5c6\uc74c",
+          "weak": "\uc57d\ud568",
+          "moderate": "\ubcf4\ud1b5",
+          "good": "\uc88b\uc74c"
         }
       },
       "sw_version": {
-        "name": "소프트웨어 버전"
+        "name": "\uc18c\ud504\ud2b8\uc6e8\uc5b4 \ubc84\uc804"
       },
       "voice_vol": {
-        "name": "음성 볼륨"
+        "name": "\uc74c\uc131 \ubcfc\ub968"
       },
       "wifi_ssid": {
-        "name": "SSID 자리 표시자"
+        "name": "SSID \uc790\ub9ac \ud45c\uc2dc\uc790"
       },
       "wifi_sw": {
-        "name": "Wi-Fi 모듈 펌웨어 버전"
+        "name": "Wi-Fi \ubaa8\ub4c8 \ud38c\uc6e8\uc5b4 \ubc84\uc804"
       },
       "last_self_test": {
-        "name": "장치 테스트 결과",
+        "name": "\uc7a5\uce58 \ud14c\uc2a4\ud2b8 \uacb0\uacfc",
         "state": {
-          "not_run": "미실시",
-          "success": "성공",
-          "failed": "실패"
+          "not_run": "\ubbf8\uc2e4\uc2dc",
+          "success": "\uc131\uacf5",
+          "failed": "\uc2e4\ud328"
         }
       },
       "last_self_test_time": {
-        "name": "장치 테스트 시간"
+        "name": "\uc7a5\uce58 \ud14c\uc2a4\ud2b8 \uc2dc\uac04"
       },
       "radon": {
-        "name": "라돈"
+        "name": "\ub77c\ub3c8"
       },
       "radon_long_term_day": {
-        "name": "장기 라돈 일수"
+        "name": "\uc7a5\uae30 \ub77c\ub3c8 \uc77c\uc218"
       },
       "radon_1_day": {
-        "name": "1일 라돈 수준"
+        "name": "1\uc77c \ub77c\ub3c8 \uc218\uc900"
       },
       "radon_7_day": {
-        "name": "7일 라돈 수준"
+        "name": "7\uc77c \ub77c\ub3c8 \uc218\uc900"
       },
       "radon_30_day": {
-        "name": "30일 라돈 수준"
+        "name": "30\uc77c \ub77c\ub3c8 \uc218\uc900"
       },
       "radon_90_day": {
-        "name": "90일 라돈 수준"
+        "name": "90\uc77c \ub77c\ub3c8 \uc218\uc900"
       },
       "radon_peak": {
-        "name": "최고 라돈 수준"
+        "name": "\ucd5c\uace0 \ub77c\ub3c8 \uc218\uc900"
       },
       "radon_peak_time": {
-        "name": "최고 라돈 수준 시간"
+        "name": "\ucd5c\uace0 \ub77c\ub3c8 \uc218\uc900 \uc2dc\uac04"
       },
       "camera_battery": {
-        "name": "배터리 잔량"
+        "name": "\ubc30\ud130\ub9ac \uc794\ub7c9"
       },
       "wifi_rssi_level": {
-        "name": "Wi-Fi 신호 강도"
+        "name": "Wi-Fi \uc2e0\ud638 \uac15\ub3c4"
       },
       "camera_signal_strength": {
-        "name": "Wi-Fi 신호 강도"
+        "name": "Wi-Fi \uc2e0\ud638 \uac15\ub3c4"
       },
       "camera_status_code": {
-        "name": "카메라 상태 코드"
+        "name": "\uce74\uba54\ub77c \uc0c1\ud0dc \ucf54\ub4dc"
       },
       "camera_firmware_version": {
-        "name": "펌웨어 버전"
+        "name": "\ud38c\uc6e8\uc5b4 \ubc84\uc804"
       },
       "camera_firmware_status": {
-        "name": "카메라 펌웨어 상태"
+        "name": "\uce74\uba54\ub77c \ud38c\uc6e8\uc5b4 \uc0c1\ud0dc"
       },
       "camera_network_name": {
-        "name": "Wi-Fi 이름 (SSID)"
+        "name": "Wi-Fi \uc774\ub984 (SSID)"
       },
       "camera_wifi_channel": {
-        "name": "Wi-Fi 채널"
+        "name": "Wi-Fi \ucc44\ub110"
       },
       "camera_wired_mac_address": {
-        "name": "MAC 주소"
+        "name": "MAC \uc8fc\uc18c"
       },
       "camera_sd_card_status": {
-        "name": "SD 카드 상태"
+        "name": "SD \uce74\ub4dc \uc0c1\ud0dc"
       },
       "camera_sd_card_total": {
-        "name": "SD 카드 총 용량"
+        "name": "SD \uce74\ub4dc \ucd1d \uc6a9\ub7c9"
       },
       "camera_sd_card_used": {
-        "name": "SD 카드 사용 용량"
+        "name": "SD \uce74\ub4dc \uc0ac\uc6a9 \uc6a9\ub7c9"
       },
       "camera_activated_time": {
-        "name": "카메라 활성화 시각"
+        "name": "\uce74\uba54\ub77c \ud65c\uc131\ud654 \uc2dc\uac01"
       },
       "camera_offline_time": {
-        "name": "카메라 연결 끊김 시각"
+        "name": "\uce74\uba54\ub77c \uc5f0\uacb0 \ub04a\uae40 \uc2dc\uac01"
       },
       "camera_thumbnail_time": {
-        "name": "카메라 미리보기 이미지 시각"
+        "name": "\uce74\uba54\ub77c \ubbf8\ub9ac\ubcf4\uae30 \uc774\ubbf8\uc9c0 \uc2dc\uac01"
       },
       "camera_dormancy_wake_time": {
-        "name": "카메라 절전 해제 시각"
+        "name": "\uce74\uba54\ub77c \uc808\uc804 \ud574\uc81c \uc2dc\uac01"
       },
       "camera_dormancy_message": {
-        "name": "카메라 절전 메시지"
+        "name": "\uce74\uba54\ub77c \uc808\uc804 \uba54\uc2dc\uc9c0"
       },
       "camera_time_zone_area": {
-        "name": "기기 시간대"
+        "name": "\uae30\uae30 \uc2dc\uac04\ub300"
       },
       "smoke_edition": {
-        "name": "연기 감지기 모델 변형"
+        "name": "\uc5f0\uae30 \uac10\uc9c0\uae30 \ubaa8\ub378 \ubcc0\ud615"
       },
       "standard": {
-        "name": "CO 경보 표준"
+        "name": "CO \uacbd\ubcf4 \ud45c\uc900"
       },
       "check_type": {
-        "name": "점검 유형"
+        "name": "\uc810\uac80 \uc720\ud615"
       },
       "pir_interval": {
-        "name": "PIR 간격"
+        "name": "PIR \uac04\uaca9"
       },
       "pir_sensitivity": {
-        "name": "센서 감도"
+        "name": "\uc13c\uc11c \uac10\ub3c4"
       },
       "silence_time": {
-        "name": "음소거 시각"
+        "name": "\uc74c\uc18c\uac70 \uc2dc\uac01"
       },
       "temperature_mute_time": {
-        "name": "온도 경보 음소거 시각"
+        "name": "\uc628\ub3c4 \uacbd\ubcf4 \uc74c\uc18c\uac70 \uc2dc\uac01"
       },
       "water_mute_time": {
-        "name": "누수 경보 음소거 시각"
+        "name": "\ub204\uc218 \uacbd\ubcf4 \uc74c\uc18c\uac70 \uc2dc\uac01"
       },
       "short_warning": {
-        "name": "단기 CO 경고"
+        "name": "\ub2e8\uae30 CO \uacbd\uace0"
       },
       "short_warning_co": {
-        "name": "단기 CO 경고 수준"
+        "name": "\ub2e8\uae30 CO \uacbd\uace0 \uc218\uc900"
       },
       "long_warning": {
-        "name": "장기 CO 경고"
+        "name": "\uc7a5\uae30 CO \uacbd\uace0"
       },
       "long_warning_co": {
-        "name": "장기 CO 경고 수준"
+        "name": "\uc7a5\uae30 CO \uacbd\uace0 \uc218\uc900"
       },
       "alarm_occur": {
-        "name": "경보 발생"
+        "name": "\uacbd\ubcf4 \ubc1c\uc0dd"
       },
       "alarm_source": {
-        "name": "경보 발생원"
+        "name": "\uacbd\ubcf4 \ubc1c\uc0dd\uc6d0"
       },
       "re_alarm": {
-        "name": "반복 경보"
+        "name": "\ubc18\ubcf5 \uacbd\ubcf4"
       },
       "time": {
-        "name": "보고 시각"
+        "name": "\ubcf4\uace0 \uc2dc\uac01"
       },
       "utc_time": {
-        "name": "UTC 시각"
+        "name": "UTC \uc2dc\uac01"
       },
       "test_time": {
-        "name": "장치 테스트 시간"
+        "name": "\uc7a5\uce58 \ud14c\uc2a4\ud2b8 \uc2dc\uac04"
       },
       "timezone": {
-        "name": "기기 시간대"
+        "name": "\uae30\uae30 \uc2dc\uac04\ub300"
       },
       "zone_name": {
-        "name": "기기 시간대"
+        "name": "\uae30\uae30 \uc2dc\uac04\ub300"
       },
       "location": {
-        "name": "위치"
+        "name": "\uc704\uce58"
       },
       "color": {
-        "name": "색상"
+        "name": "\uc0c9\uc0c1"
       },
       "light_event": {
-        "name": "조명 이벤트"
+        "name": "\uc870\uba85 \uc774\ubca4\ud2b8"
       },
       "device_type": {
-        "name": "기기 유형"
+        "name": "\uae30\uae30 \uc720\ud615"
       },
       "reported_device_type": {
-        "name": "보고된 기기 유형"
+        "name": "\ubcf4\uace0\ub41c \uae30\uae30 \uc720\ud615"
       },
       "category": {
-        "name": "범주"
+        "name": "\ubc94\uc8fc"
       },
       "safe_mode": {
-        "name": "보안 모드"
+        "name": "\ubcf4\uc548 \ubaa8\ub4dc"
       }
     },
     "number": {
       "radon_minimum_threshold": {
-        "name": "녹색 라인 임계값"
+        "name": "\ub179\uc0c9 \ub77c\uc778 \uc784\uacc4\uac12"
       },
       "radon_maximum_threshold": {
-        "name": "빨간색 선 임계값"
+        "name": "\ube68\uac04\uc0c9 \uc120 \uc784\uacc4\uac12"
       },
       "alarm_volume": {
-        "name": "알람 볼륨"
+        "name": "\uc54c\ub78c \ubcfc\ub968"
       },
       "voice_volume": {
-        "name": "음성 볼륨"
+        "name": "\uc74c\uc131 \ubcfc\ub968"
       },
       "chirp_volume": {
-        "name": "처프 볼륨"
+        "name": "\ucc98\ud504 \ubcfc\ub968"
       },
       "reminder_volume": {
-        "name": "알림 볼륨"
+        "name": "\uc54c\ub9bc \ubcfc\ub968"
       },
       "temperature_adjustment": {
-        "name": "온도 교정"
+        "name": "\uc628\ub3c4 \uad50\uc815"
       },
       "humidity_adjustment": {
-        "name": "상대 습도 교정"
+        "name": "\uc0c1\ub300 \uc2b5\ub3c4 \uad50\uc815"
       },
       "warning_period": {
-        "name": "경고 기간"
+        "name": "\uacbd\uace0 \uae30\uac04"
       },
       "temperature_min": {
-        "name": "온도 범위 최소"
+        "name": "\uc628\ub3c4 \ubc94\uc704 \ucd5c\uc18c"
       },
       "temperature_max": {
-        "name": "온도 범위 최대"
+        "name": "\uc628\ub3c4 \ubc94\uc704 \ucd5c\ub300"
       },
       "humidity_min": {
-        "name": "상대 습도 범위 최소"
+        "name": "\uc0c1\ub300 \uc2b5\ub3c4 \ubc94\uc704 \ucd5c\uc18c"
       },
       "humidity_max": {
-        "name": "상대 습도 범위 최대"
+        "name": "\uc0c1\ub300 \uc2b5\ub3c4 \ubc94\uc704 \ucd5c\ub300"
       },
       "temperature_comfort_min": {
-        "name": "쾌적 온도 최소"
+        "name": "\ucf8c\uc801 \uc628\ub3c4 \ucd5c\uc18c"
       },
       "temperature_comfort_max": {
-        "name": "쾌적 온도 최대"
+        "name": "\ucf8c\uc801 \uc628\ub3c4 \ucd5c\ub300"
       },
       "humidity_comfort_min": {
-        "name": "쾌적 습도 최소"
+        "name": "\ucf8c\uc801 \uc2b5\ub3c4 \ucd5c\uc18c"
       },
       "humidity_comfort_max": {
-        "name": "쾌적 습도 최대"
+        "name": "\ucf8c\uc801 \uc2b5\ub3c4 \ucd5c\ub300"
       },
       "detection_sensitivity": {
-        "name": "감지 감도"
+        "name": "\uac10\uc9c0 \uac10\ub3c4"
       },
       "driveway_sensitivity": {
-        "name": "센서 감도"
+        "name": "\uc13c\uc11c \uac10\ub3c4"
       },
       "trigger_brightness": {
-        "name": "트리거 밝기"
+        "name": "\ud2b8\ub9ac\uac70 \ubc1d\uae30"
       },
       "standby_brightness": {
-        "name": "대기 밝기"
+        "name": "\ub300\uae30 \ubc1d\uae30"
       },
       "camera_alarm_volume": {
-        "name": "알람 볼륨"
+        "name": "\uc54c\ub78c \ubcfc\ub968"
       },
       "camera_voice_volume": {
-        "name": "음성 볼륨"
+        "name": "\uc74c\uc131 \ubcfc\ub968"
       },
       "camera_live_speaker_volume": {
-        "name": "스피커 음량"
+        "name": "\uc2a4\ud53c\ucee4 \uc74c\ub7c9"
       },
       "camera_alarm_seconds": {
-        "name": "경보 지속 시간"
+        "name": "\uacbd\ubcf4 \uc9c0\uc18d \uc2dc\uac04"
       },
       "camera_night_threshold": {
-        "name": "야간 투시 감도"
+        "name": "\uc57c\uac04 \ud22c\uc2dc \uac10\ub3c4"
       },
       "camera_cry_detection_level": {
-        "name": "울음 감지 감도"
+        "name": "\uc6b8\uc74c \uac10\uc9c0 \uac10\ub3c4"
       },
       "camera_cooldown": {
-        "name": "녹화 대기 간격"
+        "name": "\ub179\ud654 \ub300\uae30 \uac04\uaca9"
       },
       "camera_mechanical_ding_dong_duration": {
-        "name": "기계식 차임 지속 시간"
+        "name": "\uae30\uacc4\uc2dd \ucc28\uc784 \uc9c0\uc18d \uc2dc\uac04"
       },
       "radon_alarm_threshold": {
-        "name": "라돈 경고 임계값"
+        "name": "\ub77c\ub3c8 \uacbd\uace0 \uc784\uacc4\uac12"
       }
     },
     "select": {
       "alarm_tone": {
-        "name": "알람음"
+        "name": "\uc54c\ub78c\uc74c"
       },
       "chirp_tone": {
-        "name": "처프 톤"
+        "name": "\ucc98\ud504 \ud1a4"
       },
       "reminder_tone": {
-        "name": "알림음"
+        "name": "\uc54c\ub9bc\uc74c"
       },
       "alarm_interval": {
-        "name": "알람 간격"
+        "name": "\uc54c\ub78c \uac04\uaca9"
       },
       "reminder_time": {
-        "name": "알림 시간"
+        "name": "\uc54c\ub9bc \uc2dc\uac04"
       },
       "mailbox_report_interval": {
-        "name": "데이터 보고 간격"
+        "name": "\ub370\uc774\ud130 \ubcf4\uace0 \uac04\uaca9"
       },
       "temperature_unit": {
-        "name": "온도 단위"
+        "name": "\uc628\ub3c4 \ub2e8\uc704"
       },
       "radon_unit": {
-        "name": "라돈 단위"
+        "name": "\ub77c\ub3c8 \ub2e8\uc704"
       },
       "comfort_type": {
-        "name": "편안함 수준 사용자 정의"
+        "name": "\ud3b8\uc548\ud568 \uc218\uc900 \uc0ac\uc6a9\uc790 \uc815\uc758"
       },
       "led_brightness": {
-        "name": "LED 밝기"
+        "name": "LED \ubc1d\uae30"
       },
       "light_motion_on_time": {
-        "name": "자동 조명 지속 시간"
+        "name": "\uc790\ub3d9 \uc870\uba85 \uc9c0\uc18d \uc2dc\uac04"
       },
       "light_scene": {
-        "name": "밝은 장면"
+        "name": "\ubc1d\uc740 \uc7a5\uba74"
       },
       "light_app_on_time": {
-        "name": "앱 온타임"
+        "name": "\uc571 \uc628\ud0c0\uc784"
       },
       "camera_language": {
-        "name": "언어"
+        "name": "\uc5b8\uc5b4"
       },
       "camera_recording_resolution": {
-        "name": "녹화 해상도"
+        "name": "\ub179\ud654 \ud574\uc0c1\ub3c4"
       },
       "camera_motion_sensitivity": {
-        "name": "감지 감도",
+        "name": "\uac10\uc9c0 \uac10\ub3c4",
         "state": {
-          "high": "높음",
-          "medium": "중간",
-          "low": "낮음",
-          "auto": "자동"
+          "high": "\ub192\uc74c",
+          "medium": "\uc911\uac04",
+          "low": "\ub0ae\uc74c",
+          "auto": "\uc790\ub3d9"
         }
       },
       "camera_video_seconds": {
-        "name": "동영상 길이"
+        "name": "\ub3d9\uc601\uc0c1 \uae38\uc774"
       },
       "camera_antiflicker_rate": {
-        "name": "깜박임 주파수"
+        "name": "\uae5c\ubc15\uc784 \uc8fc\ud30c\uc218"
       },
       "camera_default_codec": {
-        "name": "기본 코덱"
+        "name": "\uae30\ubcf8 \ucf54\ub371"
       },
       "camera_motion_tracking_mode": {
-        "name": "움직임 추적"
+        "name": "\uc6c0\uc9c1\uc784 \ucd94\uc801"
       },
       "camera_night_vision_mode": {
-        "name": "야간 투시 모드"
+        "name": "\uc57c\uac04 \ud22c\uc2dc \ubaa8\ub4dc"
       },
       "camera_cooldown": {
-        "name": "클라우드 녹화 대기 간격"
+        "name": "\ud074\ub77c\uc6b0\ub4dc \ub179\ud654 \ub300\uae30 \uac04\uaca9"
       },
       "camera_doorbell_ring_key": {
-        "name": "초인종 소리"
+        "name": "\ucd08\uc778\uc885 \uc18c\ub9ac"
       },
       "camera_auto_power_on_capacity": {
-        "name": "자동 전원 켜짐 배터리 수준"
+        "name": "\uc790\ub3d9 \uc804\uc6d0 \ucf1c\uc9d0 \ubc30\ud130\ub9ac \uc218\uc900"
       },
       "radon_alarm_monitor_days": {
-        "name": "라돈 모니터링 일수"
+        "name": "\ub77c\ub3c8 \ubaa8\ub2c8\ud130\ub9c1 \uc77c\uc218"
       }
     },
     "switch": {
       "xcg_night_mode": {
-        "name": "야간 모드"
+        "name": "\uc57c\uac04 \ubaa8\ub4dc"
       },
       "led_light": {
-        "name": "LED 표시등"
+        "name": "LED \ud45c\uc2dc\ub4f1"
       },
       "light_power": {
-        "name": "조명"
+        "name": "\uc870\uba85"
       },
       "alarm_enabled": {
-        "name": "경보 활성화됨"
+        "name": "\uacbd\ubcf4 \ud65c\uc131\ud654\ub428"
       },
       "continued_alarm": {
-        "name": "지속 경보"
+        "name": "\uc9c0\uc18d \uacbd\ubcf4"
       },
       "mail_notice": {
-        "name": "이메일 알림"
+        "name": "\uc774\uba54\uc77c \uc54c\ub9bc"
       },
       "chirp_tone_enabled": {
-        "name": "짧은 알림음 활성화됨"
+        "name": "\uc9e7\uc740 \uc54c\ub9bc\uc74c \ud65c\uc131\ud654\ub428"
       },
       "reminder_enabled": {
-        "name": "알림 활성화됨"
+        "name": "\uc54c\ub9bc \ud65c\uc131\ud654\ub428"
       },
       "reminder_tone_enabled": {
-        "name": "알림음 활성화됨"
+        "name": "\uc54c\ub9bc\uc74c \ud65c\uc131\ud654\ub428"
       },
       "await_enabled": {
-        "name": "대기 조명 활성화됨"
+        "name": "\ub300\uae30 \uc870\uba85 \ud65c\uc131\ud654\ub428"
       },
       "pir_enabled": {
-        "name": "PIR 활성화됨"
+        "name": "PIR \ud65c\uc131\ud654\ub428"
       },
       "sunshine_enabled": {
-        "name": "주변광 감지 활성화됨"
+        "name": "\uc8fc\ubcc0\uad11 \uac10\uc9c0 \ud65c\uc131\ud654\ub428"
       },
       "key_sound_enabled": {
-        "name": "버튼 소리 활성화됨"
+        "name": "\ubc84\ud2bc \uc18c\ub9ac \ud65c\uc131\ud654\ub428"
       },
       "warning_enabled": {
-        "name": "경고 활성화됨"
+        "name": "\uacbd\uace0 \ud65c\uc131\ud654\ub428"
       },
       "camera_motion_detection": {
-        "name": "움직임 감지"
+        "name": "\uc6c0\uc9c1\uc784 \uac10\uc9c0"
       },
       "camera_person_detection": {
-        "name": "사람 감지"
+        "name": "\uc0ac\ub78c \uac10\uc9c0"
       },
       "camera_video_recording": {
-        "name": "동영상 녹화"
+        "name": "\ub3d9\uc601\uc0c1 \ub179\ud654"
       },
       "camera_night_vision": {
-        "name": "자동 야간 투시"
+        "name": "\uc790\ub3d9 \uc57c\uac04 \ud22c\uc2dc"
       },
       "camera_recording_light": {
-        "name": "상태 LED"
+        "name": "\uc0c1\ud0dc LED"
       },
       "camera_alarm": {
-        "name": "카메라 경보"
+        "name": "\uce74\uba54\ub77c \uacbd\ubcf4"
       },
       "camera_mirror_flip": {
-        "name": "이미지 회전"
+        "name": "\uc774\ubbf8\uc9c0 \ud68c\uc804"
       },
       "camera_antiflicker": {
-        "name": "깜박임 방지"
+        "name": "\uae5c\ubc15\uc784 \ubc29\uc9c0"
       },
       "camera_cry_detection": {
-        "name": "울음 감지"
+        "name": "\uc6b8\uc74c \uac10\uc9c0"
       },
       "camera_cooldown": {
-        "name": "녹화 대기 간격"
+        "name": "\ub179\ud654 \ub300\uae30 \uac04\uaca9"
       },
       "camera_device_call": {
-        "name": "기기 통화"
+        "name": "\uae30\uae30 \ud1b5\ud654"
       },
       "camera_ding_dong": {
-        "name": "기계식 차임"
+        "name": "\uae30\uacc4\uc2dd \ucc28\uc784"
       },
       "camera_motion_tracking": {
-        "name": "움직임 추적"
+        "name": "\uc6c0\uc9c1\uc784 \ucd94\uc801"
       },
       "camera_voice_volume": {
-        "name": "음성 음량"
+        "name": "\uc74c\uc131 \uc74c\ub7c9"
       },
       "camera_live_audio": {
-        "name": "실시간 오디오"
+        "name": "\uc2e4\uc2dc\uac04 \uc624\ub514\uc624"
       },
       "camera_recording_audio": {
-        "name": "녹화 오디오"
+        "name": "\ub179\ud654 \uc624\ub514\uc624"
       },
       "camera_auto_power_on": {
-        "name": "자동 전원 켜짐"
+        "name": "\uc790\ub3d9 \uc804\uc6d0 \ucf1c\uc9d0"
       },
       "camera_white_light": {
-        "name": "백색 조명"
+        "name": "\ubc31\uc0c9 \uc870\uba85"
       },
       "camera_alarm_when_removed": {
-        "name": "분리 시 경보"
+        "name": "\ubd84\ub9ac \uc2dc \uacbd\ubcf4"
       },
       "camera_sleep": {
-        "name": "절전 모드"
+        "name": "\uc808\uc804 \ubaa8\ub4dc"
       },
       "camera_ai_notification_person": {
-        "name": "AI 알림: 사람"
+        "name": "AI \uc54c\ub9bc: \uc0ac\ub78c"
       },
       "camera_ai_notification_pet": {
-        "name": "AI 알림: 반려동물"
+        "name": "AI \uc54c\ub9bc: \ubc18\ub824\ub3d9\ubb3c"
       },
       "camera_ai_notification_vehicle_enter": {
-        "name": "AI 알림: 차량 진입"
+        "name": "AI \uc54c\ub9bc: \ucc28\ub7c9 \uc9c4\uc785"
       },
       "camera_ai_notification_vehicle_out": {
-        "name": "AI 알림: 차량 이탈"
+        "name": "AI \uc54c\ub9bc: \ucc28\ub7c9 \uc774\ud0c8"
       },
       "camera_ai_notification_vehicle_held_up": {
-        "name": "AI 알림: 주차된 차량"
+        "name": "AI \uc54c\ub9bc: \uc8fc\ucc28\ub41c \ucc28\ub7c9"
       },
       "camera_ai_notification_package_exist": {
-        "name": "AI 알림: 택배 있음"
+        "name": "AI \uc54c\ub9bc: \ud0dd\ubc30 \uc788\uc74c"
       },
       "camera_ai_notification_package_drop_off": {
-        "name": "AI 알림: 택배 배달됨"
+        "name": "AI \uc54c\ub9bc: \ud0dd\ubc30 \ubc30\ub2ec\ub428"
       },
       "camera_ai_notification_package_pick_up": {
-        "name": "AI 알림: 택배 수거됨"
+        "name": "AI \uc54c\ub9bc: \ud0dd\ubc30 \uc218\uac70\ub428"
       },
       "camera_ai_notification_other": {
-        "name": "AI 알림: 기타"
+        "name": "AI \uc54c\ub9bc: \uae30\ud0c0"
       },
       "camera_ai_assistant_person": {
-        "name": "AI 도우미: 사람"
+        "name": "AI \ub3c4\uc6b0\ubbf8: \uc0ac\ub78c"
       },
       "camera_ai_assistant_pet": {
-        "name": "AI 도우미: 반려동물"
+        "name": "AI \ub3c4\uc6b0\ubbf8: \ubc18\ub824\ub3d9\ubb3c"
       },
       "camera_ai_assistant_vehicle": {
-        "name": "AI 도우미: 차량"
+        "name": "AI \ub3c4\uc6b0\ubbf8: \ucc28\ub7c9"
       },
       "camera_ai_assistant_package": {
-        "name": "AI 도우미: 택배"
+        "name": "AI \ub3c4\uc6b0\ubbf8: \ud0dd\ubc30"
       },
       "low_temperature_alarm_enabled": {
-        "name": "저온 경보"
+        "name": "\uc800\uc628 \uacbd\ubcf4"
       },
       "radon_alarm_enabled": {
-        "name": "라돈 경고 모드"
+        "name": "\ub77c\ub3c8 \uacbd\uace0 \ubaa8\ub4dc"
       },
       "motion_walk_test": {
-        "name": "보행 동작 감지 테스트"
+        "name": "\ubcf4\ud589 \ub3d9\uc791 \uac10\uc9c0 \ud14c\uc2a4\ud2b8"
       }
     },
     "alarm_control_panel": {
       "alarm": {
-        "name": "경보"
+        "name": "\uacbd\ubcf4"
       }
     }
   },
   "exceptions": {
     "station_unavailable": {
-      "message": "X-Sense 스테이션을 더 이상 사용할 수 없습니다"
+      "message": "X-Sense \uc2a4\ud14c\uc774\uc158\uc744 \ub354 \uc774\uc0c1 \uc0ac\uc6a9\ud560 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4"
     },
     "entity_unavailable": {
-      "message": "X-Sense 엔티티를 더 이상 사용할 수 없습니다"
+      "message": "X-Sense \uc5d4\ud2f0\ud2f0\ub97c \ub354 \uc774\uc0c1 \uc0ac\uc6a9\ud560 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4"
     },
     "mqtt_not_connected": {
-      "message": "X-Sense MQTT가 연결되지 않았습니다"
+      "message": "X-Sense MQTT\uac00 \uc5f0\uacb0\ub418\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4"
     },
     "safe_mode_publish_failed": {
-      "message": "X-Sense 보안 모드 명령을 발행하지 못했습니다"
+      "message": "X-Sense \ubcf4\uc548 \ubaa8\ub4dc \uba85\ub839\uc744 \ubc1c\ud589\ud558\uc9c0 \ubabb\ud588\uc2b5\ub2c8\ub2e4"
     },
     "force_arm_not_pending": {
-      "message": "{mode} 모드에 대기 중인 X-Sense 강제 경계 설정이 없습니다"
+      "message": "{mode} \ubaa8\ub4dc\uc5d0 \ub300\uae30 \uc911\uc778 X-Sense \uac15\uc81c \uacbd\uacc4 \uc124\uc815\uc774 \uc5c6\uc2b5\ub2c8\ub2e4"
     },
     "cooldown_state_unknown": {
-      "message": "X-Sense 녹화 대기 간격의 활성화 상태를 알 수 없습니다"
+      "message": "X-Sense \ub179\ud654 \ub300\uae30 \uac04\uaca9\uc758 \ud65c\uc131\ud654 \uc0c1\ud0dc\ub97c \uc54c \uc218 \uc5c6\uc2b5\ub2c8\ub2e4"
     },
     "unsupported_option": {
-      "message": "{option}은(는) 지원되는 X-Sense 옵션이 아닙니다"
+      "message": "{option}\uc740(\ub294) \uc9c0\uc6d0\ub418\ub294 X-Sense \uc635\uc158\uc774 \uc544\ub2d9\ub2c8\ub2e4"
     },
     "select_not_writable": {
-      "message": "X-Sense 선택 값을 변경할 수 없습니다"
+      "message": "X-Sense \uc120\ud0dd \uac12\uc744 \ubcc0\uacbd\ud560 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4"
     },
     "invalid_radon_threshold": {
-      "message": "X-Sense 라돈 임계값이 유효하지 않습니다"
+      "message": "X-Sense \ub77c\ub3c8 \uc784\uacc4\uac12\uc774 \uc720\ud6a8\ud558\uc9c0 \uc54a\uc2b5\ub2c8\ub2e4"
     },
     "range_pair_missing": {
-      "message": "X-Sense 범위 설정에 짝을 이루는 값이 없습니다"
+      "message": "X-Sense \ubc94\uc704 \uc124\uc815\uc5d0 \uc9dd\uc744 \uc774\ub8e8\ub294 \uac12\uc774 \uc5c6\uc2b5\ub2c8\ub2e4"
     },
     "minimum_greater_than_maximum": {
-      "message": "X-Sense 최솟값은 최댓값보다 클 수 없습니다"
+      "message": "X-Sense \ucd5c\uc19f\uac12\uc740 \ucd5c\ub313\uac12\ubcf4\ub2e4 \ud074 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4"
     },
     "light_power_switch_required": {
-      "message": "X-Sense {service}에는 조명 전원 스위치가 필요합니다"
+      "message": "X-Sense {service}\uc5d0\ub294 \uc870\uba85 \uc804\uc6d0 \uc2a4\uc704\uce58\uac00 \ud544\uc694\ud569\ub2c8\ub2e4"
     },
     "sbs50_station_required": {
-      "message": "X-Sense {service}에는 SBS50 스테이션이 필요합니다"
+      "message": "X-Sense {service}\uc5d0\ub294 SBS50 \uc2a4\ud14c\uc774\uc158\uc774 \ud544\uc694\ud569\ub2c8\ub2e4"
     },
     "ids_missing": {
-      "message": "X-Sense {service} ID가 누락되었습니다"
+      "message": "X-Sense {service} ID\uac00 \ub204\ub77d\ub418\uc5c8\uc2b5\ub2c8\ub2e4"
     },
     "invalid_schedule_time_format": {
-      "message": "X-Sense 일정 시간은 HH:MM 또는 HHMM 형식이어야 합니다"
+      "message": "X-Sense \uc77c\uc815 \uc2dc\uac04\uc740 HH:MM \ub610\ub294 HHMM \ud615\uc2dd\uc774\uc5b4\uc57c \ud569\ub2c8\ub2e4"
     },
     "schedule_time_out_of_range": {
-      "message": "X-Sense 일정 시간이 범위를 벗어났습니다"
+      "message": "X-Sense \uc77c\uc815 \uc2dc\uac04\uc774 \ubc94\uc704\ub97c \ubc97\uc5b4\ub0ac\uc2b5\ub2c8\ub2e4"
     },
     "schedule_weekday_required": {
-      "message": "X-Sense 일정에는 요일이 하나 이상 포함되어야 합니다"
+      "message": "X-Sense \uc77c\uc815\uc5d0\ub294 \uc694\uc77c\uc774 \ud558\ub098 \uc774\uc0c1 \ud3ec\ud568\ub418\uc5b4\uc57c \ud569\ub2c8\ub2e4"
     },
     "schedule_weekday_range": {
-      "message": "X-Sense 일정의 요일은 1부터 7까지여야 합니다"
+      "message": "X-Sense \uc77c\uc815\uc758 \uc694\uc77c\uc740 1\ubd80\ud130 7\uae4c\uc9c0\uc5ec\uc57c \ud569\ub2c8\ub2e4"
     },
     "ids_required": {
-      "message": "X-Sense {field}에는 ID가 하나 이상 포함되어야 합니다"
+      "message": "X-Sense {field}\uc5d0\ub294 ID\uac00 \ud558\ub098 \uc774\uc0c1 \ud3ec\ud568\ub418\uc5b4\uc57c \ud569\ub2c8\ub2e4"
     },
     "subscription_remove_twice": {
-      "message": "구독을 두 번 제거할 수 없습니다"
+      "message": "\uad6c\ub3c5\uc744 \ub450 \ubc88 \uc81c\uac70\ud560 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4"
     },
     "mqtt_topic_not_string": {
-      "message": "토픽은 문자열이어야 합니다"
+      "message": "\ud1a0\ud53d\uc740 \ubb38\uc790\uc5f4\uc774\uc5b4\uc57c \ud569\ub2c8\ub2e4"
     },
     "mqtt_error": {
-      "message": "MQTT 통신 오류: {error}"
+      "message": "MQTT \ud1b5\uc2e0 \uc624\ub958: {error}"
     },
     "recording_cache_failed": {
-      "message": "녹화 {failed}개를 캐시에 저장하지 못했습니다. 녹화 {downloaded}개를 다운로드했습니다."
+      "message": "\ub179\ud654 {failed}\uac1c\ub97c \uce90\uc2dc\uc5d0 \uc800\uc7a5\ud558\uc9c0 \ubabb\ud588\uc2b5\ub2c8\ub2e4. \ub179\ud654 {downloaded}\uac1c\ub97c \ub2e4\uc6b4\ub85c\ub4dc\ud588\uc2b5\ub2c8\ub2e4."
     },
     "force_arm_invalid_link": {
-      "message": "이 X-Sense 강제 경계 설정 링크는 유효하지 않습니다."
+      "message": "\uc774 X-Sense \uac15\uc81c \uacbd\uacc4 \uc124\uc815 \ub9c1\ud06c\ub294 \uc720\ud6a8\ud558\uc9c0 \uc54a\uc2b5\ub2c8\ub2e4."
     },
     "force_arm_request_failed": {
-      "message": "X-Sense 강제 경계 설정 요청이 실패했습니다."
+      "message": "X-Sense \uac15\uc81c \uacbd\uacc4 \uc124\uc815 \uc694\uccad\uc774 \uc2e4\ud328\ud588\uc2b5\ub2c8\ub2e4."
     },
     "settings_cloud_required": {
-      "message": "{device} 설정에는 연결된 X-Sense 클라우드 MQTT 세션이 필요합니다."
+      "message": "{device} \uc124\uc815\uc5d0\ub294 \uc5f0\uacb0\ub41c X-Sense \ud074\ub77c\uc6b0\ub4dc MQTT \uc138\uc158\uc774 \ud544\uc694\ud569\ub2c8\ub2e4."
     },
     "settings_pending": {
-      "message": "{device} 설정 변경이 이미 확인을 기다리고 있습니다."
+      "message": "{device} \uc124\uc815 \ubcc0\uacbd\uc774 \uc774\ubbf8 \ud655\uc778\uc744 \uae30\ub2e4\ub9ac\uace0 \uc788\uc2b5\ub2c8\ub2e4."
     },
     "settings_disconnected": {
-      "message": "설정을 저장하기 전에 X-Sense 클라우드 MQTT 연결이 끊어졌습니다."
+      "message": "\uc124\uc815\uc744 \uc800\uc7a5\ud558\uae30 \uc804\uc5d0 X-Sense \ud074\ub77c\uc6b0\ub4dc MQTT \uc5f0\uacb0\uc774 \ub04a\uc5b4\uc84c\uc2b5\ub2c8\ub2e4."
     },
     "broker_rejected": {
-      "message": "SBS50이 브로커 설정을 거부했습니다."
+      "message": "SBS50\uc774 \ube0c\ub85c\ucee4 \uc124\uc815\uc744 \uac70\ubd80\ud588\uc2b5\ub2c8\ub2e4."
     },
     "broker_unconfirmed": {
-      "message": "SBS50이 브로커 설정 또는 연결을 확인하지 않았습니다."
+      "message": "SBS50\uc774 \ube0c\ub85c\ucee4 \uc124\uc815 \ub610\ub294 \uc5f0\uacb0\uc744 \ud655\uc778\ud558\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4."
     },
     "night_schedule_mqtt_required": {
-      "message": "페어링된 기기의 야간 일정에는 X-Sense MQTT가 필요합니다."
+      "message": "\ud398\uc5b4\ub9c1\ub41c \uae30\uae30\uc758 \uc57c\uac04 \uc77c\uc815\uc5d0\ub294 X-Sense MQTT\uac00 \ud544\uc694\ud569\ub2c8\ub2e4."
     },
     "night_schedule_pending": {
-      "message": "야간 일정 변경이 이미 확인을 기다리고 있습니다."
+      "message": "\uc57c\uac04 \uc77c\uc815 \ubcc0\uacbd\uc774 \uc774\ubbf8 \ud655\uc778\uc744 \uae30\ub2e4\ub9ac\uace0 \uc788\uc2b5\ub2c8\ub2e4."
     },
     "night_schedule_unconfirmed": {
-      "message": "감지기가 야간 일정을 확인하지 않았습니다."
+      "message": "\uac10\uc9c0\uae30\uac00 \uc57c\uac04 \uc77c\uc815\uc744 \ud655\uc778\ud558\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4."
     },
     "setting_unconfirmed": {
-      "message": "{device}이(가) 설정 변경을 확인하지 않았습니다."
+      "message": "{device}\uc774(\uac00) \uc124\uc815 \ubcc0\uacbd\uc744 \ud655\uc778\ud558\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4."
     },
     "invalid_sbs0a_setting": {
-      "message": "SBS0A 설정이 잘못되었습니다."
+      "message": "SBS0A \uc124\uc815\uc774 \uc798\ubabb\ub418\uc5c8\uc2b5\ub2c8\ub2e4."
     },
     "local_control_unavailable": {
-      "message": "해당 로컬 MQTT 제어를 사용할 수 없습니다."
+      "message": "\ud574\ub2f9 \ub85c\uceec MQTT \uc81c\uc5b4\ub97c \uc0ac\uc6a9\ud560 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4."
     },
     "media_no_camera": {
-      "message": "지원되는 카메라가 없으면 X-Sense 녹화를 사용할 수 없습니다."
+      "message": "\uc9c0\uc6d0\ub418\ub294 \uce74\uba54\ub77c\uac00 \uc5c6\uc73c\uba74 X-Sense \ub179\ud654\ub97c \uc0ac\uc6a9\ud560 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4."
     },
     "media_unknown_camera": {
-      "message": "알 수 없는 X-Sense 카메라입니다."
+      "message": "\uc54c \uc218 \uc5c6\ub294 X-Sense \uce74\uba54\ub77c\uc785\ub2c8\ub2e4."
     },
     "media_unknown_recording": {
-      "message": "알 수 없는 X-Sense 녹화입니다."
+      "message": "\uc54c \uc218 \uc5c6\ub294 X-Sense \ub179\ud654\uc785\ub2c8\ub2e4."
     },
     "media_unknown_identifier": {
-      "message": "알 수 없는 X-Sense 녹화 미디어 식별자입니다."
+      "message": "\uc54c \uc218 \uc5c6\ub294 X-Sense \ub179\ud654 \ubbf8\ub514\uc5b4 \uc2dd\ubcc4\uc790\uc785\ub2c8\ub2e4."
     },
     "media_invalid_identifier": {
-      "message": "X-Sense 녹화 식별자가 잘못되었습니다."
+      "message": "X-Sense \ub179\ud654 \uc2dd\ubcc4\uc790\uac00 \uc798\ubabb\ub418\uc5c8\uc2b5\ub2c8\ub2e4."
     },
     "media_waiting_sync": {
-      "message": "X-Sense 녹화가 백그라운드 동기화를 기다리고 있습니다."
+      "message": "X-Sense \ub179\ud654\uac00 \ubc31\uadf8\ub77c\uc6b4\ub4dc \ub3d9\uae30\ud654\ub97c \uae30\ub2e4\ub9ac\uace0 \uc788\uc2b5\ub2c8\ub2e4."
     },
     "media_playback_url_missing": {
-      "message": "X-Sense 녹화 재생 URL을 사용할 수 없습니다."
+      "message": "X-Sense \ub179\ud654 \uc7ac\uc0dd URL\uc744 \uc0ac\uc6a9\ud560 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4."
     },
     "media_cached_unavailable": {
-      "message": "캐시된 녹화를 더 이상 사용할 수 없습니다."
+      "message": "\uce90\uc2dc\ub41c \ub179\ud654\ub97c \ub354 \uc774\uc0c1 \uc0ac\uc6a9\ud560 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4."
     },
     "media_direct_url_missing": {
-      "message": "X-Sense 녹화에 직접 미디어 URL이 포함되지 않았습니다."
+      "message": "X-Sense \ub179\ud654\uc5d0 \uc9c1\uc811 \ubbf8\ub514\uc5b4 URL\uc774 \ud3ec\ud568\ub418\uc9c0 \uc54a\uc558\uc2b5\ub2c8\ub2e4."
     },
     "media_not_playable": {
-      "message": "X-Sense 녹화가 브라우저에서 재생할 수 있는 미디어가 아니었습니다."
+      "message": "X-Sense \ub179\ud654\uac00 \ube0c\ub77c\uc6b0\uc800\uc5d0\uc11c \uc7ac\uc0dd\ud560 \uc218 \uc788\ub294 \ubbf8\ub514\uc5b4\uac00 \uc544\ub2c8\uc5c8\uc2b5\ub2c8\ub2e4."
     },
     "media_not_hls": {
-      "message": "X-Sense 직접 녹화가 HLS 재생 목록이 아니었습니다."
+      "message": "X-Sense \uc9c1\uc811 \ub179\ud654\uac00 HLS \uc7ac\uc0dd \ubaa9\ub85d\uc774 \uc544\ub2c8\uc5c8\uc2b5\ub2c8\ub2e4."
     },
     "media_cache_failed": {
-      "message": "X-Sense 녹화를 미디어로 캐시할 수 없습니다."
+      "message": "X-Sense \ub179\ud654\ub97c \ubbf8\ub514\uc5b4\ub85c \uce90\uc2dc\ud560 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4."
     },
     "media_hls_cache_failed": {
-      "message": "X-Sense HLS 녹화를 미디어로 캐시할 수 없습니다."
+      "message": "X-Sense HLS \ub179\ud654\ub97c \ubbf8\ub514\uc5b4\ub85c \uce90\uc2dc\ud560 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4."
     },
     "media_hls_cache_empty": {
-      "message": "X-Sense HLS 녹화 캐시가 미디어를 만들지 못했습니다."
+      "message": "X-Sense HLS \ub179\ud654 \uce90\uc2dc\uac00 \ubbf8\ub514\uc5b4\ub97c \ub9cc\ub4e4\uc9c0 \ubabb\ud588\uc2b5\ub2c8\ub2e4."
     },
     "media_hls_segment_failed": {
-      "message": "X-Sense HLS 녹화의 시작 세그먼트를 재생용으로 준비할 수 없습니다."
+      "message": "X-Sense HLS \ub179\ud654\uc758 \uc2dc\uc791 \uc138\uadf8\uba3c\ud2b8\ub97c \uc7ac\uc0dd\uc6a9\uc73c\ub85c \uc900\ube44\ud560 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4."
     },
     "webrtc_unsupported": {
-      "message": "카메라가 X-Sense WebRTC를 지원하지 않습니다."
+      "message": "\uce74\uba54\ub77c\uac00 X-Sense WebRTC\ub97c \uc9c0\uc6d0\ud558\uc9c0 \uc54a\uc2b5\ub2c8\ub2e4."
     },
     "webrtc_ticket_unavailable": {
-      "message": "X-Sense WebRTC 티켓을 가져올 수 없습니다."
+      "message": "X-Sense WebRTC \ud2f0\ucf13\uc744 \uac00\uc838\uc62c \uc218 \uc5c6\uc2b5\ub2c8\ub2e4."
     },
     "webrtc_ticket_invalid": {
-      "message": "X-Sense WebRTC 티켓을 해석할 수 없습니다."
+      "message": "X-Sense WebRTC \ud2f0\ucf13\uc744 \ud574\uc11d\ud560 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4."
     },
     "webrtc_ticket_expired": {
-      "message": "X-Sense WebRTC 티켓이 만료되었습니다."
+      "message": "X-Sense WebRTC \ud2f0\ucf13\uc774 \ub9cc\ub8cc\ub418\uc5c8\uc2b5\ub2c8\ub2e4."
     },
     "webrtc_start_failed": {
-      "message": "X-Sense WebRTC 시작에 실패했습니다: {error}"
+      "message": "X-Sense WebRTC \uc2dc\uc791\uc5d0 \uc2e4\ud328\ud588\uc2b5\ub2c8\ub2e4: {error}"
     },
     "force_arm_not_pending_home": {
-      "message": "재택 모드에 대기 중인 X-Sense 강제 경계 설정이 없습니다"
+      "message": "\uc7ac\ud0dd \ubaa8\ub4dc\uc5d0 \ub300\uae30 \uc911\uc778 X-Sense \uac15\uc81c \uacbd\uacc4 \uc124\uc815\uc774 \uc5c6\uc2b5\ub2c8\ub2e4"
     },
     "force_arm_not_pending_away": {
-      "message": "외출 모드에 대기 중인 X-Sense 강제 경계 설정이 없습니다"
+      "message": "\uc678\ucd9c \ubaa8\ub4dc\uc5d0 \ub300\uae30 \uc911\uc778 X-Sense \uac15\uc81c \uacbd\uacc4 \uc124\uc815\uc774 \uc5c6\uc2b5\ub2c8\ub2e4"
     },
     "mqtt_subscription_rejected": {
-      "message": "MQTT 구독이 거부되었습니다."
+      "message": "MQTT \uad6c\ub3c5\uc774 \uac70\ubd80\ub418\uc5c8\uc2b5\ub2c8\ub2e4."
     },
     "fire_drill_firmware_required": {
-      "message": "화재 경보 훈련에는 {station} 펌웨어 {version} 이상이 필요합니다."
+      "message": "\ud654\uc7ac \uacbd\ubcf4 \ud6c8\ub828\uc5d0\ub294 {station} \ud38c\uc6e8\uc5b4 {version} \uc774\uc0c1\uc774 \ud544\uc694\ud569\ub2c8\ub2e4."
     },
     "broker_firmware_required": {
-      "message": "로컬 MQTT에는 SBS50 펌웨어 {version} 이상이 필요합니다."
+      "message": "\ub85c\uceec MQTT\uc5d0\ub294 SBS50 \ud38c\uc6e8\uc5b4 {version} \uc774\uc0c1\uc774 \ud544\uc694\ud569\ub2c8\ub2e4."
     },
     "cloud_command_local_only": {
-      "message": "화재 경보 훈련은 클라우드 명령이므로 로컬 MQTT 전용 모드에서는 사용할 수 없습니다."
+      "message": "\ud654\uc7ac \uacbd\ubcf4 \ud6c8\ub828\uc740 \ud074\ub77c\uc6b0\ub4dc \uba85\ub839\uc774\ubbc0\ub85c \ub85c\uceec MQTT \uc804\uc6a9 \ubaa8\ub4dc\uc5d0\uc11c\ub294 \uc0ac\uc6a9\ud560 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4."
     },
     "mute_co_state_unsafe": {
-      "message": "보고된 CO 상태에서는 {model} 경보를 음소거할 수 없습니다."
+      "message": "\ubcf4\uace0\ub41c CO \uc0c1\ud0dc\uc5d0\uc11c\ub294 {model} \uacbd\ubcf4\ub97c \uc74c\uc18c\uac70\ud560 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4."
     }
   },
   "selector": {
@@ -1056,395 +1062,395 @@
     },
     "recording_media_days_order": {
       "options": {
-        "ascending": "오름차순",
-        "descending": "내림차순"
+        "ascending": "\uc624\ub984\ucc28\uc21c",
+        "descending": "\ub0b4\ub9bc\ucc28\uc21c"
       }
     },
     "recording_media_clips_order": {
       "options": {
-        "ascending": "오름차순",
-        "descending": "내림차순"
+        "ascending": "\uc624\ub984\ucc28\uc21c",
+        "descending": "\ub0b4\ub9bc\ucc28\uc21c"
       }
     },
     "recording_cache_mode": {
       "options": {
-        "playback_only": "재생 전용",
-        "retained": "로컬 녹화 보관"
+        "playback_only": "\uc7ac\uc0dd \uc804\uc6a9",
+        "retained": "\ub85c\uceec \ub179\ud654 \ubcf4\uad00"
       }
     },
     "force_arm_mode": {
       "options": {
-        "home": "재택",
-        "away": "외출"
+        "home": "\uc7ac\ud0dd",
+        "away": "\uc678\ucd9c"
       }
     },
     "drill_alarm_type": {
       "options": {
-        "smoke": "연기",
-        "co": "일산화탄소 경보 훈련",
-        "gas": "가스 경보 훈련"
+        "smoke": "\uc5f0\uae30",
+        "co": "\uc77c\uc0b0\ud654\ud0c4\uc18c \uacbd\ubcf4 \ud6c8\ub828",
+        "gas": "\uac00\uc2a4 \uacbd\ubcf4 \ud6c8\ub828"
       }
     }
   },
   "services": {
     "start_fire_drill": {
-      "name": "화재 훈련 시작",
-      "description": "호환되는 감지기로 훈련을 시작합니다. 연결된 경보기가 울릴 수 있으며 클라우드 연결이 필요합니다.",
+      "name": "\ud654\uc7ac \ud6c8\ub828 \uc2dc\uc791",
+      "description": "\ud638\ud658\ub418\ub294 \uac10\uc9c0\uae30\ub85c \ud6c8\ub828\uc744 \uc2dc\uc791\ud569\ub2c8\ub2e4. \uc5f0\uacb0\ub41c \uacbd\ubcf4\uae30\uac00 \uc6b8\ub9b4 \uc218 \uc788\uc73c\uba70 \ud074\ub77c\uc6b0\ub4dc \uc5f0\uacb0\uc774 \ud544\uc694\ud569\ub2c8\ub2e4.",
       "fields": {
         "duration": {
-          "name": "지속 시간(초)",
-          "description": "지속 시간(초): 30, 60, 90, 120, 180, 300."
+          "name": "\uc9c0\uc18d \uc2dc\uac04(\ucd08)",
+          "description": "\uc9c0\uc18d \uc2dc\uac04(\ucd08): 30, 60, 90, 120, 180, 300."
         },
         "alarm_type": {
-          "name": "경보 유형",
-          "description": "연기 / CO / 가스."
+          "name": "\uacbd\ubcf4 \uc720\ud615",
+          "description": "\uc5f0\uae30 / CO / \uac00\uc2a4."
         }
       }
     },
     "stop_fire_drill": {
-      "name": "화재 훈련 중지",
-      "description": "SBS50/SBS0A/Wi-Fi 훈련을 중지합니다. 실제 연기 경보를 끄는 기능이 아닙니다.",
+      "name": "\ud654\uc7ac \ud6c8\ub828 \uc911\uc9c0",
+      "description": "SBS50/SBS0A/Wi-Fi \ud6c8\ub828\uc744 \uc911\uc9c0\ud569\ub2c8\ub2e4. \uc2e4\uc81c \uc5f0\uae30 \uacbd\ubcf4\ub97c \ub044\ub294 \uae30\ub2a5\uc774 \uc544\ub2d9\ub2c8\ub2e4.",
       "fields": {
         "alarm_type": {
-          "name": "경보 유형"
+          "name": "\uacbd\ubcf4 \uc720\ud615"
         }
       }
     },
     "set_night_schedule": {
-      "name": "야간 모드",
-      "description": "야간 모드: 활성화 상태; 시작 시간 (HH:MM 또는 HHMM); 종료 시간 (HH:MM 또는 HHMM); 요일 (1 = 일요일, 7 = 토요일).",
+      "name": "\uc57c\uac04 \ubaa8\ub4dc",
+      "description": "\uc57c\uac04 \ubaa8\ub4dc: \ud65c\uc131\ud654 \uc0c1\ud0dc; \uc2dc\uc791 \uc2dc\uac04 (HH:MM \ub610\ub294 HHMM); \uc885\ub8cc \uc2dc\uac04 (HH:MM \ub610\ub294 HHMM); \uc694\uc77c (1 = \uc77c\uc694\uc77c, 7 = \ud1a0\uc694\uc77c).",
       "fields": {
         "enabled": {
-          "name": "활성화 상태"
+          "name": "\ud65c\uc131\ud654 \uc0c1\ud0dc"
         },
         "start_time": {
-          "name": "시작 시간 (HH:MM 또는 HHMM)"
+          "name": "\uc2dc\uc791 \uc2dc\uac04 (HH:MM \ub610\ub294 HHMM)"
         },
         "end_time": {
-          "name": "종료 시간 (HH:MM 또는 HHMM)"
+          "name": "\uc885\ub8cc \uc2dc\uac04 (HH:MM \ub610\ub294 HHMM)"
         },
         "days": {
-          "name": "요일 (1 = 일요일, 7 = 토요일)"
+          "name": "\uc694\uc77c (1 = \uc77c\uc694\uc77c, 7 = \ud1a0\uc694\uc77c)"
         }
       }
     },
     "force_arm": {
-      "name": "강제 경계 설정",
-      "description": "열린 센서로 인해 차단된 재택 또는 외출 모드의 대기 중인 경계 설정 요청을 확인합니다. 열린 센서는 우회합니다.",
+      "name": "\uac15\uc81c \uacbd\uacc4 \uc124\uc815",
+      "description": "\uc5f4\ub9b0 \uc13c\uc11c\ub85c \uc778\ud574 \ucc28\ub2e8\ub41c \uc7ac\ud0dd \ub610\ub294 \uc678\ucd9c \ubaa8\ub4dc\uc758 \ub300\uae30 \uc911\uc778 \uacbd\uacc4 \uc124\uc815 \uc694\uccad\uc744 \ud655\uc778\ud569\ub2c8\ub2e4. \uc5f4\ub9b0 \uc13c\uc11c\ub294 \uc6b0\ud68c\ud569\ub2c8\ub2e4.",
       "fields": {
         "mode": {
-          "name": "경계 모드"
+          "name": "\uacbd\uacc4 \ubaa8\ub4dc"
         }
       }
     },
     "force_arm_now": {
-      "name": "지금 강제 경계 설정",
-      "description": "확인 요청 없이 열린 센서를 우회하여 재택 또는 외출 모드로 즉시 경계를 설정합니다.",
+      "name": "\uc9c0\uae08 \uac15\uc81c \uacbd\uacc4 \uc124\uc815",
+      "description": "\ud655\uc778 \uc694\uccad \uc5c6\uc774 \uc5f4\ub9b0 \uc13c\uc11c\ub97c \uc6b0\ud68c\ud558\uc5ec \uc7ac\ud0dd \ub610\ub294 \uc678\ucd9c \ubaa8\ub4dc\ub85c \uc989\uc2dc \uacbd\uacc4\ub97c \uc124\uc815\ud569\ub2c8\ub2e4.",
       "fields": {
         "mode": {
-          "name": "경계 모드"
+          "name": "\uacbd\uacc4 \ubaa8\ub4dc"
         }
       }
     },
     "trigger_sos": {
-      "name": "SOS 경보 작동",
-      "description": "SBS50 SOS 경보를 즉시 작동시킵니다."
+      "name": "SOS \uacbd\ubcf4 \uc791\ub3d9",
+      "description": "SBS50 SOS \uacbd\ubcf4\ub97c \uc989\uc2dc \uc791\ub3d9\uc2dc\ud0b5\ub2c8\ub2e4."
     },
     "cancel_sos": {
-      "name": "SOS 경보 중지",
-      "description": "작동 중인 SBS50 SOS 경보를 중지합니다."
+      "name": "SOS \uacbd\ubcf4 \uc911\uc9c0",
+      "description": "\uc791\ub3d9 \uc911\uc778 SBS50 SOS \uacbd\ubcf4\ub97c \uc911\uc9c0\ud569\ub2c8\ub2e4."
     },
     "cancel_alarm": {
-      "name": "작동 중인 경보 중지",
-      "description": "작동 중인 SBS50 센서 경보를 중지합니다."
+      "name": "\uc791\ub3d9 \uc911\uc778 \uacbd\ubcf4 \uc911\uc9c0",
+      "description": "\uc791\ub3d9 \uc911\uc778 SBS50 \uc13c\uc11c \uacbd\ubcf4\ub97c \uc911\uc9c0\ud569\ub2c8\ub2e4."
     },
     "set_sos_sound": {
-      "name": "SOS 소리 설정",
-      "description": "SOS에서 조명만 깜박이게 할지, 부저도 울리게 할지 선택합니다.",
+      "name": "SOS \uc18c\ub9ac \uc124\uc815",
+      "description": "SOS\uc5d0\uc11c \uc870\uba85\ub9cc \uae5c\ubc15\uc774\uac8c \ud560\uc9c0, \ubd80\uc800\ub3c4 \uc6b8\ub9ac\uac8c \ud560\uc9c0 \uc120\ud0dd\ud569\ub2c8\ub2e4.",
       "fields": {
         "audible": {
-          "name": "소리가 나는 SOS 경보"
+          "name": "\uc18c\ub9ac\uac00 \ub098\ub294 SOS \uacbd\ubcf4"
         }
       }
     },
     "refresh_recordings": {
-      "name": "녹화 목록 새로 고침",
-      "description": "사이드바와 미디어 탐색기에서 사용하는 카메라 녹화 색인을 새로 고칩니다.",
+      "name": "\ub179\ud654 \ubaa9\ub85d \uc0c8\ub85c \uace0\uce68",
+      "description": "\uc0ac\uc774\ub4dc\ubc14\uc640 \ubbf8\ub514\uc5b4 \ud0d0\uc0c9\uae30\uc5d0\uc11c \uc0ac\uc6a9\ud558\ub294 \uce74\uba54\ub77c \ub179\ud654 \uc0c9\uc778\uc744 \uc0c8\ub85c \uace0\uce69\ub2c8\ub2e4.",
       "fields": {
         "entry_id": {
-          "name": "구성 항목 ID",
-          "description": "모든 X-Sense 계정에 적용하려면 비워 두세요."
+          "name": "\uad6c\uc131 \ud56d\ubaa9 ID",
+          "description": "\ubaa8\ub4e0 X-Sense \uacc4\uc815\uc5d0 \uc801\uc6a9\ud558\ub824\uba74 \ube44\uc6cc \ub450\uc138\uc694."
         }
       }
     },
     "cache_recordings": {
-      "name": "녹화 캐시 저장",
-      "description": "로컬에 보관할 카메라 녹화를 다운로드합니다. 로컬 녹화 보관 모드가 필요합니다.",
+      "name": "\ub179\ud654 \uce90\uc2dc \uc800\uc7a5",
+      "description": "\ub85c\uceec\uc5d0 \ubcf4\uad00\ud560 \uce74\uba54\ub77c \ub179\ud654\ub97c \ub2e4\uc6b4\ub85c\ub4dc\ud569\ub2c8\ub2e4. \ub85c\uceec \ub179\ud654 \ubcf4\uad00 \ubaa8\ub4dc\uac00 \ud544\uc694\ud569\ub2c8\ub2e4.",
       "fields": {
         "entry_id": {
-          "name": "구성 항목 ID",
-          "description": "모든 X-Sense 계정에 적용하려면 비워 두세요."
+          "name": "\uad6c\uc131 \ud56d\ubaa9 ID",
+          "description": "\ubaa8\ub4e0 X-Sense \uacc4\uc815\uc5d0 \uc801\uc6a9\ud558\ub824\uba74 \ube44\uc6cc \ub450\uc138\uc694."
         }
       }
     },
     "clear_recordings_cache": {
-      "name": "녹화 캐시 지우기",
-      "description": "로컬 녹화 색인, 동영상 및 미리 보기 이미지를 삭제합니다. 클라우드 및 SD 녹화는 변경되지 않습니다.",
+      "name": "\ub179\ud654 \uce90\uc2dc \uc9c0\uc6b0\uae30",
+      "description": "\ub85c\uceec \ub179\ud654 \uc0c9\uc778, \ub3d9\uc601\uc0c1 \ubc0f \ubbf8\ub9ac \ubcf4\uae30 \uc774\ubbf8\uc9c0\ub97c \uc0ad\uc81c\ud569\ub2c8\ub2e4. \ud074\ub77c\uc6b0\ub4dc \ubc0f SD \ub179\ud654\ub294 \ubcc0\uacbd\ub418\uc9c0 \uc54a\uc2b5\ub2c8\ub2e4.",
       "fields": {
         "entry_id": {
-          "name": "구성 항목 ID",
-          "description": "모든 X-Sense 계정에 적용하려면 비워 두세요."
+          "name": "\uad6c\uc131 \ud56d\ubaa9 ID",
+          "description": "\ubaa8\ub4e0 X-Sense \uacc4\uc815\uc5d0 \uc801\uc6a9\ud558\ub824\uba74 \ube44\uc6cc \ub450\uc138\uc694."
         }
       }
     },
     "query_light_schedules": {
-      "name": "조명 일정 조회",
-      "description": "조명 일정을 조회합니다. SBS50 조명 전원 스위치를 대상으로 선택하세요."
+      "name": "\uc870\uba85 \uc77c\uc815 \uc870\ud68c",
+      "description": "\uc870\uba85 \uc77c\uc815\uc744 \uc870\ud68c\ud569\ub2c8\ub2e4. SBS50 \uc870\uba85 \uc804\uc6d0 \uc2a4\uc704\uce58\ub97c \ub300\uc0c1\uc73c\ub85c \uc120\ud0dd\ud558\uc138\uc694."
     },
     "create_light_schedule": {
-      "name": "조명 일정 생성",
-      "description": "조명 일정을 생성합니다. SBS50 조명 전원 스위치를 대상으로 선택하세요.",
+      "name": "\uc870\uba85 \uc77c\uc815 \uc0dd\uc131",
+      "description": "\uc870\uba85 \uc77c\uc815\uc744 \uc0dd\uc131\ud569\ub2c8\ub2e4. SBS50 \uc870\uba85 \uc804\uc6d0 \uc2a4\uc704\uce58\ub97c \ub300\uc0c1\uc73c\ub85c \uc120\ud0dd\ud558\uc138\uc694.",
       "fields": {
         "name": {
-          "name": "표시 이름"
+          "name": "\ud45c\uc2dc \uc774\ub984"
         },
         "start_time": {
-          "name": "시작 시간 (HH:MM 또는 HHMM)"
+          "name": "\uc2dc\uc791 \uc2dc\uac04 (HH:MM \ub610\ub294 HHMM)"
         },
         "end_time": {
-          "name": "종료 시간 (HH:MM 또는 HHMM)"
+          "name": "\uc885\ub8cc \uc2dc\uac04 (HH:MM \ub610\ub294 HHMM)"
         },
         "week_days": {
-          "name": "요일 (1 = 일요일, 7 = 토요일)"
+          "name": "\uc694\uc77c (1 = \uc77c\uc694\uc77c, 7 = \ud1a0\uc694\uc77c)"
         },
         "enabled": {
-          "name": "활성화 상태"
+          "name": "\ud65c\uc131\ud654 \uc0c1\ud0dc"
         },
         "time_zone": {
-          "name": "시간대"
+          "name": "\uc2dc\uac04\ub300"
         }
       }
     },
     "update_light_schedule": {
-      "name": "조명 일정 갱신",
-      "description": "조명 일정을 갱신합니다. SBS50 조명 전원 스위치를 대상으로 선택하세요.",
+      "name": "\uc870\uba85 \uc77c\uc815 \uac31\uc2e0",
+      "description": "\uc870\uba85 \uc77c\uc815\uc744 \uac31\uc2e0\ud569\ub2c8\ub2e4. SBS50 \uc870\uba85 \uc804\uc6d0 \uc2a4\uc704\uce58\ub97c \ub300\uc0c1\uc73c\ub85c \uc120\ud0dd\ud558\uc138\uc694.",
       "fields": {
         "schedule_id": {
-          "name": "일정 식별자"
+          "name": "\uc77c\uc815 \uc2dd\ubcc4\uc790"
         },
         "start_time": {
-          "name": "시작 시간 (HH:MM 또는 HHMM)"
+          "name": "\uc2dc\uc791 \uc2dc\uac04 (HH:MM \ub610\ub294 HHMM)"
         },
         "end_time": {
-          "name": "종료 시간 (HH:MM 또는 HHMM)"
+          "name": "\uc885\ub8cc \uc2dc\uac04 (HH:MM \ub610\ub294 HHMM)"
         },
         "week_days": {
-          "name": "요일 (1 = 일요일, 7 = 토요일)"
+          "name": "\uc694\uc77c (1 = \uc77c\uc694\uc77c, 7 = \ud1a0\uc694\uc77c)"
         },
         "enabled": {
-          "name": "활성화 상태"
+          "name": "\ud65c\uc131\ud654 \uc0c1\ud0dc"
         },
         "time_zone": {
-          "name": "시간대"
+          "name": "\uc2dc\uac04\ub300"
         }
       }
     },
     "rename_light_schedule": {
-      "name": "조명 일정 이름 변경",
-      "description": "조명 일정의 이름을 변경합니다. SBS50 조명 전원 스위치를 대상으로 선택하세요.",
+      "name": "\uc870\uba85 \uc77c\uc815 \uc774\ub984 \ubcc0\uacbd",
+      "description": "\uc870\uba85 \uc77c\uc815\uc758 \uc774\ub984\uc744 \ubcc0\uacbd\ud569\ub2c8\ub2e4. SBS50 \uc870\uba85 \uc804\uc6d0 \uc2a4\uc704\uce58\ub97c \ub300\uc0c1\uc73c\ub85c \uc120\ud0dd\ud558\uc138\uc694.",
       "fields": {
         "schedule_id": {
-          "name": "일정 식별자"
+          "name": "\uc77c\uc815 \uc2dd\ubcc4\uc790"
         },
         "name": {
-          "name": "표시 이름"
+          "name": "\ud45c\uc2dc \uc774\ub984"
         }
       }
     },
     "delete_light_schedule": {
-      "name": "조명 일정 삭제",
-      "description": "조명 일정을 삭제합니다. SBS50 조명 전원 스위치를 대상으로 선택하세요.",
+      "name": "\uc870\uba85 \uc77c\uc815 \uc0ad\uc81c",
+      "description": "\uc870\uba85 \uc77c\uc815\uc744 \uc0ad\uc81c\ud569\ub2c8\ub2e4. SBS50 \uc870\uba85 \uc804\uc6d0 \uc2a4\uc704\uce58\ub97c \ub300\uc0c1\uc73c\ub85c \uc120\ud0dd\ud558\uc138\uc694.",
       "fields": {
         "schedule_id": {
-          "name": "일정 식별자"
+          "name": "\uc77c\uc815 \uc2dd\ubcc4\uc790"
         }
       }
     },
     "query_mailbox_schedules": {
-      "name": "이메일 알림 (SMA0A): Query mailbox schedules",
-      "description": "이메일 알림 (SMA0A). Query schedules. Target the SMA0A Mail Notice switch."
+      "name": "\uc774\uba54\uc77c \uc54c\ub9bc (SMA0A): Query mailbox schedules",
+      "description": "\uc774\uba54\uc77c \uc54c\ub9bc (SMA0A). Query schedules. Target the SMA0A Mail Notice switch."
     },
     "create_mailbox_schedule": {
-      "name": "이메일 알림 (SMA0A): Create mailbox schedule",
-      "description": "이메일 알림 (SMA0A). Create a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "\uc774\uba54\uc77c \uc54c\ub9bc (SMA0A): Create mailbox schedule",
+      "description": "\uc774\uba54\uc77c \uc54c\ub9bc (SMA0A). Create a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "name": {
-          "name": "표시 이름"
+          "name": "\ud45c\uc2dc \uc774\ub984"
         },
         "start_time": {
-          "name": "시작 시간 (HH:MM 또는 HHMM)"
+          "name": "\uc2dc\uc791 \uc2dc\uac04 (HH:MM \ub610\ub294 HHMM)"
         },
         "end_time": {
-          "name": "종료 시간 (HH:MM 또는 HHMM)"
+          "name": "\uc885\ub8cc \uc2dc\uac04 (HH:MM \ub610\ub294 HHMM)"
         },
         "week_days": {
-          "name": "요일 (1 = 일요일, 7 = 토요일)"
+          "name": "\uc694\uc77c (1 = \uc77c\uc694\uc77c, 7 = \ud1a0\uc694\uc77c)"
         },
         "enabled": {
-          "name": "활성화 상태"
+          "name": "\ud65c\uc131\ud654 \uc0c1\ud0dc"
         },
         "time_zone": {
-          "name": "시간대"
+          "name": "\uc2dc\uac04\ub300"
         }
       }
     },
     "update_mailbox_schedule": {
-      "name": "이메일 알림 (SMA0A): Update mailbox schedule",
-      "description": "이메일 알림 (SMA0A). Update a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "\uc774\uba54\uc77c \uc54c\ub9bc (SMA0A): Update mailbox schedule",
+      "description": "\uc774\uba54\uc77c \uc54c\ub9bc (SMA0A). Update a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "schedule_id": {
-          "name": "일정 식별자"
+          "name": "\uc77c\uc815 \uc2dd\ubcc4\uc790"
         },
         "start_time": {
-          "name": "시작 시간 (HH:MM 또는 HHMM)"
+          "name": "\uc2dc\uc791 \uc2dc\uac04 (HH:MM \ub610\ub294 HHMM)"
         },
         "end_time": {
-          "name": "종료 시간 (HH:MM 또는 HHMM)"
+          "name": "\uc885\ub8cc \uc2dc\uac04 (HH:MM \ub610\ub294 HHMM)"
         },
         "week_days": {
-          "name": "요일 (1 = 일요일, 7 = 토요일)"
+          "name": "\uc694\uc77c (1 = \uc77c\uc694\uc77c, 7 = \ud1a0\uc694\uc77c)"
         },
         "enabled": {
-          "name": "활성화 상태"
+          "name": "\ud65c\uc131\ud654 \uc0c1\ud0dc"
         },
         "time_zone": {
-          "name": "시간대"
+          "name": "\uc2dc\uac04\ub300"
         }
       }
     },
     "rename_mailbox_schedule": {
-      "name": "이메일 알림 (SMA0A): Rename mailbox schedule",
-      "description": "이메일 알림 (SMA0A). Rename a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "\uc774\uba54\uc77c \uc54c\ub9bc (SMA0A): Rename mailbox schedule",
+      "description": "\uc774\uba54\uc77c \uc54c\ub9bc (SMA0A). Rename a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "schedule_id": {
-          "name": "일정 식별자"
+          "name": "\uc77c\uc815 \uc2dd\ubcc4\uc790"
         },
         "name": {
-          "name": "표시 이름"
+          "name": "\ud45c\uc2dc \uc774\ub984"
         }
       }
     },
     "delete_mailbox_schedule": {
-      "name": "이메일 알림 (SMA0A): Delete mailbox schedule",
-      "description": "이메일 알림 (SMA0A). Delete a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "\uc774\uba54\uc77c \uc54c\ub9bc (SMA0A): Delete mailbox schedule",
+      "description": "\uc774\uba54\uc77c \uc54c\ub9bc (SMA0A). Delete a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "schedule_id": {
-          "name": "일정 식별자"
+          "name": "\uc77c\uc815 \uc2dd\ubcc4\uc790"
         }
       }
     },
     "query_light_groups": {
-      "name": "조명 그룹 조회",
-      "description": "조명 그룹을 조회합니다. SBS50 조명 전원 스위치를 대상으로 선택하세요."
+      "name": "\uc870\uba85 \uadf8\ub8f9 \uc870\ud68c",
+      "description": "\uc870\uba85 \uadf8\ub8f9\uc744 \uc870\ud68c\ud569\ub2c8\ub2e4. SBS50 \uc870\uba85 \uc804\uc6d0 \uc2a4\uc704\uce58\ub97c \ub300\uc0c1\uc73c\ub85c \uc120\ud0dd\ud558\uc138\uc694."
     },
     "create_light_group": {
-      "name": "조명 그룹 생성",
-      "description": "조명 그룹을 생성합니다. SBS50 조명 전원 스위치를 대상으로 선택하세요.",
+      "name": "\uc870\uba85 \uadf8\ub8f9 \uc0dd\uc131",
+      "description": "\uc870\uba85 \uadf8\ub8f9\uc744 \uc0dd\uc131\ud569\ub2c8\ub2e4. SBS50 \uc870\uba85 \uc804\uc6d0 \uc2a4\uc704\uce58\ub97c \ub300\uc0c1\uc73c\ub85c \uc120\ud0dd\ud558\uc138\uc694.",
       "fields": {
         "name": {
-          "name": "표시 이름"
+          "name": "\ud45c\uc2dc \uc774\ub984"
         }
       }
     },
     "rename_light_group": {
-      "name": "조명 그룹 이름 변경",
-      "description": "조명 그룹의 이름을 변경합니다. SBS50 조명 전원 스위치를 대상으로 선택하세요.",
+      "name": "\uc870\uba85 \uadf8\ub8f9 \uc774\ub984 \ubcc0\uacbd",
+      "description": "\uc870\uba85 \uadf8\ub8f9\uc758 \uc774\ub984\uc744 \ubcc0\uacbd\ud569\ub2c8\ub2e4. SBS50 \uc870\uba85 \uc804\uc6d0 \uc2a4\uc704\uce58\ub97c \ub300\uc0c1\uc73c\ub85c \uc120\ud0dd\ud558\uc138\uc694.",
       "fields": {
         "group_id": {
-          "name": "그룹 식별자"
+          "name": "\uadf8\ub8f9 \uc2dd\ubcc4\uc790"
         },
         "name": {
-          "name": "표시 이름"
+          "name": "\ud45c\uc2dc \uc774\ub984"
         }
       }
     },
     "update_light_group_timer": {
-      "name": "조명 그룹 타이머 갱신",
-      "description": "조명 그룹 타이머를 갱신합니다. SBS50 조명 전원 스위치를 대상으로 선택하세요.",
+      "name": "\uc870\uba85 \uadf8\ub8f9 \ud0c0\uc774\uba38 \uac31\uc2e0",
+      "description": "\uc870\uba85 \uadf8\ub8f9 \ud0c0\uc774\uba38\ub97c \uac31\uc2e0\ud569\ub2c8\ub2e4. SBS50 \uc870\uba85 \uc804\uc6d0 \uc2a4\uc704\uce58\ub97c \ub300\uc0c1\uc73c\ub85c \uc120\ud0dd\ud558\uc138\uc694.",
       "fields": {
         "group_id": {
-          "name": "그룹 식별자"
+          "name": "\uadf8\ub8f9 \uc2dd\ubcc4\uc790"
         },
         "timer": {
-          "name": "타이머 유형 (pirTime 또는 appTime)"
+          "name": "\ud0c0\uc774\uba38 \uc720\ud615 (pirTime \ub610\ub294 appTime)"
         },
         "value": {
-          "name": "타이머 값"
+          "name": "\ud0c0\uc774\uba38 \uac12"
         }
       }
     },
     "bind_light_group": {
-      "name": "조명 그룹 연결",
-      "description": "조명 그룹을 연결합니다. SBS50 조명 전원 스위치를 대상으로 선택하세요.",
+      "name": "\uc870\uba85 \uadf8\ub8f9 \uc5f0\uacb0",
+      "description": "\uc870\uba85 \uadf8\ub8f9\uc744 \uc5f0\uacb0\ud569\ub2c8\ub2e4. SBS50 \uc870\uba85 \uc804\uc6d0 \uc2a4\uc704\uce58\ub97c \ub300\uc0c1\uc73c\ub85c \uc120\ud0dd\ud558\uc138\uc694.",
       "fields": {
         "name": {
-          "name": "표시 이름"
+          "name": "\ud45c\uc2dc \uc774\ub984"
         },
         "device_ids": {
-          "name": "기기 식별자"
+          "name": "\uae30\uae30 \uc2dd\ubcc4\uc790"
         }
       }
     },
     "delete_light_group": {
-      "name": "조명 그룹 삭제",
-      "description": "조명 그룹을 삭제합니다. SBS50 조명 전원 스위치를 대상으로 선택하세요.",
+      "name": "\uc870\uba85 \uadf8\ub8f9 \uc0ad\uc81c",
+      "description": "\uc870\uba85 \uadf8\ub8f9\uc744 \uc0ad\uc81c\ud569\ub2c8\ub2e4. SBS50 \uc870\uba85 \uc804\uc6d0 \uc2a4\uc704\uce58\ub97c \ub300\uc0c1\uc73c\ub85c \uc120\ud0dd\ud558\uc138\uc694.",
       "fields": {
         "group_id": {
-          "name": "그룹 식별자"
+          "name": "\uadf8\ub8f9 \uc2dd\ubcc4\uc790"
         }
       }
     },
     "remove_light_group_devices": {
-      "name": "조명 그룹에서 기기 제거",
-      "description": "조명 그룹에서 기기를 제거합니다. SBS50 조명 전원 스위치를 대상으로 선택하세요.",
+      "name": "\uc870\uba85 \uadf8\ub8f9\uc5d0\uc11c \uae30\uae30 \uc81c\uac70",
+      "description": "\uc870\uba85 \uadf8\ub8f9\uc5d0\uc11c \uae30\uae30\ub97c \uc81c\uac70\ud569\ub2c8\ub2e4. SBS50 \uc870\uba85 \uc804\uc6d0 \uc2a4\uc704\uce58\ub97c \ub300\uc0c1\uc73c\ub85c \uc120\ud0dd\ud558\uc138\uc694.",
       "fields": {
         "device_ids": {
-          "name": "기기 식별자"
+          "name": "\uae30\uae30 \uc2dd\ubcc4\uc790"
         }
       }
     },
     "set_light_group_power": {
-      "name": "조명 그룹 전원 설정",
-      "description": "조명 그룹의 전원을 설정합니다. SBS50 조명 전원 스위치를 대상으로 선택하세요.",
+      "name": "\uc870\uba85 \uadf8\ub8f9 \uc804\uc6d0 \uc124\uc815",
+      "description": "\uc870\uba85 \uadf8\ub8f9\uc758 \uc804\uc6d0\uc744 \uc124\uc815\ud569\ub2c8\ub2e4. SBS50 \uc870\uba85 \uc804\uc6d0 \uc2a4\uc704\uce58\ub97c \ub300\uc0c1\uc73c\ub85c \uc120\ud0dd\ud558\uc138\uc694.",
       "fields": {
         "group_id": {
-          "name": "그룹 식별자"
+          "name": "\uadf8\ub8f9 \uc2dd\ubcc4\uc790"
         },
         "device_ids": {
-          "name": "기기 일련번호"
+          "name": "\uae30\uae30 \uc77c\ub828\ubc88\ud638"
         },
         "enabled": {
-          "name": "활성화 상태"
+          "name": "\ud65c\uc131\ud654 \uc0c1\ud0dc"
         }
       }
     }
   },
   "issues": {
     "unprovided_backup_entities": {
-      "title": "가져온 X-Sense 엔티티 검토",
-      "description": "가져오기 당시 이 엔티티를 사용할 수 없었습니다. 설정과 참조는 보존되었습니다.\n\n{entities}\n\n관련 자동화, 스크립트 및 대시보드를 검토하세요. 불필요한 엔티티는 설정 > 기기 및 서비스 > 엔티티에서 직접 삭제하세요. 삭제해도 참조는 갱신되지 않습니다. 아무것도 자동으로 삭제되지 않습니다."
+      "title": "\uac00\uc838\uc628 X-Sense \uc5d4\ud2f0\ud2f0 \uac80\ud1a0",
+      "description": "\uac00\uc838\uc624\uae30 \ub2f9\uc2dc \uc774 \uc5d4\ud2f0\ud2f0\ub97c \uc0ac\uc6a9\ud560 \uc218 \uc5c6\uc5c8\uc2b5\ub2c8\ub2e4. \uc124\uc815\uacfc \ucc38\uc870\ub294 \ubcf4\uc874\ub418\uc5c8\uc2b5\ub2c8\ub2e4.\n\n{entities}\n\n\uad00\ub828 \uc790\ub3d9\ud654, \uc2a4\ud06c\ub9bd\ud2b8 \ubc0f \ub300\uc2dc\ubcf4\ub4dc\ub97c \uac80\ud1a0\ud558\uc138\uc694. \ubd88\ud544\uc694\ud55c \uc5d4\ud2f0\ud2f0\ub294 \uc124\uc815 > \uae30\uae30 \ubc0f \uc11c\ube44\uc2a4 > \uc5d4\ud2f0\ud2f0\uc5d0\uc11c \uc9c1\uc811 \uc0ad\uc81c\ud558\uc138\uc694. \uc0ad\uc81c\ud574\ub3c4 \ucc38\uc870\ub294 \uac31\uc2e0\ub418\uc9c0 \uc54a\uc2b5\ub2c8\ub2e4. \uc544\ubb34\uac83\ub3c4 \uc790\ub3d9\uc73c\ub85c \uc0ad\uc81c\ub418\uc9c0 \uc54a\uc2b5\ub2c8\ub2e4."
     }
   },
   "config_panel": {
     "media": {
-      "recordings_title": "X-Sense 녹화",
-      "no_cached_recordings": "아직 캐시된 녹화를 찾지 못했습니다",
-      "no_clips": "클립 없음",
-      "no_sd_cameras": "SD 카드 녹화를 지원하는 X-Sense 카메라를 찾을 수 없습니다.",
-      "stale_cache": "오래된 녹화 캐시를 사용 중입니다: {error}",
-      "refresh_failed": "X-Sense 녹화를 새로 고칠 수 없습니다: {error}",
-      "not_configured": "X-Sense 계정이 구성되어 있지 않습니다.",
-      "no_cameras_found_sentence": "카메라를 찾을 수 없습니다."
+      "recordings_title": "X-Sense \ub179\ud654",
+      "no_cached_recordings": "\uc544\uc9c1 \uce90\uc2dc\ub41c \ub179\ud654\ub97c \ucc3e\uc9c0 \ubabb\ud588\uc2b5\ub2c8\ub2e4",
+      "no_clips": "\ud074\ub9bd \uc5c6\uc74c",
+      "no_sd_cameras": "SD \uce74\ub4dc \ub179\ud654\ub97c \uc9c0\uc6d0\ud558\ub294 X-Sense \uce74\uba54\ub77c\ub97c \ucc3e\uc744 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4.",
+      "stale_cache": "\uc624\ub798\ub41c \ub179\ud654 \uce90\uc2dc\ub97c \uc0ac\uc6a9 \uc911\uc785\ub2c8\ub2e4: {error}",
+      "refresh_failed": "X-Sense \ub179\ud654\ub97c \uc0c8\ub85c \uace0\uce60 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4: {error}",
+      "not_configured": "X-Sense \uacc4\uc815\uc774 \uad6c\uc131\ub418\uc5b4 \uc788\uc9c0 \uc54a\uc2b5\ub2c8\ub2e4.",
+      "no_cameras_found_sentence": "\uce74\uba54\ub77c\ub97c \ucc3e\uc744 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4."
     }
   }
 }

@@ -2799,8 +2799,8 @@ class FakeXSenseStation:
 def _expected_station_shadow_name(station_type: str, sn: str) -> str:
     if station_type == "SBS10":
         return sn
-    if station_type == "SBS50":
-        return f"SBS50{sn}"
+    if station_type in {"SBS50", "SBS0A"}:
+        return f"{station_type}{sn}"
     if station_type == "XS01-WX":
         separator = "-" if "EN" in sn.upper() or "UL" in sn.upper() else ""
         return f"XS01-WX{separator}{sn}"
@@ -2957,6 +2957,10 @@ async def _capture_action(client, target, action):
         (
             "XC0M-MR", entity_map.EntityType.CO, {}, "SBS50",
             "2nd_selftest_device-sn", "app2ndSelfTest", "source=1", 13, "SBS50station-sn",
+        ),
+        (
+            "XS0AD-MN", entity_map.EntityType.SMOKE, {}, "SBS0A",
+            "2nd_selftest_device-sn", "app2ndSelfTest", "source=1", 13, "SBS0Astation-sn",
         ),
     ],
 )

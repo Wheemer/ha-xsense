@@ -17,7 +17,7 @@ import aiohttp
 from .aws_signer import AWSSigner
 from .base import XSenseBase, house_shadow_pages, shadow_update_body
 from .entity import Entity
-from .entity_map import EntityType
+from .entity_map import EntityType, _SECOND_GENERATION_HUB_TYPES
 from .environment import (
     DERIVED_ENVIRONMENT_MODELS,
     ENVIRONMENT_HISTORY_MODELS,
@@ -2662,7 +2662,7 @@ class AsyncXSense(XSenseBase):
                 reported = res["state"]["reported"]
                 self.parse_get_state(station, reported)
                 await self._get_sbs50_child_info_state(station)
-                if station.type == "SBS50" and any(
+                if station.type in _SECOND_GENERATION_HUB_TYPES and any(
                     child.type == "XS0AD-MN"
                     for child in getattr(station, "devices", {}).values()
                 ):
@@ -2745,12 +2745,12 @@ class AsyncXSense(XSenseBase):
                 LOGGER.debug("%s temperature/humidity history unavailable", station.type, exc_info=True)
 
     async def refresh_paired_night_schedules(self, station: Station) -> None:
-        """Read the SBS50 night schedule table for supported children only."""
+        """Read paired XS0AD-MN night schedules for second-generation hubs."""
         children = {
             child.entity_id: child for child in station.devices.values()
             if child.type == "XS0AD-MN" and child.entity_id
         }
-        if station.type != "SBS50" or not station.entity_id or not children:
+        if station.type not in _SECOND_GENERATION_HUB_TYPES or not station.entity_id or not children:
             return
         rows = await self.api_call(
             "406002", stationId=station.entity_id, deviceIds=list(children)
@@ -2779,7 +2779,8 @@ class AsyncXSense(XSenseBase):
         """Submit the APK's child-specific request and return its correlation ID."""
         station = getattr(device, "station", None)
         if (
-            device.type != "XS0AD-MN" or station is None or station.type != "SBS50"
+            device.type != "XS0AD-MN" or station is None
+            or station.type not in _SECOND_GENERATION_HUB_TYPES
             or not station.entity_id or not device.entity_id
         ):
             raise APIFailure("Unsupported paired night schedule target")
@@ -2797,25 +2798,26 @@ class AsyncXSense(XSenseBase):
         return request_id
 
     async def _get_sbs50_child_info_state(self, station: Station) -> None:
-        """Merge optional APK per-device info shadows for SBS50 children."""
-        if station.type != "SBS50":
+        """Merge optional APK per-device info shadows for second-generation children."""
+        if station.type not in _SECOND_GENERATION_HUB_TYPES:
             return
+        loaded = self.__dict__.setdefault("_sbs50_child_info_loaded", set())
         for device in getattr(station, "devices", {}).values():
             if not getattr(device, "sn", None):
                 continue
             info_key = (station.sn, device.sn)
-            if info_key in self._sbs50_child_info_loaded:
+            if info_key in loaded:
                 continue
-            target = _ThingShadowTarget(station, f"SBS50{station.sn}")
+            target = _ThingShadowTarget(station, station.shadow_name)
             page = f"2nd_info_{device.sn}"
             try:
                 res = await self.get_thing(target, page)
                 if self._lastres.status == 404:
-                    self._sbs50_child_info_loaded.add(info_key)
+                    loaded.add(info_key)
                     continue
                 if "reported" in res.get("state", {}):
                     device.set_data(res["state"]["reported"])
-                    self._sbs50_child_info_loaded.add(info_key)
+                    loaded.add(info_key)
                     continue
                 text = await self._lastres.text()
                 LOGGER.debug(
@@ -3057,7 +3059,15 @@ class AsyncXSense(XSenseBase):
         return await self.do_thing(station, "2nd_appmode", data)
 
     async def trigger_sos(self, station: Station, sos_type: str = "1"):
-        """Trigger station SOS through the APK shadow command."""
+        """Trigger station SOS through the model-specific APK shadow command."""
+        if station.type == "SBS10":
+            station, data = self.build_command_state(
+                station,
+                "sosDown",
+                {"sosStatus": sos_type},
+                include_device=False,
+            )
+            return await self.do_thing(station, "sosdown", data)
         station, data = self.build_command_state(
             station,
             "sosDown",
@@ -4029,9 +4039,9 @@ def _night_schedule_fields(schedule: dict) -> tuple[str, str, list[str]]:
 def _shadow_config_topic(entity: Entity) -> str:
     """Return the settings shadow topic used by the X-Sense app."""
     station = getattr(entity, "station", None)
-    if entity.type == "SBS50":
+    if entity.type in _SECOND_GENERATION_HUB_TYPES:
         return f"2nd_cfg_{entity.sn}"
-    if station and station.type == "SBS50":
+    if station and station.type in _SECOND_GENERATION_HUB_TYPES:
         return f"2nd_cfg_{entity.sn}"
     return f"info_{entity.sn}"
 

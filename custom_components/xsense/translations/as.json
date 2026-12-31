@@ -1,1050 +1,1056 @@
 {
   "config": {
     "abort": {
-      "already_configured": "ডিভাইচ ইতিমধ্যে বিন্যাস কৰা হৈছে",
-      "reauth_successful": "পুনৰ প্ৰমাণীকৰণ সফল হৈছিল",
-      "reconfigure_successful": "পুনৰ বিন্যাস সফল হৈছিল",
-      "unique_id_mismatch": "এই প্ৰৱিষ্টিৰ সৈতে জড়িত একেটা X-Sense একাউণ্টেৰে চাইন ইন কৰক।"
+      "already_configured": "\u09a1\u09bf\u09ad\u09be\u0987\u099a \u0987\u09a4\u09bf\u09ae\u09a7\u09cd\u09af\u09c7 \u09ac\u09bf\u09a8\u09cd\u09af\u09be\u09b8 \u0995\u09f0\u09be \u09b9\u09c8\u099b\u09c7",
+      "reauth_successful": "\u09aa\u09c1\u09a8\u09f0 \u09aa\u09cd\u09f0\u09ae\u09be\u09a3\u09c0\u0995\u09f0\u09a3 \u09b8\u09ab\u09b2 \u09b9\u09c8\u099b\u09bf\u09b2",
+      "reconfigure_successful": "\u09aa\u09c1\u09a8\u09f0 \u09ac\u09bf\u09a8\u09cd\u09af\u09be\u09b8 \u09b8\u09ab\u09b2 \u09b9\u09c8\u099b\u09bf\u09b2",
+      "unique_id_mismatch": "\u098f\u0987 \u09aa\u09cd\u09f0\u09f1\u09bf\u09b7\u09cd\u099f\u09bf\u09f0 \u09b8\u09c8\u09a4\u09c7 \u099c\u09a1\u09bc\u09bf\u09a4 \u098f\u0995\u09c7\u099f\u09be X-Sense \u098f\u0995\u09be\u0989\u09a3\u09cd\u099f\u09c7\u09f0\u09c7 \u099a\u09be\u0987\u09a8 \u0987\u09a8 \u0995\u09f0\u0995\u0964"
     },
     "error": {
-      "cannot_connect": "সংযোগ কৰাত ব্যৰ্থ",
-      "invalid_auth": "অবৈধ প্ৰমাণীকৰণ",
-      "unknown": "অপ্ৰত্যাশিত ভুল",
-      "house_required": "অন্ততঃ এটা ঘৰ বাছি লওক।"
+      "cannot_connect": "\u09b8\u0982\u09af\u09cb\u0997 \u0995\u09f0\u09be\u09a4 \u09ac\u09cd\u09af\u09f0\u09cd\u09a5",
+      "invalid_auth": "\u0985\u09ac\u09c8\u09a7 \u09aa\u09cd\u09f0\u09ae\u09be\u09a3\u09c0\u0995\u09f0\u09a3",
+      "unknown": "\u0985\u09aa\u09cd\u09f0\u09a4\u09cd\u09af\u09be\u09b6\u09bf\u09a4 \u09ad\u09c1\u09b2",
+      "house_required": "\u0985\u09a8\u09cd\u09a4\u09a4\u0983 \u098f\u099f\u09be \u0998\u09f0 \u09ac\u09be\u099b\u09bf \u09b2\u0993\u0995\u0964"
     },
     "step": {
       "reauth_confirm": {
-        "description": "আপোনাৰ X-Sense একাউণ্টৰ সৈতে পুনৰ চাইন ইন কৰক।",
+        "description": "\u0986\u09aa\u09cb\u09a8\u09be\u09f0 X-Sense \u098f\u0995\u09be\u0989\u09a3\u09cd\u099f\u09f0 \u09b8\u09c8\u09a4\u09c7 \u09aa\u09c1\u09a8\u09f0 \u099a\u09be\u0987\u09a8 \u0987\u09a8 \u0995\u09f0\u0995\u0964",
         "data": {
-          "email": "ইমেইলপ্লেচহোল্ডাৰ",
-          "password": "পাছৱৰ্ড"
+          "email": "\u0987\u09ae\u09c7\u0987\u09b2\u09aa\u09cd\u09b2\u09c7\u099a\u09b9\u09cb\u09b2\u09cd\u09a1\u09be\u09f0",
+          "password": "\u09aa\u09be\u099b\u09f1\u09f0\u09cd\u09a1"
         }
       },
       "reconfigure": {
-        "description": "এই সংহতিৰ দ্বাৰা ব্যৱহৃত X-Sense একাউণ্ট আপডেইট কৰক।",
+        "description": "\u098f\u0987 \u09b8\u0982\u09b9\u09a4\u09bf\u09f0 \u09a6\u09cd\u09ac\u09be\u09f0\u09be \u09ac\u09cd\u09af\u09f1\u09b9\u09c3\u09a4 X-Sense \u098f\u0995\u09be\u0989\u09a3\u09cd\u099f \u0986\u09aa\u09a1\u09c7\u0987\u099f \u0995\u09f0\u0995\u0964",
         "data": {
-          "email": "ইমেইলপ্লেচহোল্ডাৰ",
-          "password": "পাছৱৰ্ড"
+          "email": "\u0987\u09ae\u09c7\u0987\u09b2\u09aa\u09cd\u09b2\u09c7\u099a\u09b9\u09cb\u09b2\u09cd\u09a1\u09be\u09f0",
+          "password": "\u09aa\u09be\u099b\u09f1\u09f0\u09cd\u09a1"
         }
       },
       "user": {
-        "description": "আপোনাৰ X-Sense একাউণ্টৰ সৈতে চাইন ইন কৰক।",
+        "description": "\u0986\u09aa\u09cb\u09a8\u09be\u09f0 X-Sense \u098f\u0995\u09be\u0989\u09a3\u09cd\u099f\u09f0 \u09b8\u09c8\u09a4\u09c7 \u099a\u09be\u0987\u09a8 \u0987\u09a8 \u0995\u09f0\u0995\u0964",
         "data": {
-          "email": "ইমেইলপ্লেচহোল্ডাৰ",
-          "password": "পাছৱৰ্ড"
+          "email": "\u0987\u09ae\u09c7\u0987\u09b2\u09aa\u09cd\u09b2\u09c7\u099a\u09b9\u09cb\u09b2\u09cd\u09a1\u09be\u09f0",
+          "password": "\u09aa\u09be\u099b\u09f1\u09f0\u09cd\u09a1"
         }
       },
       "houses": {
         "data": {
-          "house_ids": "ঘৰসমূহ"
+          "house_ids": "\u0998\u09f0\u09b8\u09ae\u09c2\u09b9"
         },
-        "description": "Home Assistant-ত কোনটো X-Sense ঘৰ উপলব্ধ হ’ব বাছি লওক।"
+        "description": "Home Assistant-\u09a4 \u0995\u09cb\u09a8\u099f\u09cb X-Sense \u0998\u09f0 \u0989\u09aa\u09b2\u09ac\u09cd\u09a7 \u09b9\u2019\u09ac \u09ac\u09be\u099b\u09bf \u09b2\u0993\u0995\u0964"
       }
     }
   },
   "options": {
     "step": {
       "init": {
-        "description": "কেৱল প্লেবেক ডিফল্ট আৰু সম্পূৰ্ণ ক্লিপ সংৰক্ষণ নকৰাকৈ চলাৰ সময়ত Home Assistant-ৰ মাজেৰে ৰেকৰ্ডিং প্ৰক্সি কৰে। নিৰ্ধাৰিত সময় আৰু আকাৰ সীমাৰে Home Assistant media-ত ক্লিপ ৰাখিবলৈ স্থানীয় ৰেকৰ্ডিং সংৰক্ষণ বাছক। background sync কেৱল retained mode-ত চলে।",
+        "description": "\u0995\u09c7\u09f1\u09b2 \u09aa\u09cd\u09b2\u09c7\u09ac\u09c7\u0995 \u09a1\u09bf\u09ab\u09b2\u09cd\u099f \u0986\u09f0\u09c1 \u09b8\u09ae\u09cd\u09aa\u09c2\u09f0\u09cd\u09a3 \u0995\u09cd\u09b2\u09bf\u09aa \u09b8\u0982\u09f0\u0995\u09cd\u09b7\u09a3 \u09a8\u0995\u09f0\u09be\u0995\u09c8 \u099a\u09b2\u09be\u09f0 \u09b8\u09ae\u09af\u09bc\u09a4 Home Assistant-\u09f0 \u09ae\u09be\u099c\u09c7\u09f0\u09c7 \u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0982 \u09aa\u09cd\u09f0\u0995\u09cd\u09b8\u09bf \u0995\u09f0\u09c7\u0964 \u09a8\u09bf\u09f0\u09cd\u09a7\u09be\u09f0\u09bf\u09a4 \u09b8\u09ae\u09af\u09bc \u0986\u09f0\u09c1 \u0986\u0995\u09be\u09f0 \u09b8\u09c0\u09ae\u09be\u09f0\u09c7 Home Assistant media-\u09a4 \u0995\u09cd\u09b2\u09bf\u09aa \u09f0\u09be\u0996\u09bf\u09ac\u09b2\u09c8 \u09b8\u09cd\u09a5\u09be\u09a8\u09c0\u09af\u09bc \u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0982 \u09b8\u0982\u09f0\u0995\u09cd\u09b7\u09a3 \u09ac\u09be\u099b\u0995\u0964 background sync \u0995\u09c7\u09f1\u09b2 retained mode-\u09a4 \u099a\u09b2\u09c7\u0964",
         "data": {
-          "recording_media_sync_enabled": "ৰেকৰ্ডিং মিডিয়া ছিংক",
-          "recording_media_sync_hours": "পটভূমি ছিঙ্ক ব্যৱধান",
-          "recording_media_storage_path": "ৰেকৰ্ডিং কেচ ফোল্ডাৰ",
-          "recording_notification_quality": "অধিসূচনা ৰেকৰ্ডিং মান",
-          "recording_media_days_order": "ৰেকৰ্ডিং ডে অৰ্ডাৰ",
-          "recording_media_clips_order": "ক্লিপ অৰ্ডাৰ ৰেকৰ্ডিং",
-          "recording_cache_retention_days": "কেশ্ব ধৰি ৰখা ৰেকৰ্ডিং কৰা",
-          "recording_cache_max_size_mb": "সৰ্বোচ্চ ৰেকৰ্ডিং কেশ্ব আকাৰ",
-          "recording_cache_mode": "ৰেকৰ্ডিং সংৰক্ষণ মোড"
+          "recording_media_sync_enabled": "\u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0982 \u09ae\u09bf\u09a1\u09bf\u09af\u09bc\u09be \u099b\u09bf\u0982\u0995",
+          "recording_media_sync_hours": "\u09aa\u099f\u09ad\u09c2\u09ae\u09bf \u099b\u09bf\u0999\u09cd\u0995 \u09ac\u09cd\u09af\u09f1\u09a7\u09be\u09a8",
+          "recording_media_storage_path": "\u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0982 \u0995\u09c7\u099a \u09ab\u09cb\u09b2\u09cd\u09a1\u09be\u09f0",
+          "recording_notification_quality": "\u0985\u09a7\u09bf\u09b8\u09c2\u099a\u09a8\u09be \u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0982 \u09ae\u09be\u09a8",
+          "recording_media_days_order": "\u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0982 \u09a1\u09c7 \u0985\u09f0\u09cd\u09a1\u09be\u09f0",
+          "recording_media_clips_order": "\u0995\u09cd\u09b2\u09bf\u09aa \u0985\u09f0\u09cd\u09a1\u09be\u09f0 \u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0982",
+          "recording_cache_retention_days": "\u0995\u09c7\u09b6\u09cd\u09ac \u09a7\u09f0\u09bf \u09f0\u0996\u09be \u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0982 \u0995\u09f0\u09be",
+          "recording_cache_max_size_mb": "\u09b8\u09f0\u09cd\u09ac\u09cb\u099a\u09cd\u099a \u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0982 \u0995\u09c7\u09b6\u09cd\u09ac \u0986\u0995\u09be\u09f0",
+          "recording_cache_mode": "\u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0982 \u09b8\u0982\u09f0\u0995\u09cd\u09b7\u09a3 \u09ae\u09cb\u09a1"
         },
         "data_description": {
-          "recording_media_sync_enabled": "শেহতীয়া ৰেকৰ্ডিংসমূহ স্বয়ংক্ৰিয়ভাৱে কেশ্ব কৰক। ইয়াৰ দ্বাৰা সংৰক্ষণ স্থান ব্যৱহাৰ কৰা হয় আৰু কেমেৰাক অধিক সঘনাই জগাই তুলিব পাৰে।",
-          "recording_media_sync_hours": "সাধাৰণ পটভূমি কেচ-আপ ছিংক কিমান সঘনাই চলিব লাগে। শেহতীয়া ৰেকৰ্ডিংসমূহ প্ৰতি দুমিনিটৰ মূৰে মূৰে পৰীক্ষা কৰা হয় যেতিয়া ছিঙ্ক সামৰ্থবান কৰা হয়।",
-          "recording_media_storage_path": "/media ৰ অন্তৰ্গত এটা ফোল্ডাৰ ব্যৱহাৰ কৰক। নতুন কেচ কৰা ভিডিঅ' আৰু থাম্বনেইলসমূহ ইয়াত সংৰক্ষণ কৰা হয়।",
-          "recording_notification_quality": "HD এ অধিক ৰিজ'লিউচনৰ ৰেকৰ্ডিং URL পছন্দ কৰে। X-Sense এ প্ৰদান কৰিলে SD এ সাধাৰণ ৰিজ'লিউচনৰ URL পছন্দ কৰে।",
-          "recording_media_days_order": "ৰেকৰ্ডিং দৰ্শকত নতুন বা পুৰণি দিন প্ৰথমে দেখা দিয়ে নে নাই বাছক।",
-          "recording_media_clips_order": "প্ৰতিটো দিনৰ ভিতৰত নতুন বা পুৰণি ক্লিপসমূহ প্ৰথমে দেখা দিয়ে নেকি বাছক।",
-          "recording_cache_retention_days": "ইয়াৰ বহুদিনৰ পিছত স্থানীয় কেচ কৰা ৰেকৰ্ডিংসমূহ মচি পেলাওক। এক্স-চেন্স ক্লাউড আৰু এছডি কাৰ্ড ৰেকৰ্ডিং সলনি কৰা নহয়।",
-          "recording_cache_max_size_mb": "সৰ্বাধিক স্থানীয় কেশ্ব আকাৰ MB ত। যেতিয়া সীমাত উপনীত হয়, তেতিয়া কমকৈ শেহতীয়াকৈ চোৱা ৰেকৰ্ডিংবোৰ প্ৰথমে আঁতৰোৱা হয়।",
-          "recording_cache_mode": "কেৱল প্লেবেকে সম্পূৰ্ণ ক্লিপ সংৰক্ষণ নকৰাকৈ প্ৰয়োজন অনুসৰি Home Assistant-ৰ মাজেৰে HLS media প্ৰক্সি কৰে। retained mode-এ তলৰ সীমা অনুসৰি স্থানীয় কপি ৰাখে।"
+          "recording_media_sync_enabled": "\u09b6\u09c7\u09b9\u09a4\u09c0\u09af\u09bc\u09be \u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0982\u09b8\u09ae\u09c2\u09b9 \u09b8\u09cd\u09ac\u09af\u09bc\u0982\u0995\u09cd\u09f0\u09bf\u09af\u09bc\u09ad\u09be\u09f1\u09c7 \u0995\u09c7\u09b6\u09cd\u09ac \u0995\u09f0\u0995\u0964 \u0987\u09af\u09bc\u09be\u09f0 \u09a6\u09cd\u09ac\u09be\u09f0\u09be \u09b8\u0982\u09f0\u0995\u09cd\u09b7\u09a3 \u09b8\u09cd\u09a5\u09be\u09a8 \u09ac\u09cd\u09af\u09f1\u09b9\u09be\u09f0 \u0995\u09f0\u09be \u09b9\u09af\u09bc \u0986\u09f0\u09c1 \u0995\u09c7\u09ae\u09c7\u09f0\u09be\u0995 \u0985\u09a7\u09bf\u0995 \u09b8\u0998\u09a8\u09be\u0987 \u099c\u0997\u09be\u0987 \u09a4\u09c1\u09b2\u09bf\u09ac \u09aa\u09be\u09f0\u09c7\u0964",
+          "recording_media_sync_hours": "\u09b8\u09be\u09a7\u09be\u09f0\u09a3 \u09aa\u099f\u09ad\u09c2\u09ae\u09bf \u0995\u09c7\u099a-\u0986\u09aa \u099b\u09bf\u0982\u0995 \u0995\u09bf\u09ae\u09be\u09a8 \u09b8\u0998\u09a8\u09be\u0987 \u099a\u09b2\u09bf\u09ac \u09b2\u09be\u0997\u09c7\u0964 \u09b6\u09c7\u09b9\u09a4\u09c0\u09af\u09bc\u09be \u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0982\u09b8\u09ae\u09c2\u09b9 \u09aa\u09cd\u09f0\u09a4\u09bf \u09a6\u09c1\u09ae\u09bf\u09a8\u09bf\u099f\u09f0 \u09ae\u09c2\u09f0\u09c7 \u09ae\u09c2\u09f0\u09c7 \u09aa\u09f0\u09c0\u0995\u09cd\u09b7\u09be \u0995\u09f0\u09be \u09b9\u09af\u09bc \u09af\u09c7\u09a4\u09bf\u09af\u09bc\u09be \u099b\u09bf\u0999\u09cd\u0995 \u09b8\u09be\u09ae\u09f0\u09cd\u09a5\u09ac\u09be\u09a8 \u0995\u09f0\u09be \u09b9\u09af\u09bc\u0964",
+          "recording_media_storage_path": "/media \u09f0 \u0985\u09a8\u09cd\u09a4\u09f0\u09cd\u0997\u09a4 \u098f\u099f\u09be \u09ab\u09cb\u09b2\u09cd\u09a1\u09be\u09f0 \u09ac\u09cd\u09af\u09f1\u09b9\u09be\u09f0 \u0995\u09f0\u0995\u0964 \u09a8\u09a4\u09c1\u09a8 \u0995\u09c7\u099a \u0995\u09f0\u09be \u09ad\u09bf\u09a1\u09bf\u0985' \u0986\u09f0\u09c1 \u09a5\u09be\u09ae\u09cd\u09ac\u09a8\u09c7\u0987\u09b2\u09b8\u09ae\u09c2\u09b9 \u0987\u09af\u09bc\u09be\u09a4 \u09b8\u0982\u09f0\u0995\u09cd\u09b7\u09a3 \u0995\u09f0\u09be \u09b9\u09af\u09bc\u0964",
+          "recording_notification_quality": "HD \u098f \u0985\u09a7\u09bf\u0995 \u09f0\u09bf\u099c'\u09b2\u09bf\u0989\u099a\u09a8\u09f0 \u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0982 URL \u09aa\u099b\u09a8\u09cd\u09a6 \u0995\u09f0\u09c7\u0964 X-Sense \u098f \u09aa\u09cd\u09f0\u09a6\u09be\u09a8 \u0995\u09f0\u09bf\u09b2\u09c7 SD \u098f \u09b8\u09be\u09a7\u09be\u09f0\u09a3 \u09f0\u09bf\u099c'\u09b2\u09bf\u0989\u099a\u09a8\u09f0 URL \u09aa\u099b\u09a8\u09cd\u09a6 \u0995\u09f0\u09c7\u0964",
+          "recording_media_days_order": "\u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0982 \u09a6\u09f0\u09cd\u09b6\u0995\u09a4 \u09a8\u09a4\u09c1\u09a8 \u09ac\u09be \u09aa\u09c1\u09f0\u09a3\u09bf \u09a6\u09bf\u09a8 \u09aa\u09cd\u09f0\u09a5\u09ae\u09c7 \u09a6\u09c7\u0996\u09be \u09a6\u09bf\u09af\u09bc\u09c7 \u09a8\u09c7 \u09a8\u09be\u0987 \u09ac\u09be\u099b\u0995\u0964",
+          "recording_media_clips_order": "\u09aa\u09cd\u09f0\u09a4\u09bf\u099f\u09cb \u09a6\u09bf\u09a8\u09f0 \u09ad\u09bf\u09a4\u09f0\u09a4 \u09a8\u09a4\u09c1\u09a8 \u09ac\u09be \u09aa\u09c1\u09f0\u09a3\u09bf \u0995\u09cd\u09b2\u09bf\u09aa\u09b8\u09ae\u09c2\u09b9 \u09aa\u09cd\u09f0\u09a5\u09ae\u09c7 \u09a6\u09c7\u0996\u09be \u09a6\u09bf\u09af\u09bc\u09c7 \u09a8\u09c7\u0995\u09bf \u09ac\u09be\u099b\u0995\u0964",
+          "recording_cache_retention_days": "\u0987\u09af\u09bc\u09be\u09f0 \u09ac\u09b9\u09c1\u09a6\u09bf\u09a8\u09f0 \u09aa\u09bf\u099b\u09a4 \u09b8\u09cd\u09a5\u09be\u09a8\u09c0\u09af\u09bc \u0995\u09c7\u099a \u0995\u09f0\u09be \u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0982\u09b8\u09ae\u09c2\u09b9 \u09ae\u099a\u09bf \u09aa\u09c7\u09b2\u09be\u0993\u0995\u0964 \u098f\u0995\u09cd\u09b8-\u099a\u09c7\u09a8\u09cd\u09b8 \u0995\u09cd\u09b2\u09be\u0989\u09a1 \u0986\u09f0\u09c1 \u098f\u099b\u09a1\u09bf \u0995\u09be\u09f0\u09cd\u09a1 \u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0982 \u09b8\u09b2\u09a8\u09bf \u0995\u09f0\u09be \u09a8\u09b9\u09af\u09bc\u0964",
+          "recording_cache_max_size_mb": "\u09b8\u09f0\u09cd\u09ac\u09be\u09a7\u09bf\u0995 \u09b8\u09cd\u09a5\u09be\u09a8\u09c0\u09af\u09bc \u0995\u09c7\u09b6\u09cd\u09ac \u0986\u0995\u09be\u09f0 MB \u09a4\u0964 \u09af\u09c7\u09a4\u09bf\u09af\u09bc\u09be \u09b8\u09c0\u09ae\u09be\u09a4 \u0989\u09aa\u09a8\u09c0\u09a4 \u09b9\u09af\u09bc, \u09a4\u09c7\u09a4\u09bf\u09af\u09bc\u09be \u0995\u09ae\u0995\u09c8 \u09b6\u09c7\u09b9\u09a4\u09c0\u09af\u09bc\u09be\u0995\u09c8 \u099a\u09cb\u09f1\u09be \u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0982\u09ac\u09cb\u09f0 \u09aa\u09cd\u09f0\u09a5\u09ae\u09c7 \u0986\u0981\u09a4\u09f0\u09cb\u09f1\u09be \u09b9\u09af\u09bc\u0964",
+          "recording_cache_mode": "\u0995\u09c7\u09f1\u09b2 \u09aa\u09cd\u09b2\u09c7\u09ac\u09c7\u0995\u09c7 \u09b8\u09ae\u09cd\u09aa\u09c2\u09f0\u09cd\u09a3 \u0995\u09cd\u09b2\u09bf\u09aa \u09b8\u0982\u09f0\u0995\u09cd\u09b7\u09a3 \u09a8\u0995\u09f0\u09be\u0995\u09c8 \u09aa\u09cd\u09f0\u09af\u09bc\u09cb\u099c\u09a8 \u0985\u09a8\u09c1\u09b8\u09f0\u09bf Home Assistant-\u09f0 \u09ae\u09be\u099c\u09c7\u09f0\u09c7 HLS media \u09aa\u09cd\u09f0\u0995\u09cd\u09b8\u09bf \u0995\u09f0\u09c7\u0964 retained mode-\u098f \u09a4\u09b2\u09f0 \u09b8\u09c0\u09ae\u09be \u0985\u09a8\u09c1\u09b8\u09f0\u09bf \u09b8\u09cd\u09a5\u09be\u09a8\u09c0\u09af\u09bc \u0995\u09aa\u09bf \u09f0\u09be\u0996\u09c7\u0964"
         },
         "menu_options": {
-          "backup": "বেকআপ",
-          "recordings": "ৰেকৰ্ডিং",
-          "local_mqtt": "স্থানীয় MQTT (SBS50)",
-          "local_mqtt_device": "ডিভাইচৰ সংযোগ",
-          "homes": "ঘৰসমূহ"
+          "backup": "\u09ac\u09c7\u0995\u0986\u09aa",
+          "recordings": "\u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0982",
+          "local_mqtt": "\u09b8\u09cd\u09a5\u09be\u09a8\u09c0\u09af\u09bc MQTT (SBS50)",
+          "local_mqtt_device": "\u09a1\u09bf\u09ad\u09be\u0987\u099a\u09f0 \u09b8\u0982\u09af\u09cb\u0997",
+          "homes": "\u0998\u09f0\u09b8\u09ae\u09c2\u09b9"
         }
       },
       "backup": {
-        "title": "X-Sense: বেকআপ",
-        "description": "[বেকআপ](/xsense-backup): ছেটিংছ ৰপ্তানি আৰু আমদানি কৰক।",
+        "title": "X-Sense: \u09ac\u09c7\u0995\u0986\u09aa",
+        "description": "[\u09ac\u09c7\u0995\u0986\u09aa](/xsense-backup): \u099b\u09c7\u099f\u09bf\u0982\u099b \u09f0\u09aa\u09cd\u09a4\u09be\u09a8\u09bf \u0986\u09f0\u09c1 \u0986\u09ae\u09a6\u09be\u09a8\u09bf \u0995\u09f0\u0995\u0964",
         "data": {
-          "backup_panel_enabled": "বেকআপ পেনেল দেখুৱাওক"
+          "backup_panel_enabled": "\u09ac\u09c7\u0995\u0986\u09aa \u09aa\u09c7\u09a8\u09c7\u09b2 \u09a6\u09c7\u0996\u09c1\u09f1\u09be\u0993\u0995"
         }
       },
       "confirm_recording_media_storage_path": {
-        "description": "ৰেকৰ্ডিং কেশ্ব ফোল্ডাৰ `{old_path}` ৰ পৰা `{new_path}` লৈ সলনি হ'ব। বৰ্তমানৰ কেচ কৰা ভিডিঅ' আৰু থাম্বনেইলসমূহ স্বয়ংক্ৰিয়ভাৱে স্থানান্তৰ কৰা নহয়। বৰ্ত্তমানৰ `hls`, `videos` আৰু `thumbs` ফোল্ডাৰসমূহ প্ৰথমে স্থানান্তৰ কৰক যদি আপুনি পুৰণি কেশ্ব কৰা ৰেকৰ্ডিংসমূহ উপলব্ধ থাকিব বিচাৰে।"
+        "description": "\u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0982 \u0995\u09c7\u09b6\u09cd\u09ac \u09ab\u09cb\u09b2\u09cd\u09a1\u09be\u09f0 `{old_path}` \u09f0 \u09aa\u09f0\u09be `{new_path}` \u09b2\u09c8 \u09b8\u09b2\u09a8\u09bf \u09b9'\u09ac\u0964 \u09ac\u09f0\u09cd\u09a4\u09ae\u09be\u09a8\u09f0 \u0995\u09c7\u099a \u0995\u09f0\u09be \u09ad\u09bf\u09a1\u09bf\u0985' \u0986\u09f0\u09c1 \u09a5\u09be\u09ae\u09cd\u09ac\u09a8\u09c7\u0987\u09b2\u09b8\u09ae\u09c2\u09b9 \u09b8\u09cd\u09ac\u09af\u09bc\u0982\u0995\u09cd\u09f0\u09bf\u09af\u09bc\u09ad\u09be\u09f1\u09c7 \u09b8\u09cd\u09a5\u09be\u09a8\u09be\u09a8\u09cd\u09a4\u09f0 \u0995\u09f0\u09be \u09a8\u09b9\u09af\u09bc\u0964 \u09ac\u09f0\u09cd\u09a4\u09cd\u09a4\u09ae\u09be\u09a8\u09f0 `hls`, `videos` \u0986\u09f0\u09c1 `thumbs` \u09ab\u09cb\u09b2\u09cd\u09a1\u09be\u09f0\u09b8\u09ae\u09c2\u09b9 \u09aa\u09cd\u09f0\u09a5\u09ae\u09c7 \u09b8\u09cd\u09a5\u09be\u09a8\u09be\u09a8\u09cd\u09a4\u09f0 \u0995\u09f0\u0995 \u09af\u09a6\u09bf \u0986\u09aa\u09c1\u09a8\u09bf \u09aa\u09c1\u09f0\u09a3\u09bf \u0995\u09c7\u09b6\u09cd\u09ac \u0995\u09f0\u09be \u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0982\u09b8\u09ae\u09c2\u09b9 \u0989\u09aa\u09b2\u09ac\u09cd\u09a7 \u09a5\u09be\u0995\u09bf\u09ac \u09ac\u09bf\u099a\u09be\u09f0\u09c7\u0964"
       },
       "local_mqtt": {
-        "title": "স্থানীয় MQTT (SBS50)",
-        "description": "কেৱল স্থানীয় MQTT এই SBS50-ৰ সমৰ্থিত ডিটেক্টৰসমূহৰ বাবেহে প্ৰযোজ্য। সেইবোৰৰ কেৱল ক্লাউডত উপলব্ধ নিয়ন্ত্ৰণ আৰু পঢ়নসমূহ উপলব্ধ নহ'ব; আন ষ্টেচন আৰু কেমেৰাৰ ক্লাউড সংযোগ অক্ষুণ্ণ থাকিব।",
+        "title": "\u09b8\u09cd\u09a5\u09be\u09a8\u09c0\u09af\u09bc MQTT (SBS50)",
+        "description": "\u0995\u09c7\u09f1\u09b2 \u09b8\u09cd\u09a5\u09be\u09a8\u09c0\u09af\u09bc MQTT \u098f\u0987 SBS50-\u09f0 \u09b8\u09ae\u09f0\u09cd\u09a5\u09bf\u09a4 \u09a1\u09bf\u099f\u09c7\u0995\u09cd\u099f\u09f0\u09b8\u09ae\u09c2\u09b9\u09f0 \u09ac\u09be\u09ac\u09c7\u09b9\u09c7 \u09aa\u09cd\u09f0\u09af\u09cb\u099c\u09cd\u09af\u0964 \u09b8\u09c7\u0987\u09ac\u09cb\u09f0\u09f0 \u0995\u09c7\u09f1\u09b2 \u0995\u09cd\u09b2\u09be\u0989\u09a1\u09a4 \u0989\u09aa\u09b2\u09ac\u09cd\u09a7 \u09a8\u09bf\u09af\u09bc\u09a8\u09cd\u09a4\u09cd\u09f0\u09a3 \u0986\u09f0\u09c1 \u09aa\u09a2\u09bc\u09a8\u09b8\u09ae\u09c2\u09b9 \u0989\u09aa\u09b2\u09ac\u09cd\u09a7 \u09a8\u09b9'\u09ac; \u0986\u09a8 \u09b7\u09cd\u099f\u09c7\u099a\u09a8 \u0986\u09f0\u09c1 \u0995\u09c7\u09ae\u09c7\u09f0\u09be\u09f0 \u0995\u09cd\u09b2\u09be\u0989\u09a1 \u09b8\u0982\u09af\u09cb\u0997 \u0985\u0995\u09cd\u09b7\u09c1\u09a3\u09cd\u09a3 \u09a5\u09be\u0995\u09bf\u09ac\u0964",
         "data": {
-          "station": "বেচ ষ্টেচন",
-          "change_broker": "সংৰক্ষিত ব্ৰ’কাৰ ছেটিংছ সলনি কৰক",
-          "local_only": "এই SBS50-ৰ বাবে কেৱল স্থানীয় MQTT ব্যৱহাৰ কৰক"
+          "station": "\u09ac\u09c7\u099a \u09b7\u09cd\u099f\u09c7\u099a\u09a8",
+          "change_broker": "\u09b8\u0982\u09f0\u0995\u09cd\u09b7\u09bf\u09a4 \u09ac\u09cd\u09f0\u2019\u0995\u09be\u09f0 \u099b\u09c7\u099f\u09bf\u0982\u099b \u09b8\u09b2\u09a8\u09bf \u0995\u09f0\u0995",
+          "local_only": "\u098f\u0987 SBS50-\u09f0 \u09ac\u09be\u09ac\u09c7 \u0995\u09c7\u09f1\u09b2 \u09b8\u09cd\u09a5\u09be\u09a8\u09c0\u09af\u09bc MQTT \u09ac\u09cd\u09af\u09f1\u09b9\u09be\u09f0 \u0995\u09f0\u0995"
         }
       },
       "local_mqtt_path": {
-        "title": "স্থানীয় MQTT (SBS50)",
-        "description": "ষ্টেচনে Home Assistant ব্ৰ’কাৰলৈ তথ্য পঠালে বৰ্তমানৰ ছেটিংছ ব্যৱহাৰ কৰক। প্ৰয়োজন হ’লেহে সলনি কৰক।",
+        "title": "\u09b8\u09cd\u09a5\u09be\u09a8\u09c0\u09af\u09bc MQTT (SBS50)",
+        "description": "\u09b7\u09cd\u099f\u09c7\u099a\u09a8\u09c7 Home Assistant \u09ac\u09cd\u09f0\u2019\u0995\u09be\u09f0\u09b2\u09c8 \u09a4\u09a5\u09cd\u09af \u09aa\u09a0\u09be\u09b2\u09c7 \u09ac\u09f0\u09cd\u09a4\u09ae\u09be\u09a8\u09f0 \u099b\u09c7\u099f\u09bf\u0982\u099b \u09ac\u09cd\u09af\u09f1\u09b9\u09be\u09f0 \u0995\u09f0\u0995\u0964 \u09aa\u09cd\u09f0\u09af\u09bc\u09cb\u099c\u09a8 \u09b9\u2019\u09b2\u09c7\u09b9\u09c7 \u09b8\u09b2\u09a8\u09bf \u0995\u09f0\u0995\u0964",
         "menu_options": {
-          "local_mqtt_existing": "বৰ্তমানৰ ছেটিংছ ব্যৱহাৰ কৰক",
-          "local_mqtt_broker": "সংৰক্ষিত ব্ৰ’কাৰ ছেটিংছ সলনি কৰক"
+          "local_mqtt_existing": "\u09ac\u09f0\u09cd\u09a4\u09ae\u09be\u09a8\u09f0 \u099b\u09c7\u099f\u09bf\u0982\u099b \u09ac\u09cd\u09af\u09f1\u09b9\u09be\u09f0 \u0995\u09f0\u0995",
+          "local_mqtt_broker": "\u09b8\u0982\u09f0\u0995\u09cd\u09b7\u09bf\u09a4 \u09ac\u09cd\u09f0\u2019\u0995\u09be\u09f0 \u099b\u09c7\u099f\u09bf\u0982\u099b \u09b8\u09b2\u09a8\u09bf \u0995\u09f0\u0995"
         }
       },
       "local_mqtt_broker": {
-        "title": "স্থানীয় MQTT (SBS50)",
-        "description": "SBS50-এ পাব পৰা IPv4 ঠিকনা আৰু প’ৰ্ট আৰু তাৰ ব্ৰ’কাৰ একাউণ্ট ব্যৱহাৰ কৰক। Mosquittoৰ বাবে Home Assistantৰ LAN ঠিকনা আৰু নেটৱৰ্ক ছেটিংছত খোলা প’ৰ্ট ব্যৱহাৰ কৰক।",
+        "title": "\u09b8\u09cd\u09a5\u09be\u09a8\u09c0\u09af\u09bc MQTT (SBS50)",
+        "description": "SBS50-\u098f \u09aa\u09be\u09ac \u09aa\u09f0\u09be IPv4 \u09a0\u09bf\u0995\u09a8\u09be \u0986\u09f0\u09c1 \u09aa\u2019\u09f0\u09cd\u099f \u0986\u09f0\u09c1 \u09a4\u09be\u09f0 \u09ac\u09cd\u09f0\u2019\u0995\u09be\u09f0 \u098f\u0995\u09be\u0989\u09a3\u09cd\u099f \u09ac\u09cd\u09af\u09f1\u09b9\u09be\u09f0 \u0995\u09f0\u0995\u0964 Mosquitto\u09f0 \u09ac\u09be\u09ac\u09c7 Home Assistant\u09f0 LAN \u09a0\u09bf\u0995\u09a8\u09be \u0986\u09f0\u09c1 \u09a8\u09c7\u099f\u09f1\u09f0\u09cd\u0995 \u099b\u09c7\u099f\u09bf\u0982\u099b\u09a4 \u0996\u09cb\u09b2\u09be \u09aa\u2019\u09f0\u09cd\u099f \u09ac\u09cd\u09af\u09f1\u09b9\u09be\u09f0 \u0995\u09f0\u0995\u0964",
         "data": {
-          "host": "ব্ৰ’কাৰৰ IPv4 ঠিকনা",
-          "port": "ব্ৰ’কাৰৰ প’ৰ্ট",
-          "username": "ব্যৱহাৰকাৰীৰ নাম",
-          "password": "পাছৱৰ্ড"
+          "host": "\u09ac\u09cd\u09f0\u2019\u0995\u09be\u09f0\u09f0 IPv4 \u09a0\u09bf\u0995\u09a8\u09be",
+          "port": "\u09ac\u09cd\u09f0\u2019\u0995\u09be\u09f0\u09f0 \u09aa\u2019\u09f0\u09cd\u099f",
+          "username": "\u09ac\u09cd\u09af\u09f1\u09b9\u09be\u09f0\u0995\u09be\u09f0\u09c0\u09f0 \u09a8\u09be\u09ae",
+          "password": "\u09aa\u09be\u099b\u09f1\u09f0\u09cd\u09a1"
         }
       },
       "local_mqtt_done": {
-        "title": "স্থানীয় MQTT",
-        "description": "SBS50-এ ছেটিংছ সংৰক্ষণ কৰা নিশ্চিত কৰিছে। X-Sense এপত ইয়াৰ MQTT ব্ৰ'কাৰ সংযোগ পৰীক্ষা কৰক।"
+        "title": "\u09b8\u09cd\u09a5\u09be\u09a8\u09c0\u09af\u09bc MQTT",
+        "description": "SBS50-\u098f \u099b\u09c7\u099f\u09bf\u0982\u099b \u09b8\u0982\u09f0\u0995\u09cd\u09b7\u09a3 \u0995\u09f0\u09be \u09a8\u09bf\u09b6\u09cd\u099a\u09bf\u09a4 \u0995\u09f0\u09bf\u099b\u09c7\u0964 X-Sense \u098f\u09aa\u09a4 \u0987\u09af\u09bc\u09be\u09f0 MQTT \u09ac\u09cd\u09f0'\u0995\u09be\u09f0 \u09b8\u0982\u09af\u09cb\u0997 \u09aa\u09f0\u09c0\u0995\u09cd\u09b7\u09be \u0995\u09f0\u0995\u0964"
       },
       "local_mqtt_device": {
-        "title": "ডিটেক্টৰ বাছক",
+        "title": "\u09a1\u09bf\u099f\u09c7\u0995\u09cd\u099f\u09f0 \u09ac\u09be\u099b\u0995",
         "data": {
-          "device": "ডিভাইচ"
+          "device": "\u09a1\u09bf\u09ad\u09be\u0987\u099a"
         }
       },
       "local_mqtt_transport": {
-        "title": "ডিভাইচৰ সংযোগ",
-        "description": "কেৱল স্থানীয় MQTT এই SBS50-ৰ সমৰ্থিত ডিটেক্টৰসমূহৰ বাবেহে প্ৰযোজ্য। সেইবোৰৰ কেৱল ক্লাউডত উপলব্ধ নিয়ন্ত্ৰণ আৰু পঢ়নসমূহ উপলব্ধ নহ'ব; আন ষ্টেচন আৰু কেমেৰাৰ ক্লাউড সংযোগ অক্ষুণ্ণ থাকিব।",
+        "title": "\u09a1\u09bf\u09ad\u09be\u0987\u099a\u09f0 \u09b8\u0982\u09af\u09cb\u0997",
+        "description": "\u0995\u09c7\u09f1\u09b2 \u09b8\u09cd\u09a5\u09be\u09a8\u09c0\u09af\u09bc MQTT \u098f\u0987 SBS50-\u09f0 \u09b8\u09ae\u09f0\u09cd\u09a5\u09bf\u09a4 \u09a1\u09bf\u099f\u09c7\u0995\u09cd\u099f\u09f0\u09b8\u09ae\u09c2\u09b9\u09f0 \u09ac\u09be\u09ac\u09c7\u09b9\u09c7 \u09aa\u09cd\u09f0\u09af\u09cb\u099c\u09cd\u09af\u0964 \u09b8\u09c7\u0987\u09ac\u09cb\u09f0\u09f0 \u0995\u09c7\u09f1\u09b2 \u0995\u09cd\u09b2\u09be\u0989\u09a1\u09a4 \u0989\u09aa\u09b2\u09ac\u09cd\u09a7 \u09a8\u09bf\u09af\u09bc\u09a8\u09cd\u09a4\u09cd\u09f0\u09a3 \u0986\u09f0\u09c1 \u09aa\u09a2\u09bc\u09a8\u09b8\u09ae\u09c2\u09b9 \u0989\u09aa\u09b2\u09ac\u09cd\u09a7 \u09a8\u09b9'\u09ac; \u0986\u09a8 \u09b7\u09cd\u099f\u09c7\u099a\u09a8 \u0986\u09f0\u09c1 \u0995\u09c7\u09ae\u09c7\u09f0\u09be\u09f0 \u0995\u09cd\u09b2\u09be\u0989\u09a1 \u09b8\u0982\u09af\u09cb\u0997 \u0985\u0995\u09cd\u09b7\u09c1\u09a3\u09cd\u09a3 \u09a5\u09be\u0995\u09bf\u09ac\u0964",
         "data": {
-          "local_only": "কেৱল স্থানীয় MQTT ব্যৱহাৰ কৰক"
+          "local_only": "\u0995\u09c7\u09f1\u09b2 \u09b8\u09cd\u09a5\u09be\u09a8\u09c0\u09af\u09bc MQTT \u09ac\u09cd\u09af\u09f1\u09b9\u09be\u09f0 \u0995\u09f0\u0995"
         }
       },
       "houses": {
         "data": {
-          "house_ids": "ঘৰসমূহ"
+          "house_ids": "\u0998\u09f0\u09b8\u09ae\u09c2\u09b9"
         },
-        "description": "Home Assistant-ত কোনটো X-Sense ঘৰ থাকিব বাছি লওক।"
+        "description": "Home Assistant-\u09a4 \u0995\u09cb\u09a8\u099f\u09cb X-Sense \u0998\u09f0 \u09a5\u09be\u0995\u09bf\u09ac \u09ac\u09be\u099b\u09bf \u09b2\u0993\u0995\u0964"
       }
     },
     "error": {
-      "local_mqtt_unavailable": "প্ৰথমে Home Assistantৰ MQTT সংযোগ ব্ৰ’কাৰৰ সৈতে স্থাপন কৰক।",
-      "local_mqtt_station_not_connected": "SBS50-এ এতিয়াও MQTT ব্ৰ'কাৰৰ সৈতে সংযোগ নিশ্চিত কৰা নাই। ইয়াৰ ডিটেক্টৰসমূহে ক্লাউড ব্যৱহাৰ কৰি আছে। সংযোগ হোৱাৰ পিছত পুনৰ চেষ্টা কৰক।",
-      "local_mqtt_invalid_host": "হ’ষ্টনেম বা URLৰ সলনি ব্ৰ’কাৰৰ IPv4 ঠিকনা দিয়ক।",
-      "invalid_recording_media_path": "/media ৰ অন্তৰ্গত এটা ফোল্ডাৰ ব্যৱহাৰ কৰক।",
-      "local_mqtt_failed": "স্থানীয় MQTT ছেট কৰিব পৰা নগ’ল।",
-      "local_mqtt_settings_cloud_required": "SBS50ৰ ছেটিংছৰ বাবে সংযুক্ত X-Sense ক্লাউড MQTT ছেছন লাগে।",
-      "local_mqtt_settings_pending": "SBS50ৰ ছেটিংছ পৰিৱৰ্তন ইতিমধ্যে অপেক্ষাৰত আছে।",
-      "local_mqtt_settings_disconnected": "ছেটিংছ সংৰক্ষণৰ আগতে X-Sense ক্লাউড MQTT সংযোগ বিচ্ছিন্ন হ'ল।",
-      "local_mqtt_broker_rejected": "SBS50-এ ব্ৰ'কাৰৰ বিন্যাস নাকচ কৰিলে।",
-      "local_mqtt_broker_unconfirmed": "SBS50-এ ব্ৰ'কাৰৰ ছেটিংছ বা সংযোগ নিশ্চিত কৰা নাই।",
-      "local_mqtt_broker_firmware_required": "স্থানীয় MQTT-ৰ বাবে SBS50 ফাৰ্মৱেৰ 1.7.0 বা নতুন লাগে।",
-      "house_required": "অন্ততঃ এটা ঘৰ বাছি লওক।"
+      "local_mqtt_unavailable": "\u09aa\u09cd\u09f0\u09a5\u09ae\u09c7 Home Assistant\u09f0 MQTT \u09b8\u0982\u09af\u09cb\u0997 \u09ac\u09cd\u09f0\u2019\u0995\u09be\u09f0\u09f0 \u09b8\u09c8\u09a4\u09c7 \u09b8\u09cd\u09a5\u09be\u09aa\u09a8 \u0995\u09f0\u0995\u0964",
+      "local_mqtt_station_not_connected": "SBS50-\u098f \u098f\u09a4\u09bf\u09af\u09bc\u09be\u0993 MQTT \u09ac\u09cd\u09f0'\u0995\u09be\u09f0\u09f0 \u09b8\u09c8\u09a4\u09c7 \u09b8\u0982\u09af\u09cb\u0997 \u09a8\u09bf\u09b6\u09cd\u099a\u09bf\u09a4 \u0995\u09f0\u09be \u09a8\u09be\u0987\u0964 \u0987\u09af\u09bc\u09be\u09f0 \u09a1\u09bf\u099f\u09c7\u0995\u09cd\u099f\u09f0\u09b8\u09ae\u09c2\u09b9\u09c7 \u0995\u09cd\u09b2\u09be\u0989\u09a1 \u09ac\u09cd\u09af\u09f1\u09b9\u09be\u09f0 \u0995\u09f0\u09bf \u0986\u099b\u09c7\u0964 \u09b8\u0982\u09af\u09cb\u0997 \u09b9\u09cb\u09f1\u09be\u09f0 \u09aa\u09bf\u099b\u09a4 \u09aa\u09c1\u09a8\u09f0 \u099a\u09c7\u09b7\u09cd\u099f\u09be \u0995\u09f0\u0995\u0964",
+      "local_mqtt_invalid_host": "\u09b9\u2019\u09b7\u09cd\u099f\u09a8\u09c7\u09ae \u09ac\u09be URL\u09f0 \u09b8\u09b2\u09a8\u09bf \u09ac\u09cd\u09f0\u2019\u0995\u09be\u09f0\u09f0 IPv4 \u09a0\u09bf\u0995\u09a8\u09be \u09a6\u09bf\u09af\u09bc\u0995\u0964",
+      "invalid_recording_media_path": "/media \u09f0 \u0985\u09a8\u09cd\u09a4\u09f0\u09cd\u0997\u09a4 \u098f\u099f\u09be \u09ab\u09cb\u09b2\u09cd\u09a1\u09be\u09f0 \u09ac\u09cd\u09af\u09f1\u09b9\u09be\u09f0 \u0995\u09f0\u0995\u0964",
+      "local_mqtt_failed": "\u09b8\u09cd\u09a5\u09be\u09a8\u09c0\u09af\u09bc MQTT \u099b\u09c7\u099f \u0995\u09f0\u09bf\u09ac \u09aa\u09f0\u09be \u09a8\u0997\u2019\u09b2\u0964",
+      "local_mqtt_settings_cloud_required": "SBS50\u09f0 \u099b\u09c7\u099f\u09bf\u0982\u099b\u09f0 \u09ac\u09be\u09ac\u09c7 \u09b8\u0982\u09af\u09c1\u0995\u09cd\u09a4 X-Sense \u0995\u09cd\u09b2\u09be\u0989\u09a1 MQTT \u099b\u09c7\u099b\u09a8 \u09b2\u09be\u0997\u09c7\u0964",
+      "local_mqtt_settings_pending": "SBS50\u09f0 \u099b\u09c7\u099f\u09bf\u0982\u099b \u09aa\u09f0\u09bf\u09f1\u09f0\u09cd\u09a4\u09a8 \u0987\u09a4\u09bf\u09ae\u09a7\u09cd\u09af\u09c7 \u0985\u09aa\u09c7\u0995\u09cd\u09b7\u09be\u09f0\u09a4 \u0986\u099b\u09c7\u0964",
+      "local_mqtt_settings_disconnected": "\u099b\u09c7\u099f\u09bf\u0982\u099b \u09b8\u0982\u09f0\u0995\u09cd\u09b7\u09a3\u09f0 \u0986\u0997\u09a4\u09c7 X-Sense \u0995\u09cd\u09b2\u09be\u0989\u09a1 MQTT \u09b8\u0982\u09af\u09cb\u0997 \u09ac\u09bf\u099a\u09cd\u099b\u09bf\u09a8\u09cd\u09a8 \u09b9'\u09b2\u0964",
+      "local_mqtt_broker_rejected": "SBS50-\u098f \u09ac\u09cd\u09f0'\u0995\u09be\u09f0\u09f0 \u09ac\u09bf\u09a8\u09cd\u09af\u09be\u09b8 \u09a8\u09be\u0995\u099a \u0995\u09f0\u09bf\u09b2\u09c7\u0964",
+      "local_mqtt_broker_unconfirmed": "SBS50-\u098f \u09ac\u09cd\u09f0'\u0995\u09be\u09f0\u09f0 \u099b\u09c7\u099f\u09bf\u0982\u099b \u09ac\u09be \u09b8\u0982\u09af\u09cb\u0997 \u09a8\u09bf\u09b6\u09cd\u099a\u09bf\u09a4 \u0995\u09f0\u09be \u09a8\u09be\u0987\u0964",
+      "local_mqtt_broker_firmware_required": "\u09b8\u09cd\u09a5\u09be\u09a8\u09c0\u09af\u09bc MQTT-\u09f0 \u09ac\u09be\u09ac\u09c7 SBS50 \u09ab\u09be\u09f0\u09cd\u09ae\u09f1\u09c7\u09f0 1.7.0 \u09ac\u09be \u09a8\u09a4\u09c1\u09a8 \u09b2\u09be\u0997\u09c7\u0964",
+      "house_required": "\u0985\u09a8\u09cd\u09a4\u09a4\u0983 \u098f\u099f\u09be \u0998\u09f0 \u09ac\u09be\u099b\u09bf \u09b2\u0993\u0995\u0964"
     },
     "abort": {
-      "local_mqtt_existing": "ষ্টেচনৰ ছেটিংছ সলনি কৰা হোৱা নাই। সমৰ্থিত ডিটেক্টৰৰ বাবে ডিভাইচ সংযোগত কেৱল স্থানীয় MQTT বাছক।",
-      "local_mqtt_unavailable": "প্ৰথমে Home Assistantৰ MQTT সংযোগ ব্ৰ’কাৰৰ সৈতে স্থাপন কৰক।",
-      "local_mqtt_station_not_connected": "SBS50-এ এতিয়াও MQTT ব্ৰ'কাৰৰ সৈতে সংযোগ নিশ্চিত কৰা নাই। ইয়াৰ ডিটেক্টৰসমূহে ক্লাউড ব্যৱহাৰ কৰি আছে। সংযোগ হোৱাৰ পিছত পুনৰ চেষ্টা কৰক।",
-      "no_options": "এই X-Sense একাউণ্টৰ বাবে কোনো বিন্যাসযোগ্য বিকল্প নাই ।",
-      "local_mqtt_configured": "ছেটিংছ পঠোৱা হৈছে; X-Sense এপত সংযোগ পৰীক্ষা কৰক।",
-      "cannot_connect": "সংযোগ কৰাত ব্যৰ্থ",
-      "invalid_auth": "অবৈধ প্ৰমাণীকৰণ"
+      "local_mqtt_existing": "\u09b7\u09cd\u099f\u09c7\u099a\u09a8\u09f0 \u099b\u09c7\u099f\u09bf\u0982\u099b \u09b8\u09b2\u09a8\u09bf \u0995\u09f0\u09be \u09b9\u09cb\u09f1\u09be \u09a8\u09be\u0987\u0964 \u09b8\u09ae\u09f0\u09cd\u09a5\u09bf\u09a4 \u09a1\u09bf\u099f\u09c7\u0995\u09cd\u099f\u09f0\u09f0 \u09ac\u09be\u09ac\u09c7 \u09a1\u09bf\u09ad\u09be\u0987\u099a \u09b8\u0982\u09af\u09cb\u0997\u09a4 \u0995\u09c7\u09f1\u09b2 \u09b8\u09cd\u09a5\u09be\u09a8\u09c0\u09af\u09bc MQTT \u09ac\u09be\u099b\u0995\u0964",
+      "local_mqtt_unavailable": "\u09aa\u09cd\u09f0\u09a5\u09ae\u09c7 Home Assistant\u09f0 MQTT \u09b8\u0982\u09af\u09cb\u0997 \u09ac\u09cd\u09f0\u2019\u0995\u09be\u09f0\u09f0 \u09b8\u09c8\u09a4\u09c7 \u09b8\u09cd\u09a5\u09be\u09aa\u09a8 \u0995\u09f0\u0995\u0964",
+      "local_mqtt_station_not_connected": "SBS50-\u098f \u098f\u09a4\u09bf\u09af\u09bc\u09be\u0993 MQTT \u09ac\u09cd\u09f0'\u0995\u09be\u09f0\u09f0 \u09b8\u09c8\u09a4\u09c7 \u09b8\u0982\u09af\u09cb\u0997 \u09a8\u09bf\u09b6\u09cd\u099a\u09bf\u09a4 \u0995\u09f0\u09be \u09a8\u09be\u0987\u0964 \u0987\u09af\u09bc\u09be\u09f0 \u09a1\u09bf\u099f\u09c7\u0995\u09cd\u099f\u09f0\u09b8\u09ae\u09c2\u09b9\u09c7 \u0995\u09cd\u09b2\u09be\u0989\u09a1 \u09ac\u09cd\u09af\u09f1\u09b9\u09be\u09f0 \u0995\u09f0\u09bf \u0986\u099b\u09c7\u0964 \u09b8\u0982\u09af\u09cb\u0997 \u09b9\u09cb\u09f1\u09be\u09f0 \u09aa\u09bf\u099b\u09a4 \u09aa\u09c1\u09a8\u09f0 \u099a\u09c7\u09b7\u09cd\u099f\u09be \u0995\u09f0\u0995\u0964",
+      "no_options": "\u098f\u0987 X-Sense \u098f\u0995\u09be\u0989\u09a3\u09cd\u099f\u09f0 \u09ac\u09be\u09ac\u09c7 \u0995\u09cb\u09a8\u09cb \u09ac\u09bf\u09a8\u09cd\u09af\u09be\u09b8\u09af\u09cb\u0997\u09cd\u09af \u09ac\u09bf\u0995\u09b2\u09cd\u09aa \u09a8\u09be\u0987 \u0964",
+      "local_mqtt_configured": "\u099b\u09c7\u099f\u09bf\u0982\u099b \u09aa\u09a0\u09cb\u09f1\u09be \u09b9\u09c8\u099b\u09c7; X-Sense \u098f\u09aa\u09a4 \u09b8\u0982\u09af\u09cb\u0997 \u09aa\u09f0\u09c0\u0995\u09cd\u09b7\u09be \u0995\u09f0\u0995\u0964",
+      "cannot_connect": "\u09b8\u0982\u09af\u09cb\u0997 \u0995\u09f0\u09be\u09a4 \u09ac\u09cd\u09af\u09f0\u09cd\u09a5",
+      "invalid_auth": "\u0985\u09ac\u09c8\u09a7 \u09aa\u09cd\u09f0\u09ae\u09be\u09a3\u09c0\u0995\u09f0\u09a3"
     }
   },
   "entity": {
     "binary_sensor": {
       "fault_status": {
-        "name": "বিজুতি"
+        "name": "\u09ac\u09bf\u099c\u09c1\u09a4\u09bf"
       },
       "connected": {
-        "name": "সংযোগ কৰা হৈছে"
+        "name": "\u09b8\u0982\u09af\u09cb\u0997 \u0995\u09f0\u09be \u09b9\u09c8\u099b\u09c7"
       },
       "mute_status": {
-        "name": "ডিভাইচ নিস্তব্ধ কৰা হৈছে"
+        "name": "\u09a1\u09bf\u09ad\u09be\u0987\u099a \u09a8\u09bf\u09b8\u09cd\u09a4\u09ac\u09cd\u09a7 \u0995\u09f0\u09be \u09b9\u09c8\u099b\u09c7"
       },
       "activate": {
-        "name": "সক্ৰিয় কৰা হৈছে"
+        "name": "\u09b8\u0995\u09cd\u09f0\u09bf\u09af\u09bc \u0995\u09f0\u09be \u09b9\u09c8\u099b\u09c7"
       },
       "low_co_warning": {
-        "name": "কম কাৰ্বন মনোক্সাইডৰ সতৰ্কবাণী"
+        "name": "\u0995\u09ae \u0995\u09be\u09f0\u09cd\u09ac\u09a8 \u09ae\u09a8\u09cb\u0995\u09cd\u09b8\u09be\u0987\u09a1\u09f0 \u09b8\u09a4\u09f0\u09cd\u0995\u09ac\u09be\u09a3\u09c0"
       },
       "alarm_status": {
-        "name": "এলাৰ্মৰ অৱস্থা"
+        "name": "\u098f\u09b2\u09be\u09f0\u09cd\u09ae\u09f0 \u0985\u09f1\u09b8\u09cd\u09a5\u09be"
       },
       "door": {
-        "name": "দুৱাৰ"
+        "name": "\u09a6\u09c1\u09f1\u09be\u09f0"
       },
       "mailbox_schedule_active": {
-        "name": "মেইলবক্স সূচী সক্ৰিয়"
+        "name": "\u09ae\u09c7\u0987\u09b2\u09ac\u0995\u09cd\u09b8 \u09b8\u09c2\u099a\u09c0 \u09b8\u0995\u09cd\u09f0\u09bf\u09af\u09bc"
       },
       "ac_break": {
-        "name": "বিদ্যুৎ সংযোগ বিচ্ছিন্ন"
+        "name": "\u09ac\u09bf\u09a6\u09cd\u09af\u09c1\u09ce \u09b8\u0982\u09af\u09cb\u0997 \u09ac\u09bf\u099a\u09cd\u099b\u09bf\u09a8\u09cd\u09a8"
       },
       "battery_end_of_use": {
-        "name": "বেটাৰীৰ কাৰ্যকালৰ সমাপ্তি"
+        "name": "\u09ac\u09c7\u099f\u09be\u09f0\u09c0\u09f0 \u0995\u09be\u09f0\u09cd\u09af\u0995\u09be\u09b2\u09f0 \u09b8\u09ae\u09be\u09aa\u09cd\u09a4\u09bf"
       },
       "is_life_end": {
-        "name": "কাৰ্যকালৰ সমাপ্তি"
+        "name": "\u0995\u09be\u09f0\u09cd\u09af\u0995\u09be\u09b2\u09f0 \u09b8\u09ae\u09be\u09aa\u09cd\u09a4\u09bf"
       },
       "armed": {
-        "name": "সুৰক্ষা সক্ৰিয়"
+        "name": "\u09b8\u09c1\u09f0\u0995\u09cd\u09b7\u09be \u09b8\u0995\u09cd\u09f0\u09bf\u09af\u09bc"
       },
       "moved": {
-        "name": "গতি ধৰা পৰিছে"
+        "name": "\u0997\u09a4\u09bf \u09a7\u09f0\u09be \u09aa\u09f0\u09bf\u099b\u09c7"
       },
       "usb_charge": {
-        "name": "USBৰ জৰিয়তে চাৰ্জ হৈ আছে"
+        "name": "USB\u09f0 \u099c\u09f0\u09bf\u09af\u09bc\u09a4\u09c7 \u099a\u09be\u09f0\u09cd\u099c \u09b9\u09c8 \u0986\u099b\u09c7"
       },
       "charging": {
-        "name": "চাৰ্জ হৈ আছে"
+        "name": "\u099a\u09be\u09f0\u09cd\u099c \u09b9\u09c8 \u0986\u099b\u09c7"
       },
       "camera_sleeping": {
-        "name": "নিদ্ৰা অৱস্থাত"
+        "name": "\u09a8\u09bf\u09a6\u09cd\u09f0\u09be \u0985\u09f1\u09b8\u09cd\u09a5\u09be\u09a4"
       },
       "base_removed": {
-        "name": "স্থাপন বন্ধনী আঁতৰোৱা হৈছে"
+        "name": "\u09b8\u09cd\u09a5\u09be\u09aa\u09a8 \u09ac\u09a8\u09cd\u09a7\u09a8\u09c0 \u0986\u0981\u09a4\u09f0\u09cb\u09f1\u09be \u09b9\u09c8\u099b\u09c7"
       },
       "activated": {
-        "name": "সক্ৰিয় কৰা হৈছে"
+        "name": "\u09b8\u0995\u09cd\u09f0\u09bf\u09af\u09bc \u0995\u09f0\u09be \u09b9\u09c8\u099b\u09c7"
       },
       "fire_drill_active": {
-        "name": "এলাৰ্মৰ অনুশীলন সক্ৰিয়"
+        "name": "\u098f\u09b2\u09be\u09f0\u09cd\u09ae\u09f0 \u0985\u09a8\u09c1\u09b6\u09c0\u09b2\u09a8 \u09b8\u0995\u09cd\u09f0\u09bf\u09af\u09bc"
       },
       "alarm_active": {
-        "name": "এলাৰ্ম সক্ৰিয়"
+        "name": "\u098f\u09b2\u09be\u09f0\u09cd\u09ae \u09b8\u0995\u09cd\u09f0\u09bf\u09af\u09bc"
       },
       "initiative_alarm": {
-        "name": "এলাৰ্ম আৰম্ভ কৰা যন্ত্ৰ"
+        "name": "\u098f\u09b2\u09be\u09f0\u09cd\u09ae \u0986\u09f0\u09ae\u09cd\u09ad \u0995\u09f0\u09be \u09af\u09a8\u09cd\u09a4\u09cd\u09f0"
       },
       "test_active": {
-        "name": "যন্ত্ৰৰ পৰীক্ষা সক্ৰিয়"
+        "name": "\u09af\u09a8\u09cd\u09a4\u09cd\u09f0\u09f0 \u09aa\u09f0\u09c0\u0995\u09cd\u09b7\u09be \u09b8\u0995\u09cd\u09f0\u09bf\u09af\u09bc"
       },
       "mute": {
-        "name": "ডিভাইচ নিস্তব্ধ কৰা হৈছে"
+        "name": "\u09a1\u09bf\u09ad\u09be\u0987\u099a \u09a8\u09bf\u09b8\u09cd\u09a4\u09ac\u09cd\u09a7 \u0995\u09f0\u09be \u09b9\u09c8\u099b\u09c7"
       },
       "alarm_sound_enabled": {
-        "name": "এলাৰ্মৰ শব্দ"
+        "name": "\u098f\u09b2\u09be\u09f0\u09cd\u09ae\u09f0 \u09b6\u09ac\u09cd\u09a6"
       },
       "app_tip_enabled": {
-        "name": "এপৰ জাননী"
+        "name": "\u098f\u09aa\u09f0 \u099c\u09be\u09a8\u09a8\u09c0"
       },
       "schedule_tip_enabled": {
-        "name": "সময়সূচীৰ জাননী"
+        "name": "\u09b8\u09ae\u09af\u09bc\u09b8\u09c2\u099a\u09c0\u09f0 \u099c\u09be\u09a8\u09a8\u09c0"
       },
       "water_alarm_status": {
-        "name": "পানী লিক হোৱাৰ এলাৰ্ম"
+        "name": "\u09aa\u09be\u09a8\u09c0 \u09b2\u09bf\u0995 \u09b9\u09cb\u09f1\u09be\u09f0 \u098f\u09b2\u09be\u09f0\u09cd\u09ae"
       },
       "water_mute_status": {
-        "name": "পানী লিকৰ এলাৰ্ম নীৰৱ কৰা হৈছে"
+        "name": "\u09aa\u09be\u09a8\u09c0 \u09b2\u09bf\u0995\u09f0 \u098f\u09b2\u09be\u09f0\u09cd\u09ae \u09a8\u09c0\u09f0\u09f1 \u0995\u09f0\u09be \u09b9\u09c8\u099b\u09c7"
       },
       "temperature_alarm_status": {
-        "name": "উষ্ণতাৰ এলাৰ্ম"
+        "name": "\u0989\u09b7\u09cd\u09a3\u09a4\u09be\u09f0 \u098f\u09b2\u09be\u09f0\u09cd\u09ae"
       },
       "temperature_mute_status": {
-        "name": "উষ্ণতাৰ এলাৰ্ম নীৰৱ কৰা হৈছে"
+        "name": "\u0989\u09b7\u09cd\u09a3\u09a4\u09be\u09f0 \u098f\u09b2\u09be\u09f0\u09cd\u09ae \u09a8\u09c0\u09f0\u09f1 \u0995\u09f0\u09be \u09b9\u09c8\u099b\u09c7"
       },
       "timezone_enabled": {
-        "name": "যন্ত্ৰৰ সময় মণ্ডল সক্ৰিয়"
+        "name": "\u09af\u09a8\u09cd\u09a4\u09cd\u09f0\u09f0 \u09b8\u09ae\u09af\u09bc \u09ae\u09a3\u09cd\u09a1\u09b2 \u09b8\u0995\u09cd\u09f0\u09bf\u09af\u09bc"
       },
       "timezone_valid": {
-        "name": "যন্ত্ৰৰ সময় মণ্ডল বৈধ"
+        "name": "\u09af\u09a8\u09cd\u09a4\u09cd\u09f0\u09f0 \u09b8\u09ae\u09af\u09bc \u09ae\u09a3\u09cd\u09a1\u09b2 \u09ac\u09c8\u09a7"
       }
     },
     "button": {
       "gas_drill": {
-        "name": "গেছ এলাৰ্মৰ অনুশীলন"
+        "name": "\u0997\u09c7\u099b \u098f\u09b2\u09be\u09f0\u09cd\u09ae\u09f0 \u0985\u09a8\u09c1\u09b6\u09c0\u09b2\u09a8"
       },
       "co_drill": {
-        "name": "কাৰ্বন মনোক্সাইড এলাৰ্মৰ অনুশীলন"
+        "name": "\u0995\u09be\u09f0\u09cd\u09ac\u09a8 \u09ae\u09a8\u09cb\u0995\u09cd\u09b8\u09be\u0987\u09a1 \u098f\u09b2\u09be\u09f0\u09cd\u09ae\u09f0 \u0985\u09a8\u09c1\u09b6\u09c0\u09b2\u09a8"
       },
       "fire_drill": {
-        "name": "এলাৰ্মৰ অনুশীলন"
+        "name": "\u098f\u09b2\u09be\u09f0\u09cd\u09ae\u09f0 \u0985\u09a8\u09c1\u09b6\u09c0\u09b2\u09a8"
       },
       "test": {
-        "name": "ডিভাইচ পৰীক্ষা"
+        "name": "\u09a1\u09bf\u09ad\u09be\u0987\u099a \u09aa\u09f0\u09c0\u0995\u09cd\u09b7\u09be"
       },
       "mute": {
-        "name": "শব্দ বন্ধ কৰক"
+        "name": "\u09b6\u09ac\u09cd\u09a6 \u09ac\u09a8\u09cd\u09a7 \u0995\u09f0\u0995"
       },
       "camera_wake": {
-        "name": "জগাওক"
+        "name": "\u099c\u0997\u09be\u0993\u0995"
       },
       "reset_co_peak": {
-        "name": "কাৰ্বন মনোক্সাইডৰ সৰ্বোচ্চ মান পুনৰ নিৰ্ধাৰণ"
+        "name": "\u0995\u09be\u09f0\u09cd\u09ac\u09a8 \u09ae\u09a8\u09cb\u0995\u09cd\u09b8\u09be\u0987\u09a1\u09f0 \u09b8\u09f0\u09cd\u09ac\u09cb\u099a\u09cd\u099a \u09ae\u09be\u09a8 \u09aa\u09c1\u09a8\u09f0 \u09a8\u09bf\u09f0\u09cd\u09a7\u09be\u09f0\u09a3"
+      },
+      "trigger_sos": {
+        "name": "\u099c\u09f0\u09c1\u09f0\u09c0\u0995\u09be\u09b2\u09c0\u09a8 SOS \u098f\u09b2\u09be\u09f0\u09cd\u09ae \u09ac\u099c\u09be\u0993\u0995"
+      },
+      "cancel_sos": {
+        "name": "\u099c\u09f0\u09c1\u09f0\u09c0\u0995\u09be\u09b2\u09c0\u09a8 SOS \u098f\u09b2\u09be\u09f0\u09cd\u09ae \u09ac\u09be\u09a4\u09bf\u09b2 \u0995\u09f0\u0995"
       }
     },
     "event": {
       "ai_detection": {
-        "name": "এআই ধৰা পেলোৱা"
+        "name": "\u098f\u0986\u0987 \u09a7\u09f0\u09be \u09aa\u09c7\u09b2\u09cb\u09f1\u09be"
       },
       "motion": {
-        "name": "গতি"
+        "name": "\u0997\u09a4\u09bf"
       }
     },
     "sensor": {
       "dew_point": {
-        "name": "শিশিৰাঙ্ক"
+        "name": "\u09b6\u09bf\u09b6\u09bf\u09f0\u09be\u0999\u09cd\u0995"
       },
       "vapor_pressure_deficit": {
         "name": "VPD"
       },
       "device_status": {
-        "name": "ডিভাইচৰ অৱস্থা",
+        "name": "\u09a1\u09bf\u09ad\u09be\u0987\u099a\u09f0 \u0985\u09f1\u09b8\u09cd\u09a5\u09be",
         "state": {
-          "normal": "স্বাভাৱিক",
-          "low_battery": "বেটাৰী কম",
-          "malfunction": "বিজুতি",
-          "end_of_life": "কাৰ্যকালৰ সমাপ্তি"
+          "normal": "\u09b8\u09cd\u09ac\u09be\u09ad\u09be\u09f1\u09bf\u0995",
+          "low_battery": "\u09ac\u09c7\u099f\u09be\u09f0\u09c0 \u0995\u09ae",
+          "malfunction": "\u09ac\u09bf\u099c\u09c1\u09a4\u09bf",
+          "end_of_life": "\u0995\u09be\u09f0\u09cd\u09af\u0995\u09be\u09b2\u09f0 \u09b8\u09ae\u09be\u09aa\u09cd\u09a4\u09bf"
         }
       },
       "alarm_vol": {
-        "name": "এলাৰ্ম ভলিউম"
+        "name": "\u098f\u09b2\u09be\u09f0\u09cd\u09ae \u09ad\u09b2\u09bf\u0989\u09ae"
       },
       "wifi_rssi": {
-        "name": "Wi-Fi সংকেতৰ শক্তি"
+        "name": "Wi-Fi \u09b8\u0982\u0995\u09c7\u09a4\u09f0 \u09b6\u0995\u09cd\u09a4\u09bf"
       },
       "ip_address": {
-        "name": "আই পি ঠিকনা"
+        "name": "\u0986\u0987 \u09aa\u09bf \u09a0\u09bf\u0995\u09a8\u09be"
       },
       "co_reading": {
-        "name": "CO পৰিমাপ"
+        "name": "CO \u09aa\u09f0\u09bf\u09ae\u09be\u09aa"
       },
       "co_level": {
-        "name": "CO স্তৰ"
+        "name": "CO \u09b8\u09cd\u09a4\u09f0"
       },
       "peak_co_level": {
-        "name": "সৰ্বোচ্চ CO স্তৰ"
+        "name": "\u09b8\u09f0\u09cd\u09ac\u09cb\u099a\u09cd\u099a CO \u09b8\u09cd\u09a4\u09f0"
       },
       "peak_co_level_time": {
-        "name": "সৰ্বোচ্চ CO স্তৰৰ সময়"
+        "name": "\u09b8\u09f0\u09cd\u09ac\u09cb\u099a\u09cd\u099a CO \u09b8\u09cd\u09a4\u09f0\u09f0 \u09b8\u09ae\u09af\u09bc"
       },
       "mcu_sw_version": {
-        "name": "MCU চফ্টৱেৰ সংস্কৰণ"
+        "name": "MCU \u099a\u09ab\u09cd\u099f\u09f1\u09c7\u09f0 \u09b8\u0982\u09b8\u09cd\u0995\u09f0\u09a3"
       },
       "rf_level": {
-        "name": "সংকেতৰ শক্তি",
+        "name": "\u09b8\u0982\u0995\u09c7\u09a4\u09f0 \u09b6\u0995\u09cd\u09a4\u09bf",
         "state": {
-          "no_signal": "কোনো সংকেত নাই",
-          "weak": "দুৰ্বল",
-          "moderate": "মধ্যমীয়া",
-          "good": "ভাল"
+          "no_signal": "\u0995\u09cb\u09a8\u09cb \u09b8\u0982\u0995\u09c7\u09a4 \u09a8\u09be\u0987",
+          "weak": "\u09a6\u09c1\u09f0\u09cd\u09ac\u09b2",
+          "moderate": "\u09ae\u09a7\u09cd\u09af\u09ae\u09c0\u09af\u09bc\u09be",
+          "good": "\u09ad\u09be\u09b2"
         }
       },
       "sw_version": {
-        "name": "চফ্টৱেৰ সংস্কৰণ"
+        "name": "\u099a\u09ab\u09cd\u099f\u09f1\u09c7\u09f0 \u09b8\u0982\u09b8\u09cd\u0995\u09f0\u09a3"
       },
       "voice_vol": {
-        "name": "কণ্ঠৰ ভলিউম"
+        "name": "\u0995\u09a3\u09cd\u09a0\u09f0 \u09ad\u09b2\u09bf\u0989\u09ae"
       },
       "wifi_ssid": {
-        "name": "SSID ৰ দ্বাৰা"
+        "name": "SSID \u09f0 \u09a6\u09cd\u09ac\u09be\u09f0\u09be"
       },
       "wifi_sw": {
-        "name": "Wi-Fi মডিউল ফাৰ্মৱেৰ সংস্কৰণ"
+        "name": "Wi-Fi \u09ae\u09a1\u09bf\u0989\u09b2 \u09ab\u09be\u09f0\u09cd\u09ae\u09f1\u09c7\u09f0 \u09b8\u0982\u09b8\u09cd\u0995\u09f0\u09a3"
       },
       "last_self_test": {
-        "name": "ডিভাইচ পৰীক্ষাৰ ফলাফল",
+        "name": "\u09a1\u09bf\u09ad\u09be\u0987\u099a \u09aa\u09f0\u09c0\u0995\u09cd\u09b7\u09be\u09f0 \u09ab\u09b2\u09be\u09ab\u09b2",
         "state": {
-          "not_run": "পৰীক্ষা কৰা হোৱা নাই",
-          "success": "সফলতা",
-          "failed": "বিফল হ'ল"
+          "not_run": "\u09aa\u09f0\u09c0\u0995\u09cd\u09b7\u09be \u0995\u09f0\u09be \u09b9\u09cb\u09f1\u09be \u09a8\u09be\u0987",
+          "success": "\u09b8\u09ab\u09b2\u09a4\u09be",
+          "failed": "\u09ac\u09bf\u09ab\u09b2 \u09b9'\u09b2"
         }
       },
       "last_self_test_time": {
-        "name": "ডিভাইচ পৰীক্ষাৰ সময়"
+        "name": "\u09a1\u09bf\u09ad\u09be\u0987\u099a \u09aa\u09f0\u09c0\u0995\u09cd\u09b7\u09be\u09f0 \u09b8\u09ae\u09af\u09bc"
       },
       "radon": {
-        "name": "ৰেডন"
+        "name": "\u09f0\u09c7\u09a1\u09a8"
       },
       "radon_long_term_day": {
-        "name": "দীৰ্ঘম্যাদী ৰেডন দিন"
+        "name": "\u09a6\u09c0\u09f0\u09cd\u0998\u09ae\u09cd\u09af\u09be\u09a6\u09c0 \u09f0\u09c7\u09a1\u09a8 \u09a6\u09bf\u09a8"
       },
       "radon_1_day": {
-        "name": "১ দিনীয়া ৰেডন স্তৰ"
+        "name": "\u09e7 \u09a6\u09bf\u09a8\u09c0\u09af\u09bc\u09be \u09f0\u09c7\u09a1\u09a8 \u09b8\u09cd\u09a4\u09f0"
       },
       "radon_7_day": {
-        "name": "৭ দিনীয়া ৰেডন স্তৰ"
+        "name": "\u09ed \u09a6\u09bf\u09a8\u09c0\u09af\u09bc\u09be \u09f0\u09c7\u09a1\u09a8 \u09b8\u09cd\u09a4\u09f0"
       },
       "radon_30_day": {
-        "name": "৩০ দিনীয়া ৰেডন স্তৰ"
+        "name": "\u09e9\u09e6 \u09a6\u09bf\u09a8\u09c0\u09af\u09bc\u09be \u09f0\u09c7\u09a1\u09a8 \u09b8\u09cd\u09a4\u09f0"
       },
       "radon_90_day": {
-        "name": "৯০ দিনীয়া ৰেডন স্তৰ"
+        "name": "\u09ef\u09e6 \u09a6\u09bf\u09a8\u09c0\u09af\u09bc\u09be \u09f0\u09c7\u09a1\u09a8 \u09b8\u09cd\u09a4\u09f0"
       },
       "radon_peak": {
-        "name": "শীৰ্ষ ৰেডন স্তৰ"
+        "name": "\u09b6\u09c0\u09f0\u09cd\u09b7 \u09f0\u09c7\u09a1\u09a8 \u09b8\u09cd\u09a4\u09f0"
       },
       "radon_peak_time": {
-        "name": "শীৰ্ষ ৰেডন স্তৰৰ সময়"
+        "name": "\u09b6\u09c0\u09f0\u09cd\u09b7 \u09f0\u09c7\u09a1\u09a8 \u09b8\u09cd\u09a4\u09f0\u09f0 \u09b8\u09ae\u09af\u09bc"
       },
       "camera_battery": {
-        "name": "বেটাৰীৰ স্তৰ"
+        "name": "\u09ac\u09c7\u099f\u09be\u09f0\u09c0\u09f0 \u09b8\u09cd\u09a4\u09f0"
       },
       "wifi_rssi_level": {
-        "name": "Wi-Fi সংকেতৰ শক্তি"
+        "name": "Wi-Fi \u09b8\u0982\u0995\u09c7\u09a4\u09f0 \u09b6\u0995\u09cd\u09a4\u09bf"
       },
       "camera_signal_strength": {
-        "name": "Wi-Fi সংকেতৰ শক্তি"
+        "name": "Wi-Fi \u09b8\u0982\u0995\u09c7\u09a4\u09f0 \u09b6\u0995\u09cd\u09a4\u09bf"
       },
       "camera_status_code": {
-        "name": "কেমেৰাৰ স্থিতি কোড"
+        "name": "\u0995\u09c7\u09ae\u09c7\u09f0\u09be\u09f0 \u09b8\u09cd\u09a5\u09bf\u09a4\u09bf \u0995\u09cb\u09a1"
       },
       "camera_firmware_version": {
-        "name": "ফাৰ্মৱেৰৰ সংস্কৰণ"
+        "name": "\u09ab\u09be\u09f0\u09cd\u09ae\u09f1\u09c7\u09f0\u09f0 \u09b8\u0982\u09b8\u09cd\u0995\u09f0\u09a3"
       },
       "camera_firmware_status": {
-        "name": "কেমেৰাৰ ফাৰ্মৱেৰৰ স্থিতি"
+        "name": "\u0995\u09c7\u09ae\u09c7\u09f0\u09be\u09f0 \u09ab\u09be\u09f0\u09cd\u09ae\u09f1\u09c7\u09f0\u09f0 \u09b8\u09cd\u09a5\u09bf\u09a4\u09bf"
       },
       "camera_network_name": {
-        "name": "Wi-Fiৰ নাম (SSID)"
+        "name": "Wi-Fi\u09f0 \u09a8\u09be\u09ae (SSID)"
       },
       "camera_wifi_channel": {
-        "name": "Wi-Fi চেনেল"
+        "name": "Wi-Fi \u099a\u09c7\u09a8\u09c7\u09b2"
       },
       "camera_wired_mac_address": {
-        "name": "MAC ঠিকনা"
+        "name": "MAC \u09a0\u09bf\u0995\u09a8\u09be"
       },
       "camera_sd_card_status": {
-        "name": "SD কাৰ্ডৰ স্থিতি"
+        "name": "SD \u0995\u09be\u09f0\u09cd\u09a1\u09f0 \u09b8\u09cd\u09a5\u09bf\u09a4\u09bf"
       },
       "camera_sd_card_total": {
-        "name": "SD কাৰ্ডৰ মুঠ ধাৰণক্ষমতা"
+        "name": "SD \u0995\u09be\u09f0\u09cd\u09a1\u09f0 \u09ae\u09c1\u09a0 \u09a7\u09be\u09f0\u09a3\u0995\u09cd\u09b7\u09ae\u09a4\u09be"
       },
       "camera_sd_card_used": {
-        "name": "SD কাৰ্ডৰ ব্যৱহৃত স্থান"
+        "name": "SD \u0995\u09be\u09f0\u09cd\u09a1\u09f0 \u09ac\u09cd\u09af\u09f1\u09b9\u09c3\u09a4 \u09b8\u09cd\u09a5\u09be\u09a8"
       },
       "camera_activated_time": {
-        "name": "কেমেৰা সক্ৰিয় কৰাৰ সময়"
+        "name": "\u0995\u09c7\u09ae\u09c7\u09f0\u09be \u09b8\u0995\u09cd\u09f0\u09bf\u09af\u09bc \u0995\u09f0\u09be\u09f0 \u09b8\u09ae\u09af\u09bc"
       },
       "camera_offline_time": {
-        "name": "কেমেৰা অফলাইন হোৱাৰ সময়"
+        "name": "\u0995\u09c7\u09ae\u09c7\u09f0\u09be \u0985\u09ab\u09b2\u09be\u0987\u09a8 \u09b9\u09cb\u09f1\u09be\u09f0 \u09b8\u09ae\u09af\u09bc"
       },
       "camera_thumbnail_time": {
-        "name": "কেমেৰাৰ ক্ষুদ্ৰ ছবিৰ সময়"
+        "name": "\u0995\u09c7\u09ae\u09c7\u09f0\u09be\u09f0 \u0995\u09cd\u09b7\u09c1\u09a6\u09cd\u09f0 \u099b\u09ac\u09bf\u09f0 \u09b8\u09ae\u09af\u09bc"
       },
       "camera_dormancy_wake_time": {
-        "name": "কেমেৰাৰ নিদ্ৰাৰ পৰা জগোৱাৰ সময়"
+        "name": "\u0995\u09c7\u09ae\u09c7\u09f0\u09be\u09f0 \u09a8\u09bf\u09a6\u09cd\u09f0\u09be\u09f0 \u09aa\u09f0\u09be \u099c\u0997\u09cb\u09f1\u09be\u09f0 \u09b8\u09ae\u09af\u09bc"
       },
       "camera_dormancy_message": {
-        "name": "কেমেৰাৰ নিদ্ৰা অৱস্থাৰ বাৰ্তা"
+        "name": "\u0995\u09c7\u09ae\u09c7\u09f0\u09be\u09f0 \u09a8\u09bf\u09a6\u09cd\u09f0\u09be \u0985\u09f1\u09b8\u09cd\u09a5\u09be\u09f0 \u09ac\u09be\u09f0\u09cd\u09a4\u09be"
       },
       "camera_time_zone_area": {
-        "name": "যন্ত্ৰৰ সময় মণ্ডল"
+        "name": "\u09af\u09a8\u09cd\u09a4\u09cd\u09f0\u09f0 \u09b8\u09ae\u09af\u09bc \u09ae\u09a3\u09cd\u09a1\u09b2"
       },
       "smoke_edition": {
-        "name": "ধোঁৱা সংবেদকৰ প্ৰকাৰ"
+        "name": "\u09a7\u09cb\u0981\u09f1\u09be \u09b8\u0982\u09ac\u09c7\u09a6\u0995\u09f0 \u09aa\u09cd\u09f0\u0995\u09be\u09f0"
       },
       "standard": {
-        "name": "CO এলাৰ্মৰ মানদণ্ড"
+        "name": "CO \u098f\u09b2\u09be\u09f0\u09cd\u09ae\u09f0 \u09ae\u09be\u09a8\u09a6\u09a3\u09cd\u09a1"
       },
       "check_type": {
-        "name": "পৰীক্ষাৰ প্ৰকাৰ"
+        "name": "\u09aa\u09f0\u09c0\u0995\u09cd\u09b7\u09be\u09f0 \u09aa\u09cd\u09f0\u0995\u09be\u09f0"
       },
       "pir_interval": {
-        "name": "PIR ব্যৱধান"
+        "name": "PIR \u09ac\u09cd\u09af\u09f1\u09a7\u09be\u09a8"
       },
       "pir_sensitivity": {
-        "name": "চেন্সৰৰ সংবেদনশীলতা"
+        "name": "\u099a\u09c7\u09a8\u09cd\u09b8\u09f0\u09f0 \u09b8\u0982\u09ac\u09c7\u09a6\u09a8\u09b6\u09c0\u09b2\u09a4\u09be"
       },
       "silence_time": {
-        "name": "এলাৰ্ম নীৰৱ কৰাৰ সময়"
+        "name": "\u098f\u09b2\u09be\u09f0\u09cd\u09ae \u09a8\u09c0\u09f0\u09f1 \u0995\u09f0\u09be\u09f0 \u09b8\u09ae\u09af\u09bc"
       },
       "temperature_mute_time": {
-        "name": "উষ্ণতাৰ এলাৰ্ম নীৰৱ কৰাৰ সময়"
+        "name": "\u0989\u09b7\u09cd\u09a3\u09a4\u09be\u09f0 \u098f\u09b2\u09be\u09f0\u09cd\u09ae \u09a8\u09c0\u09f0\u09f1 \u0995\u09f0\u09be\u09f0 \u09b8\u09ae\u09af\u09bc"
       },
       "water_mute_time": {
-        "name": "পানী লিকৰ এলাৰ্ম নীৰৱ কৰাৰ সময়"
+        "name": "\u09aa\u09be\u09a8\u09c0 \u09b2\u09bf\u0995\u09f0 \u098f\u09b2\u09be\u09f0\u09cd\u09ae \u09a8\u09c0\u09f0\u09f1 \u0995\u09f0\u09be\u09f0 \u09b8\u09ae\u09af\u09bc"
       },
       "short_warning": {
-        "name": "হ্ৰস্বম্যাদী CO সতৰ্কবাণী"
+        "name": "\u09b9\u09cd\u09f0\u09b8\u09cd\u09ac\u09ae\u09cd\u09af\u09be\u09a6\u09c0 CO \u09b8\u09a4\u09f0\u09cd\u0995\u09ac\u09be\u09a3\u09c0"
       },
       "short_warning_co": {
-        "name": "হ্ৰস্বম্যাদী CO সতৰ্কবাণীৰ স্তৰ"
+        "name": "\u09b9\u09cd\u09f0\u09b8\u09cd\u09ac\u09ae\u09cd\u09af\u09be\u09a6\u09c0 CO \u09b8\u09a4\u09f0\u09cd\u0995\u09ac\u09be\u09a3\u09c0\u09f0 \u09b8\u09cd\u09a4\u09f0"
       },
       "long_warning": {
-        "name": "দীৰ্ঘম্যাদী CO সতৰ্কবাণী"
+        "name": "\u09a6\u09c0\u09f0\u09cd\u0998\u09ae\u09cd\u09af\u09be\u09a6\u09c0 CO \u09b8\u09a4\u09f0\u09cd\u0995\u09ac\u09be\u09a3\u09c0"
       },
       "long_warning_co": {
-        "name": "দীৰ্ঘম্যাদী CO সতৰ্কবাণীৰ স্তৰ"
+        "name": "\u09a6\u09c0\u09f0\u09cd\u0998\u09ae\u09cd\u09af\u09be\u09a6\u09c0 CO \u09b8\u09a4\u09f0\u09cd\u0995\u09ac\u09be\u09a3\u09c0\u09f0 \u09b8\u09cd\u09a4\u09f0"
       },
       "alarm_occur": {
-        "name": "এলাৰ্মৰ ঘটনা"
+        "name": "\u098f\u09b2\u09be\u09f0\u09cd\u09ae\u09f0 \u0998\u099f\u09a8\u09be"
       },
       "alarm_source": {
-        "name": "এলাৰ্মৰ উৎস"
+        "name": "\u098f\u09b2\u09be\u09f0\u09cd\u09ae\u09f0 \u0989\u09ce\u09b8"
       },
       "re_alarm": {
-        "name": "পুনৰাবৃত্ত এলাৰ্ম"
+        "name": "\u09aa\u09c1\u09a8\u09f0\u09be\u09ac\u09c3\u09a4\u09cd\u09a4 \u098f\u09b2\u09be\u09f0\u09cd\u09ae"
       },
       "time": {
-        "name": "প্ৰতিবেদনৰ সময়"
+        "name": "\u09aa\u09cd\u09f0\u09a4\u09bf\u09ac\u09c7\u09a6\u09a8\u09f0 \u09b8\u09ae\u09af\u09bc"
       },
       "utc_time": {
-        "name": "UTC সময়"
+        "name": "UTC \u09b8\u09ae\u09af\u09bc"
       },
       "test_time": {
-        "name": "ডিভাইচ পৰীক্ষাৰ সময়"
+        "name": "\u09a1\u09bf\u09ad\u09be\u0987\u099a \u09aa\u09f0\u09c0\u0995\u09cd\u09b7\u09be\u09f0 \u09b8\u09ae\u09af\u09bc"
       },
       "timezone": {
-        "name": "যন্ত্ৰৰ সময় মণ্ডল"
+        "name": "\u09af\u09a8\u09cd\u09a4\u09cd\u09f0\u09f0 \u09b8\u09ae\u09af\u09bc \u09ae\u09a3\u09cd\u09a1\u09b2"
       },
       "zone_name": {
-        "name": "যন্ত্ৰৰ সময় মণ্ডল"
+        "name": "\u09af\u09a8\u09cd\u09a4\u09cd\u09f0\u09f0 \u09b8\u09ae\u09af\u09bc \u09ae\u09a3\u09cd\u09a1\u09b2"
       },
       "location": {
-        "name": "স্থান"
+        "name": "\u09b8\u09cd\u09a5\u09be\u09a8"
       },
       "color": {
-        "name": "ৰং"
+        "name": "\u09f0\u0982"
       },
       "light_event": {
-        "name": "পোহৰৰ ঘটনা"
+        "name": "\u09aa\u09cb\u09b9\u09f0\u09f0 \u0998\u099f\u09a8\u09be"
       },
       "device_type": {
-        "name": "যন্ত্ৰৰ প্ৰকাৰ"
+        "name": "\u09af\u09a8\u09cd\u09a4\u09cd\u09f0\u09f0 \u09aa\u09cd\u09f0\u0995\u09be\u09f0"
       },
       "reported_device_type": {
-        "name": "প্ৰতিবেদিত যন্ত্ৰৰ প্ৰকাৰ"
+        "name": "\u09aa\u09cd\u09f0\u09a4\u09bf\u09ac\u09c7\u09a6\u09bf\u09a4 \u09af\u09a8\u09cd\u09a4\u09cd\u09f0\u09f0 \u09aa\u09cd\u09f0\u0995\u09be\u09f0"
       },
       "category": {
-        "name": "শ্ৰেণী"
+        "name": "\u09b6\u09cd\u09f0\u09c7\u09a3\u09c0"
       },
       "safe_mode": {
-        "name": "সুৰক্ষা অৱস্থা"
+        "name": "\u09b8\u09c1\u09f0\u0995\u09cd\u09b7\u09be \u0985\u09f1\u09b8\u09cd\u09a5\u09be"
       }
     },
     "number": {
       "radon_minimum_threshold": {
-        "name": "গ্ৰীণ লাইন থ্ৰেছহোল্ড"
+        "name": "\u0997\u09cd\u09f0\u09c0\u09a3 \u09b2\u09be\u0987\u09a8 \u09a5\u09cd\u09f0\u09c7\u099b\u09b9\u09cb\u09b2\u09cd\u09a1"
       },
       "radon_maximum_threshold": {
-        "name": "ৰেড লাইন থ্ৰেছহোল্ড"
+        "name": "\u09f0\u09c7\u09a1 \u09b2\u09be\u0987\u09a8 \u09a5\u09cd\u09f0\u09c7\u099b\u09b9\u09cb\u09b2\u09cd\u09a1"
       },
       "alarm_volume": {
-        "name": "এলাৰ্ম ভলিউম"
+        "name": "\u098f\u09b2\u09be\u09f0\u09cd\u09ae \u09ad\u09b2\u09bf\u0989\u09ae"
       },
       "voice_volume": {
-        "name": "কণ্ঠৰ ভলিউম"
+        "name": "\u0995\u09a3\u09cd\u09a0\u09f0 \u09ad\u09b2\u09bf\u0989\u09ae"
       },
       "chirp_volume": {
-        "name": "চিৰ্প ভলিউম"
+        "name": "\u099a\u09bf\u09f0\u09cd\u09aa \u09ad\u09b2\u09bf\u0989\u09ae"
       },
       "reminder_volume": {
-        "name": "সোঁৱৰাই দিয়া ভলিউম"
+        "name": "\u09b8\u09cb\u0981\u09f1\u09f0\u09be\u0987 \u09a6\u09bf\u09af\u09bc\u09be \u09ad\u09b2\u09bf\u0989\u09ae"
       },
       "temperature_adjustment": {
-        "name": "তাপমাত্ৰা মানাংকন"
+        "name": "\u09a4\u09be\u09aa\u09ae\u09be\u09a4\u09cd\u09f0\u09be \u09ae\u09be\u09a8\u09be\u0982\u0995\u09a8"
       },
       "humidity_adjustment": {
-        "name": "আপেক্ষিক আৰ্দ্ৰতা মানাংকন"
+        "name": "\u0986\u09aa\u09c7\u0995\u09cd\u09b7\u09bf\u0995 \u0986\u09f0\u09cd\u09a6\u09cd\u09f0\u09a4\u09be \u09ae\u09be\u09a8\u09be\u0982\u0995\u09a8"
       },
       "warning_period": {
-        "name": "সতৰ্কবাণীৰ সময়সীমা"
+        "name": "\u09b8\u09a4\u09f0\u09cd\u0995\u09ac\u09be\u09a3\u09c0\u09f0 \u09b8\u09ae\u09af\u09bc\u09b8\u09c0\u09ae\u09be"
       },
       "temperature_min": {
-        "name": "তাপমাত্ৰাৰ পৰিসৰ নূন্যতম"
+        "name": "\u09a4\u09be\u09aa\u09ae\u09be\u09a4\u09cd\u09f0\u09be\u09f0 \u09aa\u09f0\u09bf\u09b8\u09f0 \u09a8\u09c2\u09a8\u09cd\u09af\u09a4\u09ae"
       },
       "temperature_max": {
-        "name": "তাপমাত্ৰাৰ পৰিসৰ সৰ্বোচ্চ"
+        "name": "\u09a4\u09be\u09aa\u09ae\u09be\u09a4\u09cd\u09f0\u09be\u09f0 \u09aa\u09f0\u09bf\u09b8\u09f0 \u09b8\u09f0\u09cd\u09ac\u09cb\u099a\u09cd\u099a"
       },
       "humidity_min": {
-        "name": "আপেক্ষিক আৰ্দ্ৰতাৰ পৰিসৰ নূন্যতম"
+        "name": "\u0986\u09aa\u09c7\u0995\u09cd\u09b7\u09bf\u0995 \u0986\u09f0\u09cd\u09a6\u09cd\u09f0\u09a4\u09be\u09f0 \u09aa\u09f0\u09bf\u09b8\u09f0 \u09a8\u09c2\u09a8\u09cd\u09af\u09a4\u09ae"
       },
       "humidity_max": {
-        "name": "আপেক্ষিক আৰ্দ্ৰতাৰ পৰিসৰ সৰ্বোচ্চ"
+        "name": "\u0986\u09aa\u09c7\u0995\u09cd\u09b7\u09bf\u0995 \u0986\u09f0\u09cd\u09a6\u09cd\u09f0\u09a4\u09be\u09f0 \u09aa\u09f0\u09bf\u09b8\u09f0 \u09b8\u09f0\u09cd\u09ac\u09cb\u099a\u09cd\u099a"
       },
       "temperature_comfort_min": {
-        "name": "আৰামৰ উষ্ণতা নূন্যতম"
+        "name": "\u0986\u09f0\u09be\u09ae\u09f0 \u0989\u09b7\u09cd\u09a3\u09a4\u09be \u09a8\u09c2\u09a8\u09cd\u09af\u09a4\u09ae"
       },
       "temperature_comfort_max": {
-        "name": "আৰামৰ উষ্ণতা সৰ্বোচ্চ"
+        "name": "\u0986\u09f0\u09be\u09ae\u09f0 \u0989\u09b7\u09cd\u09a3\u09a4\u09be \u09b8\u09f0\u09cd\u09ac\u09cb\u099a\u09cd\u099a"
       },
       "humidity_comfort_min": {
-        "name": "আৰামৰ আৰ্দ্ৰতা নূন্যতম"
+        "name": "\u0986\u09f0\u09be\u09ae\u09f0 \u0986\u09f0\u09cd\u09a6\u09cd\u09f0\u09a4\u09be \u09a8\u09c2\u09a8\u09cd\u09af\u09a4\u09ae"
       },
       "humidity_comfort_max": {
-        "name": "আৰামৰ আৰ্দ্ৰতা সৰ্বোচ্চ"
+        "name": "\u0986\u09f0\u09be\u09ae\u09f0 \u0986\u09f0\u09cd\u09a6\u09cd\u09f0\u09a4\u09be \u09b8\u09f0\u09cd\u09ac\u09cb\u099a\u09cd\u099a"
       },
       "detection_sensitivity": {
-        "name": "ধৰা পেলোৱা সংবেদনশীলতা"
+        "name": "\u09a7\u09f0\u09be \u09aa\u09c7\u09b2\u09cb\u09f1\u09be \u09b8\u0982\u09ac\u09c7\u09a6\u09a8\u09b6\u09c0\u09b2\u09a4\u09be"
       },
       "driveway_sensitivity": {
-        "name": "চেন্সৰৰ সংবেদনশীলতা"
+        "name": "\u099a\u09c7\u09a8\u09cd\u09b8\u09f0\u09f0 \u09b8\u0982\u09ac\u09c7\u09a6\u09a8\u09b6\u09c0\u09b2\u09a4\u09be"
       },
       "trigger_brightness": {
-        "name": "ট্ৰিগাৰ উজ্জ্বলতা"
+        "name": "\u099f\u09cd\u09f0\u09bf\u0997\u09be\u09f0 \u0989\u099c\u09cd\u099c\u09cd\u09ac\u09b2\u09a4\u09be"
       },
       "standby_brightness": {
-        "name": "ষ্টেণ্ডবাই উজ্জ্বলতা"
+        "name": "\u09b7\u09cd\u099f\u09c7\u09a3\u09cd\u09a1\u09ac\u09be\u0987 \u0989\u099c\u09cd\u099c\u09cd\u09ac\u09b2\u09a4\u09be"
       },
       "camera_alarm_volume": {
-        "name": "এলাৰ্ম ভলিউম"
+        "name": "\u098f\u09b2\u09be\u09f0\u09cd\u09ae \u09ad\u09b2\u09bf\u0989\u09ae"
       },
       "camera_voice_volume": {
-        "name": "কণ্ঠৰ ভলিউম"
+        "name": "\u0995\u09a3\u09cd\u09a0\u09f0 \u09ad\u09b2\u09bf\u0989\u09ae"
       },
       "camera_live_speaker_volume": {
-        "name": "স্পীকাৰৰ শব্দৰ মাত্ৰা"
+        "name": "\u09b8\u09cd\u09aa\u09c0\u0995\u09be\u09f0\u09f0 \u09b6\u09ac\u09cd\u09a6\u09f0 \u09ae\u09be\u09a4\u09cd\u09f0\u09be"
       },
       "camera_alarm_seconds": {
-        "name": "এলাৰ্মৰ সময়সীমা"
+        "name": "\u098f\u09b2\u09be\u09f0\u09cd\u09ae\u09f0 \u09b8\u09ae\u09af\u09bc\u09b8\u09c0\u09ae\u09be"
       },
       "camera_night_threshold": {
-        "name": "নিশাৰ দৃষ্টিৰ সংবেদনশীলতা"
+        "name": "\u09a8\u09bf\u09b6\u09be\u09f0 \u09a6\u09c3\u09b7\u09cd\u099f\u09bf\u09f0 \u09b8\u0982\u09ac\u09c7\u09a6\u09a8\u09b6\u09c0\u09b2\u09a4\u09be"
       },
       "camera_cry_detection_level": {
-        "name": "কান্দোন চিনাক্তকৰণৰ সংবেদনশীলতা"
+        "name": "\u0995\u09be\u09a8\u09cd\u09a6\u09cb\u09a8 \u099a\u09bf\u09a8\u09be\u0995\u09cd\u09a4\u0995\u09f0\u09a3\u09f0 \u09b8\u0982\u09ac\u09c7\u09a6\u09a8\u09b6\u09c0\u09b2\u09a4\u09be"
       },
       "camera_cooldown": {
-        "name": "ৰেকৰ্ডিঙৰ মাজৰ বিৰতি"
+        "name": "\u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0999\u09f0 \u09ae\u09be\u099c\u09f0 \u09ac\u09bf\u09f0\u09a4\u09bf"
       },
       "camera_mechanical_ding_dong_duration": {
-        "name": "যান্ত্ৰিক ঘণ্টাৰ সময়সীমা"
+        "name": "\u09af\u09be\u09a8\u09cd\u09a4\u09cd\u09f0\u09bf\u0995 \u0998\u09a3\u09cd\u099f\u09be\u09f0 \u09b8\u09ae\u09af\u09bc\u09b8\u09c0\u09ae\u09be"
       },
       "radon_alarm_threshold": {
-        "name": "ৰেডন সতৰ্কবাণীৰ সীমা"
+        "name": "\u09f0\u09c7\u09a1\u09a8 \u09b8\u09a4\u09f0\u09cd\u0995\u09ac\u09be\u09a3\u09c0\u09f0 \u09b8\u09c0\u09ae\u09be"
       }
     },
     "select": {
       "alarm_tone": {
-        "name": "এলাৰ্ম টোন"
+        "name": "\u098f\u09b2\u09be\u09f0\u09cd\u09ae \u099f\u09cb\u09a8"
       },
       "chirp_tone": {
-        "name": "চিৰ্প টোন"
+        "name": "\u099a\u09bf\u09f0\u09cd\u09aa \u099f\u09cb\u09a8"
       },
       "reminder_tone": {
-        "name": "সোঁৱৰাই দিয়া সুৰ"
+        "name": "\u09b8\u09cb\u0981\u09f1\u09f0\u09be\u0987 \u09a6\u09bf\u09af\u09bc\u09be \u09b8\u09c1\u09f0"
       },
       "alarm_interval": {
-        "name": "এলাৰ্ম ব্যৱধান"
+        "name": "\u098f\u09b2\u09be\u09f0\u09cd\u09ae \u09ac\u09cd\u09af\u09f1\u09a7\u09be\u09a8"
       },
       "reminder_time": {
-        "name": "সোঁৱৰাই দিয়াৰ সময়"
+        "name": "\u09b8\u09cb\u0981\u09f1\u09f0\u09be\u0987 \u09a6\u09bf\u09af\u09bc\u09be\u09f0 \u09b8\u09ae\u09af\u09bc"
       },
       "mailbox_report_interval": {
-        "name": "তথ্য প্ৰতিবেদন ব্যৱধান"
+        "name": "\u09a4\u09a5\u09cd\u09af \u09aa\u09cd\u09f0\u09a4\u09bf\u09ac\u09c7\u09a6\u09a8 \u09ac\u09cd\u09af\u09f1\u09a7\u09be\u09a8"
       },
       "temperature_unit": {
-        "name": "তাপমাত্ৰা একক"
+        "name": "\u09a4\u09be\u09aa\u09ae\u09be\u09a4\u09cd\u09f0\u09be \u098f\u0995\u0995"
       },
       "radon_unit": {
-        "name": "ৰেডন ইউনিট"
+        "name": "\u09f0\u09c7\u09a1\u09a8 \u0987\u0989\u09a8\u09bf\u099f"
       },
       "comfort_type": {
-        "name": "আৰামৰ স্তৰ কাষ্টমাইজ কৰক"
+        "name": "\u0986\u09f0\u09be\u09ae\u09f0 \u09b8\u09cd\u09a4\u09f0 \u0995\u09be\u09b7\u09cd\u099f\u09ae\u09be\u0987\u099c \u0995\u09f0\u0995"
       },
       "led_brightness": {
-        "name": "LED উজ্জ্বলতা"
+        "name": "LED \u0989\u099c\u09cd\u099c\u09cd\u09ac\u09b2\u09a4\u09be"
       },
       "light_motion_on_time": {
-        "name": "স্বয়ংক্ৰিয় পোহৰৰ সময়সীমা"
+        "name": "\u09b8\u09cd\u09ac\u09af\u09bc\u0982\u0995\u09cd\u09f0\u09bf\u09af\u09bc \u09aa\u09cb\u09b9\u09f0\u09f0 \u09b8\u09ae\u09af\u09bc\u09b8\u09c0\u09ae\u09be"
       },
       "light_scene": {
-        "name": "পোহৰৰ দৃশ্য"
+        "name": "\u09aa\u09cb\u09b9\u09f0\u09f0 \u09a6\u09c3\u09b6\u09cd\u09af"
       },
       "light_app_on_time": {
-        "name": "এপ অন টাইম"
+        "name": "\u098f\u09aa \u0985\u09a8 \u099f\u09be\u0987\u09ae"
       },
       "camera_language": {
-        "name": "ভাষা"
+        "name": "\u09ad\u09be\u09b7\u09be"
       },
       "camera_recording_resolution": {
-        "name": "ৰেকৰ্ডিঙৰ ৰিজলিউচন"
+        "name": "\u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0999\u09f0 \u09f0\u09bf\u099c\u09b2\u09bf\u0989\u099a\u09a8"
       },
       "camera_motion_sensitivity": {
-        "name": "ধৰা পেলোৱা সংবেদনশীলতা",
+        "name": "\u09a7\u09f0\u09be \u09aa\u09c7\u09b2\u09cb\u09f1\u09be \u09b8\u0982\u09ac\u09c7\u09a6\u09a8\u09b6\u09c0\u09b2\u09a4\u09be",
         "state": {
-          "high": "উচ্চ",
-          "medium": "মধ্যম",
-          "low": "নিম্ন",
-          "auto": "স্বয়ংক্ৰিয়"
+          "high": "\u0989\u099a\u09cd\u099a",
+          "medium": "\u09ae\u09a7\u09cd\u09af\u09ae",
+          "low": "\u09a8\u09bf\u09ae\u09cd\u09a8",
+          "auto": "\u09b8\u09cd\u09ac\u09af\u09bc\u0982\u0995\u09cd\u09f0\u09bf\u09af\u09bc"
         }
       },
       "camera_video_seconds": {
-        "name": "ভিডিঅ'ৰ সময়সীমা"
+        "name": "\u09ad\u09bf\u09a1\u09bf\u0985'\u09f0 \u09b8\u09ae\u09af\u09bc\u09b8\u09c0\u09ae\u09be"
       },
       "camera_antiflicker_rate": {
-        "name": "টিপটিপনিৰ কম্পাঙ্ক"
+        "name": "\u099f\u09bf\u09aa\u099f\u09bf\u09aa\u09a8\u09bf\u09f0 \u0995\u09ae\u09cd\u09aa\u09be\u0999\u09cd\u0995"
       },
       "camera_default_codec": {
-        "name": "অবিকল্প ক'ডেক"
+        "name": "\u0985\u09ac\u09bf\u0995\u09b2\u09cd\u09aa \u0995'\u09a1\u09c7\u0995"
       },
       "camera_motion_tracking_mode": {
-        "name": "গতি অনুসৰণ"
+        "name": "\u0997\u09a4\u09bf \u0985\u09a8\u09c1\u09b8\u09f0\u09a3"
       },
       "camera_night_vision_mode": {
-        "name": "নিশাৰ দৃষ্টিৰ অৱস্থা"
+        "name": "\u09a8\u09bf\u09b6\u09be\u09f0 \u09a6\u09c3\u09b7\u09cd\u099f\u09bf\u09f0 \u0985\u09f1\u09b8\u09cd\u09a5\u09be"
       },
       "camera_cooldown": {
-        "name": "ক্লাউড ৰেকৰ্ডিঙৰ মাজৰ বিৰতি"
+        "name": "\u0995\u09cd\u09b2\u09be\u0989\u09a1 \u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0999\u09f0 \u09ae\u09be\u099c\u09f0 \u09ac\u09bf\u09f0\u09a4\u09bf"
       },
       "camera_doorbell_ring_key": {
-        "name": "দুৱাৰৰ ঘণ্টাৰ সুৰ"
+        "name": "\u09a6\u09c1\u09f1\u09be\u09f0\u09f0 \u0998\u09a3\u09cd\u099f\u09be\u09f0 \u09b8\u09c1\u09f0"
       },
       "camera_auto_power_on_capacity": {
-        "name": "স্বয়ংক্ৰিয়ভাৱে চালু হোৱাৰ বেটাৰীৰ স্তৰ"
+        "name": "\u09b8\u09cd\u09ac\u09af\u09bc\u0982\u0995\u09cd\u09f0\u09bf\u09af\u09bc\u09ad\u09be\u09f1\u09c7 \u099a\u09be\u09b2\u09c1 \u09b9\u09cb\u09f1\u09be\u09f0 \u09ac\u09c7\u099f\u09be\u09f0\u09c0\u09f0 \u09b8\u09cd\u09a4\u09f0"
       },
       "radon_alarm_monitor_days": {
-        "name": "ৰেডন নিৰীক্ষণৰ দিন"
+        "name": "\u09f0\u09c7\u09a1\u09a8 \u09a8\u09bf\u09f0\u09c0\u0995\u09cd\u09b7\u09a3\u09f0 \u09a6\u09bf\u09a8"
       }
     },
     "switch": {
       "xcg_night_mode": {
-        "name": "ৰাতিৰ মোড"
+        "name": "\u09f0\u09be\u09a4\u09bf\u09f0 \u09ae\u09cb\u09a1"
       },
       "led_light": {
-        "name": "LED সূচক"
+        "name": "LED \u09b8\u09c2\u099a\u0995"
       },
       "light_power": {
-        "name": "পোহৰ"
+        "name": "\u09aa\u09cb\u09b9\u09f0"
       },
       "alarm_enabled": {
-        "name": "এলাৰ্ম সক্ষম"
+        "name": "\u098f\u09b2\u09be\u09f0\u09cd\u09ae \u09b8\u0995\u09cd\u09b7\u09ae"
       },
       "continued_alarm": {
-        "name": "অব্যাহত এলাৰ্ম"
+        "name": "\u0985\u09ac\u09cd\u09af\u09be\u09b9\u09a4 \u098f\u09b2\u09be\u09f0\u09cd\u09ae"
       },
       "mail_notice": {
-        "name": "ডাকৰ সোঁৱৰণী"
+        "name": "\u09a1\u09be\u0995\u09f0 \u09b8\u09cb\u0981\u09f1\u09f0\u09a3\u09c0"
       },
       "chirp_tone_enabled": {
-        "name": "চুটি সংকেতৰ সুৰ সক্ষম"
+        "name": "\u099a\u09c1\u099f\u09bf \u09b8\u0982\u0995\u09c7\u09a4\u09f0 \u09b8\u09c1\u09f0 \u09b8\u0995\u09cd\u09b7\u09ae"
       },
       "reminder_enabled": {
-        "name": "সোঁৱৰণী সক্ষম"
+        "name": "\u09b8\u09cb\u0981\u09f1\u09f0\u09a3\u09c0 \u09b8\u0995\u09cd\u09b7\u09ae"
       },
       "reminder_tone_enabled": {
-        "name": "সোঁৱৰণীৰ সুৰ সক্ষম"
+        "name": "\u09b8\u09cb\u0981\u09f1\u09f0\u09a3\u09c0\u09f0 \u09b8\u09c1\u09f0 \u09b8\u0995\u09cd\u09b7\u09ae"
       },
       "await_enabled": {
-        "name": "অপেক্ষাৰ পোহৰ সক্ষম"
+        "name": "\u0985\u09aa\u09c7\u0995\u09cd\u09b7\u09be\u09f0 \u09aa\u09cb\u09b9\u09f0 \u09b8\u0995\u09cd\u09b7\u09ae"
       },
       "pir_enabled": {
-        "name": "PIR সক্ষম"
+        "name": "PIR \u09b8\u0995\u09cd\u09b7\u09ae"
       },
       "sunshine_enabled": {
-        "name": "পৰিবেশৰ পোহৰ চিনাক্তকৰণ সক্ষম"
+        "name": "\u09aa\u09f0\u09bf\u09ac\u09c7\u09b6\u09f0 \u09aa\u09cb\u09b9\u09f0 \u099a\u09bf\u09a8\u09be\u0995\u09cd\u09a4\u0995\u09f0\u09a3 \u09b8\u0995\u09cd\u09b7\u09ae"
       },
       "key_sound_enabled": {
-        "name": "বুটামৰ শব্দ সক্ষম"
+        "name": "\u09ac\u09c1\u099f\u09be\u09ae\u09f0 \u09b6\u09ac\u09cd\u09a6 \u09b8\u0995\u09cd\u09b7\u09ae"
       },
       "warning_enabled": {
-        "name": "সতৰ্কবাণী সক্ষম"
+        "name": "\u09b8\u09a4\u09f0\u09cd\u0995\u09ac\u09be\u09a3\u09c0 \u09b8\u0995\u09cd\u09b7\u09ae"
       },
       "camera_motion_detection": {
-        "name": "গতি চিনাক্তকৰণ"
+        "name": "\u0997\u09a4\u09bf \u099a\u09bf\u09a8\u09be\u0995\u09cd\u09a4\u0995\u09f0\u09a3"
       },
       "camera_person_detection": {
-        "name": "ব্যক্তি চিনাক্তকৰণ"
+        "name": "\u09ac\u09cd\u09af\u0995\u09cd\u09a4\u09bf \u099a\u09bf\u09a8\u09be\u0995\u09cd\u09a4\u0995\u09f0\u09a3"
       },
       "camera_video_recording": {
-        "name": "ভিডিঅ' ৰেকৰ্ড কৰক"
+        "name": "\u09ad\u09bf\u09a1\u09bf\u0985' \u09f0\u09c7\u0995\u09f0\u09cd\u09a1 \u0995\u09f0\u0995"
       },
       "camera_night_vision": {
-        "name": "স্বয়ংক্ৰিয় নিশাৰ দৃষ্টি"
+        "name": "\u09b8\u09cd\u09ac\u09af\u09bc\u0982\u0995\u09cd\u09f0\u09bf\u09af\u09bc \u09a8\u09bf\u09b6\u09be\u09f0 \u09a6\u09c3\u09b7\u09cd\u099f\u09bf"
       },
       "camera_recording_light": {
-        "name": "স্থিতিৰ LED"
+        "name": "\u09b8\u09cd\u09a5\u09bf\u09a4\u09bf\u09f0 LED"
       },
       "camera_alarm": {
-        "name": "কেমেৰাৰ এলাৰ্ম"
+        "name": "\u0995\u09c7\u09ae\u09c7\u09f0\u09be\u09f0 \u098f\u09b2\u09be\u09f0\u09cd\u09ae"
       },
       "camera_mirror_flip": {
-        "name": "ছবি ঘূৰাওক"
+        "name": "\u099b\u09ac\u09bf \u0998\u09c2\u09f0\u09be\u0993\u0995"
       },
       "camera_antiflicker": {
-        "name": "টিপটিপনি প্ৰতিৰোধ"
+        "name": "\u099f\u09bf\u09aa\u099f\u09bf\u09aa\u09a8\u09bf \u09aa\u09cd\u09f0\u09a4\u09bf\u09f0\u09cb\u09a7"
       },
       "camera_cry_detection": {
-        "name": "কান্দোন চিনাক্তকৰণ"
+        "name": "\u0995\u09be\u09a8\u09cd\u09a6\u09cb\u09a8 \u099a\u09bf\u09a8\u09be\u0995\u09cd\u09a4\u0995\u09f0\u09a3"
       },
       "camera_cooldown": {
-        "name": "ৰেকৰ্ডিঙৰ মাজৰ বিৰতি"
+        "name": "\u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0999\u09f0 \u09ae\u09be\u099c\u09f0 \u09ac\u09bf\u09f0\u09a4\u09bf"
       },
       "camera_device_call": {
-        "name": "যন্ত্ৰৰ কল"
+        "name": "\u09af\u09a8\u09cd\u09a4\u09cd\u09f0\u09f0 \u0995\u09b2"
       },
       "camera_ding_dong": {
-        "name": "যান্ত্ৰিক ঘণ্টা"
+        "name": "\u09af\u09be\u09a8\u09cd\u09a4\u09cd\u09f0\u09bf\u0995 \u0998\u09a3\u09cd\u099f\u09be"
       },
       "camera_motion_tracking": {
-        "name": "গতি অনুসৰণ"
+        "name": "\u0997\u09a4\u09bf \u0985\u09a8\u09c1\u09b8\u09f0\u09a3"
       },
       "camera_voice_volume": {
-        "name": "কণ্ঠস্বৰৰ মাত্ৰা"
+        "name": "\u0995\u09a3\u09cd\u09a0\u09b8\u09cd\u09ac\u09f0\u09f0 \u09ae\u09be\u09a4\u09cd\u09f0\u09be"
       },
       "camera_live_audio": {
-        "name": "পোনপটীয়া শব্দ"
+        "name": "\u09aa\u09cb\u09a8\u09aa\u099f\u09c0\u09af\u09bc\u09be \u09b6\u09ac\u09cd\u09a6"
       },
       "camera_recording_audio": {
-        "name": "শব্দ ৰেকৰ্ডিং"
+        "name": "\u09b6\u09ac\u09cd\u09a6 \u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0982"
       },
       "camera_auto_power_on": {
-        "name": "স্বয়ংক্ৰিয়ভাৱে চালু"
+        "name": "\u09b8\u09cd\u09ac\u09af\u09bc\u0982\u0995\u09cd\u09f0\u09bf\u09af\u09bc\u09ad\u09be\u09f1\u09c7 \u099a\u09be\u09b2\u09c1"
       },
       "camera_white_light": {
-        "name": "বগা পোহৰ"
+        "name": "\u09ac\u0997\u09be \u09aa\u09cb\u09b9\u09f0"
       },
       "camera_alarm_when_removed": {
-        "name": "আঁতৰালে এলাৰ্ম"
+        "name": "\u0986\u0981\u09a4\u09f0\u09be\u09b2\u09c7 \u098f\u09b2\u09be\u09f0\u09cd\u09ae"
       },
       "camera_sleep": {
-        "name": "নিদ্ৰা অৱস্থা"
+        "name": "\u09a8\u09bf\u09a6\u09cd\u09f0\u09be \u0985\u09f1\u09b8\u09cd\u09a5\u09be"
       },
       "camera_ai_notification_person": {
-        "name": "AI জাননী: ব্যক্তি"
+        "name": "AI \u099c\u09be\u09a8\u09a8\u09c0: \u09ac\u09cd\u09af\u0995\u09cd\u09a4\u09bf"
       },
       "camera_ai_notification_pet": {
-        "name": "AI জাননী: পোহনীয়া জন্তু"
+        "name": "AI \u099c\u09be\u09a8\u09a8\u09c0: \u09aa\u09cb\u09b9\u09a8\u09c0\u09af\u09bc\u09be \u099c\u09a8\u09cd\u09a4\u09c1"
       },
       "camera_ai_notification_vehicle_enter": {
-        "name": "AI জাননী: বাহনৰ প্ৰৱেশ"
+        "name": "AI \u099c\u09be\u09a8\u09a8\u09c0: \u09ac\u09be\u09b9\u09a8\u09f0 \u09aa\u09cd\u09f0\u09f1\u09c7\u09b6"
       },
       "camera_ai_notification_vehicle_out": {
-        "name": "AI জাননী: বাহনৰ প্ৰস্থান"
+        "name": "AI \u099c\u09be\u09a8\u09a8\u09c0: \u09ac\u09be\u09b9\u09a8\u09f0 \u09aa\u09cd\u09f0\u09b8\u09cd\u09a5\u09be\u09a8"
       },
       "camera_ai_notification_vehicle_held_up": {
-        "name": "AI জাননী: ৰখাই থোৱা বাহন"
+        "name": "AI \u099c\u09be\u09a8\u09a8\u09c0: \u09f0\u0996\u09be\u0987 \u09a5\u09cb\u09f1\u09be \u09ac\u09be\u09b9\u09a8"
       },
       "camera_ai_notification_package_exist": {
-        "name": "AI জাননী: পাৰ্চেল উপস্থিত"
+        "name": "AI \u099c\u09be\u09a8\u09a8\u09c0: \u09aa\u09be\u09f0\u09cd\u099a\u09c7\u09b2 \u0989\u09aa\u09b8\u09cd\u09a5\u09bf\u09a4"
       },
       "camera_ai_notification_package_drop_off": {
-        "name": "AI জাননী: পাৰ্চেল থৈ যোৱা"
+        "name": "AI \u099c\u09be\u09a8\u09a8\u09c0: \u09aa\u09be\u09f0\u09cd\u099a\u09c7\u09b2 \u09a5\u09c8 \u09af\u09cb\u09f1\u09be"
       },
       "camera_ai_notification_package_pick_up": {
-        "name": "AI জাননী: পাৰ্চেল লৈ যোৱা"
+        "name": "AI \u099c\u09be\u09a8\u09a8\u09c0: \u09aa\u09be\u09f0\u09cd\u099a\u09c7\u09b2 \u09b2\u09c8 \u09af\u09cb\u09f1\u09be"
       },
       "camera_ai_notification_other": {
-        "name": "AI জাননী: অন্যান্য"
+        "name": "AI \u099c\u09be\u09a8\u09a8\u09c0: \u0985\u09a8\u09cd\u09af\u09be\u09a8\u09cd\u09af"
       },
       "camera_ai_assistant_person": {
-        "name": "AI সহায়ক: ব্যক্তি"
+        "name": "AI \u09b8\u09b9\u09be\u09af\u09bc\u0995: \u09ac\u09cd\u09af\u0995\u09cd\u09a4\u09bf"
       },
       "camera_ai_assistant_pet": {
-        "name": "AI সহায়ক: পোহনীয়া জন্তু"
+        "name": "AI \u09b8\u09b9\u09be\u09af\u09bc\u0995: \u09aa\u09cb\u09b9\u09a8\u09c0\u09af\u09bc\u09be \u099c\u09a8\u09cd\u09a4\u09c1"
       },
       "camera_ai_assistant_vehicle": {
-        "name": "AI সহায়ক: বাহন"
+        "name": "AI \u09b8\u09b9\u09be\u09af\u09bc\u0995: \u09ac\u09be\u09b9\u09a8"
       },
       "camera_ai_assistant_package": {
-        "name": "AI সহায়ক: পাৰ্চেল"
+        "name": "AI \u09b8\u09b9\u09be\u09af\u09bc\u0995: \u09aa\u09be\u09f0\u09cd\u099a\u09c7\u09b2"
       },
       "low_temperature_alarm_enabled": {
-        "name": "নিম্ন উষ্ণতাৰ এলাৰ্ম"
+        "name": "\u09a8\u09bf\u09ae\u09cd\u09a8 \u0989\u09b7\u09cd\u09a3\u09a4\u09be\u09f0 \u098f\u09b2\u09be\u09f0\u09cd\u09ae"
       },
       "radon_alarm_enabled": {
-        "name": "ৰেডন সতৰ্কবাণী মোড"
+        "name": "\u09f0\u09c7\u09a1\u09a8 \u09b8\u09a4\u09f0\u09cd\u0995\u09ac\u09be\u09a3\u09c0 \u09ae\u09cb\u09a1"
       },
       "motion_walk_test": {
-        "name": "খোজ কাঢ়ি গতি পৰীক্ষা"
+        "name": "\u0996\u09cb\u099c \u0995\u09be\u09a2\u09bc\u09bf \u0997\u09a4\u09bf \u09aa\u09f0\u09c0\u0995\u09cd\u09b7\u09be"
       }
     },
     "alarm_control_panel": {
       "alarm": {
-        "name": "এলাৰ্ম"
+        "name": "\u098f\u09b2\u09be\u09f0\u09cd\u09ae"
       }
     }
   },
   "exceptions": {
     "station_unavailable": {
-      "message": "X-Sense ষ্টেচন এতিয়া উপলব্ধ নহয়"
+      "message": "X-Sense \u09b7\u09cd\u099f\u09c7\u099a\u09a8 \u098f\u09a4\u09bf\u09af\u09bc\u09be \u0989\u09aa\u09b2\u09ac\u09cd\u09a7 \u09a8\u09b9\u09af\u09bc"
     },
     "entity_unavailable": {
-      "message": "X-Sense সত্তা এতিয়া উপলব্ধ নহয়"
+      "message": "X-Sense \u09b8\u09a4\u09cd\u09a4\u09be \u098f\u09a4\u09bf\u09af\u09bc\u09be \u0989\u09aa\u09b2\u09ac\u09cd\u09a7 \u09a8\u09b9\u09af\u09bc"
     },
     "mqtt_not_connected": {
-      "message": "X-Sense MQTT সংযুক্ত নহয়"
+      "message": "X-Sense MQTT \u09b8\u0982\u09af\u09c1\u0995\u09cd\u09a4 \u09a8\u09b9\u09af\u09bc"
     },
     "safe_mode_publish_failed": {
-      "message": "X-Senseৰ সুৰক্ষা অৱস্থাৰ আদেশ প্ৰকাশ কৰিব পৰা নগ'ল"
+      "message": "X-Sense\u09f0 \u09b8\u09c1\u09f0\u0995\u09cd\u09b7\u09be \u0985\u09f1\u09b8\u09cd\u09a5\u09be\u09f0 \u0986\u09a6\u09c7\u09b6 \u09aa\u09cd\u09f0\u0995\u09be\u09b6 \u0995\u09f0\u09bf\u09ac \u09aa\u09f0\u09be \u09a8\u0997'\u09b2"
     },
     "force_arm_not_pending": {
-      "message": "{mode} অৱস্থাৰ বাবে X-Senseৰ বলপূৰ্বক সুৰক্ষা সক্ৰিয়কৰণ অপেক্ষাৰত নাই"
+      "message": "{mode} \u0985\u09f1\u09b8\u09cd\u09a5\u09be\u09f0 \u09ac\u09be\u09ac\u09c7 X-Sense\u09f0 \u09ac\u09b2\u09aa\u09c2\u09f0\u09cd\u09ac\u0995 \u09b8\u09c1\u09f0\u0995\u09cd\u09b7\u09be \u09b8\u0995\u09cd\u09f0\u09bf\u09af\u09bc\u0995\u09f0\u09a3 \u0985\u09aa\u09c7\u0995\u09cd\u09b7\u09be\u09f0\u09a4 \u09a8\u09be\u0987"
     },
     "cooldown_state_unknown": {
-      "message": "X-Senseৰ ৰেকৰ্ডিঙৰ মাজৰ বিৰতি সক্ষম নে নাই অজ্ঞাত"
+      "message": "X-Sense\u09f0 \u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0999\u09f0 \u09ae\u09be\u099c\u09f0 \u09ac\u09bf\u09f0\u09a4\u09bf \u09b8\u0995\u09cd\u09b7\u09ae \u09a8\u09c7 \u09a8\u09be\u0987 \u0985\u099c\u09cd\u099e\u09be\u09a4"
     },
     "unsupported_option": {
-      "message": "{option} X-Senseত সমৰ্থিত বিকল্প নহয়"
+      "message": "{option} X-Sense\u09a4 \u09b8\u09ae\u09f0\u09cd\u09a5\u09bf\u09a4 \u09ac\u09bf\u0995\u09b2\u09cd\u09aa \u09a8\u09b9\u09af\u09bc"
     },
     "select_not_writable": {
-      "message": "X-Senseৰ নিৰ্বাচন লিখিব নোৱাৰি"
+      "message": "X-Sense\u09f0 \u09a8\u09bf\u09f0\u09cd\u09ac\u09be\u099a\u09a8 \u09b2\u09bf\u0996\u09bf\u09ac \u09a8\u09cb\u09f1\u09be\u09f0\u09bf"
     },
     "invalid_radon_threshold": {
-      "message": "X-Senseৰ ৰেডন সীমা বৈধ নহয়"
+      "message": "X-Sense\u09f0 \u09f0\u09c7\u09a1\u09a8 \u09b8\u09c0\u09ae\u09be \u09ac\u09c8\u09a7 \u09a8\u09b9\u09af\u09bc"
     },
     "range_pair_missing": {
-      "message": "X-Senseৰ পৰিসৰ সংহতিত যোৰা মানটো নাই"
+      "message": "X-Sense\u09f0 \u09aa\u09f0\u09bf\u09b8\u09f0 \u09b8\u0982\u09b9\u09a4\u09bf\u09a4 \u09af\u09cb\u09f0\u09be \u09ae\u09be\u09a8\u099f\u09cb \u09a8\u09be\u0987"
     },
     "minimum_greater_than_maximum": {
-      "message": "X-Senseৰ সৰ্বনিম্ন মান সৰ্বোচ্চ মানতকৈ ডাঙৰ হ'ব নোৱাৰে"
+      "message": "X-Sense\u09f0 \u09b8\u09f0\u09cd\u09ac\u09a8\u09bf\u09ae\u09cd\u09a8 \u09ae\u09be\u09a8 \u09b8\u09f0\u09cd\u09ac\u09cb\u099a\u09cd\u099a \u09ae\u09be\u09a8\u09a4\u0995\u09c8 \u09a1\u09be\u0999\u09f0 \u09b9'\u09ac \u09a8\u09cb\u09f1\u09be\u09f0\u09c7"
     },
     "light_power_switch_required": {
-      "message": "X-Sense {service}ৰ বাবে পোহৰৰ শক্তি চুইচৰ প্ৰয়োজন"
+      "message": "X-Sense {service}\u09f0 \u09ac\u09be\u09ac\u09c7 \u09aa\u09cb\u09b9\u09f0\u09f0 \u09b6\u0995\u09cd\u09a4\u09bf \u099a\u09c1\u0987\u099a\u09f0 \u09aa\u09cd\u09f0\u09af\u09bc\u09cb\u099c\u09a8"
     },
     "sbs50_station_required": {
-      "message": "X-Sense {service}ৰ বাবে SBS50 ষ্টেচনৰ প্ৰয়োজন"
+      "message": "X-Sense {service}\u09f0 \u09ac\u09be\u09ac\u09c7 SBS50 \u09b7\u09cd\u099f\u09c7\u099a\u09a8\u09f0 \u09aa\u09cd\u09f0\u09af\u09bc\u09cb\u099c\u09a8"
     },
     "ids_missing": {
-      "message": "X-Sense {service}ৰ IDসমূহ নাই"
+      "message": "X-Sense {service}\u09f0 ID\u09b8\u09ae\u09c2\u09b9 \u09a8\u09be\u0987"
     },
     "invalid_schedule_time_format": {
-      "message": "X-Senseৰ সময়সূচীৰ সময় HH:MM বা HHMM ৰূপত হ'ব লাগিব"
+      "message": "X-Sense\u09f0 \u09b8\u09ae\u09af\u09bc\u09b8\u09c2\u099a\u09c0\u09f0 \u09b8\u09ae\u09af\u09bc HH:MM \u09ac\u09be HHMM \u09f0\u09c2\u09aa\u09a4 \u09b9'\u09ac \u09b2\u09be\u0997\u09bf\u09ac"
     },
     "schedule_time_out_of_range": {
-      "message": "X-Senseৰ সময়সূচীৰ সময় সীমাৰ বাহিৰত"
+      "message": "X-Sense\u09f0 \u09b8\u09ae\u09af\u09bc\u09b8\u09c2\u099a\u09c0\u09f0 \u09b8\u09ae\u09af\u09bc \u09b8\u09c0\u09ae\u09be\u09f0 \u09ac\u09be\u09b9\u09bf\u09f0\u09a4"
     },
     "schedule_weekday_required": {
-      "message": "X-Senseৰ সময়সূচীত সপ্তাহৰ অন্ততঃ এটা দিন থাকিব লাগিব"
+      "message": "X-Sense\u09f0 \u09b8\u09ae\u09af\u09bc\u09b8\u09c2\u099a\u09c0\u09a4 \u09b8\u09aa\u09cd\u09a4\u09be\u09b9\u09f0 \u0985\u09a8\u09cd\u09a4\u09a4\u0983 \u098f\u099f\u09be \u09a6\u09bf\u09a8 \u09a5\u09be\u0995\u09bf\u09ac \u09b2\u09be\u0997\u09bf\u09ac"
     },
     "schedule_weekday_range": {
-      "message": "X-Senseৰ সময়সূচীৰ সপ্তাহৰ দিন 1ৰ পৰা 7লৈ হ'ব লাগিব"
+      "message": "X-Sense\u09f0 \u09b8\u09ae\u09af\u09bc\u09b8\u09c2\u099a\u09c0\u09f0 \u09b8\u09aa\u09cd\u09a4\u09be\u09b9\u09f0 \u09a6\u09bf\u09a8 1\u09f0 \u09aa\u09f0\u09be 7\u09b2\u09c8 \u09b9'\u09ac \u09b2\u09be\u0997\u09bf\u09ac"
     },
     "ids_required": {
-      "message": "X-Sense {field}ত অন্ততঃ এটা ID থাকিব লাগিব"
+      "message": "X-Sense {field}\u09a4 \u0985\u09a8\u09cd\u09a4\u09a4\u0983 \u098f\u099f\u09be ID \u09a5\u09be\u0995\u09bf\u09ac \u09b2\u09be\u0997\u09bf\u09ac"
     },
     "subscription_remove_twice": {
-      "message": "চাবস্ক্ৰিপচন দুবাৰ আঁতৰাব নোৱাৰি"
+      "message": "\u099a\u09be\u09ac\u09b8\u09cd\u0995\u09cd\u09f0\u09bf\u09aa\u099a\u09a8 \u09a6\u09c1\u09ac\u09be\u09f0 \u0986\u0981\u09a4\u09f0\u09be\u09ac \u09a8\u09cb\u09f1\u09be\u09f0\u09bf"
     },
     "mqtt_topic_not_string": {
-      "message": "বিষয়টো পাঠ্য ষ্ট্ৰিং হ'ব লাগিব"
+      "message": "\u09ac\u09bf\u09b7\u09af\u09bc\u099f\u09cb \u09aa\u09be\u09a0\u09cd\u09af \u09b7\u09cd\u099f\u09cd\u09f0\u09bf\u0982 \u09b9'\u09ac \u09b2\u09be\u0997\u09bf\u09ac"
     },
     "mqtt_error": {
-      "message": "MQTTৰ সৈতে যোগাযোগত ত্ৰুটি: {error}"
+      "message": "MQTT\u09f0 \u09b8\u09c8\u09a4\u09c7 \u09af\u09cb\u0997\u09be\u09af\u09cb\u0997\u09a4 \u09a4\u09cd\u09f0\u09c1\u099f\u09bf: {error}"
     },
     "recording_cache_failed": {
-      "message": "{failed}টা ৰেকৰ্ডিং কেশ্বত ৰাখিব পৰা নগ'ল। {downloaded}টা ৰেকৰ্ডিং ডাউনলোড কৰা হ'ল।"
+      "message": "{failed}\u099f\u09be \u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0982 \u0995\u09c7\u09b6\u09cd\u09ac\u09a4 \u09f0\u09be\u0996\u09bf\u09ac \u09aa\u09f0\u09be \u09a8\u0997'\u09b2\u0964 {downloaded}\u099f\u09be \u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0982 \u09a1\u09be\u0989\u09a8\u09b2\u09cb\u09a1 \u0995\u09f0\u09be \u09b9'\u09b2\u0964"
     },
     "force_arm_invalid_link": {
-      "message": "X-Sense-ৰ জোৰকৈ সুৰক্ষা সক্ৰিয় কৰাৰ এই লিংকটো অবৈধ।"
+      "message": "X-Sense-\u09f0 \u099c\u09cb\u09f0\u0995\u09c8 \u09b8\u09c1\u09f0\u0995\u09cd\u09b7\u09be \u09b8\u0995\u09cd\u09f0\u09bf\u09af\u09bc \u0995\u09f0\u09be\u09f0 \u098f\u0987 \u09b2\u09bf\u0982\u0995\u099f\u09cb \u0985\u09ac\u09c8\u09a7\u0964"
     },
     "force_arm_request_failed": {
-      "message": "X-Sense-ৰ জোৰকৈ সুৰক্ষা সক্ৰিয় কৰাৰ অনুৰোধ ব্যৰ্থ হ'ল।"
+      "message": "X-Sense-\u09f0 \u099c\u09cb\u09f0\u0995\u09c8 \u09b8\u09c1\u09f0\u0995\u09cd\u09b7\u09be \u09b8\u0995\u09cd\u09f0\u09bf\u09af\u09bc \u0995\u09f0\u09be\u09f0 \u0985\u09a8\u09c1\u09f0\u09cb\u09a7 \u09ac\u09cd\u09af\u09f0\u09cd\u09a5 \u09b9'\u09b2\u0964"
     },
     "settings_cloud_required": {
-      "message": "{device}ৰ ছেটিংছৰ বাবে সংযুক্ত X-Sense ক্লাউড MQTT ছেছন লাগে।"
+      "message": "{device}\u09f0 \u099b\u09c7\u099f\u09bf\u0982\u099b\u09f0 \u09ac\u09be\u09ac\u09c7 \u09b8\u0982\u09af\u09c1\u0995\u09cd\u09a4 X-Sense \u0995\u09cd\u09b2\u09be\u0989\u09a1 MQTT \u099b\u09c7\u099b\u09a8 \u09b2\u09be\u0997\u09c7\u0964"
     },
     "settings_pending": {
-      "message": "{device}ৰ ছেটিংছ পৰিৱৰ্তন ইতিমধ্যে অপেক্ষাৰত আছে।"
+      "message": "{device}\u09f0 \u099b\u09c7\u099f\u09bf\u0982\u099b \u09aa\u09f0\u09bf\u09f1\u09f0\u09cd\u09a4\u09a8 \u0987\u09a4\u09bf\u09ae\u09a7\u09cd\u09af\u09c7 \u0985\u09aa\u09c7\u0995\u09cd\u09b7\u09be\u09f0\u09a4 \u0986\u099b\u09c7\u0964"
     },
     "settings_disconnected": {
-      "message": "ছেটিংছ সংৰক্ষণৰ আগতে X-Sense ক্লাউড MQTT সংযোগ বিচ্ছিন্ন হ'ল।"
+      "message": "\u099b\u09c7\u099f\u09bf\u0982\u099b \u09b8\u0982\u09f0\u0995\u09cd\u09b7\u09a3\u09f0 \u0986\u0997\u09a4\u09c7 X-Sense \u0995\u09cd\u09b2\u09be\u0989\u09a1 MQTT \u09b8\u0982\u09af\u09cb\u0997 \u09ac\u09bf\u099a\u09cd\u099b\u09bf\u09a8\u09cd\u09a8 \u09b9'\u09b2\u0964"
     },
     "broker_rejected": {
-      "message": "SBS50-এ ব্ৰ'কাৰৰ বিন্যাস নাকচ কৰিলে।"
+      "message": "SBS50-\u098f \u09ac\u09cd\u09f0'\u0995\u09be\u09f0\u09f0 \u09ac\u09bf\u09a8\u09cd\u09af\u09be\u09b8 \u09a8\u09be\u0995\u099a \u0995\u09f0\u09bf\u09b2\u09c7\u0964"
     },
     "broker_unconfirmed": {
-      "message": "SBS50-এ ব্ৰ'কাৰৰ ছেটিংছ বা সংযোগ নিশ্চিত কৰা নাই।"
+      "message": "SBS50-\u098f \u09ac\u09cd\u09f0'\u0995\u09be\u09f0\u09f0 \u099b\u09c7\u099f\u09bf\u0982\u099b \u09ac\u09be \u09b8\u0982\u09af\u09cb\u0997 \u09a8\u09bf\u09b6\u09cd\u099a\u09bf\u09a4 \u0995\u09f0\u09be \u09a8\u09be\u0987\u0964"
     },
     "night_schedule_mqtt_required": {
-      "message": "যোৰ কৰা ডিভাইচৰ নিশাৰ সময়সূচীৰ বাবে X-Sense MQTT লাগে।"
+      "message": "\u09af\u09cb\u09f0 \u0995\u09f0\u09be \u09a1\u09bf\u09ad\u09be\u0987\u099a\u09f0 \u09a8\u09bf\u09b6\u09be\u09f0 \u09b8\u09ae\u09af\u09bc\u09b8\u09c2\u099a\u09c0\u09f0 \u09ac\u09be\u09ac\u09c7 X-Sense MQTT \u09b2\u09be\u0997\u09c7\u0964"
     },
     "night_schedule_pending": {
-      "message": "নিশাৰ সময়সূচীৰ এটা পৰিৱৰ্তন ইতিমধ্যে অপেক্ষাৰত আছে।"
+      "message": "\u09a8\u09bf\u09b6\u09be\u09f0 \u09b8\u09ae\u09af\u09bc\u09b8\u09c2\u099a\u09c0\u09f0 \u098f\u099f\u09be \u09aa\u09f0\u09bf\u09f1\u09f0\u09cd\u09a4\u09a8 \u0987\u09a4\u09bf\u09ae\u09a7\u09cd\u09af\u09c7 \u0985\u09aa\u09c7\u0995\u09cd\u09b7\u09be\u09f0\u09a4 \u0986\u099b\u09c7\u0964"
     },
     "night_schedule_unconfirmed": {
-      "message": "ডিটেক্টৰে নিশাৰ সময়সূচী নিশ্চিত কৰা নাই।"
+      "message": "\u09a1\u09bf\u099f\u09c7\u0995\u09cd\u099f\u09f0\u09c7 \u09a8\u09bf\u09b6\u09be\u09f0 \u09b8\u09ae\u09af\u09bc\u09b8\u09c2\u099a\u09c0 \u09a8\u09bf\u09b6\u09cd\u099a\u09bf\u09a4 \u0995\u09f0\u09be \u09a8\u09be\u0987\u0964"
     },
     "setting_unconfirmed": {
-      "message": "{device}-এ ছেটিংছ পৰিৱৰ্তন নিশ্চিত কৰা নাই।"
+      "message": "{device}-\u098f \u099b\u09c7\u099f\u09bf\u0982\u099b \u09aa\u09f0\u09bf\u09f1\u09f0\u09cd\u09a4\u09a8 \u09a8\u09bf\u09b6\u09cd\u099a\u09bf\u09a4 \u0995\u09f0\u09be \u09a8\u09be\u0987\u0964"
     },
     "invalid_sbs0a_setting": {
-      "message": "অবৈধ SBS0A ছেটিং।"
+      "message": "\u0985\u09ac\u09c8\u09a7 SBS0A \u099b\u09c7\u099f\u09bf\u0982\u0964"
     },
     "local_control_unavailable": {
-      "message": "মিল থকা স্থানীয় MQTT নিয়ন্ত্ৰণ উপলব্ধ নহয়।"
+      "message": "\u09ae\u09bf\u09b2 \u09a5\u0995\u09be \u09b8\u09cd\u09a5\u09be\u09a8\u09c0\u09af\u09bc MQTT \u09a8\u09bf\u09af\u09bc\u09a8\u09cd\u09a4\u09cd\u09f0\u09a3 \u0989\u09aa\u09b2\u09ac\u09cd\u09a7 \u09a8\u09b9\u09af\u09bc\u0964"
     },
     "media_no_camera": {
-      "message": "সমৰ্থিত কেমেৰা অবিহনে X-Sense ৰেকৰ্ডিং উপলব্ধ নহয়।"
+      "message": "\u09b8\u09ae\u09f0\u09cd\u09a5\u09bf\u09a4 \u0995\u09c7\u09ae\u09c7\u09f0\u09be \u0985\u09ac\u09bf\u09b9\u09a8\u09c7 X-Sense \u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0982 \u0989\u09aa\u09b2\u09ac\u09cd\u09a7 \u09a8\u09b9\u09af\u09bc\u0964"
     },
     "media_unknown_camera": {
-      "message": "অজ্ঞাত X-Sense কেমেৰা।"
+      "message": "\u0985\u099c\u09cd\u099e\u09be\u09a4 X-Sense \u0995\u09c7\u09ae\u09c7\u09f0\u09be\u0964"
     },
     "media_unknown_recording": {
-      "message": "অজ্ঞাত X-Sense ৰেকৰ্ডিং।"
+      "message": "\u0985\u099c\u09cd\u099e\u09be\u09a4 X-Sense \u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0982\u0964"
     },
     "media_unknown_identifier": {
-      "message": "অজ্ঞাত X-Sense ৰেকৰ্ডিং মিডিয়া পৰিচয়।"
+      "message": "\u0985\u099c\u09cd\u099e\u09be\u09a4 X-Sense \u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0982 \u09ae\u09bf\u09a1\u09bf\u09af\u09bc\u09be \u09aa\u09f0\u09bf\u099a\u09af\u09bc\u0964"
     },
     "media_invalid_identifier": {
-      "message": "অবৈধ X-Sense ৰেকৰ্ডিং পৰিচয়।"
+      "message": "\u0985\u09ac\u09c8\u09a7 X-Sense \u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0982 \u09aa\u09f0\u09bf\u099a\u09af\u09bc\u0964"
     },
     "media_waiting_sync": {
-      "message": "X-Sense ৰেকৰ্ডিং পটভূমিৰ ছিংকৰ বাবে অপেক্ষাৰত আছে।"
+      "message": "X-Sense \u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0982 \u09aa\u099f\u09ad\u09c2\u09ae\u09bf\u09f0 \u099b\u09bf\u0982\u0995\u09f0 \u09ac\u09be\u09ac\u09c7 \u0985\u09aa\u09c7\u0995\u09cd\u09b7\u09be\u09f0\u09a4 \u0986\u099b\u09c7\u0964"
     },
     "media_playback_url_missing": {
-      "message": "X-Sense ৰেকৰ্ডিঙৰ প্লেবেক URL উপলব্ধ নহয়।"
+      "message": "X-Sense \u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0999\u09f0 \u09aa\u09cd\u09b2\u09c7\u09ac\u09c7\u0995 URL \u0989\u09aa\u09b2\u09ac\u09cd\u09a7 \u09a8\u09b9\u09af\u09bc\u0964"
     },
     "media_cached_unavailable": {
-      "message": "কেশ্বত ৰখা ৰেকৰ্ডিং আৰু উপলব্ধ নহয়।"
+      "message": "\u0995\u09c7\u09b6\u09cd\u09ac\u09a4 \u09f0\u0996\u09be \u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0982 \u0986\u09f0\u09c1 \u0989\u09aa\u09b2\u09ac\u09cd\u09a7 \u09a8\u09b9\u09af\u09bc\u0964"
     },
     "media_direct_url_missing": {
-      "message": "X-Sense ৰেকৰ্ডিঙত প্ৰত্যক্ষ মিডিয়া URL নাছিল।"
+      "message": "X-Sense \u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0999\u09a4 \u09aa\u09cd\u09f0\u09a4\u09cd\u09af\u0995\u09cd\u09b7 \u09ae\u09bf\u09a1\u09bf\u09af\u09bc\u09be URL \u09a8\u09be\u099b\u09bf\u09b2\u0964"
     },
     "media_not_playable": {
-      "message": "X-Sense ৰেকৰ্ডিং ব্ৰাউজাৰত চলাব পৰা মিডিয়া নাছিল।"
+      "message": "X-Sense \u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0982 \u09ac\u09cd\u09f0\u09be\u0989\u099c\u09be\u09f0\u09a4 \u099a\u09b2\u09be\u09ac \u09aa\u09f0\u09be \u09ae\u09bf\u09a1\u09bf\u09af\u09bc\u09be \u09a8\u09be\u099b\u09bf\u09b2\u0964"
     },
     "media_not_hls": {
-      "message": "X-Sense প্ৰত্যক্ষ ৰেকৰ্ডিং HLS প্লেলিষ্ট নাছিল।"
+      "message": "X-Sense \u09aa\u09cd\u09f0\u09a4\u09cd\u09af\u0995\u09cd\u09b7 \u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0982 HLS \u09aa\u09cd\u09b2\u09c7\u09b2\u09bf\u09b7\u09cd\u099f \u09a8\u09be\u099b\u09bf\u09b2\u0964"
     },
     "media_cache_failed": {
-      "message": "X-Sense ৰেকৰ্ডিং মিডিয়া হিচাপে কেশ্ব কৰিব পৰা নগ'ল।"
+      "message": "X-Sense \u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0982 \u09ae\u09bf\u09a1\u09bf\u09af\u09bc\u09be \u09b9\u09bf\u099a\u09be\u09aa\u09c7 \u0995\u09c7\u09b6\u09cd\u09ac \u0995\u09f0\u09bf\u09ac \u09aa\u09f0\u09be \u09a8\u0997'\u09b2\u0964"
     },
     "media_hls_cache_failed": {
-      "message": "X-Sense HLS ৰেকৰ্ডিং মিডিয়া হিচাপে কেশ্ব কৰিব পৰা নগ'ল।"
+      "message": "X-Sense HLS \u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0982 \u09ae\u09bf\u09a1\u09bf\u09af\u09bc\u09be \u09b9\u09bf\u099a\u09be\u09aa\u09c7 \u0995\u09c7\u09b6\u09cd\u09ac \u0995\u09f0\u09bf\u09ac \u09aa\u09f0\u09be \u09a8\u0997'\u09b2\u0964"
     },
     "media_hls_cache_empty": {
-      "message": "X-Sense HLS ৰেকৰ্ডিং কেশ্বে মিডিয়া সৃষ্টি নকৰিলে।"
+      "message": "X-Sense HLS \u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0982 \u0995\u09c7\u09b6\u09cd\u09ac\u09c7 \u09ae\u09bf\u09a1\u09bf\u09af\u09bc\u09be \u09b8\u09c3\u09b7\u09cd\u099f\u09bf \u09a8\u0995\u09f0\u09bf\u09b2\u09c7\u0964"
     },
     "media_hls_segment_failed": {
-      "message": "X-Sense HLS ৰেকৰ্ডিঙৰ প্ৰথম খণ্ড প্লেবেকৰ বাবে প্ৰস্তুত কৰিব পৰা নগ'ল।"
+      "message": "X-Sense HLS \u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0999\u09f0 \u09aa\u09cd\u09f0\u09a5\u09ae \u0996\u09a3\u09cd\u09a1 \u09aa\u09cd\u09b2\u09c7\u09ac\u09c7\u0995\u09f0 \u09ac\u09be\u09ac\u09c7 \u09aa\u09cd\u09f0\u09b8\u09cd\u09a4\u09c1\u09a4 \u0995\u09f0\u09bf\u09ac \u09aa\u09f0\u09be \u09a8\u0997'\u09b2\u0964"
     },
     "webrtc_unsupported": {
-      "message": "কেমেৰাই X-Sense WebRTC সমৰ্থন নকৰে।"
+      "message": "\u0995\u09c7\u09ae\u09c7\u09f0\u09be\u0987 X-Sense WebRTC \u09b8\u09ae\u09f0\u09cd\u09a5\u09a8 \u09a8\u0995\u09f0\u09c7\u0964"
     },
     "webrtc_ticket_unavailable": {
-      "message": "X-Sense WebRTC টিকট পাব পৰা নগ'ল।"
+      "message": "X-Sense WebRTC \u099f\u09bf\u0995\u099f \u09aa\u09be\u09ac \u09aa\u09f0\u09be \u09a8\u0997'\u09b2\u0964"
     },
     "webrtc_ticket_invalid": {
-      "message": "X-Sense WebRTC টিকট বিশ্লেষণ কৰিব পৰা নগ'ল।"
+      "message": "X-Sense WebRTC \u099f\u09bf\u0995\u099f \u09ac\u09bf\u09b6\u09cd\u09b2\u09c7\u09b7\u09a3 \u0995\u09f0\u09bf\u09ac \u09aa\u09f0\u09be \u09a8\u0997'\u09b2\u0964"
     },
     "webrtc_ticket_expired": {
-      "message": "X-Sense WebRTC টিকটৰ ম্যাদ উকলিল।"
+      "message": "X-Sense WebRTC \u099f\u09bf\u0995\u099f\u09f0 \u09ae\u09cd\u09af\u09be\u09a6 \u0989\u0995\u09b2\u09bf\u09b2\u0964"
     },
     "webrtc_start_failed": {
-      "message": "X-Sense WebRTC আৰম্ভ কৰাত বিফল: {error}"
+      "message": "X-Sense WebRTC \u0986\u09f0\u09ae\u09cd\u09ad \u0995\u09f0\u09be\u09a4 \u09ac\u09bf\u09ab\u09b2: {error}"
     },
     "force_arm_not_pending_home": {
-      "message": "ঘৰত অৱস্থাৰ বাবে X-Senseৰ বলপূৰ্বক সুৰক্ষা সক্ৰিয়কৰণ অপেক্ষাৰত নাই"
+      "message": "\u0998\u09f0\u09a4 \u0985\u09f1\u09b8\u09cd\u09a5\u09be\u09f0 \u09ac\u09be\u09ac\u09c7 X-Sense\u09f0 \u09ac\u09b2\u09aa\u09c2\u09f0\u09cd\u09ac\u0995 \u09b8\u09c1\u09f0\u0995\u09cd\u09b7\u09be \u09b8\u0995\u09cd\u09f0\u09bf\u09af\u09bc\u0995\u09f0\u09a3 \u0985\u09aa\u09c7\u0995\u09cd\u09b7\u09be\u09f0\u09a4 \u09a8\u09be\u0987"
     },
     "force_arm_not_pending_away": {
-      "message": "বাহিৰত অৱস্থাৰ বাবে X-Senseৰ বলপূৰ্বক সুৰক্ষা সক্ৰিয়কৰণ অপেক্ষাৰত নাই"
+      "message": "\u09ac\u09be\u09b9\u09bf\u09f0\u09a4 \u0985\u09f1\u09b8\u09cd\u09a5\u09be\u09f0 \u09ac\u09be\u09ac\u09c7 X-Sense\u09f0 \u09ac\u09b2\u09aa\u09c2\u09f0\u09cd\u09ac\u0995 \u09b8\u09c1\u09f0\u0995\u09cd\u09b7\u09be \u09b8\u0995\u09cd\u09f0\u09bf\u09af\u09bc\u0995\u09f0\u09a3 \u0985\u09aa\u09c7\u0995\u09cd\u09b7\u09be\u09f0\u09a4 \u09a8\u09be\u0987"
     },
     "mqtt_subscription_rejected": {
-      "message": "MQTT সদস্যতা নাকচ কৰা হৈছে।"
+      "message": "MQTT \u09b8\u09a6\u09b8\u09cd\u09af\u09a4\u09be \u09a8\u09be\u0995\u099a \u0995\u09f0\u09be \u09b9\u09c8\u099b\u09c7\u0964"
     },
     "fire_drill_firmware_required": {
-      "message": "অগ্নি সতৰ্কতা অনুশীলনৰ বাবে {station} ফাৰ্মৱেৰ {version} বা নতুন লাগে।"
+      "message": "\u0985\u0997\u09cd\u09a8\u09bf \u09b8\u09a4\u09f0\u09cd\u0995\u09a4\u09be \u0985\u09a8\u09c1\u09b6\u09c0\u09b2\u09a8\u09f0 \u09ac\u09be\u09ac\u09c7 {station} \u09ab\u09be\u09f0\u09cd\u09ae\u09f1\u09c7\u09f0 {version} \u09ac\u09be \u09a8\u09a4\u09c1\u09a8 \u09b2\u09be\u0997\u09c7\u0964"
     },
     "broker_firmware_required": {
-      "message": "স্থানীয় MQTT-ৰ বাবে SBS50 ফাৰ্মৱেৰ {version} বা নতুন লাগে।"
+      "message": "\u09b8\u09cd\u09a5\u09be\u09a8\u09c0\u09af\u09bc MQTT-\u09f0 \u09ac\u09be\u09ac\u09c7 SBS50 \u09ab\u09be\u09f0\u09cd\u09ae\u09f1\u09c7\u09f0 {version} \u09ac\u09be \u09a8\u09a4\u09c1\u09a8 \u09b2\u09be\u0997\u09c7\u0964"
     },
     "cloud_command_local_only": {
-      "message": "অগ্নি সতৰ্কতা অনুশীলন ক্লাউড আদেশ; কেৱল স্থানীয় MQTT মোডত উপলব্ধ নহয়।"
+      "message": "\u0985\u0997\u09cd\u09a8\u09bf \u09b8\u09a4\u09f0\u09cd\u0995\u09a4\u09be \u0985\u09a8\u09c1\u09b6\u09c0\u09b2\u09a8 \u0995\u09cd\u09b2\u09be\u0989\u09a1 \u0986\u09a6\u09c7\u09b6; \u0995\u09c7\u09f1\u09b2 \u09b8\u09cd\u09a5\u09be\u09a8\u09c0\u09af\u09bc MQTT \u09ae\u09cb\u09a1\u09a4 \u0989\u09aa\u09b2\u09ac\u09cd\u09a7 \u09a8\u09b9\u09af\u09bc\u0964"
     },
     "mute_co_state_unsafe": {
-      "message": "প্ৰতিবেদিত CO অৱস্থাত {model}ৰ এলাৰ্ম নিঃশব্দ কৰিব নোৱাৰি।"
+      "message": "\u09aa\u09cd\u09f0\u09a4\u09bf\u09ac\u09c7\u09a6\u09bf\u09a4 CO \u0985\u09f1\u09b8\u09cd\u09a5\u09be\u09a4 {model}\u09f0 \u098f\u09b2\u09be\u09f0\u09cd\u09ae \u09a8\u09bf\u0983\u09b6\u09ac\u09cd\u09a6 \u0995\u09f0\u09bf\u09ac \u09a8\u09cb\u09f1\u09be\u09f0\u09bf\u0964"
     }
   },
   "selector": {
@@ -1056,395 +1062,395 @@
     },
     "recording_media_days_order": {
       "options": {
-        "ascending": "ঊৰ্ধ্বক্ৰমত",
-        "descending": "অধঃক্ৰমত"
+        "ascending": "\u098a\u09f0\u09cd\u09a7\u09cd\u09ac\u0995\u09cd\u09f0\u09ae\u09a4",
+        "descending": "\u0985\u09a7\u0983\u0995\u09cd\u09f0\u09ae\u09a4"
       }
     },
     "recording_media_clips_order": {
       "options": {
-        "ascending": "ঊৰ্ধ্বক্ৰমত",
-        "descending": "অধঃক্ৰমত"
+        "ascending": "\u098a\u09f0\u09cd\u09a7\u09cd\u09ac\u0995\u09cd\u09f0\u09ae\u09a4",
+        "descending": "\u0985\u09a7\u0983\u0995\u09cd\u09f0\u09ae\u09a4"
       }
     },
     "recording_cache_mode": {
       "options": {
-        "playback_only": "কেৱল প্লেবেক",
-        "retained": "স্থানীয় ৰেকৰ্ডিং ৰাখক"
+        "playback_only": "\u0995\u09c7\u09f1\u09b2 \u09aa\u09cd\u09b2\u09c7\u09ac\u09c7\u0995",
+        "retained": "\u09b8\u09cd\u09a5\u09be\u09a8\u09c0\u09af\u09bc \u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0982 \u09f0\u09be\u0996\u0995"
       }
     },
     "force_arm_mode": {
       "options": {
-        "home": "ঘৰত",
-        "away": "বাহিৰত"
+        "home": "\u0998\u09f0\u09a4",
+        "away": "\u09ac\u09be\u09b9\u09bf\u09f0\u09a4"
       }
     },
     "drill_alarm_type": {
       "options": {
-        "smoke": "ধোঁৱা",
-        "co": "কাৰ্বন মনোক্সাইড এলাৰ্মৰ অনুশীলন",
-        "gas": "গেছ এলাৰ্মৰ অনুশীলন"
+        "smoke": "\u09a7\u09cb\u0981\u09f1\u09be",
+        "co": "\u0995\u09be\u09f0\u09cd\u09ac\u09a8 \u09ae\u09a8\u09cb\u0995\u09cd\u09b8\u09be\u0987\u09a1 \u098f\u09b2\u09be\u09f0\u09cd\u09ae\u09f0 \u0985\u09a8\u09c1\u09b6\u09c0\u09b2\u09a8",
+        "gas": "\u0997\u09c7\u099b \u098f\u09b2\u09be\u09f0\u09cd\u09ae\u09f0 \u0985\u09a8\u09c1\u09b6\u09c0\u09b2\u09a8"
       }
     }
   },
   "services": {
     "start_fire_drill": {
-      "name": "অগ্নিকাণ্ডৰ অনুশীলন আৰম্ভ কৰক",
-      "description": "সুসংগত ডিটেক্টৰেৰে অনুশীলন আৰম্ভ কৰক। সংযুক্ত এলাৰ্ম বাজিব পাৰে; ক্লাউড সংযোগ প্ৰয়োজন।",
+      "name": "\u0985\u0997\u09cd\u09a8\u09bf\u0995\u09be\u09a3\u09cd\u09a1\u09f0 \u0985\u09a8\u09c1\u09b6\u09c0\u09b2\u09a8 \u0986\u09f0\u09ae\u09cd\u09ad \u0995\u09f0\u0995",
+      "description": "\u09b8\u09c1\u09b8\u0982\u0997\u09a4 \u09a1\u09bf\u099f\u09c7\u0995\u09cd\u099f\u09f0\u09c7\u09f0\u09c7 \u0985\u09a8\u09c1\u09b6\u09c0\u09b2\u09a8 \u0986\u09f0\u09ae\u09cd\u09ad \u0995\u09f0\u0995\u0964 \u09b8\u0982\u09af\u09c1\u0995\u09cd\u09a4 \u098f\u09b2\u09be\u09f0\u09cd\u09ae \u09ac\u09be\u099c\u09bf\u09ac \u09aa\u09be\u09f0\u09c7; \u0995\u09cd\u09b2\u09be\u0989\u09a1 \u09b8\u0982\u09af\u09cb\u0997 \u09aa\u09cd\u09f0\u09af\u09bc\u09cb\u099c\u09a8\u0964",
       "fields": {
         "duration": {
-          "name": "সময় ছেকেণ্ডত",
-          "description": "সময় ছেকেণ্ডত: 30, 60, 90, 120, 180, 300."
+          "name": "\u09b8\u09ae\u09af\u09bc \u099b\u09c7\u0995\u09c7\u09a3\u09cd\u09a1\u09a4",
+          "description": "\u09b8\u09ae\u09af\u09bc \u099b\u09c7\u0995\u09c7\u09a3\u09cd\u09a1\u09a4: 30, 60, 90, 120, 180, 300."
         },
         "alarm_type": {
-          "name": "এলাৰ্মৰ প্ৰকাৰ",
-          "description": "ধোঁৱা / CO / গেছ."
+          "name": "\u098f\u09b2\u09be\u09f0\u09cd\u09ae\u09f0 \u09aa\u09cd\u09f0\u0995\u09be\u09f0",
+          "description": "\u09a7\u09cb\u0981\u09f1\u09be / CO / \u0997\u09c7\u099b."
         }
       }
     },
     "stop_fire_drill": {
-      "name": "অগ্নিকাণ্ডৰ অনুশীলন বন্ধ কৰক",
-      "description": "SBS50/SBS0A/Wi-Fi অনুশীলন বন্ধ কৰে, প্ৰকৃত ধোঁৱাৰ alarm নীৰৱ নকৰে।",
+      "name": "\u0985\u0997\u09cd\u09a8\u09bf\u0995\u09be\u09a3\u09cd\u09a1\u09f0 \u0985\u09a8\u09c1\u09b6\u09c0\u09b2\u09a8 \u09ac\u09a8\u09cd\u09a7 \u0995\u09f0\u0995",
+      "description": "SBS50/SBS0A/Wi-Fi \u0985\u09a8\u09c1\u09b6\u09c0\u09b2\u09a8 \u09ac\u09a8\u09cd\u09a7 \u0995\u09f0\u09c7, \u09aa\u09cd\u09f0\u0995\u09c3\u09a4 \u09a7\u09cb\u0981\u09f1\u09be\u09f0 alarm \u09a8\u09c0\u09f0\u09f1 \u09a8\u0995\u09f0\u09c7\u0964",
       "fields": {
         "alarm_type": {
-          "name": "এলাৰ্মৰ প্ৰকাৰ"
+          "name": "\u098f\u09b2\u09be\u09f0\u09cd\u09ae\u09f0 \u09aa\u09cd\u09f0\u0995\u09be\u09f0"
         }
       }
     },
     "set_night_schedule": {
-      "name": "ৰাতিৰ মোড",
-      "description": "ৰাতিৰ মোড: সক্ৰিয় অৱস্থা; আৰম্ভণিৰ সময় (HH:MM বা HHMM); সমাপ্তিৰ সময় (HH:MM বা HHMM); সপ্তাহৰ দিন (1 = দেওবাৰ, 7 = শনিবাৰ).",
+      "name": "\u09f0\u09be\u09a4\u09bf\u09f0 \u09ae\u09cb\u09a1",
+      "description": "\u09f0\u09be\u09a4\u09bf\u09f0 \u09ae\u09cb\u09a1: \u09b8\u0995\u09cd\u09f0\u09bf\u09af\u09bc \u0985\u09f1\u09b8\u09cd\u09a5\u09be; \u0986\u09f0\u09ae\u09cd\u09ad\u09a3\u09bf\u09f0 \u09b8\u09ae\u09af\u09bc (HH:MM \u09ac\u09be HHMM); \u09b8\u09ae\u09be\u09aa\u09cd\u09a4\u09bf\u09f0 \u09b8\u09ae\u09af\u09bc (HH:MM \u09ac\u09be HHMM); \u09b8\u09aa\u09cd\u09a4\u09be\u09b9\u09f0 \u09a6\u09bf\u09a8 (1 = \u09a6\u09c7\u0993\u09ac\u09be\u09f0, 7 = \u09b6\u09a8\u09bf\u09ac\u09be\u09f0).",
       "fields": {
         "enabled": {
-          "name": "সক্ৰিয় অৱস্থা"
+          "name": "\u09b8\u0995\u09cd\u09f0\u09bf\u09af\u09bc \u0985\u09f1\u09b8\u09cd\u09a5\u09be"
         },
         "start_time": {
-          "name": "আৰম্ভণিৰ সময় (HH:MM বা HHMM)"
+          "name": "\u0986\u09f0\u09ae\u09cd\u09ad\u09a3\u09bf\u09f0 \u09b8\u09ae\u09af\u09bc (HH:MM \u09ac\u09be HHMM)"
         },
         "end_time": {
-          "name": "সমাপ্তিৰ সময় (HH:MM বা HHMM)"
+          "name": "\u09b8\u09ae\u09be\u09aa\u09cd\u09a4\u09bf\u09f0 \u09b8\u09ae\u09af\u09bc (HH:MM \u09ac\u09be HHMM)"
         },
         "days": {
-          "name": "সপ্তাহৰ দিন (1 = দেওবাৰ, 7 = শনিবাৰ)"
+          "name": "\u09b8\u09aa\u09cd\u09a4\u09be\u09b9\u09f0 \u09a6\u09bf\u09a8 (1 = \u09a6\u09c7\u0993\u09ac\u09be\u09f0, 7 = \u09b6\u09a8\u09bf\u09ac\u09be\u09f0)"
         }
       }
     },
     "force_arm": {
       "fields": {
         "mode": {
-          "name": "সুৰক্ষা সক্ৰিয় কৰাৰ অৱস্থা"
+          "name": "\u09b8\u09c1\u09f0\u0995\u09cd\u09b7\u09be \u09b8\u0995\u09cd\u09f0\u09bf\u09af\u09bc \u0995\u09f0\u09be\u09f0 \u0985\u09f1\u09b8\u09cd\u09a5\u09be"
         }
       },
-      "name": "জোৰকৈ সুৰক্ষা সক্ৰিয় কৰক",
-      "description": "খোলা চেন্সৰৰ বাবে বাধাপ্ৰাপ্ত হৈ থকা ঘৰত বা বাহিৰত অৱস্থাৰ সুৰক্ষা সক্ৰিয় কৰাৰ অনুৰোধ নিশ্চিত কৰক। খোলা চেন্সৰসমূহ এৰি যোৱা হ'ব।"
+      "name": "\u099c\u09cb\u09f0\u0995\u09c8 \u09b8\u09c1\u09f0\u0995\u09cd\u09b7\u09be \u09b8\u0995\u09cd\u09f0\u09bf\u09af\u09bc \u0995\u09f0\u0995",
+      "description": "\u0996\u09cb\u09b2\u09be \u099a\u09c7\u09a8\u09cd\u09b8\u09f0\u09f0 \u09ac\u09be\u09ac\u09c7 \u09ac\u09be\u09a7\u09be\u09aa\u09cd\u09f0\u09be\u09aa\u09cd\u09a4 \u09b9\u09c8 \u09a5\u0995\u09be \u0998\u09f0\u09a4 \u09ac\u09be \u09ac\u09be\u09b9\u09bf\u09f0\u09a4 \u0985\u09f1\u09b8\u09cd\u09a5\u09be\u09f0 \u09b8\u09c1\u09f0\u0995\u09cd\u09b7\u09be \u09b8\u0995\u09cd\u09f0\u09bf\u09af\u09bc \u0995\u09f0\u09be\u09f0 \u0985\u09a8\u09c1\u09f0\u09cb\u09a7 \u09a8\u09bf\u09b6\u09cd\u099a\u09bf\u09a4 \u0995\u09f0\u0995\u0964 \u0996\u09cb\u09b2\u09be \u099a\u09c7\u09a8\u09cd\u09b8\u09f0\u09b8\u09ae\u09c2\u09b9 \u098f\u09f0\u09bf \u09af\u09cb\u09f1\u09be \u09b9'\u09ac\u0964"
     },
     "force_arm_now": {
       "fields": {
         "mode": {
-          "name": "সুৰক্ষা সক্ৰিয় কৰাৰ অৱস্থা"
+          "name": "\u09b8\u09c1\u09f0\u0995\u09cd\u09b7\u09be \u09b8\u0995\u09cd\u09f0\u09bf\u09af\u09bc \u0995\u09f0\u09be\u09f0 \u0985\u09f1\u09b8\u09cd\u09a5\u09be"
         }
       },
-      "name": "এতিয়াই জোৰকৈ সুৰক্ষা সক্ৰিয় কৰক",
-      "description": "নিশ্চিতকৰণ নিবিচৰাকৈ খোলা চেন্সৰসমূহ এৰি ঘৰত বা বাহিৰত অৱস্থাত তৎক্ষণাৎ সুৰক্ষা সক্ৰিয় কৰক।"
+      "name": "\u098f\u09a4\u09bf\u09af\u09bc\u09be\u0987 \u099c\u09cb\u09f0\u0995\u09c8 \u09b8\u09c1\u09f0\u0995\u09cd\u09b7\u09be \u09b8\u0995\u09cd\u09f0\u09bf\u09af\u09bc \u0995\u09f0\u0995",
+      "description": "\u09a8\u09bf\u09b6\u09cd\u099a\u09bf\u09a4\u0995\u09f0\u09a3 \u09a8\u09bf\u09ac\u09bf\u099a\u09f0\u09be\u0995\u09c8 \u0996\u09cb\u09b2\u09be \u099a\u09c7\u09a8\u09cd\u09b8\u09f0\u09b8\u09ae\u09c2\u09b9 \u098f\u09f0\u09bf \u0998\u09f0\u09a4 \u09ac\u09be \u09ac\u09be\u09b9\u09bf\u09f0\u09a4 \u0985\u09f1\u09b8\u09cd\u09a5\u09be\u09a4 \u09a4\u09ce\u0995\u09cd\u09b7\u09a3\u09be\u09ce \u09b8\u09c1\u09f0\u0995\u09cd\u09b7\u09be \u09b8\u0995\u09cd\u09f0\u09bf\u09af\u09bc \u0995\u09f0\u0995\u0964"
     },
     "trigger_sos": {
-      "name": "জৰুৰীকালীন SOS এলাৰ্ম বজাওক",
-      "description": "SBS50-ৰ জৰুৰীকালীন SOS এলাৰ্ম তৎক্ষণাৎ বজাওক।"
+      "name": "\u099c\u09f0\u09c1\u09f0\u09c0\u0995\u09be\u09b2\u09c0\u09a8 SOS \u098f\u09b2\u09be\u09f0\u09cd\u09ae \u09ac\u099c\u09be\u0993\u0995",
+      "description": "SBS50-\u09f0 \u099c\u09f0\u09c1\u09f0\u09c0\u0995\u09be\u09b2\u09c0\u09a8 SOS \u098f\u09b2\u09be\u09f0\u09cd\u09ae \u09a4\u09ce\u0995\u09cd\u09b7\u09a3\u09be\u09ce \u09ac\u099c\u09be\u0993\u0995\u0964"
     },
     "cancel_sos": {
-      "name": "জৰুৰীকালীন SOS এলাৰ্ম বাতিল কৰক",
-      "description": "SBS50-ৰ সক্ৰিয় জৰুৰীকালীন SOS এলাৰ্ম বাতিল কৰক।"
+      "name": "\u099c\u09f0\u09c1\u09f0\u09c0\u0995\u09be\u09b2\u09c0\u09a8 SOS \u098f\u09b2\u09be\u09f0\u09cd\u09ae \u09ac\u09be\u09a4\u09bf\u09b2 \u0995\u09f0\u0995",
+      "description": "SBS50-\u09f0 \u09b8\u0995\u09cd\u09f0\u09bf\u09af\u09bc \u099c\u09f0\u09c1\u09f0\u09c0\u0995\u09be\u09b2\u09c0\u09a8 SOS \u098f\u09b2\u09be\u09f0\u09cd\u09ae \u09ac\u09be\u09a4\u09bf\u09b2 \u0995\u09f0\u0995\u0964"
     },
     "cancel_alarm": {
-      "name": "সক্ৰিয় এলাৰ্ম বাতিল কৰক",
-      "description": "SBS50-ৰ সক্ৰিয় চেন্সৰ এলাৰ্ম বাতিল কৰক।"
+      "name": "\u09b8\u0995\u09cd\u09f0\u09bf\u09af\u09bc \u098f\u09b2\u09be\u09f0\u09cd\u09ae \u09ac\u09be\u09a4\u09bf\u09b2 \u0995\u09f0\u0995",
+      "description": "SBS50-\u09f0 \u09b8\u0995\u09cd\u09f0\u09bf\u09af\u09bc \u099a\u09c7\u09a8\u09cd\u09b8\u09f0 \u098f\u09b2\u09be\u09f0\u09cd\u09ae \u09ac\u09be\u09a4\u09bf\u09b2 \u0995\u09f0\u0995\u0964"
     },
     "set_sos_sound": {
       "fields": {
         "audible": {
-          "name": "শব্দযুক্ত SOS এলাৰ্ম"
+          "name": "\u09b6\u09ac\u09cd\u09a6\u09af\u09c1\u0995\u09cd\u09a4 SOS \u098f\u09b2\u09be\u09f0\u09cd\u09ae"
         }
       },
-      "name": "SOS-ৰ শব্দ নিৰ্ধাৰণ কৰক",
-      "description": "SOS-এ কেৱল লাইট জিলিকাব নে লগতে বুজাৰো বজাব, সেয়া বাছক।"
+      "name": "SOS-\u09f0 \u09b6\u09ac\u09cd\u09a6 \u09a8\u09bf\u09f0\u09cd\u09a7\u09be\u09f0\u09a3 \u0995\u09f0\u0995",
+      "description": "SOS-\u098f \u0995\u09c7\u09f1\u09b2 \u09b2\u09be\u0987\u099f \u099c\u09bf\u09b2\u09bf\u0995\u09be\u09ac \u09a8\u09c7 \u09b2\u0997\u09a4\u09c7 \u09ac\u09c1\u099c\u09be\u09f0\u09cb \u09ac\u099c\u09be\u09ac, \u09b8\u09c7\u09af\u09bc\u09be \u09ac\u09be\u099b\u0995\u0964"
     },
     "refresh_recordings": {
       "fields": {
         "entry_id": {
-          "name": "বিন্যাস প্ৰৱিষ্টিৰ ID",
-          "description": "সকলো X-Sense একাউণ্টত প্ৰয়োগ কৰিবলৈ খালী ৰাখক।"
+          "name": "\u09ac\u09bf\u09a8\u09cd\u09af\u09be\u09b8 \u09aa\u09cd\u09f0\u09f1\u09bf\u09b7\u09cd\u099f\u09bf\u09f0 ID",
+          "description": "\u09b8\u0995\u09b2\u09cb X-Sense \u098f\u0995\u09be\u0989\u09a3\u09cd\u099f\u09a4 \u09aa\u09cd\u09f0\u09af\u09bc\u09cb\u0997 \u0995\u09f0\u09bf\u09ac\u09b2\u09c8 \u0996\u09be\u09b2\u09c0 \u09f0\u09be\u0996\u0995\u0964"
         }
       },
-      "name": "ৰেকৰ্ডিংসমূহ সতেজ কৰক",
-      "description": "কাষৰ বাৰ আৰু মিডিয়া ব্ৰাউজাৰে ব্যৱহাৰ কৰা কেমেৰাৰ ৰেকৰ্ডিং সূচী সতেজ কৰক।"
+      "name": "\u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0982\u09b8\u09ae\u09c2\u09b9 \u09b8\u09a4\u09c7\u099c \u0995\u09f0\u0995",
+      "description": "\u0995\u09be\u09b7\u09f0 \u09ac\u09be\u09f0 \u0986\u09f0\u09c1 \u09ae\u09bf\u09a1\u09bf\u09af\u09bc\u09be \u09ac\u09cd\u09f0\u09be\u0989\u099c\u09be\u09f0\u09c7 \u09ac\u09cd\u09af\u09f1\u09b9\u09be\u09f0 \u0995\u09f0\u09be \u0995\u09c7\u09ae\u09c7\u09f0\u09be\u09f0 \u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0982 \u09b8\u09c2\u099a\u09c0 \u09b8\u09a4\u09c7\u099c \u0995\u09f0\u0995\u0964"
     },
     "cache_recordings": {
       "fields": {
         "entry_id": {
-          "name": "বিন্যাস প্ৰৱিষ্টিৰ ID",
-          "description": "সকলো X-Sense একাউণ্টত প্ৰয়োগ কৰিবলৈ খালী ৰাখক।"
+          "name": "\u09ac\u09bf\u09a8\u09cd\u09af\u09be\u09b8 \u09aa\u09cd\u09f0\u09f1\u09bf\u09b7\u09cd\u099f\u09bf\u09f0 ID",
+          "description": "\u09b8\u0995\u09b2\u09cb X-Sense \u098f\u0995\u09be\u0989\u09a3\u09cd\u099f\u09a4 \u09aa\u09cd\u09f0\u09af\u09bc\u09cb\u0997 \u0995\u09f0\u09bf\u09ac\u09b2\u09c8 \u0996\u09be\u09b2\u09c0 \u09f0\u09be\u0996\u0995\u0964"
         }
       },
-      "name": "ৰেকৰ্ডিংসমূহ কেশ্বত ৰাখক",
-      "description": "স্থানীয়ভাৱে ৰাখিবলৈ কেমেৰাৰ ৰেকৰ্ডিংসমূহ ডাউনলোড কৰক। ইয়াৰ বাবে স্থানীয় ৰেকৰ্ডিং ৰাখক অৱস্থা প্ৰয়োজন।"
+      "name": "\u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0982\u09b8\u09ae\u09c2\u09b9 \u0995\u09c7\u09b6\u09cd\u09ac\u09a4 \u09f0\u09be\u0996\u0995",
+      "description": "\u09b8\u09cd\u09a5\u09be\u09a8\u09c0\u09af\u09bc\u09ad\u09be\u09f1\u09c7 \u09f0\u09be\u0996\u09bf\u09ac\u09b2\u09c8 \u0995\u09c7\u09ae\u09c7\u09f0\u09be\u09f0 \u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0982\u09b8\u09ae\u09c2\u09b9 \u09a1\u09be\u0989\u09a8\u09b2\u09cb\u09a1 \u0995\u09f0\u0995\u0964 \u0987\u09af\u09bc\u09be\u09f0 \u09ac\u09be\u09ac\u09c7 \u09b8\u09cd\u09a5\u09be\u09a8\u09c0\u09af\u09bc \u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0982 \u09f0\u09be\u0996\u0995 \u0985\u09f1\u09b8\u09cd\u09a5\u09be \u09aa\u09cd\u09f0\u09af\u09bc\u09cb\u099c\u09a8\u0964"
     },
     "clear_recordings_cache": {
       "fields": {
         "entry_id": {
-          "name": "বিন্যাস প্ৰৱিষ্টিৰ ID",
-          "description": "সকলো X-Sense একাউণ্টত প্ৰয়োগ কৰিবলৈ খালী ৰাখক।"
+          "name": "\u09ac\u09bf\u09a8\u09cd\u09af\u09be\u09b8 \u09aa\u09cd\u09f0\u09f1\u09bf\u09b7\u09cd\u099f\u09bf\u09f0 ID",
+          "description": "\u09b8\u0995\u09b2\u09cb X-Sense \u098f\u0995\u09be\u0989\u09a3\u09cd\u099f\u09a4 \u09aa\u09cd\u09f0\u09af\u09bc\u09cb\u0997 \u0995\u09f0\u09bf\u09ac\u09b2\u09c8 \u0996\u09be\u09b2\u09c0 \u09f0\u09be\u0996\u0995\u0964"
         }
       },
-      "name": "ৰেকৰ্ডিংসমূহৰ কেশ্ব খালী কৰক",
-      "description": "স্থানীয় ৰেকৰ্ডিং সূচী, ভিডিঅ' আৰু থাম্বনেইলসমূহ মচক। ক্লাউড আৰু SD কাৰ্ডৰ ৰেকৰ্ডিংসমূহ অপৰিৱৰ্তিত থাকিব।"
+      "name": "\u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0982\u09b8\u09ae\u09c2\u09b9\u09f0 \u0995\u09c7\u09b6\u09cd\u09ac \u0996\u09be\u09b2\u09c0 \u0995\u09f0\u0995",
+      "description": "\u09b8\u09cd\u09a5\u09be\u09a8\u09c0\u09af\u09bc \u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0982 \u09b8\u09c2\u099a\u09c0, \u09ad\u09bf\u09a1\u09bf\u0985' \u0986\u09f0\u09c1 \u09a5\u09be\u09ae\u09cd\u09ac\u09a8\u09c7\u0987\u09b2\u09b8\u09ae\u09c2\u09b9 \u09ae\u099a\u0995\u0964 \u0995\u09cd\u09b2\u09be\u0989\u09a1 \u0986\u09f0\u09c1 SD \u0995\u09be\u09f0\u09cd\u09a1\u09f0 \u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0982\u09b8\u09ae\u09c2\u09b9 \u0985\u09aa\u09f0\u09bf\u09f1\u09f0\u09cd\u09a4\u09bf\u09a4 \u09a5\u09be\u0995\u09bf\u09ac\u0964"
     },
     "query_light_schedules": {
-      "name": "লাইটৰ সময়সূচীসমূহ বিচাৰক",
-      "description": "লাইটৰ সময়সূচীসমূহ বিচাৰক। SBS50-ৰ লাইটৰ পাৱাৰ চুইচটো লক্ষ্য হিচাপে বাছক।"
+      "name": "\u09b2\u09be\u0987\u099f\u09f0 \u09b8\u09ae\u09af\u09bc\u09b8\u09c2\u099a\u09c0\u09b8\u09ae\u09c2\u09b9 \u09ac\u09bf\u099a\u09be\u09f0\u0995",
+      "description": "\u09b2\u09be\u0987\u099f\u09f0 \u09b8\u09ae\u09af\u09bc\u09b8\u09c2\u099a\u09c0\u09b8\u09ae\u09c2\u09b9 \u09ac\u09bf\u099a\u09be\u09f0\u0995\u0964 SBS50-\u09f0 \u09b2\u09be\u0987\u099f\u09f0 \u09aa\u09be\u09f1\u09be\u09f0 \u099a\u09c1\u0987\u099a\u099f\u09cb \u09b2\u0995\u09cd\u09b7\u09cd\u09af \u09b9\u09bf\u099a\u09be\u09aa\u09c7 \u09ac\u09be\u099b\u0995\u0964"
     },
     "create_light_schedule": {
       "fields": {
         "name": {
-          "name": "প্ৰদৰ্শিত নাম"
+          "name": "\u09aa\u09cd\u09f0\u09a6\u09f0\u09cd\u09b6\u09bf\u09a4 \u09a8\u09be\u09ae"
         },
         "start_time": {
-          "name": "আৰম্ভণিৰ সময় (HH:MM বা HHMM)"
+          "name": "\u0986\u09f0\u09ae\u09cd\u09ad\u09a3\u09bf\u09f0 \u09b8\u09ae\u09af\u09bc (HH:MM \u09ac\u09be HHMM)"
         },
         "end_time": {
-          "name": "সমাপ্তিৰ সময় (HH:MM বা HHMM)"
+          "name": "\u09b8\u09ae\u09be\u09aa\u09cd\u09a4\u09bf\u09f0 \u09b8\u09ae\u09af\u09bc (HH:MM \u09ac\u09be HHMM)"
         },
         "week_days": {
-          "name": "সপ্তাহৰ দিন (1 = দেওবাৰ, 7 = শনিবাৰ)"
+          "name": "\u09b8\u09aa\u09cd\u09a4\u09be\u09b9\u09f0 \u09a6\u09bf\u09a8 (1 = \u09a6\u09c7\u0993\u09ac\u09be\u09f0, 7 = \u09b6\u09a8\u09bf\u09ac\u09be\u09f0)"
         },
         "enabled": {
-          "name": "সক্ৰিয় অৱস্থা"
+          "name": "\u09b8\u0995\u09cd\u09f0\u09bf\u09af\u09bc \u0985\u09f1\u09b8\u09cd\u09a5\u09be"
         },
         "time_zone": {
-          "name": "সময় অঞ্চল"
+          "name": "\u09b8\u09ae\u09af\u09bc \u0985\u099e\u09cd\u099a\u09b2"
         }
       },
-      "name": "লাইটৰ সময়সূচী সৃষ্টি কৰক",
-      "description": "লাইটৰ সময়সূচী সৃষ্টি কৰক। SBS50-ৰ লাইটৰ পাৱাৰ চুইচটো লক্ষ্য হিচাপে বাছক।"
+      "name": "\u09b2\u09be\u0987\u099f\u09f0 \u09b8\u09ae\u09af\u09bc\u09b8\u09c2\u099a\u09c0 \u09b8\u09c3\u09b7\u09cd\u099f\u09bf \u0995\u09f0\u0995",
+      "description": "\u09b2\u09be\u0987\u099f\u09f0 \u09b8\u09ae\u09af\u09bc\u09b8\u09c2\u099a\u09c0 \u09b8\u09c3\u09b7\u09cd\u099f\u09bf \u0995\u09f0\u0995\u0964 SBS50-\u09f0 \u09b2\u09be\u0987\u099f\u09f0 \u09aa\u09be\u09f1\u09be\u09f0 \u099a\u09c1\u0987\u099a\u099f\u09cb \u09b2\u0995\u09cd\u09b7\u09cd\u09af \u09b9\u09bf\u099a\u09be\u09aa\u09c7 \u09ac\u09be\u099b\u0995\u0964"
     },
     "update_light_schedule": {
       "fields": {
         "schedule_id": {
-          "name": "সময়সূচীৰ পৰিচয়ক"
+          "name": "\u09b8\u09ae\u09af\u09bc\u09b8\u09c2\u099a\u09c0\u09f0 \u09aa\u09f0\u09bf\u099a\u09af\u09bc\u0995"
         },
         "start_time": {
-          "name": "আৰম্ভণিৰ সময় (HH:MM বা HHMM)"
+          "name": "\u0986\u09f0\u09ae\u09cd\u09ad\u09a3\u09bf\u09f0 \u09b8\u09ae\u09af\u09bc (HH:MM \u09ac\u09be HHMM)"
         },
         "end_time": {
-          "name": "সমাপ্তিৰ সময় (HH:MM বা HHMM)"
+          "name": "\u09b8\u09ae\u09be\u09aa\u09cd\u09a4\u09bf\u09f0 \u09b8\u09ae\u09af\u09bc (HH:MM \u09ac\u09be HHMM)"
         },
         "week_days": {
-          "name": "সপ্তাহৰ দিন (1 = দেওবাৰ, 7 = শনিবাৰ)"
+          "name": "\u09b8\u09aa\u09cd\u09a4\u09be\u09b9\u09f0 \u09a6\u09bf\u09a8 (1 = \u09a6\u09c7\u0993\u09ac\u09be\u09f0, 7 = \u09b6\u09a8\u09bf\u09ac\u09be\u09f0)"
         },
         "enabled": {
-          "name": "সক্ৰিয় অৱস্থা"
+          "name": "\u09b8\u0995\u09cd\u09f0\u09bf\u09af\u09bc \u0985\u09f1\u09b8\u09cd\u09a5\u09be"
         },
         "time_zone": {
-          "name": "সময় অঞ্চল"
+          "name": "\u09b8\u09ae\u09af\u09bc \u0985\u099e\u09cd\u099a\u09b2"
         }
       },
-      "name": "লাইটৰ সময়সূচী আপডেট কৰক",
-      "description": "লাইটৰ সময়সূচী আপডেট কৰক। SBS50-ৰ লাইটৰ পাৱাৰ চুইচটো লক্ষ্য হিচাপে বাছক।"
+      "name": "\u09b2\u09be\u0987\u099f\u09f0 \u09b8\u09ae\u09af\u09bc\u09b8\u09c2\u099a\u09c0 \u0986\u09aa\u09a1\u09c7\u099f \u0995\u09f0\u0995",
+      "description": "\u09b2\u09be\u0987\u099f\u09f0 \u09b8\u09ae\u09af\u09bc\u09b8\u09c2\u099a\u09c0 \u0986\u09aa\u09a1\u09c7\u099f \u0995\u09f0\u0995\u0964 SBS50-\u09f0 \u09b2\u09be\u0987\u099f\u09f0 \u09aa\u09be\u09f1\u09be\u09f0 \u099a\u09c1\u0987\u099a\u099f\u09cb \u09b2\u0995\u09cd\u09b7\u09cd\u09af \u09b9\u09bf\u099a\u09be\u09aa\u09c7 \u09ac\u09be\u099b\u0995\u0964"
     },
     "rename_light_schedule": {
       "fields": {
         "schedule_id": {
-          "name": "সময়সূচীৰ পৰিচয়ক"
+          "name": "\u09b8\u09ae\u09af\u09bc\u09b8\u09c2\u099a\u09c0\u09f0 \u09aa\u09f0\u09bf\u099a\u09af\u09bc\u0995"
         },
         "name": {
-          "name": "প্ৰদৰ্শিত নাম"
+          "name": "\u09aa\u09cd\u09f0\u09a6\u09f0\u09cd\u09b6\u09bf\u09a4 \u09a8\u09be\u09ae"
         }
       },
-      "name": "লাইটৰ সময়সূচীৰ নাম সলনি কৰক",
-      "description": "লাইটৰ সময়সূচীৰ নাম সলনি কৰক। SBS50-ৰ লাইটৰ পাৱাৰ চুইচটো লক্ষ্য হিচাপে বাছক।"
+      "name": "\u09b2\u09be\u0987\u099f\u09f0 \u09b8\u09ae\u09af\u09bc\u09b8\u09c2\u099a\u09c0\u09f0 \u09a8\u09be\u09ae \u09b8\u09b2\u09a8\u09bf \u0995\u09f0\u0995",
+      "description": "\u09b2\u09be\u0987\u099f\u09f0 \u09b8\u09ae\u09af\u09bc\u09b8\u09c2\u099a\u09c0\u09f0 \u09a8\u09be\u09ae \u09b8\u09b2\u09a8\u09bf \u0995\u09f0\u0995\u0964 SBS50-\u09f0 \u09b2\u09be\u0987\u099f\u09f0 \u09aa\u09be\u09f1\u09be\u09f0 \u099a\u09c1\u0987\u099a\u099f\u09cb \u09b2\u0995\u09cd\u09b7\u09cd\u09af \u09b9\u09bf\u099a\u09be\u09aa\u09c7 \u09ac\u09be\u099b\u0995\u0964"
     },
     "delete_light_schedule": {
       "fields": {
         "schedule_id": {
-          "name": "সময়সূচীৰ পৰিচয়ক"
+          "name": "\u09b8\u09ae\u09af\u09bc\u09b8\u09c2\u099a\u09c0\u09f0 \u09aa\u09f0\u09bf\u099a\u09af\u09bc\u0995"
         }
       },
-      "name": "লাইটৰ সময়সূচী মচক",
-      "description": "লাইটৰ সময়সূচী মচক। SBS50-ৰ লাইটৰ পাৱাৰ চুইচটো লক্ষ্য হিচাপে বাছক।"
+      "name": "\u09b2\u09be\u0987\u099f\u09f0 \u09b8\u09ae\u09af\u09bc\u09b8\u09c2\u099a\u09c0 \u09ae\u099a\u0995",
+      "description": "\u09b2\u09be\u0987\u099f\u09f0 \u09b8\u09ae\u09af\u09bc\u09b8\u09c2\u099a\u09c0 \u09ae\u099a\u0995\u0964 SBS50-\u09f0 \u09b2\u09be\u0987\u099f\u09f0 \u09aa\u09be\u09f1\u09be\u09f0 \u099a\u09c1\u0987\u099a\u099f\u09cb \u09b2\u0995\u09cd\u09b7\u09cd\u09af \u09b9\u09bf\u099a\u09be\u09aa\u09c7 \u09ac\u09be\u099b\u0995\u0964"
     },
     "query_mailbox_schedules": {
-      "name": "ডাকৰ সোঁৱৰণী (SMA0A): Query mailbox schedules",
-      "description": "ডাকৰ সোঁৱৰণী (SMA0A). Query schedules. Target the SMA0A Mail Notice switch."
+      "name": "\u09a1\u09be\u0995\u09f0 \u09b8\u09cb\u0981\u09f1\u09f0\u09a3\u09c0 (SMA0A): Query mailbox schedules",
+      "description": "\u09a1\u09be\u0995\u09f0 \u09b8\u09cb\u0981\u09f1\u09f0\u09a3\u09c0 (SMA0A). Query schedules. Target the SMA0A Mail Notice switch."
     },
     "create_mailbox_schedule": {
-      "name": "ডাকৰ সোঁৱৰণী (SMA0A): Create mailbox schedule",
-      "description": "ডাকৰ সোঁৱৰণী (SMA0A). Create a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "\u09a1\u09be\u0995\u09f0 \u09b8\u09cb\u0981\u09f1\u09f0\u09a3\u09c0 (SMA0A): Create mailbox schedule",
+      "description": "\u09a1\u09be\u0995\u09f0 \u09b8\u09cb\u0981\u09f1\u09f0\u09a3\u09c0 (SMA0A). Create a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "name": {
-          "name": "প্ৰদৰ্শিত নাম"
+          "name": "\u09aa\u09cd\u09f0\u09a6\u09f0\u09cd\u09b6\u09bf\u09a4 \u09a8\u09be\u09ae"
         },
         "start_time": {
-          "name": "আৰম্ভণিৰ সময় (HH:MM বা HHMM)"
+          "name": "\u0986\u09f0\u09ae\u09cd\u09ad\u09a3\u09bf\u09f0 \u09b8\u09ae\u09af\u09bc (HH:MM \u09ac\u09be HHMM)"
         },
         "end_time": {
-          "name": "সমাপ্তিৰ সময় (HH:MM বা HHMM)"
+          "name": "\u09b8\u09ae\u09be\u09aa\u09cd\u09a4\u09bf\u09f0 \u09b8\u09ae\u09af\u09bc (HH:MM \u09ac\u09be HHMM)"
         },
         "week_days": {
-          "name": "সপ্তাহৰ দিন (1 = দেওবাৰ, 7 = শনিবাৰ)"
+          "name": "\u09b8\u09aa\u09cd\u09a4\u09be\u09b9\u09f0 \u09a6\u09bf\u09a8 (1 = \u09a6\u09c7\u0993\u09ac\u09be\u09f0, 7 = \u09b6\u09a8\u09bf\u09ac\u09be\u09f0)"
         },
         "enabled": {
-          "name": "সক্ৰিয় অৱস্থা"
+          "name": "\u09b8\u0995\u09cd\u09f0\u09bf\u09af\u09bc \u0985\u09f1\u09b8\u09cd\u09a5\u09be"
         },
         "time_zone": {
-          "name": "সময় অঞ্চল"
+          "name": "\u09b8\u09ae\u09af\u09bc \u0985\u099e\u09cd\u099a\u09b2"
         }
       }
     },
     "update_mailbox_schedule": {
-      "name": "ডাকৰ সোঁৱৰণী (SMA0A): Update mailbox schedule",
-      "description": "ডাকৰ সোঁৱৰণী (SMA0A). Update a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "\u09a1\u09be\u0995\u09f0 \u09b8\u09cb\u0981\u09f1\u09f0\u09a3\u09c0 (SMA0A): Update mailbox schedule",
+      "description": "\u09a1\u09be\u0995\u09f0 \u09b8\u09cb\u0981\u09f1\u09f0\u09a3\u09c0 (SMA0A). Update a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "schedule_id": {
-          "name": "সময়সূচীৰ পৰিচয়ক"
+          "name": "\u09b8\u09ae\u09af\u09bc\u09b8\u09c2\u099a\u09c0\u09f0 \u09aa\u09f0\u09bf\u099a\u09af\u09bc\u0995"
         },
         "start_time": {
-          "name": "আৰম্ভণিৰ সময় (HH:MM বা HHMM)"
+          "name": "\u0986\u09f0\u09ae\u09cd\u09ad\u09a3\u09bf\u09f0 \u09b8\u09ae\u09af\u09bc (HH:MM \u09ac\u09be HHMM)"
         },
         "end_time": {
-          "name": "সমাপ্তিৰ সময় (HH:MM বা HHMM)"
+          "name": "\u09b8\u09ae\u09be\u09aa\u09cd\u09a4\u09bf\u09f0 \u09b8\u09ae\u09af\u09bc (HH:MM \u09ac\u09be HHMM)"
         },
         "week_days": {
-          "name": "সপ্তাহৰ দিন (1 = দেওবাৰ, 7 = শনিবাৰ)"
+          "name": "\u09b8\u09aa\u09cd\u09a4\u09be\u09b9\u09f0 \u09a6\u09bf\u09a8 (1 = \u09a6\u09c7\u0993\u09ac\u09be\u09f0, 7 = \u09b6\u09a8\u09bf\u09ac\u09be\u09f0)"
         },
         "enabled": {
-          "name": "সক্ৰিয় অৱস্থা"
+          "name": "\u09b8\u0995\u09cd\u09f0\u09bf\u09af\u09bc \u0985\u09f1\u09b8\u09cd\u09a5\u09be"
         },
         "time_zone": {
-          "name": "সময় অঞ্চল"
+          "name": "\u09b8\u09ae\u09af\u09bc \u0985\u099e\u09cd\u099a\u09b2"
         }
       }
     },
     "rename_mailbox_schedule": {
-      "name": "ডাকৰ সোঁৱৰণী (SMA0A): Rename mailbox schedule",
-      "description": "ডাকৰ সোঁৱৰণী (SMA0A). Rename a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "\u09a1\u09be\u0995\u09f0 \u09b8\u09cb\u0981\u09f1\u09f0\u09a3\u09c0 (SMA0A): Rename mailbox schedule",
+      "description": "\u09a1\u09be\u0995\u09f0 \u09b8\u09cb\u0981\u09f1\u09f0\u09a3\u09c0 (SMA0A). Rename a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "schedule_id": {
-          "name": "সময়সূচীৰ পৰিচয়ক"
+          "name": "\u09b8\u09ae\u09af\u09bc\u09b8\u09c2\u099a\u09c0\u09f0 \u09aa\u09f0\u09bf\u099a\u09af\u09bc\u0995"
         },
         "name": {
-          "name": "প্ৰদৰ্শিত নাম"
+          "name": "\u09aa\u09cd\u09f0\u09a6\u09f0\u09cd\u09b6\u09bf\u09a4 \u09a8\u09be\u09ae"
         }
       }
     },
     "delete_mailbox_schedule": {
-      "name": "ডাকৰ সোঁৱৰণী (SMA0A): Delete mailbox schedule",
-      "description": "ডাকৰ সোঁৱৰণী (SMA0A). Delete a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "\u09a1\u09be\u0995\u09f0 \u09b8\u09cb\u0981\u09f1\u09f0\u09a3\u09c0 (SMA0A): Delete mailbox schedule",
+      "description": "\u09a1\u09be\u0995\u09f0 \u09b8\u09cb\u0981\u09f1\u09f0\u09a3\u09c0 (SMA0A). Delete a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "schedule_id": {
-          "name": "সময়সূচীৰ পৰিচয়ক"
+          "name": "\u09b8\u09ae\u09af\u09bc\u09b8\u09c2\u099a\u09c0\u09f0 \u09aa\u09f0\u09bf\u099a\u09af\u09bc\u0995"
         }
       }
     },
     "query_light_groups": {
-      "name": "লাইটৰ গোটসমূহ বিচাৰক",
-      "description": "লাইটৰ গোটসমূহ বিচাৰক। SBS50-ৰ লাইটৰ পাৱাৰ চুইচটো লক্ষ্য হিচাপে বাছক।"
+      "name": "\u09b2\u09be\u0987\u099f\u09f0 \u0997\u09cb\u099f\u09b8\u09ae\u09c2\u09b9 \u09ac\u09bf\u099a\u09be\u09f0\u0995",
+      "description": "\u09b2\u09be\u0987\u099f\u09f0 \u0997\u09cb\u099f\u09b8\u09ae\u09c2\u09b9 \u09ac\u09bf\u099a\u09be\u09f0\u0995\u0964 SBS50-\u09f0 \u09b2\u09be\u0987\u099f\u09f0 \u09aa\u09be\u09f1\u09be\u09f0 \u099a\u09c1\u0987\u099a\u099f\u09cb \u09b2\u0995\u09cd\u09b7\u09cd\u09af \u09b9\u09bf\u099a\u09be\u09aa\u09c7 \u09ac\u09be\u099b\u0995\u0964"
     },
     "create_light_group": {
       "fields": {
         "name": {
-          "name": "প্ৰদৰ্শিত নাম"
+          "name": "\u09aa\u09cd\u09f0\u09a6\u09f0\u09cd\u09b6\u09bf\u09a4 \u09a8\u09be\u09ae"
         }
       },
-      "name": "লাইটৰ গোট সৃষ্টি কৰক",
-      "description": "লাইটৰ গোট সৃষ্টি কৰক। SBS50-ৰ লাইটৰ পাৱাৰ চুইচটো লক্ষ্য হিচাপে বাছক।"
+      "name": "\u09b2\u09be\u0987\u099f\u09f0 \u0997\u09cb\u099f \u09b8\u09c3\u09b7\u09cd\u099f\u09bf \u0995\u09f0\u0995",
+      "description": "\u09b2\u09be\u0987\u099f\u09f0 \u0997\u09cb\u099f \u09b8\u09c3\u09b7\u09cd\u099f\u09bf \u0995\u09f0\u0995\u0964 SBS50-\u09f0 \u09b2\u09be\u0987\u099f\u09f0 \u09aa\u09be\u09f1\u09be\u09f0 \u099a\u09c1\u0987\u099a\u099f\u09cb \u09b2\u0995\u09cd\u09b7\u09cd\u09af \u09b9\u09bf\u099a\u09be\u09aa\u09c7 \u09ac\u09be\u099b\u0995\u0964"
     },
     "rename_light_group": {
       "fields": {
         "group_id": {
-          "name": "গোটৰ পৰিচয়ক"
+          "name": "\u0997\u09cb\u099f\u09f0 \u09aa\u09f0\u09bf\u099a\u09af\u09bc\u0995"
         },
         "name": {
-          "name": "প্ৰদৰ্শিত নাম"
+          "name": "\u09aa\u09cd\u09f0\u09a6\u09f0\u09cd\u09b6\u09bf\u09a4 \u09a8\u09be\u09ae"
         }
       },
-      "name": "লাইটৰ গোটৰ নাম সলনি কৰক",
-      "description": "লাইটৰ গোটৰ নাম সলনি কৰক। SBS50-ৰ লাইটৰ পাৱাৰ চুইচটো লক্ষ্য হিচাপে বাছক।"
+      "name": "\u09b2\u09be\u0987\u099f\u09f0 \u0997\u09cb\u099f\u09f0 \u09a8\u09be\u09ae \u09b8\u09b2\u09a8\u09bf \u0995\u09f0\u0995",
+      "description": "\u09b2\u09be\u0987\u099f\u09f0 \u0997\u09cb\u099f\u09f0 \u09a8\u09be\u09ae \u09b8\u09b2\u09a8\u09bf \u0995\u09f0\u0995\u0964 SBS50-\u09f0 \u09b2\u09be\u0987\u099f\u09f0 \u09aa\u09be\u09f1\u09be\u09f0 \u099a\u09c1\u0987\u099a\u099f\u09cb \u09b2\u0995\u09cd\u09b7\u09cd\u09af \u09b9\u09bf\u099a\u09be\u09aa\u09c7 \u09ac\u09be\u099b\u0995\u0964"
     },
     "update_light_group_timer": {
       "fields": {
         "group_id": {
-          "name": "গোটৰ পৰিচয়ক"
+          "name": "\u0997\u09cb\u099f\u09f0 \u09aa\u09f0\u09bf\u099a\u09af\u09bc\u0995"
         },
         "timer": {
-          "name": "টাইমাৰৰ প্ৰকাৰ (pirTime বা appTime)"
+          "name": "\u099f\u09be\u0987\u09ae\u09be\u09f0\u09f0 \u09aa\u09cd\u09f0\u0995\u09be\u09f0 (pirTime \u09ac\u09be appTime)"
         },
         "value": {
-          "name": "টাইমাৰৰ মান"
+          "name": "\u099f\u09be\u0987\u09ae\u09be\u09f0\u09f0 \u09ae\u09be\u09a8"
         }
       },
-      "name": "লাইটৰ গোটৰ টাইমাৰ আপডেট কৰক",
-      "description": "লাইটৰ গোটৰ টাইমাৰ আপডেট কৰক। SBS50-ৰ লাইটৰ পাৱাৰ চুইচটো লক্ষ্য হিচাপে বাছক।"
+      "name": "\u09b2\u09be\u0987\u099f\u09f0 \u0997\u09cb\u099f\u09f0 \u099f\u09be\u0987\u09ae\u09be\u09f0 \u0986\u09aa\u09a1\u09c7\u099f \u0995\u09f0\u0995",
+      "description": "\u09b2\u09be\u0987\u099f\u09f0 \u0997\u09cb\u099f\u09f0 \u099f\u09be\u0987\u09ae\u09be\u09f0 \u0986\u09aa\u09a1\u09c7\u099f \u0995\u09f0\u0995\u0964 SBS50-\u09f0 \u09b2\u09be\u0987\u099f\u09f0 \u09aa\u09be\u09f1\u09be\u09f0 \u099a\u09c1\u0987\u099a\u099f\u09cb \u09b2\u0995\u09cd\u09b7\u09cd\u09af \u09b9\u09bf\u099a\u09be\u09aa\u09c7 \u09ac\u09be\u099b\u0995\u0964"
     },
     "bind_light_group": {
       "fields": {
         "name": {
-          "name": "প্ৰদৰ্শিত নাম"
+          "name": "\u09aa\u09cd\u09f0\u09a6\u09f0\u09cd\u09b6\u09bf\u09a4 \u09a8\u09be\u09ae"
         },
         "device_ids": {
-          "name": "ডিভাইচৰ পৰিচয়কসমূহ"
+          "name": "\u09a1\u09bf\u09ad\u09be\u0987\u099a\u09f0 \u09aa\u09f0\u09bf\u099a\u09af\u09bc\u0995\u09b8\u09ae\u09c2\u09b9"
         }
       },
-      "name": "লাইটৰ গোট সংযোগ কৰক",
-      "description": "লাইটৰ গোট সংযোগ কৰক। SBS50-ৰ লাইটৰ পাৱাৰ চুইচটো লক্ষ্য হিচাপে বাছক।"
+      "name": "\u09b2\u09be\u0987\u099f\u09f0 \u0997\u09cb\u099f \u09b8\u0982\u09af\u09cb\u0997 \u0995\u09f0\u0995",
+      "description": "\u09b2\u09be\u0987\u099f\u09f0 \u0997\u09cb\u099f \u09b8\u0982\u09af\u09cb\u0997 \u0995\u09f0\u0995\u0964 SBS50-\u09f0 \u09b2\u09be\u0987\u099f\u09f0 \u09aa\u09be\u09f1\u09be\u09f0 \u099a\u09c1\u0987\u099a\u099f\u09cb \u09b2\u0995\u09cd\u09b7\u09cd\u09af \u09b9\u09bf\u099a\u09be\u09aa\u09c7 \u09ac\u09be\u099b\u0995\u0964"
     },
     "delete_light_group": {
       "fields": {
         "group_id": {
-          "name": "গোটৰ পৰিচয়ক"
+          "name": "\u0997\u09cb\u099f\u09f0 \u09aa\u09f0\u09bf\u099a\u09af\u09bc\u0995"
         }
       },
-      "name": "লাইটৰ গোট মচক",
-      "description": "লাইটৰ গোট মচক। SBS50-ৰ লাইটৰ পাৱাৰ চুইচটো লক্ষ্য হিচাপে বাছক।"
+      "name": "\u09b2\u09be\u0987\u099f\u09f0 \u0997\u09cb\u099f \u09ae\u099a\u0995",
+      "description": "\u09b2\u09be\u0987\u099f\u09f0 \u0997\u09cb\u099f \u09ae\u099a\u0995\u0964 SBS50-\u09f0 \u09b2\u09be\u0987\u099f\u09f0 \u09aa\u09be\u09f1\u09be\u09f0 \u099a\u09c1\u0987\u099a\u099f\u09cb \u09b2\u0995\u09cd\u09b7\u09cd\u09af \u09b9\u09bf\u099a\u09be\u09aa\u09c7 \u09ac\u09be\u099b\u0995\u0964"
     },
     "remove_light_group_devices": {
       "fields": {
         "device_ids": {
-          "name": "ডিভাইচৰ পৰিচয়কসমূহ"
+          "name": "\u09a1\u09bf\u09ad\u09be\u0987\u099a\u09f0 \u09aa\u09f0\u09bf\u099a\u09af\u09bc\u0995\u09b8\u09ae\u09c2\u09b9"
         }
       },
-      "name": "লাইটৰ গোটৰ পৰা ডিভাইচসমূহ আঁতৰাওক",
-      "description": "লাইটৰ গোটৰ পৰা ডিভাইচসমূহ আঁতৰাওক। SBS50-ৰ লাইটৰ পাৱাৰ চুইচটো লক্ষ্য হিচাপে বাছক।"
+      "name": "\u09b2\u09be\u0987\u099f\u09f0 \u0997\u09cb\u099f\u09f0 \u09aa\u09f0\u09be \u09a1\u09bf\u09ad\u09be\u0987\u099a\u09b8\u09ae\u09c2\u09b9 \u0986\u0981\u09a4\u09f0\u09be\u0993\u0995",
+      "description": "\u09b2\u09be\u0987\u099f\u09f0 \u0997\u09cb\u099f\u09f0 \u09aa\u09f0\u09be \u09a1\u09bf\u09ad\u09be\u0987\u099a\u09b8\u09ae\u09c2\u09b9 \u0986\u0981\u09a4\u09f0\u09be\u0993\u0995\u0964 SBS50-\u09f0 \u09b2\u09be\u0987\u099f\u09f0 \u09aa\u09be\u09f1\u09be\u09f0 \u099a\u09c1\u0987\u099a\u099f\u09cb \u09b2\u0995\u09cd\u09b7\u09cd\u09af \u09b9\u09bf\u099a\u09be\u09aa\u09c7 \u09ac\u09be\u099b\u0995\u0964"
     },
     "set_light_group_power": {
       "fields": {
         "group_id": {
-          "name": "গোটৰ পৰিচয়ক"
+          "name": "\u0997\u09cb\u099f\u09f0 \u09aa\u09f0\u09bf\u099a\u09af\u09bc\u0995"
         },
         "device_ids": {
-          "name": "ডিভাইচৰ ক্ৰমিক নম্বৰসমূহ"
+          "name": "\u09a1\u09bf\u09ad\u09be\u0987\u099a\u09f0 \u0995\u09cd\u09f0\u09ae\u09bf\u0995 \u09a8\u09ae\u09cd\u09ac\u09f0\u09b8\u09ae\u09c2\u09b9"
         },
         "enabled": {
-          "name": "সক্ৰিয় অৱস্থা"
+          "name": "\u09b8\u0995\u09cd\u09f0\u09bf\u09af\u09bc \u0985\u09f1\u09b8\u09cd\u09a5\u09be"
         }
       },
-      "name": "লাইটৰ গোট অন বা অফ কৰক",
-      "description": "লাইটৰ গোট অন বা অফ কৰক। SBS50-ৰ লাইটৰ পাৱাৰ চুইচটো লক্ষ্য হিচাপে বাছক।"
+      "name": "\u09b2\u09be\u0987\u099f\u09f0 \u0997\u09cb\u099f \u0985\u09a8 \u09ac\u09be \u0985\u09ab \u0995\u09f0\u0995",
+      "description": "\u09b2\u09be\u0987\u099f\u09f0 \u0997\u09cb\u099f \u0985\u09a8 \u09ac\u09be \u0985\u09ab \u0995\u09f0\u0995\u0964 SBS50-\u09f0 \u09b2\u09be\u0987\u099f\u09f0 \u09aa\u09be\u09f1\u09be\u09f0 \u099a\u09c1\u0987\u099a\u099f\u09cb \u09b2\u0995\u09cd\u09b7\u09cd\u09af \u09b9\u09bf\u099a\u09be\u09aa\u09c7 \u09ac\u09be\u099b\u0995\u0964"
     }
   },
   "issues": {
     "unprovided_backup_entities": {
-      "title": "আমদানি কৰা X-Sense এণ্টিটি পৰীক্ষা কৰক",
-      "description": "আমদানিৰ সময়ত এই এণ্টিটিসমূহ উপলব্ধ নাছিল। সিহঁতৰ ছেটিংছ আৰু উল্লেখ সংৰক্ষণ কৰা হৈছে:\n\n{entities}\n\nসম্পৰ্কিত স্বয়ংক্ৰিয়কৰণ, স্ক্ৰিপ্ট আৰু ডেশ্বব'ৰ্ড পৰীক্ষা কৰক। প্ৰয়োজন নাথাকিলে ছেটিংছ > ডিভাইচ আৰু সেৱা > এণ্টিটিৰ পৰা নিজে আঁতৰাওক। আঁতৰালে উল্লেখ সলনি নহয়। একো স্বয়ংক্ৰিয়ভাৱে আঁতৰোৱা নহয়।"
+      "title": "\u0986\u09ae\u09a6\u09be\u09a8\u09bf \u0995\u09f0\u09be X-Sense \u098f\u09a3\u09cd\u099f\u09bf\u099f\u09bf \u09aa\u09f0\u09c0\u0995\u09cd\u09b7\u09be \u0995\u09f0\u0995",
+      "description": "\u0986\u09ae\u09a6\u09be\u09a8\u09bf\u09f0 \u09b8\u09ae\u09af\u09bc\u09a4 \u098f\u0987 \u098f\u09a3\u09cd\u099f\u09bf\u099f\u09bf\u09b8\u09ae\u09c2\u09b9 \u0989\u09aa\u09b2\u09ac\u09cd\u09a7 \u09a8\u09be\u099b\u09bf\u09b2\u0964 \u09b8\u09bf\u09b9\u0981\u09a4\u09f0 \u099b\u09c7\u099f\u09bf\u0982\u099b \u0986\u09f0\u09c1 \u0989\u09b2\u09cd\u09b2\u09c7\u0996 \u09b8\u0982\u09f0\u0995\u09cd\u09b7\u09a3 \u0995\u09f0\u09be \u09b9\u09c8\u099b\u09c7:\n\n{entities}\n\n\u09b8\u09ae\u09cd\u09aa\u09f0\u09cd\u0995\u09bf\u09a4 \u09b8\u09cd\u09ac\u09af\u09bc\u0982\u0995\u09cd\u09f0\u09bf\u09af\u09bc\u0995\u09f0\u09a3, \u09b8\u09cd\u0995\u09cd\u09f0\u09bf\u09aa\u09cd\u099f \u0986\u09f0\u09c1 \u09a1\u09c7\u09b6\u09cd\u09ac\u09ac'\u09f0\u09cd\u09a1 \u09aa\u09f0\u09c0\u0995\u09cd\u09b7\u09be \u0995\u09f0\u0995\u0964 \u09aa\u09cd\u09f0\u09af\u09bc\u09cb\u099c\u09a8 \u09a8\u09be\u09a5\u09be\u0995\u09bf\u09b2\u09c7 \u099b\u09c7\u099f\u09bf\u0982\u099b > \u09a1\u09bf\u09ad\u09be\u0987\u099a \u0986\u09f0\u09c1 \u09b8\u09c7\u09f1\u09be > \u098f\u09a3\u09cd\u099f\u09bf\u099f\u09bf\u09f0 \u09aa\u09f0\u09be \u09a8\u09bf\u099c\u09c7 \u0986\u0981\u09a4\u09f0\u09be\u0993\u0995\u0964 \u0986\u0981\u09a4\u09f0\u09be\u09b2\u09c7 \u0989\u09b2\u09cd\u09b2\u09c7\u0996 \u09b8\u09b2\u09a8\u09bf \u09a8\u09b9\u09af\u09bc\u0964 \u098f\u0995\u09cb \u09b8\u09cd\u09ac\u09af\u09bc\u0982\u0995\u09cd\u09f0\u09bf\u09af\u09bc\u09ad\u09be\u09f1\u09c7 \u0986\u0981\u09a4\u09f0\u09cb\u09f1\u09be \u09a8\u09b9\u09af\u09bc\u0964"
     }
   },
   "config_panel": {
     "media": {
-      "recordings_title": "X-Sense ৰেকৰ্ডিং",
-      "no_cached_recordings": "এতিয়াও কেশ্বত ৰখা ৰেকৰ্ডিং পোৱা নাই",
-      "no_clips": "কোনো ক্লিপ নাই",
-      "no_sd_cameras": "SD-কাৰ্ডত ৰেকৰ্ডিং সমৰ্থন কৰা X-Sense কেমেৰা পোৱা নগ'ল।",
-      "stale_cache": "পুৰণি ৰেকৰ্ডিং কেশ্ব ব্যৱহাৰ কৰা হৈছে: {error}",
-      "refresh_failed": "X-Sense ৰেকৰ্ডিং সতেজ কৰিব পৰা নগ'ল: {error}",
-      "not_configured": "কোনো X-Sense একাউণ্ট কনফিগাৰ কৰা হোৱা নাই।",
-      "no_cameras_found_sentence": "কোনো কেমেৰা পোৱা নগ’ল।"
+      "recordings_title": "X-Sense \u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0982",
+      "no_cached_recordings": "\u098f\u09a4\u09bf\u09af\u09bc\u09be\u0993 \u0995\u09c7\u09b6\u09cd\u09ac\u09a4 \u09f0\u0996\u09be \u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0982 \u09aa\u09cb\u09f1\u09be \u09a8\u09be\u0987",
+      "no_clips": "\u0995\u09cb\u09a8\u09cb \u0995\u09cd\u09b2\u09bf\u09aa \u09a8\u09be\u0987",
+      "no_sd_cameras": "SD-\u0995\u09be\u09f0\u09cd\u09a1\u09a4 \u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0982 \u09b8\u09ae\u09f0\u09cd\u09a5\u09a8 \u0995\u09f0\u09be X-Sense \u0995\u09c7\u09ae\u09c7\u09f0\u09be \u09aa\u09cb\u09f1\u09be \u09a8\u0997'\u09b2\u0964",
+      "stale_cache": "\u09aa\u09c1\u09f0\u09a3\u09bf \u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0982 \u0995\u09c7\u09b6\u09cd\u09ac \u09ac\u09cd\u09af\u09f1\u09b9\u09be\u09f0 \u0995\u09f0\u09be \u09b9\u09c8\u099b\u09c7: {error}",
+      "refresh_failed": "X-Sense \u09f0\u09c7\u0995\u09f0\u09cd\u09a1\u09bf\u0982 \u09b8\u09a4\u09c7\u099c \u0995\u09f0\u09bf\u09ac \u09aa\u09f0\u09be \u09a8\u0997'\u09b2: {error}",
+      "not_configured": "\u0995\u09cb\u09a8\u09cb X-Sense \u098f\u0995\u09be\u0989\u09a3\u09cd\u099f \u0995\u09a8\u09ab\u09bf\u0997\u09be\u09f0 \u0995\u09f0\u09be \u09b9\u09cb\u09f1\u09be \u09a8\u09be\u0987\u0964",
+      "no_cameras_found_sentence": "\u0995\u09cb\u09a8\u09cb \u0995\u09c7\u09ae\u09c7\u09f0\u09be \u09aa\u09cb\u09f1\u09be \u09a8\u0997\u2019\u09b2\u0964"
     }
   }
 }
