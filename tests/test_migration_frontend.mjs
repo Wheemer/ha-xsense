@@ -28,6 +28,17 @@ test('upgrade replays an early hass property once and accepts later updates', ()
   assert.equal(starts, 1);
 });
 
+test('late own-property hass before scheduled microtask still starts', async () => {
+  const panel = new Panel();
+  panel.isConnected = true;
+  let starts = 0;
+  panel.initialize = () => {starts++;};
+  panel.connectedCallback();
+  Object.defineProperty(panel, 'hass', {value: {language: 'en'}, configurable: true, writable: true});
+  await new Promise(resolve => queueMicrotask(resolve));
+  assert.equal(starts, 1);
+});
+
 test('undefined early hass does not start initialization before real state arrives', () => {
   const panel = new Panel();
   Object.defineProperty(panel, 'hass', {value:undefined, writable:true, configurable:true});

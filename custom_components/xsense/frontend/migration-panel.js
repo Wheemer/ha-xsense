@@ -109,22 +109,44 @@ export async function applyPlan(hass, plan, restoreSettings) {
 }
 
 class XSenseMigrationPanel extends HTMLElement {
-  set hass(value) {
+  get hass() {
+    return this._hass;
+  }
+  _applyHass(value) {
     const previous = this.backupLocaleKey;
     this._hass = value;
     this.backupLocaleKey = JSON.stringify([backupLanguage(value), value?.locale?.language]);
     if (this.shadowRoot && previous !== this.backupLocaleKey) this.localize();
-    if (value && !this.started && this.isConnected) { this.started = true; this.initialize(); }
+  }
+  _tryStart() {
+    if (!this._hass || this.started || !this.isConnected) return;
+    this.started = true;
+    void this.initialize();
+  }
+  _replayEarlyHass() {
+    if (!Object.hasOwn(this, "hass")) return;
+    const value = this.hass;
+    delete this.hass;
+    this._applyHass(value);
+    this._tryStart();
+  }
+  set hass(value) {
+    this._applyHass(value);
+    this._tryStart();
   }
   connectedCallback() {
     // The stock panel loader can assign hass before this async module defines
     // the element. Replay that own property through the upgraded setter.
-    if (Object.hasOwn(this, "hass")) {
-      const value = this.hass;
-      delete this.hass;
-      this.hass = value;
+    this._replayEarlyHass();
+    this._tryStart();
+    if (!this.started) {
+      const retry = () => {
+        this._replayEarlyHass();
+        this._tryStart();
+      };
+      queueMicrotask(retry);
+      if (typeof requestAnimationFrame === "function") requestAnimationFrame(retry);
     }
-    if (this._hass && !this.started) { this.started = true; this.initialize(); }
   }
   async initialize() {
     this.attachShadow({mode:"open"});
