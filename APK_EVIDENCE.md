@@ -43,6 +43,8 @@ Paired second-generation child commands (`2nd_selftest`, `app2ndSelfTest`, mutes
 - **XC0M-MR:** Paired CO state and concentration, self-test, CO drill, and reported alarm volume and tone. The settings handler `p072f5/r.java` targets the child config shadow with both serials. The alarm screen acknowledges rather than silences high CO under its standard-0 guard.
 - **SBS0A:** `S1/a.java` reads the second-generation mainpage shadow. `W3/c.java` defines six writable hub controls; `W3/b.java` requires config acceptance and a matching hub report. Do not infer SBS50 security or local MQTT provisioning from the shared second-generation shadow layout.
 
+XR0A radon rollups (`day1Value`, `longTermValue`, …) come from `SmokeMainPageShadowBean` on the house `mainpage` / `2nd_mainpage` path in APK 7358 (`V.parseSmokeMainPageMessage`, `BaseStationBean` merge, chart UI `onMainPageUpdate`), not from `104026` chart pages (`QuerySTHChartResult.ReDataBean` only exposes `dataList`, `lastTime`, `nextToken`). Home Assistant must not merge rollups from chart polling; HTTP and house MQTT `2nd_mainpage` updates use `_parse_get_house_state`.
+
 Local APK evidence:
 
 - Latest audited X-Sense APK: `v1.42.0_20260814`, app code `1420`, package `com.xsense.security`, stored locally as `references/xsense_apk/original/xsense-1420.apk`.
@@ -107,11 +109,11 @@ Local APK evidence:
   `stationId`, `stationSn`, `tempUnit`, and `radonUnit`. Operation `104118`
   writes the paired `minRadon` and `maxRadon` thresholds. The integration now
   exposes those settings only when the required station identity is available.
-- The APK obtains `day1Value`, `day7Value`, `day30Value`, `day90Value`,
-  `longTermValue`, and `longTermDay` from the separate `104026` chart request.
-  They are not ordinary device-list or shadow fields and are therefore not
-  represented as static Home Assistant sensors without implementing that chart
-  query and aggregation path.
+- APK 7358 supplies XR0A `day1Value`, `day7Value`, `day30Value`, `day90Value`,
+  `longTermValue`, and `longTermDay` on the house mainpage shadow (`SmokeMainPageShadowBean`),
+  not from operation `104026` (chart history is `dataList` pagination only). The integration
+  exposes them as sensors when mainpage state reaches each station via `get_house_state` or
+  house MQTT `2nd_mainpage` fan-out.
 - Station and child records returned by account/device APIs must be copied into
   each entity's data store. Preserving only identity fields loses server-backed
   settings such as XR0A-iR units and thresholds before any shadow update.
