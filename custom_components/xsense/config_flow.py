@@ -812,7 +812,7 @@ class XSenseOptionsFlow(config_entries.OptionsFlow):
         data = getattr(coordinator, "data", None) or {}
         stations = {
             str(key): station for key, station in data.get("stations", {}).items()
-            if getattr(station, "type", None) == "SBS50"
+            if getattr(station, "type", None) in {"SBS50", "SBS0A"}
         }
         for device in getattr(coordinator, "_local_only_devices", {}).values():
             if local_device_key(device) is not None:

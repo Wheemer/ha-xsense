@@ -1071,6 +1071,11 @@ class XSenseDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                         await self.xsense.get_station_state(s)
                         await self._async_refresh_station_state(s)
                     if include_state_update and _second_generation_hub(s):
+                        refresh_ha_caps = getattr(
+                            self.xsense, "async_refresh_ha_mqtt_capabilities", None
+                        )
+                        if refresh_ha_caps is not None:
+                            await refresh_ha_caps(s)
                         await self._update_safe_mode(s)
                         if s.online is False:
                             await self._async_reconcile_station_online(s)
@@ -1161,7 +1166,7 @@ class XSenseDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         known_keys = {local_device_key(device) for device in local_devices.values()}
         for station in stations.values():
             if (
-                getattr(station, "type", None) != "SBS50"
+                getattr(station, "type", None) not in {"SBS50", "SBS0A"}
                 or not isinstance(station.sn, str)
                 or station.sn.casefold() not in selected_stations
             ):

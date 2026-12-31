@@ -30,7 +30,7 @@ menu. This follows the X-Sense Android app's Home Assistant configuration path.
    products, and cameras keep their existing cloud paths. Clear the same
    station setting to return its detectors to cloud.
 
-The APK gates the feature at SBS50 firmware 1.7.0. The firmware implements the
+The APK gates the feature at SBS50 firmware 1.7.0 and SBS0A firmware 1.0.0 (`S2/f.isSupportSbs50Sw`). The firmware implements the
 actual publishing, so availability may vary by firmware and device model.
 The APK lists SBS50-linked Link+ Pro smoke, CO, combination smoke/CO, and heat
 alarms. This is not a local transport for cameras or every X-Sense product.
@@ -70,7 +70,7 @@ entities. Existing entity IDs, history, and automations are not migrated.
 
 This table describes this integration's existing X-Sense entities, not every
 entity that Home Assistant's MQTT integration may create from native discovery.
-All rows require an SBS50 and an exact station/child identity match. Completing
+All rows require an SBS50 or SBS0A hub and an exact station/child identity match. Completing
 the station setup switches supported detectors; enabling the broker outside
 this integration does not.
 
@@ -83,11 +83,12 @@ this integration does not.
 | XP0A-MR | Separate smoke and CO channels using matching SBS50 discovery, plus the existing combined alarm | Requires matching connectivity discovery and a live online report. Either active channel raises the combined alarm; both channels must report a live clear while online before it clears. Retained clears are ignored. |
 | SC07-MR | Separate smoke and CO channels using matching SBS50 discovery, plus the existing combined alarm | Requires matching SC07-MR smoke, CO, and connectivity discovery. Either active channel raises the combined alarm; both channels must report a live clear while online before it clears. Retained clears are ignored. |
 
-Additional smoke, CO, heat, water, contact, motion, mailbox and temperature/humidity
-models can use local-only mode when Home Assistant has discovered their matching
-primary reading or alarm and connectivity entity. This is capability-based, not
-a claim that every model or firmware publishes those entities. The exact SBS50
-serial, child serial and model must match the cloud device inventory.
+Any paired child on an eligible hub can opt into local-only mode when the APK
+would expose Home Assistant MQTT for that device: Link+ and similar models without a
+`2nd_capability` shadow use the hub firmware gate; models with capability shadows
+(including XCG0A-iA) require `DeviceCapability.ha` plus discovery-backed or fixed-map
+transport. The integration mirrors `supportsHaOrFirmware` during coordinator refresh.
+Fixed-map, discovery-parser, and registry-backed paths still apply at runtime.
 
 XS0F-PMA (smoke) and XC0C-MR (CO) use this discovery-backed path. They do not
 need a hard-coded alarm topic: Home Assistant interprets the station's advertised
