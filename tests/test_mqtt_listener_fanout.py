@@ -80,7 +80,6 @@ def test_child_scope_contains_every_reported_child():
     assert scope == frozenset(_serial_identity(child) for child in station.devices.values())
 
 
-@pytest.mark.parametrize("children", [None, {}, []])
 
 
 def test_house_mainpage_mqtt_fanout_applies_xr0a_rollups():
@@ -126,6 +125,8 @@ def test_mqtt_house_for_mainpage_topic(topic):
     else:
         assert _mqtt_house_for_mainpage_topic(topic, houses) is None
 
+
+@pytest.mark.parametrize("children", [None, {}, []])
 
 def test_mainpage_routing_metadata_alone_does_not_dispatch(children):
     station = station_with_children()
