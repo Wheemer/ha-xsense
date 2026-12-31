@@ -15,6 +15,8 @@ from typing import Any
 import aiohttp
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_EMAIL, CONF_PASSWORD, EVENT_HOMEASSISTANT_STARTED
+
+from .house_selection import enabled_house_ids_for_entry
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
@@ -859,6 +861,7 @@ class XSenseDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         xsense = AsyncXSense(
             async_get_clientsession(self.hass), language=self.hass.config.language
         )
+        xsense.enabled_house_ids = enabled_house_ids_for_entry(self.entry)
         for device in getattr(self, "_local_only_devices", {}).values():
             xsense.cloud_excluded_children.setdefault(device.station.sn.casefold(), {})[
                 device.sn.casefold()

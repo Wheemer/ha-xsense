@@ -9,7 +9,8 @@
     "error": {
       "cannot_connect": "Yhteyden muodostaminen epäonnistui",
       "invalid_auth": "Virheellinen todennus",
-      "unknown": "Odottamaton virhe"
+      "unknown": "Odottamaton virhe",
+      "house_required": "Valitse vähintään yksi koti."
     },
     "step": {
       "reauth_confirm": {
@@ -32,6 +33,12 @@
           "email": "E-mail",
           "password": "Salasana"
         }
+      },
+      "houses": {
+        "data": {
+          "house_ids": "Kodit"
+        },
+        "description": "Valitse, mitkä X-Sense-kodit ovat saatavilla Home Assistantissa."
       }
     }
   },
@@ -65,10 +72,17 @@
           "backup": "Varmuuskopio",
           "recordings": "Tallenteet",
           "local_mqtt": "Paikallinen MQTT (SBS50)",
-          "local_mqtt_device": "Laitteen yhteys"
+          "local_mqtt_device": "Laitteen yhteys",
+          "homes": "Kodit"
         }
       },
-      "backup": {"title":"X-Sense: Varmuuskopio","description":"[Varmuuskopio](/xsense-backup): Vie ja tuo asetuksia.","data":{"backup_panel_enabled":"Näytä varmuuskopiointipaneeli"}},
+      "backup": {
+        "title": "X-Sense: Varmuuskopio",
+        "description": "[Varmuuskopio](/xsense-backup): Vie ja tuo asetuksia.",
+        "data": {
+          "backup_panel_enabled": "Näytä varmuuskopiointipaneeli"
+        }
+      },
       "confirm_recording_media_storage_path": {
         "description": "Tallennusvälimuistikansio vaihtuu `{old_path}`-kansiosta `{new_path}`-kansioon. Olemassa olevia välimuistissa olevia videoita ja pikkukuvia ei siirretä automaattisesti. Siirrä ensin olemassa olevat `hls`, `videos`- ja `thumbs`-kansiot, jos haluat säilyttää vanhat välimuistitallenteet."
       },
@@ -77,8 +91,9 @@
         "description": "Vain paikallinen MQTT koskee tämän SBS50:n tuettuja ilmaisimia. Niiden vain pilvessä toimivat ohjaukset ja mittaustiedot eivät ole käytettävissä; muut asemat ja kamerat säilyttävät pilviyhteytensä.",
         "data": {
           "station": "Tukiasema",
-          "change_broker": "Muuta tallennettuja välittäjäasetuksia"
-        , "local_only": "Käytä vain paikallista MQTT:tä tälle SBS50:lle"}
+          "change_broker": "Muuta tallennettuja välittäjäasetuksia",
+          "local_only": "Käytä vain paikallista MQTT:tä tälle SBS50:lle"
+        }
       },
       "local_mqtt_path": {
         "title": "Paikallinen MQTT (SBS50)",
@@ -104,12 +119,22 @@
       },
       "local_mqtt_device": {
         "title": "Valitse ilmaisin",
-        "data": {"device": "Laite"}
+        "data": {
+          "device": "Laite"
+        }
       },
       "local_mqtt_transport": {
         "title": "Laitteen yhteys",
         "description": "Vain paikallinen MQTT koskee tämän SBS50:n tuettuja ilmaisimia. Niiden vain pilvessä toimivat ohjaukset ja mittaustiedot eivät ole käytettävissä; muut asemat ja kamerat säilyttävät pilviyhteytensä.",
-        "data": {"local_only": "Käytä vain paikallista MQTT:tä"}
+        "data": {
+          "local_only": "Käytä vain paikallista MQTT:tä"
+        }
+      },
+      "houses": {
+        "data": {
+          "house_ids": "Kodit"
+        },
+        "description": "Valitse, mitkä X-Sense-kodit pysyvät saatavilla Home Assistantissa."
       }
     },
     "error": {
@@ -123,14 +148,17 @@
       "local_mqtt_settings_disconnected": "X-Sense-pilven MQTT-yhteys katkesi ennen asetusten tallentamista.",
       "local_mqtt_broker_rejected": "SBS50 hylkäsi välittäjän määritykset.",
       "local_mqtt_broker_unconfirmed": "SBS50 ei vahvistanut välittäjän asetuksia tai yhteyttä.",
-      "local_mqtt_broker_firmware_required": "Paikallinen MQTT edellyttää SBS50-laiteohjelmistoa 1.7.0 tai uudempaa."
+      "local_mqtt_broker_firmware_required": "Paikallinen MQTT edellyttää SBS50-laiteohjelmistoa 1.7.0 tai uudempaa.",
+      "house_required": "Valitse vähintään yksi koti."
     },
     "abort": {
       "local_mqtt_existing": "Aseman asetuksia ei muutettu. Valitse laitteen yhteysasetuksissa vain paikallinen MQTT tuetuille ilmaisimille.",
       "local_mqtt_unavailable": "Yhdistä ensin Home Assistantin MQTT-integraatio välittäjään.",
       "local_mqtt_station_not_connected": "SBS50 ei ole vielä ilmoittanut yhteydestä MQTT-välittäjään. Sen ilmaisimet käyttävät edelleen pilveä. Yritä uudelleen yhteyden muodostuttua.",
       "no_options": "Tälle X-Sense-tilille ei ole määritettäviä vaihtoehtoja.",
-      "local_mqtt_configured": "Asetukset lähetetty; tarkista yhteys X-Sense-sovelluksessa."
+      "local_mqtt_configured": "Asetukset lähetetty; tarkista yhteys X-Sense-sovelluksessa.",
+      "cannot_connect": "Yhteyden muodostaminen epäonnistui",
+      "invalid_auth": "Virheellinen todennus"
     }
   },
   "entity": {
@@ -148,7 +176,7 @@
         "name": "Aktivoitu"
       },
       "low_co_warning": {
-        "name": "Varoitus pienest\u00e4 h\u00e4k\u00e4pitoisuudesta"
+        "name": "Varoitus pienestä häkäpitoisuudesta"
       },
       "alarm_status": {
         "name": "Hälytyksen tila"
@@ -234,10 +262,10 @@
     },
     "button": {
       "gas_drill": {
-        "name": "Kaasuh\u00e4lytysharjoitus"
+        "name": "Kaasuhälytysharjoitus"
       },
       "co_drill": {
-        "name": "H\u00e4k\u00e4h\u00e4lytysharjoitus"
+        "name": "Häkähälytysharjoitus"
       },
       "fire_drill": {
         "name": "Hälytysharjoitus"
@@ -672,7 +700,7 @@
     },
     "switch": {
       "xcg_night_mode": {
-        "name": "Y\u00f6tila"
+        "name": "Yötila"
       },
       "led_light": {
         "name": "LED-merkkivalo"
@@ -1083,11 +1111,11 @@
       }
     },
     "set_night_schedule": {
-      "name": "Y\u00f6tila",
-      "description": "Y\u00f6tila: K\u00e4yt\u00f6ss\u00e4-tila; Aloitusaika (HH:MM tai HHMM); Lopetusaika (HH:MM tai HHMM); Viikonp\u00e4iv\u00e4t (1 = sunnuntai, 7 = lauantai).",
+      "name": "Yötila",
+      "description": "Yötila: Käytössä-tila; Aloitusaika (HH:MM tai HHMM); Lopetusaika (HH:MM tai HHMM); Viikonpäivät (1 = sunnuntai, 7 = lauantai).",
       "fields": {
         "enabled": {
-          "name": "K\u00e4yt\u00f6ss\u00e4-tila"
+          "name": "Käytössä-tila"
         },
         "start_time": {
           "name": "Aloitusaika (HH:MM tai HHMM)"
@@ -1096,7 +1124,7 @@
           "name": "Lopetusaika (HH:MM tai HHMM)"
         },
         "days": {
-          "name": "Viikonp\u00e4iv\u00e4t (1 = sunnuntai, 7 = lauantai)"
+          "name": "Viikonpäivät (1 = sunnuntai, 7 = lauantai)"
         }
       }
     },

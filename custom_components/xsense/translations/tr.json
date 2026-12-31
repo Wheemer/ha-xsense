@@ -9,7 +9,8 @@
     "error": {
       "cannot_connect": "Bağlantı başarısız oldu",
       "invalid_auth": "Geçersiz kimlik doğrulama",
-      "unknown": "Beklenmeyen hata"
+      "unknown": "Beklenmeyen hata",
+      "house_required": "En az bir ev seçin."
     },
     "step": {
       "reauth_confirm": {
@@ -32,6 +33,12 @@
           "email": "E-POSTAYER TUTUCU",
           "password": "Şifre"
         }
+      },
+      "houses": {
+        "data": {
+          "house_ids": "Evler"
+        },
+        "description": "Home Assistant'ta hangi X-Sense evlerinin kullanılabilir olacağını seçin."
       }
     }
   },
@@ -65,10 +72,17 @@
           "backup": "Yedekleme",
           "recordings": "Kayıtlar",
           "local_mqtt": "Yerel MQTT (SBS50)",
-          "local_mqtt_device": "Cihaz bağlantısı"
+          "local_mqtt_device": "Cihaz bağlantısı",
+          "homes": "Evler"
         }
       },
-      "backup": {"title":"X-Sense: Yedekleme","description":"[Yedekleme](/xsense-backup): Ayarları dışa ve içe aktarın.","data":{"backup_panel_enabled":"Yedekleme panelini göster"}},
+      "backup": {
+        "title": "X-Sense: Yedekleme",
+        "description": "[Yedekleme](/xsense-backup): Ayarları dışa ve içe aktarın.",
+        "data": {
+          "backup_panel_enabled": "Yedekleme panelini göster"
+        }
+      },
       "confirm_recording_media_storage_path": {
         "description": "Kayıt önbelleği klasörü `{old_path}` yerine `{new_path}` olarak değişecektir. Önbelleğe alınmış mevcut videolar ve küçük resimler otomatik olarak taşınmaz. Önbelleğe alınmış eski kayıtların kullanılabilir kalmasını istiyorsanız önce mevcut `hls`, `videos` ve `thumbs` klasörlerini taşıyın."
       },
@@ -77,8 +91,9 @@
         "description": "Yalnızca yerel MQTT modu bu SBS50'nin desteklenen dedektörleri için geçerlidir. Bu dedektörlerin yalnızca bulutta sunulan kontrolleri ve ölçümleri kullanılamaz; diğer istasyonlar ve kameralar bulut bağlantılarını korur.",
         "data": {
           "station": "Baz istasyonu",
-          "change_broker": "Kayıtlı aracı ayarlarını değiştir"
-        , "local_only": "Bu SBS50 için yalnızca yerel MQTT kullan"}
+          "change_broker": "Kayıtlı aracı ayarlarını değiştir",
+          "local_only": "Bu SBS50 için yalnızca yerel MQTT kullan"
+        }
       },
       "local_mqtt_path": {
         "title": "Yerel MQTT (SBS50)",
@@ -104,12 +119,22 @@
       },
       "local_mqtt_device": {
         "title": "Bir dedektör seçin",
-        "data": {"device": "Cihaz"}
+        "data": {
+          "device": "Cihaz"
+        }
       },
       "local_mqtt_transport": {
         "title": "Cihaz bağlantısı",
         "description": "Yalnızca yerel MQTT modu bu SBS50'nin desteklenen dedektörleri için geçerlidir. Bu dedektörlerin yalnızca bulutta sunulan kontrolleri ve ölçümleri kullanılamaz; diğer istasyonlar ve kameralar bulut bağlantılarını korur.",
-        "data": {"local_only": "Yalnızca yerel MQTT kullan"}
+        "data": {
+          "local_only": "Yalnızca yerel MQTT kullan"
+        }
+      },
+      "houses": {
+        "data": {
+          "house_ids": "Evler"
+        },
+        "description": "Home Assistant'ta hangi X-Sense evlerinin kullanılabilir kalacağını seçin."
       }
     },
     "error": {
@@ -123,14 +148,17 @@
       "local_mqtt_settings_disconnected": "Ayarlar kaydedilmeden önce X-Sense bulut MQTT bağlantısı kesildi.",
       "local_mqtt_broker_rejected": "SBS50, aracı yapılandırmasını reddetti.",
       "local_mqtt_broker_unconfirmed": "SBS50, aracı ayarlarını veya bağlantıyı onaylamadı.",
-      "local_mqtt_broker_firmware_required": "Yerel MQTT, SBS50 1.7.0 veya daha yeni ürün yazılımı gerektirir."
+      "local_mqtt_broker_firmware_required": "Yerel MQTT, SBS50 1.7.0 veya daha yeni ürün yazılımı gerektirir.",
+      "house_required": "En az bir ev seçin."
     },
     "abort": {
       "local_mqtt_existing": "İstasyon ayarları değiştirilmedi. Desteklenen dedektörlerde yalnızca yerel MQTT kullanmak için cihaz bağlantısı ayarını seçin.",
       "local_mqtt_unavailable": "Önce Home Assistant MQTT entegrasyonunu aracıya bağlayın.",
       "local_mqtt_station_not_connected": "SBS50 henüz MQTT aracısına bağlantı bildirmedi. Dedektörleri bulutu kullanmaya devam ediyor. Bağlandıktan sonra yeniden deneyin.",
       "no_options": "Bu X-Sense hesabı için yapılandırılabilir seçenek yok.",
-      "local_mqtt_configured": "Ayarlar gönderildi; bağlantıyı X-Sense uygulamasında kontrol edin."
+      "local_mqtt_configured": "Ayarlar gönderildi; bağlantıyı X-Sense uygulamasında kontrol edin.",
+      "cannot_connect": "Bağlantı başarısız oldu",
+      "invalid_auth": "Geçersiz kimlik doğrulama"
     }
   },
   "entity": {
@@ -148,7 +176,7 @@
         "name": "Etkinleştirildi"
       },
       "low_co_warning": {
-        "name": "D\u00fc\u015f\u00fck karbonmonoksit konsantrasyonu uyar\u0131s\u0131"
+        "name": "Düşük karbonmonoksit konsantrasyonu uyarısı"
       },
       "alarm_status": {
         "name": "Alarm Durumu"
@@ -234,10 +262,10 @@
     },
     "button": {
       "gas_drill": {
-        "name": "Gaz alarm\u0131 tatbikat\u0131"
+        "name": "Gaz alarmı tatbikatı"
       },
       "co_drill": {
-        "name": "Karbonmonoksit alarm\u0131 tatbikat\u0131"
+        "name": "Karbonmonoksit alarmı tatbikatı"
       },
       "fire_drill": {
         "name": "Alarm tatbikatı"
@@ -1084,19 +1112,19 @@
     },
     "set_night_schedule": {
       "name": "Gece modu",
-      "description": "Gece modu: Etkinlik durumu; Ba\u015flang\u0131\u00e7 saati (HH:MM veya HHMM); Biti\u015f saati (HH:MM veya HHMM); Haftan\u0131n g\u00fcnleri (1 = Pazar, 7 = Cumartesi).",
+      "description": "Gece modu: Etkinlik durumu; Başlangıç saati (HH:MM veya HHMM); Bitiş saati (HH:MM veya HHMM); Haftanın günleri (1 = Pazar, 7 = Cumartesi).",
       "fields": {
         "enabled": {
           "name": "Etkinlik durumu"
         },
         "start_time": {
-          "name": "Ba\u015flang\u0131\u00e7 saati (HH:MM veya HHMM)"
+          "name": "Başlangıç saati (HH:MM veya HHMM)"
         },
         "end_time": {
-          "name": "Biti\u015f saati (HH:MM veya HHMM)"
+          "name": "Bitiş saati (HH:MM veya HHMM)"
         },
         "days": {
-          "name": "Haftan\u0131n g\u00fcnleri (1 = Pazar, 7 = Cumartesi)"
+          "name": "Haftanın günleri (1 = Pazar, 7 = Cumartesi)"
         }
       }
     },

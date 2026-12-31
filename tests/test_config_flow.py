@@ -291,7 +291,7 @@ def test_options_flow_offers_local_mqtt_without_cameras():
     result = asyncio.run(flow.async_step_init())
 
     assert result["type"] == "menu"
-    assert result["menu_options"] == ["backup", "local_mqtt"]
+    assert result["menu_options"] == ["backup", "homes", "local_mqtt"]
 
 
 def test_options_flow_keeps_recording_options_with_cameras():
@@ -538,7 +538,7 @@ def test_recordings_options_from_shared_mqtt_menu_preserve_transport(options_man
 
     async def run():
         menu = await state.manager.async_init("audit", context={"source": "init"})
-        assert menu["menu_options"] == ["recordings", "backup", "local_mqtt"]
+        assert menu["menu_options"] == ["recordings", "backup", "homes", "local_mqtt"]
         flow_id = menu["flow_id"]
         form = await state.manager.async_configure(flow_id, {"next_step_id": "recordings"})
         assert form["type"] == "form"

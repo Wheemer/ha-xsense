@@ -9,7 +9,8 @@
     "error": {
       "cannot_connect": "Det gick inte att ansluta",
       "invalid_auth": "Ogiltig autentisering",
-      "unknown": "Oväntat fel"
+      "unknown": "Oväntat fel",
+      "house_required": "Välj minst ett hem."
     },
     "step": {
       "reauth_confirm": {
@@ -32,6 +33,12 @@
           "email": "E-POSTHÅLLARE",
           "password": "Lösenord"
         }
+      },
+      "houses": {
+        "data": {
+          "house_ids": "Hem"
+        },
+        "description": "Välj vilka X-Sense-hem som ska vara tillgängliga i Home Assistant."
       }
     }
   },
@@ -65,10 +72,17 @@
           "backup": "Säkerhetskopia",
           "recordings": "Inspelningar",
           "local_mqtt": "Lokal MQTT (SBS50)",
-          "local_mqtt_device": "Enhetsanslutning"
+          "local_mqtt_device": "Enhetsanslutning",
+          "homes": "Hem"
         }
       },
-      "backup": {"title":"X-Sense: Säkerhetskopia","description":"[Säkerhetskopia](/xsense-backup): Exportera och importera inställningar.","data":{"backup_panel_enabled":"Visa säkerhetskopieringspanel"}},
+      "backup": {
+        "title": "X-Sense: Säkerhetskopia",
+        "description": "[Säkerhetskopia](/xsense-backup): Exportera och importera inställningar.",
+        "data": {
+          "backup_panel_enabled": "Visa säkerhetskopieringspanel"
+        }
+      },
       "confirm_recording_media_storage_path": {
         "description": "Inspelningscachemappen ändras från `{old_path}` till `{new_path}`. Befintliga cachade videor och miniatyrer flyttas inte automatiskt. Flytta de befintliga mapparna `hls`, `videos` och `thumbs` först om du vill att gamla cachade inspelningar ska förbli tillgängliga."
       },
@@ -77,8 +91,9 @@
         "description": "Endast lokal MQTT gäller detektorer som stöds på denna SBS50. Deras molnexklusiva kontroller och mätvärden blir otillgängliga; andra stationer och kameror behåller sin molnanslutning.",
         "data": {
           "station": "Basstation",
-          "change_broker": "Ändra sparade mäklarinställningar"
-        , "local_only": "Använd endast lokal MQTT för denna SBS50"}
+          "change_broker": "Ändra sparade mäklarinställningar",
+          "local_only": "Använd endast lokal MQTT för denna SBS50"
+        }
       },
       "local_mqtt_path": {
         "title": "Lokal MQTT (SBS50)",
@@ -104,12 +119,22 @@
       },
       "local_mqtt_device": {
         "title": "Välj en detektor",
-        "data": {"device": "Enhet"}
+        "data": {
+          "device": "Enhet"
+        }
       },
       "local_mqtt_transport": {
         "title": "Enhetsanslutning",
         "description": "Endast lokal MQTT gäller detektorer som stöds på denna SBS50. Deras molnexklusiva kontroller och mätvärden blir otillgängliga; andra stationer och kameror behåller sin molnanslutning.",
-        "data": {"local_only": "Använd endast lokal MQTT"}
+        "data": {
+          "local_only": "Använd endast lokal MQTT"
+        }
+      },
+      "houses": {
+        "data": {
+          "house_ids": "Hem"
+        },
+        "description": "Välj vilka X-Sense-hem som ska fortsätta vara tillgängliga i Home Assistant."
       }
     },
     "error": {
@@ -123,14 +148,17 @@
       "local_mqtt_settings_disconnected": "MQTT-anslutningen till X-Sense-molnet bröts innan inställningarna sparades.",
       "local_mqtt_broker_rejected": "SBS50 avvisade mäklarkonfigurationen.",
       "local_mqtt_broker_unconfirmed": "SBS50 bekräftade inte mäklarinställningarna eller anslutningen.",
-      "local_mqtt_broker_firmware_required": "Lokal MQTT kräver SBS50-firmware 1.7.0 eller senare."
+      "local_mqtt_broker_firmware_required": "Lokal MQTT kräver SBS50-firmware 1.7.0 eller senare.",
+      "house_required": "Välj minst ett hem."
     },
     "abort": {
       "local_mqtt_existing": "Stationens inställningar ändrades inte. Välj enhetsanslutning för att aktivera endast lokal MQTT för detektorer som stöds.",
       "local_mqtt_unavailable": "Anslut först Home Assistants MQTT-integration till mäklaren.",
       "local_mqtt_station_not_connected": "SBS50 har ännu inte rapporterat anslutning till MQTT-brokern. Dess detektorer använder fortfarande molnet. Försök igen när den har anslutit.",
       "no_options": "Det finns inga konfigurerbara alternativ för detta X-Sense-konto.",
-      "local_mqtt_configured": "Inställningar skickade; kontrollera anslutningen i X-Sense-appen."
+      "local_mqtt_configured": "Inställningar skickade; kontrollera anslutningen i X-Sense-appen.",
+      "cannot_connect": "Det gick inte att ansluta",
+      "invalid_auth": "Ogiltig autentisering"
     }
   },
   "entity": {
@@ -148,7 +176,7 @@
         "name": "Aktiverad"
       },
       "low_co_warning": {
-        "name": "Varning f\u00f6r l\u00e5g kolmonoxidhalt"
+        "name": "Varning för låg kolmonoxidhalt"
       },
       "alarm_status": {
         "name": "Larmstatus"
@@ -234,10 +262,10 @@
     },
     "button": {
       "gas_drill": {
-        "name": "Gaslarms\u00f6vning"
+        "name": "Gaslarmsövning"
       },
       "co_drill": {
-        "name": "Kolmonoxidlarms\u00f6vning"
+        "name": "Kolmonoxidlarmsövning"
       },
       "fire_drill": {
         "name": "Larmövning"
@@ -672,7 +700,7 @@
     },
     "switch": {
       "xcg_night_mode": {
-        "name": "Nattl\u00e4ge"
+        "name": "Nattläge"
       },
       "led_light": {
         "name": "LED-indikator"
@@ -1083,8 +1111,8 @@
       }
     },
     "set_night_schedule": {
-      "name": "Nattl\u00e4ge",
-      "description": "Nattl\u00e4ge: Aktiveringsstatus; Starttid (HH:MM eller HHMM); Sluttid (HH:MM eller HHMM); Veckodagar (1 = s\u00f6ndag, 7 = l\u00f6rdag).",
+      "name": "Nattläge",
+      "description": "Nattläge: Aktiveringsstatus; Starttid (HH:MM eller HHMM); Sluttid (HH:MM eller HHMM); Veckodagar (1 = söndag, 7 = lördag).",
       "fields": {
         "enabled": {
           "name": "Aktiveringsstatus"
@@ -1096,7 +1124,7 @@
           "name": "Sluttid (HH:MM eller HHMM)"
         },
         "days": {
-          "name": "Veckodagar (1 = s\u00f6ndag, 7 = l\u00f6rdag)"
+          "name": "Veckodagar (1 = söndag, 7 = lördag)"
         }
       }
     },

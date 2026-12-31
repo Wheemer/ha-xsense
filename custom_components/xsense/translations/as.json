@@ -9,7 +9,8 @@
     "error": {
       "cannot_connect": "সংযোগ কৰাত ব্যৰ্থ",
       "invalid_auth": "অবৈধ প্ৰমাণীকৰণ",
-      "unknown": "অপ্ৰত্যাশিত ভুল"
+      "unknown": "অপ্ৰত্যাশিত ভুল",
+      "house_required": "অন্ততঃ এটা ঘৰ বাছি লওক।"
     },
     "step": {
       "reauth_confirm": {
@@ -32,6 +33,12 @@
           "email": "ইমেইলপ্লেচহোল্ডাৰ",
           "password": "পাছৱৰ্ড"
         }
+      },
+      "houses": {
+        "data": {
+          "house_ids": "ঘৰসমূহ"
+        },
+        "description": "Home Assistant-ত কোনটো X-Sense ঘৰ উপলব্ধ হ’ব বাছি লওক।"
       }
     }
   },
@@ -65,10 +72,17 @@
           "backup": "বেকআপ",
           "recordings": "ৰেকৰ্ডিং",
           "local_mqtt": "স্থানীয় MQTT (SBS50)",
-          "local_mqtt_device": "ডিভাইচৰ সংযোগ"
+          "local_mqtt_device": "ডিভাইচৰ সংযোগ",
+          "homes": "ঘৰসমূহ"
         }
       },
-      "backup": {"title":"X-Sense: বেকআপ","description":"[বেকআপ](/xsense-backup): ছেটিংছ ৰপ্তানি আৰু আমদানি কৰক।","data":{"backup_panel_enabled":"বেকআপ পেনেল দেখুৱাওক"}},
+      "backup": {
+        "title": "X-Sense: বেকআপ",
+        "description": "[বেকআপ](/xsense-backup): ছেটিংছ ৰপ্তানি আৰু আমদানি কৰক।",
+        "data": {
+          "backup_panel_enabled": "বেকআপ পেনেল দেখুৱাওক"
+        }
+      },
       "confirm_recording_media_storage_path": {
         "description": "ৰেকৰ্ডিং কেশ্ব ফোল্ডাৰ `{old_path}` ৰ পৰা `{new_path}` লৈ সলনি হ'ব। বৰ্তমানৰ কেচ কৰা ভিডিঅ' আৰু থাম্বনেইলসমূহ স্বয়ংক্ৰিয়ভাৱে স্থানান্তৰ কৰা নহয়। বৰ্ত্তমানৰ `hls`, `videos` আৰু `thumbs` ফোল্ডাৰসমূহ প্ৰথমে স্থানান্তৰ কৰক যদি আপুনি পুৰণি কেশ্ব কৰা ৰেকৰ্ডিংসমূহ উপলব্ধ থাকিব বিচাৰে।"
       },
@@ -77,8 +91,9 @@
         "description": "কেৱল স্থানীয় MQTT এই SBS50-ৰ সমৰ্থিত ডিটেক্টৰসমূহৰ বাবেহে প্ৰযোজ্য। সেইবোৰৰ কেৱল ক্লাউডত উপলব্ধ নিয়ন্ত্ৰণ আৰু পঢ়নসমূহ উপলব্ধ নহ'ব; আন ষ্টেচন আৰু কেমেৰাৰ ক্লাউড সংযোগ অক্ষুণ্ণ থাকিব।",
         "data": {
           "station": "বেচ ষ্টেচন",
-          "change_broker": "সংৰক্ষিত ব্ৰ’কাৰ ছেটিংছ সলনি কৰক"
-        , "local_only": "এই SBS50-ৰ বাবে কেৱল স্থানীয় MQTT ব্যৱহাৰ কৰক"}
+          "change_broker": "সংৰক্ষিত ব্ৰ’কাৰ ছেটিংছ সলনি কৰক",
+          "local_only": "এই SBS50-ৰ বাবে কেৱল স্থানীয় MQTT ব্যৱহাৰ কৰক"
+        }
       },
       "local_mqtt_path": {
         "title": "স্থানীয় MQTT (SBS50)",
@@ -104,12 +119,22 @@
       },
       "local_mqtt_device": {
         "title": "ডিটেক্টৰ বাছক",
-        "data": {"device": "ডিভাইচ"}
+        "data": {
+          "device": "ডিভাইচ"
+        }
       },
       "local_mqtt_transport": {
         "title": "ডিভাইচৰ সংযোগ",
         "description": "কেৱল স্থানীয় MQTT এই SBS50-ৰ সমৰ্থিত ডিটেক্টৰসমূহৰ বাবেহে প্ৰযোজ্য। সেইবোৰৰ কেৱল ক্লাউডত উপলব্ধ নিয়ন্ত্ৰণ আৰু পঢ়নসমূহ উপলব্ধ নহ'ব; আন ষ্টেচন আৰু কেমেৰাৰ ক্লাউড সংযোগ অক্ষুণ্ণ থাকিব।",
-        "data": {"local_only": "কেৱল স্থানীয় MQTT ব্যৱহাৰ কৰক"}
+        "data": {
+          "local_only": "কেৱল স্থানীয় MQTT ব্যৱহাৰ কৰক"
+        }
+      },
+      "houses": {
+        "data": {
+          "house_ids": "ঘৰসমূহ"
+        },
+        "description": "Home Assistant-ত কোনটো X-Sense ঘৰ থাকিব বাছি লওক।"
       }
     },
     "error": {
@@ -123,14 +148,17 @@
       "local_mqtt_settings_disconnected": "ছেটিংছ সংৰক্ষণৰ আগতে X-Sense ক্লাউড MQTT সংযোগ বিচ্ছিন্ন হ'ল।",
       "local_mqtt_broker_rejected": "SBS50-এ ব্ৰ'কাৰৰ বিন্যাস নাকচ কৰিলে।",
       "local_mqtt_broker_unconfirmed": "SBS50-এ ব্ৰ'কাৰৰ ছেটিংছ বা সংযোগ নিশ্চিত কৰা নাই।",
-      "local_mqtt_broker_firmware_required": "স্থানীয় MQTT-ৰ বাবে SBS50 ফাৰ্মৱেৰ 1.7.0 বা নতুন লাগে।"
+      "local_mqtt_broker_firmware_required": "স্থানীয় MQTT-ৰ বাবে SBS50 ফাৰ্মৱেৰ 1.7.0 বা নতুন লাগে।",
+      "house_required": "অন্ততঃ এটা ঘৰ বাছি লওক।"
     },
     "abort": {
       "local_mqtt_existing": "ষ্টেচনৰ ছেটিংছ সলনি কৰা হোৱা নাই। সমৰ্থিত ডিটেক্টৰৰ বাবে ডিভাইচ সংযোগত কেৱল স্থানীয় MQTT বাছক।",
       "local_mqtt_unavailable": "প্ৰথমে Home Assistantৰ MQTT সংযোগ ব্ৰ’কাৰৰ সৈতে স্থাপন কৰক।",
       "local_mqtt_station_not_connected": "SBS50-এ এতিয়াও MQTT ব্ৰ'কাৰৰ সৈতে সংযোগ নিশ্চিত কৰা নাই। ইয়াৰ ডিটেক্টৰসমূহে ক্লাউড ব্যৱহাৰ কৰি আছে। সংযোগ হোৱাৰ পিছত পুনৰ চেষ্টা কৰক।",
       "no_options": "এই X-Sense একাউণ্টৰ বাবে কোনো বিন্যাসযোগ্য বিকল্প নাই ।",
-      "local_mqtt_configured": "ছেটিংছ পঠোৱা হৈছে; X-Sense এপত সংযোগ পৰীক্ষা কৰক।"
+      "local_mqtt_configured": "ছেটিংছ পঠোৱা হৈছে; X-Sense এপত সংযোগ পৰীক্ষা কৰক।",
+      "cannot_connect": "সংযোগ কৰাত ব্যৰ্থ",
+      "invalid_auth": "অবৈধ প্ৰমাণীকৰণ"
     }
   },
   "entity": {
@@ -148,7 +176,7 @@
         "name": "সক্ৰিয় কৰা হৈছে"
       },
       "low_co_warning": {
-        "name": "\u0995\u09ae \u0995\u09be\u09f0\u09cd\u09ac\u09a8 \u09ae\u09a8\u09cb\u0995\u09cd\u09b8\u09be\u0987\u09a1\u09f0 \u09b8\u09a4\u09f0\u09cd\u0995\u09ac\u09be\u09a3\u09c0"
+        "name": "কম কাৰ্বন মনোক্সাইডৰ সতৰ্কবাণী"
       },
       "alarm_status": {
         "name": "এলাৰ্মৰ অৱস্থা"
@@ -234,10 +262,10 @@
     },
     "button": {
       "gas_drill": {
-        "name": "\u0997\u09c7\u099b \u098f\u09b2\u09be\u09f0\u09cd\u09ae\u09f0 \u0985\u09a8\u09c1\u09b6\u09c0\u09b2\u09a8"
+        "name": "গেছ এলাৰ্মৰ অনুশীলন"
       },
       "co_drill": {
-        "name": "\u0995\u09be\u09f0\u09cd\u09ac\u09a8 \u09ae\u09a8\u09cb\u0995\u09cd\u09b8\u09be\u0987\u09a1 \u098f\u09b2\u09be\u09f0\u09cd\u09ae\u09f0 \u0985\u09a8\u09c1\u09b6\u09c0\u09b2\u09a8"
+        "name": "কাৰ্বন মনোক্সাইড এলাৰ্মৰ অনুশীলন"
       },
       "fire_drill": {
         "name": "এলাৰ্মৰ অনুশীলন"
@@ -672,7 +700,7 @@
     },
     "switch": {
       "xcg_night_mode": {
-        "name": "\u09f0\u09be\u09a4\u09bf\u09f0 \u09ae\u09cb\u09a1"
+        "name": "ৰাতিৰ মোড"
       },
       "led_light": {
         "name": "LED সূচক"
@@ -1083,20 +1111,20 @@
       }
     },
     "set_night_schedule": {
-      "name": "\u09f0\u09be\u09a4\u09bf\u09f0 \u09ae\u09cb\u09a1",
-      "description": "\u09f0\u09be\u09a4\u09bf\u09f0 \u09ae\u09cb\u09a1: \u09b8\u0995\u09cd\u09f0\u09bf\u09af\u09bc \u0985\u09f1\u09b8\u09cd\u09a5\u09be; \u0986\u09f0\u09ae\u09cd\u09ad\u09a3\u09bf\u09f0 \u09b8\u09ae\u09af\u09bc (HH:MM \u09ac\u09be HHMM); \u09b8\u09ae\u09be\u09aa\u09cd\u09a4\u09bf\u09f0 \u09b8\u09ae\u09af\u09bc (HH:MM \u09ac\u09be HHMM); \u09b8\u09aa\u09cd\u09a4\u09be\u09b9\u09f0 \u09a6\u09bf\u09a8 (1 = \u09a6\u09c7\u0993\u09ac\u09be\u09f0, 7 = \u09b6\u09a8\u09bf\u09ac\u09be\u09f0).",
+      "name": "ৰাতিৰ মোড",
+      "description": "ৰাতিৰ মোড: সক্ৰিয় অৱস্থা; আৰম্ভণিৰ সময় (HH:MM বা HHMM); সমাপ্তিৰ সময় (HH:MM বা HHMM); সপ্তাহৰ দিন (1 = দেওবাৰ, 7 = শনিবাৰ).",
       "fields": {
         "enabled": {
-          "name": "\u09b8\u0995\u09cd\u09f0\u09bf\u09af\u09bc \u0985\u09f1\u09b8\u09cd\u09a5\u09be"
+          "name": "সক্ৰিয় অৱস্থা"
         },
         "start_time": {
-          "name": "\u0986\u09f0\u09ae\u09cd\u09ad\u09a3\u09bf\u09f0 \u09b8\u09ae\u09af\u09bc (HH:MM \u09ac\u09be HHMM)"
+          "name": "আৰম্ভণিৰ সময় (HH:MM বা HHMM)"
         },
         "end_time": {
-          "name": "\u09b8\u09ae\u09be\u09aa\u09cd\u09a4\u09bf\u09f0 \u09b8\u09ae\u09af\u09bc (HH:MM \u09ac\u09be HHMM)"
+          "name": "সমাপ্তিৰ সময় (HH:MM বা HHMM)"
         },
         "days": {
-          "name": "\u09b8\u09aa\u09cd\u09a4\u09be\u09b9\u09f0 \u09a6\u09bf\u09a8 (1 = \u09a6\u09c7\u0993\u09ac\u09be\u09f0, 7 = \u09b6\u09a8\u09bf\u09ac\u09be\u09f0)"
+          "name": "সপ্তাহৰ দিন (1 = দেওবাৰ, 7 = শনিবাৰ)"
         }
       }
     },

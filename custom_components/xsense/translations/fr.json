@@ -25,13 +25,13 @@
     },
     "set_night_schedule": {
       "name": "Mode nuit",
-      "description": "Mode nuit: \u00c9tat d\u2019activation; Heure de d\u00e9but (HH:MM ou HHMM); Heure de fin (HH:MM ou HHMM); Jours (1 = dimanche, 7 = samedi).",
+      "description": "Mode nuit: État d’activation; Heure de début (HH:MM ou HHMM); Heure de fin (HH:MM ou HHMM); Jours (1 = dimanche, 7 = samedi).",
       "fields": {
         "enabled": {
-          "name": "\u00c9tat d\u2019activation"
+          "name": "État d’activation"
         },
         "start_time": {
-          "name": "Heure de d\u00e9but (HH:MM ou HHMM)"
+          "name": "Heure de début (HH:MM ou HHMM)"
         },
         "end_time": {
           "name": "Heure de fin (HH:MM ou HHMM)"
@@ -352,7 +352,8 @@
     "error": {
       "cannot_connect": "Échec de la connexion",
       "invalid_auth": "Authentification invalide",
-      "unknown": "Erreur inattendue"
+      "unknown": "Erreur inattendue",
+      "house_required": "Sélectionnez au moins une maison."
     },
     "step": {
       "reauth_confirm": {
@@ -375,6 +376,12 @@
           "email": "E-mail",
           "password": "Mot de passe"
         }
+      },
+      "houses": {
+        "data": {
+          "house_ids": "Maisons"
+        },
+        "description": "Choisissez les maisons X-Sense à rendre disponibles dans Home Assistant."
       }
     }
   },
@@ -408,10 +415,17 @@
           "backup": "Sauvegarde",
           "recordings": "Enregistrements",
           "local_mqtt": "MQTT local (SBS50)",
-          "local_mqtt_device": "Connexion de l’appareil"
+          "local_mqtt_device": "Connexion de l’appareil",
+          "homes": "Maisons"
         }
       },
-      "backup": {"title":"X-Sense: Sauvegarde","description":"[Sauvegarde](/xsense-backup): Exporter et importer les paramètres.","data":{"backup_panel_enabled":"Afficher le panneau de sauvegarde"}},
+      "backup": {
+        "title": "X-Sense: Sauvegarde",
+        "description": "[Sauvegarde](/xsense-backup): Exporter et importer les paramètres.",
+        "data": {
+          "backup_panel_enabled": "Afficher le panneau de sauvegarde"
+        }
+      },
       "confirm_recording_media_storage_path": {
         "description": "Le dossier du cache d'enregistrement passera de `{old_path}` à `{new_path}`. Les vidéos et miniatures existantes en cache ne sont pas déplacées automatiquement. Déplacez d'abord les dossiers `hls`, `videos` et `thumbs` existants si vous souhaitez que les anciens enregistrements mis en cache restent disponibles."
       },
@@ -420,8 +434,9 @@
         "description": "Le mode MQTT local uniquement concerne les détecteurs compatibles de cette SBS50. Leurs commandes et mesures exclusivement disponibles dans le cloud seront indisponibles ; les autres stations et caméras conserveront leur connexion au cloud.",
         "data": {
           "station": "Station de base",
-          "change_broker": "Modifier les réglages enregistrés du courtier"
-        , "local_only": "Utiliser uniquement le MQTT local pour cette SBS50"}
+          "change_broker": "Modifier les réglages enregistrés du courtier",
+          "local_only": "Utiliser uniquement le MQTT local pour cette SBS50"
+        }
       },
       "local_mqtt_path": {
         "title": "MQTT local (SBS50)",
@@ -447,12 +462,22 @@
       },
       "local_mqtt_device": {
         "title": "Sélectionner un détecteur",
-        "data": {"device": "Appareil"}
+        "data": {
+          "device": "Appareil"
+        }
       },
       "local_mqtt_transport": {
         "title": "Connexion de l’appareil",
         "description": "Le mode MQTT local uniquement concerne les détecteurs compatibles de cette SBS50. Leurs commandes et mesures exclusivement disponibles dans le cloud seront indisponibles ; les autres stations et caméras conserveront leur connexion au cloud.",
-        "data": {"local_only": "Utiliser uniquement le MQTT local"}
+        "data": {
+          "local_only": "Utiliser uniquement le MQTT local"
+        }
+      },
+      "houses": {
+        "data": {
+          "house_ids": "Maisons"
+        },
+        "description": "Choisissez les maisons X-Sense qui doivent rester disponibles dans Home Assistant."
       }
     },
     "error": {
@@ -466,14 +491,17 @@
       "local_mqtt_settings_disconnected": "La connexion MQTT au cloud X-Sense a été interrompue avant l’enregistrement des paramètres.",
       "local_mqtt_broker_rejected": "SBS50 a refusé la configuration du courtier.",
       "local_mqtt_broker_unconfirmed": "SBS50 n’a pas confirmé les paramètres du courtier ou la connexion.",
-      "local_mqtt_broker_firmware_required": "Le MQTT local nécessite le micrologiciel SBS50 1.7.0 ou ultérieur."
+      "local_mqtt_broker_firmware_required": "Le MQTT local nécessite le micrologiciel SBS50 1.7.0 ou ultérieur.",
+      "house_required": "Sélectionnez au moins une maison."
     },
     "abort": {
       "local_mqtt_existing": "Les réglages de la station n’ont pas été modifiés. Dans la connexion de l’appareil, choisissez MQTT local uniquement pour les détecteurs compatibles.",
       "local_mqtt_unavailable": "Connectez d’abord l’intégration MQTT de Home Assistant au courtier.",
       "local_mqtt_station_not_connected": "La SBS50 n'a pas encore signalé de connexion au courtier MQTT. Ses détecteurs utilisent toujours le cloud. Réessayez après sa connexion.",
       "no_options": "Il n'existe aucune option configurable pour ce compte X-Sense.",
-      "local_mqtt_configured": "Paramètres envoyés ; vérifiez la connexion dans l’application X-Sense."
+      "local_mqtt_configured": "Paramètres envoyés ; vérifiez la connexion dans l’application X-Sense.",
+      "cannot_connect": "Échec de la connexion",
+      "invalid_auth": "Authentification invalide"
     }
   },
   "entity": {
@@ -577,10 +605,10 @@
     },
     "button": {
       "gas_drill": {
-        "name": "Exercice d\u2019alarme de gaz"
+        "name": "Exercice d’alarme de gaz"
       },
       "co_drill": {
-        "name": "Exercice d\u2019alarme de monoxyde de carbone"
+        "name": "Exercice d’alarme de monoxyde de carbone"
       },
       "fire_drill": {
         "name": "Exercice d'alarme"

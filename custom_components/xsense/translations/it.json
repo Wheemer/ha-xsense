@@ -9,7 +9,8 @@
     "error": {
       "cannot_connect": "Impossibile connettersi",
       "invalid_auth": "Autenticazione non valida",
-      "unknown": "Errore imprevisto"
+      "unknown": "Errore imprevisto",
+      "house_required": "Seleziona almeno una casa."
     },
     "step": {
       "reauth_confirm": {
@@ -32,6 +33,12 @@
           "email": "E-mail",
           "password": "Parola d'ordine"
         }
+      },
+      "houses": {
+        "data": {
+          "house_ids": "Case"
+        },
+        "description": "Scegli quali case X-Sense devono essere disponibili in Home Assistant."
       }
     }
   },
@@ -65,10 +72,17 @@
           "backup": "Copia di sicurezza",
           "recordings": "Registrazioni",
           "local_mqtt": "MQTT locale (SBS50)",
-          "local_mqtt_device": "Connessione del dispositivo"
+          "local_mqtt_device": "Connessione del dispositivo",
+          "homes": "Case"
         }
       },
-      "backup": {"title":"X-Sense: Copia di sicurezza","description":"[Copia di sicurezza](/xsense-backup): Esporta e importa le impostazioni.","data":{"backup_panel_enabled":"Mostra pannello di backup"}},
+      "backup": {
+        "title": "X-Sense: Copia di sicurezza",
+        "description": "[Copia di sicurezza](/xsense-backup): Esporta e importa le impostazioni.",
+        "data": {
+          "backup_panel_enabled": "Mostra pannello di backup"
+        }
+      },
       "confirm_recording_media_storage_path": {
         "description": "La cartella della cache di registrazione cambierà da `{old_path}` a `{new_path}`. I video e le miniature esistenti memorizzati nella cache non vengono spostati automaticamente. Se desideri che le vecchie registrazioni memorizzate nella cache rimangano disponibili, sposta prima le cartelle `hls`, `videos` e `thumbs` esistenti."
       },
@@ -77,8 +91,9 @@
         "description": "La modalità solo MQTT locale riguarda i rilevatori supportati di questa SBS50. I controlli e le letture disponibili solo tramite cloud non saranno disponibili; le altre stazioni e videocamere manterranno la connessione al cloud.",
         "data": {
           "station": "Stazione base",
-          "change_broker": "Modifica le impostazioni salvate del broker"
-        , "local_only": "Usa solo MQTT locale per questa SBS50"}
+          "change_broker": "Modifica le impostazioni salvate del broker",
+          "local_only": "Usa solo MQTT locale per questa SBS50"
+        }
       },
       "local_mqtt_path": {
         "title": "MQTT locale (SBS50)",
@@ -104,12 +119,22 @@
       },
       "local_mqtt_device": {
         "title": "Seleziona un rilevatore",
-        "data": {"device": "Dispositivo"}
+        "data": {
+          "device": "Dispositivo"
+        }
       },
       "local_mqtt_transport": {
         "title": "Connessione del dispositivo",
         "description": "La modalità solo MQTT locale riguarda i rilevatori supportati di questa SBS50. I controlli e le letture disponibili solo tramite cloud non saranno disponibili; le altre stazioni e videocamere manterranno la connessione al cloud.",
-        "data": {"local_only": "Usa solo MQTT locale"}
+        "data": {
+          "local_only": "Usa solo MQTT locale"
+        }
+      },
+      "houses": {
+        "data": {
+          "house_ids": "Case"
+        },
+        "description": "Scegli quali case X-Sense devono restare disponibili in Home Assistant."
       }
     },
     "error": {
@@ -123,14 +148,17 @@
       "local_mqtt_settings_disconnected": "La connessione MQTT al cloud X-Sense si è interrotta prima del salvataggio delle impostazioni.",
       "local_mqtt_broker_rejected": "SBS50 ha rifiutato la configurazione del broker.",
       "local_mqtt_broker_unconfirmed": "SBS50 non ha confermato le impostazioni del broker o la connessione.",
-      "local_mqtt_broker_firmware_required": "MQTT locale richiede il firmware SBS50 1.7.0 o successivo."
+      "local_mqtt_broker_firmware_required": "MQTT locale richiede il firmware SBS50 1.7.0 o successivo.",
+      "house_required": "Seleziona almeno una casa."
     },
     "abort": {
       "local_mqtt_existing": "Le impostazioni della stazione sono rimaste invariate. Nella connessione del dispositivo puoi scegliere solo MQTT locale per i rilevatori compatibili.",
       "local_mqtt_unavailable": "Collega prima l’integrazione MQTT di Home Assistant al broker.",
       "local_mqtt_station_not_connected": "La SBS50 non ha ancora segnalato una connessione al broker MQTT. I suoi rilevatori continuano a usare il cloud. Riprova dopo la connessione.",
       "no_options": "Non sono presenti opzioni configurabili per questo account X-Sense.",
-      "local_mqtt_configured": "Impostazioni inviate; verifica la connessione nell’app X-Sense."
+      "local_mqtt_configured": "Impostazioni inviate; verifica la connessione nell’app X-Sense.",
+      "cannot_connect": "Impossibile connettersi",
+      "invalid_auth": "Autenticazione non valida"
     }
   },
   "entity": {
@@ -672,7 +700,7 @@
     },
     "switch": {
       "xcg_night_mode": {
-        "name": "Modalit\u00e0 notturna"
+        "name": "Modalità notturna"
       },
       "led_light": {
         "name": "Indicatore LED"
@@ -1083,8 +1111,8 @@
       }
     },
     "set_night_schedule": {
-      "name": "Modalit\u00e0 notturna",
-      "description": "Modalit\u00e0 notturna: Stato di abilitazione; Ora di inizio (HH:MM o HHMM); Ora di fine (HH:MM o HHMM); Giorni della settimana (1 = domenica, 7 = sabato).",
+      "name": "Modalità notturna",
+      "description": "Modalità notturna: Stato di abilitazione; Ora di inizio (HH:MM o HHMM); Ora di fine (HH:MM o HHMM); Giorni della settimana (1 = domenica, 7 = sabato).",
       "fields": {
         "enabled": {
           "name": "Stato di abilitazione"

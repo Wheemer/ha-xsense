@@ -364,12 +364,19 @@
           "email": "[%key:common::config_flow::data::email%]",
           "password": "[%key:common::config_flow::data::password%]"
         }
+      },
+      "houses": {
+        "description": "Choose which X-Sense homes should be available in Home Assistant.",
+        "data": {
+          "house_ids": "Homes"
+        }
       }
     },
     "error": {
       "cannot_connect": "[%key:common::config_flow::error::cannot_connect%]",
       "invalid_auth": "[%key:common::config_flow::error::invalid_auth%]",
-      "unknown": "[%key:common::config_flow::error::unknown%]"
+      "unknown": "[%key:common::config_flow::error::unknown%]",
+      "house_required": "Select at least one home."
     },
     "abort": {
       "unique_id_mismatch": "Sign in with the same X-Sense account as this entry.",
@@ -408,13 +415,16 @@
           "backup": "Backup",
           "recordings": "Recordings",
           "local_mqtt": "Set up SBS50 broker",
-          "local_mqtt_device": "Device transport"
+          "local_mqtt_device": "Device transport",
+          "homes": "Homes"
         }
       },
       "backup": {
         "title": "X-Sense Backup",
         "description": "[Open X-Sense Backup](/xsense-backup) to export or import your settings. The checkbox controls its sidebar entry.",
-        "data": {"backup_panel_enabled": "Show backup panel"}
+        "data": {
+          "backup_panel_enabled": "Show backup panel"
+        }
       },
       "confirm_recording_media_storage_path": {
         "description": "The recording cache folder will change from `{old_path}` to `{new_path}`. Existing cached videos and thumbnails are not moved automatically. Move the existing `hls`, `videos` and `thumbs` folders first if you want old cached recordings to remain available."
@@ -422,7 +432,11 @@
       "local_mqtt": {
         "title": "Local MQTT (SBS50)",
         "description": "Local MQTT only applies to supported detectors on this SBS50. Cloud-only controls and readings are unavailable for those detectors; other stations and cameras keep their cloud connection.",
-        "data": {"station": "Base station", "local_only": "Use Local MQTT only for this SBS50", "change_broker": "Change saved broker settings"}
+        "data": {
+          "station": "Base station",
+          "local_only": "Use Local MQTT only for this SBS50",
+          "change_broker": "Change saved broker settings"
+        }
       },
       "local_mqtt_path": {
         "title": "SBS50 MQTT setup",
@@ -448,12 +462,22 @@
       },
       "local_mqtt_device": {
         "title": "Select a detector",
-        "data": {"device": "Device"}
+        "data": {
+          "device": "Device"
+        }
       },
       "local_mqtt_transport": {
         "title": "Detector transport",
         "description": "Local MQTT only applies to supported detectors on this SBS50. Cloud-only controls and readings are unavailable for those detectors; other stations and cameras keep their cloud connection.",
-        "data": {"local_only": "Use Local MQTT only"}
+        "data": {
+          "local_only": "Use Local MQTT only"
+        }
+      },
+      "houses": {
+        "description": "Choose which X-Sense homes should stay available in Home Assistant.",
+        "data": {
+          "house_ids": "Homes"
+        }
       }
     },
     "error": {
@@ -467,14 +491,17 @@
       "local_mqtt_settings_disconnected": "X-Sense cloud MQTT disconnected before saving settings.",
       "local_mqtt_broker_rejected": "SBS50 rejected the broker configuration.",
       "local_mqtt_broker_unconfirmed": "SBS50 did not confirm the broker settings or connection.",
-      "local_mqtt_broker_firmware_required": "Local MQTT requires SBS50 firmware 1.7.0 or newer."
+      "local_mqtt_broker_firmware_required": "Local MQTT requires SBS50 firmware 1.7.0 or newer.",
+      "house_required": "Select at least one home."
     },
     "abort": {
       "local_mqtt_existing": "This station's supported detectors are already using Local MQTT only.",
       "local_mqtt_station_not_connected": "The SBS50 has not reported a broker connection. Its detectors remain on cloud. Try again once it connects.",
       "local_mqtt_unavailable": "Connect Home Assistant's MQTT integration to your broker first.",
       "no_options": "There are no configurable options for this X-Sense account.",
-      "local_mqtt_configured": "Local MQTT configuration sent."
+      "local_mqtt_configured": "Local MQTT configuration sent.",
+      "cannot_connect": "[%key:common::config_flow::error::cannot_connect%]",
+      "invalid_auth": "[%key:common::config_flow::error::invalid_auth%]"
     }
   },
   "issues": {

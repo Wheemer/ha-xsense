@@ -476,7 +476,7 @@ async def test_backup_option_preserves_recordings_and_local_transport():
     flow = XSenseOptionsFlow(SimpleNamespace(entry_id="entry", options=values))
     flow.hass = SimpleNamespace(data={"xsense": {"entry": SimpleNamespace(data={"stations": {}, "devices": {}})}})
     menu = await flow.async_step_init()
-    assert menu["menu_options"] == ["backup"]
+    assert menu["menu_options"] == ["backup", "homes"]
     form = await flow.async_step_backup()
     assert form["data_schema"]({}) == {"backup_panel_enabled": False}
     result = await flow.async_step_backup({"backup_panel_enabled": True})

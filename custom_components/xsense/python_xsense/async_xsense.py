@@ -1722,6 +1722,12 @@ class AsyncXSense(XSenseBase):
                 self.aws_access_key, self.aws_secret_access_key, self.aws_session_token
             )
 
+    def _house_enabled(self, house_id) -> bool:
+        enabled = getattr(self, "enabled_house_ids", None)
+        if enabled is None:
+            return True
+        return str(house_id) in enabled
+
     async def get_mqtt_signer(
         self, force_refresh: bool = False, allow_exchange: bool = True
     ) -> AWSSigner:
@@ -1745,6 +1751,8 @@ class AsyncXSense(XSenseBase):
         ):
             raise APIFailure("Cannot understand X-Sense inventory houses")
         for i in houses:
+            if not self._house_enabled(i["houseId"]):
+                continue
             h = House(
                 self.signer,
                 i["houseId"],

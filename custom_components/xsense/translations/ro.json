@@ -9,7 +9,8 @@
     "error": {
       "cannot_connect": "Nu s-a putut conecta",
       "invalid_auth": "Autentificare nevalidă",
-      "unknown": "Eroare neașteptată"
+      "unknown": "Eroare neașteptată",
+      "house_required": "Selectați cel puțin o locuință."
     },
     "step": {
       "reauth_confirm": {
@@ -32,6 +33,12 @@
           "email": "E-mail",
           "password": "Parolă"
         }
+      },
+      "houses": {
+        "data": {
+          "house_ids": "Locuințe"
+        },
+        "description": "Alegeți ce locuințe X-Sense ar trebui să fie disponibile în Home Assistant."
       }
     }
   },
@@ -65,10 +72,17 @@
           "backup": "Copie de siguranță",
           "recordings": "Înregistrări",
           "local_mqtt": "MQTT local (SBS50)",
-          "local_mqtt_device": "Conexiunea dispozitivului"
+          "local_mqtt_device": "Conexiunea dispozitivului",
+          "homes": "Locuințe"
         }
       },
-      "backup": {"title":"X-Sense: Copie de siguranță","description":"[Copie de siguranță](/xsense-backup): Exportă și importă setările.","data":{"backup_panel_enabled":"Afișează panoul de copii de siguranță"}},
+      "backup": {
+        "title": "X-Sense: Copie de siguranță",
+        "description": "[Copie de siguranță](/xsense-backup): Exportă și importă setările.",
+        "data": {
+          "backup_panel_enabled": "Afișează panoul de copii de siguranță"
+        }
+      },
       "confirm_recording_media_storage_path": {
         "description": "Dosarul cache de înregistrare se va schimba din `{old_path}` în `{new_path}`. Videoclipurile și miniaturile existente în cache nu sunt mutate automat. Mutați mai întâi dosarele existente `hls`, `videos` și `thumbs` dacă doriți ca înregistrările vechi din cache să rămână disponibile."
       },
@@ -77,8 +91,9 @@
         "description": "Modul doar MQTT local se aplică detectoarelor acceptate de pe această SBS50. Comenzile și citirile lor disponibile exclusiv în cloud nu vor mai fi disponibile; celelalte stații și camere își păstrează conexiunea la cloud.",
         "data": {
           "station": "Stație de bază",
-          "change_broker": "Schimbă setările salvate ale brokerului"
-        , "local_only": "Folosește doar MQTT local pentru această SBS50"}
+          "change_broker": "Schimbă setările salvate ale brokerului",
+          "local_only": "Folosește doar MQTT local pentru această SBS50"
+        }
       },
       "local_mqtt_path": {
         "title": "MQTT local (SBS50)",
@@ -104,12 +119,22 @@
       },
       "local_mqtt_device": {
         "title": "Selectați un detector",
-        "data": {"device": "Dispozitiv"}
+        "data": {
+          "device": "Dispozitiv"
+        }
       },
       "local_mqtt_transport": {
         "title": "Conexiunea dispozitivului",
         "description": "Modul doar MQTT local se aplică detectoarelor acceptate de pe această SBS50. Comenzile și citirile lor disponibile exclusiv în cloud nu vor mai fi disponibile; celelalte stații și camere își păstrează conexiunea la cloud.",
-        "data": {"local_only": "Folosește doar MQTT local"}
+        "data": {
+          "local_only": "Folosește doar MQTT local"
+        }
+      },
+      "houses": {
+        "data": {
+          "house_ids": "Locuințe"
+        },
+        "description": "Alegeți ce locuințe X-Sense ar trebui să rămână disponibile în Home Assistant."
       }
     },
     "error": {
@@ -123,14 +148,17 @@
       "local_mqtt_settings_disconnected": "Conexiunea MQTT la cloudul X-Sense s-a întrerupt înainte de salvarea setărilor.",
       "local_mqtt_broker_rejected": "SBS50 a respins configurația brokerului.",
       "local_mqtt_broker_unconfirmed": "SBS50 nu a confirmat setările brokerului sau conexiunea.",
-      "local_mqtt_broker_firmware_required": "MQTT local necesită firmware SBS50 1.7.0 sau mai nou."
+      "local_mqtt_broker_firmware_required": "MQTT local necesită firmware SBS50 1.7.0 sau mai nou.",
+      "house_required": "Selectați cel puțin o locuință."
     },
     "abort": {
       "local_mqtt_existing": "Setările stației nu au fost schimbate. În conexiunea dispozitivului puteți alege doar MQTT local pentru detectoarele compatibile.",
       "local_mqtt_unavailable": "Conectați mai întâi integrarea MQTT din Home Assistant la broker.",
       "local_mqtt_station_not_connected": "SBS50 nu a raportat încă o conexiune la brokerul MQTT. Detectoarele sale folosesc în continuare cloudul. Încearcă din nou după conectare.",
       "no_options": "Nu există opțiuni configurabile pentru acest cont X-Sense.",
-      "local_mqtt_configured": "Setări trimise; verificați conexiunea în aplicația X-Sense."
+      "local_mqtt_configured": "Setări trimise; verificați conexiunea în aplicația X-Sense.",
+      "cannot_connect": "Nu s-a putut conecta",
+      "invalid_auth": "Autentificare nevalidă"
     }
   },
   "entity": {
@@ -148,7 +176,7 @@
         "name": "Activat"
       },
       "low_co_warning": {
-        "name": "Avertizare privind concentra\u021bia sc\u0103zut\u0103 de monoxid de carbon"
+        "name": "Avertizare privind concentrația scăzută de monoxid de carbon"
       },
       "alarm_status": {
         "name": "Starea alarmei"
@@ -234,10 +262,10 @@
     },
     "button": {
       "gas_drill": {
-        "name": "Exerci\u021biu de alarm\u0103 de gaz"
+        "name": "Exercițiu de alarmă de gaz"
       },
       "co_drill": {
-        "name": "Exerci\u021biu de alarm\u0103 de monoxid de carbon"
+        "name": "Exercițiu de alarmă de monoxid de carbon"
       },
       "fire_drill": {
         "name": "Exercițiu de alarmă"
@@ -1084,19 +1112,19 @@
     },
     "set_night_schedule": {
       "name": "Mod de noapte",
-      "description": "Mod de noapte: Stare de activare; Ora de \u00eenceput (HH:MM sau HHMM); Ora de sf\u00e2r\u0219it (HH:MM sau HHMM); Zilele s\u0103pt\u0103m\u00e2nii (1 = duminic\u0103, 7 = s\u00e2mb\u0103t\u0103).",
+      "description": "Mod de noapte: Stare de activare; Ora de început (HH:MM sau HHMM); Ora de sfârșit (HH:MM sau HHMM); Zilele săptămânii (1 = duminică, 7 = sâmbătă).",
       "fields": {
         "enabled": {
           "name": "Stare de activare"
         },
         "start_time": {
-          "name": "Ora de \u00eenceput (HH:MM sau HHMM)"
+          "name": "Ora de început (HH:MM sau HHMM)"
         },
         "end_time": {
-          "name": "Ora de sf\u00e2r\u0219it (HH:MM sau HHMM)"
+          "name": "Ora de sfârșit (HH:MM sau HHMM)"
         },
         "days": {
-          "name": "Zilele s\u0103pt\u0103m\u00e2nii (1 = duminic\u0103, 7 = s\u00e2mb\u0103t\u0103)"
+          "name": "Zilele săptămânii (1 = duminică, 7 = sâmbătă)"
         }
       }
     },

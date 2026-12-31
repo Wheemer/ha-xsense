@@ -421,6 +421,9 @@ async def test_normalized_login_reaches_cloud_and_camera_registration(monkeypatc
                     "cgtRegion": "us-east-1", "userPoolId": "us-east-1_pool"}
         if code == "501001":
             return {"cfgVersion": {"identityEnable": "1" if identity else "0"}}
+        if code == "102007":
+            assert kwargs.get("utctimestamp") == "0"
+            return [{"houseId": "house-1", "houseName": "Home"}]
         assert kwargs["userName"] == "user@example.com"
         if code == "101010":
             assert kwargs["idToken"] == client.id_token
@@ -438,7 +441,10 @@ async def test_normalized_login_reaches_cloud_and_camera_registration(monkeypatc
         assert result["title"] == "XSense Account user@example.com"
     else:
         await coordinator._async_init_and_login(client, " User@Example.COM ", "password")
-    assert calls == ["101001", "501001", "101010" if identity else "101003"]
+    expected_calls = ["101001", "501001", "101010" if identity else "101003"]
+    if entrypoint == "setup":
+        expected_calls.append("102007")
+    assert calls == expected_calls
     assert client.access_token == "access"
     assert client.signer.client_id == "key"
     client.ipc_call = AsyncMock(return_value={"token": "camera-token"})

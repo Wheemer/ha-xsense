@@ -9,7 +9,8 @@
     "error": {
       "cannot_connect": "连接失败",
       "invalid_auth": "验证无效",
-      "unknown": "意外错误"
+      "unknown": "意外错误",
+      "house_required": "请至少选择一个家庭。"
     },
     "step": {
       "reauth_confirm": {
@@ -32,6 +33,12 @@
           "email": "电子邮件",
           "password": "密码"
         }
+      },
+      "houses": {
+        "data": {
+          "house_ids": "家庭"
+        },
+        "description": "选择要在 Home Assistant 中使用的 X-Sense 家庭。"
       }
     }
   },
@@ -65,10 +72,17 @@
           "backup": "备份",
           "recordings": "录像",
           "local_mqtt": "本地MQTT (SBS50)",
-          "local_mqtt_device": "设备连接方式"
+          "local_mqtt_device": "设备连接方式",
+          "homes": "家庭"
         }
       },
-      "backup": {"title":"X-Sense: 备份","description":"[备份](/xsense-backup): 导出和导入设置。","data":{"backup_panel_enabled":"显示备份面板"}},
+      "backup": {
+        "title": "X-Sense: 备份",
+        "description": "[备份](/xsense-backup): 导出和导入设置。",
+        "data": {
+          "backup_panel_enabled": "显示备份面板"
+        }
+      },
       "confirm_recording_media_storage_path": {
         "description": "录制缓存文件夹将从 `{old_path}` 更改为 `{new_path}`。现有的缓存视频和缩略图不会自动移动。如果您希望旧的缓存录制内容保持可用，请先移动现有的 `hls`, `videos` 和 `thumbs` 文件夹。"
       },
@@ -77,8 +91,9 @@
         "description": "仅本地 MQTT 模式适用于此 SBS50 下受支持的探测器。这些探测器的云端专用控制和读数将不可用；其他基站和摄像头仍使用云端连接。",
         "data": {
           "station": "基站",
-          "change_broker": "更改已保存的代理设置"
-        , "local_only": "此 SBS50 仅使用本地 MQTT"}
+          "change_broker": "更改已保存的代理设置",
+          "local_only": "此 SBS50 仅使用本地 MQTT"
+        }
       },
       "local_mqtt_path": {
         "title": "本地MQTT (SBS50)",
@@ -104,12 +119,22 @@
       },
       "local_mqtt_device": {
         "title": "选择探测器",
-        "data": {"device": "设备"}
+        "data": {
+          "device": "设备"
+        }
       },
       "local_mqtt_transport": {
         "title": "设备连接方式",
         "description": "仅本地 MQTT 模式适用于此 SBS50 下受支持的探测器。这些探测器的云端专用控制和读数将不可用；其他基站和摄像头仍使用云端连接。",
-        "data": {"local_only": "仅使用本地 MQTT"}
+        "data": {
+          "local_only": "仅使用本地 MQTT"
+        }
+      },
+      "houses": {
+        "data": {
+          "house_ids": "家庭"
+        },
+        "description": "选择要在 Home Assistant 中继续使用的 X-Sense 家庭。"
       }
     },
     "error": {
@@ -123,14 +148,17 @@
       "local_mqtt_settings_disconnected": "保存设置前，X-Sense 云端 MQTT 连接已断开。",
       "local_mqtt_broker_rejected": "SBS50 拒绝了代理服务器配置。",
       "local_mqtt_broker_unconfirmed": "SBS50 未确认代理服务器设置或连接。",
-      "local_mqtt_broker_firmware_required": "本地 MQTT 需要 SBS50 固件 1.7.0 或更新版本。"
+      "local_mqtt_broker_firmware_required": "本地 MQTT 需要 SBS50 固件 1.7.0 或更新版本。",
+      "house_required": "请至少选择一个家庭。"
     },
     "abort": {
       "local_mqtt_existing": "基站设置未更改。可在设备连接选项中为受支持的探测器选择仅使用本地 MQTT。",
       "local_mqtt_unavailable": "请先将 Home Assistant 的 MQTT 集成连接到代理服务器。",
       "local_mqtt_station_not_connected": "SBS50 尚未报告已连接到 MQTT 代理服务器。其探测器仍使用云端。请在连接成功后重试。",
       "no_options": "此 X-Sense 帐户没有可配置选项。",
-      "local_mqtt_configured": "设置已发送；请在X-Sense应用中检查连接。"
+      "local_mqtt_configured": "设置已发送；请在X-Sense应用中检查连接。",
+      "cannot_connect": "连接失败",
+      "invalid_auth": "验证无效"
     }
   },
   "entity": {
@@ -148,7 +176,7 @@
         "name": "已激活"
       },
       "low_co_warning": {
-        "name": "\u4f4e\u6d53\u5ea6\u4e00\u6c27\u5316\u78b3\u8b66\u544a"
+        "name": "低浓度一氧化碳警告"
       },
       "alarm_status": {
         "name": "报警状态"
@@ -234,10 +262,10 @@
     },
     "button": {
       "gas_drill": {
-        "name": "\u71c3\u6c14\u62a5\u8b66\u6f14\u7ec3"
+        "name": "燃气报警演练"
       },
       "co_drill": {
-        "name": "\u4e00\u6c27\u5316\u78b3\u62a5\u8b66\u6f14\u7ec3"
+        "name": "一氧化碳报警演练"
       },
       "fire_drill": {
         "name": "报警演练"
@@ -672,7 +700,7 @@
     },
     "switch": {
       "xcg_night_mode": {
-        "name": "\u591c\u95f4\u6a21\u5f0f"
+        "name": "夜间模式"
       },
       "led_light": {
         "name": "LED 指示灯"
@@ -1083,20 +1111,20 @@
       }
     },
     "set_night_schedule": {
-      "name": "\u591c\u95f4\u6a21\u5f0f",
-      "description": "\u591c\u95f4\u6a21\u5f0f: \u542f\u7528\u72b6\u6001; \u5f00\u59cb\u65f6\u95f4\uff08HH:MM \u6216 HHMM\uff09; \u7ed3\u675f\u65f6\u95f4\uff08HH:MM \u6216 HHMM\uff09; \u661f\u671f\uff081 = \u661f\u671f\u65e5\uff0c7 = \u661f\u671f\u516d\uff09.",
+      "name": "夜间模式",
+      "description": "夜间模式: 启用状态; 开始时间（HH:MM 或 HHMM）; 结束时间（HH:MM 或 HHMM）; 星期（1 = 星期日，7 = 星期六）.",
       "fields": {
         "enabled": {
-          "name": "\u542f\u7528\u72b6\u6001"
+          "name": "启用状态"
         },
         "start_time": {
-          "name": "\u5f00\u59cb\u65f6\u95f4\uff08HH:MM \u6216 HHMM\uff09"
+          "name": "开始时间（HH:MM 或 HHMM）"
         },
         "end_time": {
-          "name": "\u7ed3\u675f\u65f6\u95f4\uff08HH:MM \u6216 HHMM\uff09"
+          "name": "结束时间（HH:MM 或 HHMM）"
         },
         "days": {
-          "name": "\u661f\u671f\uff081 = \u661f\u671f\u65e5\uff0c7 = \u661f\u671f\u516d\uff09"
+          "name": "星期（1 = 星期日，7 = 星期六）"
         }
       }
     },

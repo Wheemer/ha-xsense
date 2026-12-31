@@ -9,7 +9,8 @@
     "error": {
       "cannot_connect": "Připojení se nezdařilo",
       "invalid_auth": "Neplatné ověření",
-      "unknown": "Neočekávaná chyba"
+      "unknown": "Neočekávaná chyba",
+      "house_required": "Vyberte alespoň jednu domácnost."
     },
     "step": {
       "reauth_confirm": {
@@ -32,6 +33,12 @@
           "email": "E-mail",
           "password": "Heslo"
         }
+      },
+      "houses": {
+        "data": {
+          "house_ids": "Domácnosti"
+        },
+        "description": "Vyberte, které domácnosti X-Sense mají být v Home Assistant dostupné."
       }
     }
   },
@@ -65,10 +72,17 @@
           "backup": "Záloha",
           "recordings": "Nahrávky",
           "local_mqtt": "Místní MQTT (SBS50)",
-          "local_mqtt_device": "Připojení zařízení"
+          "local_mqtt_device": "Připojení zařízení",
+          "homes": "Domácnosti"
         }
       },
-      "backup": {"title":"X-Sense: Záloha","description":"[Záloha](/xsense-backup): Export a import nastavení.","data":{"backup_panel_enabled":"Zobrazit panel zálohování"}},
+      "backup": {
+        "title": "X-Sense: Záloha",
+        "description": "[Záloha](/xsense-backup): Export a import nastavení.",
+        "data": {
+          "backup_panel_enabled": "Zobrazit panel zálohování"
+        }
+      },
       "confirm_recording_media_storage_path": {
         "description": "Složka mezipaměti záznamů se změní z `{old_path}` na `{new_path}`. Stávající videa a miniatury uložené v mezipaměti se nepřesouvají automaticky. Pokud chcete, aby staré nahrávky uložené v mezipaměti zůstaly dostupné, přesuňte nejprve existující složky `hls`, `videos` a `thumbs`."
       },
@@ -77,8 +91,9 @@
         "description": "Pouze místní MQTT platí pro podporované detektory této SBS50. Jejich výhradně cloudové ovládání a údaje nebudou dostupné; ostatní stanice a kamery zůstanou připojené ke cloudu.",
         "data": {
           "station": "Základnová stanice",
-          "change_broker": "Změnit uložené nastavení brokeru"
-        , "local_only": "Používat pouze místní MQTT pro tuto SBS50"}
+          "change_broker": "Změnit uložené nastavení brokeru",
+          "local_only": "Používat pouze místní MQTT pro tuto SBS50"
+        }
       },
       "local_mqtt_path": {
         "title": "Místní MQTT (SBS50)",
@@ -104,12 +119,22 @@
       },
       "local_mqtt_device": {
         "title": "Vyberte detektor",
-        "data": {"device": "Zařízení"}
+        "data": {
+          "device": "Zařízení"
+        }
       },
       "local_mqtt_transport": {
         "title": "Připojení zařízení",
         "description": "Pouze místní MQTT platí pro podporované detektory této SBS50. Jejich výhradně cloudové ovládání a údaje nebudou dostupné; ostatní stanice a kamery zůstanou připojené ke cloudu.",
-        "data": {"local_only": "Používat pouze místní MQTT"}
+        "data": {
+          "local_only": "Používat pouze místní MQTT"
+        }
+      },
+      "houses": {
+        "data": {
+          "house_ids": "Domácnosti"
+        },
+        "description": "Vyberte, které domácnosti X-Sense mají v Home Assistant zůstat dostupné."
       }
     },
     "error": {
@@ -123,14 +148,17 @@
       "local_mqtt_settings_disconnected": "Cloudové MQTT X-Sense se odpojilo před uložením nastavení.",
       "local_mqtt_broker_rejected": "SBS50 odmítla konfiguraci brokeru.",
       "local_mqtt_broker_unconfirmed": "SBS50 nepotvrdila nastavení brokeru nebo připojení.",
-      "local_mqtt_broker_firmware_required": "Místní MQTT vyžaduje firmware SBS50 verze 1.7.0 nebo novější."
+      "local_mqtt_broker_firmware_required": "Místní MQTT vyžaduje firmware SBS50 verze 1.7.0 nebo novější.",
+      "house_required": "Vyberte alespoň jednu domácnost."
     },
     "abort": {
       "local_mqtt_existing": "Nastavení stanice zůstalo beze změny. Podporované detektory lze přepnout na místní MQTT v nastavení připojení zařízení.",
       "local_mqtt_unavailable": "Nejprve připojte integraci MQTT v Home Assistant k brokeru.",
       "local_mqtt_station_not_connected": "SBS50 zatím neohlásila připojení k MQTT brokeru. Její detektory nadále používají cloud. Zkuste to znovu po připojení.",
       "no_options": "Pro tento účet X-Sense neexistují žádné konfigurovatelné možnosti.",
-      "local_mqtt_configured": "Nastavení odesláno; ověřte připojení v aplikaci X-Sense."
+      "local_mqtt_configured": "Nastavení odesláno; ověřte připojení v aplikaci X-Sense.",
+      "cannot_connect": "Připojení se nezdařilo",
+      "invalid_auth": "Neplatné ověření"
     }
   },
   "entity": {
@@ -148,7 +176,7 @@
         "name": "Aktivováno"
       },
       "low_co_warning": {
-        "name": "Upozorn\u011bn\u00ed na n\u00edzkou koncentraci oxidu uhelnat\u00e9ho"
+        "name": "Upozornění na nízkou koncentraci oxidu uhelnatého"
       },
       "alarm_status": {
         "name": "Stav alarmu"
@@ -234,10 +262,10 @@
     },
     "button": {
       "gas_drill": {
-        "name": "N\u00e1cvik plynov\u00e9ho poplachu"
+        "name": "Nácvik plynového poplachu"
       },
       "co_drill": {
-        "name": "N\u00e1cvik poplachu oxidu uhelnat\u00e9ho"
+        "name": "Nácvik poplachu oxidu uhelnatého"
       },
       "fire_drill": {
         "name": "Cvičný poplach"
@@ -672,7 +700,7 @@
     },
     "switch": {
       "xcg_night_mode": {
-        "name": "No\u010dn\u00ed re\u017eim"
+        "name": "Noční režim"
       },
       "led_light": {
         "name": "Indikátor LED"
@@ -1083,20 +1111,20 @@
       }
     },
     "set_night_schedule": {
-      "name": "No\u010dn\u00ed re\u017eim",
-      "description": "No\u010dn\u00ed re\u017eim: Stav povolen\u00ed; \u010cas za\u010d\u00e1tku (HH:MM nebo HHMM); \u010cas konce (HH:MM nebo HHMM); Dny v t\u00fddnu (1 = ned\u011ble, 7 = sobota).",
+      "name": "Noční režim",
+      "description": "Noční režim: Stav povolení; Čas začátku (HH:MM nebo HHMM); Čas konce (HH:MM nebo HHMM); Dny v týdnu (1 = neděle, 7 = sobota).",
       "fields": {
         "enabled": {
-          "name": "Stav povolen\u00ed"
+          "name": "Stav povolení"
         },
         "start_time": {
-          "name": "\u010cas za\u010d\u00e1tku (HH:MM nebo HHMM)"
+          "name": "Čas začátku (HH:MM nebo HHMM)"
         },
         "end_time": {
-          "name": "\u010cas konce (HH:MM nebo HHMM)"
+          "name": "Čas konce (HH:MM nebo HHMM)"
         },
         "days": {
-          "name": "Dny v t\u00fddnu (1 = ned\u011ble, 7 = sobota)"
+          "name": "Dny v týdnu (1 = neděle, 7 = sobota)"
         }
       }
     },

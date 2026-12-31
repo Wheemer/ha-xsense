@@ -155,7 +155,7 @@ async def test_station_mode_can_be_disabled_from_saved_inventory_during_cloud_ou
     )
     flow = XSenseOptionsFlow(entry)
     flow.hass = SimpleNamespace(data={"xsense": {"test": coordinator}})
-    assert (await flow.async_step_init())["menu_options"] == ["backup", "local_mqtt"]
+    assert (await flow.async_step_init())["menu_options"] == ["backup", "homes", "local_mqtt"]
     form = await flow.async_step_local_mqtt()
     station_key = next(iter(form["data_schema"].schema)).schema
     assert station_key == "station"
@@ -192,7 +192,7 @@ async def test_runtime_only_coordinator_exposes_local_menu_and_station_selection
     flow = XSenseOptionsFlow(entry)
     flow.hass = hass
     monkeypatch.setattr(config_flow, "_local_mqtt_connected", lambda _: True)
-    assert (await flow.async_step_init())["menu_options"] == ["backup", "local_mqtt"]
+    assert (await flow.async_step_init())["menu_options"] == ["backup", "homes", "local_mqtt"]
     assert flow._local_mqtt_devices()
     form = await flow.async_step_local_mqtt()
     assert form["type"] == "form" and form["step_id"] == "local_mqtt"

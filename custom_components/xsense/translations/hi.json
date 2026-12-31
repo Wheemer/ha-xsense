@@ -9,7 +9,8 @@
     "error": {
       "cannot_connect": "कनेक्ट करने में विफल",
       "invalid_auth": "अमान्य प्रमाणीकरण",
-      "unknown": "अप्रत्याशित त्रुटि"
+      "unknown": "अप्रत्याशित त्रुटि",
+      "house_required": "कम से कम एक घर चुनें।"
     },
     "step": {
       "reauth_confirm": {
@@ -32,6 +33,12 @@
           "email": "ईमेलप्लेसहोल्डर",
           "password": "पासवर्ड"
         }
+      },
+      "houses": {
+        "data": {
+          "house_ids": "घर"
+        },
+        "description": "चुनें कि Home Assistant में कौन से X-Sense घर उपलब्ध हों।"
       }
     }
   },
@@ -65,10 +72,17 @@
           "backup": "बैकअप",
           "recordings": "रिकॉर्डिंग",
           "local_mqtt": "स्थानीय MQTT (SBS50)",
-          "local_mqtt_device": "डिवाइस कनेक्शन"
+          "local_mqtt_device": "डिवाइस कनेक्शन",
+          "homes": "घर"
         }
       },
-      "backup": {"title":"X-Sense: बैकअप","description":"[बैकअप](/xsense-backup): सेटिंग्स निर्यात और आयात करें।","data":{"backup_panel_enabled":"बैकअप पैनल दिखाएँ"}},
+      "backup": {
+        "title": "X-Sense: बैकअप",
+        "description": "[बैकअप](/xsense-backup): सेटिंग्स निर्यात और आयात करें।",
+        "data": {
+          "backup_panel_enabled": "बैकअप पैनल दिखाएँ"
+        }
+      },
       "confirm_recording_media_storage_path": {
         "description": "रिकॉर्डिंग कैश फ़ोल्डर `{old_path}` से `{new_path}` में बदल जाएगा। मौजूदा कैश्ड वीडियो और थंबनेल स्वचालित रूप से स्थानांतरित नहीं होते हैं। यदि आप चाहते हैं कि पुरानी कैश्ड रिकॉर्डिंग उपलब्ध रहे तो पहले मौजूदा `hls`, `videos` और `thumbs` फ़ोल्डर्स को स्थानांतरित करें।"
       },
@@ -77,8 +91,9 @@
         "description": "केवल स्थानीय MQTT इस SBS50 के समर्थित डिटेक्टरों पर लागू होता है। इनके केवल क्लाउड पर उपलब्ध नियंत्रण और रीडिंग उपलब्ध नहीं होंगे; अन्य स्टेशनों और कैमरों का क्लाउड कनेक्शन बना रहेगा।",
         "data": {
           "station": "बेस स्टेशन",
-          "change_broker": "सहेजी गई ब्रोकर सेटिंग बदलें"
-        , "local_only": "इस SBS50 के लिए केवल स्थानीय MQTT का उपयोग करें"}
+          "change_broker": "सहेजी गई ब्रोकर सेटिंग बदलें",
+          "local_only": "इस SBS50 के लिए केवल स्थानीय MQTT का उपयोग करें"
+        }
       },
       "local_mqtt_path": {
         "title": "स्थानीय MQTT (SBS50)",
@@ -104,12 +119,22 @@
       },
       "local_mqtt_device": {
         "title": "डिटेक्टर चुनें",
-        "data": {"device": "डिवाइस"}
+        "data": {
+          "device": "डिवाइस"
+        }
       },
       "local_mqtt_transport": {
         "title": "डिवाइस कनेक्शन",
         "description": "केवल स्थानीय MQTT इस SBS50 के समर्थित डिटेक्टरों पर लागू होता है। इनके केवल क्लाउड पर उपलब्ध नियंत्रण और रीडिंग उपलब्ध नहीं होंगे; अन्य स्टेशनों और कैमरों का क्लाउड कनेक्शन बना रहेगा।",
-        "data": {"local_only": "सिर्फ़ स्थानीय MQTT का उपयोग करें"}
+        "data": {
+          "local_only": "सिर्फ़ स्थानीय MQTT का उपयोग करें"
+        }
+      },
+      "houses": {
+        "data": {
+          "house_ids": "घर"
+        },
+        "description": "चुनें कि Home Assistant में कौन से X-Sense घर उपलब्ध रहें।"
       }
     },
     "error": {
@@ -123,14 +148,17 @@
       "local_mqtt_settings_disconnected": "सेटिंग सहेजने से पहले X-Sense क्लाउड MQTT का कनेक्शन टूट गया।",
       "local_mqtt_broker_rejected": "SBS50 ने ब्रोकर कॉन्फ़िगरेशन अस्वीकार कर दिया।",
       "local_mqtt_broker_unconfirmed": "SBS50 ने ब्रोकर सेटिंग या कनेक्शन की पुष्टि नहीं की।",
-      "local_mqtt_broker_firmware_required": "स्थानीय MQTT के लिए SBS50 फ़र्मवेयर 1.7.0 या नया आवश्यक है।"
+      "local_mqtt_broker_firmware_required": "स्थानीय MQTT के लिए SBS50 फ़र्मवेयर 1.7.0 या नया आवश्यक है।",
+      "house_required": "कम से कम एक घर चुनें।"
     },
     "abort": {
       "local_mqtt_existing": "स्टेशन की सेटिंग नहीं बदली गई। समर्थित डिटेक्टर के लिए डिवाइस कनेक्शन में केवल स्थानीय MQTT चुनें।",
       "local_mqtt_unavailable": "पहले Home Assistant के MQTT इंटीग्रेशन को ब्रोकर से जोड़ें।",
       "local_mqtt_station_not_connected": "SBS50 ने अभी तक MQTT ब्रोकर से जुड़ने की सूचना नहीं दी है। इसके डिटेक्टर अभी भी क्लाउड का उपयोग कर रहे हैं। कनेक्ट होने के बाद फिर प्रयास करें।",
       "no_options": "इस X-Sense खाते के लिए कोई कॉन्फ़िगर करने योग्य विकल्प नहीं हैं।",
-      "local_mqtt_configured": "सेटिंग भेज दी गई; X-Sense ऐप में कनेक्शन जाँचें।"
+      "local_mqtt_configured": "सेटिंग भेज दी गई; X-Sense ऐप में कनेक्शन जाँचें।",
+      "cannot_connect": "कनेक्ट करने में विफल",
+      "invalid_auth": "अमान्य प्रमाणीकरण"
     }
   },
   "entity": {
@@ -148,7 +176,7 @@
         "name": "सक्रिय"
       },
       "low_co_warning": {
-        "name": "\u0915\u092e \u0915\u093e\u0930\u094d\u092c\u0928 \u092e\u094b\u0928\u094b\u0911\u0915\u094d\u0938\u093e\u0907\u0921 \u0938\u093e\u0902\u0926\u094d\u0930\u0924\u093e \u0915\u0940 \u091a\u0947\u0924\u093e\u0935\u0928\u0940"
+        "name": "कम कार्बन मोनोऑक्साइड सांद्रता की चेतावनी"
       },
       "alarm_status": {
         "name": "अलार्म स्थिति"
@@ -234,10 +262,10 @@
     },
     "button": {
       "gas_drill": {
-        "name": "\u0917\u0948\u0938 \u0905\u0932\u093e\u0930\u094d\u092e \u0905\u092d\u094d\u092f\u093e\u0938"
+        "name": "गैस अलार्म अभ्यास"
       },
       "co_drill": {
-        "name": "\u0915\u093e\u0930\u094d\u092c\u0928 \u092e\u094b\u0928\u094b\u0911\u0915\u094d\u0938\u093e\u0907\u0921 \u0905\u0932\u093e\u0930\u094d\u092e \u0905\u092d\u094d\u092f\u093e\u0938"
+        "name": "कार्बन मोनोऑक्साइड अलार्म अभ्यास"
       },
       "fire_drill": {
         "name": "अलार्म अभ्यास"
@@ -672,7 +700,7 @@
     },
     "switch": {
       "xcg_night_mode": {
-        "name": "\u0930\u093e\u0924\u094d\u0930\u093f \u092e\u094b\u0921"
+        "name": "रात्रि मोड"
       },
       "led_light": {
         "name": "LED संकेतक"
@@ -1083,20 +1111,20 @@
       }
     },
     "set_night_schedule": {
-      "name": "\u0930\u093e\u0924\u094d\u0930\u093f \u092e\u094b\u0921",
-      "description": "\u0930\u093e\u0924\u094d\u0930\u093f \u092e\u094b\u0921: \u0938\u0915\u094d\u0937\u092e \u0938\u094d\u0925\u093f\u0924\u093f; \u0906\u0930\u0902\u092d \u0938\u092e\u092f (HH:MM \u092f\u093e HHMM); \u0938\u092e\u093e\u092a\u094d\u0924\u093f \u0938\u092e\u092f (HH:MM \u092f\u093e HHMM); \u0938\u092a\u094d\u0924\u093e\u0939 \u0915\u0947 \u0926\u093f\u0928 (1 = \u0930\u0935\u093f\u0935\u093e\u0930, 7 = \u0936\u0928\u093f\u0935\u093e\u0930).",
+      "name": "रात्रि मोड",
+      "description": "रात्रि मोड: सक्षम स्थिति; आरंभ समय (HH:MM या HHMM); समाप्ति समय (HH:MM या HHMM); सप्ताह के दिन (1 = रविवार, 7 = शनिवार).",
       "fields": {
         "enabled": {
-          "name": "\u0938\u0915\u094d\u0937\u092e \u0938\u094d\u0925\u093f\u0924\u093f"
+          "name": "सक्षम स्थिति"
         },
         "start_time": {
-          "name": "\u0906\u0930\u0902\u092d \u0938\u092e\u092f (HH:MM \u092f\u093e HHMM)"
+          "name": "आरंभ समय (HH:MM या HHMM)"
         },
         "end_time": {
-          "name": "\u0938\u092e\u093e\u092a\u094d\u0924\u093f \u0938\u092e\u092f (HH:MM \u092f\u093e HHMM)"
+          "name": "समाप्ति समय (HH:MM या HHMM)"
         },
         "days": {
-          "name": "\u0938\u092a\u094d\u0924\u093e\u0939 \u0915\u0947 \u0926\u093f\u0928 (1 = \u0930\u0935\u093f\u0935\u093e\u0930, 7 = \u0936\u0928\u093f\u0935\u093e\u0930)"
+          "name": "सप्ताह के दिन (1 = रविवार, 7 = शनिवार)"
         }
       }
     },

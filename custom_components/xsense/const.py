@@ -21,6 +21,7 @@ CONF_RECORDING_CACHE_MAX_SIZE_MB = "recording_cache_max_size_mb"
 CONF_RECORDING_MEDIA_DAYS_ORDER = "recording_media_days_order"
 CONF_RECORDING_MEDIA_CLIPS_ORDER = "recording_media_clips_order"
 CONF_RECORDING_NOTIFICATION_QUALITY = "recording_notification_quality"
+CONF_HOUSE_IDS = "house_ids"
 DEFAULT_RECORDING_MEDIA_SYNC_ENABLED = False
 DEFAULT_RECORDING_MEDIA_SYNC_HOURS = 24
 DEFAULT_RECORDING_MEDIA_STORAGE_PATH = "/media/xsense_recordings"
