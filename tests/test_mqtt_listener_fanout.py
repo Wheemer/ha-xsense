@@ -79,13 +79,71 @@ def test_empty_shadow_update_does_not_reset_alarm_or_notify_listeners(shadow, st
 def test_child_scope_ignores_unchanged_devs_in_station_snapshot():
     station = station_with_children()
     child = station.devices["0"]
-    child.set_data({"alarmStatus": "0", "batInfo": 3})
+    child.set_data({"alarmStatus": False, "batInfo": 3})
     scope = _mqtt_child_write_scope(station, {
         "stationSN": station.sn,
         "wifiRSSI": -40,
         "devs": {"0": {"alarmStatus": "0", "batInfo": 3}, "SN-1": {"alarmStatus": "1"}},
     })
     assert scope == frozenset({_serial_identity(station.devices["1"])})
+
+
+def test_station_snapshot_metadata_keeps_child_only_scope():
+    station = station_with_children()
+    scope = _mqtt_child_write_scope(station, {
+        "stationSN": station.sn,
+        "utcTime": "20260101120000",
+        "eventTime": "20260101120000",
+        "devs": {"0": {"alarmStatus": "1"}},
+    })
+    assert scope == frozenset({_serial_identity(station.devices["0"])})
+
+
+def test_station_scalar_fields_keep_child_only_scope():
+    station = station_with_children()
+    assert _mqtt_child_write_scope(station, {
+        "stationSN": station.sn, "coLevel": 1, "groupId": "group",
+        "devs": {"0": {"alarmStatus": "1"}},
+    }) == frozenset({_serial_identity(station.devices["0"])})
+
+
+def test_duplicate_station_snapshot_skips_listener_notify():
+    station = station_with_children()
+    for device in station.devices.values():
+        device.set_data({"alarmStatus": False, "batInfo": 3})
+    station.set_data({"stationSN": station.sn, "wifiRSSI": -40})
+    coordinator = make_coordinator(station)
+    coordinator.async_update_listeners = Mock()
+    reported = {
+        "stationSN": station.sn,
+        "wifiRSSI": -40,
+        "utcTime": "20260101120000",
+        "devs": {
+            "0": {"alarmStatus": "0", "batInfo": 3},
+            "SN-1": {"alarmStatus": "0", "batInfo": 3},
+        },
+    }
+    topic = f"$aws/things/{station.shadow_name}/shadow/name/2nd_mainpage/update"
+    coordinator.async_event_received(
+        topic, json.dumps({"state": {"reported": reported}}).encode()
+    )
+    coordinator.async_update_listeners.assert_not_called()
+    reported["devs"]["SN-1"]["alarmStatus"] = "1"
+    coordinator.async_event_received(
+        topic, json.dumps({"state": {"reported": reported}}).encode()
+    )
+    coordinator.async_update_listeners.assert_called_once()
+
+
+def test_local_only_sbs50_does_not_need_cloud_mqtt():
+    station = station_with_children()
+    station.devices.clear()
+    station.device_by_sn.clear()
+    house = House.__new__(House)
+    house.stations = {station.entity_id: station}
+    assert _station_uses_cloud_mqtt(station) is False
+    assert _house_needs_cloud_mqtt(house) is False
+
 
 def test_child_scope_contains_every_reported_child():
     station = station_with_children()
