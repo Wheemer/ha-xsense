@@ -2421,6 +2421,14 @@ class XSenseDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             )
 
 
+
+
+def _child_mqtt_payload_changes_state(child, state: dict) -> bool:
+    """Return whether a reported child payload differs from the live model."""
+    data = getattr(child, "data", None) or {}
+    return any(data.get(key) != value for key, value in state.items())
+
+
 def _mqtt_child_write_scope(station, report, *, published=False, allow_parent_availability=False):
     """Narrow child writes only for known children or station-only network data."""
     from .entity import _serial_identity
@@ -2477,6 +2485,20 @@ def _mqtt_child_write_scope(station, report, *, published=False, allow_parent_av
         if identity is None:
             return None
         identities.add(identity)
+    if identities:
+        changed = set()
+        for key, state in _child_state_items(children):
+            if not isinstance(state, dict):
+                continue
+            child = _state_child_device(station, key, state)
+            if child is None:
+                continue
+            identity = _serial_identity(child)
+            if identity is None or identity not in identities:
+                continue
+            if _child_mqtt_payload_changes_state(child, state):
+                changed.add(identity)
+        identities = changed
     return frozenset(identities)
 
 

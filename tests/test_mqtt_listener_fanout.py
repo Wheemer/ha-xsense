@@ -72,6 +72,19 @@ def test_empty_shadow_update_does_not_reset_alarm_or_notify_listeners(shadow, st
     coordinator.async_update_listeners.assert_called_once()
 
 
+
+
+def test_child_scope_ignores_unchanged_devs_in_station_snapshot():
+    station = station_with_children()
+    child = station.devices["0"]
+    child.set_data({"alarmStatus": "0", "batInfo": 3})
+    scope = _mqtt_child_write_scope(station, {
+        "stationSN": station.sn,
+        "wifiRSSI": -40,
+        "devs": {"0": {"alarmStatus": "0", "batInfo": 3}, "SN-1": {"alarmStatus": "1"}},
+    })
+    assert scope == frozenset({_serial_identity(station.devices["1"])})
+
 def test_child_scope_contains_every_reported_child():
     station = station_with_children()
     scope = _mqtt_child_write_scope(station, {
