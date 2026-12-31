@@ -1,1050 +1,1056 @@
 {
   "config": {
     "abort": {
-      "already_configured": "设备已配置",
-      "reauth_successful": "重新认证成功",
-      "reconfigure_successful": "重新配置成功",
-      "unique_id_mismatch": "请使用与此条目相同的 X-Sense 账户登录。"
+      "already_configured": "\u8bbe\u5907\u5df2\u914d\u7f6e",
+      "reauth_successful": "\u91cd\u65b0\u8ba4\u8bc1\u6210\u529f",
+      "reconfigure_successful": "\u91cd\u65b0\u914d\u7f6e\u6210\u529f",
+      "unique_id_mismatch": "\u8bf7\u4f7f\u7528\u4e0e\u6b64\u6761\u76ee\u76f8\u540c\u7684 X-Sense \u8d26\u6237\u767b\u5f55\u3002"
     },
     "error": {
-      "cannot_connect": "连接失败",
-      "invalid_auth": "验证无效",
-      "unknown": "意外错误",
-      "house_required": "请至少选择一个家庭。"
+      "cannot_connect": "\u8fde\u63a5\u5931\u8d25",
+      "invalid_auth": "\u9a8c\u8bc1\u65e0\u6548",
+      "unknown": "\u610f\u5916\u9519\u8bef",
+      "house_required": "\u8bf7\u81f3\u5c11\u9009\u62e9\u4e00\u4e2a\u5bb6\u5ead\u3002"
     },
     "step": {
       "reauth_confirm": {
-        "description": "使用您的 X-Sense 帐户再次登录。",
+        "description": "\u4f7f\u7528\u60a8\u7684 X-Sense \u5e10\u6237\u518d\u6b21\u767b\u5f55\u3002",
         "data": {
-          "email": "电子邮件",
-          "password": "密码"
+          "email": "\u7535\u5b50\u90ae\u4ef6",
+          "password": "\u5bc6\u7801"
         }
       },
       "reconfigure": {
-        "description": "更新此集成使用的 X-Sense 帐户。",
+        "description": "\u66f4\u65b0\u6b64\u96c6\u6210\u4f7f\u7528\u7684 X-Sense \u5e10\u6237\u3002",
         "data": {
-          "email": "电子邮件",
-          "password": "密码"
+          "email": "\u7535\u5b50\u90ae\u4ef6",
+          "password": "\u5bc6\u7801"
         }
       },
       "user": {
-        "description": "使用您的 X-Sense 帐户登录。",
+        "description": "\u4f7f\u7528\u60a8\u7684 X-Sense \u5e10\u6237\u767b\u5f55\u3002",
         "data": {
-          "email": "电子邮件",
-          "password": "密码"
+          "email": "\u7535\u5b50\u90ae\u4ef6",
+          "password": "\u5bc6\u7801"
         }
       },
       "houses": {
         "data": {
-          "house_ids": "家庭"
+          "house_ids": "\u5bb6\u5ead"
         },
-        "description": "选择要在 Home Assistant 中使用的 X-Sense 家庭。"
+        "description": "\u9009\u62e9\u8981\u5728 Home Assistant \u4e2d\u4f7f\u7528\u7684 X-Sense \u5bb6\u5ead\u3002"
       }
     }
   },
   "options": {
     "step": {
       "init": {
-        "description": "默认使用仅播放模式，播放时通过 Home Assistant 代理录像，不保留完整片段。选择保留本地录像，可按配置的保存期限和大小限制将片段存入 Home Assistant 媒体目录。后台同步仅在保留模式下运行。",
+        "description": "\u9ed8\u8ba4\u4f7f\u7528\u4ec5\u64ad\u653e\u6a21\u5f0f\uff0c\u64ad\u653e\u65f6\u901a\u8fc7 Home Assistant \u4ee3\u7406\u5f55\u50cf\uff0c\u4e0d\u4fdd\u7559\u5b8c\u6574\u7247\u6bb5\u3002\u9009\u62e9\u4fdd\u7559\u672c\u5730\u5f55\u50cf\uff0c\u53ef\u6309\u914d\u7f6e\u7684\u4fdd\u5b58\u671f\u9650\u548c\u5927\u5c0f\u9650\u5236\u5c06\u7247\u6bb5\u5b58\u5165 Home Assistant \u5a92\u4f53\u76ee\u5f55\u3002\u540e\u53f0\u540c\u6b65\u4ec5\u5728\u4fdd\u7559\u6a21\u5f0f\u4e0b\u8fd0\u884c\u3002",
         "data": {
-          "recording_media_sync_enabled": "录制媒体同步",
-          "recording_media_sync_hours": "后台同步间隔",
-          "recording_media_storage_path": "录音缓存文件夹",
-          "recording_notification_quality": "通知录制质量",
-          "recording_media_days_order": "录音日顺序",
-          "recording_media_clips_order": "录制剪辑顺序",
-          "recording_cache_retention_days": "录音缓存保留",
-          "recording_cache_max_size_mb": "最大录音缓存大小",
-          "recording_cache_mode": "录像存储模式"
+          "recording_media_sync_enabled": "\u5f55\u5236\u5a92\u4f53\u540c\u6b65",
+          "recording_media_sync_hours": "\u540e\u53f0\u540c\u6b65\u95f4\u9694",
+          "recording_media_storage_path": "\u5f55\u97f3\u7f13\u5b58\u6587\u4ef6\u5939",
+          "recording_notification_quality": "\u901a\u77e5\u5f55\u5236\u8d28\u91cf",
+          "recording_media_days_order": "\u5f55\u97f3\u65e5\u987a\u5e8f",
+          "recording_media_clips_order": "\u5f55\u5236\u526a\u8f91\u987a\u5e8f",
+          "recording_cache_retention_days": "\u5f55\u97f3\u7f13\u5b58\u4fdd\u7559",
+          "recording_cache_max_size_mb": "\u6700\u5927\u5f55\u97f3\u7f13\u5b58\u5927\u5c0f",
+          "recording_cache_mode": "\u5f55\u50cf\u5b58\u50a8\u6a21\u5f0f"
         },
         "data_description": {
-          "recording_media_sync_enabled": "自动缓存最近的录制内容。这会占用存储空间，并且可能会更频繁地唤醒摄像头。",
-          "recording_media_sync_hours": "正常后台追赶同步应运行的频率。启用同步后，每隔几分钟就会检查一次最近的录音。",
-          "recording_media_storage_path": "使用 /media 下的文件夹。新的缓存视频和缩略图会存储在这里。",
-          "recording_notification_quality": "HD 优先使用较高分辨率的录像 URL。SD 优先使用 X-Sense 提供的标准分辨率 URL（如有）。",
-          "recording_media_days_order": "选择较新的日期还是较旧的日期首先显示在录音查看器中。",
-          "recording_media_clips_order": "选择每天首先显示较新的剪辑还是较旧的剪辑。",
-          "recording_cache_retention_days": "在这么多天后删除本地缓存的录音。 X-Sense云和SD卡录音没有改变。",
-          "recording_cache_max_size_mb": "最大本地缓存大小（以 MB 为单位）。当达到限制时，最近最少查看的录音将首先被删除。",
-          "recording_cache_mode": "仅播放模式按需通过 Home Assistant 代理 HLS 媒体，不保留完整片段。保留模式按下方限制保存本地副本。"
+          "recording_media_sync_enabled": "\u81ea\u52a8\u7f13\u5b58\u6700\u8fd1\u7684\u5f55\u5236\u5185\u5bb9\u3002\u8fd9\u4f1a\u5360\u7528\u5b58\u50a8\u7a7a\u95f4\uff0c\u5e76\u4e14\u53ef\u80fd\u4f1a\u66f4\u9891\u7e41\u5730\u5524\u9192\u6444\u50cf\u5934\u3002",
+          "recording_media_sync_hours": "\u6b63\u5e38\u540e\u53f0\u8ffd\u8d76\u540c\u6b65\u5e94\u8fd0\u884c\u7684\u9891\u7387\u3002\u542f\u7528\u540c\u6b65\u540e\uff0c\u6bcf\u9694\u51e0\u5206\u949f\u5c31\u4f1a\u68c0\u67e5\u4e00\u6b21\u6700\u8fd1\u7684\u5f55\u97f3\u3002",
+          "recording_media_storage_path": "\u4f7f\u7528 /media \u4e0b\u7684\u6587\u4ef6\u5939\u3002\u65b0\u7684\u7f13\u5b58\u89c6\u9891\u548c\u7f29\u7565\u56fe\u4f1a\u5b58\u50a8\u5728\u8fd9\u91cc\u3002",
+          "recording_notification_quality": "HD \u4f18\u5148\u4f7f\u7528\u8f83\u9ad8\u5206\u8fa8\u7387\u7684\u5f55\u50cf URL\u3002SD \u4f18\u5148\u4f7f\u7528 X-Sense \u63d0\u4f9b\u7684\u6807\u51c6\u5206\u8fa8\u7387 URL\uff08\u5982\u6709\uff09\u3002",
+          "recording_media_days_order": "\u9009\u62e9\u8f83\u65b0\u7684\u65e5\u671f\u8fd8\u662f\u8f83\u65e7\u7684\u65e5\u671f\u9996\u5148\u663e\u793a\u5728\u5f55\u97f3\u67e5\u770b\u5668\u4e2d\u3002",
+          "recording_media_clips_order": "\u9009\u62e9\u6bcf\u5929\u9996\u5148\u663e\u793a\u8f83\u65b0\u7684\u526a\u8f91\u8fd8\u662f\u8f83\u65e7\u7684\u526a\u8f91\u3002",
+          "recording_cache_retention_days": "\u5728\u8fd9\u4e48\u591a\u5929\u540e\u5220\u9664\u672c\u5730\u7f13\u5b58\u7684\u5f55\u97f3\u3002 X-Sense\u4e91\u548cSD\u5361\u5f55\u97f3\u6ca1\u6709\u6539\u53d8\u3002",
+          "recording_cache_max_size_mb": "\u6700\u5927\u672c\u5730\u7f13\u5b58\u5927\u5c0f\uff08\u4ee5 MB \u4e3a\u5355\u4f4d\uff09\u3002\u5f53\u8fbe\u5230\u9650\u5236\u65f6\uff0c\u6700\u8fd1\u6700\u5c11\u67e5\u770b\u7684\u5f55\u97f3\u5c06\u9996\u5148\u88ab\u5220\u9664\u3002",
+          "recording_cache_mode": "\u4ec5\u64ad\u653e\u6a21\u5f0f\u6309\u9700\u901a\u8fc7 Home Assistant \u4ee3\u7406 HLS \u5a92\u4f53\uff0c\u4e0d\u4fdd\u7559\u5b8c\u6574\u7247\u6bb5\u3002\u4fdd\u7559\u6a21\u5f0f\u6309\u4e0b\u65b9\u9650\u5236\u4fdd\u5b58\u672c\u5730\u526f\u672c\u3002"
         },
         "menu_options": {
-          "backup": "备份",
-          "recordings": "录像",
-          "local_mqtt": "本地MQTT (SBS50)",
-          "local_mqtt_device": "设备连接方式",
-          "homes": "家庭"
+          "backup": "\u5907\u4efd",
+          "recordings": "\u5f55\u50cf",
+          "local_mqtt": "\u672c\u5730MQTT (SBS50)",
+          "local_mqtt_device": "\u8bbe\u5907\u8fde\u63a5\u65b9\u5f0f",
+          "homes": "\u5bb6\u5ead"
         }
       },
       "backup": {
-        "title": "X-Sense: 备份",
-        "description": "[备份](/xsense-backup): 导出和导入设置。",
+        "title": "X-Sense: \u5907\u4efd",
+        "description": "[\u5907\u4efd](/xsense-backup): \u5bfc\u51fa\u548c\u5bfc\u5165\u8bbe\u7f6e\u3002",
         "data": {
-          "backup_panel_enabled": "显示备份面板"
+          "backup_panel_enabled": "\u663e\u793a\u5907\u4efd\u9762\u677f"
         }
       },
       "confirm_recording_media_storage_path": {
-        "description": "录制缓存文件夹将从 `{old_path}` 更改为 `{new_path}`。现有的缓存视频和缩略图不会自动移动。如果您希望旧的缓存录制内容保持可用，请先移动现有的 `hls`, `videos` 和 `thumbs` 文件夹。"
+        "description": "\u5f55\u5236\u7f13\u5b58\u6587\u4ef6\u5939\u5c06\u4ece `{old_path}` \u66f4\u6539\u4e3a `{new_path}`\u3002\u73b0\u6709\u7684\u7f13\u5b58\u89c6\u9891\u548c\u7f29\u7565\u56fe\u4e0d\u4f1a\u81ea\u52a8\u79fb\u52a8\u3002\u5982\u679c\u60a8\u5e0c\u671b\u65e7\u7684\u7f13\u5b58\u5f55\u5236\u5185\u5bb9\u4fdd\u6301\u53ef\u7528\uff0c\u8bf7\u5148\u79fb\u52a8\u73b0\u6709\u7684 `hls`, `videos` \u548c `thumbs` \u6587\u4ef6\u5939\u3002"
       },
       "local_mqtt": {
-        "title": "本地MQTT (SBS50)",
-        "description": "仅本地 MQTT 模式适用于此 SBS50 下受支持的探测器。这些探测器的云端专用控制和读数将不可用；其他基站和摄像头仍使用云端连接。",
+        "title": "\u672c\u5730MQTT (SBS50)",
+        "description": "\u4ec5\u672c\u5730 MQTT \u6a21\u5f0f\u9002\u7528\u4e8e\u6b64 SBS50 \u4e0b\u53d7\u652f\u6301\u7684\u63a2\u6d4b\u5668\u3002\u8fd9\u4e9b\u63a2\u6d4b\u5668\u7684\u4e91\u7aef\u4e13\u7528\u63a7\u5236\u548c\u8bfb\u6570\u5c06\u4e0d\u53ef\u7528\uff1b\u5176\u4ed6\u57fa\u7ad9\u548c\u6444\u50cf\u5934\u4ecd\u4f7f\u7528\u4e91\u7aef\u8fde\u63a5\u3002",
         "data": {
-          "station": "基站",
-          "change_broker": "更改已保存的代理设置",
-          "local_only": "此 SBS50 仅使用本地 MQTT"
+          "station": "\u57fa\u7ad9",
+          "change_broker": "\u66f4\u6539\u5df2\u4fdd\u5b58\u7684\u4ee3\u7406\u8bbe\u7f6e",
+          "local_only": "\u6b64 SBS50 \u4ec5\u4f7f\u7528\u672c\u5730 MQTT"
         }
       },
       "local_mqtt_path": {
-        "title": "本地MQTT (SBS50)",
-        "description": "如果基站已向 Home Assistant 的代理服务器发布消息，请保留现有设置。仅在需要时更改。",
+        "title": "\u672c\u5730MQTT (SBS50)",
+        "description": "\u5982\u679c\u57fa\u7ad9\u5df2\u5411 Home Assistant \u7684\u4ee3\u7406\u670d\u52a1\u5668\u53d1\u5e03\u6d88\u606f\uff0c\u8bf7\u4fdd\u7559\u73b0\u6709\u8bbe\u7f6e\u3002\u4ec5\u5728\u9700\u8981\u65f6\u66f4\u6539\u3002",
         "menu_options": {
-          "local_mqtt_existing": "使用现有设置",
-          "local_mqtt_broker": "更改已保存的代理设置"
+          "local_mqtt_existing": "\u4f7f\u7528\u73b0\u6709\u8bbe\u7f6e",
+          "local_mqtt_broker": "\u66f4\u6539\u5df2\u4fdd\u5b58\u7684\u4ee3\u7406\u8bbe\u7f6e"
         }
       },
       "local_mqtt_broker": {
-        "title": "本地MQTT (SBS50)",
-        "description": "请使用 SBS50 能访问的 IPv4 地址、端口和专用代理账号。使用 Mosquitto 时，填写 Home Assistant 主机的局域网地址及应用网络设置中开放的端口。",
+        "title": "\u672c\u5730MQTT (SBS50)",
+        "description": "\u8bf7\u4f7f\u7528 SBS50 \u80fd\u8bbf\u95ee\u7684 IPv4 \u5730\u5740\u3001\u7aef\u53e3\u548c\u4e13\u7528\u4ee3\u7406\u8d26\u53f7\u3002\u4f7f\u7528 Mosquitto \u65f6\uff0c\u586b\u5199 Home Assistant \u4e3b\u673a\u7684\u5c40\u57df\u7f51\u5730\u5740\u53ca\u5e94\u7528\u7f51\u7edc\u8bbe\u7f6e\u4e2d\u5f00\u653e\u7684\u7aef\u53e3\u3002",
         "data": {
-          "host": "代理服务器IPv4地址",
-          "port": "代理服务器端口",
-          "username": "用户名",
-          "password": "密码"
+          "host": "\u4ee3\u7406\u670d\u52a1\u5668IPv4\u5730\u5740",
+          "port": "\u4ee3\u7406\u670d\u52a1\u5668\u7aef\u53e3",
+          "username": "\u7528\u6237\u540d",
+          "password": "\u5bc6\u7801"
         }
       },
       "local_mqtt_done": {
-        "title": "本地MQTT",
-        "description": "SBS50 已确认保存设置。请在 X-Sense 应用中检查其 MQTT 代理服务器连接。"
+        "title": "\u672c\u5730MQTT",
+        "description": "SBS50 \u5df2\u786e\u8ba4\u4fdd\u5b58\u8bbe\u7f6e\u3002\u8bf7\u5728 X-Sense \u5e94\u7528\u4e2d\u68c0\u67e5\u5176 MQTT \u4ee3\u7406\u670d\u52a1\u5668\u8fde\u63a5\u3002"
       },
       "local_mqtt_device": {
-        "title": "选择探测器",
+        "title": "\u9009\u62e9\u63a2\u6d4b\u5668",
         "data": {
-          "device": "设备"
+          "device": "\u8bbe\u5907"
         }
       },
       "local_mqtt_transport": {
-        "title": "设备连接方式",
-        "description": "仅本地 MQTT 模式适用于此 SBS50 下受支持的探测器。这些探测器的云端专用控制和读数将不可用；其他基站和摄像头仍使用云端连接。",
+        "title": "\u8bbe\u5907\u8fde\u63a5\u65b9\u5f0f",
+        "description": "\u4ec5\u672c\u5730 MQTT \u6a21\u5f0f\u9002\u7528\u4e8e\u6b64 SBS50 \u4e0b\u53d7\u652f\u6301\u7684\u63a2\u6d4b\u5668\u3002\u8fd9\u4e9b\u63a2\u6d4b\u5668\u7684\u4e91\u7aef\u4e13\u7528\u63a7\u5236\u548c\u8bfb\u6570\u5c06\u4e0d\u53ef\u7528\uff1b\u5176\u4ed6\u57fa\u7ad9\u548c\u6444\u50cf\u5934\u4ecd\u4f7f\u7528\u4e91\u7aef\u8fde\u63a5\u3002",
         "data": {
-          "local_only": "仅使用本地 MQTT"
+          "local_only": "\u4ec5\u4f7f\u7528\u672c\u5730 MQTT"
         }
       },
       "houses": {
         "data": {
-          "house_ids": "家庭"
+          "house_ids": "\u5bb6\u5ead"
         },
-        "description": "选择要在 Home Assistant 中继续使用的 X-Sense 家庭。"
+        "description": "\u9009\u62e9\u8981\u5728 Home Assistant \u4e2d\u7ee7\u7eed\u4f7f\u7528\u7684 X-Sense \u5bb6\u5ead\u3002"
       }
     },
     "error": {
-      "local_mqtt_unavailable": "请先将 Home Assistant 的 MQTT 集成连接到代理服务器。",
-      "local_mqtt_station_not_connected": "SBS50 尚未报告已连接到 MQTT 代理服务器。其探测器仍使用云端。请在连接成功后重试。",
-      "local_mqtt_invalid_host": "请输入代理服务器的 IPv4 地址，而非主机名或 URL。",
-      "invalid_recording_media_path": "请使用 /media 下的文件夹。",
-      "local_mqtt_failed": "无法配置本地MQTT。",
-      "local_mqtt_settings_cloud_required": "SBS50 设置需要已连接的 X-Sense 云端 MQTT 会话。",
-      "local_mqtt_settings_pending": "SBS50 已有设置更改正在等待确认。",
-      "local_mqtt_settings_disconnected": "保存设置前，X-Sense 云端 MQTT 连接已断开。",
-      "local_mqtt_broker_rejected": "SBS50 拒绝了代理服务器配置。",
-      "local_mqtt_broker_unconfirmed": "SBS50 未确认代理服务器设置或连接。",
-      "local_mqtt_broker_firmware_required": "本地 MQTT 需要 SBS50 固件 1.7.0 或更新版本。",
-      "house_required": "请至少选择一个家庭。"
+      "local_mqtt_unavailable": "\u8bf7\u5148\u5c06 Home Assistant \u7684 MQTT \u96c6\u6210\u8fde\u63a5\u5230\u4ee3\u7406\u670d\u52a1\u5668\u3002",
+      "local_mqtt_station_not_connected": "SBS50 \u5c1a\u672a\u62a5\u544a\u5df2\u8fde\u63a5\u5230 MQTT \u4ee3\u7406\u670d\u52a1\u5668\u3002\u5176\u63a2\u6d4b\u5668\u4ecd\u4f7f\u7528\u4e91\u7aef\u3002\u8bf7\u5728\u8fde\u63a5\u6210\u529f\u540e\u91cd\u8bd5\u3002",
+      "local_mqtt_invalid_host": "\u8bf7\u8f93\u5165\u4ee3\u7406\u670d\u52a1\u5668\u7684 IPv4 \u5730\u5740\uff0c\u800c\u975e\u4e3b\u673a\u540d\u6216 URL\u3002",
+      "invalid_recording_media_path": "\u8bf7\u4f7f\u7528 /media \u4e0b\u7684\u6587\u4ef6\u5939\u3002",
+      "local_mqtt_failed": "\u65e0\u6cd5\u914d\u7f6e\u672c\u5730MQTT\u3002",
+      "local_mqtt_settings_cloud_required": "SBS50 \u8bbe\u7f6e\u9700\u8981\u5df2\u8fde\u63a5\u7684 X-Sense \u4e91\u7aef MQTT \u4f1a\u8bdd\u3002",
+      "local_mqtt_settings_pending": "SBS50 \u5df2\u6709\u8bbe\u7f6e\u66f4\u6539\u6b63\u5728\u7b49\u5f85\u786e\u8ba4\u3002",
+      "local_mqtt_settings_disconnected": "\u4fdd\u5b58\u8bbe\u7f6e\u524d\uff0cX-Sense \u4e91\u7aef MQTT \u8fde\u63a5\u5df2\u65ad\u5f00\u3002",
+      "local_mqtt_broker_rejected": "SBS50 \u62d2\u7edd\u4e86\u4ee3\u7406\u670d\u52a1\u5668\u914d\u7f6e\u3002",
+      "local_mqtt_broker_unconfirmed": "SBS50 \u672a\u786e\u8ba4\u4ee3\u7406\u670d\u52a1\u5668\u8bbe\u7f6e\u6216\u8fde\u63a5\u3002",
+      "local_mqtt_broker_firmware_required": "\u672c\u5730 MQTT \u9700\u8981 SBS50 \u56fa\u4ef6 1.7.0 \u6216\u66f4\u65b0\u7248\u672c\u3002",
+      "house_required": "\u8bf7\u81f3\u5c11\u9009\u62e9\u4e00\u4e2a\u5bb6\u5ead\u3002"
     },
     "abort": {
-      "local_mqtt_existing": "基站设置未更改。可在设备连接选项中为受支持的探测器选择仅使用本地 MQTT。",
-      "local_mqtt_unavailable": "请先将 Home Assistant 的 MQTT 集成连接到代理服务器。",
-      "local_mqtt_station_not_connected": "SBS50 尚未报告已连接到 MQTT 代理服务器。其探测器仍使用云端。请在连接成功后重试。",
-      "no_options": "此 X-Sense 帐户没有可配置选项。",
-      "local_mqtt_configured": "设置已发送；请在X-Sense应用中检查连接。",
-      "cannot_connect": "连接失败",
-      "invalid_auth": "验证无效"
+      "local_mqtt_existing": "\u57fa\u7ad9\u8bbe\u7f6e\u672a\u66f4\u6539\u3002\u53ef\u5728\u8bbe\u5907\u8fde\u63a5\u9009\u9879\u4e2d\u4e3a\u53d7\u652f\u6301\u7684\u63a2\u6d4b\u5668\u9009\u62e9\u4ec5\u4f7f\u7528\u672c\u5730 MQTT\u3002",
+      "local_mqtt_unavailable": "\u8bf7\u5148\u5c06 Home Assistant \u7684 MQTT \u96c6\u6210\u8fde\u63a5\u5230\u4ee3\u7406\u670d\u52a1\u5668\u3002",
+      "local_mqtt_station_not_connected": "SBS50 \u5c1a\u672a\u62a5\u544a\u5df2\u8fde\u63a5\u5230 MQTT \u4ee3\u7406\u670d\u52a1\u5668\u3002\u5176\u63a2\u6d4b\u5668\u4ecd\u4f7f\u7528\u4e91\u7aef\u3002\u8bf7\u5728\u8fde\u63a5\u6210\u529f\u540e\u91cd\u8bd5\u3002",
+      "no_options": "\u6b64 X-Sense \u5e10\u6237\u6ca1\u6709\u53ef\u914d\u7f6e\u9009\u9879\u3002",
+      "local_mqtt_configured": "\u8bbe\u7f6e\u5df2\u53d1\u9001\uff1b\u8bf7\u5728X-Sense\u5e94\u7528\u4e2d\u68c0\u67e5\u8fde\u63a5\u3002",
+      "cannot_connect": "\u8fde\u63a5\u5931\u8d25",
+      "invalid_auth": "\u9a8c\u8bc1\u65e0\u6548"
     }
   },
   "entity": {
     "binary_sensor": {
       "fault_status": {
-        "name": "故障"
+        "name": "\u6545\u969c"
       },
       "connected": {
-        "name": "已连接"
+        "name": "\u5df2\u8fde\u63a5"
       },
       "mute_status": {
-        "name": "设备静音"
+        "name": "\u8bbe\u5907\u9759\u97f3"
       },
       "activate": {
-        "name": "已激活"
+        "name": "\u5df2\u6fc0\u6d3b"
       },
       "low_co_warning": {
-        "name": "低浓度一氧化碳警告"
+        "name": "\u4f4e\u6d53\u5ea6\u4e00\u6c27\u5316\u78b3\u8b66\u544a"
       },
       "alarm_status": {
-        "name": "报警状态"
+        "name": "\u62a5\u8b66\u72b6\u6001"
       },
       "door": {
-        "name": "门"
+        "name": "\u95e8"
       },
       "mailbox_schedule_active": {
-        "name": "邮箱计划活动"
+        "name": "\u90ae\u7bb1\u8ba1\u5212\u6d3b\u52a8"
       },
       "ac_break": {
-        "name": "交流电源已断开"
+        "name": "\u4ea4\u6d41\u7535\u6e90\u5df2\u65ad\u5f00"
       },
       "battery_end_of_use": {
-        "name": "电池寿命已结束"
+        "name": "\u7535\u6c60\u5bff\u547d\u5df2\u7ed3\u675f"
       },
       "is_life_end": {
-        "name": "使用寿命已结束"
+        "name": "\u4f7f\u7528\u5bff\u547d\u5df2\u7ed3\u675f"
       },
       "armed": {
-        "name": "已布防"
+        "name": "\u5df2\u5e03\u9632"
       },
       "moved": {
-        "name": "检测到移动"
+        "name": "\u68c0\u6d4b\u5230\u79fb\u52a8"
       },
       "usb_charge": {
-        "name": "USB 充电中"
+        "name": "USB \u5145\u7535\u4e2d"
       },
       "charging": {
-        "name": "充电中"
+        "name": "\u5145\u7535\u4e2d"
       },
       "camera_sleeping": {
-        "name": "休眠中"
+        "name": "\u4f11\u7720\u4e2d"
       },
       "base_removed": {
-        "name": "安装支架已拆下"
+        "name": "\u5b89\u88c5\u652f\u67b6\u5df2\u62c6\u4e0b"
       },
       "activated": {
-        "name": "已激活"
+        "name": "\u5df2\u6fc0\u6d3b"
       },
       "fire_drill_active": {
-        "name": "报警演练进行中"
+        "name": "\u62a5\u8b66\u6f14\u7ec3\u8fdb\u884c\u4e2d"
       },
       "alarm_active": {
-        "name": "报警已触发"
+        "name": "\u62a5\u8b66\u5df2\u89e6\u53d1"
       },
       "initiative_alarm": {
-        "name": "发起报警"
+        "name": "\u53d1\u8d77\u62a5\u8b66"
       },
       "test_active": {
-        "name": "设备测试进行中"
+        "name": "\u8bbe\u5907\u6d4b\u8bd5\u8fdb\u884c\u4e2d"
       },
       "mute": {
-        "name": "设备静音"
+        "name": "\u8bbe\u5907\u9759\u97f3"
       },
       "alarm_sound_enabled": {
-        "name": "报警声音"
+        "name": "\u62a5\u8b66\u58f0\u97f3"
       },
       "app_tip_enabled": {
-        "name": "应用通知"
+        "name": "\u5e94\u7528\u901a\u77e5"
       },
       "schedule_tip_enabled": {
-        "name": "定时通知"
+        "name": "\u5b9a\u65f6\u901a\u77e5"
       },
       "water_alarm_status": {
-        "name": "漏水报警"
+        "name": "\u6f0f\u6c34\u62a5\u8b66"
       },
       "water_mute_status": {
-        "name": "漏水报警已静音"
+        "name": "\u6f0f\u6c34\u62a5\u8b66\u5df2\u9759\u97f3"
       },
       "temperature_alarm_status": {
-        "name": "温度报警"
+        "name": "\u6e29\u5ea6\u62a5\u8b66"
       },
       "temperature_mute_status": {
-        "name": "温度报警已静音"
+        "name": "\u6e29\u5ea6\u62a5\u8b66\u5df2\u9759\u97f3"
       },
       "timezone_enabled": {
-        "name": "已启用设备时区"
+        "name": "\u5df2\u542f\u7528\u8bbe\u5907\u65f6\u533a"
       },
       "timezone_valid": {
-        "name": "设备时区有效"
+        "name": "\u8bbe\u5907\u65f6\u533a\u6709\u6548"
       }
     },
     "button": {
       "gas_drill": {
-        "name": "燃气报警演练"
+        "name": "\u71c3\u6c14\u62a5\u8b66\u6f14\u7ec3"
       },
       "co_drill": {
-        "name": "一氧化碳报警演练"
+        "name": "\u4e00\u6c27\u5316\u78b3\u62a5\u8b66\u6f14\u7ec3"
       },
       "fire_drill": {
-        "name": "报警演练"
+        "name": "\u62a5\u8b66\u6f14\u7ec3"
       },
       "test": {
-        "name": "设备测试"
+        "name": "\u8bbe\u5907\u6d4b\u8bd5"
       },
       "mute": {
-        "name": "静音"
+        "name": "\u9759\u97f3"
       },
       "camera_wake": {
-        "name": "唤醒"
+        "name": "\u5524\u9192"
       },
       "reset_co_peak": {
-        "name": "重置一氧化碳峰值"
+        "name": "\u91cd\u7f6e\u4e00\u6c27\u5316\u78b3\u5cf0\u503c"
+      },
+      "trigger_sos": {
+        "name": "\u89e6\u53d1 SOS \u8b66\u62a5"
+      },
+      "cancel_sos": {
+        "name": "\u53d6\u6d88 SOS \u8b66\u62a5"
       }
     },
     "event": {
       "ai_detection": {
-        "name": "人工智能检测"
+        "name": "\u4eba\u5de5\u667a\u80fd\u68c0\u6d4b"
       },
       "motion": {
-        "name": "运动"
+        "name": "\u8fd0\u52a8"
       }
     },
     "sensor": {
       "dew_point": {
-        "name": "露点"
+        "name": "\u9732\u70b9"
       },
       "vapor_pressure_deficit": {
         "name": "VPD"
       },
       "device_status": {
-        "name": "设备状态",
+        "name": "\u8bbe\u5907\u72b6\u6001",
         "state": {
-          "normal": "正常",
-          "low_battery": "电池电量低",
-          "malfunction": "故障",
-          "end_of_life": "使用寿命已结束"
+          "normal": "\u6b63\u5e38",
+          "low_battery": "\u7535\u6c60\u7535\u91cf\u4f4e",
+          "malfunction": "\u6545\u969c",
+          "end_of_life": "\u4f7f\u7528\u5bff\u547d\u5df2\u7ed3\u675f"
         }
       },
       "alarm_vol": {
-        "name": "报警音量"
+        "name": "\u62a5\u8b66\u97f3\u91cf"
       },
       "wifi_rssi": {
-        "name": "Wi-Fi 信号强度"
+        "name": "Wi-Fi \u4fe1\u53f7\u5f3a\u5ea6"
       },
       "ip_address": {
-        "name": "IP地址"
+        "name": "IP\u5730\u5740"
       },
       "co_reading": {
-        "name": "CO 读数"
+        "name": "CO \u8bfb\u6570"
       },
       "co_level": {
-        "name": "CO 等级"
+        "name": "CO \u7b49\u7ea7"
       },
       "peak_co_level": {
-        "name": "CO 峰值浓度"
+        "name": "CO \u5cf0\u503c\u6d53\u5ea6"
       },
       "peak_co_level_time": {
-        "name": "CO 峰值时间"
+        "name": "CO \u5cf0\u503c\u65f6\u95f4"
       },
       "mcu_sw_version": {
-        "name": "MCU 软件版本"
+        "name": "MCU \u8f6f\u4ef6\u7248\u672c"
       },
       "rf_level": {
-        "name": "信号强度",
+        "name": "\u4fe1\u53f7\u5f3a\u5ea6",
         "state": {
-          "no_signal": "无信号",
-          "weak": "弱",
-          "moderate": "中等",
-          "good": "好"
+          "no_signal": "\u65e0\u4fe1\u53f7",
+          "weak": "\u5f31",
+          "moderate": "\u4e2d\u7b49",
+          "good": "\u597d"
         }
       },
       "sw_version": {
-        "name": "软件版本"
+        "name": "\u8f6f\u4ef6\u7248\u672c"
       },
       "voice_vol": {
-        "name": "语音音量"
+        "name": "\u8bed\u97f3\u97f3\u91cf"
       },
       "wifi_ssid": {
         "name": "SSID"
       },
       "wifi_sw": {
-        "name": "Wi-Fi 模块固件版本"
+        "name": "Wi-Fi \u6a21\u5757\u56fa\u4ef6\u7248\u672c"
       },
       "last_self_test": {
-        "name": "设备测试结果",
+        "name": "\u8bbe\u5907\u6d4b\u8bd5\u7ed3\u679c",
         "state": {
-          "not_run": "未进行测试",
-          "success": "成功",
-          "failed": "失败"
+          "not_run": "\u672a\u8fdb\u884c\u6d4b\u8bd5",
+          "success": "\u6210\u529f",
+          "failed": "\u5931\u8d25"
         }
       },
       "last_self_test_time": {
-        "name": "设备测试时间"
+        "name": "\u8bbe\u5907\u6d4b\u8bd5\u65f6\u95f4"
       },
       "radon": {
-        "name": "氡气"
+        "name": "\u6c21\u6c14"
       },
       "radon_long_term_day": {
-        "name": "长期氡气天数"
+        "name": "\u957f\u671f\u6c21\u6c14\u5929\u6570"
       },
       "radon_1_day": {
-        "name": "1天氡气水平"
+        "name": "1\u5929\u6c21\u6c14\u6c34\u5e73"
       },
       "radon_7_day": {
-        "name": "7天氡气水平"
+        "name": "7\u5929\u6c21\u6c14\u6c34\u5e73"
       },
       "radon_30_day": {
-        "name": "30天氡气水平"
+        "name": "30\u5929\u6c21\u6c14\u6c34\u5e73"
       },
       "radon_90_day": {
-        "name": "90天氡气水平"
+        "name": "90\u5929\u6c21\u6c14\u6c34\u5e73"
       },
       "radon_peak": {
-        "name": "氡气峰值水平"
+        "name": "\u6c21\u6c14\u5cf0\u503c\u6c34\u5e73"
       },
       "radon_peak_time": {
-        "name": "氡气峰值时间"
+        "name": "\u6c21\u6c14\u5cf0\u503c\u65f6\u95f4"
       },
       "camera_battery": {
-        "name": "电池电量"
+        "name": "\u7535\u6c60\u7535\u91cf"
       },
       "wifi_rssi_level": {
-        "name": "Wi-Fi 信号强度"
+        "name": "Wi-Fi \u4fe1\u53f7\u5f3a\u5ea6"
       },
       "camera_signal_strength": {
-        "name": "Wi-Fi 信号强度"
+        "name": "Wi-Fi \u4fe1\u53f7\u5f3a\u5ea6"
       },
       "camera_status_code": {
-        "name": "摄像头状态代码"
+        "name": "\u6444\u50cf\u5934\u72b6\u6001\u4ee3\u7801"
       },
       "camera_firmware_version": {
-        "name": "固件版本"
+        "name": "\u56fa\u4ef6\u7248\u672c"
       },
       "camera_firmware_status": {
-        "name": "摄像头固件状态"
+        "name": "\u6444\u50cf\u5934\u56fa\u4ef6\u72b6\u6001"
       },
       "camera_network_name": {
-        "name": "Wi-Fi 名称（SSID）"
+        "name": "Wi-Fi \u540d\u79f0\uff08SSID\uff09"
       },
       "camera_wifi_channel": {
-        "name": "Wi-Fi 信道"
+        "name": "Wi-Fi \u4fe1\u9053"
       },
       "camera_wired_mac_address": {
-        "name": "MAC 地址"
+        "name": "MAC \u5730\u5740"
       },
       "camera_sd_card_status": {
-        "name": "SD 卡状态"
+        "name": "SD \u5361\u72b6\u6001"
       },
       "camera_sd_card_total": {
-        "name": "SD 卡总容量"
+        "name": "SD \u5361\u603b\u5bb9\u91cf"
       },
       "camera_sd_card_used": {
-        "name": "SD 卡已用空间"
+        "name": "SD \u5361\u5df2\u7528\u7a7a\u95f4"
       },
       "camera_activated_time": {
-        "name": "摄像头激活时间"
+        "name": "\u6444\u50cf\u5934\u6fc0\u6d3b\u65f6\u95f4"
       },
       "camera_offline_time": {
-        "name": "摄像头离线时间"
+        "name": "\u6444\u50cf\u5934\u79bb\u7ebf\u65f6\u95f4"
       },
       "camera_thumbnail_time": {
-        "name": "摄像头缩略图时间"
+        "name": "\u6444\u50cf\u5934\u7f29\u7565\u56fe\u65f6\u95f4"
       },
       "camera_dormancy_wake_time": {
-        "name": "摄像头休眠唤醒时间"
+        "name": "\u6444\u50cf\u5934\u4f11\u7720\u5524\u9192\u65f6\u95f4"
       },
       "camera_dormancy_message": {
-        "name": "摄像头休眠消息"
+        "name": "\u6444\u50cf\u5934\u4f11\u7720\u6d88\u606f"
       },
       "camera_time_zone_area": {
-        "name": "设备时区"
+        "name": "\u8bbe\u5907\u65f6\u533a"
       },
       "smoke_edition": {
-        "name": "烟雾探测器型号变体"
+        "name": "\u70df\u96fe\u63a2\u6d4b\u5668\u578b\u53f7\u53d8\u4f53"
       },
       "standard": {
-        "name": "CO 报警标准"
+        "name": "CO \u62a5\u8b66\u6807\u51c6"
       },
       "check_type": {
-        "name": "检测类型"
+        "name": "\u68c0\u6d4b\u7c7b\u578b"
       },
       "pir_interval": {
-        "name": "PIR 间隔"
+        "name": "PIR \u95f4\u9694"
       },
       "pir_sensitivity": {
-        "name": "传感器灵敏度"
+        "name": "\u4f20\u611f\u5668\u7075\u654f\u5ea6"
       },
       "silence_time": {
-        "name": "静音时间"
+        "name": "\u9759\u97f3\u65f6\u95f4"
       },
       "temperature_mute_time": {
-        "name": "温度报警静音时间"
+        "name": "\u6e29\u5ea6\u62a5\u8b66\u9759\u97f3\u65f6\u95f4"
       },
       "water_mute_time": {
-        "name": "漏水报警静音时间"
+        "name": "\u6f0f\u6c34\u62a5\u8b66\u9759\u97f3\u65f6\u95f4"
       },
       "short_warning": {
-        "name": "短期 CO 预警"
+        "name": "\u77ed\u671f CO \u9884\u8b66"
       },
       "short_warning_co": {
-        "name": "短期 CO 预警浓度"
+        "name": "\u77ed\u671f CO \u9884\u8b66\u6d53\u5ea6"
       },
       "long_warning": {
-        "name": "长期 CO 预警"
+        "name": "\u957f\u671f CO \u9884\u8b66"
       },
       "long_warning_co": {
-        "name": "长期 CO 预警浓度"
+        "name": "\u957f\u671f CO \u9884\u8b66\u6d53\u5ea6"
       },
       "alarm_occur": {
-        "name": "报警发生情况"
+        "name": "\u62a5\u8b66\u53d1\u751f\u60c5\u51b5"
       },
       "alarm_source": {
-        "name": "报警来源"
+        "name": "\u62a5\u8b66\u6765\u6e90"
       },
       "re_alarm": {
-        "name": "重复报警"
+        "name": "\u91cd\u590d\u62a5\u8b66"
       },
       "time": {
-        "name": "上报时间"
+        "name": "\u4e0a\u62a5\u65f6\u95f4"
       },
       "utc_time": {
-        "name": "UTC 时间"
+        "name": "UTC \u65f6\u95f4"
       },
       "test_time": {
-        "name": "设备测试时间"
+        "name": "\u8bbe\u5907\u6d4b\u8bd5\u65f6\u95f4"
       },
       "timezone": {
-        "name": "设备时区"
+        "name": "\u8bbe\u5907\u65f6\u533a"
       },
       "zone_name": {
-        "name": "设备时区"
+        "name": "\u8bbe\u5907\u65f6\u533a"
       },
       "location": {
-        "name": "位置"
+        "name": "\u4f4d\u7f6e"
       },
       "color": {
-        "name": "颜色"
+        "name": "\u989c\u8272"
       },
       "light_event": {
-        "name": "灯光事件"
+        "name": "\u706f\u5149\u4e8b\u4ef6"
       },
       "device_type": {
-        "name": "设备类型"
+        "name": "\u8bbe\u5907\u7c7b\u578b"
       },
       "reported_device_type": {
-        "name": "上报的设备类型"
+        "name": "\u4e0a\u62a5\u7684\u8bbe\u5907\u7c7b\u578b"
       },
       "category": {
-        "name": "类别"
+        "name": "\u7c7b\u522b"
       },
       "safe_mode": {
-        "name": "安防模式"
+        "name": "\u5b89\u9632\u6a21\u5f0f"
       }
     },
     "number": {
       "radon_minimum_threshold": {
-        "name": "绿线阈值"
+        "name": "\u7eff\u7ebf\u9608\u503c"
       },
       "radon_maximum_threshold": {
-        "name": "红线阈值"
+        "name": "\u7ea2\u7ebf\u9608\u503c"
       },
       "alarm_volume": {
-        "name": "报警音量"
+        "name": "\u62a5\u8b66\u97f3\u91cf"
       },
       "voice_volume": {
-        "name": "语音音量"
+        "name": "\u8bed\u97f3\u97f3\u91cf"
       },
       "chirp_volume": {
-        "name": "鸣叫音量"
+        "name": "\u9e23\u53eb\u97f3\u91cf"
       },
       "reminder_volume": {
-        "name": "提醒音量"
+        "name": "\u63d0\u9192\u97f3\u91cf"
       },
       "temperature_adjustment": {
-        "name": "温度校准"
+        "name": "\u6e29\u5ea6\u6821\u51c6"
       },
       "humidity_adjustment": {
-        "name": "相对湿度校准"
+        "name": "\u76f8\u5bf9\u6e7f\u5ea6\u6821\u51c6"
       },
       "warning_period": {
-        "name": "警告期"
+        "name": "\u8b66\u544a\u671f"
       },
       "temperature_min": {
-        "name": "最低温度范围"
+        "name": "\u6700\u4f4e\u6e29\u5ea6\u8303\u56f4"
       },
       "temperature_max": {
-        "name": "最大温度范围"
+        "name": "\u6700\u5927\u6e29\u5ea6\u8303\u56f4"
       },
       "humidity_min": {
-        "name": "最小相对湿度范围"
+        "name": "\u6700\u5c0f\u76f8\u5bf9\u6e7f\u5ea6\u8303\u56f4"
       },
       "humidity_max": {
-        "name": "最大相对湿度范围"
+        "name": "\u6700\u5927\u76f8\u5bf9\u6e7f\u5ea6\u8303\u56f4"
       },
       "temperature_comfort_min": {
-        "name": "最低舒适温度"
+        "name": "\u6700\u4f4e\u8212\u9002\u6e29\u5ea6"
       },
       "temperature_comfort_max": {
-        "name": "最高舒适温度"
+        "name": "\u6700\u9ad8\u8212\u9002\u6e29\u5ea6"
       },
       "humidity_comfort_min": {
-        "name": "最低舒适湿度"
+        "name": "\u6700\u4f4e\u8212\u9002\u6e7f\u5ea6"
       },
       "humidity_comfort_max": {
-        "name": "最大舒适湿度"
+        "name": "\u6700\u5927\u8212\u9002\u6e7f\u5ea6"
       },
       "detection_sensitivity": {
-        "name": "检测灵敏度"
+        "name": "\u68c0\u6d4b\u7075\u654f\u5ea6"
       },
       "driveway_sensitivity": {
-        "name": "传感器灵敏度"
+        "name": "\u4f20\u611f\u5668\u7075\u654f\u5ea6"
       },
       "trigger_brightness": {
-        "name": "触发亮度"
+        "name": "\u89e6\u53d1\u4eae\u5ea6"
       },
       "standby_brightness": {
-        "name": "待机亮度"
+        "name": "\u5f85\u673a\u4eae\u5ea6"
       },
       "camera_alarm_volume": {
-        "name": "报警音量"
+        "name": "\u62a5\u8b66\u97f3\u91cf"
       },
       "camera_voice_volume": {
-        "name": "语音音量"
+        "name": "\u8bed\u97f3\u97f3\u91cf"
       },
       "camera_live_speaker_volume": {
-        "name": "扬声器音量"
+        "name": "\u626c\u58f0\u5668\u97f3\u91cf"
       },
       "camera_alarm_seconds": {
-        "name": "报警时长"
+        "name": "\u62a5\u8b66\u65f6\u957f"
       },
       "camera_night_threshold": {
-        "name": "夜视灵敏度"
+        "name": "\u591c\u89c6\u7075\u654f\u5ea6"
       },
       "camera_cry_detection_level": {
-        "name": "哭声检测灵敏度"
+        "name": "\u54ed\u58f0\u68c0\u6d4b\u7075\u654f\u5ea6"
       },
       "camera_cooldown": {
-        "name": "录像间隔"
+        "name": "\u5f55\u50cf\u95f4\u9694"
       },
       "camera_mechanical_ding_dong_duration": {
-        "name": "机械门铃时长"
+        "name": "\u673a\u68b0\u95e8\u94c3\u65f6\u957f"
       },
       "radon_alarm_threshold": {
-        "name": "氡气警告阈值"
+        "name": "\u6c21\u6c14\u8b66\u544a\u9608\u503c"
       }
     },
     "select": {
       "alarm_tone": {
-        "name": "报警音"
+        "name": "\u62a5\u8b66\u97f3"
       },
       "chirp_tone": {
-        "name": "叽叽喳喳的声音"
+        "name": "\u53fd\u53fd\u55b3\u55b3\u7684\u58f0\u97f3"
       },
       "reminder_tone": {
-        "name": "提醒音"
+        "name": "\u63d0\u9192\u97f3"
       },
       "alarm_interval": {
-        "name": "报警间隔"
+        "name": "\u62a5\u8b66\u95f4\u9694"
       },
       "reminder_time": {
-        "name": "提醒时间"
+        "name": "\u63d0\u9192\u65f6\u95f4"
       },
       "mailbox_report_interval": {
-        "name": "数据报告间隔"
+        "name": "\u6570\u636e\u62a5\u544a\u95f4\u9694"
       },
       "temperature_unit": {
-        "name": "温度单位"
+        "name": "\u6e29\u5ea6\u5355\u4f4d"
       },
       "radon_unit": {
-        "name": "氡单位"
+        "name": "\u6c21\u5355\u4f4d"
       },
       "comfort_type": {
-        "name": "定制舒适度"
+        "name": "\u5b9a\u5236\u8212\u9002\u5ea6"
       },
       "led_brightness": {
-        "name": "LED 亮度"
+        "name": "LED \u4eae\u5ea6"
       },
       "light_motion_on_time": {
-        "name": "自动光照时间"
+        "name": "\u81ea\u52a8\u5149\u7167\u65f6\u95f4"
       },
       "light_scene": {
-        "name": "灯光场景"
+        "name": "\u706f\u5149\u573a\u666f"
       },
       "light_app_on_time": {
-        "name": "应用准时"
+        "name": "\u5e94\u7528\u51c6\u65f6"
       },
       "camera_language": {
-        "name": "语言"
+        "name": "\u8bed\u8a00"
       },
       "camera_recording_resolution": {
-        "name": "录像分辨率"
+        "name": "\u5f55\u50cf\u5206\u8fa8\u7387"
       },
       "camera_motion_sensitivity": {
-        "name": "检测灵敏度",
+        "name": "\u68c0\u6d4b\u7075\u654f\u5ea6",
         "state": {
-          "high": "高",
-          "medium": "中",
-          "low": "低",
-          "auto": "自动"
+          "high": "\u9ad8",
+          "medium": "\u4e2d",
+          "low": "\u4f4e",
+          "auto": "\u81ea\u52a8"
         }
       },
       "camera_video_seconds": {
-        "name": "视频时长"
+        "name": "\u89c6\u9891\u65f6\u957f"
       },
       "camera_antiflicker_rate": {
-        "name": "闪烁频率"
+        "name": "\u95ea\u70c1\u9891\u7387"
       },
       "camera_default_codec": {
-        "name": "默认编解码器"
+        "name": "\u9ed8\u8ba4\u7f16\u89e3\u7801\u5668"
       },
       "camera_motion_tracking_mode": {
-        "name": "移动追踪"
+        "name": "\u79fb\u52a8\u8ffd\u8e2a"
       },
       "camera_night_vision_mode": {
-        "name": "夜视模式"
+        "name": "\u591c\u89c6\u6a21\u5f0f"
       },
       "camera_cooldown": {
-        "name": "云端录像间隔"
+        "name": "\u4e91\u7aef\u5f55\u50cf\u95f4\u9694"
       },
       "camera_doorbell_ring_key": {
-        "name": "门铃铃声"
+        "name": "\u95e8\u94c3\u94c3\u58f0"
       },
       "camera_auto_power_on_capacity": {
-        "name": "自动开机电量"
+        "name": "\u81ea\u52a8\u5f00\u673a\u7535\u91cf"
       },
       "radon_alarm_monitor_days": {
-        "name": "氡气监测天数"
+        "name": "\u6c21\u6c14\u76d1\u6d4b\u5929\u6570"
       }
     },
     "switch": {
       "xcg_night_mode": {
-        "name": "夜间模式"
+        "name": "\u591c\u95f4\u6a21\u5f0f"
       },
       "led_light": {
-        "name": "LED 指示灯"
+        "name": "LED \u6307\u793a\u706f"
       },
       "light_power": {
-        "name": "灯光"
+        "name": "\u706f\u5149"
       },
       "alarm_enabled": {
-        "name": "已启用报警"
+        "name": "\u5df2\u542f\u7528\u62a5\u8b66"
       },
       "continued_alarm": {
-        "name": "持续报警"
+        "name": "\u6301\u7eed\u62a5\u8b66"
       },
       "mail_notice": {
-        "name": "邮件提醒"
+        "name": "\u90ae\u4ef6\u63d0\u9192"
       },
       "chirp_tone_enabled": {
-        "name": "已启用提示音"
+        "name": "\u5df2\u542f\u7528\u63d0\u793a\u97f3"
       },
       "reminder_enabled": {
-        "name": "已启用提醒"
+        "name": "\u5df2\u542f\u7528\u63d0\u9192"
       },
       "reminder_tone_enabled": {
-        "name": "已启用提醒音"
+        "name": "\u5df2\u542f\u7528\u63d0\u9192\u97f3"
       },
       "await_enabled": {
-        "name": "已启用待机灯"
+        "name": "\u5df2\u542f\u7528\u5f85\u673a\u706f"
       },
       "pir_enabled": {
-        "name": "已启用 PIR"
+        "name": "\u5df2\u542f\u7528 PIR"
       },
       "sunshine_enabled": {
-        "name": "已启用环境光检测"
+        "name": "\u5df2\u542f\u7528\u73af\u5883\u5149\u68c0\u6d4b"
       },
       "key_sound_enabled": {
-        "name": "已启用按键音"
+        "name": "\u5df2\u542f\u7528\u6309\u952e\u97f3"
       },
       "warning_enabled": {
-        "name": "已启用警告"
+        "name": "\u5df2\u542f\u7528\u8b66\u544a"
       },
       "camera_motion_detection": {
-        "name": "移动检测"
+        "name": "\u79fb\u52a8\u68c0\u6d4b"
       },
       "camera_person_detection": {
-        "name": "人形检测"
+        "name": "\u4eba\u5f62\u68c0\u6d4b"
       },
       "camera_video_recording": {
-        "name": "录制视频"
+        "name": "\u5f55\u5236\u89c6\u9891"
       },
       "camera_night_vision": {
-        "name": "自动夜视"
+        "name": "\u81ea\u52a8\u591c\u89c6"
       },
       "camera_recording_light": {
-        "name": "状态指示灯"
+        "name": "\u72b6\u6001\u6307\u793a\u706f"
       },
       "camera_alarm": {
-        "name": "摄像头报警"
+        "name": "\u6444\u50cf\u5934\u62a5\u8b66"
       },
       "camera_mirror_flip": {
-        "name": "旋转图像"
+        "name": "\u65cb\u8f6c\u56fe\u50cf"
       },
       "camera_antiflicker": {
-        "name": "抗闪烁"
+        "name": "\u6297\u95ea\u70c1"
       },
       "camera_cry_detection": {
-        "name": "哭声检测"
+        "name": "\u54ed\u58f0\u68c0\u6d4b"
       },
       "camera_cooldown": {
-        "name": "录像间隔"
+        "name": "\u5f55\u50cf\u95f4\u9694"
       },
       "camera_device_call": {
-        "name": "设备呼叫"
+        "name": "\u8bbe\u5907\u547c\u53eb"
       },
       "camera_ding_dong": {
-        "name": "机械门铃"
+        "name": "\u673a\u68b0\u95e8\u94c3"
       },
       "camera_motion_tracking": {
-        "name": "移动追踪"
+        "name": "\u79fb\u52a8\u8ffd\u8e2a"
       },
       "camera_voice_volume": {
-        "name": "语音音量"
+        "name": "\u8bed\u97f3\u97f3\u91cf"
       },
       "camera_live_audio": {
-        "name": "实时音频"
+        "name": "\u5b9e\u65f6\u97f3\u9891"
       },
       "camera_recording_audio": {
-        "name": "录制音频"
+        "name": "\u5f55\u5236\u97f3\u9891"
       },
       "camera_auto_power_on": {
-        "name": "自动开机"
+        "name": "\u81ea\u52a8\u5f00\u673a"
       },
       "camera_white_light": {
-        "name": "白光"
+        "name": "\u767d\u5149"
       },
       "camera_alarm_when_removed": {
-        "name": "拆卸报警"
+        "name": "\u62c6\u5378\u62a5\u8b66"
       },
       "camera_sleep": {
-        "name": "休眠模式"
+        "name": "\u4f11\u7720\u6a21\u5f0f"
       },
       "camera_ai_notification_person": {
-        "name": "AI 通知：人员"
+        "name": "AI \u901a\u77e5\uff1a\u4eba\u5458"
       },
       "camera_ai_notification_pet": {
-        "name": "AI 通知：宠物"
+        "name": "AI \u901a\u77e5\uff1a\u5ba0\u7269"
       },
       "camera_ai_notification_vehicle_enter": {
-        "name": "AI 通知：车辆驶入"
+        "name": "AI \u901a\u77e5\uff1a\u8f66\u8f86\u9a76\u5165"
       },
       "camera_ai_notification_vehicle_out": {
-        "name": "AI 通知：车辆驶出"
+        "name": "AI \u901a\u77e5\uff1a\u8f66\u8f86\u9a76\u51fa"
       },
       "camera_ai_notification_vehicle_held_up": {
-        "name": "AI 通知：车辆停放"
+        "name": "AI \u901a\u77e5\uff1a\u8f66\u8f86\u505c\u653e"
       },
       "camera_ai_notification_package_exist": {
-        "name": "AI 通知：有包裹"
+        "name": "AI \u901a\u77e5\uff1a\u6709\u5305\u88f9"
       },
       "camera_ai_notification_package_drop_off": {
-        "name": "AI 通知：包裹送达"
+        "name": "AI \u901a\u77e5\uff1a\u5305\u88f9\u9001\u8fbe"
       },
       "camera_ai_notification_package_pick_up": {
-        "name": "AI 通知：包裹取走"
+        "name": "AI \u901a\u77e5\uff1a\u5305\u88f9\u53d6\u8d70"
       },
       "camera_ai_notification_other": {
-        "name": "AI 通知：其他"
+        "name": "AI \u901a\u77e5\uff1a\u5176\u4ed6"
       },
       "camera_ai_assistant_person": {
-        "name": "AI 助手：人员"
+        "name": "AI \u52a9\u624b\uff1a\u4eba\u5458"
       },
       "camera_ai_assistant_pet": {
-        "name": "AI 助手：宠物"
+        "name": "AI \u52a9\u624b\uff1a\u5ba0\u7269"
       },
       "camera_ai_assistant_vehicle": {
-        "name": "AI 助手：车辆"
+        "name": "AI \u52a9\u624b\uff1a\u8f66\u8f86"
       },
       "camera_ai_assistant_package": {
-        "name": "AI 助手：包裹"
+        "name": "AI \u52a9\u624b\uff1a\u5305\u88f9"
       },
       "low_temperature_alarm_enabled": {
-        "name": "低温报警"
+        "name": "\u4f4e\u6e29\u62a5\u8b66"
       },
       "radon_alarm_enabled": {
-        "name": "氡气警告模式"
+        "name": "\u6c21\u6c14\u8b66\u544a\u6a21\u5f0f"
       },
       "motion_walk_test": {
-        "name": "步行移动检测测试"
+        "name": "\u6b65\u884c\u79fb\u52a8\u68c0\u6d4b\u6d4b\u8bd5"
       }
     },
     "alarm_control_panel": {
       "alarm": {
-        "name": "报警"
+        "name": "\u62a5\u8b66"
       }
     }
   },
   "exceptions": {
     "station_unavailable": {
-      "message": "X-Sense 基站已不可用"
+      "message": "X-Sense \u57fa\u7ad9\u5df2\u4e0d\u53ef\u7528"
     },
     "entity_unavailable": {
-      "message": "X-Sense 实体已不可用"
+      "message": "X-Sense \u5b9e\u4f53\u5df2\u4e0d\u53ef\u7528"
     },
     "mqtt_not_connected": {
-      "message": "X-Sense 未连接到 MQTT"
+      "message": "X-Sense \u672a\u8fde\u63a5\u5230 MQTT"
     },
     "safe_mode_publish_failed": {
-      "message": "无法发布 X-Sense 安防模式命令"
+      "message": "\u65e0\u6cd5\u53d1\u5e03 X-Sense \u5b89\u9632\u6a21\u5f0f\u547d\u4ee4"
     },
     "force_arm_not_pending": {
-      "message": "X-Sense 当前没有等待处理的 {mode} 模式强制布防请求"
+      "message": "X-Sense \u5f53\u524d\u6ca1\u6709\u7b49\u5f85\u5904\u7406\u7684 {mode} \u6a21\u5f0f\u5f3a\u5236\u5e03\u9632\u8bf7\u6c42"
     },
     "cooldown_state_unknown": {
-      "message": "X-Sense 录像间隔的启用状态未知"
+      "message": "X-Sense \u5f55\u50cf\u95f4\u9694\u7684\u542f\u7528\u72b6\u6001\u672a\u77e5"
     },
     "unsupported_option": {
-      "message": "{option} 不是 X-Sense 支持的选项"
+      "message": "{option} \u4e0d\u662f X-Sense \u652f\u6301\u7684\u9009\u9879"
     },
     "select_not_writable": {
-      "message": "无法写入 X-Sense 选择项"
+      "message": "\u65e0\u6cd5\u5199\u5165 X-Sense \u9009\u62e9\u9879"
     },
     "invalid_radon_threshold": {
-      "message": "X-Sense 氡气阈值无效"
+      "message": "X-Sense \u6c21\u6c14\u9608\u503c\u65e0\u6548"
     },
     "range_pair_missing": {
-      "message": "X-Sense 范围设置缺少配对值"
+      "message": "X-Sense \u8303\u56f4\u8bbe\u7f6e\u7f3a\u5c11\u914d\u5bf9\u503c"
     },
     "minimum_greater_than_maximum": {
-      "message": "X-Sense 最小值不能大于最大值"
+      "message": "X-Sense \u6700\u5c0f\u503c\u4e0d\u80fd\u5927\u4e8e\u6700\u5927\u503c"
     },
     "light_power_switch_required": {
-      "message": "X-Sense {service} 需要灯光电源开关"
+      "message": "X-Sense {service} \u9700\u8981\u706f\u5149\u7535\u6e90\u5f00\u5173"
     },
     "sbs50_station_required": {
-      "message": "X-Sense {service} 需要 SBS50 基站"
+      "message": "X-Sense {service} \u9700\u8981 SBS50 \u57fa\u7ad9"
     },
     "ids_missing": {
-      "message": "缺少 X-Sense {service} 的 ID"
+      "message": "\u7f3a\u5c11 X-Sense {service} \u7684 ID"
     },
     "invalid_schedule_time_format": {
-      "message": "X-Sense 定时时间必须为 HH:MM 或 HHMM 格式"
+      "message": "X-Sense \u5b9a\u65f6\u65f6\u95f4\u5fc5\u987b\u4e3a HH:MM \u6216 HHMM \u683c\u5f0f"
     },
     "schedule_time_out_of_range": {
-      "message": "X-Sense 定时时间超出范围"
+      "message": "X-Sense \u5b9a\u65f6\u65f6\u95f4\u8d85\u51fa\u8303\u56f4"
     },
     "schedule_weekday_required": {
-      "message": "X-Sense 定时计划必须至少包含一周中的一天"
+      "message": "X-Sense \u5b9a\u65f6\u8ba1\u5212\u5fc5\u987b\u81f3\u5c11\u5305\u542b\u4e00\u5468\u4e2d\u7684\u4e00\u5929"
     },
     "schedule_weekday_range": {
-      "message": "X-Sense 定时计划的星期值必须为 1 至 7"
+      "message": "X-Sense \u5b9a\u65f6\u8ba1\u5212\u7684\u661f\u671f\u503c\u5fc5\u987b\u4e3a 1 \u81f3 7"
     },
     "ids_required": {
-      "message": "X-Sense {field} 必须至少包含一个 ID"
+      "message": "X-Sense {field} \u5fc5\u987b\u81f3\u5c11\u5305\u542b\u4e00\u4e2a ID"
     },
     "subscription_remove_twice": {
-      "message": "无法重复删除订阅"
+      "message": "\u65e0\u6cd5\u91cd\u590d\u5220\u9664\u8ba2\u9605"
     },
     "mqtt_topic_not_string": {
-      "message": "主题必须是字符串"
+      "message": "\u4e3b\u9898\u5fc5\u987b\u662f\u5b57\u7b26\u4e32"
     },
     "mqtt_error": {
-      "message": "与 MQTT 通信时出错：{error}"
+      "message": "\u4e0e MQTT \u901a\u4fe1\u65f6\u51fa\u9519\uff1a{error}"
     },
     "recording_cache_failed": {
-      "message": "无法缓存 {failed} 条录像。已下载 {downloaded} 条录像。"
+      "message": "\u65e0\u6cd5\u7f13\u5b58 {failed} \u6761\u5f55\u50cf\u3002\u5df2\u4e0b\u8f7d {downloaded} \u6761\u5f55\u50cf\u3002"
     },
     "force_arm_invalid_link": {
-      "message": "此 X-Sense 强制布防链接无效。"
+      "message": "\u6b64 X-Sense \u5f3a\u5236\u5e03\u9632\u94fe\u63a5\u65e0\u6548\u3002"
     },
     "force_arm_request_failed": {
-      "message": "X-Sense 强制布防请求失败。"
+      "message": "X-Sense \u5f3a\u5236\u5e03\u9632\u8bf7\u6c42\u5931\u8d25\u3002"
     },
     "settings_cloud_required": {
-      "message": "{device} 设置需要已连接的 X-Sense 云端 MQTT 会话。"
+      "message": "{device} \u8bbe\u7f6e\u9700\u8981\u5df2\u8fde\u63a5\u7684 X-Sense \u4e91\u7aef MQTT \u4f1a\u8bdd\u3002"
     },
     "settings_pending": {
-      "message": "{device} 已有设置更改正在等待确认。"
+      "message": "{device} \u5df2\u6709\u8bbe\u7f6e\u66f4\u6539\u6b63\u5728\u7b49\u5f85\u786e\u8ba4\u3002"
     },
     "settings_disconnected": {
-      "message": "保存设置前，X-Sense 云端 MQTT 连接已断开。"
+      "message": "\u4fdd\u5b58\u8bbe\u7f6e\u524d\uff0cX-Sense \u4e91\u7aef MQTT \u8fde\u63a5\u5df2\u65ad\u5f00\u3002"
     },
     "broker_rejected": {
-      "message": "SBS50 拒绝了代理服务器配置。"
+      "message": "SBS50 \u62d2\u7edd\u4e86\u4ee3\u7406\u670d\u52a1\u5668\u914d\u7f6e\u3002"
     },
     "broker_unconfirmed": {
-      "message": "SBS50 未确认代理服务器设置或连接。"
+      "message": "SBS50 \u672a\u786e\u8ba4\u4ee3\u7406\u670d\u52a1\u5668\u8bbe\u7f6e\u6216\u8fde\u63a5\u3002"
     },
     "night_schedule_mqtt_required": {
-      "message": "已配对设备的夜间计划需要 X-Sense MQTT。"
+      "message": "\u5df2\u914d\u5bf9\u8bbe\u5907\u7684\u591c\u95f4\u8ba1\u5212\u9700\u8981 X-Sense MQTT\u3002"
     },
     "night_schedule_pending": {
-      "message": "已有夜间计划更改正在等待确认。"
+      "message": "\u5df2\u6709\u591c\u95f4\u8ba1\u5212\u66f4\u6539\u6b63\u5728\u7b49\u5f85\u786e\u8ba4\u3002"
     },
     "night_schedule_unconfirmed": {
-      "message": "探测器未确认夜间计划。"
+      "message": "\u63a2\u6d4b\u5668\u672a\u786e\u8ba4\u591c\u95f4\u8ba1\u5212\u3002"
     },
     "setting_unconfirmed": {
-      "message": "{device} 未确认设置更改。"
+      "message": "{device} \u672a\u786e\u8ba4\u8bbe\u7f6e\u66f4\u6539\u3002"
     },
     "invalid_sbs0a_setting": {
-      "message": "SBS0A 设置无效。"
+      "message": "SBS0A \u8bbe\u7f6e\u65e0\u6548\u3002"
     },
     "local_control_unavailable": {
-      "message": "对应的本地 MQTT 控件不可用。"
+      "message": "\u5bf9\u5e94\u7684\u672c\u5730 MQTT \u63a7\u4ef6\u4e0d\u53ef\u7528\u3002"
     },
     "media_no_camera": {
-      "message": "没有受支持的摄像头，无法使用 X-Sense 录像。"
+      "message": "\u6ca1\u6709\u53d7\u652f\u6301\u7684\u6444\u50cf\u5934\uff0c\u65e0\u6cd5\u4f7f\u7528 X-Sense \u5f55\u50cf\u3002"
     },
     "media_unknown_camera": {
-      "message": "未知的 X-Sense 摄像头。"
+      "message": "\u672a\u77e5\u7684 X-Sense \u6444\u50cf\u5934\u3002"
     },
     "media_unknown_recording": {
-      "message": "未知的 X-Sense 录像。"
+      "message": "\u672a\u77e5\u7684 X-Sense \u5f55\u50cf\u3002"
     },
     "media_unknown_identifier": {
-      "message": "未知的 X-Sense 录像媒体标识符。"
+      "message": "\u672a\u77e5\u7684 X-Sense \u5f55\u50cf\u5a92\u4f53\u6807\u8bc6\u7b26\u3002"
     },
     "media_invalid_identifier": {
-      "message": "X-Sense 录像标识符无效。"
+      "message": "X-Sense \u5f55\u50cf\u6807\u8bc6\u7b26\u65e0\u6548\u3002"
     },
     "media_waiting_sync": {
-      "message": "X-Sense 录像正在等待后台同步。"
+      "message": "X-Sense \u5f55\u50cf\u6b63\u5728\u7b49\u5f85\u540e\u53f0\u540c\u6b65\u3002"
     },
     "media_playback_url_missing": {
-      "message": "X-Sense 录像播放 URL 不可用。"
+      "message": "X-Sense \u5f55\u50cf\u64ad\u653e URL \u4e0d\u53ef\u7528\u3002"
     },
     "media_cached_unavailable": {
-      "message": "已缓存的录像不再可用。"
+      "message": "\u5df2\u7f13\u5b58\u7684\u5f55\u50cf\u4e0d\u518d\u53ef\u7528\u3002"
     },
     "media_direct_url_missing": {
-      "message": "X-Sense 录像未包含直接媒体 URL。"
+      "message": "X-Sense \u5f55\u50cf\u672a\u5305\u542b\u76f4\u63a5\u5a92\u4f53 URL\u3002"
     },
     "media_not_playable": {
-      "message": "X-Sense 录像不是浏览器可播放的媒体。"
+      "message": "X-Sense \u5f55\u50cf\u4e0d\u662f\u6d4f\u89c8\u5668\u53ef\u64ad\u653e\u7684\u5a92\u4f53\u3002"
     },
     "media_not_hls": {
-      "message": "X-Sense 直接录像不是 HLS 播放列表。"
+      "message": "X-Sense \u76f4\u63a5\u5f55\u50cf\u4e0d\u662f HLS \u64ad\u653e\u5217\u8868\u3002"
     },
     "media_cache_failed": {
-      "message": "无法将 X-Sense 录像缓存为媒体。"
+      "message": "\u65e0\u6cd5\u5c06 X-Sense \u5f55\u50cf\u7f13\u5b58\u4e3a\u5a92\u4f53\u3002"
     },
     "media_hls_cache_failed": {
-      "message": "无法将 X-Sense HLS 录像缓存为媒体。"
+      "message": "\u65e0\u6cd5\u5c06 X-Sense HLS \u5f55\u50cf\u7f13\u5b58\u4e3a\u5a92\u4f53\u3002"
     },
     "media_hls_cache_empty": {
-      "message": "X-Sense HLS 录像缓存未生成媒体。"
+      "message": "X-Sense HLS \u5f55\u50cf\u7f13\u5b58\u672a\u751f\u6210\u5a92\u4f53\u3002"
     },
     "media_hls_segment_failed": {
-      "message": "无法准备 X-Sense HLS 录像的起始片段以供播放。"
+      "message": "\u65e0\u6cd5\u51c6\u5907 X-Sense HLS \u5f55\u50cf\u7684\u8d77\u59cb\u7247\u6bb5\u4ee5\u4f9b\u64ad\u653e\u3002"
     },
     "webrtc_unsupported": {
-      "message": "摄像头不支持 X-Sense WebRTC。"
+      "message": "\u6444\u50cf\u5934\u4e0d\u652f\u6301 X-Sense WebRTC\u3002"
     },
     "webrtc_ticket_unavailable": {
-      "message": "无法获取 X-Sense WebRTC 票据。"
+      "message": "\u65e0\u6cd5\u83b7\u53d6 X-Sense WebRTC \u7968\u636e\u3002"
     },
     "webrtc_ticket_invalid": {
-      "message": "无法解析 X-Sense WebRTC 票据。"
+      "message": "\u65e0\u6cd5\u89e3\u6790 X-Sense WebRTC \u7968\u636e\u3002"
     },
     "webrtc_ticket_expired": {
-      "message": "X-Sense WebRTC 票据已过期。"
+      "message": "X-Sense WebRTC \u7968\u636e\u5df2\u8fc7\u671f\u3002"
     },
     "webrtc_start_failed": {
-      "message": "X-Sense WebRTC 启动失败：{error}"
+      "message": "X-Sense WebRTC \u542f\u52a8\u5931\u8d25\uff1a{error}"
     },
     "force_arm_not_pending_home": {
-      "message": "X-Sense 当前没有等待处理的 居家 模式强制布防请求"
+      "message": "X-Sense \u5f53\u524d\u6ca1\u6709\u7b49\u5f85\u5904\u7406\u7684 \u5c45\u5bb6 \u6a21\u5f0f\u5f3a\u5236\u5e03\u9632\u8bf7\u6c42"
     },
     "force_arm_not_pending_away": {
-      "message": "X-Sense 当前没有等待处理的 离家 模式强制布防请求"
+      "message": "X-Sense \u5f53\u524d\u6ca1\u6709\u7b49\u5f85\u5904\u7406\u7684 \u79bb\u5bb6 \u6a21\u5f0f\u5f3a\u5236\u5e03\u9632\u8bf7\u6c42"
     },
     "mqtt_subscription_rejected": {
-      "message": "MQTT 订阅被拒绝。"
+      "message": "MQTT \u8ba2\u9605\u88ab\u62d2\u7edd\u3002"
     },
     "fire_drill_firmware_required": {
-      "message": "火灾警报演练需要 {station} 固件 {version} 或更新版本。"
+      "message": "\u706b\u707e\u8b66\u62a5\u6f14\u7ec3\u9700\u8981 {station} \u56fa\u4ef6 {version} \u6216\u66f4\u65b0\u7248\u672c\u3002"
     },
     "broker_firmware_required": {
-      "message": "本地 MQTT 需要 SBS50 固件 {version} 或更新版本。"
+      "message": "\u672c\u5730 MQTT \u9700\u8981 SBS50 \u56fa\u4ef6 {version} \u6216\u66f4\u65b0\u7248\u672c\u3002"
     },
     "cloud_command_local_only": {
-      "message": "火灾警报演练是云端命令，在仅本地 MQTT 模式下不可用。"
+      "message": "\u706b\u707e\u8b66\u62a5\u6f14\u7ec3\u662f\u4e91\u7aef\u547d\u4ee4\uff0c\u5728\u4ec5\u672c\u5730 MQTT \u6a21\u5f0f\u4e0b\u4e0d\u53ef\u7528\u3002"
     },
     "mute_co_state_unsafe": {
-      "message": "在已报告的 CO 状态下，无法将 {model} 警报静音。"
+      "message": "\u5728\u5df2\u62a5\u544a\u7684 CO \u72b6\u6001\u4e0b\uff0c\u65e0\u6cd5\u5c06 {model} \u8b66\u62a5\u9759\u97f3\u3002"
     }
   },
   "selector": {
@@ -1056,395 +1062,395 @@
     },
     "recording_media_days_order": {
       "options": {
-        "ascending": "升序",
-        "descending": "降序"
+        "ascending": "\u5347\u5e8f",
+        "descending": "\u964d\u5e8f"
       }
     },
     "recording_media_clips_order": {
       "options": {
-        "ascending": "升序",
-        "descending": "降序"
+        "ascending": "\u5347\u5e8f",
+        "descending": "\u964d\u5e8f"
       }
     },
     "recording_cache_mode": {
       "options": {
-        "playback_only": "仅播放",
-        "retained": "保留本地录像"
+        "playback_only": "\u4ec5\u64ad\u653e",
+        "retained": "\u4fdd\u7559\u672c\u5730\u5f55\u50cf"
       }
     },
     "force_arm_mode": {
       "options": {
-        "home": "居家",
-        "away": "离家"
+        "home": "\u5c45\u5bb6",
+        "away": "\u79bb\u5bb6"
       }
     },
     "drill_alarm_type": {
       "options": {
-        "smoke": "烟雾",
-        "co": "一氧化碳报警演练",
-        "gas": "燃气报警演练"
+        "smoke": "\u70df\u96fe",
+        "co": "\u4e00\u6c27\u5316\u78b3\u62a5\u8b66\u6f14\u7ec3",
+        "gas": "\u71c3\u6c14\u62a5\u8b66\u6f14\u7ec3"
       }
     }
   },
   "services": {
     "start_fire_drill": {
-      "name": "开始火灾演习",
-      "description": "通过兼容的探测器启动演习。联动警报器可能鸣响，需要连接云服务。",
+      "name": "\u5f00\u59cb\u706b\u707e\u6f14\u4e60",
+      "description": "\u901a\u8fc7\u517c\u5bb9\u7684\u63a2\u6d4b\u5668\u542f\u52a8\u6f14\u4e60\u3002\u8054\u52a8\u8b66\u62a5\u5668\u53ef\u80fd\u9e23\u54cd\uff0c\u9700\u8981\u8fde\u63a5\u4e91\u670d\u52a1\u3002",
       "fields": {
         "duration": {
-          "name": "持续时间（秒）",
-          "description": "持续时间（秒）: 30, 60, 90, 120, 180, 300."
+          "name": "\u6301\u7eed\u65f6\u95f4\uff08\u79d2\uff09",
+          "description": "\u6301\u7eed\u65f6\u95f4\uff08\u79d2\uff09: 30, 60, 90, 120, 180, 300."
         },
         "alarm_type": {
-          "name": "警报类型",
-          "description": "烟雾 / CO / 燃气."
+          "name": "\u8b66\u62a5\u7c7b\u578b",
+          "description": "\u70df\u96fe / CO / \u71c3\u6c14."
         }
       }
     },
     "stop_fire_drill": {
-      "name": "停止火灾演习",
-      "description": "停止 SBS50/SBS0A/Wi-Fi 演习，而不是消除真实的烟雾报警。",
+      "name": "\u505c\u6b62\u706b\u707e\u6f14\u4e60",
+      "description": "\u505c\u6b62 SBS50/SBS0A/Wi-Fi \u6f14\u4e60\uff0c\u800c\u4e0d\u662f\u6d88\u9664\u771f\u5b9e\u7684\u70df\u96fe\u62a5\u8b66\u3002",
       "fields": {
         "alarm_type": {
-          "name": "警报类型"
+          "name": "\u8b66\u62a5\u7c7b\u578b"
         }
       }
     },
     "set_night_schedule": {
-      "name": "夜间模式",
-      "description": "夜间模式: 启用状态; 开始时间（HH:MM 或 HHMM）; 结束时间（HH:MM 或 HHMM）; 星期（1 = 星期日，7 = 星期六）.",
+      "name": "\u591c\u95f4\u6a21\u5f0f",
+      "description": "\u591c\u95f4\u6a21\u5f0f: \u542f\u7528\u72b6\u6001; \u5f00\u59cb\u65f6\u95f4\uff08HH:MM \u6216 HHMM\uff09; \u7ed3\u675f\u65f6\u95f4\uff08HH:MM \u6216 HHMM\uff09; \u661f\u671f\uff081 = \u661f\u671f\u65e5\uff0c7 = \u661f\u671f\u516d\uff09.",
       "fields": {
         "enabled": {
-          "name": "启用状态"
+          "name": "\u542f\u7528\u72b6\u6001"
         },
         "start_time": {
-          "name": "开始时间（HH:MM 或 HHMM）"
+          "name": "\u5f00\u59cb\u65f6\u95f4\uff08HH:MM \u6216 HHMM\uff09"
         },
         "end_time": {
-          "name": "结束时间（HH:MM 或 HHMM）"
+          "name": "\u7ed3\u675f\u65f6\u95f4\uff08HH:MM \u6216 HHMM\uff09"
         },
         "days": {
-          "name": "星期（1 = 星期日，7 = 星期六）"
+          "name": "\u661f\u671f\uff081 = \u661f\u671f\u65e5\uff0c7 = \u661f\u671f\u516d\uff09"
         }
       }
     },
     "force_arm": {
       "fields": {
         "mode": {
-          "name": "布防模式"
+          "name": "\u5e03\u9632\u6a21\u5f0f"
         }
       },
-      "name": "强制布防",
-      "description": "确认因传感器处于打开状态而受阻的待处理居家或离家布防请求。将绕过处于打开状态的传感器。"
+      "name": "\u5f3a\u5236\u5e03\u9632",
+      "description": "\u786e\u8ba4\u56e0\u4f20\u611f\u5668\u5904\u4e8e\u6253\u5f00\u72b6\u6001\u800c\u53d7\u963b\u7684\u5f85\u5904\u7406\u5c45\u5bb6\u6216\u79bb\u5bb6\u5e03\u9632\u8bf7\u6c42\u3002\u5c06\u7ed5\u8fc7\u5904\u4e8e\u6253\u5f00\u72b6\u6001\u7684\u4f20\u611f\u5668\u3002"
     },
     "force_arm_now": {
       "fields": {
         "mode": {
-          "name": "布防模式"
+          "name": "\u5e03\u9632\u6a21\u5f0f"
         }
       },
-      "name": "立即强制布防",
-      "description": "立即以居家或离家模式布防，绕过处于打开状态的传感器，无需确认。"
+      "name": "\u7acb\u5373\u5f3a\u5236\u5e03\u9632",
+      "description": "\u7acb\u5373\u4ee5\u5c45\u5bb6\u6216\u79bb\u5bb6\u6a21\u5f0f\u5e03\u9632\uff0c\u7ed5\u8fc7\u5904\u4e8e\u6253\u5f00\u72b6\u6001\u7684\u4f20\u611f\u5668\uff0c\u65e0\u9700\u786e\u8ba4\u3002"
     },
     "trigger_sos": {
-      "name": "触发 SOS 警报",
-      "description": "立即触发 SBS50 的 SOS 警报。"
+      "name": "\u89e6\u53d1 SOS \u8b66\u62a5",
+      "description": "\u7acb\u5373\u89e6\u53d1 SBS50 \u7684 SOS \u8b66\u62a5\u3002"
     },
     "cancel_sos": {
-      "name": "取消 SOS 警报",
-      "description": "取消 SBS50 当前的 SOS 警报。"
+      "name": "\u53d6\u6d88 SOS \u8b66\u62a5",
+      "description": "\u53d6\u6d88 SBS50 \u5f53\u524d\u7684 SOS \u8b66\u62a5\u3002"
     },
     "cancel_alarm": {
-      "name": "取消当前警报",
-      "description": "取消 SBS50 当前的传感器警报。"
+      "name": "\u53d6\u6d88\u5f53\u524d\u8b66\u62a5",
+      "description": "\u53d6\u6d88 SBS50 \u5f53\u524d\u7684\u4f20\u611f\u5668\u8b66\u62a5\u3002"
     },
     "set_sos_sound": {
       "fields": {
         "audible": {
-          "name": "SOS 声音警报"
+          "name": "SOS \u58f0\u97f3\u8b66\u62a5"
         }
       },
-      "name": "设置 SOS 声音",
-      "description": "选择 SOS 仅闪灯，还是同时鸣响蜂鸣器。"
+      "name": "\u8bbe\u7f6e SOS \u58f0\u97f3",
+      "description": "\u9009\u62e9 SOS \u4ec5\u95ea\u706f\uff0c\u8fd8\u662f\u540c\u65f6\u9e23\u54cd\u8702\u9e23\u5668\u3002"
     },
     "refresh_recordings": {
       "fields": {
         "entry_id": {
-          "name": "配置条目 ID",
-          "description": "留空以应用于所有 X-Sense 账户。"
+          "name": "\u914d\u7f6e\u6761\u76ee ID",
+          "description": "\u7559\u7a7a\u4ee5\u5e94\u7528\u4e8e\u6240\u6709 X-Sense \u8d26\u6237\u3002"
         }
       },
-      "name": "刷新录像",
-      "description": "刷新侧边栏和媒体浏览器使用的摄像头录像索引。"
+      "name": "\u5237\u65b0\u5f55\u50cf",
+      "description": "\u5237\u65b0\u4fa7\u8fb9\u680f\u548c\u5a92\u4f53\u6d4f\u89c8\u5668\u4f7f\u7528\u7684\u6444\u50cf\u5934\u5f55\u50cf\u7d22\u5f15\u3002"
     },
     "cache_recordings": {
       "fields": {
         "entry_id": {
-          "name": "配置条目 ID",
-          "description": "留空以应用于所有 X-Sense 账户。"
+          "name": "\u914d\u7f6e\u6761\u76ee ID",
+          "description": "\u7559\u7a7a\u4ee5\u5e94\u7528\u4e8e\u6240\u6709 X-Sense \u8d26\u6237\u3002"
         }
       },
-      "name": "缓存录像",
-      "description": "下载摄像头录像以保留在本地。需要启用“保留本地录像”模式。"
+      "name": "\u7f13\u5b58\u5f55\u50cf",
+      "description": "\u4e0b\u8f7d\u6444\u50cf\u5934\u5f55\u50cf\u4ee5\u4fdd\u7559\u5728\u672c\u5730\u3002\u9700\u8981\u542f\u7528\u201c\u4fdd\u7559\u672c\u5730\u5f55\u50cf\u201d\u6a21\u5f0f\u3002"
     },
     "clear_recordings_cache": {
       "fields": {
         "entry_id": {
-          "name": "配置条目 ID",
-          "description": "留空以应用于所有 X-Sense 账户。"
+          "name": "\u914d\u7f6e\u6761\u76ee ID",
+          "description": "\u7559\u7a7a\u4ee5\u5e94\u7528\u4e8e\u6240\u6709 X-Sense \u8d26\u6237\u3002"
         }
       },
-      "name": "清除录像缓存",
-      "description": "删除本地录像索引、视频和缩略图。云端和 SD 卡录像不受影响。"
+      "name": "\u6e05\u9664\u5f55\u50cf\u7f13\u5b58",
+      "description": "\u5220\u9664\u672c\u5730\u5f55\u50cf\u7d22\u5f15\u3001\u89c6\u9891\u548c\u7f29\u7565\u56fe\u3002\u4e91\u7aef\u548c SD \u5361\u5f55\u50cf\u4e0d\u53d7\u5f71\u54cd\u3002"
     },
     "query_light_schedules": {
-      "name": "查询灯光计划",
-      "description": "查询灯光计划。目标应为 SBS50 灯光电源开关。"
+      "name": "\u67e5\u8be2\u706f\u5149\u8ba1\u5212",
+      "description": "\u67e5\u8be2\u706f\u5149\u8ba1\u5212\u3002\u76ee\u6807\u5e94\u4e3a SBS50 \u706f\u5149\u7535\u6e90\u5f00\u5173\u3002"
     },
     "create_light_schedule": {
       "fields": {
         "name": {
-          "name": "显示名称"
+          "name": "\u663e\u793a\u540d\u79f0"
         },
         "start_time": {
-          "name": "开始时间（HH:MM 或 HHMM）"
+          "name": "\u5f00\u59cb\u65f6\u95f4\uff08HH:MM \u6216 HHMM\uff09"
         },
         "end_time": {
-          "name": "结束时间（HH:MM 或 HHMM）"
+          "name": "\u7ed3\u675f\u65f6\u95f4\uff08HH:MM \u6216 HHMM\uff09"
         },
         "week_days": {
-          "name": "星期（1 = 星期日，7 = 星期六）"
+          "name": "\u661f\u671f\uff081 = \u661f\u671f\u65e5\uff0c7 = \u661f\u671f\u516d\uff09"
         },
         "enabled": {
-          "name": "启用状态"
+          "name": "\u542f\u7528\u72b6\u6001"
         },
         "time_zone": {
-          "name": "时区"
+          "name": "\u65f6\u533a"
         }
       },
-      "name": "创建灯光计划",
-      "description": "创建灯光计划。目标应为 SBS50 灯光电源开关。"
+      "name": "\u521b\u5efa\u706f\u5149\u8ba1\u5212",
+      "description": "\u521b\u5efa\u706f\u5149\u8ba1\u5212\u3002\u76ee\u6807\u5e94\u4e3a SBS50 \u706f\u5149\u7535\u6e90\u5f00\u5173\u3002"
     },
     "update_light_schedule": {
       "fields": {
         "schedule_id": {
-          "name": "计划标识符"
+          "name": "\u8ba1\u5212\u6807\u8bc6\u7b26"
         },
         "start_time": {
-          "name": "开始时间（HH:MM 或 HHMM）"
+          "name": "\u5f00\u59cb\u65f6\u95f4\uff08HH:MM \u6216 HHMM\uff09"
         },
         "end_time": {
-          "name": "结束时间（HH:MM 或 HHMM）"
+          "name": "\u7ed3\u675f\u65f6\u95f4\uff08HH:MM \u6216 HHMM\uff09"
         },
         "week_days": {
-          "name": "星期（1 = 星期日，7 = 星期六）"
+          "name": "\u661f\u671f\uff081 = \u661f\u671f\u65e5\uff0c7 = \u661f\u671f\u516d\uff09"
         },
         "enabled": {
-          "name": "启用状态"
+          "name": "\u542f\u7528\u72b6\u6001"
         },
         "time_zone": {
-          "name": "时区"
+          "name": "\u65f6\u533a"
         }
       },
-      "name": "更新灯光计划",
-      "description": "更新灯光计划。目标应为 SBS50 灯光电源开关。"
+      "name": "\u66f4\u65b0\u706f\u5149\u8ba1\u5212",
+      "description": "\u66f4\u65b0\u706f\u5149\u8ba1\u5212\u3002\u76ee\u6807\u5e94\u4e3a SBS50 \u706f\u5149\u7535\u6e90\u5f00\u5173\u3002"
     },
     "rename_light_schedule": {
       "fields": {
         "schedule_id": {
-          "name": "计划标识符"
+          "name": "\u8ba1\u5212\u6807\u8bc6\u7b26"
         },
         "name": {
-          "name": "显示名称"
+          "name": "\u663e\u793a\u540d\u79f0"
         }
       },
-      "name": "重命名灯光计划",
-      "description": "重命名灯光计划。目标应为 SBS50 灯光电源开关。"
+      "name": "\u91cd\u547d\u540d\u706f\u5149\u8ba1\u5212",
+      "description": "\u91cd\u547d\u540d\u706f\u5149\u8ba1\u5212\u3002\u76ee\u6807\u5e94\u4e3a SBS50 \u706f\u5149\u7535\u6e90\u5f00\u5173\u3002"
     },
     "delete_light_schedule": {
       "fields": {
         "schedule_id": {
-          "name": "计划标识符"
+          "name": "\u8ba1\u5212\u6807\u8bc6\u7b26"
         }
       },
-      "name": "删除灯光计划",
-      "description": "删除灯光计划。目标应为 SBS50 灯光电源开关。"
+      "name": "\u5220\u9664\u706f\u5149\u8ba1\u5212",
+      "description": "\u5220\u9664\u706f\u5149\u8ba1\u5212\u3002\u76ee\u6807\u5e94\u4e3a SBS50 \u706f\u5149\u7535\u6e90\u5f00\u5173\u3002"
     },
     "query_mailbox_schedules": {
-      "name": "邮件提醒 (SMA0A): Query mailbox schedules",
-      "description": "邮件提醒 (SMA0A). Query schedules. Target the SMA0A Mail Notice switch."
+      "name": "\u90ae\u4ef6\u63d0\u9192 (SMA0A): Query mailbox schedules",
+      "description": "\u90ae\u4ef6\u63d0\u9192 (SMA0A). Query schedules. Target the SMA0A Mail Notice switch."
     },
     "create_mailbox_schedule": {
-      "name": "邮件提醒 (SMA0A): Create mailbox schedule",
-      "description": "邮件提醒 (SMA0A). Create a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "\u90ae\u4ef6\u63d0\u9192 (SMA0A): Create mailbox schedule",
+      "description": "\u90ae\u4ef6\u63d0\u9192 (SMA0A). Create a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "name": {
-          "name": "显示名称"
+          "name": "\u663e\u793a\u540d\u79f0"
         },
         "start_time": {
-          "name": "开始时间（HH:MM 或 HHMM）"
+          "name": "\u5f00\u59cb\u65f6\u95f4\uff08HH:MM \u6216 HHMM\uff09"
         },
         "end_time": {
-          "name": "结束时间（HH:MM 或 HHMM）"
+          "name": "\u7ed3\u675f\u65f6\u95f4\uff08HH:MM \u6216 HHMM\uff09"
         },
         "week_days": {
-          "name": "星期（1 = 星期日，7 = 星期六）"
+          "name": "\u661f\u671f\uff081 = \u661f\u671f\u65e5\uff0c7 = \u661f\u671f\u516d\uff09"
         },
         "enabled": {
-          "name": "启用状态"
+          "name": "\u542f\u7528\u72b6\u6001"
         },
         "time_zone": {
-          "name": "时区"
+          "name": "\u65f6\u533a"
         }
       }
     },
     "update_mailbox_schedule": {
-      "name": "邮件提醒 (SMA0A): Update mailbox schedule",
-      "description": "邮件提醒 (SMA0A). Update a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "\u90ae\u4ef6\u63d0\u9192 (SMA0A): Update mailbox schedule",
+      "description": "\u90ae\u4ef6\u63d0\u9192 (SMA0A). Update a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "schedule_id": {
-          "name": "计划标识符"
+          "name": "\u8ba1\u5212\u6807\u8bc6\u7b26"
         },
         "start_time": {
-          "name": "开始时间（HH:MM 或 HHMM）"
+          "name": "\u5f00\u59cb\u65f6\u95f4\uff08HH:MM \u6216 HHMM\uff09"
         },
         "end_time": {
-          "name": "结束时间（HH:MM 或 HHMM）"
+          "name": "\u7ed3\u675f\u65f6\u95f4\uff08HH:MM \u6216 HHMM\uff09"
         },
         "week_days": {
-          "name": "星期（1 = 星期日，7 = 星期六）"
+          "name": "\u661f\u671f\uff081 = \u661f\u671f\u65e5\uff0c7 = \u661f\u671f\u516d\uff09"
         },
         "enabled": {
-          "name": "启用状态"
+          "name": "\u542f\u7528\u72b6\u6001"
         },
         "time_zone": {
-          "name": "时区"
+          "name": "\u65f6\u533a"
         }
       }
     },
     "rename_mailbox_schedule": {
-      "name": "邮件提醒 (SMA0A): Rename mailbox schedule",
-      "description": "邮件提醒 (SMA0A). Rename a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "\u90ae\u4ef6\u63d0\u9192 (SMA0A): Rename mailbox schedule",
+      "description": "\u90ae\u4ef6\u63d0\u9192 (SMA0A). Rename a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "schedule_id": {
-          "name": "计划标识符"
+          "name": "\u8ba1\u5212\u6807\u8bc6\u7b26"
         },
         "name": {
-          "name": "显示名称"
+          "name": "\u663e\u793a\u540d\u79f0"
         }
       }
     },
     "delete_mailbox_schedule": {
-      "name": "邮件提醒 (SMA0A): Delete mailbox schedule",
-      "description": "邮件提醒 (SMA0A). Delete a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "\u90ae\u4ef6\u63d0\u9192 (SMA0A): Delete mailbox schedule",
+      "description": "\u90ae\u4ef6\u63d0\u9192 (SMA0A). Delete a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "schedule_id": {
-          "name": "计划标识符"
+          "name": "\u8ba1\u5212\u6807\u8bc6\u7b26"
         }
       }
     },
     "query_light_groups": {
-      "name": "查询灯光组",
-      "description": "查询灯光组。目标应为 SBS50 灯光电源开关。"
+      "name": "\u67e5\u8be2\u706f\u5149\u7ec4",
+      "description": "\u67e5\u8be2\u706f\u5149\u7ec4\u3002\u76ee\u6807\u5e94\u4e3a SBS50 \u706f\u5149\u7535\u6e90\u5f00\u5173\u3002"
     },
     "create_light_group": {
       "fields": {
         "name": {
-          "name": "显示名称"
+          "name": "\u663e\u793a\u540d\u79f0"
         }
       },
-      "name": "创建灯光组",
-      "description": "创建灯光组。目标应为 SBS50 灯光电源开关。"
+      "name": "\u521b\u5efa\u706f\u5149\u7ec4",
+      "description": "\u521b\u5efa\u706f\u5149\u7ec4\u3002\u76ee\u6807\u5e94\u4e3a SBS50 \u706f\u5149\u7535\u6e90\u5f00\u5173\u3002"
     },
     "rename_light_group": {
       "fields": {
         "group_id": {
-          "name": "组标识符"
+          "name": "\u7ec4\u6807\u8bc6\u7b26"
         },
         "name": {
-          "name": "显示名称"
+          "name": "\u663e\u793a\u540d\u79f0"
         }
       },
-      "name": "重命名灯光组",
-      "description": "重命名灯光组。目标应为 SBS50 灯光电源开关。"
+      "name": "\u91cd\u547d\u540d\u706f\u5149\u7ec4",
+      "description": "\u91cd\u547d\u540d\u706f\u5149\u7ec4\u3002\u76ee\u6807\u5e94\u4e3a SBS50 \u706f\u5149\u7535\u6e90\u5f00\u5173\u3002"
     },
     "update_light_group_timer": {
       "fields": {
         "group_id": {
-          "name": "组标识符"
+          "name": "\u7ec4\u6807\u8bc6\u7b26"
         },
         "timer": {
-          "name": "定时器类型（pirTime 或 appTime）"
+          "name": "\u5b9a\u65f6\u5668\u7c7b\u578b\uff08pirTime \u6216 appTime\uff09"
         },
         "value": {
-          "name": "定时器值"
+          "name": "\u5b9a\u65f6\u5668\u503c"
         }
       },
-      "name": "更新灯光组定时器",
-      "description": "更新灯光组定时器。目标应为 SBS50 灯光电源开关。"
+      "name": "\u66f4\u65b0\u706f\u5149\u7ec4\u5b9a\u65f6\u5668",
+      "description": "\u66f4\u65b0\u706f\u5149\u7ec4\u5b9a\u65f6\u5668\u3002\u76ee\u6807\u5e94\u4e3a SBS50 \u706f\u5149\u7535\u6e90\u5f00\u5173\u3002"
     },
     "bind_light_group": {
       "fields": {
         "name": {
-          "name": "显示名称"
+          "name": "\u663e\u793a\u540d\u79f0"
         },
         "device_ids": {
-          "name": "设备标识符"
+          "name": "\u8bbe\u5907\u6807\u8bc6\u7b26"
         }
       },
-      "name": "绑定灯光组",
-      "description": "绑定灯光组。目标应为 SBS50 灯光电源开关。"
+      "name": "\u7ed1\u5b9a\u706f\u5149\u7ec4",
+      "description": "\u7ed1\u5b9a\u706f\u5149\u7ec4\u3002\u76ee\u6807\u5e94\u4e3a SBS50 \u706f\u5149\u7535\u6e90\u5f00\u5173\u3002"
     },
     "delete_light_group": {
       "fields": {
         "group_id": {
-          "name": "组标识符"
+          "name": "\u7ec4\u6807\u8bc6\u7b26"
         }
       },
-      "name": "删除灯光组",
-      "description": "删除灯光组。目标应为 SBS50 灯光电源开关。"
+      "name": "\u5220\u9664\u706f\u5149\u7ec4",
+      "description": "\u5220\u9664\u706f\u5149\u7ec4\u3002\u76ee\u6807\u5e94\u4e3a SBS50 \u706f\u5149\u7535\u6e90\u5f00\u5173\u3002"
     },
     "remove_light_group_devices": {
       "fields": {
         "device_ids": {
-          "name": "设备标识符"
+          "name": "\u8bbe\u5907\u6807\u8bc6\u7b26"
         }
       },
-      "name": "移除灯光组设备",
-      "description": "移除灯光组设备。目标应为 SBS50 灯光电源开关。"
+      "name": "\u79fb\u9664\u706f\u5149\u7ec4\u8bbe\u5907",
+      "description": "\u79fb\u9664\u706f\u5149\u7ec4\u8bbe\u5907\u3002\u76ee\u6807\u5e94\u4e3a SBS50 \u706f\u5149\u7535\u6e90\u5f00\u5173\u3002"
     },
     "set_light_group_power": {
       "fields": {
         "group_id": {
-          "name": "组标识符"
+          "name": "\u7ec4\u6807\u8bc6\u7b26"
         },
         "device_ids": {
-          "name": "设备序列号"
+          "name": "\u8bbe\u5907\u5e8f\u5217\u53f7"
         },
         "enabled": {
-          "name": "启用状态"
+          "name": "\u542f\u7528\u72b6\u6001"
         }
       },
-      "name": "设置灯光组电源状态",
-      "description": "设置灯光组电源状态。目标应为 SBS50 灯光电源开关。"
+      "name": "\u8bbe\u7f6e\u706f\u5149\u7ec4\u7535\u6e90\u72b6\u6001",
+      "description": "\u8bbe\u7f6e\u706f\u5149\u7ec4\u7535\u6e90\u72b6\u6001\u3002\u76ee\u6807\u5e94\u4e3a SBS50 \u706f\u5149\u7535\u6e90\u5f00\u5173\u3002"
     }
   },
   "issues": {
     "unprovided_backup_entities": {
-      "title": "检查导入的 X-Sense 实体",
-      "description": "导入时这些实体不可用，其设置和引用已保留：\n\n{entities}\n\n请检查相关的自动化、脚本和仪表盘。如果不再需要，请在“设置 > 设备与服务 > 实体”中手动删除。删除实体不会更新引用。系统不会自动删除任何实体。"
+      "title": "\u68c0\u67e5\u5bfc\u5165\u7684 X-Sense \u5b9e\u4f53",
+      "description": "\u5bfc\u5165\u65f6\u8fd9\u4e9b\u5b9e\u4f53\u4e0d\u53ef\u7528\uff0c\u5176\u8bbe\u7f6e\u548c\u5f15\u7528\u5df2\u4fdd\u7559\uff1a\n\n{entities}\n\n\u8bf7\u68c0\u67e5\u76f8\u5173\u7684\u81ea\u52a8\u5316\u3001\u811a\u672c\u548c\u4eea\u8868\u76d8\u3002\u5982\u679c\u4e0d\u518d\u9700\u8981\uff0c\u8bf7\u5728\u201c\u8bbe\u7f6e > \u8bbe\u5907\u4e0e\u670d\u52a1 > \u5b9e\u4f53\u201d\u4e2d\u624b\u52a8\u5220\u9664\u3002\u5220\u9664\u5b9e\u4f53\u4e0d\u4f1a\u66f4\u65b0\u5f15\u7528\u3002\u7cfb\u7edf\u4e0d\u4f1a\u81ea\u52a8\u5220\u9664\u4efb\u4f55\u5b9e\u4f53\u3002"
     }
   },
   "config_panel": {
     "media": {
-      "recordings_title": "X-Sense 录像",
-      "no_cached_recordings": "尚未找到已缓存的录像",
-      "no_clips": "无片段",
-      "no_sd_cameras": "未找到支持 SD 卡录像的 X-Sense 摄像头。",
-      "stale_cache": "正在使用过期的录像缓存：{error}",
-      "refresh_failed": "无法刷新 X-Sense 录像：{error}",
-      "not_configured": "未配置X-Sense帐户。",
-      "no_cameras_found_sentence": "没有找到相机。"
+      "recordings_title": "X-Sense \u5f55\u50cf",
+      "no_cached_recordings": "\u5c1a\u672a\u627e\u5230\u5df2\u7f13\u5b58\u7684\u5f55\u50cf",
+      "no_clips": "\u65e0\u7247\u6bb5",
+      "no_sd_cameras": "\u672a\u627e\u5230\u652f\u6301 SD \u5361\u5f55\u50cf\u7684 X-Sense \u6444\u50cf\u5934\u3002",
+      "stale_cache": "\u6b63\u5728\u4f7f\u7528\u8fc7\u671f\u7684\u5f55\u50cf\u7f13\u5b58\uff1a{error}",
+      "refresh_failed": "\u65e0\u6cd5\u5237\u65b0 X-Sense \u5f55\u50cf\uff1a{error}",
+      "not_configured": "\u672a\u914d\u7f6eX-Sense\u5e10\u6237\u3002",
+      "no_cameras_found_sentence": "\u6ca1\u6709\u627e\u5230\u76f8\u673a\u3002"
     }
   }
 }

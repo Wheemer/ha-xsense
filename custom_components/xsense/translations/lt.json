@@ -1,37 +1,37 @@
 {
   "config": {
     "abort": {
-      "already_configured": "Įrenginys jau sukonfigūruotas",
-      "reauth_successful": "Pakartotinis autentifikavimas buvo sėkmingas",
-      "reconfigure_successful": "Perkonfigūravimas buvo sėkmingas",
-      "unique_id_mismatch": "Prisijunkite naudodami tą pačią X-Sense paskyrą kaip šiame įraše."
+      "already_configured": "\u012erenginys jau sukonfig\u016bruotas",
+      "reauth_successful": "Pakartotinis autentifikavimas buvo s\u0117kmingas",
+      "reconfigure_successful": "Perkonfig\u016bravimas buvo s\u0117kmingas",
+      "unique_id_mismatch": "Prisijunkite naudodami t\u0105 pa\u010di\u0105 X-Sense paskyr\u0105 kaip \u0161iame \u012fra\u0161e."
     },
     "error": {
       "cannot_connect": "Nepavyko prisijungti",
       "invalid_auth": "Neteisingas autentifikavimas",
-      "unknown": "Netikėta klaida",
-      "house_required": "Pasirinkite bent vieną namą."
+      "unknown": "Netik\u0117ta klaida",
+      "house_required": "Pasirinkite bent vien\u0105 nam\u0105."
     },
     "step": {
       "reauth_confirm": {
-        "description": "Prisijunkite dar kartą naudodami X-Sense paskyrą.",
+        "description": "Prisijunkite dar kart\u0105 naudodami X-Sense paskyr\u0105.",
         "data": {
           "email": "E-mail",
-          "password": "Slaptažodis"
+          "password": "Slapta\u017eodis"
         }
       },
       "reconfigure": {
-        "description": "Atnaujinkite šios integracijos naudojamą X-Sense paskyrą.",
+        "description": "Atnaujinkite \u0161ios integracijos naudojam\u0105 X-Sense paskyr\u0105.",
         "data": {
           "email": "E-mail",
-          "password": "Slaptažodis"
+          "password": "Slapta\u017eodis"
         }
       },
       "user": {
-        "description": "Prisijunkite naudodami savo X-Sense paskyrą.",
+        "description": "Prisijunkite naudodami savo X-Sense paskyr\u0105.",
         "data": {
           "email": "E-mail",
-          "password": "Slaptažodis"
+          "password": "Slapta\u017eodis"
         }
       },
       "houses": {
@@ -45,89 +45,89 @@
   "options": {
     "step": {
       "init": {
-        "description": "Numatytasis režimas yra tik atkūrimas: įrašai atkūrimo metu perduodami per Home Assistant neišsaugant visų klipų. Pasirinkite vietinių įrašų saugojimą, jei norite laikyti klipus Home Assistant medijoje pagal nustatytas amžiaus ir dydžio ribas. Foninis sinchronizavimas veikia tik saugojimo režimu.",
+        "description": "Numatytasis re\u017eimas yra tik atk\u016brimas: \u012fra\u0161ai atk\u016brimo metu perduodami per Home Assistant nei\u0161saugant vis\u0173 klip\u0173. Pasirinkite vietini\u0173 \u012fra\u0161\u0173 saugojim\u0105, jei norite laikyti klipus Home Assistant medijoje pagal nustatytas am\u017eiaus ir dyd\u017eio ribas. Foninis sinchronizavimas veikia tik saugojimo re\u017eimu.",
         "data": {
-          "recording_media_sync_enabled": "Įrašymo laikmenos sinchronizavimas",
+          "recording_media_sync_enabled": "\u012era\u0161ymo laikmenos sinchronizavimas",
           "recording_media_sync_hours": "Fono sinchronizavimo intervalas",
-          "recording_media_storage_path": "Įrašymo talpyklos aplankas",
-          "recording_notification_quality": "Pranešimų įrašymo kokybė",
-          "recording_media_days_order": "Įrašymo dienos užsakymas",
-          "recording_media_clips_order": "Įrašymo klipo užsakymas",
-          "recording_cache_retention_days": "Įrašymo talpyklos išlaikymas",
-          "recording_cache_max_size_mb": "Maksimalus įrašymo talpyklos dydis",
-          "recording_cache_mode": "Įrašų saugojimo režimas"
+          "recording_media_storage_path": "\u012era\u0161ymo talpyklos aplankas",
+          "recording_notification_quality": "Prane\u0161im\u0173 \u012fra\u0161ymo kokyb\u0117",
+          "recording_media_days_order": "\u012era\u0161ymo dienos u\u017esakymas",
+          "recording_media_clips_order": "\u012era\u0161ymo klipo u\u017esakymas",
+          "recording_cache_retention_days": "\u012era\u0161ymo talpyklos i\u0161laikymas",
+          "recording_cache_max_size_mb": "Maksimalus \u012fra\u0161ymo talpyklos dydis",
+          "recording_cache_mode": "\u012era\u0161\u0173 saugojimo re\u017eimas"
         },
         "data_description": {
-          "recording_media_sync_enabled": "Automatiškai saugokite naujausius įrašus. Tai užima vietos saugykloje ir gali dažniau pažadinti kameras.",
-          "recording_media_sync_hours": "Kaip dažnai turėtų vykti įprastas fono pasivijimo sinchronizavimas. Įjungus sinchronizavimą, naujausi įrašai tikrinami kas kelias minutes.",
-          "recording_media_storage_path": "Naudokite aplanką, esantį /media. Čia saugomi nauji talpykloje saugomi vaizdo įrašai ir miniatiūros.",
-          "recording_notification_quality": "HD teikia pirmenybę didesnės raiškos įrašų URL. SD teikia pirmenybę standartinei raiškai, kai ją pateikia X-Sense.",
-          "recording_media_days_order": "Pasirinkite, ar įrašų peržiūros priemonėje pirmiausia bus rodomos naujesnės ar senesnės dienos.",
-          "recording_media_clips_order": "Pasirinkite, ar kiekvieną dieną pirmiausia rodomi naujesni ar senesni klipai.",
-          "recording_cache_retention_days": "Po tiek dienų ištrinkite vietinius talpykloje esančius įrašus. „X-Sense“ debesies ir SD kortelės įrašai nekeičiami.",
-          "recording_cache_max_size_mb": "Didžiausias vietinės talpyklos dydis MB. Pasiekus limitą, pirmiausia pašalinami rečiausiai peržiūrėti įrašai.",
-          "recording_cache_mode": "Tik atkūrimo režimas pagal poreikį perduoda HLS mediją per Home Assistant neišsaugant visų klipų. Saugojimo režimas laiko vietines kopijas pagal toliau pateiktas ribas."
+          "recording_media_sync_enabled": "Automati\u0161kai saugokite naujausius \u012fra\u0161us. Tai u\u017eima vietos saugykloje ir gali da\u017eniau pa\u017eadinti kameras.",
+          "recording_media_sync_hours": "Kaip da\u017enai tur\u0117t\u0173 vykti \u012fprastas fono pasivijimo sinchronizavimas. \u012ejungus sinchronizavim\u0105, naujausi \u012fra\u0161ai tikrinami kas kelias minutes.",
+          "recording_media_storage_path": "Naudokite aplank\u0105, esant\u012f /media. \u010cia saugomi nauji talpykloje saugomi vaizdo \u012fra\u0161ai ir miniati\u016bros.",
+          "recording_notification_quality": "HD teikia pirmenyb\u0119 didesn\u0117s rai\u0161kos \u012fra\u0161\u0173 URL. SD teikia pirmenyb\u0119 standartinei rai\u0161kai, kai j\u0105 pateikia X-Sense.",
+          "recording_media_days_order": "Pasirinkite, ar \u012fra\u0161\u0173 per\u017ei\u016bros priemon\u0117je pirmiausia bus rodomos naujesn\u0117s ar senesn\u0117s dienos.",
+          "recording_media_clips_order": "Pasirinkite, ar kiekvien\u0105 dien\u0105 pirmiausia rodomi naujesni ar senesni klipai.",
+          "recording_cache_retention_days": "Po tiek dien\u0173 i\u0161trinkite vietinius talpykloje esan\u010dius \u012fra\u0161us. \u201eX-Sense\u201c debesies ir SD kortel\u0117s \u012fra\u0161ai nekei\u010diami.",
+          "recording_cache_max_size_mb": "Did\u017eiausias vietin\u0117s talpyklos dydis MB. Pasiekus limit\u0105, pirmiausia pa\u0161alinami re\u010diausiai per\u017ei\u016br\u0117ti \u012fra\u0161ai.",
+          "recording_cache_mode": "Tik atk\u016brimo re\u017eimas pagal poreik\u012f perduoda HLS medij\u0105 per Home Assistant nei\u0161saugant vis\u0173 klip\u0173. Saugojimo re\u017eimas laiko vietines kopijas pagal toliau pateiktas ribas."
         },
         "menu_options": {
-          "backup": "Atsarginė kopija",
-          "recordings": "Įrašai",
+          "backup": "Atsargin\u0117 kopija",
+          "recordings": "\u012era\u0161ai",
           "local_mqtt": "Vietinis MQTT (SBS50)",
-          "local_mqtt_device": "Įrenginio ryšys",
+          "local_mqtt_device": "\u012erenginio ry\u0161ys",
           "homes": "Namai"
         }
       },
       "backup": {
-        "title": "X-Sense: Atsarginė kopija",
-        "description": "[Atsarginė kopija](/xsense-backup): Eksportuoti ir importuoti nustatymus.",
+        "title": "X-Sense: Atsargin\u0117 kopija",
+        "description": "[Atsargin\u0117 kopija](/xsense-backup): Eksportuoti ir importuoti nustatymus.",
         "data": {
-          "backup_panel_enabled": "Rodyti atsarginių kopijų skydelį"
+          "backup_panel_enabled": "Rodyti atsargini\u0173 kopij\u0173 skydel\u012f"
         }
       },
       "confirm_recording_media_storage_path": {
-        "description": "Įrašymo talpyklos aplankas pasikeis iš `{old_path}` į `{new_path}`. Esami talpykloje esantys vaizdo įrašai ir miniatiūros neperkeliami automatiškai. Pirmiausia perkelkite esamus aplankus `hls`, `videos` ir `thumbs`, jei norite, kad seni talpykloje esantys įrašai liktų pasiekiami."
+        "description": "\u012era\u0161ymo talpyklos aplankas pasikeis i\u0161 `{old_path}` \u012f `{new_path}`. Esami talpykloje esantys vaizdo \u012fra\u0161ai ir miniati\u016bros neperkeliami automati\u0161kai. Pirmiausia perkelkite esamus aplankus `hls`, `videos` ir `thumbs`, jei norite, kad seni talpykloje esantys \u012fra\u0161ai likt\u0173 pasiekiami."
       },
       "local_mqtt": {
         "title": "Vietinis MQTT (SBS50)",
-        "description": "Tik vietinio MQTT režimas taikomas šios SBS50 palaikomiems detektoriams. Jų tik debesyje pasiekiamas valdymas ir rodmenys bus neprieinami; kitos stotys ir kameros išlaikys ryšį su debesimi.",
+        "description": "Tik vietinio MQTT re\u017eimas taikomas \u0161ios SBS50 palaikomiems detektoriams. J\u0173 tik debesyje pasiekiamas valdymas ir rodmenys bus neprieinami; kitos stotys ir kameros i\u0161laikys ry\u0161\u012f su debesimi.",
         "data": {
-          "station": "Bazinė stotis",
-          "change_broker": "Keisti įrašytus brokerio nustatymus",
-          "local_only": "Šiai SBS50 naudoti tik vietinį MQTT"
+          "station": "Bazin\u0117 stotis",
+          "change_broker": "Keisti \u012fra\u0161ytus brokerio nustatymus",
+          "local_only": "\u0160iai SBS50 naudoti tik vietin\u012f MQTT"
         }
       },
       "local_mqtt_path": {
         "title": "Vietinis MQTT (SBS50)",
-        "description": "Jei stotis jau siunčia duomenis į Home Assistant brokerį, palikite nustatymus. Keiskite juos tik prireikus.",
+        "description": "Jei stotis jau siun\u010dia duomenis \u012f Home Assistant broker\u012f, palikite nustatymus. Keiskite juos tik prireikus.",
         "menu_options": {
           "local_mqtt_existing": "Naudoti esamus nustatymus",
-          "local_mqtt_broker": "Keisti įrašytus brokerio nustatymus"
+          "local_mqtt_broker": "Keisti \u012fra\u0161ytus brokerio nustatymus"
         }
       },
       "local_mqtt_broker": {
         "title": "Vietinis MQTT (SBS50)",
-        "description": "Naudokite SBS50 pasiekiamą IPv4 adresą, prievadą ir jos brokerio paskyrą. Su Mosquitto naudokite Home Assistant kompiuterio LAN adresą ir tinklo nustatymuose atvertą prievadą.",
+        "description": "Naudokite SBS50 pasiekiam\u0105 IPv4 adres\u0105, prievad\u0105 ir jos brokerio paskyr\u0105. Su Mosquitto naudokite Home Assistant kompiuterio LAN adres\u0105 ir tinklo nustatymuose atvert\u0105 prievad\u0105.",
         "data": {
           "host": "Tarpininko IPv4 adresas",
           "port": "Tarpininko prievadas",
           "username": "Naudotojo vardas",
-          "password": "Slaptažodis"
+          "password": "Slapta\u017eodis"
         }
       },
       "local_mqtt_done": {
         "title": "Vietinis MQTT",
-        "description": "SBS50 patvirtino nustatymų išsaugojimą. Patikrinkite jos ryšį su MQTT tarpininku X-Sense programėlėje."
+        "description": "SBS50 patvirtino nustatym\u0173 i\u0161saugojim\u0105. Patikrinkite jos ry\u0161\u012f su MQTT tarpininku X-Sense program\u0117l\u0117je."
       },
       "local_mqtt_device": {
-        "title": "Pasirinkite detektorių",
+        "title": "Pasirinkite detektori\u0173",
         "data": {
-          "device": "Įrenginys"
+          "device": "\u012erenginys"
         }
       },
       "local_mqtt_transport": {
-        "title": "Įrenginio ryšys",
-        "description": "Tik vietinio MQTT režimas taikomas šios SBS50 palaikomiems detektoriams. Jų tik debesyje pasiekiamas valdymas ir rodmenys bus neprieinami; kitos stotys ir kameros išlaikys ryšį su debesimi.",
+        "title": "\u012erenginio ry\u0161ys",
+        "description": "Tik vietinio MQTT re\u017eimas taikomas \u0161ios SBS50 palaikomiems detektoriams. J\u0173 tik debesyje pasiekiamas valdymas ir rodmenys bus neprieinami; kitos stotys ir kameros i\u0161laikys ry\u0161\u012f su debesimi.",
         "data": {
-          "local_only": "Naudoti tik vietinį MQTT"
+          "local_only": "Naudoti tik vietin\u012f MQTT"
         }
       },
       "houses": {
@@ -138,25 +138,25 @@
       }
     },
     "error": {
-      "local_mqtt_unavailable": "Pirmiausia prijunkite Home Assistant MQTT integraciją prie brokerio.",
-      "local_mqtt_station_not_connected": "SBS50 dar nepranešė apie ryšį su MQTT tarpininku. Jos detektoriai vis dar naudoja debesį. Bandykite dar kartą prisijungus.",
-      "local_mqtt_invalid_host": "Įveskite brokerio IPv4 adresą, ne kompiuterio vardą ar URL.",
-      "invalid_recording_media_path": "Naudokite aplanką, esantį /media.",
+      "local_mqtt_unavailable": "Pirmiausia prijunkite Home Assistant MQTT integracij\u0105 prie brokerio.",
+      "local_mqtt_station_not_connected": "SBS50 dar neprane\u0161\u0117 apie ry\u0161\u012f su MQTT tarpininku. Jos detektoriai vis dar naudoja debes\u012f. Bandykite dar kart\u0105 prisijungus.",
+      "local_mqtt_invalid_host": "\u012eveskite brokerio IPv4 adres\u0105, ne kompiuterio vard\u0105 ar URL.",
+      "invalid_recording_media_path": "Naudokite aplank\u0105, esant\u012f /media.",
       "local_mqtt_failed": "Nepavyko nustatyti vietinio MQTT.",
       "local_mqtt_settings_cloud_required": "SBS50 nustatymams reikalingas prijungtas X-Sense debesijos MQTT seansas.",
-      "local_mqtt_settings_pending": "SBS50 nustatymų pakeitimas jau laukia patvirtinimo.",
-      "local_mqtt_settings_disconnected": "X-Sense debesijos MQTT ryšys nutrūko prieš išsaugant nustatymus.",
-      "local_mqtt_broker_rejected": "SBS50 atmetė tarpininko konfigūraciją.",
-      "local_mqtt_broker_unconfirmed": "SBS50 nepatvirtino tarpininko nustatymų arba ryšio.",
-      "local_mqtt_broker_firmware_required": "Vietiniam MQTT reikalinga SBS50 programinė aparatinė įranga 1.7.0 arba naujesnė.",
-      "house_required": "Pasirinkite bent vieną namą."
+      "local_mqtt_settings_pending": "SBS50 nustatym\u0173 pakeitimas jau laukia patvirtinimo.",
+      "local_mqtt_settings_disconnected": "X-Sense debesijos MQTT ry\u0161ys nutr\u016bko prie\u0161 i\u0161saugant nustatymus.",
+      "local_mqtt_broker_rejected": "SBS50 atmet\u0117 tarpininko konfig\u016bracij\u0105.",
+      "local_mqtt_broker_unconfirmed": "SBS50 nepatvirtino tarpininko nustatym\u0173 arba ry\u0161io.",
+      "local_mqtt_broker_firmware_required": "Vietiniam MQTT reikalinga SBS50 programin\u0117 aparatin\u0117 \u012franga 1.7.0 arba naujesn\u0117.",
+      "house_required": "Pasirinkite bent vien\u0105 nam\u0105."
     },
     "abort": {
-      "local_mqtt_existing": "Stoties nustatymai nepakeisti. Įrenginio ryšio nustatymuose galite pasirinkti tik vietinį MQTT palaikomiems detektoriams.",
-      "local_mqtt_unavailable": "Pirmiausia prijunkite Home Assistant MQTT integraciją prie brokerio.",
-      "local_mqtt_station_not_connected": "SBS50 dar nepranešė apie ryšį su MQTT tarpininku. Jos detektoriai vis dar naudoja debesį. Bandykite dar kartą prisijungus.",
-      "no_options": "Nėra konfigūruojamų šios X-Sense paskyros parinkčių.",
-      "local_mqtt_configured": "Nustatymai išsiųsti; patikrinkite ryšį X-Sense programėlėje.",
+      "local_mqtt_existing": "Stoties nustatymai nepakeisti. \u012erenginio ry\u0161io nustatymuose galite pasirinkti tik vietin\u012f MQTT palaikomiems detektoriams.",
+      "local_mqtt_unavailable": "Pirmiausia prijunkite Home Assistant MQTT integracij\u0105 prie brokerio.",
+      "local_mqtt_station_not_connected": "SBS50 dar neprane\u0161\u0117 apie ry\u0161\u012f su MQTT tarpininku. Jos detektoriai vis dar naudoja debes\u012f. Bandykite dar kart\u0105 prisijungus.",
+      "no_options": "N\u0117ra konfig\u016bruojam\u0173 \u0161ios X-Sense paskyros parink\u010di\u0173.",
+      "local_mqtt_configured": "Nustatymai i\u0161si\u0173sti; patikrinkite ry\u0161\u012f X-Sense program\u0117l\u0117je.",
       "cannot_connect": "Nepavyko prisijungti",
       "invalid_auth": "Neteisingas autentifikavimas"
     }
@@ -170,22 +170,22 @@
         "name": "Prisijungta"
       },
       "mute_status": {
-        "name": "Įrenginys nutildytas"
+        "name": "\u012erenginys nutildytas"
       },
       "activate": {
         "name": "Aktyvuota"
       },
       "low_co_warning": {
-        "name": "Įspėjimas apie mažą anglies monoksido koncentraciją"
+        "name": "\u012esp\u0117jimas apie ma\u017e\u0105 anglies monoksido koncentracij\u0105"
       },
       "alarm_status": {
-        "name": "Signalizacijos būsena"
+        "name": "Signalizacijos b\u016bsena"
       },
       "door": {
         "name": "Durys"
       },
       "mailbox_schedule_active": {
-        "name": "Pašto dėžutės tvarkaraštis aktyvus"
+        "name": "Pa\u0161to d\u0117\u017eut\u0117s tvarkara\u0161tis aktyvus"
       },
       "ac_break": {
         "name": "AC maitinimas atjungtas"
@@ -194,22 +194,22 @@
         "name": "Baterijos eksploatavimo pabaiga"
       },
       "is_life_end": {
-        "name": "Įrenginio eksploatavimo pabaiga"
+        "name": "\u012erenginio eksploatavimo pabaiga"
       },
       "armed": {
-        "name": "Apsauga įjungta"
+        "name": "Apsauga \u012fjungta"
       },
       "moved": {
         "name": "Aptiktas judesys"
       },
       "usb_charge": {
-        "name": "Įkraunama per USB"
+        "name": "\u012ekraunama per USB"
       },
       "charging": {
-        "name": "Įkraunama"
+        "name": "\u012ekraunama"
       },
       "camera_sleeping": {
-        "name": "Miego būsena"
+        "name": "Miego b\u016bsena"
       },
       "base_removed": {
         "name": "Tvirtinimo laikiklis nuimtas"
@@ -224,45 +224,45 @@
         "name": "Pavojaus signalas aktyvus"
       },
       "initiative_alarm": {
-        "name": "Įrenginio inicijuotas pavojaus signalas"
+        "name": "\u012erenginio inicijuotas pavojaus signalas"
       },
       "test_active": {
-        "name": "Vyksta įrenginio bandymas"
+        "name": "Vyksta \u012frenginio bandymas"
       },
       "mute": {
-        "name": "Įrenginys nutildytas"
+        "name": "\u012erenginys nutildytas"
       },
       "alarm_sound_enabled": {
         "name": "Pavojaus signalo garsas"
       },
       "app_tip_enabled": {
-        "name": "Programėlės pranešimai"
+        "name": "Program\u0117l\u0117s prane\u0161imai"
       },
       "schedule_tip_enabled": {
-        "name": "Tvarkaraščio pranešimai"
+        "name": "Tvarkara\u0161\u010dio prane\u0161imai"
       },
       "water_alarm_status": {
-        "name": "Vandens nuotėkio signalas"
+        "name": "Vandens nuot\u0117kio signalas"
       },
       "water_mute_status": {
-        "name": "Vandens nuotėkio signalas nutildytas"
+        "name": "Vandens nuot\u0117kio signalas nutildytas"
       },
       "temperature_alarm_status": {
-        "name": "Temperatūros pavojaus signalas"
+        "name": "Temperat\u016bros pavojaus signalas"
       },
       "temperature_mute_status": {
-        "name": "Temperatūros signalas nutildytas"
+        "name": "Temperat\u016bros signalas nutildytas"
       },
       "timezone_enabled": {
-        "name": "Įrenginio laiko juosta įjungta"
+        "name": "\u012erenginio laiko juosta \u012fjungta"
       },
       "timezone_valid": {
-        "name": "Įrenginio laiko juosta galiojanti"
+        "name": "\u012erenginio laiko juosta galiojanti"
       }
     },
     "button": {
       "gas_drill": {
-        "name": "Dujų pavojaus pratybos"
+        "name": "Duj\u0173 pavojaus pratybos"
       },
       "co_drill": {
         "name": "Anglies monoksido pavojaus pratybos"
@@ -271,16 +271,22 @@
         "name": "Pavojaus signalo pratybos"
       },
       "test": {
-        "name": "Įrenginio testas"
+        "name": "\u012erenginio testas"
       },
       "mute": {
         "name": "Nutildyti"
       },
       "camera_wake": {
-        "name": "Pažadinti"
+        "name": "Pa\u017eadinti"
       },
       "reset_co_peak": {
-        "name": "Atkurti CO didžiausią vertę"
+        "name": "Atkurti CO did\u017eiausi\u0105 vert\u0119"
+      },
+      "trigger_sos": {
+        "name": "\u012ejungti SOS signalizacij\u0105"
+      },
+      "cancel_sos": {
+        "name": "I\u0161jungti SOS signalizacij\u0105"
       }
     },
     "event": {
@@ -288,23 +294,23 @@
         "name": "AI aptikimas"
       },
       "motion": {
-        "name": "Judėjimas"
+        "name": "Jud\u0117jimas"
       }
     },
     "sensor": {
       "dew_point": {
-        "name": "Rasos taškas"
+        "name": "Rasos ta\u0161kas"
       },
       "vapor_pressure_deficit": {
         "name": "VPD"
       },
       "device_status": {
-        "name": "Įrenginio būsena",
+        "name": "\u012erenginio b\u016bsena",
         "state": {
           "normal": "Normalus",
           "low_battery": "Senka baterija",
           "malfunction": "Gedimas",
-          "end_of_life": "Įrenginio eksploatavimo pabaiga"
+          "end_of_life": "\u012erenginio eksploatavimo pabaiga"
         }
       },
       "alarm_vol": {
@@ -323,25 +329,25 @@
         "name": "CO lygis"
       },
       "peak_co_level": {
-        "name": "Didžiausias CO lygis"
+        "name": "Did\u017eiausias CO lygis"
       },
       "peak_co_level_time": {
-        "name": "Didžiausio CO lygio laikas"
+        "name": "Did\u017eiausio CO lygio laikas"
       },
       "mcu_sw_version": {
-        "name": "MCU programinės įrangos versija"
+        "name": "MCU programin\u0117s \u012frangos versija"
       },
       "rf_level": {
         "name": "Signalo stiprumas",
         "state": {
-          "no_signal": "Nėra signalo",
+          "no_signal": "N\u0117ra signalo",
           "weak": "Silpnas",
           "moderate": "Vidutinis",
           "good": "Gerai"
         }
       },
       "sw_version": {
-        "name": "Programinės įrangos versija"
+        "name": "Programin\u0117s \u012frangos versija"
       },
       "voice_vol": {
         "name": "Balso garsumas"
@@ -350,42 +356,42 @@
         "name": "SSID"
       },
       "wifi_sw": {
-        "name": "Wi-Fi modulio programinės aparatinės įrangos versija"
+        "name": "Wi-Fi modulio programin\u0117s aparatin\u0117s \u012frangos versija"
       },
       "last_self_test": {
-        "name": "Įrenginio testo rezultatas",
+        "name": "\u012erenginio testo rezultatas",
         "state": {
           "not_run": "Neatlikta",
-          "success": "Sėkmės",
+          "success": "S\u0117km\u0117s",
           "failed": "Nepavyko"
         }
       },
       "last_self_test_time": {
-        "name": "Įrenginio bandymo laikas"
+        "name": "\u012erenginio bandymo laikas"
       },
       "radon": {
         "name": "Radonas"
       },
       "radon_long_term_day": {
-        "name": "Ilgalaikės radono dienos"
+        "name": "Ilgalaik\u0117s radono dienos"
       },
       "radon_1_day": {
         "name": "1 dienos radono lygis"
       },
       "radon_7_day": {
-        "name": "7 dienų radono lygis"
+        "name": "7 dien\u0173 radono lygis"
       },
       "radon_30_day": {
-        "name": "30 dienų radono lygis"
+        "name": "30 dien\u0173 radono lygis"
       },
       "radon_90_day": {
-        "name": "90 dienų radono lygis"
+        "name": "90 dien\u0173 radono lygis"
       },
       "radon_peak": {
-        "name": "Didžiausias radono lygis"
+        "name": "Did\u017eiausias radono lygis"
       },
       "radon_peak_time": {
-        "name": "Didžiausio radono lygio laikas"
+        "name": "Did\u017eiausio radono lygio laikas"
       },
       "camera_battery": {
         "name": "Baterijos lygis"
@@ -397,13 +403,13 @@
         "name": "Wi-Fi signalo stiprumas"
       },
       "camera_status_code": {
-        "name": "Kameros būsenos kodas"
+        "name": "Kameros b\u016bsenos kodas"
       },
       "camera_firmware_version": {
-        "name": "Programinės aparatinės įrangos versija"
+        "name": "Programin\u0117s aparatin\u0117s \u012frangos versija"
       },
       "camera_firmware_status": {
-        "name": "Kameros programinės aparatinės įrangos būsena"
+        "name": "Kameros programin\u0117s aparatin\u0117s \u012frangos b\u016bsena"
       },
       "camera_network_name": {
         "name": "Wi-Fi pavadinimas (SSID)"
@@ -415,13 +421,13 @@
         "name": "MAC adresas"
       },
       "camera_sd_card_status": {
-        "name": "SD kortelės būsena"
+        "name": "SD kortel\u0117s b\u016bsena"
       },
       "camera_sd_card_total": {
-        "name": "Bendra SD kortelės talpa"
+        "name": "Bendra SD kortel\u0117s talpa"
       },
       "camera_sd_card_used": {
-        "name": "Naudojama SD kortelės talpa"
+        "name": "Naudojama SD kortel\u0117s talpa"
       },
       "camera_activated_time": {
         "name": "Kameros aktyvinimo laikas"
@@ -430,19 +436,19 @@
         "name": "Kameros atsijungimo laikas"
       },
       "camera_thumbnail_time": {
-        "name": "Kameros miniatiūros laikas"
+        "name": "Kameros miniati\u016bros laikas"
       },
       "camera_dormancy_wake_time": {
         "name": "Kameros pabudimo laikas"
       },
       "camera_dormancy_message": {
-        "name": "Kameros miego būsenos pranešimas"
+        "name": "Kameros miego b\u016bsenos prane\u0161imas"
       },
       "camera_time_zone_area": {
-        "name": "Įrenginio laiko juosta"
+        "name": "\u012erenginio laiko juosta"
       },
       "smoke_edition": {
-        "name": "Dūmų detektoriaus modelio variantas"
+        "name": "D\u016bm\u0173 detektoriaus modelio variantas"
       },
       "standard": {
         "name": "CO signalizatoriaus standartas"
@@ -460,46 +466,46 @@
         "name": "Nutildymo laikas"
       },
       "temperature_mute_time": {
-        "name": "Temperatūros signalo nutildymo laikas"
+        "name": "Temperat\u016bros signalo nutildymo laikas"
       },
       "water_mute_time": {
-        "name": "Vandens nuotėkio signalo nutildymo laikas"
+        "name": "Vandens nuot\u0117kio signalo nutildymo laikas"
       },
       "short_warning": {
-        "name": "Trumpalaikis CO įspėjimas"
+        "name": "Trumpalaikis CO \u012fsp\u0117jimas"
       },
       "short_warning_co": {
-        "name": "Trumpalaikio CO įspėjimo lygis"
+        "name": "Trumpalaikio CO \u012fsp\u0117jimo lygis"
       },
       "long_warning": {
-        "name": "Ilgalaikis CO įspėjimas"
+        "name": "Ilgalaikis CO \u012fsp\u0117jimas"
       },
       "long_warning_co": {
-        "name": "Ilgalaikio CO įspėjimo lygis"
+        "name": "Ilgalaikio CO \u012fsp\u0117jimo lygis"
       },
       "alarm_occur": {
-        "name": "Pavojaus signalo įvykis"
+        "name": "Pavojaus signalo \u012fvykis"
       },
       "alarm_source": {
-        "name": "Pavojaus signalo šaltinis"
+        "name": "Pavojaus signalo \u0161altinis"
       },
       "re_alarm": {
         "name": "Pakartotinis pavojaus signalas"
       },
       "time": {
-        "name": "Pranešimo laikas"
+        "name": "Prane\u0161imo laikas"
       },
       "utc_time": {
         "name": "UTC laikas"
       },
       "test_time": {
-        "name": "Įrenginio bandymo laikas"
+        "name": "\u012erenginio bandymo laikas"
       },
       "timezone": {
-        "name": "Įrenginio laiko juosta"
+        "name": "\u012erenginio laiko juosta"
       },
       "zone_name": {
-        "name": "Įrenginio laiko juosta"
+        "name": "\u012erenginio laiko juosta"
       },
       "location": {
         "name": "Vieta"
@@ -508,24 +514,24 @@
         "name": "Spalva"
       },
       "light_event": {
-        "name": "Šviesos įvykis"
+        "name": "\u0160viesos \u012fvykis"
       },
       "device_type": {
-        "name": "Įrenginio tipas"
+        "name": "\u012erenginio tipas"
       },
       "reported_device_type": {
-        "name": "Praneštas įrenginio tipas"
+        "name": "Prane\u0161tas \u012frenginio tipas"
       },
       "category": {
         "name": "Kategorija"
       },
       "safe_mode": {
-        "name": "Apsaugos režimas"
+        "name": "Apsaugos re\u017eimas"
       }
     },
     "number": {
       "radon_minimum_threshold": {
-        "name": "Žaliosios linijos slenkstis"
+        "name": "\u017daliosios linijos slenkstis"
       },
       "radon_maximum_threshold": {
         "name": "Raudonos linijos slenkstis"
@@ -543,37 +549,37 @@
         "name": "Priminimo garsumas"
       },
       "temperature_adjustment": {
-        "name": "Temperatūros kalibravimas"
+        "name": "Temperat\u016bros kalibravimas"
       },
       "humidity_adjustment": {
-        "name": "Santykinės drėgmės kalibravimas"
+        "name": "Santykin\u0117s dr\u0117gm\u0117s kalibravimas"
       },
       "warning_period": {
-        "name": "Įspėjimo laikotarpis"
+        "name": "\u012esp\u0117jimo laikotarpis"
       },
       "temperature_min": {
-        "name": "Temperatūros diapazonas Minimalus"
+        "name": "Temperat\u016bros diapazonas Minimalus"
       },
       "temperature_max": {
-        "name": "Temperatūros diapazonas Maksimalus"
+        "name": "Temperat\u016bros diapazonas Maksimalus"
       },
       "humidity_min": {
-        "name": "Santykinės drėgmės diapazonas Minimalus"
+        "name": "Santykin\u0117s dr\u0117gm\u0117s diapazonas Minimalus"
       },
       "humidity_max": {
-        "name": "Didžiausias santykinės drėgmės diapazonas"
+        "name": "Did\u017eiausias santykin\u0117s dr\u0117gm\u0117s diapazonas"
       },
       "temperature_comfort_min": {
-        "name": "Minimali komforto temperatūra"
+        "name": "Minimali komforto temperat\u016bra"
       },
       "temperature_comfort_max": {
-        "name": "Komforto temperatūra Maksimali"
+        "name": "Komforto temperat\u016bra Maksimali"
       },
       "humidity_comfort_min": {
-        "name": "Komfortas Minimalus drėgnumas"
+        "name": "Komfortas Minimalus dr\u0117gnumas"
       },
       "humidity_comfort_max": {
-        "name": "Komfortas Maksimalus drėgnumas"
+        "name": "Komfortas Maksimalus dr\u0117gnumas"
       },
       "detection_sensitivity": {
         "name": "Aptikimo jautrumas"
@@ -582,10 +588,10 @@
         "name": "Jutiklio jautrumas"
       },
       "trigger_brightness": {
-        "name": "Trigerio ryškumas"
+        "name": "Trigerio ry\u0161kumas"
       },
       "standby_brightness": {
-        "name": "Budėjimo ryškumas"
+        "name": "Bud\u0117jimo ry\u0161kumas"
       },
       "camera_alarm_volume": {
         "name": "Signalizacijos garsumas"
@@ -597,7 +603,7 @@
         "name": "Garsiakalbio garsumas"
       },
       "camera_alarm_seconds": {
-        "name": "Pavojaus signalo trukmė"
+        "name": "Pavojaus signalo trukm\u0117"
       },
       "camera_night_threshold": {
         "name": "Naktinio matymo jautrumas"
@@ -606,13 +612,13 @@
         "name": "Verksmo aptikimo jautrumas"
       },
       "camera_cooldown": {
-        "name": "Pertrauka tarp įrašų"
+        "name": "Pertrauka tarp \u012fra\u0161\u0173"
       },
       "camera_mechanical_ding_dong_duration": {
-        "name": "Mechaninio skambučio trukmė"
+        "name": "Mechaninio skambu\u010dio trukm\u0117"
       },
       "radon_alarm_threshold": {
-        "name": "Radono įspėjimo slenkstis"
+        "name": "Radono \u012fsp\u0117jimo slenkstis"
       }
     },
     "select": {
@@ -620,7 +626,7 @@
         "name": "Signalizacijos tonas"
       },
       "chirp_tone": {
-        "name": "Čiulpimo tonas"
+        "name": "\u010ciulpimo tonas"
       },
       "reminder_tone": {
         "name": "Priminimo tonas"
@@ -632,10 +638,10 @@
         "name": "Priminimo laikas"
       },
       "mailbox_report_interval": {
-        "name": "Duomenų ataskaitų teikimo intervalas"
+        "name": "Duomen\u0173 ataskait\u0173 teikimo intervalas"
       },
       "temperature_unit": {
-        "name": "Temperatūros vienetas"
+        "name": "Temperat\u016bros vienetas"
       },
       "radon_unit": {
         "name": "Radono vienetas"
@@ -644,13 +650,13 @@
         "name": "Tinkinkite komforto lygius"
       },
       "led_brightness": {
-        "name": "LED ryškumas"
+        "name": "LED ry\u0161kumas"
       },
       "light_motion_on_time": {
-        "name": "Automatinė šviesos trukmė"
+        "name": "Automatin\u0117 \u0161viesos trukm\u0117"
       },
       "light_scene": {
-        "name": "Šviesos scena"
+        "name": "\u0160viesos scena"
       },
       "light_app_on_time": {
         "name": "Programa laiku"
@@ -659,22 +665,22 @@
         "name": "Kalba"
       },
       "camera_recording_resolution": {
-        "name": "Įrašymo raiška"
+        "name": "\u012era\u0161ymo rai\u0161ka"
       },
       "camera_motion_sensitivity": {
         "name": "Aptikimo jautrumas",
         "state": {
           "high": "Didelis",
           "medium": "Vidutinis",
-          "low": "Mažas",
+          "low": "Ma\u017eas",
           "auto": "Automatinis"
         }
       },
       "camera_video_seconds": {
-        "name": "Vaizdo įrašo trukmė"
+        "name": "Vaizdo \u012fra\u0161o trukm\u0117"
       },
       "camera_antiflicker_rate": {
-        "name": "Mirgėjimo dažnis"
+        "name": "Mirg\u0117jimo da\u017enis"
       },
       "camera_default_codec": {
         "name": "Numatytasis kodekas"
@@ -683,96 +689,96 @@
         "name": "Judesio sekimas"
       },
       "camera_night_vision_mode": {
-        "name": "Naktinio matymo režimas"
+        "name": "Naktinio matymo re\u017eimas"
       },
       "camera_cooldown": {
-        "name": "Pertrauka tarp debesijos įrašų"
+        "name": "Pertrauka tarp debesijos \u012fra\u0161\u0173"
       },
       "camera_doorbell_ring_key": {
-        "name": "Durų skambučio melodija"
+        "name": "Dur\u0173 skambu\u010dio melodija"
       },
       "camera_auto_power_on_capacity": {
-        "name": "Baterijos lygis automatiniam įjungimui"
+        "name": "Baterijos lygis automatiniam \u012fjungimui"
       },
       "radon_alarm_monitor_days": {
-        "name": "Radono stebėjimo dienos"
+        "name": "Radono steb\u0117jimo dienos"
       }
     },
     "switch": {
       "xcg_night_mode": {
-        "name": "Naktinis režimas"
+        "name": "Naktinis re\u017eimas"
       },
       "led_light": {
         "name": "LED indikatorius"
       },
       "light_power": {
-        "name": "Šviesa"
+        "name": "\u0160viesa"
       },
       "alarm_enabled": {
-        "name": "Pavojaus signalas įjungtas"
+        "name": "Pavojaus signalas \u012fjungtas"
       },
       "continued_alarm": {
         "name": "Nepertraukiamas pavojaus signalas"
       },
       "mail_notice": {
-        "name": "Priminimas el. paštu"
+        "name": "Priminimas el. pa\u0161tu"
       },
       "chirp_tone_enabled": {
-        "name": "Trumpas signalas įjungtas"
+        "name": "Trumpas signalas \u012fjungtas"
       },
       "reminder_enabled": {
-        "name": "Priminimas įjungtas"
+        "name": "Priminimas \u012fjungtas"
       },
       "reminder_tone_enabled": {
-        "name": "Priminimo garsas įjungtas"
+        "name": "Priminimo garsas \u012fjungtas"
       },
       "await_enabled": {
-        "name": "Budėjimo apšvietimas įjungtas"
+        "name": "Bud\u0117jimo ap\u0161vietimas \u012fjungtas"
       },
       "pir_enabled": {
-        "name": "PIR įjungtas"
+        "name": "PIR \u012fjungtas"
       },
       "sunshine_enabled": {
-        "name": "Aplinkos šviesos aptikimas įjungtas"
+        "name": "Aplinkos \u0161viesos aptikimas \u012fjungtas"
       },
       "key_sound_enabled": {
-        "name": "Mygtukų garsas įjungtas"
+        "name": "Mygtuk\u0173 garsas \u012fjungtas"
       },
       "warning_enabled": {
-        "name": "Įspėjimas įjungtas"
+        "name": "\u012esp\u0117jimas \u012fjungtas"
       },
       "camera_motion_detection": {
         "name": "Judesio aptikimas"
       },
       "camera_person_detection": {
-        "name": "Žmonių aptikimas"
+        "name": "\u017dmoni\u0173 aptikimas"
       },
       "camera_video_recording": {
-        "name": "Įrašyti vaizdą"
+        "name": "\u012era\u0161yti vaizd\u0105"
       },
       "camera_night_vision": {
         "name": "Automatinis naktinis matymas"
       },
       "camera_recording_light": {
-        "name": "Būsenos LED"
+        "name": "B\u016bsenos LED"
       },
       "camera_alarm": {
         "name": "Kameros pavojaus signalas"
       },
       "camera_mirror_flip": {
-        "name": "Pasukti vaizdą"
+        "name": "Pasukti vaizd\u0105"
       },
       "camera_antiflicker": {
-        "name": "Mirgėjimo slopinimas"
+        "name": "Mirg\u0117jimo slopinimas"
       },
       "camera_cry_detection": {
         "name": "Verksmo aptikimas"
       },
       "camera_cooldown": {
-        "name": "Pertrauka tarp įrašų"
+        "name": "Pertrauka tarp \u012fra\u0161\u0173"
       },
       "camera_device_call": {
-        "name": "Įrenginio skambutis"
+        "name": "\u012erenginio skambutis"
       },
       "camera_ding_dong": {
         "name": "Mechaninis skambutis"
@@ -787,49 +793,49 @@
         "name": "Tiesioginis garsas"
       },
       "camera_recording_audio": {
-        "name": "Įrašo garsas"
+        "name": "\u012era\u0161o garsas"
       },
       "camera_auto_power_on": {
-        "name": "Automatinis įjungimas"
+        "name": "Automatinis \u012fjungimas"
       },
       "camera_white_light": {
-        "name": "Balta šviesa"
+        "name": "Balta \u0161viesa"
       },
       "camera_alarm_when_removed": {
-        "name": "Signalas nuėmus įrenginį"
+        "name": "Signalas nu\u0117mus \u012frengin\u012f"
       },
       "camera_sleep": {
-        "name": "Miego režimas"
+        "name": "Miego re\u017eimas"
       },
       "camera_ai_notification_person": {
-        "name": "AI pranešimas: žmogus"
+        "name": "AI prane\u0161imas: \u017emogus"
       },
       "camera_ai_notification_pet": {
-        "name": "AI pranešimas: augintinis"
+        "name": "AI prane\u0161imas: augintinis"
       },
       "camera_ai_notification_vehicle_enter": {
-        "name": "AI pranešimas: atvykstantis automobilis"
+        "name": "AI prane\u0161imas: atvykstantis automobilis"
       },
       "camera_ai_notification_vehicle_out": {
-        "name": "AI pranešimas: išvykstantis automobilis"
+        "name": "AI prane\u0161imas: i\u0161vykstantis automobilis"
       },
       "camera_ai_notification_vehicle_held_up": {
-        "name": "AI pranešimas: stovintis automobilis"
+        "name": "AI prane\u0161imas: stovintis automobilis"
       },
       "camera_ai_notification_package_exist": {
-        "name": "AI pranešimas: yra siunta"
+        "name": "AI prane\u0161imas: yra siunta"
       },
       "camera_ai_notification_package_drop_off": {
-        "name": "AI pranešimas: siunta pristatyta"
+        "name": "AI prane\u0161imas: siunta pristatyta"
       },
       "camera_ai_notification_package_pick_up": {
-        "name": "AI pranešimas: siunta paimta"
+        "name": "AI prane\u0161imas: siunta paimta"
       },
       "camera_ai_notification_other": {
-        "name": "AI pranešimas: kita"
+        "name": "AI prane\u0161imas: kita"
       },
       "camera_ai_assistant_person": {
-        "name": "AI asistentas: žmogus"
+        "name": "AI asistentas: \u017emogus"
       },
       "camera_ai_assistant_pet": {
         "name": "AI asistentas: augintinis"
@@ -841,13 +847,13 @@
         "name": "AI asistentas: siunta"
       },
       "low_temperature_alarm_enabled": {
-        "name": "Žemos temperatūros pavojaus signalas"
+        "name": "\u017demos temperat\u016bros pavojaus signalas"
       },
       "radon_alarm_enabled": {
-        "name": "Radono įspėjimo režimas"
+        "name": "Radono \u012fsp\u0117jimo re\u017eimas"
       },
       "motion_walk_test": {
-        "name": "Judesio bandymas vaikštant"
+        "name": "Judesio bandymas vaik\u0161tant"
       }
     },
     "alarm_control_panel": {
@@ -867,94 +873,94 @@
       "message": "X-Sense MQTT neprijungtas"
     },
     "safe_mode_publish_failed": {
-      "message": "Nepavyko paskelbti X-Sense apsaugos režimo komandos"
+      "message": "Nepavyko paskelbti X-Sense apsaugos re\u017eimo komandos"
     },
     "force_arm_not_pending": {
-      "message": "Nėra laukiančio priverstinio X-Sense apsaugos įjungimo režimui {mode}"
+      "message": "N\u0117ra laukian\u010dio priverstinio X-Sense apsaugos \u012fjungimo re\u017eimui {mode}"
     },
     "cooldown_state_unknown": {
-      "message": "Nežinoma, ar įjungta X-Sense pertrauka tarp įrašų"
+      "message": "Ne\u017einoma, ar \u012fjungta X-Sense pertrauka tarp \u012fra\u0161\u0173"
     },
     "unsupported_option": {
-      "message": "{option} nėra palaikoma X-Sense parinktis"
+      "message": "{option} n\u0117ra palaikoma X-Sense parinktis"
     },
     "select_not_writable": {
-      "message": "X-Sense pasirinkimo reikšmės įrašyti negalima"
+      "message": "X-Sense pasirinkimo reik\u0161m\u0117s \u012fra\u0161yti negalima"
     },
     "invalid_radon_threshold": {
       "message": "X-Sense radono slenkstis netinkamas"
     },
     "range_pair_missing": {
-      "message": "X-Sense intervalo nuostatai trūksta porinės reikšmės"
+      "message": "X-Sense intervalo nuostatai tr\u016bksta porin\u0117s reik\u0161m\u0117s"
     },
     "minimum_greater_than_maximum": {
-      "message": "X-Sense mažiausia reikšmė negali viršyti didžiausios"
+      "message": "X-Sense ma\u017eiausia reik\u0161m\u0117 negali vir\u0161yti did\u017eiausios"
     },
     "light_power_switch_required": {
-      "message": "X-Sense {service} reikia šviesos maitinimo jungiklio"
+      "message": "X-Sense {service} reikia \u0161viesos maitinimo jungiklio"
     },
     "sbs50_station_required": {
       "message": "X-Sense {service} reikia SBS50 stoties"
     },
     "ids_missing": {
-      "message": "Trūksta X-Sense {service} ID"
+      "message": "Tr\u016bksta X-Sense {service} ID"
     },
     "invalid_schedule_time_format": {
-      "message": "X-Sense tvarkaraščio laikas turi būti HH:MM arba HHMM formato"
+      "message": "X-Sense tvarkara\u0161\u010dio laikas turi b\u016bti HH:MM arba HHMM formato"
     },
     "schedule_time_out_of_range": {
-      "message": "X-Sense tvarkaraščio laikas nepatenka į leistiną intervalą"
+      "message": "X-Sense tvarkara\u0161\u010dio laikas nepatenka \u012f leistin\u0105 interval\u0105"
     },
     "schedule_weekday_required": {
-      "message": "X-Sense tvarkaraštyje turi būti bent viena savaitės diena"
+      "message": "X-Sense tvarkara\u0161tyje turi b\u016bti bent viena savait\u0117s diena"
     },
     "schedule_weekday_range": {
-      "message": "X-Sense tvarkaraščio savaitės dienos turi būti nuo 1 iki 7"
+      "message": "X-Sense tvarkara\u0161\u010dio savait\u0117s dienos turi b\u016bti nuo 1 iki 7"
     },
     "ids_required": {
-      "message": "X-Sense {field} turi būti bent vienas ID"
+      "message": "X-Sense {field} turi b\u016bti bent vienas ID"
     },
     "subscription_remove_twice": {
-      "message": "Prenumeratos negalima pašalinti du kartus"
+      "message": "Prenumeratos negalima pa\u0161alinti du kartus"
     },
     "mqtt_topic_not_string": {
-      "message": "Tema turi būti eilutė"
+      "message": "Tema turi b\u016bti eilut\u0117"
     },
     "mqtt_error": {
-      "message": "Ryšio su MQTT klaida: {error}"
+      "message": "Ry\u0161io su MQTT klaida: {error}"
     },
     "recording_cache_failed": {
-      "message": "Į podėlį nepavyko įrašyti {failed} įrašų. Atsisiųsta {downloaded} įrašų."
+      "message": "\u012e pod\u0117l\u012f nepavyko \u012fra\u0161yti {failed} \u012fra\u0161\u0173. Atsisi\u0173sta {downloaded} \u012fra\u0161\u0173."
     },
     "force_arm_invalid_link": {
-      "message": "Ši X-Sense priverstinio apsaugos įjungimo nuoroda negalioja."
+      "message": "\u0160i X-Sense priverstinio apsaugos \u012fjungimo nuoroda negalioja."
     },
     "force_arm_request_failed": {
-      "message": "X-Sense priverstinio apsaugos įjungimo užklausa nepavyko."
+      "message": "X-Sense priverstinio apsaugos \u012fjungimo u\u017eklausa nepavyko."
     },
     "settings_cloud_required": {
       "message": "{device} nustatymams reikalingas prijungtas X-Sense debesijos MQTT seansas."
     },
     "settings_pending": {
-      "message": "{device} nustatymų pakeitimas jau laukia patvirtinimo."
+      "message": "{device} nustatym\u0173 pakeitimas jau laukia patvirtinimo."
     },
     "settings_disconnected": {
-      "message": "X-Sense debesijos MQTT ryšys nutrūko prieš išsaugant nustatymus."
+      "message": "X-Sense debesijos MQTT ry\u0161ys nutr\u016bko prie\u0161 i\u0161saugant nustatymus."
     },
     "broker_rejected": {
-      "message": "SBS50 atmetė tarpininko konfigūraciją."
+      "message": "SBS50 atmet\u0117 tarpininko konfig\u016bracij\u0105."
     },
     "broker_unconfirmed": {
-      "message": "SBS50 nepatvirtino tarpininko nustatymų arba ryšio."
+      "message": "SBS50 nepatvirtino tarpininko nustatym\u0173 arba ry\u0161io."
     },
     "night_schedule_mqtt_required": {
-      "message": "Susietų įrenginių naktiniams tvarkaraščiams reikalingas X-Sense MQTT."
+      "message": "Susiet\u0173 \u012frengini\u0173 naktiniams tvarkara\u0161\u010diams reikalingas X-Sense MQTT."
     },
     "night_schedule_pending": {
-      "message": "Naktinio tvarkaraščio pakeitimas jau laukia patvirtinimo."
+      "message": "Naktinio tvarkara\u0161\u010dio pakeitimas jau laukia patvirtinimo."
     },
     "night_schedule_unconfirmed": {
-      "message": "Detektorius nepatvirtino naktinio tvarkaraščio."
+      "message": "Detektorius nepatvirtino naktinio tvarkara\u0161\u010dio."
     },
     "setting_unconfirmed": {
       "message": "{device} nepatvirtino nustatymo pakeitimo."
@@ -966,49 +972,49 @@
       "message": "Atitinkamas vietinis MQTT valdymas nepasiekiamas."
     },
     "media_no_camera": {
-      "message": "X-Sense įrašai nepasiekiami be palaikomos kameros."
+      "message": "X-Sense \u012fra\u0161ai nepasiekiami be palaikomos kameros."
     },
     "media_unknown_camera": {
-      "message": "Nežinoma X-Sense kamera."
+      "message": "Ne\u017einoma X-Sense kamera."
     },
     "media_unknown_recording": {
-      "message": "Nežinomas X-Sense įrašas."
+      "message": "Ne\u017einomas X-Sense \u012fra\u0161as."
     },
     "media_unknown_identifier": {
-      "message": "Nežinomas X-Sense įrašų medijos identifikatorius."
+      "message": "Ne\u017einomas X-Sense \u012fra\u0161\u0173 medijos identifikatorius."
     },
     "media_invalid_identifier": {
-      "message": "Netinkamas X-Sense įrašo identifikatorius."
+      "message": "Netinkamas X-Sense \u012fra\u0161o identifikatorius."
     },
     "media_waiting_sync": {
-      "message": "X-Sense įrašas laukia foninio sinchronizavimo."
+      "message": "X-Sense \u012fra\u0161as laukia foninio sinchronizavimo."
     },
     "media_playback_url_missing": {
-      "message": "X-Sense įrašo atkūrimo URL nepasiekiamas."
+      "message": "X-Sense \u012fra\u0161o atk\u016brimo URL nepasiekiamas."
     },
     "media_cached_unavailable": {
-      "message": "Talpykloje esantis įrašas nebepasiekiamas."
+      "message": "Talpykloje esantis \u012fra\u0161as nebepasiekiamas."
     },
     "media_direct_url_missing": {
-      "message": "X-Sense įrašas neturėjo tiesioginio medijos URL."
+      "message": "X-Sense \u012fra\u0161as netur\u0117jo tiesioginio medijos URL."
     },
     "media_not_playable": {
-      "message": "X-Sense įrašas nebuvo naršyklėje atkuriama medija."
+      "message": "X-Sense \u012fra\u0161as nebuvo nar\u0161ykl\u0117je atkuriama medija."
     },
     "media_not_hls": {
-      "message": "Tiesioginis X-Sense įrašas nebuvo HLS grojaraštis."
+      "message": "Tiesioginis X-Sense \u012fra\u0161as nebuvo HLS grojara\u0161tis."
     },
     "media_cache_failed": {
-      "message": "Nepavyko X-Sense įrašo išsaugoti talpykloje kaip medijos."
+      "message": "Nepavyko X-Sense \u012fra\u0161o i\u0161saugoti talpykloje kaip medijos."
     },
     "media_hls_cache_failed": {
-      "message": "Nepavyko X-Sense HLS įrašo išsaugoti talpykloje kaip medijos."
+      "message": "Nepavyko X-Sense HLS \u012fra\u0161o i\u0161saugoti talpykloje kaip medijos."
     },
     "media_hls_cache_empty": {
-      "message": "X-Sense HLS įrašo talpykla nesukūrė medijos."
+      "message": "X-Sense HLS \u012fra\u0161o talpykla nesuk\u016br\u0117 medijos."
     },
     "media_hls_segment_failed": {
-      "message": "Nepavyko paruošti pradinio X-Sense HLS įrašo segmento atkūrimui."
+      "message": "Nepavyko paruo\u0161ti pradinio X-Sense HLS \u012fra\u0161o segmento atk\u016brimui."
     },
     "webrtc_unsupported": {
       "message": "Kamera nepalaiko X-Sense WebRTC."
@@ -1017,7 +1023,7 @@
       "message": "Nepavyko gauti X-Sense WebRTC bilieto."
     },
     "webrtc_ticket_invalid": {
-      "message": "Nepavyko išanalizuoti X-Sense WebRTC bilieto."
+      "message": "Nepavyko i\u0161analizuoti X-Sense WebRTC bilieto."
     },
     "webrtc_ticket_expired": {
       "message": "X-Sense WebRTC bilietas nebegalioja."
@@ -1026,25 +1032,25 @@
       "message": "Nepavyko paleisti X-Sense WebRTC: {error}"
     },
     "force_arm_not_pending_home": {
-      "message": "Nėra laukiančio priverstinio X-Sense apsaugos įjungimo režimui Namuose"
+      "message": "N\u0117ra laukian\u010dio priverstinio X-Sense apsaugos \u012fjungimo re\u017eimui Namuose"
     },
     "force_arm_not_pending_away": {
-      "message": "Nėra laukiančio priverstinio X-Sense apsaugos įjungimo režimui Išvykus"
+      "message": "N\u0117ra laukian\u010dio priverstinio X-Sense apsaugos \u012fjungimo re\u017eimui I\u0161vykus"
     },
     "mqtt_subscription_rejected": {
       "message": "MQTT prenumerata atmesta."
     },
     "fire_drill_firmware_required": {
-      "message": "Gaisro pavojaus pratyboms reikalinga {station} programinė aparatinė įranga {version} arba naujesnė."
+      "message": "Gaisro pavojaus pratyboms reikalinga {station} programin\u0117 aparatin\u0117 \u012franga {version} arba naujesn\u0117."
     },
     "broker_firmware_required": {
-      "message": "Vietiniam MQTT reikalinga SBS50 programinė aparatinė įranga {version} arba naujesnė."
+      "message": "Vietiniam MQTT reikalinga SBS50 programin\u0117 aparatin\u0117 \u012franga {version} arba naujesn\u0117."
     },
     "cloud_command_local_only": {
-      "message": "Gaisro pavojaus pratybos yra debesijos komanda, nepasiekiama tik vietinio MQTT režimu."
+      "message": "Gaisro pavojaus pratybos yra debesijos komanda, nepasiekiama tik vietinio MQTT re\u017eimu."
     },
     "mute_co_state_unsafe": {
-      "message": "Esant praneštai CO būsenai, {model} pavojaus signalo nutildyti negalima."
+      "message": "Esant prane\u0161tai CO b\u016bsenai, {model} pavojaus signalo nutildyti negalima."
     }
   },
   "selector": {
@@ -1056,54 +1062,54 @@
     },
     "recording_media_days_order": {
       "options": {
-        "ascending": "Didėjančiai",
-        "descending": "Mažėjančiai"
+        "ascending": "Did\u0117jan\u010diai",
+        "descending": "Ma\u017e\u0117jan\u010diai"
       }
     },
     "recording_media_clips_order": {
       "options": {
-        "ascending": "Didėjančiai",
-        "descending": "Mažėjančiai"
+        "ascending": "Did\u0117jan\u010diai",
+        "descending": "Ma\u017e\u0117jan\u010diai"
       }
     },
     "recording_cache_mode": {
       "options": {
-        "playback_only": "Tik atkūrimas",
-        "retained": "Saugoti vietinius įrašus"
+        "playback_only": "Tik atk\u016brimas",
+        "retained": "Saugoti vietinius \u012fra\u0161us"
       }
     },
     "force_arm_mode": {
       "options": {
         "home": "Namuose",
-        "away": "Išvykus"
+        "away": "I\u0161vykus"
       }
     },
     "drill_alarm_type": {
       "options": {
-        "smoke": "Dūmai",
+        "smoke": "D\u016bmai",
         "co": "Anglies monoksido pavojaus pratybos",
-        "gas": "Dujų pavojaus pratybos"
+        "gas": "Duj\u0173 pavojaus pratybos"
       }
     }
   },
   "services": {
     "start_fire_drill": {
-      "name": "Pradėti gaisro pratybas",
-      "description": "Pradėkite pratybas naudodami suderinamą detektorių. Susieti signalizatoriai gali suskambėti; reikalinga prieiga prie debesijos.",
+      "name": "Prad\u0117ti gaisro pratybas",
+      "description": "Prad\u0117kite pratybas naudodami suderinam\u0105 detektori\u0173. Susieti signalizatoriai gali suskamb\u0117ti; reikalinga prieiga prie debesijos.",
       "fields": {
         "duration": {
-          "name": "Trukmė sekundėmis",
-          "description": "Trukmė sekundėmis: 30, 60, 90, 120, 180, 300."
+          "name": "Trukm\u0117 sekund\u0117mis",
+          "description": "Trukm\u0117 sekund\u0117mis: 30, 60, 90, 120, 180, 300."
         },
         "alarm_type": {
           "name": "Pavojaus signalo tipas",
-          "description": "Dūmai / CO / Dujos."
+          "description": "D\u016bmai / CO / Dujos."
         }
       }
     },
     "stop_fire_drill": {
       "name": "Sustabdyti gaisro pratybas",
-      "description": "Sustabdyti SBS50/SBS0A/Wi-Fi pratybas, o ne nutildyti tikrą dūmų aliarmą.",
+      "description": "Sustabdyti SBS50/SBS0A/Wi-Fi pratybas, o ne nutildyti tikr\u0105 d\u016bm\u0173 aliarm\u0105.",
       "fields": {
         "alarm_type": {
           "name": "Pavojaus signalo tipas"
@@ -1111,114 +1117,114 @@
       }
     },
     "set_night_schedule": {
-      "name": "Naktinis režimas",
-      "description": "Naktinis režimas: Įjungimo būsena; Pradžios laikas (HH:MM arba HHMM); Pabaigos laikas (HH:MM arba HHMM); Savaitės dienos (1 = sekmadienis, 7 = šeštadienis).",
+      "name": "Naktinis re\u017eimas",
+      "description": "Naktinis re\u017eimas: \u012ejungimo b\u016bsena; Prad\u017eios laikas (HH:MM arba HHMM); Pabaigos laikas (HH:MM arba HHMM); Savait\u0117s dienos (1 = sekmadienis, 7 = \u0161e\u0161tadienis).",
       "fields": {
         "enabled": {
-          "name": "Įjungimo būsena"
+          "name": "\u012ejungimo b\u016bsena"
         },
         "start_time": {
-          "name": "Pradžios laikas (HH:MM arba HHMM)"
+          "name": "Prad\u017eios laikas (HH:MM arba HHMM)"
         },
         "end_time": {
           "name": "Pabaigos laikas (HH:MM arba HHMM)"
         },
         "days": {
-          "name": "Savaitės dienos (1 = sekmadienis, 7 = šeštadienis)"
+          "name": "Savait\u0117s dienos (1 = sekmadienis, 7 = \u0161e\u0161tadienis)"
         }
       }
     },
     "force_arm": {
-      "name": "Priverstinai įjungti apsaugą",
-      "description": "Patvirtinkite laukiančią apsaugos įjungimo režimu Namuose arba Išvykus užklausą, kurią blokuoja atviri jutikliai. Atviri jutikliai bus apeiti.",
+      "name": "Priverstinai \u012fjungti apsaug\u0105",
+      "description": "Patvirtinkite laukian\u010di\u0105 apsaugos \u012fjungimo re\u017eimu Namuose arba I\u0161vykus u\u017eklaus\u0105, kuri\u0105 blokuoja atviri jutikliai. Atviri jutikliai bus apeiti.",
       "fields": {
         "mode": {
-          "name": "Apsaugos įjungimo režimas"
+          "name": "Apsaugos \u012fjungimo re\u017eimas"
         }
       }
     },
     "force_arm_now": {
-      "name": "Priverstinai įjungti apsaugą dabar",
-      "description": "Nedelsiant įjunkite apsaugą režimu Namuose arba Išvykus, apeidami atvirus jutiklius be patvirtinimo užklausos.",
+      "name": "Priverstinai \u012fjungti apsaug\u0105 dabar",
+      "description": "Nedelsiant \u012fjunkite apsaug\u0105 re\u017eimu Namuose arba I\u0161vykus, apeidami atvirus jutiklius be patvirtinimo u\u017eklausos.",
       "fields": {
         "mode": {
-          "name": "Apsaugos įjungimo režimas"
+          "name": "Apsaugos \u012fjungimo re\u017eimas"
         }
       }
     },
     "trigger_sos": {
-      "name": "Įjungti SOS signalizaciją",
-      "description": "Nedelsiant įjunkite SBS50 SOS signalizaciją."
+      "name": "\u012ejungti SOS signalizacij\u0105",
+      "description": "Nedelsiant \u012fjunkite SBS50 SOS signalizacij\u0105."
     },
     "cancel_sos": {
-      "name": "Išjungti SOS signalizaciją",
-      "description": "Išjunkite aktyvią SBS50 SOS signalizaciją."
+      "name": "I\u0161jungti SOS signalizacij\u0105",
+      "description": "I\u0161junkite aktyvi\u0105 SBS50 SOS signalizacij\u0105."
     },
     "cancel_alarm": {
-      "name": "Išjungti aktyvią signalizaciją",
-      "description": "Išjunkite aktyvią SBS50 jutiklio signalizaciją."
+      "name": "I\u0161jungti aktyvi\u0105 signalizacij\u0105",
+      "description": "I\u0161junkite aktyvi\u0105 SBS50 jutiklio signalizacij\u0105."
     },
     "set_sos_sound": {
-      "name": "Nustatyti SOS garsą",
-      "description": "Pasirinkite, ar SOS naudos tik mirksinčias šviesas, ar taip pat įjungs garsinį signalą.",
+      "name": "Nustatyti SOS gars\u0105",
+      "description": "Pasirinkite, ar SOS naudos tik mirksin\u010dias \u0161viesas, ar taip pat \u012fjungs garsin\u012f signal\u0105.",
       "fields": {
         "audible": {
-          "name": "Garsinė SOS signalizacija"
+          "name": "Garsin\u0117 SOS signalizacija"
         }
       }
     },
     "refresh_recordings": {
-      "name": "Atnaujinti įrašų sąrašą",
-      "description": "Atnaujinkite kameros įrašų indeksą, naudojamą šoninėje juostoje ir medijos naršyklėje.",
+      "name": "Atnaujinti \u012fra\u0161\u0173 s\u0105ra\u0161\u0105",
+      "description": "Atnaujinkite kameros \u012fra\u0161\u0173 indeks\u0105, naudojam\u0105 \u0161onin\u0117je juostoje ir medijos nar\u0161ykl\u0117je.",
       "fields": {
         "entry_id": {
-          "name": "Konfigūracijos įrašo ID",
-          "description": "Palikite tuščią, kad būtų taikoma visoms X-Sense paskyroms."
+          "name": "Konfig\u016bracijos \u012fra\u0161o ID",
+          "description": "Palikite tu\u0161\u010di\u0105, kad b\u016bt\u0173 taikoma visoms X-Sense paskyroms."
         }
       }
     },
     "cache_recordings": {
-      "name": "Įrašyti į podėlį",
-      "description": "Atsisiųskite kameros įrašus vietiniam saugojimui. Reikalingas režimas Saugoti vietinius įrašus.",
+      "name": "\u012era\u0161yti \u012f pod\u0117l\u012f",
+      "description": "Atsisi\u0173skite kameros \u012fra\u0161us vietiniam saugojimui. Reikalingas re\u017eimas Saugoti vietinius \u012fra\u0161us.",
       "fields": {
         "entry_id": {
-          "name": "Konfigūracijos įrašo ID",
-          "description": "Palikite tuščią, kad būtų taikoma visoms X-Sense paskyroms."
+          "name": "Konfig\u016bracijos \u012fra\u0161o ID",
+          "description": "Palikite tu\u0161\u010di\u0105, kad b\u016bt\u0173 taikoma visoms X-Sense paskyroms."
         }
       }
     },
     "clear_recordings_cache": {
-      "name": "Išvalyti įrašų podėlį",
-      "description": "Ištrinkite vietinius įrašų indeksus, vaizdo įrašus ir miniatiūras. Įrašai debesyje ir SD kortelėje nekeičiami.",
+      "name": "I\u0161valyti \u012fra\u0161\u0173 pod\u0117l\u012f",
+      "description": "I\u0161trinkite vietinius \u012fra\u0161\u0173 indeksus, vaizdo \u012fra\u0161us ir miniati\u016bras. \u012era\u0161ai debesyje ir SD kortel\u0117je nekei\u010diami.",
       "fields": {
         "entry_id": {
-          "name": "Konfigūracijos įrašo ID",
-          "description": "Palikite tuščią, kad būtų taikoma visoms X-Sense paskyroms."
+          "name": "Konfig\u016bracijos \u012fra\u0161o ID",
+          "description": "Palikite tu\u0161\u010di\u0105, kad b\u016bt\u0173 taikoma visoms X-Sense paskyroms."
         }
       }
     },
     "query_light_schedules": {
-      "name": "Gauti apšvietimo tvarkaraščius",
-      "description": "Gaukite apšvietimo tvarkaraščius. Kaip tikslą pasirinkite SBS50 apšvietimo maitinimo jungiklį."
+      "name": "Gauti ap\u0161vietimo tvarkara\u0161\u010dius",
+      "description": "Gaukite ap\u0161vietimo tvarkara\u0161\u010dius. Kaip tiksl\u0105 pasirinkite SBS50 ap\u0161vietimo maitinimo jungikl\u012f."
     },
     "create_light_schedule": {
-      "name": "Sukurti apšvietimo tvarkaraštį",
-      "description": "Sukurkite apšvietimo tvarkaraštį. Kaip tikslą pasirinkite SBS50 apšvietimo maitinimo jungiklį.",
+      "name": "Sukurti ap\u0161vietimo tvarkara\u0161t\u012f",
+      "description": "Sukurkite ap\u0161vietimo tvarkara\u0161t\u012f. Kaip tiksl\u0105 pasirinkite SBS50 ap\u0161vietimo maitinimo jungikl\u012f.",
       "fields": {
         "name": {
           "name": "Rodomas pavadinimas"
         },
         "start_time": {
-          "name": "Pradžios laikas (HH:MM arba HHMM)"
+          "name": "Prad\u017eios laikas (HH:MM arba HHMM)"
         },
         "end_time": {
           "name": "Pabaigos laikas (HH:MM arba HHMM)"
         },
         "week_days": {
-          "name": "Savaitės dienos (1 = sekmadienis, 7 = šeštadienis)"
+          "name": "Savait\u0117s dienos (1 = sekmadienis, 7 = \u0161e\u0161tadienis)"
         },
         "enabled": {
-          "name": "Įjungimo būsena"
+          "name": "\u012ejungimo b\u016bsena"
         },
         "time_zone": {
           "name": "Laiko juosta"
@@ -1226,23 +1232,23 @@
       }
     },
     "update_light_schedule": {
-      "name": "Atnaujinti apšvietimo tvarkaraštį",
-      "description": "Atnaujinkite apšvietimo tvarkaraštį. Kaip tikslą pasirinkite SBS50 apšvietimo maitinimo jungiklį.",
+      "name": "Atnaujinti ap\u0161vietimo tvarkara\u0161t\u012f",
+      "description": "Atnaujinkite ap\u0161vietimo tvarkara\u0161t\u012f. Kaip tiksl\u0105 pasirinkite SBS50 ap\u0161vietimo maitinimo jungikl\u012f.",
       "fields": {
         "schedule_id": {
-          "name": "Tvarkaraščio identifikatorius"
+          "name": "Tvarkara\u0161\u010dio identifikatorius"
         },
         "start_time": {
-          "name": "Pradžios laikas (HH:MM arba HHMM)"
+          "name": "Prad\u017eios laikas (HH:MM arba HHMM)"
         },
         "end_time": {
           "name": "Pabaigos laikas (HH:MM arba HHMM)"
         },
         "week_days": {
-          "name": "Savaitės dienos (1 = sekmadienis, 7 = šeštadienis)"
+          "name": "Savait\u0117s dienos (1 = sekmadienis, 7 = \u0161e\u0161tadienis)"
         },
         "enabled": {
-          "name": "Įjungimo būsena"
+          "name": "\u012ejungimo b\u016bsena"
         },
         "time_zone": {
           "name": "Laiko juosta"
@@ -1250,11 +1256,11 @@
       }
     },
     "rename_light_schedule": {
-      "name": "Pervadinti apšvietimo tvarkaraštį",
-      "description": "Pervadinkite apšvietimo tvarkaraštį. Kaip tikslą pasirinkite SBS50 apšvietimo maitinimo jungiklį.",
+      "name": "Pervadinti ap\u0161vietimo tvarkara\u0161t\u012f",
+      "description": "Pervadinkite ap\u0161vietimo tvarkara\u0161t\u012f. Kaip tiksl\u0105 pasirinkite SBS50 ap\u0161vietimo maitinimo jungikl\u012f.",
       "fields": {
         "schedule_id": {
-          "name": "Tvarkaraščio identifikatorius"
+          "name": "Tvarkara\u0161\u010dio identifikatorius"
         },
         "name": {
           "name": "Rodomas pavadinimas"
@@ -1262,36 +1268,36 @@
       }
     },
     "delete_light_schedule": {
-      "name": "Ištrinti apšvietimo tvarkaraštį",
-      "description": "Ištrinkite apšvietimo tvarkaraštį. Kaip tikslą pasirinkite SBS50 apšvietimo maitinimo jungiklį.",
+      "name": "I\u0161trinti ap\u0161vietimo tvarkara\u0161t\u012f",
+      "description": "I\u0161trinkite ap\u0161vietimo tvarkara\u0161t\u012f. Kaip tiksl\u0105 pasirinkite SBS50 ap\u0161vietimo maitinimo jungikl\u012f.",
       "fields": {
         "schedule_id": {
-          "name": "Tvarkaraščio identifikatorius"
+          "name": "Tvarkara\u0161\u010dio identifikatorius"
         }
       }
     },
     "query_mailbox_schedules": {
-      "name": "Priminimas el. paštu (SMA0A): Query mailbox schedules",
-      "description": "Priminimas el. paštu (SMA0A). Query schedules. Target the SMA0A Mail Notice switch."
+      "name": "Priminimas el. pa\u0161tu (SMA0A): Query mailbox schedules",
+      "description": "Priminimas el. pa\u0161tu (SMA0A). Query schedules. Target the SMA0A Mail Notice switch."
     },
     "create_mailbox_schedule": {
-      "name": "Priminimas el. paštu (SMA0A): Create mailbox schedule",
-      "description": "Priminimas el. paštu (SMA0A). Create a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "Priminimas el. pa\u0161tu (SMA0A): Create mailbox schedule",
+      "description": "Priminimas el. pa\u0161tu (SMA0A). Create a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "name": {
           "name": "Rodomas pavadinimas"
         },
         "start_time": {
-          "name": "Pradžios laikas (HH:MM arba HHMM)"
+          "name": "Prad\u017eios laikas (HH:MM arba HHMM)"
         },
         "end_time": {
           "name": "Pabaigos laikas (HH:MM arba HHMM)"
         },
         "week_days": {
-          "name": "Savaitės dienos (1 = sekmadienis, 7 = šeštadienis)"
+          "name": "Savait\u0117s dienos (1 = sekmadienis, 7 = \u0161e\u0161tadienis)"
         },
         "enabled": {
-          "name": "Įjungimo būsena"
+          "name": "\u012ejungimo b\u016bsena"
         },
         "time_zone": {
           "name": "Laiko juosta"
@@ -1299,23 +1305,23 @@
       }
     },
     "update_mailbox_schedule": {
-      "name": "Priminimas el. paštu (SMA0A): Update mailbox schedule",
-      "description": "Priminimas el. paštu (SMA0A). Update a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "Priminimas el. pa\u0161tu (SMA0A): Update mailbox schedule",
+      "description": "Priminimas el. pa\u0161tu (SMA0A). Update a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "schedule_id": {
-          "name": "Tvarkaraščio identifikatorius"
+          "name": "Tvarkara\u0161\u010dio identifikatorius"
         },
         "start_time": {
-          "name": "Pradžios laikas (HH:MM arba HHMM)"
+          "name": "Prad\u017eios laikas (HH:MM arba HHMM)"
         },
         "end_time": {
           "name": "Pabaigos laikas (HH:MM arba HHMM)"
         },
         "week_days": {
-          "name": "Savaitės dienos (1 = sekmadienis, 7 = šeštadienis)"
+          "name": "Savait\u0117s dienos (1 = sekmadienis, 7 = \u0161e\u0161tadienis)"
         },
         "enabled": {
-          "name": "Įjungimo būsena"
+          "name": "\u012ejungimo b\u016bsena"
         },
         "time_zone": {
           "name": "Laiko juosta"
@@ -1323,11 +1329,11 @@
       }
     },
     "rename_mailbox_schedule": {
-      "name": "Priminimas el. paštu (SMA0A): Rename mailbox schedule",
-      "description": "Priminimas el. paštu (SMA0A). Rename a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "Priminimas el. pa\u0161tu (SMA0A): Rename mailbox schedule",
+      "description": "Priminimas el. pa\u0161tu (SMA0A). Rename a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "schedule_id": {
-          "name": "Tvarkaraščio identifikatorius"
+          "name": "Tvarkara\u0161\u010dio identifikatorius"
         },
         "name": {
           "name": "Rodomas pavadinimas"
@@ -1335,21 +1341,21 @@
       }
     },
     "delete_mailbox_schedule": {
-      "name": "Priminimas el. paštu (SMA0A): Delete mailbox schedule",
-      "description": "Priminimas el. paštu (SMA0A). Delete a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "Priminimas el. pa\u0161tu (SMA0A): Delete mailbox schedule",
+      "description": "Priminimas el. pa\u0161tu (SMA0A). Delete a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "schedule_id": {
-          "name": "Tvarkaraščio identifikatorius"
+          "name": "Tvarkara\u0161\u010dio identifikatorius"
         }
       }
     },
     "query_light_groups": {
-      "name": "Gauti apšvietimo grupes",
-      "description": "Gaukite apšvietimo grupes. Kaip tikslą pasirinkite SBS50 apšvietimo maitinimo jungiklį."
+      "name": "Gauti ap\u0161vietimo grupes",
+      "description": "Gaukite ap\u0161vietimo grupes. Kaip tiksl\u0105 pasirinkite SBS50 ap\u0161vietimo maitinimo jungikl\u012f."
     },
     "create_light_group": {
-      "name": "Sukurti apšvietimo grupę",
-      "description": "Sukurkite apšvietimo grupę. Kaip tikslą pasirinkite SBS50 apšvietimo maitinimo jungiklį.",
+      "name": "Sukurti ap\u0161vietimo grup\u0119",
+      "description": "Sukurkite ap\u0161vietimo grup\u0119. Kaip tiksl\u0105 pasirinkite SBS50 ap\u0161vietimo maitinimo jungikl\u012f.",
       "fields": {
         "name": {
           "name": "Rodomas pavadinimas"
@@ -1357,11 +1363,11 @@
       }
     },
     "rename_light_group": {
-      "name": "Pervadinti apšvietimo grupę",
-      "description": "Pervadinkite apšvietimo grupę. Kaip tikslą pasirinkite SBS50 apšvietimo maitinimo jungiklį.",
+      "name": "Pervadinti ap\u0161vietimo grup\u0119",
+      "description": "Pervadinkite ap\u0161vietimo grup\u0119. Kaip tiksl\u0105 pasirinkite SBS50 ap\u0161vietimo maitinimo jungikl\u012f.",
       "fields": {
         "group_id": {
-          "name": "Grupės identifikatorius"
+          "name": "Grup\u0117s identifikatorius"
         },
         "name": {
           "name": "Rodomas pavadinimas"
@@ -1369,82 +1375,82 @@
       }
     },
     "update_light_group_timer": {
-      "name": "Atnaujinti apšvietimo grupės laikmatį",
-      "description": "Atnaujinkite apšvietimo grupės laikmatį. Kaip tikslą pasirinkite SBS50 apšvietimo maitinimo jungiklį.",
+      "name": "Atnaujinti ap\u0161vietimo grup\u0117s laikmat\u012f",
+      "description": "Atnaujinkite ap\u0161vietimo grup\u0117s laikmat\u012f. Kaip tiksl\u0105 pasirinkite SBS50 ap\u0161vietimo maitinimo jungikl\u012f.",
       "fields": {
         "group_id": {
-          "name": "Grupės identifikatorius"
+          "name": "Grup\u0117s identifikatorius"
         },
         "timer": {
-          "name": "Laikmačio tipas (pirTime arba appTime)"
+          "name": "Laikma\u010dio tipas (pirTime arba appTime)"
         },
         "value": {
-          "name": "Laikmačio reikšmė"
+          "name": "Laikma\u010dio reik\u0161m\u0117"
         }
       }
     },
     "bind_light_group": {
-      "name": "Susieti apšvietimo grupę",
-      "description": "Susiekite apšvietimo grupę. Kaip tikslą pasirinkite SBS50 apšvietimo maitinimo jungiklį.",
+      "name": "Susieti ap\u0161vietimo grup\u0119",
+      "description": "Susiekite ap\u0161vietimo grup\u0119. Kaip tiksl\u0105 pasirinkite SBS50 ap\u0161vietimo maitinimo jungikl\u012f.",
       "fields": {
         "name": {
           "name": "Rodomas pavadinimas"
         },
         "device_ids": {
-          "name": "Įrenginių identifikatoriai"
+          "name": "\u012erengini\u0173 identifikatoriai"
         }
       }
     },
     "delete_light_group": {
-      "name": "Ištrinti apšvietimo grupę",
-      "description": "Ištrinkite apšvietimo grupę. Kaip tikslą pasirinkite SBS50 apšvietimo maitinimo jungiklį.",
+      "name": "I\u0161trinti ap\u0161vietimo grup\u0119",
+      "description": "I\u0161trinkite ap\u0161vietimo grup\u0119. Kaip tiksl\u0105 pasirinkite SBS50 ap\u0161vietimo maitinimo jungikl\u012f.",
       "fields": {
         "group_id": {
-          "name": "Grupės identifikatorius"
+          "name": "Grup\u0117s identifikatorius"
         }
       }
     },
     "remove_light_group_devices": {
-      "name": "Pašalinti įrenginius iš apšvietimo grupės",
-      "description": "Pašalinkite įrenginius iš apšvietimo grupės. Kaip tikslą pasirinkite SBS50 apšvietimo maitinimo jungiklį.",
+      "name": "Pa\u0161alinti \u012frenginius i\u0161 ap\u0161vietimo grup\u0117s",
+      "description": "Pa\u0161alinkite \u012frenginius i\u0161 ap\u0161vietimo grup\u0117s. Kaip tiksl\u0105 pasirinkite SBS50 ap\u0161vietimo maitinimo jungikl\u012f.",
       "fields": {
         "device_ids": {
-          "name": "Įrenginių identifikatoriai"
+          "name": "\u012erengini\u0173 identifikatoriai"
         }
       }
     },
     "set_light_group_power": {
-      "name": "Nustatyti apšvietimo grupės maitinimą",
-      "description": "Nustatykite apšvietimo grupės maitinimą. Kaip tikslą pasirinkite SBS50 apšvietimo maitinimo jungiklį.",
+      "name": "Nustatyti ap\u0161vietimo grup\u0117s maitinim\u0105",
+      "description": "Nustatykite ap\u0161vietimo grup\u0117s maitinim\u0105. Kaip tiksl\u0105 pasirinkite SBS50 ap\u0161vietimo maitinimo jungikl\u012f.",
       "fields": {
         "group_id": {
-          "name": "Grupės identifikatorius"
+          "name": "Grup\u0117s identifikatorius"
         },
         "device_ids": {
-          "name": "Įrenginių serijos numeriai"
+          "name": "\u012erengini\u0173 serijos numeriai"
         },
         "enabled": {
-          "name": "Įjungimo būsena"
+          "name": "\u012ejungimo b\u016bsena"
         }
       }
     }
   },
   "issues": {
     "unprovided_backup_entities": {
-      "title": "Peržiūrėkite importuotus X-Sense objektus",
-      "description": "Importuojant šie objektai nebuvo pasiekiami. Jų nustatymai ir nuorodos išsaugoti:\n\n{entities}\n\nPatikrinkite susijusias automatizacijas, scenarijus ir skydelius. Nereikalingus objektus pašalinkite patys skiltyje Nustatymai > Įrenginiai ir paslaugos > Objektai. Pašalinimas neatnaujina nuorodų. Niekas nepašalinama automatiškai."
+      "title": "Per\u017ei\u016br\u0117kite importuotus X-Sense objektus",
+      "description": "Importuojant \u0161ie objektai nebuvo pasiekiami. J\u0173 nustatymai ir nuorodos i\u0161saugoti:\n\n{entities}\n\nPatikrinkite susijusias automatizacijas, scenarijus ir skydelius. Nereikalingus objektus pa\u0161alinkite patys skiltyje Nustatymai > \u012erenginiai ir paslaugos > Objektai. Pa\u0161alinimas neatnaujina nuorod\u0173. Niekas nepa\u0161alinama automati\u0161kai."
     }
   },
   "config_panel": {
     "media": {
-      "recordings_title": "X-Sense įrašai",
-      "no_cached_recordings": "Talpykloje dar nerasta įrašų",
-      "no_clips": "Vaizdo įrašų nėra",
-      "no_sd_cameras": "Nerasta X-Sense kamerų, palaikančių įrašymą į SD kortelę.",
-      "stale_cache": "Naudojama pasenusi įrašų talpykla: {error}",
-      "refresh_failed": "Nepavyko atnaujinti X-Sense įrašų: {error}",
-      "not_configured": "X-Sense paskyra nesukonfigūruota.",
-      "no_cameras_found_sentence": "Nerasta jokių kamerų."
+      "recordings_title": "X-Sense \u012fra\u0161ai",
+      "no_cached_recordings": "Talpykloje dar nerasta \u012fra\u0161\u0173",
+      "no_clips": "Vaizdo \u012fra\u0161\u0173 n\u0117ra",
+      "no_sd_cameras": "Nerasta X-Sense kamer\u0173, palaikan\u010di\u0173 \u012fra\u0161ym\u0105 \u012f SD kortel\u0119.",
+      "stale_cache": "Naudojama pasenusi \u012fra\u0161\u0173 talpykla: {error}",
+      "refresh_failed": "Nepavyko atnaujinti X-Sense \u012fra\u0161\u0173: {error}",
+      "not_configured": "X-Sense paskyra nesukonfig\u016bruota.",
+      "no_cameras_found_sentence": "Nerasta joki\u0173 kamer\u0173."
     }
   }
 }

@@ -630,6 +630,12 @@
       },
       "reset_co_peak": {
         "name": "Reset CO peak"
+      },
+      "trigger_sos": {
+        "name": "Trigger SOS alarm"
+      },
+      "cancel_sos": {
+        "name": "Cancel SOS alarm"
       }
     },
     "event": {

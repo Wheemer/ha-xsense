@@ -1,1050 +1,1056 @@
 {
   "config": {
     "abort": {
-      "already_configured": "המכשיר כבר מוגדר",
-      "reauth_successful": "האימות מחדש הצליח",
-      "reconfigure_successful": "ההגדרה מחדש הצליחה",
-      "unique_id_mismatch": "יש להתחבר באמצעות אותו חשבון X-Sense המשויך לרשומה זו."
+      "already_configured": "\u05d4\u05de\u05db\u05e9\u05d9\u05e8 \u05db\u05d1\u05e8 \u05de\u05d5\u05d2\u05d3\u05e8",
+      "reauth_successful": "\u05d4\u05d0\u05d9\u05de\u05d5\u05ea \u05de\u05d7\u05d3\u05e9 \u05d4\u05e6\u05dc\u05d9\u05d7",
+      "reconfigure_successful": "\u05d4\u05d4\u05d2\u05d3\u05e8\u05d4 \u05de\u05d7\u05d3\u05e9 \u05d4\u05e6\u05dc\u05d9\u05d7\u05d4",
+      "unique_id_mismatch": "\u05d9\u05e9 \u05dc\u05d4\u05ea\u05d7\u05d1\u05e8 \u05d1\u05d0\u05de\u05e6\u05e2\u05d5\u05ea \u05d0\u05d5\u05ea\u05d5 \u05d7\u05e9\u05d1\u05d5\u05df X-Sense \u05d4\u05de\u05e9\u05d5\u05d9\u05da \u05dc\u05e8\u05e9\u05d5\u05de\u05d4 \u05d6\u05d5."
     },
     "error": {
-      "cannot_connect": "החיבור נכשל",
-      "invalid_auth": "אימות לא חוקי",
-      "unknown": "שגיאה לא צפויה",
-      "house_required": "בחרו לפחות בית אחד."
+      "cannot_connect": "\u05d4\u05d7\u05d9\u05d1\u05d5\u05e8 \u05e0\u05db\u05e9\u05dc",
+      "invalid_auth": "\u05d0\u05d9\u05de\u05d5\u05ea \u05dc\u05d0 \u05d7\u05d5\u05e7\u05d9",
+      "unknown": "\u05e9\u05d2\u05d9\u05d0\u05d4 \u05dc\u05d0 \u05e6\u05e4\u05d5\u05d9\u05d4",
+      "house_required": "\u05d1\u05d7\u05e8\u05d5 \u05dc\u05e4\u05d7\u05d5\u05ea \u05d1\u05d9\u05ea \u05d0\u05d7\u05d3."
     },
     "step": {
       "reauth_confirm": {
-        "description": "היכנס שוב עם חשבון X-Sense שלך.",
+        "description": "\u05d4\u05d9\u05db\u05e0\u05e1 \u05e9\u05d5\u05d1 \u05e2\u05dd \u05d7\u05e9\u05d1\u05d5\u05df X-Sense \u05e9\u05dc\u05da.",
         "data": {
           "email": "E-mail",
-          "password": "סיסמה"
+          "password": "\u05e1\u05d9\u05e1\u05de\u05d4"
         }
       },
       "reconfigure": {
-        "description": "עדכן את חשבון X-Sense המשמש את השילוב הזה.",
+        "description": "\u05e2\u05d3\u05db\u05df \u05d0\u05ea \u05d7\u05e9\u05d1\u05d5\u05df X-Sense \u05d4\u05de\u05e9\u05de\u05e9 \u05d0\u05ea \u05d4\u05e9\u05d9\u05dc\u05d5\u05d1 \u05d4\u05d6\u05d4.",
         "data": {
           "email": "E-mail",
-          "password": "סיסמה"
+          "password": "\u05e1\u05d9\u05e1\u05de\u05d4"
         }
       },
       "user": {
-        "description": "היכנס עם חשבון X-Sense שלך.",
+        "description": "\u05d4\u05d9\u05db\u05e0\u05e1 \u05e2\u05dd \u05d7\u05e9\u05d1\u05d5\u05df X-Sense \u05e9\u05dc\u05da.",
         "data": {
           "email": "E-mail",
-          "password": "סיסמה"
+          "password": "\u05e1\u05d9\u05e1\u05de\u05d4"
         }
       },
       "houses": {
         "data": {
-          "house_ids": "בתים"
+          "house_ids": "\u05d1\u05ea\u05d9\u05dd"
         },
-        "description": "בחרו אילו בתי X-Sense יהיו זמינים ב-Home Assistant."
+        "description": "\u05d1\u05d7\u05e8\u05d5 \u05d0\u05d9\u05dc\u05d5 \u05d1\u05ea\u05d9 X-Sense \u05d9\u05d4\u05d9\u05d5 \u05d6\u05de\u05d9\u05e0\u05d9\u05dd \u05d1-Home Assistant."
       }
     }
   },
   "options": {
     "step": {
       "init": {
-        "description": "מצב הפעלה בלבד הוא ברירת המחדל ומעביר הקלטות דרך Home Assistant בזמן הניגון בלי לשמור קליפים מלאים. בחר שמירת הקלטות מקומית כדי לשמור קליפים במדיה של Home Assistant לפי מגבלות הגיל והגודל שהוגדרו. סנכרון ברקע פועל רק במצב שמירה.",
+        "description": "\u05de\u05e6\u05d1 \u05d4\u05e4\u05e2\u05dc\u05d4 \u05d1\u05dc\u05d1\u05d3 \u05d4\u05d5\u05d0 \u05d1\u05e8\u05d9\u05e8\u05ea \u05d4\u05de\u05d7\u05d3\u05dc \u05d5\u05de\u05e2\u05d1\u05d9\u05e8 \u05d4\u05e7\u05dc\u05d8\u05d5\u05ea \u05d3\u05e8\u05da Home Assistant \u05d1\u05d6\u05de\u05df \u05d4\u05e0\u05d9\u05d2\u05d5\u05df \u05d1\u05dc\u05d9 \u05dc\u05e9\u05de\u05d5\u05e8 \u05e7\u05dc\u05d9\u05e4\u05d9\u05dd \u05de\u05dc\u05d0\u05d9\u05dd. \u05d1\u05d7\u05e8 \u05e9\u05de\u05d9\u05e8\u05ea \u05d4\u05e7\u05dc\u05d8\u05d5\u05ea \u05de\u05e7\u05d5\u05de\u05d9\u05ea \u05db\u05d3\u05d9 \u05dc\u05e9\u05de\u05d5\u05e8 \u05e7\u05dc\u05d9\u05e4\u05d9\u05dd \u05d1\u05de\u05d3\u05d9\u05d4 \u05e9\u05dc Home Assistant \u05dc\u05e4\u05d9 \u05de\u05d2\u05d1\u05dc\u05d5\u05ea \u05d4\u05d2\u05d9\u05dc \u05d5\u05d4\u05d2\u05d5\u05d3\u05dc \u05e9\u05d4\u05d5\u05d2\u05d3\u05e8\u05d5. \u05e1\u05e0\u05db\u05e8\u05d5\u05df \u05d1\u05e8\u05e7\u05e2 \u05e4\u05d5\u05e2\u05dc \u05e8\u05e7 \u05d1\u05de\u05e6\u05d1 \u05e9\u05de\u05d9\u05e8\u05d4.",
         "data": {
-          "recording_media_sync_enabled": "סינכרון מדיה הקלטת",
-          "recording_media_sync_hours": "מרווח סנכרון ברקע",
-          "recording_media_storage_path": "תיקיית מטמון הקלטות",
-          "recording_notification_quality": "איכות הקלטת הודעות",
-          "recording_media_days_order": "סדר יום הקלטה",
-          "recording_media_clips_order": "סדר הקלטת קליפים",
-          "recording_cache_retention_days": "שמירת מטמון הקלטה",
-          "recording_cache_max_size_mb": "גודל מטמון הקלטה מקסימלי",
-          "recording_cache_mode": "מצב אחסון הקלטות"
+          "recording_media_sync_enabled": "\u05e1\u05d9\u05e0\u05db\u05e8\u05d5\u05df \u05de\u05d3\u05d9\u05d4 \u05d4\u05e7\u05dc\u05d8\u05ea",
+          "recording_media_sync_hours": "\u05de\u05e8\u05d5\u05d5\u05d7 \u05e1\u05e0\u05db\u05e8\u05d5\u05df \u05d1\u05e8\u05e7\u05e2",
+          "recording_media_storage_path": "\u05ea\u05d9\u05e7\u05d9\u05d9\u05ea \u05de\u05d8\u05de\u05d5\u05df \u05d4\u05e7\u05dc\u05d8\u05d5\u05ea",
+          "recording_notification_quality": "\u05d0\u05d9\u05db\u05d5\u05ea \u05d4\u05e7\u05dc\u05d8\u05ea \u05d4\u05d5\u05d3\u05e2\u05d5\u05ea",
+          "recording_media_days_order": "\u05e1\u05d3\u05e8 \u05d9\u05d5\u05dd \u05d4\u05e7\u05dc\u05d8\u05d4",
+          "recording_media_clips_order": "\u05e1\u05d3\u05e8 \u05d4\u05e7\u05dc\u05d8\u05ea \u05e7\u05dc\u05d9\u05e4\u05d9\u05dd",
+          "recording_cache_retention_days": "\u05e9\u05de\u05d9\u05e8\u05ea \u05de\u05d8\u05de\u05d5\u05df \u05d4\u05e7\u05dc\u05d8\u05d4",
+          "recording_cache_max_size_mb": "\u05d2\u05d5\u05d3\u05dc \u05de\u05d8\u05de\u05d5\u05df \u05d4\u05e7\u05dc\u05d8\u05d4 \u05de\u05e7\u05e1\u05d9\u05de\u05dc\u05d9",
+          "recording_cache_mode": "\u05de\u05e6\u05d1 \u05d0\u05d7\u05e1\u05d5\u05df \u05d4\u05e7\u05dc\u05d8\u05d5\u05ea"
         },
         "data_description": {
-          "recording_media_sync_enabled": "שמור הקלטות אחרונות באופן אוטומטי. זה משתמש בשטח אחסון ועלול להעיר מצלמות לעתים קרובות יותר.",
-          "recording_media_sync_hours": "באיזו תדירות צריך לרוץ סנכרון התדמית הרגיל ברקע. הקלטות אחרונות נבדקות כל כמה דקות כאשר הסנכרון מופעל.",
-          "recording_media_storage_path": "השתמש בתיקייה תחת /media. סרטונים ותמונות ממוזערות חדשות בקובץ שמור מאוחסנים כאן.",
-          "recording_notification_quality": "HD מעדיף כתובות הקלטה ברזולוציה גבוהה יותר. SD מעדיף רזולוציה רגילה כאשר X-Sense מספק אותה.",
-          "recording_media_days_order": "בחר אם ימים חדשים יותר או ישנים יותר יופיעו תחילה במציג ההקלטות.",
-          "recording_media_clips_order": "בחר אם קליפים חדשים יותר או ישנים יותר יופיעו ראשונים בכל יום.",
-          "recording_cache_retention_days": "מחק הקלטות מקומיות במטמון לאחר ימים רבים כל כך. הקלטות בענן X-Sense וכרטיס SD אינן משתנות.",
-          "recording_cache_max_size_mb": "גודל מטמון מקומי מקסימלי ב-MB. כשמגיעים למגבלה, ההקלטות הפחות נצפו לאחרונה יוסרו תחילה.",
-          "recording_cache_mode": "מצב הפעלה בלבד מעביר מדיית HLS דרך Home Assistant לפי דרישה בלי לשמור קליפים מלאים. מצב שמירה מחזיק עותקים מקומיים לפי המגבלות שלהלן."
+          "recording_media_sync_enabled": "\u05e9\u05de\u05d5\u05e8 \u05d4\u05e7\u05dc\u05d8\u05d5\u05ea \u05d0\u05d7\u05e8\u05d5\u05e0\u05d5\u05ea \u05d1\u05d0\u05d5\u05e4\u05df \u05d0\u05d5\u05d8\u05d5\u05de\u05d8\u05d9. \u05d6\u05d4 \u05de\u05e9\u05ea\u05de\u05e9 \u05d1\u05e9\u05d8\u05d7 \u05d0\u05d7\u05e1\u05d5\u05df \u05d5\u05e2\u05dc\u05d5\u05dc \u05dc\u05d4\u05e2\u05d9\u05e8 \u05de\u05e6\u05dc\u05de\u05d5\u05ea \u05dc\u05e2\u05ea\u05d9\u05dd \u05e7\u05e8\u05d5\u05d1\u05d5\u05ea \u05d9\u05d5\u05ea\u05e8.",
+          "recording_media_sync_hours": "\u05d1\u05d0\u05d9\u05d6\u05d5 \u05ea\u05d3\u05d9\u05e8\u05d5\u05ea \u05e6\u05e8\u05d9\u05da \u05dc\u05e8\u05d5\u05e5 \u05e1\u05e0\u05db\u05e8\u05d5\u05df \u05d4\u05ea\u05d3\u05de\u05d9\u05ea \u05d4\u05e8\u05d2\u05d9\u05dc \u05d1\u05e8\u05e7\u05e2. \u05d4\u05e7\u05dc\u05d8\u05d5\u05ea \u05d0\u05d7\u05e8\u05d5\u05e0\u05d5\u05ea \u05e0\u05d1\u05d3\u05e7\u05d5\u05ea \u05db\u05dc \u05db\u05de\u05d4 \u05d3\u05e7\u05d5\u05ea \u05db\u05d0\u05e9\u05e8 \u05d4\u05e1\u05e0\u05db\u05e8\u05d5\u05df \u05de\u05d5\u05e4\u05e2\u05dc.",
+          "recording_media_storage_path": "\u05d4\u05e9\u05ea\u05de\u05e9 \u05d1\u05ea\u05d9\u05e7\u05d9\u05d9\u05d4 \u05ea\u05d7\u05ea /media. \u05e1\u05e8\u05d8\u05d5\u05e0\u05d9\u05dd \u05d5\u05ea\u05de\u05d5\u05e0\u05d5\u05ea \u05de\u05de\u05d5\u05d6\u05e2\u05e8\u05d5\u05ea \u05d7\u05d3\u05e9\u05d5\u05ea \u05d1\u05e7\u05d5\u05d1\u05e5 \u05e9\u05de\u05d5\u05e8 \u05de\u05d0\u05d5\u05d7\u05e1\u05e0\u05d9\u05dd \u05db\u05d0\u05df.",
+          "recording_notification_quality": "HD \u05de\u05e2\u05d3\u05d9\u05e3 \u05db\u05ea\u05d5\u05d1\u05d5\u05ea \u05d4\u05e7\u05dc\u05d8\u05d4 \u05d1\u05e8\u05d6\u05d5\u05dc\u05d5\u05e6\u05d9\u05d4 \u05d2\u05d1\u05d5\u05d4\u05d4 \u05d9\u05d5\u05ea\u05e8. SD \u05de\u05e2\u05d3\u05d9\u05e3 \u05e8\u05d6\u05d5\u05dc\u05d5\u05e6\u05d9\u05d4 \u05e8\u05d2\u05d9\u05dc\u05d4 \u05db\u05d0\u05e9\u05e8 X-Sense \u05de\u05e1\u05e4\u05e7 \u05d0\u05d5\u05ea\u05d4.",
+          "recording_media_days_order": "\u05d1\u05d7\u05e8 \u05d0\u05dd \u05d9\u05de\u05d9\u05dd \u05d7\u05d3\u05e9\u05d9\u05dd \u05d9\u05d5\u05ea\u05e8 \u05d0\u05d5 \u05d9\u05e9\u05e0\u05d9\u05dd \u05d9\u05d5\u05ea\u05e8 \u05d9\u05d5\u05e4\u05d9\u05e2\u05d5 \u05ea\u05d7\u05d9\u05dc\u05d4 \u05d1\u05de\u05e6\u05d9\u05d2 \u05d4\u05d4\u05e7\u05dc\u05d8\u05d5\u05ea.",
+          "recording_media_clips_order": "\u05d1\u05d7\u05e8 \u05d0\u05dd \u05e7\u05dc\u05d9\u05e4\u05d9\u05dd \u05d7\u05d3\u05e9\u05d9\u05dd \u05d9\u05d5\u05ea\u05e8 \u05d0\u05d5 \u05d9\u05e9\u05e0\u05d9\u05dd \u05d9\u05d5\u05ea\u05e8 \u05d9\u05d5\u05e4\u05d9\u05e2\u05d5 \u05e8\u05d0\u05e9\u05d5\u05e0\u05d9\u05dd \u05d1\u05db\u05dc \u05d9\u05d5\u05dd.",
+          "recording_cache_retention_days": "\u05de\u05d7\u05e7 \u05d4\u05e7\u05dc\u05d8\u05d5\u05ea \u05de\u05e7\u05d5\u05de\u05d9\u05d5\u05ea \u05d1\u05de\u05d8\u05de\u05d5\u05df \u05dc\u05d0\u05d7\u05e8 \u05d9\u05de\u05d9\u05dd \u05e8\u05d1\u05d9\u05dd \u05db\u05dc \u05db\u05da. \u05d4\u05e7\u05dc\u05d8\u05d5\u05ea \u05d1\u05e2\u05e0\u05df X-Sense \u05d5\u05db\u05e8\u05d8\u05d9\u05e1 SD \u05d0\u05d9\u05e0\u05df \u05de\u05e9\u05ea\u05e0\u05d5\u05ea.",
+          "recording_cache_max_size_mb": "\u05d2\u05d5\u05d3\u05dc \u05de\u05d8\u05de\u05d5\u05df \u05de\u05e7\u05d5\u05de\u05d9 \u05de\u05e7\u05e1\u05d9\u05de\u05dc\u05d9 \u05d1-MB. \u05db\u05e9\u05de\u05d2\u05d9\u05e2\u05d9\u05dd \u05dc\u05de\u05d2\u05d1\u05dc\u05d4, \u05d4\u05d4\u05e7\u05dc\u05d8\u05d5\u05ea \u05d4\u05e4\u05d7\u05d5\u05ea \u05e0\u05e6\u05e4\u05d5 \u05dc\u05d0\u05d7\u05e8\u05d5\u05e0\u05d4 \u05d9\u05d5\u05e1\u05e8\u05d5 \u05ea\u05d7\u05d9\u05dc\u05d4.",
+          "recording_cache_mode": "\u05de\u05e6\u05d1 \u05d4\u05e4\u05e2\u05dc\u05d4 \u05d1\u05dc\u05d1\u05d3 \u05de\u05e2\u05d1\u05d9\u05e8 \u05de\u05d3\u05d9\u05d9\u05ea HLS \u05d3\u05e8\u05da Home Assistant \u05dc\u05e4\u05d9 \u05d3\u05e8\u05d9\u05e9\u05d4 \u05d1\u05dc\u05d9 \u05dc\u05e9\u05de\u05d5\u05e8 \u05e7\u05dc\u05d9\u05e4\u05d9\u05dd \u05de\u05dc\u05d0\u05d9\u05dd. \u05de\u05e6\u05d1 \u05e9\u05de\u05d9\u05e8\u05d4 \u05de\u05d7\u05d6\u05d9\u05e7 \u05e2\u05d5\u05ea\u05e7\u05d9\u05dd \u05de\u05e7\u05d5\u05de\u05d9\u05d9\u05dd \u05dc\u05e4\u05d9 \u05d4\u05de\u05d2\u05d1\u05dc\u05d5\u05ea \u05e9\u05dc\u05d4\u05dc\u05df."
         },
         "menu_options": {
-          "backup": "גיבוי",
-          "recordings": "הקלטות",
-          "local_mqtt": "MQTT מקומי (SBS50)",
-          "local_mqtt_device": "חיבור המכשיר",
-          "homes": "בתים"
+          "backup": "\u05d2\u05d9\u05d1\u05d5\u05d9",
+          "recordings": "\u05d4\u05e7\u05dc\u05d8\u05d5\u05ea",
+          "local_mqtt": "MQTT \u05de\u05e7\u05d5\u05de\u05d9 (SBS50)",
+          "local_mqtt_device": "\u05d7\u05d9\u05d1\u05d5\u05e8 \u05d4\u05de\u05db\u05e9\u05d9\u05e8",
+          "homes": "\u05d1\u05ea\u05d9\u05dd"
         }
       },
       "backup": {
-        "title": "X-Sense: גיבוי",
-        "description": "[גיבוי](/xsense-backup): ייצוא וייבוא הגדרות.",
+        "title": "X-Sense: \u05d2\u05d9\u05d1\u05d5\u05d9",
+        "description": "[\u05d2\u05d9\u05d1\u05d5\u05d9](/xsense-backup): \u05d9\u05d9\u05e6\u05d5\u05d0 \u05d5\u05d9\u05d9\u05d1\u05d5\u05d0 \u05d4\u05d2\u05d3\u05e8\u05d5\u05ea.",
         "data": {
-          "backup_panel_enabled": "הצגת לוח הגיבוי"
+          "backup_panel_enabled": "\u05d4\u05e6\u05d2\u05ea \u05dc\u05d5\u05d7 \u05d4\u05d2\u05d9\u05d1\u05d5\u05d9"
         }
       },
       "confirm_recording_media_storage_path": {
-        "description": "תיקיית מטמון ההקלטה תשתנה מ-`{old_path}` ל-`{new_path}`. סרטונים ותמונות ממוזערות קיימים במטמון אינם מוזזים אוטומטית. העבר תחילה את התיקיות `hls`, `videos` ו-`thumbs` הקיימות אם ברצונך שהקלטות ישנות המאוחסנות במטמון יישארו זמינות."
+        "description": "\u05ea\u05d9\u05e7\u05d9\u05d9\u05ea \u05de\u05d8\u05de\u05d5\u05df \u05d4\u05d4\u05e7\u05dc\u05d8\u05d4 \u05ea\u05e9\u05ea\u05e0\u05d4 \u05de-`{old_path}` \u05dc-`{new_path}`. \u05e1\u05e8\u05d8\u05d5\u05e0\u05d9\u05dd \u05d5\u05ea\u05de\u05d5\u05e0\u05d5\u05ea \u05de\u05de\u05d5\u05d6\u05e2\u05e8\u05d5\u05ea \u05e7\u05d9\u05d9\u05de\u05d9\u05dd \u05d1\u05de\u05d8\u05de\u05d5\u05df \u05d0\u05d9\u05e0\u05dd \u05de\u05d5\u05d6\u05d6\u05d9\u05dd \u05d0\u05d5\u05d8\u05d5\u05de\u05d8\u05d9\u05ea. \u05d4\u05e2\u05d1\u05e8 \u05ea\u05d7\u05d9\u05dc\u05d4 \u05d0\u05ea \u05d4\u05ea\u05d9\u05e7\u05d9\u05d5\u05ea `hls`, `videos` \u05d5-`thumbs` \u05d4\u05e7\u05d9\u05d9\u05de\u05d5\u05ea \u05d0\u05dd \u05d1\u05e8\u05e6\u05d5\u05e0\u05da \u05e9\u05d4\u05e7\u05dc\u05d8\u05d5\u05ea \u05d9\u05e9\u05e0\u05d5\u05ea \u05d4\u05de\u05d0\u05d5\u05d7\u05e1\u05e0\u05d5\u05ea \u05d1\u05de\u05d8\u05de\u05d5\u05df \u05d9\u05d9\u05e9\u05d0\u05e8\u05d5 \u05d6\u05de\u05d9\u05e0\u05d5\u05ea."
       },
       "local_mqtt": {
-        "title": "MQTT מקומי (SBS50)",
-        "description": "מצב MQTT מקומי בלבד חל על הגלאים הנתמכים בתחנת SBS50 זו. הפקדים והמדידות שלהם הזמינים רק בענן לא יהיו זמינים; תחנות אחרות ומצלמות ישמרו על החיבור לענן.",
+        "title": "MQTT \u05de\u05e7\u05d5\u05de\u05d9 (SBS50)",
+        "description": "\u05de\u05e6\u05d1 MQTT \u05de\u05e7\u05d5\u05de\u05d9 \u05d1\u05dc\u05d1\u05d3 \u05d7\u05dc \u05e2\u05dc \u05d4\u05d2\u05dc\u05d0\u05d9\u05dd \u05d4\u05e0\u05ea\u05de\u05db\u05d9\u05dd \u05d1\u05ea\u05d7\u05e0\u05ea SBS50 \u05d6\u05d5. \u05d4\u05e4\u05e7\u05d3\u05d9\u05dd \u05d5\u05d4\u05de\u05d3\u05d9\u05d3\u05d5\u05ea \u05e9\u05dc\u05d4\u05dd \u05d4\u05d6\u05de\u05d9\u05e0\u05d9\u05dd \u05e8\u05e7 \u05d1\u05e2\u05e0\u05df \u05dc\u05d0 \u05d9\u05d4\u05d9\u05d5 \u05d6\u05de\u05d9\u05e0\u05d9\u05dd; \u05ea\u05d7\u05e0\u05d5\u05ea \u05d0\u05d7\u05e8\u05d5\u05ea \u05d5\u05de\u05e6\u05dc\u05de\u05d5\u05ea \u05d9\u05e9\u05de\u05e8\u05d5 \u05e2\u05dc \u05d4\u05d7\u05d9\u05d1\u05d5\u05e8 \u05dc\u05e2\u05e0\u05df.",
         "data": {
-          "station": "תחנת בסיס",
-          "change_broker": "שינוי הגדרות המתווך השמורות",
-          "local_only": "שימוש ב-MQTT מקומי בלבד עבור SBS50 זו"
+          "station": "\u05ea\u05d7\u05e0\u05ea \u05d1\u05e1\u05d9\u05e1",
+          "change_broker": "\u05e9\u05d9\u05e0\u05d5\u05d9 \u05d4\u05d2\u05d3\u05e8\u05d5\u05ea \u05d4\u05de\u05ea\u05d5\u05d5\u05da \u05d4\u05e9\u05de\u05d5\u05e8\u05d5\u05ea",
+          "local_only": "\u05e9\u05d9\u05de\u05d5\u05e9 \u05d1-MQTT \u05de\u05e7\u05d5\u05de\u05d9 \u05d1\u05dc\u05d1\u05d3 \u05e2\u05d1\u05d5\u05e8 SBS50 \u05d6\u05d5"
         }
       },
       "local_mqtt_path": {
-        "title": "MQTT מקומי (SBS50)",
-        "description": "השאירו את ההגדרות אם התחנה כבר מפרסמת למתווך של Home Assistant. שנו אותן רק לפי הצורך.",
+        "title": "MQTT \u05de\u05e7\u05d5\u05de\u05d9 (SBS50)",
+        "description": "\u05d4\u05e9\u05d0\u05d9\u05e8\u05d5 \u05d0\u05ea \u05d4\u05d4\u05d2\u05d3\u05e8\u05d5\u05ea \u05d0\u05dd \u05d4\u05ea\u05d7\u05e0\u05d4 \u05db\u05d1\u05e8 \u05de\u05e4\u05e8\u05e1\u05de\u05ea \u05dc\u05de\u05ea\u05d5\u05d5\u05da \u05e9\u05dc Home Assistant. \u05e9\u05e0\u05d5 \u05d0\u05d5\u05ea\u05df \u05e8\u05e7 \u05dc\u05e4\u05d9 \u05d4\u05e6\u05d5\u05e8\u05da.",
         "menu_options": {
-          "local_mqtt_existing": "שימוש בהגדרות הקיימות",
-          "local_mqtt_broker": "שינוי הגדרות המתווך השמורות"
+          "local_mqtt_existing": "\u05e9\u05d9\u05de\u05d5\u05e9 \u05d1\u05d4\u05d2\u05d3\u05e8\u05d5\u05ea \u05d4\u05e7\u05d9\u05d9\u05de\u05d5\u05ea",
+          "local_mqtt_broker": "\u05e9\u05d9\u05e0\u05d5\u05d9 \u05d4\u05d2\u05d3\u05e8\u05d5\u05ea \u05d4\u05de\u05ea\u05d5\u05d5\u05da \u05d4\u05e9\u05de\u05d5\u05e8\u05d5\u05ea"
         }
       },
       "local_mqtt_broker": {
-        "title": "MQTT מקומי (SBS50)",
-        "description": "השתמשו בכתובת IPv4 וביציאה הזמינות ל־SBS50 ובחשבון המתווך שלו. עבור Mosquitto השתמשו בכתובת הרשת המקומית של Home Assistant וביציאה שנחשפה בהגדרות הרשת.",
+        "title": "MQTT \u05de\u05e7\u05d5\u05de\u05d9 (SBS50)",
+        "description": "\u05d4\u05e9\u05ea\u05de\u05e9\u05d5 \u05d1\u05db\u05ea\u05d5\u05d1\u05ea IPv4 \u05d5\u05d1\u05d9\u05e6\u05d9\u05d0\u05d4 \u05d4\u05d6\u05de\u05d9\u05e0\u05d5\u05ea \u05dc\u05beSBS50 \u05d5\u05d1\u05d7\u05e9\u05d1\u05d5\u05df \u05d4\u05de\u05ea\u05d5\u05d5\u05da \u05e9\u05dc\u05d5. \u05e2\u05d1\u05d5\u05e8 Mosquitto \u05d4\u05e9\u05ea\u05de\u05e9\u05d5 \u05d1\u05db\u05ea\u05d5\u05d1\u05ea \u05d4\u05e8\u05e9\u05ea \u05d4\u05de\u05e7\u05d5\u05de\u05d9\u05ea \u05e9\u05dc Home Assistant \u05d5\u05d1\u05d9\u05e6\u05d9\u05d0\u05d4 \u05e9\u05e0\u05d7\u05e9\u05e4\u05d4 \u05d1\u05d4\u05d2\u05d3\u05e8\u05d5\u05ea \u05d4\u05e8\u05e9\u05ea.",
         "data": {
-          "host": "כתובת IPv4 של המתווך",
-          "port": "יציאת המתווך",
-          "username": "שם משתמש",
-          "password": "סיסמה"
+          "host": "\u05db\u05ea\u05d5\u05d1\u05ea IPv4 \u05e9\u05dc \u05d4\u05de\u05ea\u05d5\u05d5\u05da",
+          "port": "\u05d9\u05e6\u05d9\u05d0\u05ea \u05d4\u05de\u05ea\u05d5\u05d5\u05da",
+          "username": "\u05e9\u05dd \u05de\u05e9\u05ea\u05de\u05e9",
+          "password": "\u05e1\u05d9\u05e1\u05de\u05d4"
         }
       },
       "local_mqtt_done": {
-        "title": "MQTT מקומי",
-        "description": "תחנת SBS50 אישרה שההגדרות נשמרו. בדקו את החיבור שלה למתווך MQTT ביישום X-Sense."
+        "title": "MQTT \u05de\u05e7\u05d5\u05de\u05d9",
+        "description": "\u05ea\u05d7\u05e0\u05ea SBS50 \u05d0\u05d9\u05e9\u05e8\u05d4 \u05e9\u05d4\u05d4\u05d2\u05d3\u05e8\u05d5\u05ea \u05e0\u05e9\u05de\u05e8\u05d5. \u05d1\u05d3\u05e7\u05d5 \u05d0\u05ea \u05d4\u05d7\u05d9\u05d1\u05d5\u05e8 \u05e9\u05dc\u05d4 \u05dc\u05de\u05ea\u05d5\u05d5\u05da MQTT \u05d1\u05d9\u05d9\u05e9\u05d5\u05dd X-Sense."
       },
       "local_mqtt_device": {
-        "title": "בחירת גלאי",
+        "title": "\u05d1\u05d7\u05d9\u05e8\u05ea \u05d2\u05dc\u05d0\u05d9",
         "data": {
-          "device": "מכשיר"
+          "device": "\u05de\u05db\u05e9\u05d9\u05e8"
         }
       },
       "local_mqtt_transport": {
-        "title": "חיבור המכשיר",
-        "description": "מצב MQTT מקומי בלבד חל על הגלאים הנתמכים בתחנת SBS50 זו. הפקדים והמדידות שלהם הזמינים רק בענן לא יהיו זמינים; תחנות אחרות ומצלמות ישמרו על החיבור לענן.",
+        "title": "\u05d7\u05d9\u05d1\u05d5\u05e8 \u05d4\u05de\u05db\u05e9\u05d9\u05e8",
+        "description": "\u05de\u05e6\u05d1 MQTT \u05de\u05e7\u05d5\u05de\u05d9 \u05d1\u05dc\u05d1\u05d3 \u05d7\u05dc \u05e2\u05dc \u05d4\u05d2\u05dc\u05d0\u05d9\u05dd \u05d4\u05e0\u05ea\u05de\u05db\u05d9\u05dd \u05d1\u05ea\u05d7\u05e0\u05ea SBS50 \u05d6\u05d5. \u05d4\u05e4\u05e7\u05d3\u05d9\u05dd \u05d5\u05d4\u05de\u05d3\u05d9\u05d3\u05d5\u05ea \u05e9\u05dc\u05d4\u05dd \u05d4\u05d6\u05de\u05d9\u05e0\u05d9\u05dd \u05e8\u05e7 \u05d1\u05e2\u05e0\u05df \u05dc\u05d0 \u05d9\u05d4\u05d9\u05d5 \u05d6\u05de\u05d9\u05e0\u05d9\u05dd; \u05ea\u05d7\u05e0\u05d5\u05ea \u05d0\u05d7\u05e8\u05d5\u05ea \u05d5\u05de\u05e6\u05dc\u05de\u05d5\u05ea \u05d9\u05e9\u05de\u05e8\u05d5 \u05e2\u05dc \u05d4\u05d7\u05d9\u05d1\u05d5\u05e8 \u05dc\u05e2\u05e0\u05df.",
         "data": {
-          "local_only": "שימוש ב־MQTT מקומי בלבד"
+          "local_only": "\u05e9\u05d9\u05de\u05d5\u05e9 \u05d1\u05beMQTT \u05de\u05e7\u05d5\u05de\u05d9 \u05d1\u05dc\u05d1\u05d3"
         }
       },
       "houses": {
         "data": {
-          "house_ids": "בתים"
+          "house_ids": "\u05d1\u05ea\u05d9\u05dd"
         },
-        "description": "בחרו אילו בתי X-Sense יישארו זמינים ב-Home Assistant."
+        "description": "\u05d1\u05d7\u05e8\u05d5 \u05d0\u05d9\u05dc\u05d5 \u05d1\u05ea\u05d9 X-Sense \u05d9\u05d9\u05e9\u05d0\u05e8\u05d5 \u05d6\u05de\u05d9\u05e0\u05d9\u05dd \u05d1-Home Assistant."
       }
     },
     "error": {
-      "local_mqtt_unavailable": "תחילה חברו את שילוב MQTT של Home Assistant למתווך.",
-      "local_mqtt_station_not_connected": "תחנת SBS50 טרם דיווחה על חיבור למתווך MQTT. הגלאים שלה ממשיכים להשתמש בענן. נסו שוב לאחר החיבור.",
-      "local_mqtt_invalid_host": "הזינו את כתובת ה־IPv4 של המתווך, לא שם מארח או כתובת URL.",
-      "invalid_recording_media_path": "השתמש בתיקייה תחת /media.",
-      "local_mqtt_failed": "הגדרת MQTT מקומי נכשלה.",
-      "local_mqtt_settings_cloud_required": "הגדרות SBS50 דורשות הפעלת MQTT מחוברת לענן X-Sense.",
-      "local_mqtt_settings_pending": "שינוי הגדרות של SBS50 כבר ממתין לאישור.",
-      "local_mqtt_settings_disconnected": "חיבור MQTT לענן X-Sense נותק לפני שמירת ההגדרות.",
-      "local_mqtt_broker_rejected": "SBS50 דחה את תצורת שרת התיווך.",
-      "local_mqtt_broker_unconfirmed": "SBS50 לא אישר את הגדרות שרת התיווך או את החיבור.",
-      "local_mqtt_broker_firmware_required": "MQTT מקומי דורש קושחת SBS50 בגרסה 1.7.0 או חדשה יותר.",
-      "house_required": "בחרו לפחות בית אחד."
+      "local_mqtt_unavailable": "\u05ea\u05d7\u05d9\u05dc\u05d4 \u05d7\u05d1\u05e8\u05d5 \u05d0\u05ea \u05e9\u05d9\u05dc\u05d5\u05d1 MQTT \u05e9\u05dc Home Assistant \u05dc\u05de\u05ea\u05d5\u05d5\u05da.",
+      "local_mqtt_station_not_connected": "\u05ea\u05d7\u05e0\u05ea SBS50 \u05d8\u05e8\u05dd \u05d3\u05d9\u05d5\u05d5\u05d7\u05d4 \u05e2\u05dc \u05d7\u05d9\u05d1\u05d5\u05e8 \u05dc\u05de\u05ea\u05d5\u05d5\u05da MQTT. \u05d4\u05d2\u05dc\u05d0\u05d9\u05dd \u05e9\u05dc\u05d4 \u05de\u05de\u05e9\u05d9\u05db\u05d9\u05dd \u05dc\u05d4\u05e9\u05ea\u05de\u05e9 \u05d1\u05e2\u05e0\u05df. \u05e0\u05e1\u05d5 \u05e9\u05d5\u05d1 \u05dc\u05d0\u05d7\u05e8 \u05d4\u05d7\u05d9\u05d1\u05d5\u05e8.",
+      "local_mqtt_invalid_host": "\u05d4\u05d6\u05d9\u05e0\u05d5 \u05d0\u05ea \u05db\u05ea\u05d5\u05d1\u05ea \u05d4\u05beIPv4 \u05e9\u05dc \u05d4\u05de\u05ea\u05d5\u05d5\u05da, \u05dc\u05d0 \u05e9\u05dd \u05de\u05d0\u05e8\u05d7 \u05d0\u05d5 \u05db\u05ea\u05d5\u05d1\u05ea URL.",
+      "invalid_recording_media_path": "\u05d4\u05e9\u05ea\u05de\u05e9 \u05d1\u05ea\u05d9\u05e7\u05d9\u05d9\u05d4 \u05ea\u05d7\u05ea /media.",
+      "local_mqtt_failed": "\u05d4\u05d2\u05d3\u05e8\u05ea MQTT \u05de\u05e7\u05d5\u05de\u05d9 \u05e0\u05db\u05e9\u05dc\u05d4.",
+      "local_mqtt_settings_cloud_required": "\u05d4\u05d2\u05d3\u05e8\u05d5\u05ea SBS50 \u05d3\u05d5\u05e8\u05e9\u05d5\u05ea \u05d4\u05e4\u05e2\u05dc\u05ea MQTT \u05de\u05d7\u05d5\u05d1\u05e8\u05ea \u05dc\u05e2\u05e0\u05df X-Sense.",
+      "local_mqtt_settings_pending": "\u05e9\u05d9\u05e0\u05d5\u05d9 \u05d4\u05d2\u05d3\u05e8\u05d5\u05ea \u05e9\u05dc SBS50 \u05db\u05d1\u05e8 \u05de\u05de\u05ea\u05d9\u05df \u05dc\u05d0\u05d9\u05e9\u05d5\u05e8.",
+      "local_mqtt_settings_disconnected": "\u05d7\u05d9\u05d1\u05d5\u05e8 MQTT \u05dc\u05e2\u05e0\u05df X-Sense \u05e0\u05d5\u05ea\u05e7 \u05dc\u05e4\u05e0\u05d9 \u05e9\u05de\u05d9\u05e8\u05ea \u05d4\u05d4\u05d2\u05d3\u05e8\u05d5\u05ea.",
+      "local_mqtt_broker_rejected": "SBS50 \u05d3\u05d7\u05d4 \u05d0\u05ea \u05ea\u05e6\u05d5\u05e8\u05ea \u05e9\u05e8\u05ea \u05d4\u05ea\u05d9\u05d5\u05d5\u05da.",
+      "local_mqtt_broker_unconfirmed": "SBS50 \u05dc\u05d0 \u05d0\u05d9\u05e9\u05e8 \u05d0\u05ea \u05d4\u05d2\u05d3\u05e8\u05d5\u05ea \u05e9\u05e8\u05ea \u05d4\u05ea\u05d9\u05d5\u05d5\u05da \u05d0\u05d5 \u05d0\u05ea \u05d4\u05d7\u05d9\u05d1\u05d5\u05e8.",
+      "local_mqtt_broker_firmware_required": "MQTT \u05de\u05e7\u05d5\u05de\u05d9 \u05d3\u05d5\u05e8\u05e9 \u05e7\u05d5\u05e9\u05d7\u05ea SBS50 \u05d1\u05d2\u05e8\u05e1\u05d4 1.7.0 \u05d0\u05d5 \u05d7\u05d3\u05e9\u05d4 \u05d9\u05d5\u05ea\u05e8.",
+      "house_required": "\u05d1\u05d7\u05e8\u05d5 \u05dc\u05e4\u05d7\u05d5\u05ea \u05d1\u05d9\u05ea \u05d0\u05d7\u05d3."
     },
     "abort": {
-      "local_mqtt_existing": "הגדרות התחנה לא שונו. בהגדרות חיבור ההתקן בחרו MQTT מקומי בלבד עבור גלאים נתמכים.",
-      "local_mqtt_unavailable": "תחילה חברו את שילוב MQTT של Home Assistant למתווך.",
-      "local_mqtt_station_not_connected": "תחנת SBS50 טרם דיווחה על חיבור למתווך MQTT. הגלאים שלה ממשיכים להשתמש בענן. נסו שוב לאחר החיבור.",
-      "no_options": "אין אפשרויות הניתנות להגדרה עבור חשבון X-Sense זה.",
-      "local_mqtt_configured": "ההגדרות נשלחו; יש לבדוק את החיבור באפליקציית X-Sense.",
-      "cannot_connect": "החיבור נכשל",
-      "invalid_auth": "אימות לא חוקי"
+      "local_mqtt_existing": "\u05d4\u05d2\u05d3\u05e8\u05d5\u05ea \u05d4\u05ea\u05d7\u05e0\u05d4 \u05dc\u05d0 \u05e9\u05d5\u05e0\u05d5. \u05d1\u05d4\u05d2\u05d3\u05e8\u05d5\u05ea \u05d7\u05d9\u05d1\u05d5\u05e8 \u05d4\u05d4\u05ea\u05e7\u05df \u05d1\u05d7\u05e8\u05d5 MQTT \u05de\u05e7\u05d5\u05de\u05d9 \u05d1\u05dc\u05d1\u05d3 \u05e2\u05d1\u05d5\u05e8 \u05d2\u05dc\u05d0\u05d9\u05dd \u05e0\u05ea\u05de\u05db\u05d9\u05dd.",
+      "local_mqtt_unavailable": "\u05ea\u05d7\u05d9\u05dc\u05d4 \u05d7\u05d1\u05e8\u05d5 \u05d0\u05ea \u05e9\u05d9\u05dc\u05d5\u05d1 MQTT \u05e9\u05dc Home Assistant \u05dc\u05de\u05ea\u05d5\u05d5\u05da.",
+      "local_mqtt_station_not_connected": "\u05ea\u05d7\u05e0\u05ea SBS50 \u05d8\u05e8\u05dd \u05d3\u05d9\u05d5\u05d5\u05d7\u05d4 \u05e2\u05dc \u05d7\u05d9\u05d1\u05d5\u05e8 \u05dc\u05de\u05ea\u05d5\u05d5\u05da MQTT. \u05d4\u05d2\u05dc\u05d0\u05d9\u05dd \u05e9\u05dc\u05d4 \u05de\u05de\u05e9\u05d9\u05db\u05d9\u05dd \u05dc\u05d4\u05e9\u05ea\u05de\u05e9 \u05d1\u05e2\u05e0\u05df. \u05e0\u05e1\u05d5 \u05e9\u05d5\u05d1 \u05dc\u05d0\u05d7\u05e8 \u05d4\u05d7\u05d9\u05d1\u05d5\u05e8.",
+      "no_options": "\u05d0\u05d9\u05df \u05d0\u05e4\u05e9\u05e8\u05d5\u05d9\u05d5\u05ea \u05d4\u05e0\u05d9\u05ea\u05e0\u05d5\u05ea \u05dc\u05d4\u05d2\u05d3\u05e8\u05d4 \u05e2\u05d1\u05d5\u05e8 \u05d7\u05e9\u05d1\u05d5\u05df X-Sense \u05d6\u05d4.",
+      "local_mqtt_configured": "\u05d4\u05d4\u05d2\u05d3\u05e8\u05d5\u05ea \u05e0\u05e9\u05dc\u05d7\u05d5; \u05d9\u05e9 \u05dc\u05d1\u05d3\u05d5\u05e7 \u05d0\u05ea \u05d4\u05d7\u05d9\u05d1\u05d5\u05e8 \u05d1\u05d0\u05e4\u05dc\u05d9\u05e7\u05e6\u05d9\u05d9\u05ea X-Sense.",
+      "cannot_connect": "\u05d4\u05d7\u05d9\u05d1\u05d5\u05e8 \u05e0\u05db\u05e9\u05dc",
+      "invalid_auth": "\u05d0\u05d9\u05de\u05d5\u05ea \u05dc\u05d0 \u05d7\u05d5\u05e7\u05d9"
     }
   },
   "entity": {
     "binary_sensor": {
       "fault_status": {
-        "name": "תקלה"
+        "name": "\u05ea\u05e7\u05dc\u05d4"
       },
       "connected": {
-        "name": "מחובר"
+        "name": "\u05de\u05d7\u05d5\u05d1\u05e8"
       },
       "mute_status": {
-        "name": "המכשיר מושתק"
+        "name": "\u05d4\u05de\u05db\u05e9\u05d9\u05e8 \u05de\u05d5\u05e9\u05ea\u05e7"
       },
       "activate": {
-        "name": "הופעל"
+        "name": "\u05d4\u05d5\u05e4\u05e2\u05dc"
       },
       "low_co_warning": {
-        "name": "התראה על ריכוז נמוך של פחמן חד־חמצני"
+        "name": "\u05d4\u05ea\u05e8\u05d0\u05d4 \u05e2\u05dc \u05e8\u05d9\u05db\u05d5\u05d6 \u05e0\u05de\u05d5\u05da \u05e9\u05dc \u05e4\u05d7\u05de\u05df \u05d7\u05d3\u05be\u05d7\u05de\u05e6\u05e0\u05d9"
       },
       "alarm_status": {
-        "name": "מצב אזעקה"
+        "name": "\u05de\u05e6\u05d1 \u05d0\u05d6\u05e2\u05e7\u05d4"
       },
       "door": {
-        "name": "דלת"
+        "name": "\u05d3\u05dc\u05ea"
       },
       "mailbox_schedule_active": {
-        "name": "לוח הזמנים של תיבת הדואר פעיל"
+        "name": "\u05dc\u05d5\u05d7 \u05d4\u05d6\u05de\u05e0\u05d9\u05dd \u05e9\u05dc \u05ea\u05d9\u05d1\u05ea \u05d4\u05d3\u05d5\u05d0\u05e8 \u05e4\u05e2\u05d9\u05dc"
       },
       "ac_break": {
-        "name": "אספקת החשמל נותקה"
+        "name": "\u05d0\u05e1\u05e4\u05e7\u05ea \u05d4\u05d7\u05e9\u05de\u05dc \u05e0\u05d5\u05ea\u05e7\u05d4"
       },
       "battery_end_of_use": {
-        "name": "סוף חיי הסוללה"
+        "name": "\u05e1\u05d5\u05e3 \u05d7\u05d9\u05d9 \u05d4\u05e1\u05d5\u05dc\u05dc\u05d4"
       },
       "is_life_end": {
-        "name": "סוף חיי השירות"
+        "name": "\u05e1\u05d5\u05e3 \u05d7\u05d9\u05d9 \u05d4\u05e9\u05d9\u05e8\u05d5\u05ea"
       },
       "armed": {
-        "name": "דרוך"
+        "name": "\u05d3\u05e8\u05d5\u05da"
       },
       "moved": {
-        "name": "זוהתה תנועה"
+        "name": "\u05d6\u05d5\u05d4\u05ea\u05d4 \u05ea\u05e0\u05d5\u05e2\u05d4"
       },
       "usb_charge": {
-        "name": "טעינה דרך USB"
+        "name": "\u05d8\u05e2\u05d9\u05e0\u05d4 \u05d3\u05e8\u05da USB"
       },
       "charging": {
-        "name": "בטעינה"
+        "name": "\u05d1\u05d8\u05e2\u05d9\u05e0\u05d4"
       },
       "camera_sleeping": {
-        "name": "במצב שינה"
+        "name": "\u05d1\u05de\u05e6\u05d1 \u05e9\u05d9\u05e0\u05d4"
       },
       "base_removed": {
-        "name": "תושבת ההתקנה הוסרה"
+        "name": "\u05ea\u05d5\u05e9\u05d1\u05ea \u05d4\u05d4\u05ea\u05e7\u05e0\u05d4 \u05d4\u05d5\u05e1\u05e8\u05d4"
       },
       "activated": {
-        "name": "הופעל"
+        "name": "\u05d4\u05d5\u05e4\u05e2\u05dc"
       },
       "fire_drill_active": {
-        "name": "תרגול אזעקה פעיל"
+        "name": "\u05ea\u05e8\u05d2\u05d5\u05dc \u05d0\u05d6\u05e2\u05e7\u05d4 \u05e4\u05e2\u05d9\u05dc"
       },
       "alarm_active": {
-        "name": "אזעקה פעילה"
+        "name": "\u05d0\u05d6\u05e2\u05e7\u05d4 \u05e4\u05e2\u05d9\u05dc\u05d4"
       },
       "initiative_alarm": {
-        "name": "ההתקן שהפעיל את האזעקה"
+        "name": "\u05d4\u05d4\u05ea\u05e7\u05df \u05e9\u05d4\u05e4\u05e2\u05d9\u05dc \u05d0\u05ea \u05d4\u05d0\u05d6\u05e2\u05e7\u05d4"
       },
       "test_active": {
-        "name": "בדיקת ההתקן פעילה"
+        "name": "\u05d1\u05d3\u05d9\u05e7\u05ea \u05d4\u05d4\u05ea\u05e7\u05df \u05e4\u05e2\u05d9\u05dc\u05d4"
       },
       "mute": {
-        "name": "המכשיר מושתק"
+        "name": "\u05d4\u05de\u05db\u05e9\u05d9\u05e8 \u05de\u05d5\u05e9\u05ea\u05e7"
       },
       "alarm_sound_enabled": {
-        "name": "צליל אזעקה"
+        "name": "\u05e6\u05dc\u05d9\u05dc \u05d0\u05d6\u05e2\u05e7\u05d4"
       },
       "app_tip_enabled": {
-        "name": "התראות היישומון"
+        "name": "\u05d4\u05ea\u05e8\u05d0\u05d5\u05ea \u05d4\u05d9\u05d9\u05e9\u05d5\u05de\u05d5\u05df"
       },
       "schedule_tip_enabled": {
-        "name": "התראות תזמון"
+        "name": "\u05d4\u05ea\u05e8\u05d0\u05d5\u05ea \u05ea\u05d6\u05de\u05d5\u05df"
       },
       "water_alarm_status": {
-        "name": "אזעקת נזילת מים"
+        "name": "\u05d0\u05d6\u05e2\u05e7\u05ea \u05e0\u05d6\u05d9\u05dc\u05ea \u05de\u05d9\u05dd"
       },
       "water_mute_status": {
-        "name": "אזעקת נזילת מים הושתקה"
+        "name": "\u05d0\u05d6\u05e2\u05e7\u05ea \u05e0\u05d6\u05d9\u05dc\u05ea \u05de\u05d9\u05dd \u05d4\u05d5\u05e9\u05ea\u05e7\u05d4"
       },
       "temperature_alarm_status": {
-        "name": "אזעקת טמפרטורה"
+        "name": "\u05d0\u05d6\u05e2\u05e7\u05ea \u05d8\u05de\u05e4\u05e8\u05d8\u05d5\u05e8\u05d4"
       },
       "temperature_mute_status": {
-        "name": "אזעקת טמפרטורה הושתקה"
+        "name": "\u05d0\u05d6\u05e2\u05e7\u05ea \u05d8\u05de\u05e4\u05e8\u05d8\u05d5\u05e8\u05d4 \u05d4\u05d5\u05e9\u05ea\u05e7\u05d4"
       },
       "timezone_enabled": {
-        "name": "אזור הזמן של ההתקן מופעל"
+        "name": "\u05d0\u05d6\u05d5\u05e8 \u05d4\u05d6\u05de\u05df \u05e9\u05dc \u05d4\u05d4\u05ea\u05e7\u05df \u05de\u05d5\u05e4\u05e2\u05dc"
       },
       "timezone_valid": {
-        "name": "אזור הזמן של ההתקן תקין"
+        "name": "\u05d0\u05d6\u05d5\u05e8 \u05d4\u05d6\u05de\u05df \u05e9\u05dc \u05d4\u05d4\u05ea\u05e7\u05df \u05ea\u05e7\u05d9\u05df"
       }
     },
     "button": {
       "gas_drill": {
-        "name": "תרגיל אזעקת גז"
+        "name": "\u05ea\u05e8\u05d2\u05d9\u05dc \u05d0\u05d6\u05e2\u05e7\u05ea \u05d2\u05d6"
       },
       "co_drill": {
-        "name": "תרגיל אזעקת פחמן חד־חמצני"
+        "name": "\u05ea\u05e8\u05d2\u05d9\u05dc \u05d0\u05d6\u05e2\u05e7\u05ea \u05e4\u05d7\u05de\u05df \u05d7\u05d3\u05be\u05d7\u05de\u05e6\u05e0\u05d9"
       },
       "fire_drill": {
-        "name": "תרגיל אזעקה"
+        "name": "\u05ea\u05e8\u05d2\u05d9\u05dc \u05d0\u05d6\u05e2\u05e7\u05d4"
       },
       "test": {
-        "name": "בדיקת מכשיר"
+        "name": "\u05d1\u05d3\u05d9\u05e7\u05ea \u05de\u05db\u05e9\u05d9\u05e8"
       },
       "mute": {
-        "name": "השתק"
+        "name": "\u05d4\u05e9\u05ea\u05e7"
       },
       "camera_wake": {
-        "name": "הפעלה ממצב שינה"
+        "name": "\u05d4\u05e4\u05e2\u05dc\u05d4 \u05de\u05de\u05e6\u05d1 \u05e9\u05d9\u05e0\u05d4"
       },
       "reset_co_peak": {
-        "name": "איפוס שיא פחמן חד־חמצני"
+        "name": "\u05d0\u05d9\u05e4\u05d5\u05e1 \u05e9\u05d9\u05d0 \u05e4\u05d7\u05de\u05df \u05d7\u05d3\u05be\u05d7\u05de\u05e6\u05e0\u05d9"
+      },
+      "trigger_sos": {
+        "name": "\u05d4\u05e4\u05e2\u05dc\u05ea \u05d0\u05d6\u05e2\u05e7\u05ea SOS"
+      },
+      "cancel_sos": {
+        "name": "\u05d1\u05d9\u05d8\u05d5\u05dc \u05d0\u05d6\u05e2\u05e7\u05ea SOS"
       }
     },
     "event": {
       "ai_detection": {
-        "name": "זיהוי AI"
+        "name": "\u05d6\u05d9\u05d4\u05d5\u05d9 AI"
       },
       "motion": {
-        "name": "תנועה"
+        "name": "\u05ea\u05e0\u05d5\u05e2\u05d4"
       }
     },
     "sensor": {
       "dew_point": {
-        "name": "נקודת טל"
+        "name": "\u05e0\u05e7\u05d5\u05d3\u05ea \u05d8\u05dc"
       },
       "vapor_pressure_deficit": {
         "name": "VPD"
       },
       "device_status": {
-        "name": "מצב מכשיר",
+        "name": "\u05de\u05e6\u05d1 \u05de\u05db\u05e9\u05d9\u05e8",
         "state": {
-          "normal": "רגיל",
-          "low_battery": "סוללה נמוכה",
-          "malfunction": "תקלה",
-          "end_of_life": "סוף חיי השירות"
+          "normal": "\u05e8\u05d2\u05d9\u05dc",
+          "low_battery": "\u05e1\u05d5\u05dc\u05dc\u05d4 \u05e0\u05de\u05d5\u05db\u05d4",
+          "malfunction": "\u05ea\u05e7\u05dc\u05d4",
+          "end_of_life": "\u05e1\u05d5\u05e3 \u05d7\u05d9\u05d9 \u05d4\u05e9\u05d9\u05e8\u05d5\u05ea"
         }
       },
       "alarm_vol": {
-        "name": "עוצמת קול אזעקה"
+        "name": "\u05e2\u05d5\u05e6\u05de\u05ea \u05e7\u05d5\u05dc \u05d0\u05d6\u05e2\u05e7\u05d4"
       },
       "wifi_rssi": {
-        "name": "עוצמת אות Wi-Fi"
+        "name": "\u05e2\u05d5\u05e6\u05de\u05ea \u05d0\u05d5\u05ea Wi-Fi"
       },
       "ip_address": {
-        "name": "כתובת IP"
+        "name": "\u05db\u05ea\u05d5\u05d1\u05ea IP"
       },
       "co_reading": {
-        "name": "קריאת CO"
+        "name": "\u05e7\u05e8\u05d9\u05d0\u05ea CO"
       },
       "co_level": {
-        "name": "רמת CO"
+        "name": "\u05e8\u05de\u05ea CO"
       },
       "peak_co_level": {
-        "name": "רמת CO מרבית"
+        "name": "\u05e8\u05de\u05ea CO \u05de\u05e8\u05d1\u05d9\u05ea"
       },
       "peak_co_level_time": {
-        "name": "מועד רמת CO המרבית"
+        "name": "\u05de\u05d5\u05e2\u05d3 \u05e8\u05de\u05ea CO \u05d4\u05de\u05e8\u05d1\u05d9\u05ea"
       },
       "mcu_sw_version": {
-        "name": "גרסת תוכנה MCU"
+        "name": "\u05d2\u05e8\u05e1\u05ea \u05ea\u05d5\u05db\u05e0\u05d4 MCU"
       },
       "rf_level": {
-        "name": "חוזק אות",
+        "name": "\u05d7\u05d5\u05d6\u05e7 \u05d0\u05d5\u05ea",
         "state": {
-          "no_signal": "אין אות",
-          "weak": "חלש",
-          "moderate": "מתון",
-          "good": "טוב"
+          "no_signal": "\u05d0\u05d9\u05df \u05d0\u05d5\u05ea",
+          "weak": "\u05d7\u05dc\u05e9",
+          "moderate": "\u05de\u05ea\u05d5\u05df",
+          "good": "\u05d8\u05d5\u05d1"
         }
       },
       "sw_version": {
-        "name": "גרסת תוכנה"
+        "name": "\u05d2\u05e8\u05e1\u05ea \u05ea\u05d5\u05db\u05e0\u05d4"
       },
       "voice_vol": {
-        "name": "עוצמת קול"
+        "name": "\u05e2\u05d5\u05e6\u05de\u05ea \u05e7\u05d5\u05dc"
       },
       "wifi_ssid": {
         "name": "SSID"
       },
       "wifi_sw": {
-        "name": "גרסת קושחה של מודול Wi-Fi"
+        "name": "\u05d2\u05e8\u05e1\u05ea \u05e7\u05d5\u05e9\u05d7\u05d4 \u05e9\u05dc \u05de\u05d5\u05d3\u05d5\u05dc Wi-Fi"
       },
       "last_self_test": {
-        "name": "תוצאת בדיקת המכשיר",
+        "name": "\u05ea\u05d5\u05e6\u05d0\u05ea \u05d1\u05d3\u05d9\u05e7\u05ea \u05d4\u05de\u05db\u05e9\u05d9\u05e8",
         "state": {
-          "not_run": "הבדיקה טרם בוצעה",
-          "success": "הצלחה",
-          "failed": "נכשל"
+          "not_run": "\u05d4\u05d1\u05d3\u05d9\u05e7\u05d4 \u05d8\u05e8\u05dd \u05d1\u05d5\u05e6\u05e2\u05d4",
+          "success": "\u05d4\u05e6\u05dc\u05d7\u05d4",
+          "failed": "\u05e0\u05db\u05e9\u05dc"
         }
       },
       "last_self_test_time": {
-        "name": "זמן בדיקת מכשיר"
+        "name": "\u05d6\u05de\u05df \u05d1\u05d3\u05d9\u05e7\u05ea \u05de\u05db\u05e9\u05d9\u05e8"
       },
       "radon": {
-        "name": "ראדון"
+        "name": "\u05e8\u05d0\u05d3\u05d5\u05df"
       },
       "radon_long_term_day": {
-        "name": "ימי ראדון לטווח ארוך"
+        "name": "\u05d9\u05de\u05d9 \u05e8\u05d0\u05d3\u05d5\u05df \u05dc\u05d8\u05d5\u05d5\u05d7 \u05d0\u05e8\u05d5\u05da"
       },
       "radon_1_day": {
-        "name": "רמת ראדון ליום אחד"
+        "name": "\u05e8\u05de\u05ea \u05e8\u05d0\u05d3\u05d5\u05df \u05dc\u05d9\u05d5\u05dd \u05d0\u05d7\u05d3"
       },
       "radon_7_day": {
-        "name": "רמת ראדון ל-7 ימים"
+        "name": "\u05e8\u05de\u05ea \u05e8\u05d0\u05d3\u05d5\u05df \u05dc-7 \u05d9\u05de\u05d9\u05dd"
       },
       "radon_30_day": {
-        "name": "רמת ראדון ל-30 ימים"
+        "name": "\u05e8\u05de\u05ea \u05e8\u05d0\u05d3\u05d5\u05df \u05dc-30 \u05d9\u05de\u05d9\u05dd"
       },
       "radon_90_day": {
-        "name": "רמת ראדון ל-90 ימים"
+        "name": "\u05e8\u05de\u05ea \u05e8\u05d0\u05d3\u05d5\u05df \u05dc-90 \u05d9\u05de\u05d9\u05dd"
       },
       "radon_peak": {
-        "name": "שיא רמת ראדון"
+        "name": "\u05e9\u05d9\u05d0 \u05e8\u05de\u05ea \u05e8\u05d0\u05d3\u05d5\u05df"
       },
       "radon_peak_time": {
-        "name": "זמן שיא רמת ראדון"
+        "name": "\u05d6\u05de\u05df \u05e9\u05d9\u05d0 \u05e8\u05de\u05ea \u05e8\u05d0\u05d3\u05d5\u05df"
       },
       "camera_battery": {
-        "name": "רמת סוללה"
+        "name": "\u05e8\u05de\u05ea \u05e1\u05d5\u05dc\u05dc\u05d4"
       },
       "wifi_rssi_level": {
-        "name": "עוצמת אות Wi-Fi"
+        "name": "\u05e2\u05d5\u05e6\u05de\u05ea \u05d0\u05d5\u05ea Wi-Fi"
       },
       "camera_signal_strength": {
-        "name": "עוצמת אות Wi-Fi"
+        "name": "\u05e2\u05d5\u05e6\u05de\u05ea \u05d0\u05d5\u05ea Wi-Fi"
       },
       "camera_status_code": {
-        "name": "קוד מצב המצלמה"
+        "name": "\u05e7\u05d5\u05d3 \u05de\u05e6\u05d1 \u05d4\u05de\u05e6\u05dc\u05de\u05d4"
       },
       "camera_firmware_version": {
-        "name": "גרסת קושחה"
+        "name": "\u05d2\u05e8\u05e1\u05ea \u05e7\u05d5\u05e9\u05d7\u05d4"
       },
       "camera_firmware_status": {
-        "name": "מצב קושחת המצלמה"
+        "name": "\u05de\u05e6\u05d1 \u05e7\u05d5\u05e9\u05d7\u05ea \u05d4\u05de\u05e6\u05dc\u05de\u05d4"
       },
       "camera_network_name": {
-        "name": "שם רשת Wi-Fi (SSID)"
+        "name": "\u05e9\u05dd \u05e8\u05e9\u05ea Wi-Fi (SSID)"
       },
       "camera_wifi_channel": {
-        "name": "ערוץ Wi-Fi"
+        "name": "\u05e2\u05e8\u05d5\u05e5 Wi-Fi"
       },
       "camera_wired_mac_address": {
-        "name": "כתובת MAC"
+        "name": "\u05db\u05ea\u05d5\u05d1\u05ea MAC"
       },
       "camera_sd_card_status": {
-        "name": "מצב כרטיס SD"
+        "name": "\u05de\u05e6\u05d1 \u05db\u05e8\u05d8\u05d9\u05e1 SD"
       },
       "camera_sd_card_total": {
-        "name": "קיבולת כוללת של כרטיס SD"
+        "name": "\u05e7\u05d9\u05d1\u05d5\u05dc\u05ea \u05db\u05d5\u05dc\u05dc\u05ea \u05e9\u05dc \u05db\u05e8\u05d8\u05d9\u05e1 SD"
       },
       "camera_sd_card_used": {
-        "name": "שטח בשימוש בכרטיס SD"
+        "name": "\u05e9\u05d8\u05d7 \u05d1\u05e9\u05d9\u05de\u05d5\u05e9 \u05d1\u05db\u05e8\u05d8\u05d9\u05e1 SD"
       },
       "camera_activated_time": {
-        "name": "מועד הפעלת המצלמה"
+        "name": "\u05de\u05d5\u05e2\u05d3 \u05d4\u05e4\u05e2\u05dc\u05ea \u05d4\u05de\u05e6\u05dc\u05de\u05d4"
       },
       "camera_offline_time": {
-        "name": "מועד ניתוק המצלמה"
+        "name": "\u05de\u05d5\u05e2\u05d3 \u05e0\u05d9\u05ea\u05d5\u05e7 \u05d4\u05de\u05e6\u05dc\u05de\u05d4"
       },
       "camera_thumbnail_time": {
-        "name": "מועד התמונה הממוזערת של המצלמה"
+        "name": "\u05de\u05d5\u05e2\u05d3 \u05d4\u05ea\u05de\u05d5\u05e0\u05d4 \u05d4\u05de\u05de\u05d5\u05d6\u05e2\u05e8\u05ea \u05e9\u05dc \u05d4\u05de\u05e6\u05dc\u05de\u05d4"
       },
       "camera_dormancy_wake_time": {
-        "name": "מועד התעוררות המצלמה ממצב שינה"
+        "name": "\u05de\u05d5\u05e2\u05d3 \u05d4\u05ea\u05e2\u05d5\u05e8\u05e8\u05d5\u05ea \u05d4\u05de\u05e6\u05dc\u05de\u05d4 \u05de\u05de\u05e6\u05d1 \u05e9\u05d9\u05e0\u05d4"
       },
       "camera_dormancy_message": {
-        "name": "הודעת מצב שינה של המצלמה"
+        "name": "\u05d4\u05d5\u05d3\u05e2\u05ea \u05de\u05e6\u05d1 \u05e9\u05d9\u05e0\u05d4 \u05e9\u05dc \u05d4\u05de\u05e6\u05dc\u05de\u05d4"
       },
       "camera_time_zone_area": {
-        "name": "אזור הזמן של ההתקן"
+        "name": "\u05d0\u05d6\u05d5\u05e8 \u05d4\u05d6\u05de\u05df \u05e9\u05dc \u05d4\u05d4\u05ea\u05e7\u05df"
       },
       "smoke_edition": {
-        "name": "גרסת גלאי העשן"
+        "name": "\u05d2\u05e8\u05e1\u05ea \u05d2\u05dc\u05d0\u05d9 \u05d4\u05e2\u05e9\u05df"
       },
       "standard": {
-        "name": "תקן אזעקת CO"
+        "name": "\u05ea\u05e7\u05df \u05d0\u05d6\u05e2\u05e7\u05ea CO"
       },
       "check_type": {
-        "name": "סוג הבדיקה"
+        "name": "\u05e1\u05d5\u05d2 \u05d4\u05d1\u05d3\u05d9\u05e7\u05d4"
       },
       "pir_interval": {
-        "name": "מרווח PIR"
+        "name": "\u05de\u05e8\u05d5\u05d5\u05d7 PIR"
       },
       "pir_sensitivity": {
-        "name": "רגישות חיישן"
+        "name": "\u05e8\u05d2\u05d9\u05e9\u05d5\u05ea \u05d7\u05d9\u05d9\u05e9\u05df"
       },
       "silence_time": {
-        "name": "זמן השתקה"
+        "name": "\u05d6\u05de\u05df \u05d4\u05e9\u05ea\u05e7\u05d4"
       },
       "temperature_mute_time": {
-        "name": "זמן השתקת אזעקת טמפרטורה"
+        "name": "\u05d6\u05de\u05df \u05d4\u05e9\u05ea\u05e7\u05ea \u05d0\u05d6\u05e2\u05e7\u05ea \u05d8\u05de\u05e4\u05e8\u05d8\u05d5\u05e8\u05d4"
       },
       "water_mute_time": {
-        "name": "זמן השתקת אזעקת נזילת מים"
+        "name": "\u05d6\u05de\u05df \u05d4\u05e9\u05ea\u05e7\u05ea \u05d0\u05d6\u05e2\u05e7\u05ea \u05e0\u05d6\u05d9\u05dc\u05ea \u05de\u05d9\u05dd"
       },
       "short_warning": {
-        "name": "אזהרת CO לטווח קצר"
+        "name": "\u05d0\u05d6\u05d4\u05e8\u05ea CO \u05dc\u05d8\u05d5\u05d5\u05d7 \u05e7\u05e6\u05e8"
       },
       "short_warning_co": {
-        "name": "רמת אזהרת CO לטווח קצר"
+        "name": "\u05e8\u05de\u05ea \u05d0\u05d6\u05d4\u05e8\u05ea CO \u05dc\u05d8\u05d5\u05d5\u05d7 \u05e7\u05e6\u05e8"
       },
       "long_warning": {
-        "name": "אזהרת CO לטווח ארוך"
+        "name": "\u05d0\u05d6\u05d4\u05e8\u05ea CO \u05dc\u05d8\u05d5\u05d5\u05d7 \u05d0\u05e8\u05d5\u05da"
       },
       "long_warning_co": {
-        "name": "רמת אזהרת CO לטווח ארוך"
+        "name": "\u05e8\u05de\u05ea \u05d0\u05d6\u05d4\u05e8\u05ea CO \u05dc\u05d8\u05d5\u05d5\u05d7 \u05d0\u05e8\u05d5\u05da"
       },
       "alarm_occur": {
-        "name": "אירוע אזעקה"
+        "name": "\u05d0\u05d9\u05e8\u05d5\u05e2 \u05d0\u05d6\u05e2\u05e7\u05d4"
       },
       "alarm_source": {
-        "name": "מקור האזעקה"
+        "name": "\u05de\u05e7\u05d5\u05e8 \u05d4\u05d0\u05d6\u05e2\u05e7\u05d4"
       },
       "re_alarm": {
-        "name": "אזעקה חוזרת"
+        "name": "\u05d0\u05d6\u05e2\u05e7\u05d4 \u05d7\u05d5\u05d6\u05e8\u05ea"
       },
       "time": {
-        "name": "מועד הדיווח"
+        "name": "\u05de\u05d5\u05e2\u05d3 \u05d4\u05d3\u05d9\u05d5\u05d5\u05d7"
       },
       "utc_time": {
-        "name": "זמן UTC"
+        "name": "\u05d6\u05de\u05df UTC"
       },
       "test_time": {
-        "name": "זמן בדיקת מכשיר"
+        "name": "\u05d6\u05de\u05df \u05d1\u05d3\u05d9\u05e7\u05ea \u05de\u05db\u05e9\u05d9\u05e8"
       },
       "timezone": {
-        "name": "אזור הזמן של ההתקן"
+        "name": "\u05d0\u05d6\u05d5\u05e8 \u05d4\u05d6\u05de\u05df \u05e9\u05dc \u05d4\u05d4\u05ea\u05e7\u05df"
       },
       "zone_name": {
-        "name": "אזור הזמן של ההתקן"
+        "name": "\u05d0\u05d6\u05d5\u05e8 \u05d4\u05d6\u05de\u05df \u05e9\u05dc \u05d4\u05d4\u05ea\u05e7\u05df"
       },
       "location": {
-        "name": "מיקום"
+        "name": "\u05de\u05d9\u05e7\u05d5\u05dd"
       },
       "color": {
-        "name": "צבע"
+        "name": "\u05e6\u05d1\u05e2"
       },
       "light_event": {
-        "name": "אירוע תאורה"
+        "name": "\u05d0\u05d9\u05e8\u05d5\u05e2 \u05ea\u05d0\u05d5\u05e8\u05d4"
       },
       "device_type": {
-        "name": "סוג ההתקן"
+        "name": "\u05e1\u05d5\u05d2 \u05d4\u05d4\u05ea\u05e7\u05df"
       },
       "reported_device_type": {
-        "name": "סוג ההתקן שדווח"
+        "name": "\u05e1\u05d5\u05d2 \u05d4\u05d4\u05ea\u05e7\u05df \u05e9\u05d3\u05d5\u05d5\u05d7"
       },
       "category": {
-        "name": "קטגוריה"
+        "name": "\u05e7\u05d8\u05d2\u05d5\u05e8\u05d9\u05d4"
       },
       "safe_mode": {
-        "name": "מצב אבטחה"
+        "name": "\u05de\u05e6\u05d1 \u05d0\u05d1\u05d8\u05d7\u05d4"
       }
     },
     "number": {
       "radon_minimum_threshold": {
-        "name": "סף קו ירוק"
+        "name": "\u05e1\u05e3 \u05e7\u05d5 \u05d9\u05e8\u05d5\u05e7"
       },
       "radon_maximum_threshold": {
-        "name": "סף קו אדום"
+        "name": "\u05e1\u05e3 \u05e7\u05d5 \u05d0\u05d3\u05d5\u05dd"
       },
       "alarm_volume": {
-        "name": "עוצמת קול אזעקה"
+        "name": "\u05e2\u05d5\u05e6\u05de\u05ea \u05e7\u05d5\u05dc \u05d0\u05d6\u05e2\u05e7\u05d4"
       },
       "voice_volume": {
-        "name": "עוצמת קול"
+        "name": "\u05e2\u05d5\u05e6\u05de\u05ea \u05e7\u05d5\u05dc"
       },
       "chirp_volume": {
-        "name": "עוצמת ציוץ"
+        "name": "\u05e2\u05d5\u05e6\u05de\u05ea \u05e6\u05d9\u05d5\u05e5"
       },
       "reminder_volume": {
-        "name": "נפח תזכורת"
+        "name": "\u05e0\u05e4\u05d7 \u05ea\u05d6\u05db\u05d5\u05e8\u05ea"
       },
       "temperature_adjustment": {
-        "name": "כיול טמפרטורה"
+        "name": "\u05db\u05d9\u05d5\u05dc \u05d8\u05de\u05e4\u05e8\u05d8\u05d5\u05e8\u05d4"
       },
       "humidity_adjustment": {
-        "name": "כיול לחות יחסית"
+        "name": "\u05db\u05d9\u05d5\u05dc \u05dc\u05d7\u05d5\u05ea \u05d9\u05d7\u05e1\u05d9\u05ea"
       },
       "warning_period": {
-        "name": "תקופת אזהרה"
+        "name": "\u05ea\u05e7\u05d5\u05e4\u05ea \u05d0\u05d6\u05d4\u05e8\u05d4"
       },
       "temperature_min": {
-        "name": "טווח טמפרטורות מינימום"
+        "name": "\u05d8\u05d5\u05d5\u05d7 \u05d8\u05de\u05e4\u05e8\u05d8\u05d5\u05e8\u05d5\u05ea \u05de\u05d9\u05e0\u05d9\u05de\u05d5\u05dd"
       },
       "temperature_max": {
-        "name": "טווח טמפרטורה מקסימלי"
+        "name": "\u05d8\u05d5\u05d5\u05d7 \u05d8\u05de\u05e4\u05e8\u05d8\u05d5\u05e8\u05d4 \u05de\u05e7\u05e1\u05d9\u05de\u05dc\u05d9"
       },
       "humidity_min": {
-        "name": "מינימום טווח לחות יחסית"
+        "name": "\u05de\u05d9\u05e0\u05d9\u05de\u05d5\u05dd \u05d8\u05d5\u05d5\u05d7 \u05dc\u05d7\u05d5\u05ea \u05d9\u05d7\u05e1\u05d9\u05ea"
       },
       "humidity_max": {
-        "name": "טווח לחות יחסית מקסימום"
+        "name": "\u05d8\u05d5\u05d5\u05d7 \u05dc\u05d7\u05d5\u05ea \u05d9\u05d7\u05e1\u05d9\u05ea \u05de\u05e7\u05e1\u05d9\u05de\u05d5\u05dd"
       },
       "temperature_comfort_min": {
-        "name": "טמפרטורת נוחות מינימום"
+        "name": "\u05d8\u05de\u05e4\u05e8\u05d8\u05d5\u05e8\u05ea \u05e0\u05d5\u05d7\u05d5\u05ea \u05de\u05d9\u05e0\u05d9\u05de\u05d5\u05dd"
       },
       "temperature_comfort_max": {
-        "name": "טמפרטורת נוחות מקסימלית"
+        "name": "\u05d8\u05de\u05e4\u05e8\u05d8\u05d5\u05e8\u05ea \u05e0\u05d5\u05d7\u05d5\u05ea \u05de\u05e7\u05e1\u05d9\u05de\u05dc\u05d9\u05ea"
       },
       "humidity_comfort_min": {
-        "name": "נוחות לחות מינימום"
+        "name": "\u05e0\u05d5\u05d7\u05d5\u05ea \u05dc\u05d7\u05d5\u05ea \u05de\u05d9\u05e0\u05d9\u05de\u05d5\u05dd"
       },
       "humidity_comfort_max": {
-        "name": "נוחות לחות מקסימלית"
+        "name": "\u05e0\u05d5\u05d7\u05d5\u05ea \u05dc\u05d7\u05d5\u05ea \u05de\u05e7\u05e1\u05d9\u05de\u05dc\u05d9\u05ea"
       },
       "detection_sensitivity": {
-        "name": "רגישות זיהוי"
+        "name": "\u05e8\u05d2\u05d9\u05e9\u05d5\u05ea \u05d6\u05d9\u05d4\u05d5\u05d9"
       },
       "driveway_sensitivity": {
-        "name": "רגישות חיישן"
+        "name": "\u05e8\u05d2\u05d9\u05e9\u05d5\u05ea \u05d7\u05d9\u05d9\u05e9\u05df"
       },
       "trigger_brightness": {
-        "name": "הדק בהירות"
+        "name": "\u05d4\u05d3\u05e7 \u05d1\u05d4\u05d9\u05e8\u05d5\u05ea"
       },
       "standby_brightness": {
-        "name": "בהירות במצב המתנה"
+        "name": "\u05d1\u05d4\u05d9\u05e8\u05d5\u05ea \u05d1\u05de\u05e6\u05d1 \u05d4\u05de\u05ea\u05e0\u05d4"
       },
       "camera_alarm_volume": {
-        "name": "עוצמת קול אזעקה"
+        "name": "\u05e2\u05d5\u05e6\u05de\u05ea \u05e7\u05d5\u05dc \u05d0\u05d6\u05e2\u05e7\u05d4"
       },
       "camera_voice_volume": {
-        "name": "עוצמת קול"
+        "name": "\u05e2\u05d5\u05e6\u05de\u05ea \u05e7\u05d5\u05dc"
       },
       "camera_live_speaker_volume": {
-        "name": "עוצמת הרמקול"
+        "name": "\u05e2\u05d5\u05e6\u05de\u05ea \u05d4\u05e8\u05de\u05e7\u05d5\u05dc"
       },
       "camera_alarm_seconds": {
-        "name": "משך האזעקה"
+        "name": "\u05de\u05e9\u05da \u05d4\u05d0\u05d6\u05e2\u05e7\u05d4"
       },
       "camera_night_threshold": {
-        "name": "רגישות ראיית הלילה"
+        "name": "\u05e8\u05d2\u05d9\u05e9\u05d5\u05ea \u05e8\u05d0\u05d9\u05d9\u05ea \u05d4\u05dc\u05d9\u05dc\u05d4"
       },
       "camera_cry_detection_level": {
-        "name": "רגישות זיהוי בכי"
+        "name": "\u05e8\u05d2\u05d9\u05e9\u05d5\u05ea \u05d6\u05d9\u05d4\u05d5\u05d9 \u05d1\u05db\u05d9"
       },
       "camera_cooldown": {
-        "name": "השהיה בין הקלטות"
+        "name": "\u05d4\u05e9\u05d4\u05d9\u05d4 \u05d1\u05d9\u05df \u05d4\u05e7\u05dc\u05d8\u05d5\u05ea"
       },
       "camera_mechanical_ding_dong_duration": {
-        "name": "משך הצלצול המכני"
+        "name": "\u05de\u05e9\u05da \u05d4\u05e6\u05dc\u05e6\u05d5\u05dc \u05d4\u05de\u05db\u05e0\u05d9"
       },
       "radon_alarm_threshold": {
-        "name": "סף אזהרת ראדון"
+        "name": "\u05e1\u05e3 \u05d0\u05d6\u05d4\u05e8\u05ea \u05e8\u05d0\u05d3\u05d5\u05df"
       }
     },
     "select": {
       "alarm_tone": {
-        "name": "צליל אזעקה"
+        "name": "\u05e6\u05dc\u05d9\u05dc \u05d0\u05d6\u05e2\u05e7\u05d4"
       },
       "chirp_tone": {
-        "name": "טון ציוץ"
+        "name": "\u05d8\u05d5\u05df \u05e6\u05d9\u05d5\u05e5"
       },
       "reminder_tone": {
-        "name": "טון תזכורת"
+        "name": "\u05d8\u05d5\u05df \u05ea\u05d6\u05db\u05d5\u05e8\u05ea"
       },
       "alarm_interval": {
-        "name": "מרווח אזעקה"
+        "name": "\u05de\u05e8\u05d5\u05d5\u05d7 \u05d0\u05d6\u05e2\u05e7\u05d4"
       },
       "reminder_time": {
-        "name": "זמן תזכורת"
+        "name": "\u05d6\u05de\u05df \u05ea\u05d6\u05db\u05d5\u05e8\u05ea"
       },
       "mailbox_report_interval": {
-        "name": "מרווח דיווח נתונים"
+        "name": "\u05de\u05e8\u05d5\u05d5\u05d7 \u05d3\u05d9\u05d5\u05d5\u05d7 \u05e0\u05ea\u05d5\u05e0\u05d9\u05dd"
       },
       "temperature_unit": {
-        "name": "יחידת טמפרטורה"
+        "name": "\u05d9\u05d7\u05d9\u05d3\u05ea \u05d8\u05de\u05e4\u05e8\u05d8\u05d5\u05e8\u05d4"
       },
       "radon_unit": {
-        "name": "יחידת ראדון"
+        "name": "\u05d9\u05d7\u05d9\u05d3\u05ea \u05e8\u05d0\u05d3\u05d5\u05df"
       },
       "comfort_type": {
-        "name": "התאם אישית את רמות הנוחות"
+        "name": "\u05d4\u05ea\u05d0\u05dd \u05d0\u05d9\u05e9\u05d9\u05ea \u05d0\u05ea \u05e8\u05de\u05d5\u05ea \u05d4\u05e0\u05d5\u05d7\u05d5\u05ea"
       },
       "led_brightness": {
-        "name": "בהירות LED"
+        "name": "\u05d1\u05d4\u05d9\u05e8\u05d5\u05ea LED"
       },
       "light_motion_on_time": {
-        "name": "משך אור אוטומטי"
+        "name": "\u05de\u05e9\u05da \u05d0\u05d5\u05e8 \u05d0\u05d5\u05d8\u05d5\u05de\u05d8\u05d9"
       },
       "light_scene": {
-        "name": "סצנת אור"
+        "name": "\u05e1\u05e6\u05e0\u05ea \u05d0\u05d5\u05e8"
       },
       "light_app_on_time": {
-        "name": "אפליקציה בזמן"
+        "name": "\u05d0\u05e4\u05dc\u05d9\u05e7\u05e6\u05d9\u05d4 \u05d1\u05d6\u05de\u05df"
       },
       "camera_language": {
-        "name": "שפה"
+        "name": "\u05e9\u05e4\u05d4"
       },
       "camera_recording_resolution": {
-        "name": "רזולוציית ההקלטה"
+        "name": "\u05e8\u05d6\u05d5\u05dc\u05d5\u05e6\u05d9\u05d9\u05ea \u05d4\u05d4\u05e7\u05dc\u05d8\u05d4"
       },
       "camera_motion_sensitivity": {
-        "name": "רגישות זיהוי",
+        "name": "\u05e8\u05d2\u05d9\u05e9\u05d5\u05ea \u05d6\u05d9\u05d4\u05d5\u05d9",
         "state": {
-          "high": "גבוהה",
-          "medium": "בינונית",
-          "low": "נמוכה",
-          "auto": "אוטומטית"
+          "high": "\u05d2\u05d1\u05d5\u05d4\u05d4",
+          "medium": "\u05d1\u05d9\u05e0\u05d5\u05e0\u05d9\u05ea",
+          "low": "\u05e0\u05de\u05d5\u05db\u05d4",
+          "auto": "\u05d0\u05d5\u05d8\u05d5\u05de\u05d8\u05d9\u05ea"
         }
       },
       "camera_video_seconds": {
-        "name": "משך הסרטון"
+        "name": "\u05de\u05e9\u05da \u05d4\u05e1\u05e8\u05d8\u05d5\u05df"
       },
       "camera_antiflicker_rate": {
-        "name": "תדר הבהוב"
+        "name": "\u05ea\u05d3\u05e8 \u05d4\u05d1\u05d4\u05d5\u05d1"
       },
       "camera_default_codec": {
-        "name": "מקודד ברירת המחדל"
+        "name": "\u05de\u05e7\u05d5\u05d3\u05d3 \u05d1\u05e8\u05d9\u05e8\u05ea \u05d4\u05de\u05d7\u05d3\u05dc"
       },
       "camera_motion_tracking_mode": {
-        "name": "מעקב תנועה"
+        "name": "\u05de\u05e2\u05e7\u05d1 \u05ea\u05e0\u05d5\u05e2\u05d4"
       },
       "camera_night_vision_mode": {
-        "name": "מצב ראיית לילה"
+        "name": "\u05de\u05e6\u05d1 \u05e8\u05d0\u05d9\u05d9\u05ea \u05dc\u05d9\u05dc\u05d4"
       },
       "camera_cooldown": {
-        "name": "השהיה בין הקלטות בענן"
+        "name": "\u05d4\u05e9\u05d4\u05d9\u05d4 \u05d1\u05d9\u05df \u05d4\u05e7\u05dc\u05d8\u05d5\u05ea \u05d1\u05e2\u05e0\u05df"
       },
       "camera_doorbell_ring_key": {
-        "name": "צליל פעמון הדלת"
+        "name": "\u05e6\u05dc\u05d9\u05dc \u05e4\u05e2\u05de\u05d5\u05df \u05d4\u05d3\u05dc\u05ea"
       },
       "camera_auto_power_on_capacity": {
-        "name": "רמת סוללה להפעלה אוטומטית"
+        "name": "\u05e8\u05de\u05ea \u05e1\u05d5\u05dc\u05dc\u05d4 \u05dc\u05d4\u05e4\u05e2\u05dc\u05d4 \u05d0\u05d5\u05d8\u05d5\u05de\u05d8\u05d9\u05ea"
       },
       "radon_alarm_monitor_days": {
-        "name": "ימי ניטור ראדון"
+        "name": "\u05d9\u05de\u05d9 \u05e0\u05d9\u05d8\u05d5\u05e8 \u05e8\u05d0\u05d3\u05d5\u05df"
       }
     },
     "switch": {
       "xcg_night_mode": {
-        "name": "מצב לילה"
+        "name": "\u05de\u05e6\u05d1 \u05dc\u05d9\u05dc\u05d4"
       },
       "led_light": {
-        "name": "מחוון LED"
+        "name": "\u05de\u05d7\u05d5\u05d5\u05df LED"
       },
       "light_power": {
-        "name": "תאורה"
+        "name": "\u05ea\u05d0\u05d5\u05e8\u05d4"
       },
       "alarm_enabled": {
-        "name": "אזעקה מופעלת"
+        "name": "\u05d0\u05d6\u05e2\u05e7\u05d4 \u05de\u05d5\u05e4\u05e2\u05dc\u05ea"
       },
       "continued_alarm": {
-        "name": "אזעקה מתמשכת"
+        "name": "\u05d0\u05d6\u05e2\u05e7\u05d4 \u05de\u05ea\u05de\u05e9\u05db\u05ea"
       },
       "mail_notice": {
-        "name": "תזכורת דואר"
+        "name": "\u05ea\u05d6\u05db\u05d5\u05e8\u05ea \u05d3\u05d5\u05d0\u05e8"
       },
       "chirp_tone_enabled": {
-        "name": "צליל קצר מופעל"
+        "name": "\u05e6\u05dc\u05d9\u05dc \u05e7\u05e6\u05e8 \u05de\u05d5\u05e4\u05e2\u05dc"
       },
       "reminder_enabled": {
-        "name": "תזכורת מופעלת"
+        "name": "\u05ea\u05d6\u05db\u05d5\u05e8\u05ea \u05de\u05d5\u05e4\u05e2\u05dc\u05ea"
       },
       "reminder_tone_enabled": {
-        "name": "צליל תזכורת מופעל"
+        "name": "\u05e6\u05dc\u05d9\u05dc \u05ea\u05d6\u05db\u05d5\u05e8\u05ea \u05de\u05d5\u05e4\u05e2\u05dc"
       },
       "await_enabled": {
-        "name": "תאורת המתנה מופעלת"
+        "name": "\u05ea\u05d0\u05d5\u05e8\u05ea \u05d4\u05de\u05ea\u05e0\u05d4 \u05de\u05d5\u05e4\u05e2\u05dc\u05ea"
       },
       "pir_enabled": {
-        "name": "PIR מופעל"
+        "name": "PIR \u05de\u05d5\u05e4\u05e2\u05dc"
       },
       "sunshine_enabled": {
-        "name": "זיהוי אור סביבתי מופעל"
+        "name": "\u05d6\u05d9\u05d4\u05d5\u05d9 \u05d0\u05d5\u05e8 \u05e1\u05d1\u05d9\u05d1\u05ea\u05d9 \u05de\u05d5\u05e4\u05e2\u05dc"
       },
       "key_sound_enabled": {
-        "name": "צלילי מקשים מופעלים"
+        "name": "\u05e6\u05dc\u05d9\u05dc\u05d9 \u05de\u05e7\u05e9\u05d9\u05dd \u05de\u05d5\u05e4\u05e2\u05dc\u05d9\u05dd"
       },
       "warning_enabled": {
-        "name": "אזהרה מופעלת"
+        "name": "\u05d0\u05d6\u05d4\u05e8\u05d4 \u05de\u05d5\u05e4\u05e2\u05dc\u05ea"
       },
       "camera_motion_detection": {
-        "name": "זיהוי תנועה"
+        "name": "\u05d6\u05d9\u05d4\u05d5\u05d9 \u05ea\u05e0\u05d5\u05e2\u05d4"
       },
       "camera_person_detection": {
-        "name": "זיהוי אדם"
+        "name": "\u05d6\u05d9\u05d4\u05d5\u05d9 \u05d0\u05d3\u05dd"
       },
       "camera_video_recording": {
-        "name": "הקלטת וידאו"
+        "name": "\u05d4\u05e7\u05dc\u05d8\u05ea \u05d5\u05d9\u05d3\u05d0\u05d5"
       },
       "camera_night_vision": {
-        "name": "ראיית לילה אוטומטית"
+        "name": "\u05e8\u05d0\u05d9\u05d9\u05ea \u05dc\u05d9\u05dc\u05d4 \u05d0\u05d5\u05d8\u05d5\u05de\u05d8\u05d9\u05ea"
       },
       "camera_recording_light": {
-        "name": "נורית מצב LED"
+        "name": "\u05e0\u05d5\u05e8\u05d9\u05ea \u05de\u05e6\u05d1 LED"
       },
       "camera_alarm": {
-        "name": "אזעקת המצלמה"
+        "name": "\u05d0\u05d6\u05e2\u05e7\u05ea \u05d4\u05de\u05e6\u05dc\u05de\u05d4"
       },
       "camera_mirror_flip": {
-        "name": "סיבוב תמונה"
+        "name": "\u05e1\u05d9\u05d1\u05d5\u05d1 \u05ea\u05de\u05d5\u05e0\u05d4"
       },
       "camera_antiflicker": {
-        "name": "מניעת הבהוב"
+        "name": "\u05de\u05e0\u05d9\u05e2\u05ea \u05d4\u05d1\u05d4\u05d5\u05d1"
       },
       "camera_cry_detection": {
-        "name": "זיהוי בכי"
+        "name": "\u05d6\u05d9\u05d4\u05d5\u05d9 \u05d1\u05db\u05d9"
       },
       "camera_cooldown": {
-        "name": "השהיה בין הקלטות"
+        "name": "\u05d4\u05e9\u05d4\u05d9\u05d4 \u05d1\u05d9\u05df \u05d4\u05e7\u05dc\u05d8\u05d5\u05ea"
       },
       "camera_device_call": {
-        "name": "שיחות ההתקן"
+        "name": "\u05e9\u05d9\u05d7\u05d5\u05ea \u05d4\u05d4\u05ea\u05e7\u05df"
       },
       "camera_ding_dong": {
-        "name": "פעמון מכני"
+        "name": "\u05e4\u05e2\u05de\u05d5\u05df \u05de\u05db\u05e0\u05d9"
       },
       "camera_motion_tracking": {
-        "name": "מעקב תנועה"
+        "name": "\u05de\u05e2\u05e7\u05d1 \u05ea\u05e0\u05d5\u05e2\u05d4"
       },
       "camera_voice_volume": {
-        "name": "עוצמת הקול"
+        "name": "\u05e2\u05d5\u05e6\u05de\u05ea \u05d4\u05e7\u05d5\u05dc"
       },
       "camera_live_audio": {
-        "name": "שמע חי"
+        "name": "\u05e9\u05de\u05e2 \u05d7\u05d9"
       },
       "camera_recording_audio": {
-        "name": "שמע בהקלטה"
+        "name": "\u05e9\u05de\u05e2 \u05d1\u05d4\u05e7\u05dc\u05d8\u05d4"
       },
       "camera_auto_power_on": {
-        "name": "הפעלה אוטומטית"
+        "name": "\u05d4\u05e4\u05e2\u05dc\u05d4 \u05d0\u05d5\u05d8\u05d5\u05de\u05d8\u05d9\u05ea"
       },
       "camera_white_light": {
-        "name": "אור לבן"
+        "name": "\u05d0\u05d5\u05e8 \u05dc\u05d1\u05df"
       },
       "camera_alarm_when_removed": {
-        "name": "אזעקה בעת הסרה"
+        "name": "\u05d0\u05d6\u05e2\u05e7\u05d4 \u05d1\u05e2\u05ea \u05d4\u05e1\u05e8\u05d4"
       },
       "camera_sleep": {
-        "name": "מצב שינה"
+        "name": "\u05de\u05e6\u05d1 \u05e9\u05d9\u05e0\u05d4"
       },
       "camera_ai_notification_person": {
-        "name": "התראת בינה מלאכותית: אדם"
+        "name": "\u05d4\u05ea\u05e8\u05d0\u05ea \u05d1\u05d9\u05e0\u05d4 \u05de\u05dc\u05d0\u05db\u05d5\u05ea\u05d9\u05ea: \u05d0\u05d3\u05dd"
       },
       "camera_ai_notification_pet": {
-        "name": "התראת בינה מלאכותית: חיית מחמד"
+        "name": "\u05d4\u05ea\u05e8\u05d0\u05ea \u05d1\u05d9\u05e0\u05d4 \u05de\u05dc\u05d0\u05db\u05d5\u05ea\u05d9\u05ea: \u05d7\u05d9\u05d9\u05ea \u05de\u05d7\u05de\u05d3"
       },
       "camera_ai_notification_vehicle_enter": {
-        "name": "התראת בינה מלאכותית: כניסת רכב"
+        "name": "\u05d4\u05ea\u05e8\u05d0\u05ea \u05d1\u05d9\u05e0\u05d4 \u05de\u05dc\u05d0\u05db\u05d5\u05ea\u05d9\u05ea: \u05db\u05e0\u05d9\u05e1\u05ea \u05e8\u05db\u05d1"
       },
       "camera_ai_notification_vehicle_out": {
-        "name": "התראת בינה מלאכותית: יציאת רכב"
+        "name": "\u05d4\u05ea\u05e8\u05d0\u05ea \u05d1\u05d9\u05e0\u05d4 \u05de\u05dc\u05d0\u05db\u05d5\u05ea\u05d9\u05ea: \u05d9\u05e6\u05d9\u05d0\u05ea \u05e8\u05db\u05d1"
       },
       "camera_ai_notification_vehicle_held_up": {
-        "name": "התראת בינה מלאכותית: רכב חונה"
+        "name": "\u05d4\u05ea\u05e8\u05d0\u05ea \u05d1\u05d9\u05e0\u05d4 \u05de\u05dc\u05d0\u05db\u05d5\u05ea\u05d9\u05ea: \u05e8\u05db\u05d1 \u05d7\u05d5\u05e0\u05d4"
       },
       "camera_ai_notification_package_exist": {
-        "name": "התראת בינה מלאכותית: חבילה נמצאת"
+        "name": "\u05d4\u05ea\u05e8\u05d0\u05ea \u05d1\u05d9\u05e0\u05d4 \u05de\u05dc\u05d0\u05db\u05d5\u05ea\u05d9\u05ea: \u05d7\u05d1\u05d9\u05dc\u05d4 \u05e0\u05de\u05e6\u05d0\u05ea"
       },
       "camera_ai_notification_package_drop_off": {
-        "name": "התראת בינה מלאכותית: מסירת חבילה"
+        "name": "\u05d4\u05ea\u05e8\u05d0\u05ea \u05d1\u05d9\u05e0\u05d4 \u05de\u05dc\u05d0\u05db\u05d5\u05ea\u05d9\u05ea: \u05de\u05e1\u05d9\u05e8\u05ea \u05d7\u05d1\u05d9\u05dc\u05d4"
       },
       "camera_ai_notification_package_pick_up": {
-        "name": "התראת בינה מלאכותית: איסוף חבילה"
+        "name": "\u05d4\u05ea\u05e8\u05d0\u05ea \u05d1\u05d9\u05e0\u05d4 \u05de\u05dc\u05d0\u05db\u05d5\u05ea\u05d9\u05ea: \u05d0\u05d9\u05e1\u05d5\u05e3 \u05d7\u05d1\u05d9\u05dc\u05d4"
       },
       "camera_ai_notification_other": {
-        "name": "התראות בינה מלאכותית אחרות"
+        "name": "\u05d4\u05ea\u05e8\u05d0\u05d5\u05ea \u05d1\u05d9\u05e0\u05d4 \u05de\u05dc\u05d0\u05db\u05d5\u05ea\u05d9\u05ea \u05d0\u05d7\u05e8\u05d5\u05ea"
       },
       "camera_ai_assistant_person": {
-        "name": "עוזר בינה מלאכותית: אנשים"
+        "name": "\u05e2\u05d5\u05d6\u05e8 \u05d1\u05d9\u05e0\u05d4 \u05de\u05dc\u05d0\u05db\u05d5\u05ea\u05d9\u05ea: \u05d0\u05e0\u05e9\u05d9\u05dd"
       },
       "camera_ai_assistant_pet": {
-        "name": "עוזר בינה מלאכותית: חיות מחמד"
+        "name": "\u05e2\u05d5\u05d6\u05e8 \u05d1\u05d9\u05e0\u05d4 \u05de\u05dc\u05d0\u05db\u05d5\u05ea\u05d9\u05ea: \u05d7\u05d9\u05d5\u05ea \u05de\u05d7\u05de\u05d3"
       },
       "camera_ai_assistant_vehicle": {
-        "name": "עוזר בינה מלאכותית: כלי רכב"
+        "name": "\u05e2\u05d5\u05d6\u05e8 \u05d1\u05d9\u05e0\u05d4 \u05de\u05dc\u05d0\u05db\u05d5\u05ea\u05d9\u05ea: \u05db\u05dc\u05d9 \u05e8\u05db\u05d1"
       },
       "camera_ai_assistant_package": {
-        "name": "עוזר בינה מלאכותית: חבילות"
+        "name": "\u05e2\u05d5\u05d6\u05e8 \u05d1\u05d9\u05e0\u05d4 \u05de\u05dc\u05d0\u05db\u05d5\u05ea\u05d9\u05ea: \u05d7\u05d1\u05d9\u05dc\u05d5\u05ea"
       },
       "low_temperature_alarm_enabled": {
-        "name": "אזעקת טמפרטורה נמוכה"
+        "name": "\u05d0\u05d6\u05e2\u05e7\u05ea \u05d8\u05de\u05e4\u05e8\u05d8\u05d5\u05e8\u05d4 \u05e0\u05de\u05d5\u05db\u05d4"
       },
       "radon_alarm_enabled": {
-        "name": "מצב אזהרת ראדון"
+        "name": "\u05de\u05e6\u05d1 \u05d0\u05d6\u05d4\u05e8\u05ea \u05e8\u05d0\u05d3\u05d5\u05df"
       },
       "motion_walk_test": {
-        "name": "בדיקת תנועה בהליכה"
+        "name": "\u05d1\u05d3\u05d9\u05e7\u05ea \u05ea\u05e0\u05d5\u05e2\u05d4 \u05d1\u05d4\u05dc\u05d9\u05db\u05d4"
       }
     },
     "alarm_control_panel": {
       "alarm": {
-        "name": "אזעקה"
+        "name": "\u05d0\u05d6\u05e2\u05e7\u05d4"
       }
     }
   },
   "exceptions": {
     "station_unavailable": {
-      "message": "תחנת X-Sense אינה זמינה עוד"
+      "message": "\u05ea\u05d7\u05e0\u05ea X-Sense \u05d0\u05d9\u05e0\u05d4 \u05d6\u05de\u05d9\u05e0\u05d4 \u05e2\u05d5\u05d3"
     },
     "entity_unavailable": {
-      "message": "ישות X-Sense אינה זמינה עוד"
+      "message": "\u05d9\u05e9\u05d5\u05ea X-Sense \u05d0\u05d9\u05e0\u05d4 \u05d6\u05de\u05d9\u05e0\u05d4 \u05e2\u05d5\u05d3"
     },
     "mqtt_not_connected": {
-      "message": "MQTT של X-Sense אינו מחובר"
+      "message": "MQTT \u05e9\u05dc X-Sense \u05d0\u05d9\u05e0\u05d5 \u05de\u05d7\u05d5\u05d1\u05e8"
     },
     "safe_mode_publish_failed": {
-      "message": "לא ניתן לפרסם את פקודת מצב האבטחה של X-Sense"
+      "message": "\u05dc\u05d0 \u05e0\u05d9\u05ea\u05df \u05dc\u05e4\u05e8\u05e1\u05dd \u05d0\u05ea \u05e4\u05e7\u05d5\u05d3\u05ea \u05de\u05e6\u05d1 \u05d4\u05d0\u05d1\u05d8\u05d7\u05d4 \u05e9\u05dc X-Sense"
     },
     "force_arm_not_pending": {
-      "message": "אין דריכה כפויה ממתינה ב-X-Sense למצב {mode}"
+      "message": "\u05d0\u05d9\u05df \u05d3\u05e8\u05d9\u05db\u05d4 \u05db\u05e4\u05d5\u05d9\u05d4 \u05de\u05de\u05ea\u05d9\u05e0\u05d4 \u05d1-X-Sense \u05dc\u05de\u05e6\u05d1 {mode}"
     },
     "cooldown_state_unknown": {
-      "message": "לא ידוע אם ההשהיה בין הקלטות ב-X-Sense מופעלת"
+      "message": "\u05dc\u05d0 \u05d9\u05d3\u05d5\u05e2 \u05d0\u05dd \u05d4\u05d4\u05e9\u05d4\u05d9\u05d4 \u05d1\u05d9\u05df \u05d4\u05e7\u05dc\u05d8\u05d5\u05ea \u05d1-X-Sense \u05de\u05d5\u05e4\u05e2\u05dc\u05ea"
     },
     "unsupported_option": {
-      "message": "{option} אינה אפשרות נתמכת של X-Sense"
+      "message": "{option} \u05d0\u05d9\u05e0\u05d4 \u05d0\u05e4\u05e9\u05e8\u05d5\u05ea \u05e0\u05ea\u05de\u05db\u05ea \u05e9\u05dc X-Sense"
     },
     "select_not_writable": {
-      "message": "לא ניתן לשנות את הבחירה ב-X-Sense"
+      "message": "\u05dc\u05d0 \u05e0\u05d9\u05ea\u05df \u05dc\u05e9\u05e0\u05d5\u05ea \u05d0\u05ea \u05d4\u05d1\u05d7\u05d9\u05e8\u05d4 \u05d1-X-Sense"
     },
     "invalid_radon_threshold": {
-      "message": "סף הראדון של X-Sense אינו תקין"
+      "message": "\u05e1\u05e3 \u05d4\u05e8\u05d0\u05d3\u05d5\u05df \u05e9\u05dc X-Sense \u05d0\u05d9\u05e0\u05d5 \u05ea\u05e7\u05d9\u05df"
     },
     "range_pair_missing": {
-      "message": "בהגדרת הטווח של X-Sense חסר הערך המשלים"
+      "message": "\u05d1\u05d4\u05d2\u05d3\u05e8\u05ea \u05d4\u05d8\u05d5\u05d5\u05d7 \u05e9\u05dc X-Sense \u05d7\u05e1\u05e8 \u05d4\u05e2\u05e8\u05da \u05d4\u05de\u05e9\u05dc\u05d9\u05dd"
     },
     "minimum_greater_than_maximum": {
-      "message": "הערך המזערי של X-Sense לא יכול להיות גדול מהמרבי"
+      "message": "\u05d4\u05e2\u05e8\u05da \u05d4\u05de\u05d6\u05e2\u05e8\u05d9 \u05e9\u05dc X-Sense \u05dc\u05d0 \u05d9\u05db\u05d5\u05dc \u05dc\u05d4\u05d9\u05d5\u05ea \u05d2\u05d3\u05d5\u05dc \u05de\u05d4\u05de\u05e8\u05d1\u05d9"
     },
     "light_power_switch_required": {
-      "message": "X-Sense {service} דורש מתג הפעלה לתאורה"
+      "message": "X-Sense {service} \u05d3\u05d5\u05e8\u05e9 \u05de\u05ea\u05d2 \u05d4\u05e4\u05e2\u05dc\u05d4 \u05dc\u05ea\u05d0\u05d5\u05e8\u05d4"
     },
     "sbs50_station_required": {
-      "message": "X-Sense {service} דורש תחנת SBS50"
+      "message": "X-Sense {service} \u05d3\u05d5\u05e8\u05e9 \u05ea\u05d7\u05e0\u05ea SBS50"
     },
     "ids_missing": {
-      "message": "חסרים מזהים עבור X-Sense {service}"
+      "message": "\u05d7\u05e1\u05e8\u05d9\u05dd \u05de\u05d6\u05d4\u05d9\u05dd \u05e2\u05d1\u05d5\u05e8 X-Sense {service}"
     },
     "invalid_schedule_time_format": {
-      "message": "שעת התזמון של X-Sense חייבת להיות בתבנית HH:MM או HHMM"
+      "message": "\u05e9\u05e2\u05ea \u05d4\u05ea\u05d6\u05de\u05d5\u05df \u05e9\u05dc X-Sense \u05d7\u05d9\u05d9\u05d1\u05ea \u05dc\u05d4\u05d9\u05d5\u05ea \u05d1\u05ea\u05d1\u05e0\u05d9\u05ea HH:MM \u05d0\u05d5 HHMM"
     },
     "schedule_time_out_of_range": {
-      "message": "שעת התזמון של X-Sense מחוץ לטווח"
+      "message": "\u05e9\u05e2\u05ea \u05d4\u05ea\u05d6\u05de\u05d5\u05df \u05e9\u05dc X-Sense \u05de\u05d7\u05d5\u05e5 \u05dc\u05d8\u05d5\u05d5\u05d7"
     },
     "schedule_weekday_required": {
-      "message": "תזמון X-Sense חייב לכלול לפחות יום אחד בשבוע"
+      "message": "\u05ea\u05d6\u05de\u05d5\u05df X-Sense \u05d7\u05d9\u05d9\u05d1 \u05dc\u05db\u05dc\u05d5\u05dc \u05dc\u05e4\u05d7\u05d5\u05ea \u05d9\u05d5\u05dd \u05d0\u05d7\u05d3 \u05d1\u05e9\u05d1\u05d5\u05e2"
     },
     "schedule_weekday_range": {
-      "message": "ימי השבוע בתזמון X-Sense חייבים להיות בין 1 ל-7"
+      "message": "\u05d9\u05de\u05d9 \u05d4\u05e9\u05d1\u05d5\u05e2 \u05d1\u05ea\u05d6\u05de\u05d5\u05df X-Sense \u05d7\u05d9\u05d9\u05d1\u05d9\u05dd \u05dc\u05d4\u05d9\u05d5\u05ea \u05d1\u05d9\u05df 1 \u05dc-7"
     },
     "ids_required": {
-      "message": "X-Sense {field} חייב לכלול לפחות מזהה אחד"
+      "message": "X-Sense {field} \u05d7\u05d9\u05d9\u05d1 \u05dc\u05db\u05dc\u05d5\u05dc \u05dc\u05e4\u05d7\u05d5\u05ea \u05de\u05d6\u05d4\u05d4 \u05d0\u05d7\u05d3"
     },
     "subscription_remove_twice": {
-      "message": "לא ניתן להסיר מינוי פעמיים"
+      "message": "\u05dc\u05d0 \u05e0\u05d9\u05ea\u05df \u05dc\u05d4\u05e1\u05d9\u05e8 \u05de\u05d9\u05e0\u05d5\u05d9 \u05e4\u05e2\u05de\u05d9\u05d9\u05dd"
     },
     "mqtt_topic_not_string": {
-      "message": "הנושא חייב להיות מחרוזת טקסט"
+      "message": "\u05d4\u05e0\u05d5\u05e9\u05d0 \u05d7\u05d9\u05d9\u05d1 \u05dc\u05d4\u05d9\u05d5\u05ea \u05de\u05d7\u05e8\u05d5\u05d6\u05ea \u05d8\u05e7\u05e1\u05d8"
     },
     "mqtt_error": {
-      "message": "שגיאה בתקשורת עם MQTT: {error}"
+      "message": "\u05e9\u05d2\u05d9\u05d0\u05d4 \u05d1\u05ea\u05e7\u05e9\u05d5\u05e8\u05ea \u05e2\u05dd MQTT: {error}"
     },
     "recording_cache_failed": {
-      "message": "לא ניתן היה לשמור {failed} הקלטות במטמון. {downloaded} הקלטות הורדו."
+      "message": "\u05dc\u05d0 \u05e0\u05d9\u05ea\u05df \u05d4\u05d9\u05d4 \u05dc\u05e9\u05de\u05d5\u05e8 {failed} \u05d4\u05e7\u05dc\u05d8\u05d5\u05ea \u05d1\u05de\u05d8\u05de\u05d5\u05df. {downloaded} \u05d4\u05e7\u05dc\u05d8\u05d5\u05ea \u05d4\u05d5\u05e8\u05d3\u05d5."
     },
     "force_arm_invalid_link": {
-      "message": "קישור זה לדריכה כפויה של X-Sense אינו תקין."
+      "message": "\u05e7\u05d9\u05e9\u05d5\u05e8 \u05d6\u05d4 \u05dc\u05d3\u05e8\u05d9\u05db\u05d4 \u05db\u05e4\u05d5\u05d9\u05d4 \u05e9\u05dc X-Sense \u05d0\u05d9\u05e0\u05d5 \u05ea\u05e7\u05d9\u05df."
     },
     "force_arm_request_failed": {
-      "message": "הבקשה לדריכה כפויה של X-Sense נכשלה."
+      "message": "\u05d4\u05d1\u05e7\u05e9\u05d4 \u05dc\u05d3\u05e8\u05d9\u05db\u05d4 \u05db\u05e4\u05d5\u05d9\u05d4 \u05e9\u05dc X-Sense \u05e0\u05db\u05e9\u05dc\u05d4."
     },
     "settings_cloud_required": {
-      "message": "הגדרות {device} דורשות הפעלת MQTT מחוברת לענן X-Sense."
+      "message": "\u05d4\u05d2\u05d3\u05e8\u05d5\u05ea {device} \u05d3\u05d5\u05e8\u05e9\u05d5\u05ea \u05d4\u05e4\u05e2\u05dc\u05ea MQTT \u05de\u05d7\u05d5\u05d1\u05e8\u05ea \u05dc\u05e2\u05e0\u05df X-Sense."
     },
     "settings_pending": {
-      "message": "שינוי הגדרות של {device} כבר ממתין לאישור."
+      "message": "\u05e9\u05d9\u05e0\u05d5\u05d9 \u05d4\u05d2\u05d3\u05e8\u05d5\u05ea \u05e9\u05dc {device} \u05db\u05d1\u05e8 \u05de\u05de\u05ea\u05d9\u05df \u05dc\u05d0\u05d9\u05e9\u05d5\u05e8."
     },
     "settings_disconnected": {
-      "message": "חיבור MQTT לענן X-Sense נותק לפני שמירת ההגדרות."
+      "message": "\u05d7\u05d9\u05d1\u05d5\u05e8 MQTT \u05dc\u05e2\u05e0\u05df X-Sense \u05e0\u05d5\u05ea\u05e7 \u05dc\u05e4\u05e0\u05d9 \u05e9\u05de\u05d9\u05e8\u05ea \u05d4\u05d4\u05d2\u05d3\u05e8\u05d5\u05ea."
     },
     "broker_rejected": {
-      "message": "SBS50 דחה את תצורת שרת התיווך."
+      "message": "SBS50 \u05d3\u05d7\u05d4 \u05d0\u05ea \u05ea\u05e6\u05d5\u05e8\u05ea \u05e9\u05e8\u05ea \u05d4\u05ea\u05d9\u05d5\u05d5\u05da."
     },
     "broker_unconfirmed": {
-      "message": "SBS50 לא אישר את הגדרות שרת התיווך או את החיבור."
+      "message": "SBS50 \u05dc\u05d0 \u05d0\u05d9\u05e9\u05e8 \u05d0\u05ea \u05d4\u05d2\u05d3\u05e8\u05d5\u05ea \u05e9\u05e8\u05ea \u05d4\u05ea\u05d9\u05d5\u05d5\u05da \u05d0\u05d5 \u05d0\u05ea \u05d4\u05d7\u05d9\u05d1\u05d5\u05e8."
     },
     "night_schedule_mqtt_required": {
-      "message": "לוחות זמנים ליליים של מכשירים מצומדים דורשים X-Sense MQTT."
+      "message": "\u05dc\u05d5\u05d7\u05d5\u05ea \u05d6\u05de\u05e0\u05d9\u05dd \u05dc\u05d9\u05dc\u05d9\u05d9\u05dd \u05e9\u05dc \u05de\u05db\u05e9\u05d9\u05e8\u05d9\u05dd \u05de\u05e6\u05d5\u05de\u05d3\u05d9\u05dd \u05d3\u05d5\u05e8\u05e9\u05d9\u05dd X-Sense MQTT."
     },
     "night_schedule_pending": {
-      "message": "שינוי לוח זמנים לילי כבר ממתין לאישור."
+      "message": "\u05e9\u05d9\u05e0\u05d5\u05d9 \u05dc\u05d5\u05d7 \u05d6\u05de\u05e0\u05d9\u05dd \u05dc\u05d9\u05dc\u05d9 \u05db\u05d1\u05e8 \u05de\u05de\u05ea\u05d9\u05df \u05dc\u05d0\u05d9\u05e9\u05d5\u05e8."
     },
     "night_schedule_unconfirmed": {
-      "message": "הגלאי לא אישר את לוח הזמנים הלילי."
+      "message": "\u05d4\u05d2\u05dc\u05d0\u05d9 \u05dc\u05d0 \u05d0\u05d9\u05e9\u05e8 \u05d0\u05ea \u05dc\u05d5\u05d7 \u05d4\u05d6\u05de\u05e0\u05d9\u05dd \u05d4\u05dc\u05d9\u05dc\u05d9."
     },
     "setting_unconfirmed": {
-      "message": "{device} לא אישר את שינוי ההגדרה."
+      "message": "{device} \u05dc\u05d0 \u05d0\u05d9\u05e9\u05e8 \u05d0\u05ea \u05e9\u05d9\u05e0\u05d5\u05d9 \u05d4\u05d4\u05d2\u05d3\u05e8\u05d4."
     },
     "invalid_sbs0a_setting": {
-      "message": "הגדרת SBS0A אינה תקינה."
+      "message": "\u05d4\u05d2\u05d3\u05e8\u05ea SBS0A \u05d0\u05d9\u05e0\u05d4 \u05ea\u05e7\u05d9\u05e0\u05d4."
     },
     "local_control_unavailable": {
-      "message": "פקודת MQTT המקומית המתאימה אינה זמינה."
+      "message": "\u05e4\u05e7\u05d5\u05d3\u05ea MQTT \u05d4\u05de\u05e7\u05d5\u05de\u05d9\u05ea \u05d4\u05de\u05ea\u05d0\u05d9\u05de\u05d4 \u05d0\u05d9\u05e0\u05d4 \u05d6\u05de\u05d9\u05e0\u05d4."
     },
     "media_no_camera": {
-      "message": "הקלטות X-Sense אינן זמינות ללא מצלמה נתמכת."
+      "message": "\u05d4\u05e7\u05dc\u05d8\u05d5\u05ea X-Sense \u05d0\u05d9\u05e0\u05df \u05d6\u05de\u05d9\u05e0\u05d5\u05ea \u05dc\u05dc\u05d0 \u05de\u05e6\u05dc\u05de\u05d4 \u05e0\u05ea\u05de\u05db\u05ea."
     },
     "media_unknown_camera": {
-      "message": "מצלמת X-Sense לא מוכרת."
+      "message": "\u05de\u05e6\u05dc\u05de\u05ea X-Sense \u05dc\u05d0 \u05de\u05d5\u05db\u05e8\u05ea."
     },
     "media_unknown_recording": {
-      "message": "הקלטת X-Sense לא מוכרת."
+      "message": "\u05d4\u05e7\u05dc\u05d8\u05ea X-Sense \u05dc\u05d0 \u05de\u05d5\u05db\u05e8\u05ea."
     },
     "media_unknown_identifier": {
-      "message": "מזהה מדיה של הקלטות X-Sense לא מוכר."
+      "message": "\u05de\u05d6\u05d4\u05d4 \u05de\u05d3\u05d9\u05d4 \u05e9\u05dc \u05d4\u05e7\u05dc\u05d8\u05d5\u05ea X-Sense \u05dc\u05d0 \u05de\u05d5\u05db\u05e8."
     },
     "media_invalid_identifier": {
-      "message": "מזהה הקלטת X-Sense אינו תקין."
+      "message": "\u05de\u05d6\u05d4\u05d4 \u05d4\u05e7\u05dc\u05d8\u05ea X-Sense \u05d0\u05d9\u05e0\u05d5 \u05ea\u05e7\u05d9\u05df."
     },
     "media_waiting_sync": {
-      "message": "הקלטת X-Sense ממתינה לסנכרון ברקע."
+      "message": "\u05d4\u05e7\u05dc\u05d8\u05ea X-Sense \u05de\u05de\u05ea\u05d9\u05e0\u05d4 \u05dc\u05e1\u05e0\u05db\u05e8\u05d5\u05df \u05d1\u05e8\u05e7\u05e2."
     },
     "media_playback_url_missing": {
-      "message": "כתובת הניגון של הקלטת X-Sense אינה זמינה."
+      "message": "\u05db\u05ea\u05d5\u05d1\u05ea \u05d4\u05e0\u05d9\u05d2\u05d5\u05df \u05e9\u05dc \u05d4\u05e7\u05dc\u05d8\u05ea X-Sense \u05d0\u05d9\u05e0\u05d4 \u05d6\u05de\u05d9\u05e0\u05d4."
     },
     "media_cached_unavailable": {
-      "message": "ההקלטה שבמטמון אינה זמינה עוד."
+      "message": "\u05d4\u05d4\u05e7\u05dc\u05d8\u05d4 \u05e9\u05d1\u05de\u05d8\u05de\u05d5\u05df \u05d0\u05d9\u05e0\u05d4 \u05d6\u05de\u05d9\u05e0\u05d4 \u05e2\u05d5\u05d3."
     },
     "media_direct_url_missing": {
-      "message": "הקלטת X-Sense לא כללה כתובת מדיה ישירה."
+      "message": "\u05d4\u05e7\u05dc\u05d8\u05ea X-Sense \u05dc\u05d0 \u05db\u05dc\u05dc\u05d4 \u05db\u05ea\u05d5\u05d1\u05ea \u05de\u05d3\u05d9\u05d4 \u05d9\u05e9\u05d9\u05e8\u05d4."
     },
     "media_not_playable": {
-      "message": "הקלטת X-Sense לא הייתה מדיה שניתן לנגן בדפדפן."
+      "message": "\u05d4\u05e7\u05dc\u05d8\u05ea X-Sense \u05dc\u05d0 \u05d4\u05d9\u05d9\u05ea\u05d4 \u05de\u05d3\u05d9\u05d4 \u05e9\u05e0\u05d9\u05ea\u05df \u05dc\u05e0\u05d2\u05df \u05d1\u05d3\u05e4\u05d3\u05e4\u05df."
     },
     "media_not_hls": {
-      "message": "ההקלטה הישירה של X-Sense לא הייתה רשימת ניגון HLS."
+      "message": "\u05d4\u05d4\u05e7\u05dc\u05d8\u05d4 \u05d4\u05d9\u05e9\u05d9\u05e8\u05d4 \u05e9\u05dc X-Sense \u05dc\u05d0 \u05d4\u05d9\u05d9\u05ea\u05d4 \u05e8\u05e9\u05d9\u05de\u05ea \u05e0\u05d9\u05d2\u05d5\u05df HLS."
     },
     "media_cache_failed": {
-      "message": "לא ניתן היה לשמור את הקלטת X-Sense במטמון כמדיה."
+      "message": "\u05dc\u05d0 \u05e0\u05d9\u05ea\u05df \u05d4\u05d9\u05d4 \u05dc\u05e9\u05de\u05d5\u05e8 \u05d0\u05ea \u05d4\u05e7\u05dc\u05d8\u05ea X-Sense \u05d1\u05de\u05d8\u05de\u05d5\u05df \u05db\u05de\u05d3\u05d9\u05d4."
     },
     "media_hls_cache_failed": {
-      "message": "לא ניתן היה לשמור את הקלטת HLS של X-Sense במטמון כמדיה."
+      "message": "\u05dc\u05d0 \u05e0\u05d9\u05ea\u05df \u05d4\u05d9\u05d4 \u05dc\u05e9\u05de\u05d5\u05e8 \u05d0\u05ea \u05d4\u05e7\u05dc\u05d8\u05ea HLS \u05e9\u05dc X-Sense \u05d1\u05de\u05d8\u05de\u05d5\u05df \u05db\u05de\u05d3\u05d9\u05d4."
     },
     "media_hls_cache_empty": {
-      "message": "מטמון הקלטת HLS של X-Sense לא יצר מדיה."
+      "message": "\u05de\u05d8\u05de\u05d5\u05df \u05d4\u05e7\u05dc\u05d8\u05ea HLS \u05e9\u05dc X-Sense \u05dc\u05d0 \u05d9\u05e6\u05e8 \u05de\u05d3\u05d9\u05d4."
     },
     "media_hls_segment_failed": {
-      "message": "לא ניתן היה להכין את המקטע הראשון של הקלטת HLS של X-Sense לניגון."
+      "message": "\u05dc\u05d0 \u05e0\u05d9\u05ea\u05df \u05d4\u05d9\u05d4 \u05dc\u05d4\u05db\u05d9\u05df \u05d0\u05ea \u05d4\u05de\u05e7\u05d8\u05e2 \u05d4\u05e8\u05d0\u05e9\u05d5\u05df \u05e9\u05dc \u05d4\u05e7\u05dc\u05d8\u05ea HLS \u05e9\u05dc X-Sense \u05dc\u05e0\u05d9\u05d2\u05d5\u05df."
     },
     "webrtc_unsupported": {
-      "message": "המצלמה אינה תומכת ב-X-Sense WebRTC."
+      "message": "\u05d4\u05de\u05e6\u05dc\u05de\u05d4 \u05d0\u05d9\u05e0\u05d4 \u05ea\u05d5\u05de\u05db\u05ea \u05d1-X-Sense WebRTC."
     },
     "webrtc_ticket_unavailable": {
-      "message": "לא ניתן היה לקבל כרטיס X-Sense WebRTC."
+      "message": "\u05dc\u05d0 \u05e0\u05d9\u05ea\u05df \u05d4\u05d9\u05d4 \u05dc\u05e7\u05d1\u05dc \u05db\u05e8\u05d8\u05d9\u05e1 X-Sense WebRTC."
     },
     "webrtc_ticket_invalid": {
-      "message": "לא ניתן היה לפענח את כרטיס X-Sense WebRTC."
+      "message": "\u05dc\u05d0 \u05e0\u05d9\u05ea\u05df \u05d4\u05d9\u05d4 \u05dc\u05e4\u05e2\u05e0\u05d7 \u05d0\u05ea \u05db\u05e8\u05d8\u05d9\u05e1 X-Sense WebRTC."
     },
     "webrtc_ticket_expired": {
-      "message": "תוקף כרטיס X-Sense WebRTC פג."
+      "message": "\u05ea\u05d5\u05e7\u05e3 \u05db\u05e8\u05d8\u05d9\u05e1 X-Sense WebRTC \u05e4\u05d2."
     },
     "webrtc_start_failed": {
-      "message": "הפעלת X-Sense WebRTC נכשלה: {error}"
+      "message": "\u05d4\u05e4\u05e2\u05dc\u05ea X-Sense WebRTC \u05e0\u05db\u05e9\u05dc\u05d4: {error}"
     },
     "force_arm_not_pending_home": {
-      "message": "אין דריכה כפויה ממתינה ב-X-Sense למצב בבית"
+      "message": "\u05d0\u05d9\u05df \u05d3\u05e8\u05d9\u05db\u05d4 \u05db\u05e4\u05d5\u05d9\u05d4 \u05de\u05de\u05ea\u05d9\u05e0\u05d4 \u05d1-X-Sense \u05dc\u05de\u05e6\u05d1 \u05d1\u05d1\u05d9\u05ea"
     },
     "force_arm_not_pending_away": {
-      "message": "אין דריכה כפויה ממתינה ב-X-Sense למצב מחוץ לבית"
+      "message": "\u05d0\u05d9\u05df \u05d3\u05e8\u05d9\u05db\u05d4 \u05db\u05e4\u05d5\u05d9\u05d4 \u05de\u05de\u05ea\u05d9\u05e0\u05d4 \u05d1-X-Sense \u05dc\u05de\u05e6\u05d1 \u05de\u05d7\u05d5\u05e5 \u05dc\u05d1\u05d9\u05ea"
     },
     "mqtt_subscription_rejected": {
-      "message": "מנוי MQTT נדחה."
+      "message": "\u05de\u05e0\u05d5\u05d9 MQTT \u05e0\u05d3\u05d7\u05d4."
     },
     "fire_drill_firmware_required": {
-      "message": "תרגיל אזעקת אש דורש קושחת {station} בגרסה {version} או חדשה יותר."
+      "message": "\u05ea\u05e8\u05d2\u05d9\u05dc \u05d0\u05d6\u05e2\u05e7\u05ea \u05d0\u05e9 \u05d3\u05d5\u05e8\u05e9 \u05e7\u05d5\u05e9\u05d7\u05ea {station} \u05d1\u05d2\u05e8\u05e1\u05d4 {version} \u05d0\u05d5 \u05d7\u05d3\u05e9\u05d4 \u05d9\u05d5\u05ea\u05e8."
     },
     "broker_firmware_required": {
-      "message": "MQTT מקומי דורש קושחת SBS50 בגרסה {version} או חדשה יותר."
+      "message": "MQTT \u05de\u05e7\u05d5\u05de\u05d9 \u05d3\u05d5\u05e8\u05e9 \u05e7\u05d5\u05e9\u05d7\u05ea SBS50 \u05d1\u05d2\u05e8\u05e1\u05d4 {version} \u05d0\u05d5 \u05d7\u05d3\u05e9\u05d4 \u05d9\u05d5\u05ea\u05e8."
     },
     "cloud_command_local_only": {
-      "message": "תרגיל אזעקת אש הוא פקודת ענן שאינה זמינה במצב MQTT מקומי בלבד."
+      "message": "\u05ea\u05e8\u05d2\u05d9\u05dc \u05d0\u05d6\u05e2\u05e7\u05ea \u05d0\u05e9 \u05d4\u05d5\u05d0 \u05e4\u05e7\u05d5\u05d3\u05ea \u05e2\u05e0\u05df \u05e9\u05d0\u05d9\u05e0\u05d4 \u05d6\u05de\u05d9\u05e0\u05d4 \u05d1\u05de\u05e6\u05d1 MQTT \u05de\u05e7\u05d5\u05de\u05d9 \u05d1\u05dc\u05d1\u05d3."
     },
     "mute_co_state_unsafe": {
-      "message": "לא ניתן להשתיק את אזעקת {model} במצב CO שדווח."
+      "message": "\u05dc\u05d0 \u05e0\u05d9\u05ea\u05df \u05dc\u05d4\u05e9\u05ea\u05d9\u05e7 \u05d0\u05ea \u05d0\u05d6\u05e2\u05e7\u05ea {model} \u05d1\u05de\u05e6\u05d1 CO \u05e9\u05d3\u05d5\u05d5\u05d7."
     }
   },
   "selector": {
@@ -1056,395 +1062,395 @@
     },
     "recording_media_days_order": {
       "options": {
-        "ascending": "סדר עולה",
-        "descending": "סדר יורד"
+        "ascending": "\u05e1\u05d3\u05e8 \u05e2\u05d5\u05dc\u05d4",
+        "descending": "\u05e1\u05d3\u05e8 \u05d9\u05d5\u05e8\u05d3"
       }
     },
     "recording_media_clips_order": {
       "options": {
-        "ascending": "סדר עולה",
-        "descending": "סדר יורד"
+        "ascending": "\u05e1\u05d3\u05e8 \u05e2\u05d5\u05dc\u05d4",
+        "descending": "\u05e1\u05d3\u05e8 \u05d9\u05d5\u05e8\u05d3"
       }
     },
     "recording_cache_mode": {
       "options": {
-        "playback_only": "הפעלה בלבד",
-        "retained": "שמירת הקלטות מקומית"
+        "playback_only": "\u05d4\u05e4\u05e2\u05dc\u05d4 \u05d1\u05dc\u05d1\u05d3",
+        "retained": "\u05e9\u05de\u05d9\u05e8\u05ea \u05d4\u05e7\u05dc\u05d8\u05d5\u05ea \u05de\u05e7\u05d5\u05de\u05d9\u05ea"
       }
     },
     "force_arm_mode": {
       "options": {
-        "home": "בבית",
-        "away": "מחוץ לבית"
+        "home": "\u05d1\u05d1\u05d9\u05ea",
+        "away": "\u05de\u05d7\u05d5\u05e5 \u05dc\u05d1\u05d9\u05ea"
       }
     },
     "drill_alarm_type": {
       "options": {
-        "smoke": "עשן",
-        "co": "תרגיל אזעקת פחמן חד־חמצני",
-        "gas": "תרגיל אזעקת גז"
+        "smoke": "\u05e2\u05e9\u05df",
+        "co": "\u05ea\u05e8\u05d2\u05d9\u05dc \u05d0\u05d6\u05e2\u05e7\u05ea \u05e4\u05d7\u05de\u05df \u05d7\u05d3\u05be\u05d7\u05de\u05e6\u05e0\u05d9",
+        "gas": "\u05ea\u05e8\u05d2\u05d9\u05dc \u05d0\u05d6\u05e2\u05e7\u05ea \u05d2\u05d6"
       }
     }
   },
   "services": {
     "start_fire_drill": {
-      "name": "התחלת תרגיל אש",
-      "description": "התחילו תרגול באמצעות גלאי תואם. אזעקות מקושרות עשויות לפעול; נדרשת גישה לענן.",
+      "name": "\u05d4\u05ea\u05d7\u05dc\u05ea \u05ea\u05e8\u05d2\u05d9\u05dc \u05d0\u05e9",
+      "description": "\u05d4\u05ea\u05d7\u05d9\u05dc\u05d5 \u05ea\u05e8\u05d2\u05d5\u05dc \u05d1\u05d0\u05de\u05e6\u05e2\u05d5\u05ea \u05d2\u05dc\u05d0\u05d9 \u05ea\u05d5\u05d0\u05dd. \u05d0\u05d6\u05e2\u05e7\u05d5\u05ea \u05de\u05e7\u05d5\u05e9\u05e8\u05d5\u05ea \u05e2\u05e9\u05d5\u05d9\u05d5\u05ea \u05dc\u05e4\u05e2\u05d5\u05dc; \u05e0\u05d3\u05e8\u05e9\u05ea \u05d2\u05d9\u05e9\u05d4 \u05dc\u05e2\u05e0\u05df.",
       "fields": {
         "duration": {
-          "name": "משך בשניות",
-          "description": "משך בשניות: 30, 60, 90, 120, 180, 300."
+          "name": "\u05de\u05e9\u05da \u05d1\u05e9\u05e0\u05d9\u05d5\u05ea",
+          "description": "\u05de\u05e9\u05da \u05d1\u05e9\u05e0\u05d9\u05d5\u05ea: 30, 60, 90, 120, 180, 300."
         },
         "alarm_type": {
-          "name": "סוג אזעקה",
-          "description": "עשן / CO / גז."
+          "name": "\u05e1\u05d5\u05d2 \u05d0\u05d6\u05e2\u05e7\u05d4",
+          "description": "\u05e2\u05e9\u05df / CO / \u05d2\u05d6."
         }
       }
     },
     "stop_fire_drill": {
-      "name": "עצירת תרגיל אש",
-      "description": "עצירת תרגיל SBS50/SBS0A/Wi-Fi, לא השתקת אזעקת עשן אמיתית.",
+      "name": "\u05e2\u05e6\u05d9\u05e8\u05ea \u05ea\u05e8\u05d2\u05d9\u05dc \u05d0\u05e9",
+      "description": "\u05e2\u05e6\u05d9\u05e8\u05ea \u05ea\u05e8\u05d2\u05d9\u05dc SBS50/SBS0A/Wi-Fi, \u05dc\u05d0 \u05d4\u05e9\u05ea\u05e7\u05ea \u05d0\u05d6\u05e2\u05e7\u05ea \u05e2\u05e9\u05df \u05d0\u05de\u05d9\u05ea\u05d9\u05ea.",
       "fields": {
         "alarm_type": {
-          "name": "סוג אזעקה"
+          "name": "\u05e1\u05d5\u05d2 \u05d0\u05d6\u05e2\u05e7\u05d4"
         }
       }
     },
     "set_night_schedule": {
-      "name": "מצב לילה",
-      "description": "מצב לילה: מצב הפעלה; שעת התחלה (HH:MM או HHMM); שעת סיום (HH:MM או HHMM); ימי השבוע (1 = יום ראשון, 7 = שבת).",
+      "name": "\u05de\u05e6\u05d1 \u05dc\u05d9\u05dc\u05d4",
+      "description": "\u05de\u05e6\u05d1 \u05dc\u05d9\u05dc\u05d4: \u05de\u05e6\u05d1 \u05d4\u05e4\u05e2\u05dc\u05d4; \u05e9\u05e2\u05ea \u05d4\u05ea\u05d7\u05dc\u05d4 (HH:MM \u05d0\u05d5 HHMM); \u05e9\u05e2\u05ea \u05e1\u05d9\u05d5\u05dd (HH:MM \u05d0\u05d5 HHMM); \u05d9\u05de\u05d9 \u05d4\u05e9\u05d1\u05d5\u05e2 (1 = \u05d9\u05d5\u05dd \u05e8\u05d0\u05e9\u05d5\u05df, 7 = \u05e9\u05d1\u05ea).",
       "fields": {
         "enabled": {
-          "name": "מצב הפעלה"
+          "name": "\u05de\u05e6\u05d1 \u05d4\u05e4\u05e2\u05dc\u05d4"
         },
         "start_time": {
-          "name": "שעת התחלה (HH:MM או HHMM)"
+          "name": "\u05e9\u05e2\u05ea \u05d4\u05ea\u05d7\u05dc\u05d4 (HH:MM \u05d0\u05d5 HHMM)"
         },
         "end_time": {
-          "name": "שעת סיום (HH:MM או HHMM)"
+          "name": "\u05e9\u05e2\u05ea \u05e1\u05d9\u05d5\u05dd (HH:MM \u05d0\u05d5 HHMM)"
         },
         "days": {
-          "name": "ימי השבוע (1 = יום ראשון, 7 = שבת)"
+          "name": "\u05d9\u05de\u05d9 \u05d4\u05e9\u05d1\u05d5\u05e2 (1 = \u05d9\u05d5\u05dd \u05e8\u05d0\u05e9\u05d5\u05df, 7 = \u05e9\u05d1\u05ea)"
         }
       }
     },
     "force_arm": {
       "fields": {
         "mode": {
-          "name": "מצב דריכה"
+          "name": "\u05de\u05e6\u05d1 \u05d3\u05e8\u05d9\u05db\u05d4"
         }
       },
-      "name": "דריכה כפויה",
-      "description": "אישור בקשת דריכה ממתינה במצב בבית או מחוץ לבית שנחסמה עקב חיישנים פתוחים. החיישנים הפתוחים ייעקפו."
+      "name": "\u05d3\u05e8\u05d9\u05db\u05d4 \u05db\u05e4\u05d5\u05d9\u05d4",
+      "description": "\u05d0\u05d9\u05e9\u05d5\u05e8 \u05d1\u05e7\u05e9\u05ea \u05d3\u05e8\u05d9\u05db\u05d4 \u05de\u05de\u05ea\u05d9\u05e0\u05d4 \u05d1\u05de\u05e6\u05d1 \u05d1\u05d1\u05d9\u05ea \u05d0\u05d5 \u05de\u05d7\u05d5\u05e5 \u05dc\u05d1\u05d9\u05ea \u05e9\u05e0\u05d7\u05e1\u05de\u05d4 \u05e2\u05e7\u05d1 \u05d7\u05d9\u05d9\u05e9\u05e0\u05d9\u05dd \u05e4\u05ea\u05d5\u05d7\u05d9\u05dd. \u05d4\u05d7\u05d9\u05d9\u05e9\u05e0\u05d9\u05dd \u05d4\u05e4\u05ea\u05d5\u05d7\u05d9\u05dd \u05d9\u05d9\u05e2\u05e7\u05e4\u05d5."
     },
     "force_arm_now": {
       "fields": {
         "mode": {
-          "name": "מצב דריכה"
+          "name": "\u05de\u05e6\u05d1 \u05d3\u05e8\u05d9\u05db\u05d4"
         }
       },
-      "name": "דריכה כפויה עכשיו",
-      "description": "דריכה מיידית במצב בבית או מחוץ לבית, תוך עקיפת חיישנים פתוחים וללא בקשת אישור."
+      "name": "\u05d3\u05e8\u05d9\u05db\u05d4 \u05db\u05e4\u05d5\u05d9\u05d4 \u05e2\u05db\u05e9\u05d9\u05d5",
+      "description": "\u05d3\u05e8\u05d9\u05db\u05d4 \u05de\u05d9\u05d9\u05d3\u05d9\u05ea \u05d1\u05de\u05e6\u05d1 \u05d1\u05d1\u05d9\u05ea \u05d0\u05d5 \u05de\u05d7\u05d5\u05e5 \u05dc\u05d1\u05d9\u05ea, \u05ea\u05d5\u05da \u05e2\u05e7\u05d9\u05e4\u05ea \u05d7\u05d9\u05d9\u05e9\u05e0\u05d9\u05dd \u05e4\u05ea\u05d5\u05d7\u05d9\u05dd \u05d5\u05dc\u05dc\u05d0 \u05d1\u05e7\u05e9\u05ea \u05d0\u05d9\u05e9\u05d5\u05e8."
     },
     "trigger_sos": {
-      "name": "הפעלת אזעקת SOS",
-      "description": "הפעלה מיידית של אזעקת SOS ב-SBS50."
+      "name": "\u05d4\u05e4\u05e2\u05dc\u05ea \u05d0\u05d6\u05e2\u05e7\u05ea SOS",
+      "description": "\u05d4\u05e4\u05e2\u05dc\u05d4 \u05de\u05d9\u05d9\u05d3\u05d9\u05ea \u05e9\u05dc \u05d0\u05d6\u05e2\u05e7\u05ea SOS \u05d1-SBS50."
     },
     "cancel_sos": {
-      "name": "ביטול אזעקת SOS",
-      "description": "ביטול אזעקת SOS פעילה ב-SBS50."
+      "name": "\u05d1\u05d9\u05d8\u05d5\u05dc \u05d0\u05d6\u05e2\u05e7\u05ea SOS",
+      "description": "\u05d1\u05d9\u05d8\u05d5\u05dc \u05d0\u05d6\u05e2\u05e7\u05ea SOS \u05e4\u05e2\u05d9\u05dc\u05d4 \u05d1-SBS50."
     },
     "cancel_alarm": {
-      "name": "ביטול אזעקה פעילה",
-      "description": "ביטול אזעקת חיישן פעילה ב-SBS50."
+      "name": "\u05d1\u05d9\u05d8\u05d5\u05dc \u05d0\u05d6\u05e2\u05e7\u05d4 \u05e4\u05e2\u05d9\u05dc\u05d4",
+      "description": "\u05d1\u05d9\u05d8\u05d5\u05dc \u05d0\u05d6\u05e2\u05e7\u05ea \u05d7\u05d9\u05d9\u05e9\u05df \u05e4\u05e2\u05d9\u05dc\u05d4 \u05d1-SBS50."
     },
     "set_sos_sound": {
       "fields": {
         "audible": {
-          "name": "אזעקת SOS קולית"
+          "name": "\u05d0\u05d6\u05e2\u05e7\u05ea SOS \u05e7\u05d5\u05dc\u05d9\u05ea"
         }
       },
-      "name": "הגדרת צליל SOS",
-      "description": "בחירה אם SOS ישתמש רק באורות מהבהבים או יפעיל גם את הזמזם."
+      "name": "\u05d4\u05d2\u05d3\u05e8\u05ea \u05e6\u05dc\u05d9\u05dc SOS",
+      "description": "\u05d1\u05d7\u05d9\u05e8\u05d4 \u05d0\u05dd SOS \u05d9\u05e9\u05ea\u05de\u05e9 \u05e8\u05e7 \u05d1\u05d0\u05d5\u05e8\u05d5\u05ea \u05de\u05d4\u05d1\u05d4\u05d1\u05d9\u05dd \u05d0\u05d5 \u05d9\u05e4\u05e2\u05d9\u05dc \u05d2\u05dd \u05d0\u05ea \u05d4\u05d6\u05de\u05d6\u05dd."
     },
     "refresh_recordings": {
       "fields": {
         "entry_id": {
-          "name": "מזהה רשומת תצורה",
-          "description": "יש להשאיר ריק כדי להחיל על כל חשבונות X-Sense."
+          "name": "\u05de\u05d6\u05d4\u05d4 \u05e8\u05e9\u05d5\u05de\u05ea \u05ea\u05e6\u05d5\u05e8\u05d4",
+          "description": "\u05d9\u05e9 \u05dc\u05d4\u05e9\u05d0\u05d9\u05e8 \u05e8\u05d9\u05e7 \u05db\u05d3\u05d9 \u05dc\u05d4\u05d7\u05d9\u05dc \u05e2\u05dc \u05db\u05dc \u05d7\u05e9\u05d1\u05d5\u05e0\u05d5\u05ea X-Sense."
         }
       },
-      "name": "רענון הקלטות",
-      "description": "רענון אינדקס הקלטות המצלמה המשמש את סרגל הצד ואת דפדפן המדיה."
+      "name": "\u05e8\u05e2\u05e0\u05d5\u05df \u05d4\u05e7\u05dc\u05d8\u05d5\u05ea",
+      "description": "\u05e8\u05e2\u05e0\u05d5\u05df \u05d0\u05d9\u05e0\u05d3\u05e7\u05e1 \u05d4\u05e7\u05dc\u05d8\u05d5\u05ea \u05d4\u05de\u05e6\u05dc\u05de\u05d4 \u05d4\u05de\u05e9\u05de\u05e9 \u05d0\u05ea \u05e1\u05e8\u05d2\u05dc \u05d4\u05e6\u05d3 \u05d5\u05d0\u05ea \u05d3\u05e4\u05d3\u05e4\u05df \u05d4\u05de\u05d3\u05d9\u05d4."
     },
     "cache_recordings": {
       "fields": {
         "entry_id": {
-          "name": "מזהה רשומת תצורה",
-          "description": "יש להשאיר ריק כדי להחיל על כל חשבונות X-Sense."
+          "name": "\u05de\u05d6\u05d4\u05d4 \u05e8\u05e9\u05d5\u05de\u05ea \u05ea\u05e6\u05d5\u05e8\u05d4",
+          "description": "\u05d9\u05e9 \u05dc\u05d4\u05e9\u05d0\u05d9\u05e8 \u05e8\u05d9\u05e7 \u05db\u05d3\u05d9 \u05dc\u05d4\u05d7\u05d9\u05dc \u05e2\u05dc \u05db\u05dc \u05d7\u05e9\u05d1\u05d5\u05e0\u05d5\u05ea X-Sense."
         }
       },
-      "name": "שמירת הקלטות במטמון",
-      "description": "הורדת הקלטות מצלמה לשמירה מקומית. נדרש מצב שמירת הקלטות מקומית."
+      "name": "\u05e9\u05de\u05d9\u05e8\u05ea \u05d4\u05e7\u05dc\u05d8\u05d5\u05ea \u05d1\u05de\u05d8\u05de\u05d5\u05df",
+      "description": "\u05d4\u05d5\u05e8\u05d3\u05ea \u05d4\u05e7\u05dc\u05d8\u05d5\u05ea \u05de\u05e6\u05dc\u05de\u05d4 \u05dc\u05e9\u05de\u05d9\u05e8\u05d4 \u05de\u05e7\u05d5\u05de\u05d9\u05ea. \u05e0\u05d3\u05e8\u05e9 \u05de\u05e6\u05d1 \u05e9\u05de\u05d9\u05e8\u05ea \u05d4\u05e7\u05dc\u05d8\u05d5\u05ea \u05de\u05e7\u05d5\u05de\u05d9\u05ea."
     },
     "clear_recordings_cache": {
       "fields": {
         "entry_id": {
-          "name": "מזהה רשומת תצורה",
-          "description": "יש להשאיר ריק כדי להחיל על כל חשבונות X-Sense."
+          "name": "\u05de\u05d6\u05d4\u05d4 \u05e8\u05e9\u05d5\u05de\u05ea \u05ea\u05e6\u05d5\u05e8\u05d4",
+          "description": "\u05d9\u05e9 \u05dc\u05d4\u05e9\u05d0\u05d9\u05e8 \u05e8\u05d9\u05e7 \u05db\u05d3\u05d9 \u05dc\u05d4\u05d7\u05d9\u05dc \u05e2\u05dc \u05db\u05dc \u05d7\u05e9\u05d1\u05d5\u05e0\u05d5\u05ea X-Sense."
         }
       },
-      "name": "ניקוי מטמון ההקלטות",
-      "description": "מחיקת אינדקסים מקומיים של הקלטות, סרטונים ותמונות ממוזערות. ההקלטות בענן ובכרטיס SD לא ישתנו."
+      "name": "\u05e0\u05d9\u05e7\u05d5\u05d9 \u05de\u05d8\u05de\u05d5\u05df \u05d4\u05d4\u05e7\u05dc\u05d8\u05d5\u05ea",
+      "description": "\u05de\u05d7\u05d9\u05e7\u05ea \u05d0\u05d9\u05e0\u05d3\u05e7\u05e1\u05d9\u05dd \u05de\u05e7\u05d5\u05de\u05d9\u05d9\u05dd \u05e9\u05dc \u05d4\u05e7\u05dc\u05d8\u05d5\u05ea, \u05e1\u05e8\u05d8\u05d5\u05e0\u05d9\u05dd \u05d5\u05ea\u05de\u05d5\u05e0\u05d5\u05ea \u05de\u05de\u05d5\u05d6\u05e2\u05e8\u05d5\u05ea. \u05d4\u05d4\u05e7\u05dc\u05d8\u05d5\u05ea \u05d1\u05e2\u05e0\u05df \u05d5\u05d1\u05db\u05e8\u05d8\u05d9\u05e1 SD \u05dc\u05d0 \u05d9\u05e9\u05ea\u05e0\u05d5."
     },
     "query_light_schedules": {
-      "name": "שליפת לוחות זמנים לתאורה",
-      "description": "שליפת לוחות זמנים לתאורה. יש לבחור במתג החשמל של תאורת SBS50 כיעד."
+      "name": "\u05e9\u05dc\u05d9\u05e4\u05ea \u05dc\u05d5\u05d7\u05d5\u05ea \u05d6\u05de\u05e0\u05d9\u05dd \u05dc\u05ea\u05d0\u05d5\u05e8\u05d4",
+      "description": "\u05e9\u05dc\u05d9\u05e4\u05ea \u05dc\u05d5\u05d7\u05d5\u05ea \u05d6\u05de\u05e0\u05d9\u05dd \u05dc\u05ea\u05d0\u05d5\u05e8\u05d4. \u05d9\u05e9 \u05dc\u05d1\u05d7\u05d5\u05e8 \u05d1\u05de\u05ea\u05d2 \u05d4\u05d7\u05e9\u05de\u05dc \u05e9\u05dc \u05ea\u05d0\u05d5\u05e8\u05ea SBS50 \u05db\u05d9\u05e2\u05d3."
     },
     "create_light_schedule": {
       "fields": {
         "name": {
-          "name": "שם תצוגה"
+          "name": "\u05e9\u05dd \u05ea\u05e6\u05d5\u05d2\u05d4"
         },
         "start_time": {
-          "name": "שעת התחלה (HH:MM או HHMM)"
+          "name": "\u05e9\u05e2\u05ea \u05d4\u05ea\u05d7\u05dc\u05d4 (HH:MM \u05d0\u05d5 HHMM)"
         },
         "end_time": {
-          "name": "שעת סיום (HH:MM או HHMM)"
+          "name": "\u05e9\u05e2\u05ea \u05e1\u05d9\u05d5\u05dd (HH:MM \u05d0\u05d5 HHMM)"
         },
         "week_days": {
-          "name": "ימי השבוע (1 = יום ראשון, 7 = שבת)"
+          "name": "\u05d9\u05de\u05d9 \u05d4\u05e9\u05d1\u05d5\u05e2 (1 = \u05d9\u05d5\u05dd \u05e8\u05d0\u05e9\u05d5\u05df, 7 = \u05e9\u05d1\u05ea)"
         },
         "enabled": {
-          "name": "מצב הפעלה"
+          "name": "\u05de\u05e6\u05d1 \u05d4\u05e4\u05e2\u05dc\u05d4"
         },
         "time_zone": {
-          "name": "אזור זמן"
+          "name": "\u05d0\u05d6\u05d5\u05e8 \u05d6\u05de\u05df"
         }
       },
-      "name": "יצירת לוח זמנים לתאורה",
-      "description": "יצירת לוח זמנים לתאורה. יש לבחור במתג החשמל של תאורת SBS50 כיעד."
+      "name": "\u05d9\u05e6\u05d9\u05e8\u05ea \u05dc\u05d5\u05d7 \u05d6\u05de\u05e0\u05d9\u05dd \u05dc\u05ea\u05d0\u05d5\u05e8\u05d4",
+      "description": "\u05d9\u05e6\u05d9\u05e8\u05ea \u05dc\u05d5\u05d7 \u05d6\u05de\u05e0\u05d9\u05dd \u05dc\u05ea\u05d0\u05d5\u05e8\u05d4. \u05d9\u05e9 \u05dc\u05d1\u05d7\u05d5\u05e8 \u05d1\u05de\u05ea\u05d2 \u05d4\u05d7\u05e9\u05de\u05dc \u05e9\u05dc \u05ea\u05d0\u05d5\u05e8\u05ea SBS50 \u05db\u05d9\u05e2\u05d3."
     },
     "update_light_schedule": {
       "fields": {
         "schedule_id": {
-          "name": "מזהה לוח זמנים"
+          "name": "\u05de\u05d6\u05d4\u05d4 \u05dc\u05d5\u05d7 \u05d6\u05de\u05e0\u05d9\u05dd"
         },
         "start_time": {
-          "name": "שעת התחלה (HH:MM או HHMM)"
+          "name": "\u05e9\u05e2\u05ea \u05d4\u05ea\u05d7\u05dc\u05d4 (HH:MM \u05d0\u05d5 HHMM)"
         },
         "end_time": {
-          "name": "שעת סיום (HH:MM או HHMM)"
+          "name": "\u05e9\u05e2\u05ea \u05e1\u05d9\u05d5\u05dd (HH:MM \u05d0\u05d5 HHMM)"
         },
         "week_days": {
-          "name": "ימי השבוע (1 = יום ראשון, 7 = שבת)"
+          "name": "\u05d9\u05de\u05d9 \u05d4\u05e9\u05d1\u05d5\u05e2 (1 = \u05d9\u05d5\u05dd \u05e8\u05d0\u05e9\u05d5\u05df, 7 = \u05e9\u05d1\u05ea)"
         },
         "enabled": {
-          "name": "מצב הפעלה"
+          "name": "\u05de\u05e6\u05d1 \u05d4\u05e4\u05e2\u05dc\u05d4"
         },
         "time_zone": {
-          "name": "אזור זמן"
+          "name": "\u05d0\u05d6\u05d5\u05e8 \u05d6\u05de\u05df"
         }
       },
-      "name": "עדכון לוח זמנים לתאורה",
-      "description": "עדכון לוח זמנים לתאורה. יש לבחור במתג החשמל של תאורת SBS50 כיעד."
+      "name": "\u05e2\u05d3\u05db\u05d5\u05df \u05dc\u05d5\u05d7 \u05d6\u05de\u05e0\u05d9\u05dd \u05dc\u05ea\u05d0\u05d5\u05e8\u05d4",
+      "description": "\u05e2\u05d3\u05db\u05d5\u05df \u05dc\u05d5\u05d7 \u05d6\u05de\u05e0\u05d9\u05dd \u05dc\u05ea\u05d0\u05d5\u05e8\u05d4. \u05d9\u05e9 \u05dc\u05d1\u05d7\u05d5\u05e8 \u05d1\u05de\u05ea\u05d2 \u05d4\u05d7\u05e9\u05de\u05dc \u05e9\u05dc \u05ea\u05d0\u05d5\u05e8\u05ea SBS50 \u05db\u05d9\u05e2\u05d3."
     },
     "rename_light_schedule": {
       "fields": {
         "schedule_id": {
-          "name": "מזהה לוח זמנים"
+          "name": "\u05de\u05d6\u05d4\u05d4 \u05dc\u05d5\u05d7 \u05d6\u05de\u05e0\u05d9\u05dd"
         },
         "name": {
-          "name": "שם תצוגה"
+          "name": "\u05e9\u05dd \u05ea\u05e6\u05d5\u05d2\u05d4"
         }
       },
-      "name": "שינוי שם לוח זמנים לתאורה",
-      "description": "שינוי שם לוח זמנים לתאורה. יש לבחור במתג החשמל של תאורת SBS50 כיעד."
+      "name": "\u05e9\u05d9\u05e0\u05d5\u05d9 \u05e9\u05dd \u05dc\u05d5\u05d7 \u05d6\u05de\u05e0\u05d9\u05dd \u05dc\u05ea\u05d0\u05d5\u05e8\u05d4",
+      "description": "\u05e9\u05d9\u05e0\u05d5\u05d9 \u05e9\u05dd \u05dc\u05d5\u05d7 \u05d6\u05de\u05e0\u05d9\u05dd \u05dc\u05ea\u05d0\u05d5\u05e8\u05d4. \u05d9\u05e9 \u05dc\u05d1\u05d7\u05d5\u05e8 \u05d1\u05de\u05ea\u05d2 \u05d4\u05d7\u05e9\u05de\u05dc \u05e9\u05dc \u05ea\u05d0\u05d5\u05e8\u05ea SBS50 \u05db\u05d9\u05e2\u05d3."
     },
     "delete_light_schedule": {
       "fields": {
         "schedule_id": {
-          "name": "מזהה לוח זמנים"
+          "name": "\u05de\u05d6\u05d4\u05d4 \u05dc\u05d5\u05d7 \u05d6\u05de\u05e0\u05d9\u05dd"
         }
       },
-      "name": "מחיקת לוח זמנים לתאורה",
-      "description": "מחיקת לוח זמנים לתאורה. יש לבחור במתג החשמל של תאורת SBS50 כיעד."
+      "name": "\u05de\u05d7\u05d9\u05e7\u05ea \u05dc\u05d5\u05d7 \u05d6\u05de\u05e0\u05d9\u05dd \u05dc\u05ea\u05d0\u05d5\u05e8\u05d4",
+      "description": "\u05de\u05d7\u05d9\u05e7\u05ea \u05dc\u05d5\u05d7 \u05d6\u05de\u05e0\u05d9\u05dd \u05dc\u05ea\u05d0\u05d5\u05e8\u05d4. \u05d9\u05e9 \u05dc\u05d1\u05d7\u05d5\u05e8 \u05d1\u05de\u05ea\u05d2 \u05d4\u05d7\u05e9\u05de\u05dc \u05e9\u05dc \u05ea\u05d0\u05d5\u05e8\u05ea SBS50 \u05db\u05d9\u05e2\u05d3."
     },
     "query_mailbox_schedules": {
-      "name": "תזכורת דואר (SMA0A): Query mailbox schedules",
-      "description": "תזכורת דואר (SMA0A). Query schedules. Target the SMA0A Mail Notice switch."
+      "name": "\u05ea\u05d6\u05db\u05d5\u05e8\u05ea \u05d3\u05d5\u05d0\u05e8 (SMA0A): Query mailbox schedules",
+      "description": "\u05ea\u05d6\u05db\u05d5\u05e8\u05ea \u05d3\u05d5\u05d0\u05e8 (SMA0A). Query schedules. Target the SMA0A Mail Notice switch."
     },
     "create_mailbox_schedule": {
-      "name": "תזכורת דואר (SMA0A): Create mailbox schedule",
-      "description": "תזכורת דואר (SMA0A). Create a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "\u05ea\u05d6\u05db\u05d5\u05e8\u05ea \u05d3\u05d5\u05d0\u05e8 (SMA0A): Create mailbox schedule",
+      "description": "\u05ea\u05d6\u05db\u05d5\u05e8\u05ea \u05d3\u05d5\u05d0\u05e8 (SMA0A). Create a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "name": {
-          "name": "שם תצוגה"
+          "name": "\u05e9\u05dd \u05ea\u05e6\u05d5\u05d2\u05d4"
         },
         "start_time": {
-          "name": "שעת התחלה (HH:MM או HHMM)"
+          "name": "\u05e9\u05e2\u05ea \u05d4\u05ea\u05d7\u05dc\u05d4 (HH:MM \u05d0\u05d5 HHMM)"
         },
         "end_time": {
-          "name": "שעת סיום (HH:MM או HHMM)"
+          "name": "\u05e9\u05e2\u05ea \u05e1\u05d9\u05d5\u05dd (HH:MM \u05d0\u05d5 HHMM)"
         },
         "week_days": {
-          "name": "ימי השבוע (1 = יום ראשון, 7 = שבת)"
+          "name": "\u05d9\u05de\u05d9 \u05d4\u05e9\u05d1\u05d5\u05e2 (1 = \u05d9\u05d5\u05dd \u05e8\u05d0\u05e9\u05d5\u05df, 7 = \u05e9\u05d1\u05ea)"
         },
         "enabled": {
-          "name": "מצב הפעלה"
+          "name": "\u05de\u05e6\u05d1 \u05d4\u05e4\u05e2\u05dc\u05d4"
         },
         "time_zone": {
-          "name": "אזור זמן"
+          "name": "\u05d0\u05d6\u05d5\u05e8 \u05d6\u05de\u05df"
         }
       }
     },
     "update_mailbox_schedule": {
-      "name": "תזכורת דואר (SMA0A): Update mailbox schedule",
-      "description": "תזכורת דואר (SMA0A). Update a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "\u05ea\u05d6\u05db\u05d5\u05e8\u05ea \u05d3\u05d5\u05d0\u05e8 (SMA0A): Update mailbox schedule",
+      "description": "\u05ea\u05d6\u05db\u05d5\u05e8\u05ea \u05d3\u05d5\u05d0\u05e8 (SMA0A). Update a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "schedule_id": {
-          "name": "מזהה לוח זמנים"
+          "name": "\u05de\u05d6\u05d4\u05d4 \u05dc\u05d5\u05d7 \u05d6\u05de\u05e0\u05d9\u05dd"
         },
         "start_time": {
-          "name": "שעת התחלה (HH:MM או HHMM)"
+          "name": "\u05e9\u05e2\u05ea \u05d4\u05ea\u05d7\u05dc\u05d4 (HH:MM \u05d0\u05d5 HHMM)"
         },
         "end_time": {
-          "name": "שעת סיום (HH:MM או HHMM)"
+          "name": "\u05e9\u05e2\u05ea \u05e1\u05d9\u05d5\u05dd (HH:MM \u05d0\u05d5 HHMM)"
         },
         "week_days": {
-          "name": "ימי השבוע (1 = יום ראשון, 7 = שבת)"
+          "name": "\u05d9\u05de\u05d9 \u05d4\u05e9\u05d1\u05d5\u05e2 (1 = \u05d9\u05d5\u05dd \u05e8\u05d0\u05e9\u05d5\u05df, 7 = \u05e9\u05d1\u05ea)"
         },
         "enabled": {
-          "name": "מצב הפעלה"
+          "name": "\u05de\u05e6\u05d1 \u05d4\u05e4\u05e2\u05dc\u05d4"
         },
         "time_zone": {
-          "name": "אזור זמן"
+          "name": "\u05d0\u05d6\u05d5\u05e8 \u05d6\u05de\u05df"
         }
       }
     },
     "rename_mailbox_schedule": {
-      "name": "תזכורת דואר (SMA0A): Rename mailbox schedule",
-      "description": "תזכורת דואר (SMA0A). Rename a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "\u05ea\u05d6\u05db\u05d5\u05e8\u05ea \u05d3\u05d5\u05d0\u05e8 (SMA0A): Rename mailbox schedule",
+      "description": "\u05ea\u05d6\u05db\u05d5\u05e8\u05ea \u05d3\u05d5\u05d0\u05e8 (SMA0A). Rename a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "schedule_id": {
-          "name": "מזהה לוח זמנים"
+          "name": "\u05de\u05d6\u05d4\u05d4 \u05dc\u05d5\u05d7 \u05d6\u05de\u05e0\u05d9\u05dd"
         },
         "name": {
-          "name": "שם תצוגה"
+          "name": "\u05e9\u05dd \u05ea\u05e6\u05d5\u05d2\u05d4"
         }
       }
     },
     "delete_mailbox_schedule": {
-      "name": "תזכורת דואר (SMA0A): Delete mailbox schedule",
-      "description": "תזכורת דואר (SMA0A). Delete a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "\u05ea\u05d6\u05db\u05d5\u05e8\u05ea \u05d3\u05d5\u05d0\u05e8 (SMA0A): Delete mailbox schedule",
+      "description": "\u05ea\u05d6\u05db\u05d5\u05e8\u05ea \u05d3\u05d5\u05d0\u05e8 (SMA0A). Delete a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "schedule_id": {
-          "name": "מזהה לוח זמנים"
+          "name": "\u05de\u05d6\u05d4\u05d4 \u05dc\u05d5\u05d7 \u05d6\u05de\u05e0\u05d9\u05dd"
         }
       }
     },
     "query_light_groups": {
-      "name": "שליפת קבוצות תאורה",
-      "description": "שליפת קבוצות תאורה. יש לבחור במתג החשמל של תאורת SBS50 כיעד."
+      "name": "\u05e9\u05dc\u05d9\u05e4\u05ea \u05e7\u05d1\u05d5\u05e6\u05d5\u05ea \u05ea\u05d0\u05d5\u05e8\u05d4",
+      "description": "\u05e9\u05dc\u05d9\u05e4\u05ea \u05e7\u05d1\u05d5\u05e6\u05d5\u05ea \u05ea\u05d0\u05d5\u05e8\u05d4. \u05d9\u05e9 \u05dc\u05d1\u05d7\u05d5\u05e8 \u05d1\u05de\u05ea\u05d2 \u05d4\u05d7\u05e9\u05de\u05dc \u05e9\u05dc \u05ea\u05d0\u05d5\u05e8\u05ea SBS50 \u05db\u05d9\u05e2\u05d3."
     },
     "create_light_group": {
       "fields": {
         "name": {
-          "name": "שם תצוגה"
+          "name": "\u05e9\u05dd \u05ea\u05e6\u05d5\u05d2\u05d4"
         }
       },
-      "name": "יצירת קבוצת תאורה",
-      "description": "יצירת קבוצת תאורה. יש לבחור במתג החשמל של תאורת SBS50 כיעד."
+      "name": "\u05d9\u05e6\u05d9\u05e8\u05ea \u05e7\u05d1\u05d5\u05e6\u05ea \u05ea\u05d0\u05d5\u05e8\u05d4",
+      "description": "\u05d9\u05e6\u05d9\u05e8\u05ea \u05e7\u05d1\u05d5\u05e6\u05ea \u05ea\u05d0\u05d5\u05e8\u05d4. \u05d9\u05e9 \u05dc\u05d1\u05d7\u05d5\u05e8 \u05d1\u05de\u05ea\u05d2 \u05d4\u05d7\u05e9\u05de\u05dc \u05e9\u05dc \u05ea\u05d0\u05d5\u05e8\u05ea SBS50 \u05db\u05d9\u05e2\u05d3."
     },
     "rename_light_group": {
       "fields": {
         "group_id": {
-          "name": "מזהה קבוצה"
+          "name": "\u05de\u05d6\u05d4\u05d4 \u05e7\u05d1\u05d5\u05e6\u05d4"
         },
         "name": {
-          "name": "שם תצוגה"
+          "name": "\u05e9\u05dd \u05ea\u05e6\u05d5\u05d2\u05d4"
         }
       },
-      "name": "שינוי שם קבוצת תאורה",
-      "description": "שינוי שם קבוצת תאורה. יש לבחור במתג החשמל של תאורת SBS50 כיעד."
+      "name": "\u05e9\u05d9\u05e0\u05d5\u05d9 \u05e9\u05dd \u05e7\u05d1\u05d5\u05e6\u05ea \u05ea\u05d0\u05d5\u05e8\u05d4",
+      "description": "\u05e9\u05d9\u05e0\u05d5\u05d9 \u05e9\u05dd \u05e7\u05d1\u05d5\u05e6\u05ea \u05ea\u05d0\u05d5\u05e8\u05d4. \u05d9\u05e9 \u05dc\u05d1\u05d7\u05d5\u05e8 \u05d1\u05de\u05ea\u05d2 \u05d4\u05d7\u05e9\u05de\u05dc \u05e9\u05dc \u05ea\u05d0\u05d5\u05e8\u05ea SBS50 \u05db\u05d9\u05e2\u05d3."
     },
     "update_light_group_timer": {
       "fields": {
         "group_id": {
-          "name": "מזהה קבוצה"
+          "name": "\u05de\u05d6\u05d4\u05d4 \u05e7\u05d1\u05d5\u05e6\u05d4"
         },
         "timer": {
-          "name": "סוג טיימר (pirTime או appTime)"
+          "name": "\u05e1\u05d5\u05d2 \u05d8\u05d9\u05d9\u05de\u05e8 (pirTime \u05d0\u05d5 appTime)"
         },
         "value": {
-          "name": "ערך טיימר"
+          "name": "\u05e2\u05e8\u05da \u05d8\u05d9\u05d9\u05de\u05e8"
         }
       },
-      "name": "עדכון טיימר קבוצת תאורה",
-      "description": "עדכון טיימר קבוצת תאורה. יש לבחור במתג החשמל של תאורת SBS50 כיעד."
+      "name": "\u05e2\u05d3\u05db\u05d5\u05df \u05d8\u05d9\u05d9\u05de\u05e8 \u05e7\u05d1\u05d5\u05e6\u05ea \u05ea\u05d0\u05d5\u05e8\u05d4",
+      "description": "\u05e2\u05d3\u05db\u05d5\u05df \u05d8\u05d9\u05d9\u05de\u05e8 \u05e7\u05d1\u05d5\u05e6\u05ea \u05ea\u05d0\u05d5\u05e8\u05d4. \u05d9\u05e9 \u05dc\u05d1\u05d7\u05d5\u05e8 \u05d1\u05de\u05ea\u05d2 \u05d4\u05d7\u05e9\u05de\u05dc \u05e9\u05dc \u05ea\u05d0\u05d5\u05e8\u05ea SBS50 \u05db\u05d9\u05e2\u05d3."
     },
     "bind_light_group": {
       "fields": {
         "name": {
-          "name": "שם תצוגה"
+          "name": "\u05e9\u05dd \u05ea\u05e6\u05d5\u05d2\u05d4"
         },
         "device_ids": {
-          "name": "מזהי התקנים"
+          "name": "\u05de\u05d6\u05d4\u05d9 \u05d4\u05ea\u05e7\u05e0\u05d9\u05dd"
         }
       },
-      "name": "קישור קבוצת תאורה",
-      "description": "קישור קבוצת תאורה. יש לבחור במתג החשמל של תאורת SBS50 כיעד."
+      "name": "\u05e7\u05d9\u05e9\u05d5\u05e8 \u05e7\u05d1\u05d5\u05e6\u05ea \u05ea\u05d0\u05d5\u05e8\u05d4",
+      "description": "\u05e7\u05d9\u05e9\u05d5\u05e8 \u05e7\u05d1\u05d5\u05e6\u05ea \u05ea\u05d0\u05d5\u05e8\u05d4. \u05d9\u05e9 \u05dc\u05d1\u05d7\u05d5\u05e8 \u05d1\u05de\u05ea\u05d2 \u05d4\u05d7\u05e9\u05de\u05dc \u05e9\u05dc \u05ea\u05d0\u05d5\u05e8\u05ea SBS50 \u05db\u05d9\u05e2\u05d3."
     },
     "delete_light_group": {
       "fields": {
         "group_id": {
-          "name": "מזהה קבוצה"
+          "name": "\u05de\u05d6\u05d4\u05d4 \u05e7\u05d1\u05d5\u05e6\u05d4"
         }
       },
-      "name": "מחיקת קבוצת תאורה",
-      "description": "מחיקת קבוצת תאורה. יש לבחור במתג החשמל של תאורת SBS50 כיעד."
+      "name": "\u05de\u05d7\u05d9\u05e7\u05ea \u05e7\u05d1\u05d5\u05e6\u05ea \u05ea\u05d0\u05d5\u05e8\u05d4",
+      "description": "\u05de\u05d7\u05d9\u05e7\u05ea \u05e7\u05d1\u05d5\u05e6\u05ea \u05ea\u05d0\u05d5\u05e8\u05d4. \u05d9\u05e9 \u05dc\u05d1\u05d7\u05d5\u05e8 \u05d1\u05de\u05ea\u05d2 \u05d4\u05d7\u05e9\u05de\u05dc \u05e9\u05dc \u05ea\u05d0\u05d5\u05e8\u05ea SBS50 \u05db\u05d9\u05e2\u05d3."
     },
     "remove_light_group_devices": {
       "fields": {
         "device_ids": {
-          "name": "מזהי התקנים"
+          "name": "\u05de\u05d6\u05d4\u05d9 \u05d4\u05ea\u05e7\u05e0\u05d9\u05dd"
         }
       },
-      "name": "הסרת התקנים מקבוצת תאורה",
-      "description": "הסרת התקנים מקבוצת תאורה. יש לבחור במתג החשמל של תאורת SBS50 כיעד."
+      "name": "\u05d4\u05e1\u05e8\u05ea \u05d4\u05ea\u05e7\u05e0\u05d9\u05dd \u05de\u05e7\u05d1\u05d5\u05e6\u05ea \u05ea\u05d0\u05d5\u05e8\u05d4",
+      "description": "\u05d4\u05e1\u05e8\u05ea \u05d4\u05ea\u05e7\u05e0\u05d9\u05dd \u05de\u05e7\u05d1\u05d5\u05e6\u05ea \u05ea\u05d0\u05d5\u05e8\u05d4. \u05d9\u05e9 \u05dc\u05d1\u05d7\u05d5\u05e8 \u05d1\u05de\u05ea\u05d2 \u05d4\u05d7\u05e9\u05de\u05dc \u05e9\u05dc \u05ea\u05d0\u05d5\u05e8\u05ea SBS50 \u05db\u05d9\u05e2\u05d3."
     },
     "set_light_group_power": {
       "fields": {
         "group_id": {
-          "name": "מזהה קבוצה"
+          "name": "\u05de\u05d6\u05d4\u05d4 \u05e7\u05d1\u05d5\u05e6\u05d4"
         },
         "device_ids": {
-          "name": "מספרים סידוריים של התקנים"
+          "name": "\u05de\u05e1\u05e4\u05e8\u05d9\u05dd \u05e1\u05d9\u05d3\u05d5\u05e8\u05d9\u05d9\u05dd \u05e9\u05dc \u05d4\u05ea\u05e7\u05e0\u05d9\u05dd"
         },
         "enabled": {
-          "name": "מצב הפעלה"
+          "name": "\u05de\u05e6\u05d1 \u05d4\u05e4\u05e2\u05dc\u05d4"
         }
       },
-      "name": "הגדרת מצב הפעלה של קבוצת תאורה",
-      "description": "הגדרת מצב הפעלה של קבוצת תאורה. יש לבחור במתג החשמל של תאורת SBS50 כיעד."
+      "name": "\u05d4\u05d2\u05d3\u05e8\u05ea \u05de\u05e6\u05d1 \u05d4\u05e4\u05e2\u05dc\u05d4 \u05e9\u05dc \u05e7\u05d1\u05d5\u05e6\u05ea \u05ea\u05d0\u05d5\u05e8\u05d4",
+      "description": "\u05d4\u05d2\u05d3\u05e8\u05ea \u05de\u05e6\u05d1 \u05d4\u05e4\u05e2\u05dc\u05d4 \u05e9\u05dc \u05e7\u05d1\u05d5\u05e6\u05ea \u05ea\u05d0\u05d5\u05e8\u05d4. \u05d9\u05e9 \u05dc\u05d1\u05d7\u05d5\u05e8 \u05d1\u05de\u05ea\u05d2 \u05d4\u05d7\u05e9\u05de\u05dc \u05e9\u05dc \u05ea\u05d0\u05d5\u05e8\u05ea SBS50 \u05db\u05d9\u05e2\u05d3."
     }
   },
   "issues": {
     "unprovided_backup_entities": {
-      "title": "בדיקת ישויות X-Sense שיובאו",
-      "description": "ישויות אלו לא היו זמינות בזמן הייבוא. ההגדרות וההפניות שלהן נשמרו:\n\n{entities}\n\nיש לבדוק אוטומציות, סקריפטים ולוחות בקרה מקושרים. אם אין בהן צורך, יש להסיר אותן ידנית דרך הגדרות > מכשירים ושירותים > ישויות. ההסרה אינה מעדכנת הפניות. דבר אינו נמחק אוטומטית."
+      "title": "\u05d1\u05d3\u05d9\u05e7\u05ea \u05d9\u05e9\u05d5\u05d9\u05d5\u05ea X-Sense \u05e9\u05d9\u05d5\u05d1\u05d0\u05d5",
+      "description": "\u05d9\u05e9\u05d5\u05d9\u05d5\u05ea \u05d0\u05dc\u05d5 \u05dc\u05d0 \u05d4\u05d9\u05d5 \u05d6\u05de\u05d9\u05e0\u05d5\u05ea \u05d1\u05d6\u05de\u05df \u05d4\u05d9\u05d9\u05d1\u05d5\u05d0. \u05d4\u05d4\u05d2\u05d3\u05e8\u05d5\u05ea \u05d5\u05d4\u05d4\u05e4\u05e0\u05d9\u05d5\u05ea \u05e9\u05dc\u05d4\u05df \u05e0\u05e9\u05de\u05e8\u05d5:\n\n{entities}\n\n\u05d9\u05e9 \u05dc\u05d1\u05d3\u05d5\u05e7 \u05d0\u05d5\u05d8\u05d5\u05de\u05e6\u05d9\u05d5\u05ea, \u05e1\u05e7\u05e8\u05d9\u05e4\u05d8\u05d9\u05dd \u05d5\u05dc\u05d5\u05d7\u05d5\u05ea \u05d1\u05e7\u05e8\u05d4 \u05de\u05e7\u05d5\u05e9\u05e8\u05d9\u05dd. \u05d0\u05dd \u05d0\u05d9\u05df \u05d1\u05d4\u05df \u05e6\u05d5\u05e8\u05da, \u05d9\u05e9 \u05dc\u05d4\u05e1\u05d9\u05e8 \u05d0\u05d5\u05ea\u05df \u05d9\u05d3\u05e0\u05d9\u05ea \u05d3\u05e8\u05da \u05d4\u05d2\u05d3\u05e8\u05d5\u05ea > \u05de\u05db\u05e9\u05d9\u05e8\u05d9\u05dd \u05d5\u05e9\u05d9\u05e8\u05d5\u05ea\u05d9\u05dd > \u05d9\u05e9\u05d5\u05d9\u05d5\u05ea. \u05d4\u05d4\u05e1\u05e8\u05d4 \u05d0\u05d9\u05e0\u05d4 \u05de\u05e2\u05d3\u05db\u05e0\u05ea \u05d4\u05e4\u05e0\u05d9\u05d5\u05ea. \u05d3\u05d1\u05e8 \u05d0\u05d9\u05e0\u05d5 \u05e0\u05de\u05d7\u05e7 \u05d0\u05d5\u05d8\u05d5\u05de\u05d8\u05d9\u05ea."
     }
   },
   "config_panel": {
     "media": {
-      "recordings_title": "הקלטות X-Sense",
-      "no_cached_recordings": "טרם נמצאו הקלטות במטמון",
-      "no_clips": "אין קטעים",
-      "no_sd_cameras": "לא נמצאו מצלמות X-Sense התומכות בהקלטה לכרטיס SD.",
-      "stale_cache": "נעשה שימוש במטמון הקלטות לא עדכני: {error}",
-      "refresh_failed": "לא ניתן היה לרענן את הקלטות X-Sense: {error}",
-      "not_configured": "לא הוגדר חשבון X-Sense.",
-      "no_cameras_found_sentence": "לא נמצאו מצלמות."
+      "recordings_title": "\u05d4\u05e7\u05dc\u05d8\u05d5\u05ea X-Sense",
+      "no_cached_recordings": "\u05d8\u05e8\u05dd \u05e0\u05de\u05e6\u05d0\u05d5 \u05d4\u05e7\u05dc\u05d8\u05d5\u05ea \u05d1\u05de\u05d8\u05de\u05d5\u05df",
+      "no_clips": "\u05d0\u05d9\u05df \u05e7\u05d8\u05e2\u05d9\u05dd",
+      "no_sd_cameras": "\u05dc\u05d0 \u05e0\u05de\u05e6\u05d0\u05d5 \u05de\u05e6\u05dc\u05de\u05d5\u05ea X-Sense \u05d4\u05ea\u05d5\u05de\u05db\u05d5\u05ea \u05d1\u05d4\u05e7\u05dc\u05d8\u05d4 \u05dc\u05db\u05e8\u05d8\u05d9\u05e1 SD.",
+      "stale_cache": "\u05e0\u05e2\u05e9\u05d4 \u05e9\u05d9\u05de\u05d5\u05e9 \u05d1\u05de\u05d8\u05de\u05d5\u05df \u05d4\u05e7\u05dc\u05d8\u05d5\u05ea \u05dc\u05d0 \u05e2\u05d3\u05db\u05e0\u05d9: {error}",
+      "refresh_failed": "\u05dc\u05d0 \u05e0\u05d9\u05ea\u05df \u05d4\u05d9\u05d4 \u05dc\u05e8\u05e2\u05e0\u05df \u05d0\u05ea \u05d4\u05e7\u05dc\u05d8\u05d5\u05ea X-Sense: {error}",
+      "not_configured": "\u05dc\u05d0 \u05d4\u05d5\u05d2\u05d3\u05e8 \u05d7\u05e9\u05d1\u05d5\u05df X-Sense.",
+      "no_cameras_found_sentence": "\u05dc\u05d0 \u05e0\u05de\u05e6\u05d0\u05d5 \u05de\u05e6\u05dc\u05de\u05d5\u05ea."
     }
   }
 }

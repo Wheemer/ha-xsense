@@ -1,1050 +1,1056 @@
 {
   "config": {
     "abort": {
-      "already_configured": "Η συσκευή έχει ήδη διαμορφωθεί",
-      "reauth_successful": "Ο εκ νέου έλεγχος ταυτότητας ήταν επιτυχής",
-      "reconfigure_successful": "Η επαναδιαμόρφωση ήταν επιτυχής",
-      "unique_id_mismatch": "Συνδεθείτε με τον ίδιο λογαριασμό X-Sense που αντιστοιχεί σε αυτήν την καταχώριση."
+      "already_configured": "\u0397 \u03c3\u03c5\u03c3\u03ba\u03b5\u03c5\u03ae \u03ad\u03c7\u03b5\u03b9 \u03ae\u03b4\u03b7 \u03b4\u03b9\u03b1\u03bc\u03bf\u03c1\u03c6\u03c9\u03b8\u03b5\u03af",
+      "reauth_successful": "\u039f \u03b5\u03ba \u03bd\u03ad\u03bf\u03c5 \u03ad\u03bb\u03b5\u03b3\u03c7\u03bf\u03c2 \u03c4\u03b1\u03c5\u03c4\u03cc\u03c4\u03b7\u03c4\u03b1\u03c2 \u03ae\u03c4\u03b1\u03bd \u03b5\u03c0\u03b9\u03c4\u03c5\u03c7\u03ae\u03c2",
+      "reconfigure_successful": "\u0397 \u03b5\u03c0\u03b1\u03bd\u03b1\u03b4\u03b9\u03b1\u03bc\u03cc\u03c1\u03c6\u03c9\u03c3\u03b7 \u03ae\u03c4\u03b1\u03bd \u03b5\u03c0\u03b9\u03c4\u03c5\u03c7\u03ae\u03c2",
+      "unique_id_mismatch": "\u03a3\u03c5\u03bd\u03b4\u03b5\u03b8\u03b5\u03af\u03c4\u03b5 \u03bc\u03b5 \u03c4\u03bf\u03bd \u03af\u03b4\u03b9\u03bf \u03bb\u03bf\u03b3\u03b1\u03c1\u03b9\u03b1\u03c3\u03bc\u03cc X-Sense \u03c0\u03bf\u03c5 \u03b1\u03bd\u03c4\u03b9\u03c3\u03c4\u03bf\u03b9\u03c7\u03b5\u03af \u03c3\u03b5 \u03b1\u03c5\u03c4\u03ae\u03bd \u03c4\u03b7\u03bd \u03ba\u03b1\u03c4\u03b1\u03c7\u03ce\u03c1\u03b9\u03c3\u03b7."
     },
     "error": {
-      "cannot_connect": "Αποτυχία σύνδεσης",
-      "invalid_auth": "Μη έγκυρος έλεγχος ταυτότητας",
-      "unknown": "Απροσδόκητο σφάλμα",
-      "house_required": "Επιλέξτε τουλάχιστον ένα σπίτι."
+      "cannot_connect": "\u0391\u03c0\u03bf\u03c4\u03c5\u03c7\u03af\u03b1 \u03c3\u03cd\u03bd\u03b4\u03b5\u03c3\u03b7\u03c2",
+      "invalid_auth": "\u039c\u03b7 \u03ad\u03b3\u03ba\u03c5\u03c1\u03bf\u03c2 \u03ad\u03bb\u03b5\u03b3\u03c7\u03bf\u03c2 \u03c4\u03b1\u03c5\u03c4\u03cc\u03c4\u03b7\u03c4\u03b1\u03c2",
+      "unknown": "\u0391\u03c0\u03c1\u03bf\u03c3\u03b4\u03cc\u03ba\u03b7\u03c4\u03bf \u03c3\u03c6\u03ac\u03bb\u03bc\u03b1",
+      "house_required": "\u0395\u03c0\u03b9\u03bb\u03ad\u03be\u03c4\u03b5 \u03c4\u03bf\u03c5\u03bb\u03ac\u03c7\u03b9\u03c3\u03c4\u03bf\u03bd \u03ad\u03bd\u03b1 \u03c3\u03c0\u03af\u03c4\u03b9."
     },
     "step": {
       "reauth_confirm": {
-        "description": "Συνδεθείτε ξανά με τον λογαριασμό σας X-Sense.",
+        "description": "\u03a3\u03c5\u03bd\u03b4\u03b5\u03b8\u03b5\u03af\u03c4\u03b5 \u03be\u03b1\u03bd\u03ac \u03bc\u03b5 \u03c4\u03bf\u03bd \u03bb\u03bf\u03b3\u03b1\u03c1\u03b9\u03b1\u03c3\u03bc\u03cc \u03c3\u03b1\u03c2 X-Sense.",
         "data": {
-          "email": "ΚΑΤΟΧΟΣ E-mail",
-          "password": "Κωδικός πρόσβασης"
+          "email": "\u039a\u0391\u03a4\u039f\u03a7\u039f\u03a3 E-mail",
+          "password": "\u039a\u03c9\u03b4\u03b9\u03ba\u03cc\u03c2 \u03c0\u03c1\u03cc\u03c3\u03b2\u03b1\u03c3\u03b7\u03c2"
         }
       },
       "reconfigure": {
-        "description": "Ενημερώστε τον λογαριασμό X-Sense που χρησιμοποιείται από αυτήν την ενοποίηση.",
+        "description": "\u0395\u03bd\u03b7\u03bc\u03b5\u03c1\u03ce\u03c3\u03c4\u03b5 \u03c4\u03bf\u03bd \u03bb\u03bf\u03b3\u03b1\u03c1\u03b9\u03b1\u03c3\u03bc\u03cc X-Sense \u03c0\u03bf\u03c5 \u03c7\u03c1\u03b7\u03c3\u03b9\u03bc\u03bf\u03c0\u03bf\u03b9\u03b5\u03af\u03c4\u03b1\u03b9 \u03b1\u03c0\u03cc \u03b1\u03c5\u03c4\u03ae\u03bd \u03c4\u03b7\u03bd \u03b5\u03bd\u03bf\u03c0\u03bf\u03af\u03b7\u03c3\u03b7.",
         "data": {
-          "email": "ΚΑΤΟΧΟΣ E-mail",
-          "password": "Κωδικός πρόσβασης"
+          "email": "\u039a\u0391\u03a4\u039f\u03a7\u039f\u03a3 E-mail",
+          "password": "\u039a\u03c9\u03b4\u03b9\u03ba\u03cc\u03c2 \u03c0\u03c1\u03cc\u03c3\u03b2\u03b1\u03c3\u03b7\u03c2"
         }
       },
       "user": {
-        "description": "Συνδεθείτε με τον λογαριασμό σας X-Sense.",
+        "description": "\u03a3\u03c5\u03bd\u03b4\u03b5\u03b8\u03b5\u03af\u03c4\u03b5 \u03bc\u03b5 \u03c4\u03bf\u03bd \u03bb\u03bf\u03b3\u03b1\u03c1\u03b9\u03b1\u03c3\u03bc\u03cc \u03c3\u03b1\u03c2 X-Sense.",
         "data": {
-          "email": "ΚΑΤΟΧΟΣ E-mail",
-          "password": "Κωδικός πρόσβασης"
+          "email": "\u039a\u0391\u03a4\u039f\u03a7\u039f\u03a3 E-mail",
+          "password": "\u039a\u03c9\u03b4\u03b9\u03ba\u03cc\u03c2 \u03c0\u03c1\u03cc\u03c3\u03b2\u03b1\u03c3\u03b7\u03c2"
         }
       },
       "houses": {
         "data": {
-          "house_ids": "Σπίτια"
+          "house_ids": "\u03a3\u03c0\u03af\u03c4\u03b9\u03b1"
         },
-        "description": "Επιλέξτε ποια σπίτια X-Sense θα είναι διαθέσιμα στο Home Assistant."
+        "description": "\u0395\u03c0\u03b9\u03bb\u03ad\u03be\u03c4\u03b5 \u03c0\u03bf\u03b9\u03b1 \u03c3\u03c0\u03af\u03c4\u03b9\u03b1 X-Sense \u03b8\u03b1 \u03b5\u03af\u03bd\u03b1\u03b9 \u03b4\u03b9\u03b1\u03b8\u03ad\u03c3\u03b9\u03bc\u03b1 \u03c3\u03c4\u03bf Home Assistant."
       }
     }
   },
   "options": {
     "step": {
       "init": {
-        "description": "Η προεπιλογή είναι μόνο αναπαραγωγή και προωθεί τις εγγραφές μέσω του Home Assistant κατά την αναπαραγωγή χωρίς να διατηρεί ολόκληρα κλιπ. Επιλέξτε διατήρηση τοπικών εγγραφών για αποθήκευση κλιπ στα πολυμέσα του Home Assistant με τα καθορισμένα όρια ηλικίας και μεγέθους. Ο συγχρονισμός παρασκηνίου εκτελείται μόνο στη λειτουργία διατήρησης.",
+        "description": "\u0397 \u03c0\u03c1\u03bf\u03b5\u03c0\u03b9\u03bb\u03bf\u03b3\u03ae \u03b5\u03af\u03bd\u03b1\u03b9 \u03bc\u03cc\u03bd\u03bf \u03b1\u03bd\u03b1\u03c0\u03b1\u03c1\u03b1\u03b3\u03c9\u03b3\u03ae \u03ba\u03b1\u03b9 \u03c0\u03c1\u03bf\u03c9\u03b8\u03b5\u03af \u03c4\u03b9\u03c2 \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ad\u03c2 \u03bc\u03ad\u03c3\u03c9 \u03c4\u03bf\u03c5 Home Assistant \u03ba\u03b1\u03c4\u03ac \u03c4\u03b7\u03bd \u03b1\u03bd\u03b1\u03c0\u03b1\u03c1\u03b1\u03b3\u03c9\u03b3\u03ae \u03c7\u03c9\u03c1\u03af\u03c2 \u03bd\u03b1 \u03b4\u03b9\u03b1\u03c4\u03b7\u03c1\u03b5\u03af \u03bf\u03bb\u03cc\u03ba\u03bb\u03b7\u03c1\u03b1 \u03ba\u03bb\u03b9\u03c0. \u0395\u03c0\u03b9\u03bb\u03ad\u03be\u03c4\u03b5 \u03b4\u03b9\u03b1\u03c4\u03ae\u03c1\u03b7\u03c3\u03b7 \u03c4\u03bf\u03c0\u03b9\u03ba\u03ce\u03bd \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ce\u03bd \u03b3\u03b9\u03b1 \u03b1\u03c0\u03bf\u03b8\u03ae\u03ba\u03b5\u03c5\u03c3\u03b7 \u03ba\u03bb\u03b9\u03c0 \u03c3\u03c4\u03b1 \u03c0\u03bf\u03bb\u03c5\u03bc\u03ad\u03c3\u03b1 \u03c4\u03bf\u03c5 Home Assistant \u03bc\u03b5 \u03c4\u03b1 \u03ba\u03b1\u03b8\u03bf\u03c1\u03b9\u03c3\u03bc\u03ad\u03bd\u03b1 \u03cc\u03c1\u03b9\u03b1 \u03b7\u03bb\u03b9\u03ba\u03af\u03b1\u03c2 \u03ba\u03b1\u03b9 \u03bc\u03b5\u03b3\u03ad\u03b8\u03bf\u03c5\u03c2. \u039f \u03c3\u03c5\u03b3\u03c7\u03c1\u03bf\u03bd\u03b9\u03c3\u03bc\u03cc\u03c2 \u03c0\u03b1\u03c1\u03b1\u03c3\u03ba\u03b7\u03bd\u03af\u03bf\u03c5 \u03b5\u03ba\u03c4\u03b5\u03bb\u03b5\u03af\u03c4\u03b1\u03b9 \u03bc\u03cc\u03bd\u03bf \u03c3\u03c4\u03b7 \u03bb\u03b5\u03b9\u03c4\u03bf\u03c5\u03c1\u03b3\u03af\u03b1 \u03b4\u03b9\u03b1\u03c4\u03ae\u03c1\u03b7\u03c3\u03b7\u03c2.",
         "data": {
-          "recording_media_sync_enabled": "Συγχρονισμός μέσων εγγραφής",
-          "recording_media_sync_hours": "Διάστημα συγχρονισμού φόντου",
-          "recording_media_storage_path": "Εγγραφή φακέλου προσωρινής μνήμης",
-          "recording_notification_quality": "Ποιότητα εγγραφής ειδοποιήσεων",
-          "recording_media_days_order": "Καταγραφή ημέρας παραγγελίας",
-          "recording_media_clips_order": "Παραγγελία κλιπ εγγραφής",
-          "recording_cache_retention_days": "Καταγραφή διατήρησης κρυφής μνήμης",
-          "recording_cache_max_size_mb": "Μέγιστο μέγεθος κρυφής μνήμης εγγραφής",
-          "recording_cache_mode": "Λειτουργία αποθήκευσης εγγραφών"
+          "recording_media_sync_enabled": "\u03a3\u03c5\u03b3\u03c7\u03c1\u03bf\u03bd\u03b9\u03c3\u03bc\u03cc\u03c2 \u03bc\u03ad\u03c3\u03c9\u03bd \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ae\u03c2",
+          "recording_media_sync_hours": "\u0394\u03b9\u03ac\u03c3\u03c4\u03b7\u03bc\u03b1 \u03c3\u03c5\u03b3\u03c7\u03c1\u03bf\u03bd\u03b9\u03c3\u03bc\u03bf\u03cd \u03c6\u03cc\u03bd\u03c4\u03bf\u03c5",
+          "recording_media_storage_path": "\u0395\u03b3\u03b3\u03c1\u03b1\u03c6\u03ae \u03c6\u03b1\u03ba\u03ad\u03bb\u03bf\u03c5 \u03c0\u03c1\u03bf\u03c3\u03c9\u03c1\u03b9\u03bd\u03ae\u03c2 \u03bc\u03bd\u03ae\u03bc\u03b7\u03c2",
+          "recording_notification_quality": "\u03a0\u03bf\u03b9\u03cc\u03c4\u03b7\u03c4\u03b1 \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ae\u03c2 \u03b5\u03b9\u03b4\u03bf\u03c0\u03bf\u03b9\u03ae\u03c3\u03b5\u03c9\u03bd",
+          "recording_media_days_order": "\u039a\u03b1\u03c4\u03b1\u03b3\u03c1\u03b1\u03c6\u03ae \u03b7\u03bc\u03ad\u03c1\u03b1\u03c2 \u03c0\u03b1\u03c1\u03b1\u03b3\u03b3\u03b5\u03bb\u03af\u03b1\u03c2",
+          "recording_media_clips_order": "\u03a0\u03b1\u03c1\u03b1\u03b3\u03b3\u03b5\u03bb\u03af\u03b1 \u03ba\u03bb\u03b9\u03c0 \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ae\u03c2",
+          "recording_cache_retention_days": "\u039a\u03b1\u03c4\u03b1\u03b3\u03c1\u03b1\u03c6\u03ae \u03b4\u03b9\u03b1\u03c4\u03ae\u03c1\u03b7\u03c3\u03b7\u03c2 \u03ba\u03c1\u03c5\u03c6\u03ae\u03c2 \u03bc\u03bd\u03ae\u03bc\u03b7\u03c2",
+          "recording_cache_max_size_mb": "\u039c\u03ad\u03b3\u03b9\u03c3\u03c4\u03bf \u03bc\u03ad\u03b3\u03b5\u03b8\u03bf\u03c2 \u03ba\u03c1\u03c5\u03c6\u03ae\u03c2 \u03bc\u03bd\u03ae\u03bc\u03b7\u03c2 \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ae\u03c2",
+          "recording_cache_mode": "\u039b\u03b5\u03b9\u03c4\u03bf\u03c5\u03c1\u03b3\u03af\u03b1 \u03b1\u03c0\u03bf\u03b8\u03ae\u03ba\u03b5\u03c5\u03c3\u03b7\u03c2 \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ce\u03bd"
         },
         "data_description": {
-          "recording_media_sync_enabled": "Αποθηκεύστε προσωρινά τις πρόσφατες εγγραφές αυτόματα. Αυτό χρησιμοποιεί χώρο αποθήκευσης και μπορεί να αφυπνίζει τις κάμερες πιο συχνά.",
-          "recording_media_sync_hours": "Πόσο συχνά θα πρέπει να εκτελείται ο κανονικός συγχρονισμός παρακολούθησης φόντου. Οι πρόσφατες εγγραφές ελέγχονται κάθε δύο λεπτά όταν είναι ενεργοποιημένος ο συγχρονισμός.",
-          "recording_media_storage_path": "Χρησιμοποιήστε έναν φάκελο στην περιοχή /media. Τα νέα αποθηκευμένα βίντεο και μικρογραφίες αποθηκεύονται εδώ.",
-          "recording_notification_quality": "Το HD προτιμά URL εγγραφών υψηλότερης ανάλυσης. Το SD προτιμά τυπική ανάλυση όταν παρέχεται από το X-Sense.",
-          "recording_media_days_order": "Επιλέξτε εάν οι νεότερες ή παλαιότερες ημέρες θα εμφανίζονται πρώτα στην προβολή εγγραφών.",
-          "recording_media_clips_order": "Επιλέξτε εάν νεότερα ή παλαιότερα κλιπ θα εμφανίζονται πρώτα μέσα σε κάθε ημέρα.",
-          "recording_cache_retention_days": "Διαγράψτε τοπικές αποθηκευμένες εγγραφές μετά από τόσες μέρες. Οι εγγραφές X-Sense cloud και κάρτας SD δεν αλλάζουν.",
-          "recording_cache_max_size_mb": "Μέγιστο μέγεθος τοπικής κρυφής μνήμης σε MB. Όταν συμπληρωθεί το όριο, αφαιρούνται πρώτα οι εγγραφές που προβλήθηκαν λιγότερο πρόσφατα.",
-          "recording_cache_mode": "Η λειτουργία μόνο αναπαραγωγής προωθεί πολυμέσα HLS μέσω του Home Assistant κατ’ απαίτηση χωρίς να διατηρεί ολόκληρα κλιπ. Η λειτουργία διατήρησης κρατά τοπικά αντίγραφα με τα παρακάτω όρια."
+          "recording_media_sync_enabled": "\u0391\u03c0\u03bf\u03b8\u03b7\u03ba\u03b5\u03cd\u03c3\u03c4\u03b5 \u03c0\u03c1\u03bf\u03c3\u03c9\u03c1\u03b9\u03bd\u03ac \u03c4\u03b9\u03c2 \u03c0\u03c1\u03cc\u03c3\u03c6\u03b1\u03c4\u03b5\u03c2 \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ad\u03c2 \u03b1\u03c5\u03c4\u03cc\u03bc\u03b1\u03c4\u03b1. \u0391\u03c5\u03c4\u03cc \u03c7\u03c1\u03b7\u03c3\u03b9\u03bc\u03bf\u03c0\u03bf\u03b9\u03b5\u03af \u03c7\u03ce\u03c1\u03bf \u03b1\u03c0\u03bf\u03b8\u03ae\u03ba\u03b5\u03c5\u03c3\u03b7\u03c2 \u03ba\u03b1\u03b9 \u03bc\u03c0\u03bf\u03c1\u03b5\u03af \u03bd\u03b1 \u03b1\u03c6\u03c5\u03c0\u03bd\u03af\u03b6\u03b5\u03b9 \u03c4\u03b9\u03c2 \u03ba\u03ac\u03bc\u03b5\u03c1\u03b5\u03c2 \u03c0\u03b9\u03bf \u03c3\u03c5\u03c7\u03bd\u03ac.",
+          "recording_media_sync_hours": "\u03a0\u03cc\u03c3\u03bf \u03c3\u03c5\u03c7\u03bd\u03ac \u03b8\u03b1 \u03c0\u03c1\u03ad\u03c0\u03b5\u03b9 \u03bd\u03b1 \u03b5\u03ba\u03c4\u03b5\u03bb\u03b5\u03af\u03c4\u03b1\u03b9 \u03bf \u03ba\u03b1\u03bd\u03bf\u03bd\u03b9\u03ba\u03cc\u03c2 \u03c3\u03c5\u03b3\u03c7\u03c1\u03bf\u03bd\u03b9\u03c3\u03bc\u03cc\u03c2 \u03c0\u03b1\u03c1\u03b1\u03ba\u03bf\u03bb\u03bf\u03cd\u03b8\u03b7\u03c3\u03b7\u03c2 \u03c6\u03cc\u03bd\u03c4\u03bf\u03c5. \u039f\u03b9 \u03c0\u03c1\u03cc\u03c3\u03c6\u03b1\u03c4\u03b5\u03c2 \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ad\u03c2 \u03b5\u03bb\u03ad\u03b3\u03c7\u03bf\u03bd\u03c4\u03b1\u03b9 \u03ba\u03ac\u03b8\u03b5 \u03b4\u03cd\u03bf \u03bb\u03b5\u03c0\u03c4\u03ac \u03cc\u03c4\u03b1\u03bd \u03b5\u03af\u03bd\u03b1\u03b9 \u03b5\u03bd\u03b5\u03c1\u03b3\u03bf\u03c0\u03bf\u03b9\u03b7\u03bc\u03ad\u03bd\u03bf\u03c2 \u03bf \u03c3\u03c5\u03b3\u03c7\u03c1\u03bf\u03bd\u03b9\u03c3\u03bc\u03cc\u03c2.",
+          "recording_media_storage_path": "\u03a7\u03c1\u03b7\u03c3\u03b9\u03bc\u03bf\u03c0\u03bf\u03b9\u03ae\u03c3\u03c4\u03b5 \u03ad\u03bd\u03b1\u03bd \u03c6\u03ac\u03ba\u03b5\u03bb\u03bf \u03c3\u03c4\u03b7\u03bd \u03c0\u03b5\u03c1\u03b9\u03bf\u03c7\u03ae /media. \u03a4\u03b1 \u03bd\u03ad\u03b1 \u03b1\u03c0\u03bf\u03b8\u03b7\u03ba\u03b5\u03c5\u03bc\u03ad\u03bd\u03b1 \u03b2\u03af\u03bd\u03c4\u03b5\u03bf \u03ba\u03b1\u03b9 \u03bc\u03b9\u03ba\u03c1\u03bf\u03b3\u03c1\u03b1\u03c6\u03af\u03b5\u03c2 \u03b1\u03c0\u03bf\u03b8\u03b7\u03ba\u03b5\u03cd\u03bf\u03bd\u03c4\u03b1\u03b9 \u03b5\u03b4\u03ce.",
+          "recording_notification_quality": "\u03a4\u03bf HD \u03c0\u03c1\u03bf\u03c4\u03b9\u03bc\u03ac URL \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ce\u03bd \u03c5\u03c8\u03b7\u03bb\u03cc\u03c4\u03b5\u03c1\u03b7\u03c2 \u03b1\u03bd\u03ac\u03bb\u03c5\u03c3\u03b7\u03c2. \u03a4\u03bf SD \u03c0\u03c1\u03bf\u03c4\u03b9\u03bc\u03ac \u03c4\u03c5\u03c0\u03b9\u03ba\u03ae \u03b1\u03bd\u03ac\u03bb\u03c5\u03c3\u03b7 \u03cc\u03c4\u03b1\u03bd \u03c0\u03b1\u03c1\u03ad\u03c7\u03b5\u03c4\u03b1\u03b9 \u03b1\u03c0\u03cc \u03c4\u03bf X-Sense.",
+          "recording_media_days_order": "\u0395\u03c0\u03b9\u03bb\u03ad\u03be\u03c4\u03b5 \u03b5\u03ac\u03bd \u03bf\u03b9 \u03bd\u03b5\u03cc\u03c4\u03b5\u03c1\u03b5\u03c2 \u03ae \u03c0\u03b1\u03bb\u03b1\u03b9\u03cc\u03c4\u03b5\u03c1\u03b5\u03c2 \u03b7\u03bc\u03ad\u03c1\u03b5\u03c2 \u03b8\u03b1 \u03b5\u03bc\u03c6\u03b1\u03bd\u03af\u03b6\u03bf\u03bd\u03c4\u03b1\u03b9 \u03c0\u03c1\u03ce\u03c4\u03b1 \u03c3\u03c4\u03b7\u03bd \u03c0\u03c1\u03bf\u03b2\u03bf\u03bb\u03ae \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ce\u03bd.",
+          "recording_media_clips_order": "\u0395\u03c0\u03b9\u03bb\u03ad\u03be\u03c4\u03b5 \u03b5\u03ac\u03bd \u03bd\u03b5\u03cc\u03c4\u03b5\u03c1\u03b1 \u03ae \u03c0\u03b1\u03bb\u03b1\u03b9\u03cc\u03c4\u03b5\u03c1\u03b1 \u03ba\u03bb\u03b9\u03c0 \u03b8\u03b1 \u03b5\u03bc\u03c6\u03b1\u03bd\u03af\u03b6\u03bf\u03bd\u03c4\u03b1\u03b9 \u03c0\u03c1\u03ce\u03c4\u03b1 \u03bc\u03ad\u03c3\u03b1 \u03c3\u03b5 \u03ba\u03ac\u03b8\u03b5 \u03b7\u03bc\u03ad\u03c1\u03b1.",
+          "recording_cache_retention_days": "\u0394\u03b9\u03b1\u03b3\u03c1\u03ac\u03c8\u03c4\u03b5 \u03c4\u03bf\u03c0\u03b9\u03ba\u03ad\u03c2 \u03b1\u03c0\u03bf\u03b8\u03b7\u03ba\u03b5\u03c5\u03bc\u03ad\u03bd\u03b5\u03c2 \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ad\u03c2 \u03bc\u03b5\u03c4\u03ac \u03b1\u03c0\u03cc \u03c4\u03cc\u03c3\u03b5\u03c2 \u03bc\u03ad\u03c1\u03b5\u03c2. \u039f\u03b9 \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ad\u03c2 X-Sense cloud \u03ba\u03b1\u03b9 \u03ba\u03ac\u03c1\u03c4\u03b1\u03c2 SD \u03b4\u03b5\u03bd \u03b1\u03bb\u03bb\u03ac\u03b6\u03bf\u03c5\u03bd.",
+          "recording_cache_max_size_mb": "\u039c\u03ad\u03b3\u03b9\u03c3\u03c4\u03bf \u03bc\u03ad\u03b3\u03b5\u03b8\u03bf\u03c2 \u03c4\u03bf\u03c0\u03b9\u03ba\u03ae\u03c2 \u03ba\u03c1\u03c5\u03c6\u03ae\u03c2 \u03bc\u03bd\u03ae\u03bc\u03b7\u03c2 \u03c3\u03b5 MB. \u038c\u03c4\u03b1\u03bd \u03c3\u03c5\u03bc\u03c0\u03bb\u03b7\u03c1\u03c9\u03b8\u03b5\u03af \u03c4\u03bf \u03cc\u03c1\u03b9\u03bf, \u03b1\u03c6\u03b1\u03b9\u03c1\u03bf\u03cd\u03bd\u03c4\u03b1\u03b9 \u03c0\u03c1\u03ce\u03c4\u03b1 \u03bf\u03b9 \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ad\u03c2 \u03c0\u03bf\u03c5 \u03c0\u03c1\u03bf\u03b2\u03bb\u03ae\u03b8\u03b7\u03ba\u03b1\u03bd \u03bb\u03b9\u03b3\u03cc\u03c4\u03b5\u03c1\u03bf \u03c0\u03c1\u03cc\u03c3\u03c6\u03b1\u03c4\u03b1.",
+          "recording_cache_mode": "\u0397 \u03bb\u03b5\u03b9\u03c4\u03bf\u03c5\u03c1\u03b3\u03af\u03b1 \u03bc\u03cc\u03bd\u03bf \u03b1\u03bd\u03b1\u03c0\u03b1\u03c1\u03b1\u03b3\u03c9\u03b3\u03ae\u03c2 \u03c0\u03c1\u03bf\u03c9\u03b8\u03b5\u03af \u03c0\u03bf\u03bb\u03c5\u03bc\u03ad\u03c3\u03b1 HLS \u03bc\u03ad\u03c3\u03c9 \u03c4\u03bf\u03c5 Home Assistant \u03ba\u03b1\u03c4\u2019 \u03b1\u03c0\u03b1\u03af\u03c4\u03b7\u03c3\u03b7 \u03c7\u03c9\u03c1\u03af\u03c2 \u03bd\u03b1 \u03b4\u03b9\u03b1\u03c4\u03b7\u03c1\u03b5\u03af \u03bf\u03bb\u03cc\u03ba\u03bb\u03b7\u03c1\u03b1 \u03ba\u03bb\u03b9\u03c0. \u0397 \u03bb\u03b5\u03b9\u03c4\u03bf\u03c5\u03c1\u03b3\u03af\u03b1 \u03b4\u03b9\u03b1\u03c4\u03ae\u03c1\u03b7\u03c3\u03b7\u03c2 \u03ba\u03c1\u03b1\u03c4\u03ac \u03c4\u03bf\u03c0\u03b9\u03ba\u03ac \u03b1\u03bd\u03c4\u03af\u03b3\u03c1\u03b1\u03c6\u03b1 \u03bc\u03b5 \u03c4\u03b1 \u03c0\u03b1\u03c1\u03b1\u03ba\u03ac\u03c4\u03c9 \u03cc\u03c1\u03b9\u03b1."
         },
         "menu_options": {
-          "backup": "Αντίγραφο ασφαλείας",
-          "recordings": "Εγγραφές",
-          "local_mqtt": "Τοπικό MQTT (SBS50)",
-          "local_mqtt_device": "Σύνδεση συσκευής",
-          "homes": "Σπίτια"
+          "backup": "\u0391\u03bd\u03c4\u03af\u03b3\u03c1\u03b1\u03c6\u03bf \u03b1\u03c3\u03c6\u03b1\u03bb\u03b5\u03af\u03b1\u03c2",
+          "recordings": "\u0395\u03b3\u03b3\u03c1\u03b1\u03c6\u03ad\u03c2",
+          "local_mqtt": "\u03a4\u03bf\u03c0\u03b9\u03ba\u03cc MQTT (SBS50)",
+          "local_mqtt_device": "\u03a3\u03cd\u03bd\u03b4\u03b5\u03c3\u03b7 \u03c3\u03c5\u03c3\u03ba\u03b5\u03c5\u03ae\u03c2",
+          "homes": "\u03a3\u03c0\u03af\u03c4\u03b9\u03b1"
         }
       },
       "backup": {
-        "title": "X-Sense: Αντίγραφο ασφαλείας",
-        "description": "[Αντίγραφο ασφαλείας](/xsense-backup): Εξαγωγή και εισαγωγή ρυθμίσεων.",
+        "title": "X-Sense: \u0391\u03bd\u03c4\u03af\u03b3\u03c1\u03b1\u03c6\u03bf \u03b1\u03c3\u03c6\u03b1\u03bb\u03b5\u03af\u03b1\u03c2",
+        "description": "[\u0391\u03bd\u03c4\u03af\u03b3\u03c1\u03b1\u03c6\u03bf \u03b1\u03c3\u03c6\u03b1\u03bb\u03b5\u03af\u03b1\u03c2](/xsense-backup): \u0395\u03be\u03b1\u03b3\u03c9\u03b3\u03ae \u03ba\u03b1\u03b9 \u03b5\u03b9\u03c3\u03b1\u03b3\u03c9\u03b3\u03ae \u03c1\u03c5\u03b8\u03bc\u03af\u03c3\u03b5\u03c9\u03bd.",
         "data": {
-          "backup_panel_enabled": "Εμφάνιση πίνακα αντιγράφων ασφαλείας"
+          "backup_panel_enabled": "\u0395\u03bc\u03c6\u03ac\u03bd\u03b9\u03c3\u03b7 \u03c0\u03af\u03bd\u03b1\u03ba\u03b1 \u03b1\u03bd\u03c4\u03b9\u03b3\u03c1\u03ac\u03c6\u03c9\u03bd \u03b1\u03c3\u03c6\u03b1\u03bb\u03b5\u03af\u03b1\u03c2"
         }
       },
       "confirm_recording_media_storage_path": {
-        "description": "Ο φάκελος της προσωρινής μνήμης εγγραφής θα αλλάξει από `{old_path}` σε `{new_path}`. Τα υπάρχοντα αποθηκευμένα βίντεο και μικρογραφίες δεν μετακινούνται αυτόματα. Μετακινήστε πρώτα τους υπάρχοντες φακέλους `hls`, `videos` και `thumbs` εάν θέλετε να παραμείνουν διαθέσιμες παλιές αποθηκευμένες εγγραφές."
+        "description": "\u039f \u03c6\u03ac\u03ba\u03b5\u03bb\u03bf\u03c2 \u03c4\u03b7\u03c2 \u03c0\u03c1\u03bf\u03c3\u03c9\u03c1\u03b9\u03bd\u03ae\u03c2 \u03bc\u03bd\u03ae\u03bc\u03b7\u03c2 \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ae\u03c2 \u03b8\u03b1 \u03b1\u03bb\u03bb\u03ac\u03be\u03b5\u03b9 \u03b1\u03c0\u03cc `{old_path}` \u03c3\u03b5 `{new_path}`. \u03a4\u03b1 \u03c5\u03c0\u03ac\u03c1\u03c7\u03bf\u03bd\u03c4\u03b1 \u03b1\u03c0\u03bf\u03b8\u03b7\u03ba\u03b5\u03c5\u03bc\u03ad\u03bd\u03b1 \u03b2\u03af\u03bd\u03c4\u03b5\u03bf \u03ba\u03b1\u03b9 \u03bc\u03b9\u03ba\u03c1\u03bf\u03b3\u03c1\u03b1\u03c6\u03af\u03b5\u03c2 \u03b4\u03b5\u03bd \u03bc\u03b5\u03c4\u03b1\u03ba\u03b9\u03bd\u03bf\u03cd\u03bd\u03c4\u03b1\u03b9 \u03b1\u03c5\u03c4\u03cc\u03bc\u03b1\u03c4\u03b1. \u039c\u03b5\u03c4\u03b1\u03ba\u03b9\u03bd\u03ae\u03c3\u03c4\u03b5 \u03c0\u03c1\u03ce\u03c4\u03b1 \u03c4\u03bf\u03c5\u03c2 \u03c5\u03c0\u03ac\u03c1\u03c7\u03bf\u03bd\u03c4\u03b5\u03c2 \u03c6\u03b1\u03ba\u03ad\u03bb\u03bf\u03c5\u03c2 `hls`, `videos` \u03ba\u03b1\u03b9 `thumbs` \u03b5\u03ac\u03bd \u03b8\u03ad\u03bb\u03b5\u03c4\u03b5 \u03bd\u03b1 \u03c0\u03b1\u03c1\u03b1\u03bc\u03b5\u03af\u03bd\u03bf\u03c5\u03bd \u03b4\u03b9\u03b1\u03b8\u03ad\u03c3\u03b9\u03bc\u03b5\u03c2 \u03c0\u03b1\u03bb\u03b9\u03ad\u03c2 \u03b1\u03c0\u03bf\u03b8\u03b7\u03ba\u03b5\u03c5\u03bc\u03ad\u03bd\u03b5\u03c2 \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ad\u03c2."
       },
       "local_mqtt": {
-        "title": "Τοπικό MQTT (SBS50)",
-        "description": "Η χρήση μόνο τοπικού MQTT αφορά τους υποστηριζόμενους ανιχνευτές αυτού του SBS50. Οι λειτουργίες ελέγχου και οι μετρήσεις τους που απαιτούν cloud δεν θα είναι διαθέσιμες· οι άλλοι σταθμοί και οι κάμερες διατηρούν τη σύνδεσή τους στο cloud.",
+        "title": "\u03a4\u03bf\u03c0\u03b9\u03ba\u03cc MQTT (SBS50)",
+        "description": "\u0397 \u03c7\u03c1\u03ae\u03c3\u03b7 \u03bc\u03cc\u03bd\u03bf \u03c4\u03bf\u03c0\u03b9\u03ba\u03bf\u03cd MQTT \u03b1\u03c6\u03bf\u03c1\u03ac \u03c4\u03bf\u03c5\u03c2 \u03c5\u03c0\u03bf\u03c3\u03c4\u03b7\u03c1\u03b9\u03b6\u03cc\u03bc\u03b5\u03bd\u03bf\u03c5\u03c2 \u03b1\u03bd\u03b9\u03c7\u03bd\u03b5\u03c5\u03c4\u03ad\u03c2 \u03b1\u03c5\u03c4\u03bf\u03cd \u03c4\u03bf\u03c5 SBS50. \u039f\u03b9 \u03bb\u03b5\u03b9\u03c4\u03bf\u03c5\u03c1\u03b3\u03af\u03b5\u03c2 \u03b5\u03bb\u03ad\u03b3\u03c7\u03bf\u03c5 \u03ba\u03b1\u03b9 \u03bf\u03b9 \u03bc\u03b5\u03c4\u03c1\u03ae\u03c3\u03b5\u03b9\u03c2 \u03c4\u03bf\u03c5\u03c2 \u03c0\u03bf\u03c5 \u03b1\u03c0\u03b1\u03b9\u03c4\u03bf\u03cd\u03bd cloud \u03b4\u03b5\u03bd \u03b8\u03b1 \u03b5\u03af\u03bd\u03b1\u03b9 \u03b4\u03b9\u03b1\u03b8\u03ad\u03c3\u03b9\u03bc\u03b5\u03c2\u00b7 \u03bf\u03b9 \u03ac\u03bb\u03bb\u03bf\u03b9 \u03c3\u03c4\u03b1\u03b8\u03bc\u03bf\u03af \u03ba\u03b1\u03b9 \u03bf\u03b9 \u03ba\u03ac\u03bc\u03b5\u03c1\u03b5\u03c2 \u03b4\u03b9\u03b1\u03c4\u03b7\u03c1\u03bf\u03cd\u03bd \u03c4\u03b7 \u03c3\u03cd\u03bd\u03b4\u03b5\u03c3\u03ae \u03c4\u03bf\u03c5\u03c2 \u03c3\u03c4\u03bf cloud.",
         "data": {
-          "station": "Σταθμός βάσης",
-          "change_broker": "Αλλαγή αποθηκευμένων ρυθμίσεων διαμεσολαβητή",
-          "local_only": "Χρήση μόνο τοπικού MQTT για αυτό το SBS50"
+          "station": "\u03a3\u03c4\u03b1\u03b8\u03bc\u03cc\u03c2 \u03b2\u03ac\u03c3\u03b7\u03c2",
+          "change_broker": "\u0391\u03bb\u03bb\u03b1\u03b3\u03ae \u03b1\u03c0\u03bf\u03b8\u03b7\u03ba\u03b5\u03c5\u03bc\u03ad\u03bd\u03c9\u03bd \u03c1\u03c5\u03b8\u03bc\u03af\u03c3\u03b5\u03c9\u03bd \u03b4\u03b9\u03b1\u03bc\u03b5\u03c3\u03bf\u03bb\u03b1\u03b2\u03b7\u03c4\u03ae",
+          "local_only": "\u03a7\u03c1\u03ae\u03c3\u03b7 \u03bc\u03cc\u03bd\u03bf \u03c4\u03bf\u03c0\u03b9\u03ba\u03bf\u03cd MQTT \u03b3\u03b9\u03b1 \u03b1\u03c5\u03c4\u03cc \u03c4\u03bf SBS50"
         }
       },
       "local_mqtt_path": {
-        "title": "Τοπικό MQTT (SBS50)",
-        "description": "Διατηρήστε τις ρυθμίσεις αν ο σταθμός στέλνει δεδομένα στον διαμεσολαβητή του Home Assistant. Αλλάξτε τις μόνο αν χρειάζεται.",
+        "title": "\u03a4\u03bf\u03c0\u03b9\u03ba\u03cc MQTT (SBS50)",
+        "description": "\u0394\u03b9\u03b1\u03c4\u03b7\u03c1\u03ae\u03c3\u03c4\u03b5 \u03c4\u03b9\u03c2 \u03c1\u03c5\u03b8\u03bc\u03af\u03c3\u03b5\u03b9\u03c2 \u03b1\u03bd \u03bf \u03c3\u03c4\u03b1\u03b8\u03bc\u03cc\u03c2 \u03c3\u03c4\u03ad\u03bb\u03bd\u03b5\u03b9 \u03b4\u03b5\u03b4\u03bf\u03bc\u03ad\u03bd\u03b1 \u03c3\u03c4\u03bf\u03bd \u03b4\u03b9\u03b1\u03bc\u03b5\u03c3\u03bf\u03bb\u03b1\u03b2\u03b7\u03c4\u03ae \u03c4\u03bf\u03c5 Home Assistant. \u0391\u03bb\u03bb\u03ac\u03be\u03c4\u03b5 \u03c4\u03b9\u03c2 \u03bc\u03cc\u03bd\u03bf \u03b1\u03bd \u03c7\u03c1\u03b5\u03b9\u03ac\u03b6\u03b5\u03c4\u03b1\u03b9.",
         "menu_options": {
-          "local_mqtt_existing": "Χρήση υπαρχουσών ρυθμίσεων",
-          "local_mqtt_broker": "Αλλαγή αποθηκευμένων ρυθμίσεων διαμεσολαβητή"
+          "local_mqtt_existing": "\u03a7\u03c1\u03ae\u03c3\u03b7 \u03c5\u03c0\u03b1\u03c1\u03c7\u03bf\u03c5\u03c3\u03ce\u03bd \u03c1\u03c5\u03b8\u03bc\u03af\u03c3\u03b5\u03c9\u03bd",
+          "local_mqtt_broker": "\u0391\u03bb\u03bb\u03b1\u03b3\u03ae \u03b1\u03c0\u03bf\u03b8\u03b7\u03ba\u03b5\u03c5\u03bc\u03ad\u03bd\u03c9\u03bd \u03c1\u03c5\u03b8\u03bc\u03af\u03c3\u03b5\u03c9\u03bd \u03b4\u03b9\u03b1\u03bc\u03b5\u03c3\u03bf\u03bb\u03b1\u03b2\u03b7\u03c4\u03ae"
         }
       },
       "local_mqtt_broker": {
-        "title": "Τοπικό MQTT (SBS50)",
-        "description": "Χρησιμοποιήστε διεύθυνση IPv4 και θύρα προσβάσιμες από το SBS50 και τον λογαριασμό του. Για το Mosquitto χρησιμοποιήστε τη διεύθυνση LAN του Home Assistant και τη θύρα που εκτίθεται στις ρυθμίσεις δικτύου.",
+        "title": "\u03a4\u03bf\u03c0\u03b9\u03ba\u03cc MQTT (SBS50)",
+        "description": "\u03a7\u03c1\u03b7\u03c3\u03b9\u03bc\u03bf\u03c0\u03bf\u03b9\u03ae\u03c3\u03c4\u03b5 \u03b4\u03b9\u03b5\u03cd\u03b8\u03c5\u03bd\u03c3\u03b7 IPv4 \u03ba\u03b1\u03b9 \u03b8\u03cd\u03c1\u03b1 \u03c0\u03c1\u03bf\u03c3\u03b2\u03ac\u03c3\u03b9\u03bc\u03b5\u03c2 \u03b1\u03c0\u03cc \u03c4\u03bf SBS50 \u03ba\u03b1\u03b9 \u03c4\u03bf\u03bd \u03bb\u03bf\u03b3\u03b1\u03c1\u03b9\u03b1\u03c3\u03bc\u03cc \u03c4\u03bf\u03c5. \u0393\u03b9\u03b1 \u03c4\u03bf Mosquitto \u03c7\u03c1\u03b7\u03c3\u03b9\u03bc\u03bf\u03c0\u03bf\u03b9\u03ae\u03c3\u03c4\u03b5 \u03c4\u03b7 \u03b4\u03b9\u03b5\u03cd\u03b8\u03c5\u03bd\u03c3\u03b7 LAN \u03c4\u03bf\u03c5 Home Assistant \u03ba\u03b1\u03b9 \u03c4\u03b7 \u03b8\u03cd\u03c1\u03b1 \u03c0\u03bf\u03c5 \u03b5\u03ba\u03c4\u03af\u03b8\u03b5\u03c4\u03b1\u03b9 \u03c3\u03c4\u03b9\u03c2 \u03c1\u03c5\u03b8\u03bc\u03af\u03c3\u03b5\u03b9\u03c2 \u03b4\u03b9\u03ba\u03c4\u03cd\u03bf\u03c5.",
         "data": {
-          "host": "Διεύθυνση IPv4 του broker",
-          "port": "Θύρα broker",
-          "username": "Όνομα χρήστη",
-          "password": "Κωδικός πρόσβασης"
+          "host": "\u0394\u03b9\u03b5\u03cd\u03b8\u03c5\u03bd\u03c3\u03b7 IPv4 \u03c4\u03bf\u03c5 broker",
+          "port": "\u0398\u03cd\u03c1\u03b1 broker",
+          "username": "\u038c\u03bd\u03bf\u03bc\u03b1 \u03c7\u03c1\u03ae\u03c3\u03c4\u03b7",
+          "password": "\u039a\u03c9\u03b4\u03b9\u03ba\u03cc\u03c2 \u03c0\u03c1\u03cc\u03c3\u03b2\u03b1\u03c3\u03b7\u03c2"
         }
       },
       "local_mqtt_done": {
-        "title": "Τοπικό MQTT",
-        "description": "Το SBS50 επιβεβαίωσε την αποθήκευση των ρυθμίσεων. Ελέγξτε τη σύνδεσή του με τον διαμεσολαβητή MQTT στην εφαρμογή X-Sense."
+        "title": "\u03a4\u03bf\u03c0\u03b9\u03ba\u03cc MQTT",
+        "description": "\u03a4\u03bf SBS50 \u03b5\u03c0\u03b9\u03b2\u03b5\u03b2\u03b1\u03af\u03c9\u03c3\u03b5 \u03c4\u03b7\u03bd \u03b1\u03c0\u03bf\u03b8\u03ae\u03ba\u03b5\u03c5\u03c3\u03b7 \u03c4\u03c9\u03bd \u03c1\u03c5\u03b8\u03bc\u03af\u03c3\u03b5\u03c9\u03bd. \u0395\u03bb\u03ad\u03b3\u03be\u03c4\u03b5 \u03c4\u03b7 \u03c3\u03cd\u03bd\u03b4\u03b5\u03c3\u03ae \u03c4\u03bf\u03c5 \u03bc\u03b5 \u03c4\u03bf\u03bd \u03b4\u03b9\u03b1\u03bc\u03b5\u03c3\u03bf\u03bb\u03b1\u03b2\u03b7\u03c4\u03ae MQTT \u03c3\u03c4\u03b7\u03bd \u03b5\u03c6\u03b1\u03c1\u03bc\u03bf\u03b3\u03ae X-Sense."
       },
       "local_mqtt_device": {
-        "title": "Επιλέξτε ανιχνευτή",
+        "title": "\u0395\u03c0\u03b9\u03bb\u03ad\u03be\u03c4\u03b5 \u03b1\u03bd\u03b9\u03c7\u03bd\u03b5\u03c5\u03c4\u03ae",
         "data": {
-          "device": "Συσκευή"
+          "device": "\u03a3\u03c5\u03c3\u03ba\u03b5\u03c5\u03ae"
         }
       },
       "local_mqtt_transport": {
-        "title": "Σύνδεση συσκευής",
-        "description": "Η χρήση μόνο τοπικού MQTT αφορά τους υποστηριζόμενους ανιχνευτές αυτού του SBS50. Οι λειτουργίες ελέγχου και οι μετρήσεις τους που απαιτούν cloud δεν θα είναι διαθέσιμες· οι άλλοι σταθμοί και οι κάμερες διατηρούν τη σύνδεσή τους στο cloud.",
+        "title": "\u03a3\u03cd\u03bd\u03b4\u03b5\u03c3\u03b7 \u03c3\u03c5\u03c3\u03ba\u03b5\u03c5\u03ae\u03c2",
+        "description": "\u0397 \u03c7\u03c1\u03ae\u03c3\u03b7 \u03bc\u03cc\u03bd\u03bf \u03c4\u03bf\u03c0\u03b9\u03ba\u03bf\u03cd MQTT \u03b1\u03c6\u03bf\u03c1\u03ac \u03c4\u03bf\u03c5\u03c2 \u03c5\u03c0\u03bf\u03c3\u03c4\u03b7\u03c1\u03b9\u03b6\u03cc\u03bc\u03b5\u03bd\u03bf\u03c5\u03c2 \u03b1\u03bd\u03b9\u03c7\u03bd\u03b5\u03c5\u03c4\u03ad\u03c2 \u03b1\u03c5\u03c4\u03bf\u03cd \u03c4\u03bf\u03c5 SBS50. \u039f\u03b9 \u03bb\u03b5\u03b9\u03c4\u03bf\u03c5\u03c1\u03b3\u03af\u03b5\u03c2 \u03b5\u03bb\u03ad\u03b3\u03c7\u03bf\u03c5 \u03ba\u03b1\u03b9 \u03bf\u03b9 \u03bc\u03b5\u03c4\u03c1\u03ae\u03c3\u03b5\u03b9\u03c2 \u03c4\u03bf\u03c5\u03c2 \u03c0\u03bf\u03c5 \u03b1\u03c0\u03b1\u03b9\u03c4\u03bf\u03cd\u03bd cloud \u03b4\u03b5\u03bd \u03b8\u03b1 \u03b5\u03af\u03bd\u03b1\u03b9 \u03b4\u03b9\u03b1\u03b8\u03ad\u03c3\u03b9\u03bc\u03b5\u03c2\u00b7 \u03bf\u03b9 \u03ac\u03bb\u03bb\u03bf\u03b9 \u03c3\u03c4\u03b1\u03b8\u03bc\u03bf\u03af \u03ba\u03b1\u03b9 \u03bf\u03b9 \u03ba\u03ac\u03bc\u03b5\u03c1\u03b5\u03c2 \u03b4\u03b9\u03b1\u03c4\u03b7\u03c1\u03bf\u03cd\u03bd \u03c4\u03b7 \u03c3\u03cd\u03bd\u03b4\u03b5\u03c3\u03ae \u03c4\u03bf\u03c5\u03c2 \u03c3\u03c4\u03bf cloud.",
         "data": {
-          "local_only": "Χρήση μόνο τοπικού MQTT"
+          "local_only": "\u03a7\u03c1\u03ae\u03c3\u03b7 \u03bc\u03cc\u03bd\u03bf \u03c4\u03bf\u03c0\u03b9\u03ba\u03bf\u03cd MQTT"
         }
       },
       "houses": {
         "data": {
-          "house_ids": "Σπίτια"
+          "house_ids": "\u03a3\u03c0\u03af\u03c4\u03b9\u03b1"
         },
-        "description": "Επιλέξτε ποια σπίτια X-Sense θα παραμένουν διαθέσιμα στο Home Assistant."
+        "description": "\u0395\u03c0\u03b9\u03bb\u03ad\u03be\u03c4\u03b5 \u03c0\u03bf\u03b9\u03b1 \u03c3\u03c0\u03af\u03c4\u03b9\u03b1 X-Sense \u03b8\u03b1 \u03c0\u03b1\u03c1\u03b1\u03bc\u03ad\u03bd\u03bf\u03c5\u03bd \u03b4\u03b9\u03b1\u03b8\u03ad\u03c3\u03b9\u03bc\u03b1 \u03c3\u03c4\u03bf Home Assistant."
       }
     },
     "error": {
-      "local_mqtt_unavailable": "Συνδέστε πρώτα την ενσωμάτωση MQTT του Home Assistant στον διαμεσολαβητή.",
-      "local_mqtt_station_not_connected": "Το SBS50 δεν έχει αναφέρει σύνδεση με τον διαμεσολαβητή MQTT. Οι ανιχνευτές του συνεχίζουν να χρησιμοποιούν το cloud. Δοκιμάστε ξανά μετά τη σύνδεση.",
-      "local_mqtt_invalid_host": "Εισαγάγετε τη διεύθυνση IPv4 του διαμεσολαβητή, όχι όνομα υπολογιστή ή URL.",
-      "invalid_recording_media_path": "Χρησιμοποιήστε έναν φάκελο στην περιοχή /media.",
-      "local_mqtt_failed": "Αποτυχία ρύθμισης τοπικού MQTT.",
-      "local_mqtt_settings_cloud_required": "Οι ρυθμίσεις του SBS50 απαιτούν συνδεδεμένη συνεδρία MQTT στο cloud X-Sense.",
-      "local_mqtt_settings_pending": "Εκκρεμεί ήδη αλλαγή ρυθμίσεων του SBS50.",
-      "local_mqtt_settings_disconnected": "Το MQTT του cloud X-Sense αποσυνδέθηκε πριν αποθηκευτούν οι ρυθμίσεις.",
-      "local_mqtt_broker_rejected": "Το SBS50 απέρριψε τη διαμόρφωση του διαμεσολαβητή.",
-      "local_mqtt_broker_unconfirmed": "Το SBS50 δεν επιβεβαίωσε τις ρυθμίσεις ή τη σύνδεση του διαμεσολαβητή.",
-      "local_mqtt_broker_firmware_required": "Το τοπικό MQTT απαιτεί υλικολογισμικό SBS50 1.7.0 ή νεότερο.",
-      "house_required": "Επιλέξτε τουλάχιστον ένα σπίτι."
+      "local_mqtt_unavailable": "\u03a3\u03c5\u03bd\u03b4\u03ad\u03c3\u03c4\u03b5 \u03c0\u03c1\u03ce\u03c4\u03b1 \u03c4\u03b7\u03bd \u03b5\u03bd\u03c3\u03c9\u03bc\u03ac\u03c4\u03c9\u03c3\u03b7 MQTT \u03c4\u03bf\u03c5 Home Assistant \u03c3\u03c4\u03bf\u03bd \u03b4\u03b9\u03b1\u03bc\u03b5\u03c3\u03bf\u03bb\u03b1\u03b2\u03b7\u03c4\u03ae.",
+      "local_mqtt_station_not_connected": "\u03a4\u03bf SBS50 \u03b4\u03b5\u03bd \u03ad\u03c7\u03b5\u03b9 \u03b1\u03bd\u03b1\u03c6\u03ad\u03c1\u03b5\u03b9 \u03c3\u03cd\u03bd\u03b4\u03b5\u03c3\u03b7 \u03bc\u03b5 \u03c4\u03bf\u03bd \u03b4\u03b9\u03b1\u03bc\u03b5\u03c3\u03bf\u03bb\u03b1\u03b2\u03b7\u03c4\u03ae MQTT. \u039f\u03b9 \u03b1\u03bd\u03b9\u03c7\u03bd\u03b5\u03c5\u03c4\u03ad\u03c2 \u03c4\u03bf\u03c5 \u03c3\u03c5\u03bd\u03b5\u03c7\u03af\u03b6\u03bf\u03c5\u03bd \u03bd\u03b1 \u03c7\u03c1\u03b7\u03c3\u03b9\u03bc\u03bf\u03c0\u03bf\u03b9\u03bf\u03cd\u03bd \u03c4\u03bf cloud. \u0394\u03bf\u03ba\u03b9\u03bc\u03ac\u03c3\u03c4\u03b5 \u03be\u03b1\u03bd\u03ac \u03bc\u03b5\u03c4\u03ac \u03c4\u03b7 \u03c3\u03cd\u03bd\u03b4\u03b5\u03c3\u03b7.",
+      "local_mqtt_invalid_host": "\u0395\u03b9\u03c3\u03b1\u03b3\u03ac\u03b3\u03b5\u03c4\u03b5 \u03c4\u03b7 \u03b4\u03b9\u03b5\u03cd\u03b8\u03c5\u03bd\u03c3\u03b7 IPv4 \u03c4\u03bf\u03c5 \u03b4\u03b9\u03b1\u03bc\u03b5\u03c3\u03bf\u03bb\u03b1\u03b2\u03b7\u03c4\u03ae, \u03cc\u03c7\u03b9 \u03cc\u03bd\u03bf\u03bc\u03b1 \u03c5\u03c0\u03bf\u03bb\u03bf\u03b3\u03b9\u03c3\u03c4\u03ae \u03ae URL.",
+      "invalid_recording_media_path": "\u03a7\u03c1\u03b7\u03c3\u03b9\u03bc\u03bf\u03c0\u03bf\u03b9\u03ae\u03c3\u03c4\u03b5 \u03ad\u03bd\u03b1\u03bd \u03c6\u03ac\u03ba\u03b5\u03bb\u03bf \u03c3\u03c4\u03b7\u03bd \u03c0\u03b5\u03c1\u03b9\u03bf\u03c7\u03ae /media.",
+      "local_mqtt_failed": "\u0391\u03c0\u03bf\u03c4\u03c5\u03c7\u03af\u03b1 \u03c1\u03cd\u03b8\u03bc\u03b9\u03c3\u03b7\u03c2 \u03c4\u03bf\u03c0\u03b9\u03ba\u03bf\u03cd MQTT.",
+      "local_mqtt_settings_cloud_required": "\u039f\u03b9 \u03c1\u03c5\u03b8\u03bc\u03af\u03c3\u03b5\u03b9\u03c2 \u03c4\u03bf\u03c5 SBS50 \u03b1\u03c0\u03b1\u03b9\u03c4\u03bf\u03cd\u03bd \u03c3\u03c5\u03bd\u03b4\u03b5\u03b4\u03b5\u03bc\u03ad\u03bd\u03b7 \u03c3\u03c5\u03bd\u03b5\u03b4\u03c1\u03af\u03b1 MQTT \u03c3\u03c4\u03bf cloud X-Sense.",
+      "local_mqtt_settings_pending": "\u0395\u03ba\u03ba\u03c1\u03b5\u03bc\u03b5\u03af \u03ae\u03b4\u03b7 \u03b1\u03bb\u03bb\u03b1\u03b3\u03ae \u03c1\u03c5\u03b8\u03bc\u03af\u03c3\u03b5\u03c9\u03bd \u03c4\u03bf\u03c5 SBS50.",
+      "local_mqtt_settings_disconnected": "\u03a4\u03bf MQTT \u03c4\u03bf\u03c5 cloud X-Sense \u03b1\u03c0\u03bf\u03c3\u03c5\u03bd\u03b4\u03ad\u03b8\u03b7\u03ba\u03b5 \u03c0\u03c1\u03b9\u03bd \u03b1\u03c0\u03bf\u03b8\u03b7\u03ba\u03b5\u03c5\u03c4\u03bf\u03cd\u03bd \u03bf\u03b9 \u03c1\u03c5\u03b8\u03bc\u03af\u03c3\u03b5\u03b9\u03c2.",
+      "local_mqtt_broker_rejected": "\u03a4\u03bf SBS50 \u03b1\u03c0\u03ad\u03c1\u03c1\u03b9\u03c8\u03b5 \u03c4\u03b7 \u03b4\u03b9\u03b1\u03bc\u03cc\u03c1\u03c6\u03c9\u03c3\u03b7 \u03c4\u03bf\u03c5 \u03b4\u03b9\u03b1\u03bc\u03b5\u03c3\u03bf\u03bb\u03b1\u03b2\u03b7\u03c4\u03ae.",
+      "local_mqtt_broker_unconfirmed": "\u03a4\u03bf SBS50 \u03b4\u03b5\u03bd \u03b5\u03c0\u03b9\u03b2\u03b5\u03b2\u03b1\u03af\u03c9\u03c3\u03b5 \u03c4\u03b9\u03c2 \u03c1\u03c5\u03b8\u03bc\u03af\u03c3\u03b5\u03b9\u03c2 \u03ae \u03c4\u03b7 \u03c3\u03cd\u03bd\u03b4\u03b5\u03c3\u03b7 \u03c4\u03bf\u03c5 \u03b4\u03b9\u03b1\u03bc\u03b5\u03c3\u03bf\u03bb\u03b1\u03b2\u03b7\u03c4\u03ae.",
+      "local_mqtt_broker_firmware_required": "\u03a4\u03bf \u03c4\u03bf\u03c0\u03b9\u03ba\u03cc MQTT \u03b1\u03c0\u03b1\u03b9\u03c4\u03b5\u03af \u03c5\u03bb\u03b9\u03ba\u03bf\u03bb\u03bf\u03b3\u03b9\u03c3\u03bc\u03b9\u03ba\u03cc SBS50 1.7.0 \u03ae \u03bd\u03b5\u03cc\u03c4\u03b5\u03c1\u03bf.",
+      "house_required": "\u0395\u03c0\u03b9\u03bb\u03ad\u03be\u03c4\u03b5 \u03c4\u03bf\u03c5\u03bb\u03ac\u03c7\u03b9\u03c3\u03c4\u03bf\u03bd \u03ad\u03bd\u03b1 \u03c3\u03c0\u03af\u03c4\u03b9."
     },
     "abort": {
-      "local_mqtt_existing": "Οι ρυθμίσεις του σταθμού δεν άλλαξαν. Επιλέξτε τη σύνδεση συσκευής για αποκλειστικά τοπικό MQTT στους υποστηριζόμενους ανιχνευτές.",
-      "local_mqtt_unavailable": "Συνδέστε πρώτα την ενσωμάτωση MQTT του Home Assistant στον διαμεσολαβητή.",
-      "local_mqtt_station_not_connected": "Το SBS50 δεν έχει αναφέρει σύνδεση με τον διαμεσολαβητή MQTT. Οι ανιχνευτές του συνεχίζουν να χρησιμοποιούν το cloud. Δοκιμάστε ξανά μετά τη σύνδεση.",
-      "no_options": "Δεν υπάρχουν επιλογές με δυνατότητα διαμόρφωσης για αυτόν τον λογαριασμό X-Sense.",
-      "local_mqtt_configured": "Οι ρυθμίσεις στάλθηκαν· ελέγξτε τη σύνδεση στην εφαρμογή X-Sense.",
-      "cannot_connect": "Αποτυχία σύνδεσης",
-      "invalid_auth": "Μη έγκυρος έλεγχος ταυτότητας"
+      "local_mqtt_existing": "\u039f\u03b9 \u03c1\u03c5\u03b8\u03bc\u03af\u03c3\u03b5\u03b9\u03c2 \u03c4\u03bf\u03c5 \u03c3\u03c4\u03b1\u03b8\u03bc\u03bf\u03cd \u03b4\u03b5\u03bd \u03ac\u03bb\u03bb\u03b1\u03be\u03b1\u03bd. \u0395\u03c0\u03b9\u03bb\u03ad\u03be\u03c4\u03b5 \u03c4\u03b7 \u03c3\u03cd\u03bd\u03b4\u03b5\u03c3\u03b7 \u03c3\u03c5\u03c3\u03ba\u03b5\u03c5\u03ae\u03c2 \u03b3\u03b9\u03b1 \u03b1\u03c0\u03bf\u03ba\u03bb\u03b5\u03b9\u03c3\u03c4\u03b9\u03ba\u03ac \u03c4\u03bf\u03c0\u03b9\u03ba\u03cc MQTT \u03c3\u03c4\u03bf\u03c5\u03c2 \u03c5\u03c0\u03bf\u03c3\u03c4\u03b7\u03c1\u03b9\u03b6\u03cc\u03bc\u03b5\u03bd\u03bf\u03c5\u03c2 \u03b1\u03bd\u03b9\u03c7\u03bd\u03b5\u03c5\u03c4\u03ad\u03c2.",
+      "local_mqtt_unavailable": "\u03a3\u03c5\u03bd\u03b4\u03ad\u03c3\u03c4\u03b5 \u03c0\u03c1\u03ce\u03c4\u03b1 \u03c4\u03b7\u03bd \u03b5\u03bd\u03c3\u03c9\u03bc\u03ac\u03c4\u03c9\u03c3\u03b7 MQTT \u03c4\u03bf\u03c5 Home Assistant \u03c3\u03c4\u03bf\u03bd \u03b4\u03b9\u03b1\u03bc\u03b5\u03c3\u03bf\u03bb\u03b1\u03b2\u03b7\u03c4\u03ae.",
+      "local_mqtt_station_not_connected": "\u03a4\u03bf SBS50 \u03b4\u03b5\u03bd \u03ad\u03c7\u03b5\u03b9 \u03b1\u03bd\u03b1\u03c6\u03ad\u03c1\u03b5\u03b9 \u03c3\u03cd\u03bd\u03b4\u03b5\u03c3\u03b7 \u03bc\u03b5 \u03c4\u03bf\u03bd \u03b4\u03b9\u03b1\u03bc\u03b5\u03c3\u03bf\u03bb\u03b1\u03b2\u03b7\u03c4\u03ae MQTT. \u039f\u03b9 \u03b1\u03bd\u03b9\u03c7\u03bd\u03b5\u03c5\u03c4\u03ad\u03c2 \u03c4\u03bf\u03c5 \u03c3\u03c5\u03bd\u03b5\u03c7\u03af\u03b6\u03bf\u03c5\u03bd \u03bd\u03b1 \u03c7\u03c1\u03b7\u03c3\u03b9\u03bc\u03bf\u03c0\u03bf\u03b9\u03bf\u03cd\u03bd \u03c4\u03bf cloud. \u0394\u03bf\u03ba\u03b9\u03bc\u03ac\u03c3\u03c4\u03b5 \u03be\u03b1\u03bd\u03ac \u03bc\u03b5\u03c4\u03ac \u03c4\u03b7 \u03c3\u03cd\u03bd\u03b4\u03b5\u03c3\u03b7.",
+      "no_options": "\u0394\u03b5\u03bd \u03c5\u03c0\u03ac\u03c1\u03c7\u03bf\u03c5\u03bd \u03b5\u03c0\u03b9\u03bb\u03bf\u03b3\u03ad\u03c2 \u03bc\u03b5 \u03b4\u03c5\u03bd\u03b1\u03c4\u03cc\u03c4\u03b7\u03c4\u03b1 \u03b4\u03b9\u03b1\u03bc\u03cc\u03c1\u03c6\u03c9\u03c3\u03b7\u03c2 \u03b3\u03b9\u03b1 \u03b1\u03c5\u03c4\u03cc\u03bd \u03c4\u03bf\u03bd \u03bb\u03bf\u03b3\u03b1\u03c1\u03b9\u03b1\u03c3\u03bc\u03cc X-Sense.",
+      "local_mqtt_configured": "\u039f\u03b9 \u03c1\u03c5\u03b8\u03bc\u03af\u03c3\u03b5\u03b9\u03c2 \u03c3\u03c4\u03ac\u03bb\u03b8\u03b7\u03ba\u03b1\u03bd\u00b7 \u03b5\u03bb\u03ad\u03b3\u03be\u03c4\u03b5 \u03c4\u03b7 \u03c3\u03cd\u03bd\u03b4\u03b5\u03c3\u03b7 \u03c3\u03c4\u03b7\u03bd \u03b5\u03c6\u03b1\u03c1\u03bc\u03bf\u03b3\u03ae X-Sense.",
+      "cannot_connect": "\u0391\u03c0\u03bf\u03c4\u03c5\u03c7\u03af\u03b1 \u03c3\u03cd\u03bd\u03b4\u03b5\u03c3\u03b7\u03c2",
+      "invalid_auth": "\u039c\u03b7 \u03ad\u03b3\u03ba\u03c5\u03c1\u03bf\u03c2 \u03ad\u03bb\u03b5\u03b3\u03c7\u03bf\u03c2 \u03c4\u03b1\u03c5\u03c4\u03cc\u03c4\u03b7\u03c4\u03b1\u03c2"
     }
   },
   "entity": {
     "binary_sensor": {
       "fault_status": {
-        "name": "Δυσλειτουργία"
+        "name": "\u0394\u03c5\u03c3\u03bb\u03b5\u03b9\u03c4\u03bf\u03c5\u03c1\u03b3\u03af\u03b1"
       },
       "connected": {
-        "name": "Συνδεδεμένος"
+        "name": "\u03a3\u03c5\u03bd\u03b4\u03b5\u03b4\u03b5\u03bc\u03ad\u03bd\u03bf\u03c2"
       },
       "mute_status": {
-        "name": "Σίγαση συσκευής"
+        "name": "\u03a3\u03af\u03b3\u03b1\u03c3\u03b7 \u03c3\u03c5\u03c3\u03ba\u03b5\u03c5\u03ae\u03c2"
       },
       "activate": {
-        "name": "Ενεργοποιήθηκε"
+        "name": "\u0395\u03bd\u03b5\u03c1\u03b3\u03bf\u03c0\u03bf\u03b9\u03ae\u03b8\u03b7\u03ba\u03b5"
       },
       "low_co_warning": {
-        "name": "Προειδοποίηση χαμηλής συγκέντρωσης μονοξειδίου του άνθρακα"
+        "name": "\u03a0\u03c1\u03bf\u03b5\u03b9\u03b4\u03bf\u03c0\u03bf\u03af\u03b7\u03c3\u03b7 \u03c7\u03b1\u03bc\u03b7\u03bb\u03ae\u03c2 \u03c3\u03c5\u03b3\u03ba\u03ad\u03bd\u03c4\u03c1\u03c9\u03c3\u03b7\u03c2 \u03bc\u03bf\u03bd\u03bf\u03be\u03b5\u03b9\u03b4\u03af\u03bf\u03c5 \u03c4\u03bf\u03c5 \u03ac\u03bd\u03b8\u03c1\u03b1\u03ba\u03b1"
       },
       "alarm_status": {
-        "name": "Κατάσταση συναγερμού"
+        "name": "\u039a\u03b1\u03c4\u03ac\u03c3\u03c4\u03b1\u03c3\u03b7 \u03c3\u03c5\u03bd\u03b1\u03b3\u03b5\u03c1\u03bc\u03bf\u03cd"
       },
       "door": {
-        "name": "Πόρτα"
+        "name": "\u03a0\u03cc\u03c1\u03c4\u03b1"
       },
       "mailbox_schedule_active": {
-        "name": "Χρονοδιάγραμμα γραμματοκιβωτίου Ενεργό"
+        "name": "\u03a7\u03c1\u03bf\u03bd\u03bf\u03b4\u03b9\u03ac\u03b3\u03c1\u03b1\u03bc\u03bc\u03b1 \u03b3\u03c1\u03b1\u03bc\u03bc\u03b1\u03c4\u03bf\u03ba\u03b9\u03b2\u03c9\u03c4\u03af\u03bf\u03c5 \u0395\u03bd\u03b5\u03c1\u03b3\u03cc"
       },
       "ac_break": {
-        "name": "Αποσύνδεση τροφοδοσίας ρεύματος"
+        "name": "\u0391\u03c0\u03bf\u03c3\u03cd\u03bd\u03b4\u03b5\u03c3\u03b7 \u03c4\u03c1\u03bf\u03c6\u03bf\u03b4\u03bf\u03c3\u03af\u03b1\u03c2 \u03c1\u03b5\u03cd\u03bc\u03b1\u03c4\u03bf\u03c2"
       },
       "battery_end_of_use": {
-        "name": "Τέλος διάρκειας ζωής μπαταρίας"
+        "name": "\u03a4\u03ad\u03bb\u03bf\u03c2 \u03b4\u03b9\u03ac\u03c1\u03ba\u03b5\u03b9\u03b1\u03c2 \u03b6\u03c9\u03ae\u03c2 \u03bc\u03c0\u03b1\u03c4\u03b1\u03c1\u03af\u03b1\u03c2"
       },
       "is_life_end": {
-        "name": "Τέλος διάρκειας λειτουργίας"
+        "name": "\u03a4\u03ad\u03bb\u03bf\u03c2 \u03b4\u03b9\u03ac\u03c1\u03ba\u03b5\u03b9\u03b1\u03c2 \u03bb\u03b5\u03b9\u03c4\u03bf\u03c5\u03c1\u03b3\u03af\u03b1\u03c2"
       },
       "armed": {
-        "name": "Οπλισμένο"
+        "name": "\u039f\u03c0\u03bb\u03b9\u03c3\u03bc\u03ad\u03bd\u03bf"
       },
       "moved": {
-        "name": "Ανιχνεύτηκε κίνηση"
+        "name": "\u0391\u03bd\u03b9\u03c7\u03bd\u03b5\u03cd\u03c4\u03b7\u03ba\u03b5 \u03ba\u03af\u03bd\u03b7\u03c3\u03b7"
       },
       "usb_charge": {
-        "name": "Φόρτιση μέσω USB"
+        "name": "\u03a6\u03cc\u03c1\u03c4\u03b9\u03c3\u03b7 \u03bc\u03ad\u03c3\u03c9 USB"
       },
       "charging": {
-        "name": "Φόρτιση"
+        "name": "\u03a6\u03cc\u03c1\u03c4\u03b9\u03c3\u03b7"
       },
       "camera_sleeping": {
-        "name": "Σε αναστολή λειτουργίας"
+        "name": "\u03a3\u03b5 \u03b1\u03bd\u03b1\u03c3\u03c4\u03bf\u03bb\u03ae \u03bb\u03b5\u03b9\u03c4\u03bf\u03c5\u03c1\u03b3\u03af\u03b1\u03c2"
       },
       "base_removed": {
-        "name": "Αφαιρέθηκε η βάση στήριξης"
+        "name": "\u0391\u03c6\u03b1\u03b9\u03c1\u03ad\u03b8\u03b7\u03ba\u03b5 \u03b7 \u03b2\u03ac\u03c3\u03b7 \u03c3\u03c4\u03ae\u03c1\u03b9\u03be\u03b7\u03c2"
       },
       "activated": {
-        "name": "Ενεργοποιήθηκε"
+        "name": "\u0395\u03bd\u03b5\u03c1\u03b3\u03bf\u03c0\u03bf\u03b9\u03ae\u03b8\u03b7\u03ba\u03b5"
       },
       "fire_drill_active": {
-        "name": "Άσκηση συναγερμού σε εξέλιξη"
+        "name": "\u0386\u03c3\u03ba\u03b7\u03c3\u03b7 \u03c3\u03c5\u03bd\u03b1\u03b3\u03b5\u03c1\u03bc\u03bf\u03cd \u03c3\u03b5 \u03b5\u03be\u03ad\u03bb\u03b9\u03be\u03b7"
       },
       "alarm_active": {
-        "name": "Ενεργός συναγερμός"
+        "name": "\u0395\u03bd\u03b5\u03c1\u03b3\u03cc\u03c2 \u03c3\u03c5\u03bd\u03b1\u03b3\u03b5\u03c1\u03bc\u03cc\u03c2"
       },
       "initiative_alarm": {
-        "name": "Συσκευή που προκάλεσε τον συναγερμό"
+        "name": "\u03a3\u03c5\u03c3\u03ba\u03b5\u03c5\u03ae \u03c0\u03bf\u03c5 \u03c0\u03c1\u03bf\u03ba\u03ac\u03bb\u03b5\u03c3\u03b5 \u03c4\u03bf\u03bd \u03c3\u03c5\u03bd\u03b1\u03b3\u03b5\u03c1\u03bc\u03cc"
       },
       "test_active": {
-        "name": "Έλεγχος συσκευής σε εξέλιξη"
+        "name": "\u0388\u03bb\u03b5\u03b3\u03c7\u03bf\u03c2 \u03c3\u03c5\u03c3\u03ba\u03b5\u03c5\u03ae\u03c2 \u03c3\u03b5 \u03b5\u03be\u03ad\u03bb\u03b9\u03be\u03b7"
       },
       "mute": {
-        "name": "Σίγαση συσκευής"
+        "name": "\u03a3\u03af\u03b3\u03b1\u03c3\u03b7 \u03c3\u03c5\u03c3\u03ba\u03b5\u03c5\u03ae\u03c2"
       },
       "alarm_sound_enabled": {
-        "name": "Ήχος συναγερμού"
+        "name": "\u0389\u03c7\u03bf\u03c2 \u03c3\u03c5\u03bd\u03b1\u03b3\u03b5\u03c1\u03bc\u03bf\u03cd"
       },
       "app_tip_enabled": {
-        "name": "Ειδοποιήσεις εφαρμογής"
+        "name": "\u0395\u03b9\u03b4\u03bf\u03c0\u03bf\u03b9\u03ae\u03c3\u03b5\u03b9\u03c2 \u03b5\u03c6\u03b1\u03c1\u03bc\u03bf\u03b3\u03ae\u03c2"
       },
       "schedule_tip_enabled": {
-        "name": "Ειδοποιήσεις χρονοδιαγράμματος"
+        "name": "\u0395\u03b9\u03b4\u03bf\u03c0\u03bf\u03b9\u03ae\u03c3\u03b5\u03b9\u03c2 \u03c7\u03c1\u03bf\u03bd\u03bf\u03b4\u03b9\u03b1\u03b3\u03c1\u03ac\u03bc\u03bc\u03b1\u03c4\u03bf\u03c2"
       },
       "water_alarm_status": {
-        "name": "Συναγερμός διαρροής νερού"
+        "name": "\u03a3\u03c5\u03bd\u03b1\u03b3\u03b5\u03c1\u03bc\u03cc\u03c2 \u03b4\u03b9\u03b1\u03c1\u03c1\u03bf\u03ae\u03c2 \u03bd\u03b5\u03c1\u03bf\u03cd"
       },
       "water_mute_status": {
-        "name": "Σίγαση συναγερμού διαρροής νερού"
+        "name": "\u03a3\u03af\u03b3\u03b1\u03c3\u03b7 \u03c3\u03c5\u03bd\u03b1\u03b3\u03b5\u03c1\u03bc\u03bf\u03cd \u03b4\u03b9\u03b1\u03c1\u03c1\u03bf\u03ae\u03c2 \u03bd\u03b5\u03c1\u03bf\u03cd"
       },
       "temperature_alarm_status": {
-        "name": "Συναγερμός θερμοκρασίας"
+        "name": "\u03a3\u03c5\u03bd\u03b1\u03b3\u03b5\u03c1\u03bc\u03cc\u03c2 \u03b8\u03b5\u03c1\u03bc\u03bf\u03ba\u03c1\u03b1\u03c3\u03af\u03b1\u03c2"
       },
       "temperature_mute_status": {
-        "name": "Σίγαση συναγερμού θερμοκρασίας"
+        "name": "\u03a3\u03af\u03b3\u03b1\u03c3\u03b7 \u03c3\u03c5\u03bd\u03b1\u03b3\u03b5\u03c1\u03bc\u03bf\u03cd \u03b8\u03b5\u03c1\u03bc\u03bf\u03ba\u03c1\u03b1\u03c3\u03af\u03b1\u03c2"
       },
       "timezone_enabled": {
-        "name": "Ζώνη ώρας συσκευής ενεργοποιημένη"
+        "name": "\u0396\u03ce\u03bd\u03b7 \u03ce\u03c1\u03b1\u03c2 \u03c3\u03c5\u03c3\u03ba\u03b5\u03c5\u03ae\u03c2 \u03b5\u03bd\u03b5\u03c1\u03b3\u03bf\u03c0\u03bf\u03b9\u03b7\u03bc\u03ad\u03bd\u03b7"
       },
       "timezone_valid": {
-        "name": "Έγκυρη ζώνη ώρας συσκευής"
+        "name": "\u0388\u03b3\u03ba\u03c5\u03c1\u03b7 \u03b6\u03ce\u03bd\u03b7 \u03ce\u03c1\u03b1\u03c2 \u03c3\u03c5\u03c3\u03ba\u03b5\u03c5\u03ae\u03c2"
       }
     },
     "button": {
       "gas_drill": {
-        "name": "Άσκηση συναγερμού αερίου"
+        "name": "\u0386\u03c3\u03ba\u03b7\u03c3\u03b7 \u03c3\u03c5\u03bd\u03b1\u03b3\u03b5\u03c1\u03bc\u03bf\u03cd \u03b1\u03b5\u03c1\u03af\u03bf\u03c5"
       },
       "co_drill": {
-        "name": "Άσκηση συναγερμού μονοξειδίου του άνθρακα"
+        "name": "\u0386\u03c3\u03ba\u03b7\u03c3\u03b7 \u03c3\u03c5\u03bd\u03b1\u03b3\u03b5\u03c1\u03bc\u03bf\u03cd \u03bc\u03bf\u03bd\u03bf\u03be\u03b5\u03b9\u03b4\u03af\u03bf\u03c5 \u03c4\u03bf\u03c5 \u03ac\u03bd\u03b8\u03c1\u03b1\u03ba\u03b1"
       },
       "fire_drill": {
-        "name": "Άσκηση συναγερμού"
+        "name": "\u0386\u03c3\u03ba\u03b7\u03c3\u03b7 \u03c3\u03c5\u03bd\u03b1\u03b3\u03b5\u03c1\u03bc\u03bf\u03cd"
       },
       "test": {
-        "name": "Δοκιμή συσκευής"
+        "name": "\u0394\u03bf\u03ba\u03b9\u03bc\u03ae \u03c3\u03c5\u03c3\u03ba\u03b5\u03c5\u03ae\u03c2"
       },
       "mute": {
-        "name": "Σίγαση"
+        "name": "\u03a3\u03af\u03b3\u03b1\u03c3\u03b7"
       },
       "camera_wake": {
-        "name": "Αφύπνιση"
+        "name": "\u0391\u03c6\u03cd\u03c0\u03bd\u03b9\u03c3\u03b7"
       },
       "reset_co_peak": {
-        "name": "Επαναφορά μέγιστης τιμής CO"
+        "name": "\u0395\u03c0\u03b1\u03bd\u03b1\u03c6\u03bf\u03c1\u03ac \u03bc\u03ad\u03b3\u03b9\u03c3\u03c4\u03b7\u03c2 \u03c4\u03b9\u03bc\u03ae\u03c2 CO"
+      },
+      "trigger_sos": {
+        "name": "\u0395\u03bd\u03b5\u03c1\u03b3\u03bf\u03c0\u03bf\u03af\u03b7\u03c3\u03b7 \u03c3\u03c5\u03bd\u03b1\u03b3\u03b5\u03c1\u03bc\u03bf\u03cd SOS"
+      },
+      "cancel_sos": {
+        "name": "\u0391\u03ba\u03cd\u03c1\u03c9\u03c3\u03b7 \u03c3\u03c5\u03bd\u03b1\u03b3\u03b5\u03c1\u03bc\u03bf\u03cd SOS"
       }
     },
     "event": {
       "ai_detection": {
-        "name": "Ανίχνευση AI"
+        "name": "\u0391\u03bd\u03af\u03c7\u03bd\u03b5\u03c5\u03c3\u03b7 AI"
       },
       "motion": {
-        "name": "Κίνηση"
+        "name": "\u039a\u03af\u03bd\u03b7\u03c3\u03b7"
       }
     },
     "sensor": {
       "dew_point": {
-        "name": "Σημείο δρόσου"
+        "name": "\u03a3\u03b7\u03bc\u03b5\u03af\u03bf \u03b4\u03c1\u03cc\u03c3\u03bf\u03c5"
       },
       "vapor_pressure_deficit": {
         "name": "VPD"
       },
       "device_status": {
-        "name": "Κατάσταση συσκευής",
+        "name": "\u039a\u03b1\u03c4\u03ac\u03c3\u03c4\u03b1\u03c3\u03b7 \u03c3\u03c5\u03c3\u03ba\u03b5\u03c5\u03ae\u03c2",
         "state": {
-          "normal": "Κανονικό",
-          "low_battery": "Χαμηλή μπαταρία",
-          "malfunction": "Δυσλειτουργία",
-          "end_of_life": "Τέλος διάρκειας λειτουργίας"
+          "normal": "\u039a\u03b1\u03bd\u03bf\u03bd\u03b9\u03ba\u03cc",
+          "low_battery": "\u03a7\u03b1\u03bc\u03b7\u03bb\u03ae \u03bc\u03c0\u03b1\u03c4\u03b1\u03c1\u03af\u03b1",
+          "malfunction": "\u0394\u03c5\u03c3\u03bb\u03b5\u03b9\u03c4\u03bf\u03c5\u03c1\u03b3\u03af\u03b1",
+          "end_of_life": "\u03a4\u03ad\u03bb\u03bf\u03c2 \u03b4\u03b9\u03ac\u03c1\u03ba\u03b5\u03b9\u03b1\u03c2 \u03bb\u03b5\u03b9\u03c4\u03bf\u03c5\u03c1\u03b3\u03af\u03b1\u03c2"
         }
       },
       "alarm_vol": {
-        "name": "Ένταση συναγερμού"
+        "name": "\u0388\u03bd\u03c4\u03b1\u03c3\u03b7 \u03c3\u03c5\u03bd\u03b1\u03b3\u03b5\u03c1\u03bc\u03bf\u03cd"
       },
       "wifi_rssi": {
-        "name": "Ισχύς σήματος Wi-Fi"
+        "name": "\u0399\u03c3\u03c7\u03cd\u03c2 \u03c3\u03ae\u03bc\u03b1\u03c4\u03bf\u03c2 Wi-Fi"
       },
       "ip_address": {
-        "name": "Διεύθυνση IP"
+        "name": "\u0394\u03b9\u03b5\u03cd\u03b8\u03c5\u03bd\u03c3\u03b7 IP"
       },
       "co_reading": {
-        "name": "Μέτρηση CO"
+        "name": "\u039c\u03ad\u03c4\u03c1\u03b7\u03c3\u03b7 CO"
       },
       "co_level": {
-        "name": "Επίπεδο CO"
+        "name": "\u0395\u03c0\u03af\u03c0\u03b5\u03b4\u03bf CO"
       },
       "peak_co_level": {
-        "name": "Μέγιστο επίπεδο CO"
+        "name": "\u039c\u03ad\u03b3\u03b9\u03c3\u03c4\u03bf \u03b5\u03c0\u03af\u03c0\u03b5\u03b4\u03bf CO"
       },
       "peak_co_level_time": {
-        "name": "Χρόνος μέγιστου επιπέδου CO"
+        "name": "\u03a7\u03c1\u03cc\u03bd\u03bf\u03c2 \u03bc\u03ad\u03b3\u03b9\u03c3\u03c4\u03bf\u03c5 \u03b5\u03c0\u03b9\u03c0\u03ad\u03b4\u03bf\u03c5 CO"
       },
       "mcu_sw_version": {
-        "name": "Έκδοση λογισμικού MCU"
+        "name": "\u0388\u03ba\u03b4\u03bf\u03c3\u03b7 \u03bb\u03bf\u03b3\u03b9\u03c3\u03bc\u03b9\u03ba\u03bf\u03cd MCU"
       },
       "rf_level": {
-        "name": "Ισχύς σήματος",
+        "name": "\u0399\u03c3\u03c7\u03cd\u03c2 \u03c3\u03ae\u03bc\u03b1\u03c4\u03bf\u03c2",
         "state": {
-          "no_signal": "Χωρίς σήμα",
-          "weak": "Αδύναμος",
-          "moderate": "Μέτρια",
-          "good": "Καλό"
+          "no_signal": "\u03a7\u03c9\u03c1\u03af\u03c2 \u03c3\u03ae\u03bc\u03b1",
+          "weak": "\u0391\u03b4\u03cd\u03bd\u03b1\u03bc\u03bf\u03c2",
+          "moderate": "\u039c\u03ad\u03c4\u03c1\u03b9\u03b1",
+          "good": "\u039a\u03b1\u03bb\u03cc"
         }
       },
       "sw_version": {
-        "name": "Έκδοση λογισμικού"
+        "name": "\u0388\u03ba\u03b4\u03bf\u03c3\u03b7 \u03bb\u03bf\u03b3\u03b9\u03c3\u03bc\u03b9\u03ba\u03bf\u03cd"
       },
       "voice_vol": {
-        "name": "Ένταση φωνής"
+        "name": "\u0388\u03bd\u03c4\u03b1\u03c3\u03b7 \u03c6\u03c9\u03bd\u03ae\u03c2"
       },
       "wifi_ssid": {
         "name": "SSID"
       },
       "wifi_sw": {
-        "name": "Έκδοση υλικολογισμικού μονάδας Wi-Fi"
+        "name": "\u0388\u03ba\u03b4\u03bf\u03c3\u03b7 \u03c5\u03bb\u03b9\u03ba\u03bf\u03bb\u03bf\u03b3\u03b9\u03c3\u03bc\u03b9\u03ba\u03bf\u03cd \u03bc\u03bf\u03bd\u03ac\u03b4\u03b1\u03c2 Wi-Fi"
       },
       "last_self_test": {
-        "name": "Αποτέλεσμα δοκιμής συσκευής",
+        "name": "\u0391\u03c0\u03bf\u03c4\u03ad\u03bb\u03b5\u03c3\u03bc\u03b1 \u03b4\u03bf\u03ba\u03b9\u03bc\u03ae\u03c2 \u03c3\u03c5\u03c3\u03ba\u03b5\u03c5\u03ae\u03c2",
         "state": {
-          "not_run": "Δεν έχει εκτελεστεί",
-          "success": "Επιτυχία",
-          "failed": "Απέτυχε"
+          "not_run": "\u0394\u03b5\u03bd \u03ad\u03c7\u03b5\u03b9 \u03b5\u03ba\u03c4\u03b5\u03bb\u03b5\u03c3\u03c4\u03b5\u03af",
+          "success": "\u0395\u03c0\u03b9\u03c4\u03c5\u03c7\u03af\u03b1",
+          "failed": "\u0391\u03c0\u03ad\u03c4\u03c5\u03c7\u03b5"
         }
       },
       "last_self_test_time": {
-        "name": "Ώρα δοκιμής συσκευής"
+        "name": "\u038f\u03c1\u03b1 \u03b4\u03bf\u03ba\u03b9\u03bc\u03ae\u03c2 \u03c3\u03c5\u03c3\u03ba\u03b5\u03c5\u03ae\u03c2"
       },
       "radon": {
-        "name": "Ραδόνιο"
+        "name": "\u03a1\u03b1\u03b4\u03cc\u03bd\u03b9\u03bf"
       },
       "radon_long_term_day": {
-        "name": "Ημέρες μακροχρόνιου ραδονίου"
+        "name": "\u0397\u03bc\u03ad\u03c1\u03b5\u03c2 \u03bc\u03b1\u03ba\u03c1\u03bf\u03c7\u03c1\u03cc\u03bd\u03b9\u03bf\u03c5 \u03c1\u03b1\u03b4\u03bf\u03bd\u03af\u03bf\u03c5"
       },
       "radon_1_day": {
-        "name": "Στάθμη ραδονίου 1 ημέρας"
+        "name": "\u03a3\u03c4\u03ac\u03b8\u03bc\u03b7 \u03c1\u03b1\u03b4\u03bf\u03bd\u03af\u03bf\u03c5 1 \u03b7\u03bc\u03ad\u03c1\u03b1\u03c2"
       },
       "radon_7_day": {
-        "name": "Στάθμη ραδονίου 7 ημερών"
+        "name": "\u03a3\u03c4\u03ac\u03b8\u03bc\u03b7 \u03c1\u03b1\u03b4\u03bf\u03bd\u03af\u03bf\u03c5 7 \u03b7\u03bc\u03b5\u03c1\u03ce\u03bd"
       },
       "radon_30_day": {
-        "name": "Στάθμη ραδονίου 30 ημερών"
+        "name": "\u03a3\u03c4\u03ac\u03b8\u03bc\u03b7 \u03c1\u03b1\u03b4\u03bf\u03bd\u03af\u03bf\u03c5 30 \u03b7\u03bc\u03b5\u03c1\u03ce\u03bd"
       },
       "radon_90_day": {
-        "name": "Στάθμη ραδονίου 90 ημερών"
+        "name": "\u03a3\u03c4\u03ac\u03b8\u03bc\u03b7 \u03c1\u03b1\u03b4\u03bf\u03bd\u03af\u03bf\u03c5 90 \u03b7\u03bc\u03b5\u03c1\u03ce\u03bd"
       },
       "radon_peak": {
-        "name": "Μέγιστη στάθμη ραδονίου"
+        "name": "\u039c\u03ad\u03b3\u03b9\u03c3\u03c4\u03b7 \u03c3\u03c4\u03ac\u03b8\u03bc\u03b7 \u03c1\u03b1\u03b4\u03bf\u03bd\u03af\u03bf\u03c5"
       },
       "radon_peak_time": {
-        "name": "Χρόνος αιχμής επιπέδου ραδονίου"
+        "name": "\u03a7\u03c1\u03cc\u03bd\u03bf\u03c2 \u03b1\u03b9\u03c7\u03bc\u03ae\u03c2 \u03b5\u03c0\u03b9\u03c0\u03ad\u03b4\u03bf\u03c5 \u03c1\u03b1\u03b4\u03bf\u03bd\u03af\u03bf\u03c5"
       },
       "camera_battery": {
-        "name": "Στάθμη μπαταρίας"
+        "name": "\u03a3\u03c4\u03ac\u03b8\u03bc\u03b7 \u03bc\u03c0\u03b1\u03c4\u03b1\u03c1\u03af\u03b1\u03c2"
       },
       "wifi_rssi_level": {
-        "name": "Ισχύς σήματος Wi-Fi"
+        "name": "\u0399\u03c3\u03c7\u03cd\u03c2 \u03c3\u03ae\u03bc\u03b1\u03c4\u03bf\u03c2 Wi-Fi"
       },
       "camera_signal_strength": {
-        "name": "Ισχύς σήματος Wi-Fi"
+        "name": "\u0399\u03c3\u03c7\u03cd\u03c2 \u03c3\u03ae\u03bc\u03b1\u03c4\u03bf\u03c2 Wi-Fi"
       },
       "camera_status_code": {
-        "name": "Κωδικός κατάστασης κάμερας"
+        "name": "\u039a\u03c9\u03b4\u03b9\u03ba\u03cc\u03c2 \u03ba\u03b1\u03c4\u03ac\u03c3\u03c4\u03b1\u03c3\u03b7\u03c2 \u03ba\u03ac\u03bc\u03b5\u03c1\u03b1\u03c2"
       },
       "camera_firmware_version": {
-        "name": "Έκδοση υλικολογισμικού"
+        "name": "\u0388\u03ba\u03b4\u03bf\u03c3\u03b7 \u03c5\u03bb\u03b9\u03ba\u03bf\u03bb\u03bf\u03b3\u03b9\u03c3\u03bc\u03b9\u03ba\u03bf\u03cd"
       },
       "camera_firmware_status": {
-        "name": "Κατάσταση υλικολογισμικού κάμερας"
+        "name": "\u039a\u03b1\u03c4\u03ac\u03c3\u03c4\u03b1\u03c3\u03b7 \u03c5\u03bb\u03b9\u03ba\u03bf\u03bb\u03bf\u03b3\u03b9\u03c3\u03bc\u03b9\u03ba\u03bf\u03cd \u03ba\u03ac\u03bc\u03b5\u03c1\u03b1\u03c2"
       },
       "camera_network_name": {
-        "name": "Όνομα Wi-Fi (SSID)"
+        "name": "\u038c\u03bd\u03bf\u03bc\u03b1 Wi-Fi (SSID)"
       },
       "camera_wifi_channel": {
-        "name": "Κανάλι Wi-Fi"
+        "name": "\u039a\u03b1\u03bd\u03ac\u03bb\u03b9 Wi-Fi"
       },
       "camera_wired_mac_address": {
-        "name": "Διεύθυνση MAC"
+        "name": "\u0394\u03b9\u03b5\u03cd\u03b8\u03c5\u03bd\u03c3\u03b7 MAC"
       },
       "camera_sd_card_status": {
-        "name": "Κατάσταση κάρτας SD"
+        "name": "\u039a\u03b1\u03c4\u03ac\u03c3\u03c4\u03b1\u03c3\u03b7 \u03ba\u03ac\u03c1\u03c4\u03b1\u03c2 SD"
       },
       "camera_sd_card_total": {
-        "name": "Συνολική χωρητικότητα κάρτας SD"
+        "name": "\u03a3\u03c5\u03bd\u03bf\u03bb\u03b9\u03ba\u03ae \u03c7\u03c9\u03c1\u03b7\u03c4\u03b9\u03ba\u03cc\u03c4\u03b7\u03c4\u03b1 \u03ba\u03ac\u03c1\u03c4\u03b1\u03c2 SD"
       },
       "camera_sd_card_used": {
-        "name": "Χρησιμοποιημένος χώρος κάρτας SD"
+        "name": "\u03a7\u03c1\u03b7\u03c3\u03b9\u03bc\u03bf\u03c0\u03bf\u03b9\u03b7\u03bc\u03ad\u03bd\u03bf\u03c2 \u03c7\u03ce\u03c1\u03bf\u03c2 \u03ba\u03ac\u03c1\u03c4\u03b1\u03c2 SD"
       },
       "camera_activated_time": {
-        "name": "Ώρα ενεργοποίησης κάμερας"
+        "name": "\u038f\u03c1\u03b1 \u03b5\u03bd\u03b5\u03c1\u03b3\u03bf\u03c0\u03bf\u03af\u03b7\u03c3\u03b7\u03c2 \u03ba\u03ac\u03bc\u03b5\u03c1\u03b1\u03c2"
       },
       "camera_offline_time": {
-        "name": "Ώρα αποσύνδεσης κάμερας"
+        "name": "\u038f\u03c1\u03b1 \u03b1\u03c0\u03bf\u03c3\u03cd\u03bd\u03b4\u03b5\u03c3\u03b7\u03c2 \u03ba\u03ac\u03bc\u03b5\u03c1\u03b1\u03c2"
       },
       "camera_thumbnail_time": {
-        "name": "Ώρα μικρογραφίας κάμερας"
+        "name": "\u038f\u03c1\u03b1 \u03bc\u03b9\u03ba\u03c1\u03bf\u03b3\u03c1\u03b1\u03c6\u03af\u03b1\u03c2 \u03ba\u03ac\u03bc\u03b5\u03c1\u03b1\u03c2"
       },
       "camera_dormancy_wake_time": {
-        "name": "Ώρα αφύπνισης κάμερας"
+        "name": "\u038f\u03c1\u03b1 \u03b1\u03c6\u03cd\u03c0\u03bd\u03b9\u03c3\u03b7\u03c2 \u03ba\u03ac\u03bc\u03b5\u03c1\u03b1\u03c2"
       },
       "camera_dormancy_message": {
-        "name": "Μήνυμα αναστολής λειτουργίας κάμερας"
+        "name": "\u039c\u03ae\u03bd\u03c5\u03bc\u03b1 \u03b1\u03bd\u03b1\u03c3\u03c4\u03bf\u03bb\u03ae\u03c2 \u03bb\u03b5\u03b9\u03c4\u03bf\u03c5\u03c1\u03b3\u03af\u03b1\u03c2 \u03ba\u03ac\u03bc\u03b5\u03c1\u03b1\u03c2"
       },
       "camera_time_zone_area": {
-        "name": "Ζώνη ώρας συσκευής"
+        "name": "\u0396\u03ce\u03bd\u03b7 \u03ce\u03c1\u03b1\u03c2 \u03c3\u03c5\u03c3\u03ba\u03b5\u03c5\u03ae\u03c2"
       },
       "smoke_edition": {
-        "name": "Παραλλαγή ανιχνευτή καπνού"
+        "name": "\u03a0\u03b1\u03c1\u03b1\u03bb\u03bb\u03b1\u03b3\u03ae \u03b1\u03bd\u03b9\u03c7\u03bd\u03b5\u03c5\u03c4\u03ae \u03ba\u03b1\u03c0\u03bd\u03bf\u03cd"
       },
       "standard": {
-        "name": "Πρότυπο συναγερμού CO"
+        "name": "\u03a0\u03c1\u03cc\u03c4\u03c5\u03c0\u03bf \u03c3\u03c5\u03bd\u03b1\u03b3\u03b5\u03c1\u03bc\u03bf\u03cd CO"
       },
       "check_type": {
-        "name": "Τύπος ελέγχου"
+        "name": "\u03a4\u03cd\u03c0\u03bf\u03c2 \u03b5\u03bb\u03ad\u03b3\u03c7\u03bf\u03c5"
       },
       "pir_interval": {
-        "name": "Διάστημα PIR"
+        "name": "\u0394\u03b9\u03ac\u03c3\u03c4\u03b7\u03bc\u03b1 PIR"
       },
       "pir_sensitivity": {
-        "name": "Ευαισθησία αισθητήρα"
+        "name": "\u0395\u03c5\u03b1\u03b9\u03c3\u03b8\u03b7\u03c3\u03af\u03b1 \u03b1\u03b9\u03c3\u03b8\u03b7\u03c4\u03ae\u03c1\u03b1"
       },
       "silence_time": {
-        "name": "Χρόνος σίγασης"
+        "name": "\u03a7\u03c1\u03cc\u03bd\u03bf\u03c2 \u03c3\u03af\u03b3\u03b1\u03c3\u03b7\u03c2"
       },
       "temperature_mute_time": {
-        "name": "Χρόνος σίγασης συναγερμού θερμοκρασίας"
+        "name": "\u03a7\u03c1\u03cc\u03bd\u03bf\u03c2 \u03c3\u03af\u03b3\u03b1\u03c3\u03b7\u03c2 \u03c3\u03c5\u03bd\u03b1\u03b3\u03b5\u03c1\u03bc\u03bf\u03cd \u03b8\u03b5\u03c1\u03bc\u03bf\u03ba\u03c1\u03b1\u03c3\u03af\u03b1\u03c2"
       },
       "water_mute_time": {
-        "name": "Χρόνος σίγασης συναγερμού διαρροής νερού"
+        "name": "\u03a7\u03c1\u03cc\u03bd\u03bf\u03c2 \u03c3\u03af\u03b3\u03b1\u03c3\u03b7\u03c2 \u03c3\u03c5\u03bd\u03b1\u03b3\u03b5\u03c1\u03bc\u03bf\u03cd \u03b4\u03b9\u03b1\u03c1\u03c1\u03bf\u03ae\u03c2 \u03bd\u03b5\u03c1\u03bf\u03cd"
       },
       "short_warning": {
-        "name": "Βραχυπρόθεσμη προειδοποίηση CO"
+        "name": "\u0392\u03c1\u03b1\u03c7\u03c5\u03c0\u03c1\u03cc\u03b8\u03b5\u03c3\u03bc\u03b7 \u03c0\u03c1\u03bf\u03b5\u03b9\u03b4\u03bf\u03c0\u03bf\u03af\u03b7\u03c3\u03b7 CO"
       },
       "short_warning_co": {
-        "name": "Επίπεδο βραχυπρόθεσμης προειδοποίησης CO"
+        "name": "\u0395\u03c0\u03af\u03c0\u03b5\u03b4\u03bf \u03b2\u03c1\u03b1\u03c7\u03c5\u03c0\u03c1\u03cc\u03b8\u03b5\u03c3\u03bc\u03b7\u03c2 \u03c0\u03c1\u03bf\u03b5\u03b9\u03b4\u03bf\u03c0\u03bf\u03af\u03b7\u03c3\u03b7\u03c2 CO"
       },
       "long_warning": {
-        "name": "Μακροπρόθεσμη προειδοποίηση CO"
+        "name": "\u039c\u03b1\u03ba\u03c1\u03bf\u03c0\u03c1\u03cc\u03b8\u03b5\u03c3\u03bc\u03b7 \u03c0\u03c1\u03bf\u03b5\u03b9\u03b4\u03bf\u03c0\u03bf\u03af\u03b7\u03c3\u03b7 CO"
       },
       "long_warning_co": {
-        "name": "Επίπεδο μακροπρόθεσμης προειδοποίησης CO"
+        "name": "\u0395\u03c0\u03af\u03c0\u03b5\u03b4\u03bf \u03bc\u03b1\u03ba\u03c1\u03bf\u03c0\u03c1\u03cc\u03b8\u03b5\u03c3\u03bc\u03b7\u03c2 \u03c0\u03c1\u03bf\u03b5\u03b9\u03b4\u03bf\u03c0\u03bf\u03af\u03b7\u03c3\u03b7\u03c2 CO"
       },
       "alarm_occur": {
-        "name": "Εμφάνιση συναγερμού"
+        "name": "\u0395\u03bc\u03c6\u03ac\u03bd\u03b9\u03c3\u03b7 \u03c3\u03c5\u03bd\u03b1\u03b3\u03b5\u03c1\u03bc\u03bf\u03cd"
       },
       "alarm_source": {
-        "name": "Πηγή συναγερμού"
+        "name": "\u03a0\u03b7\u03b3\u03ae \u03c3\u03c5\u03bd\u03b1\u03b3\u03b5\u03c1\u03bc\u03bf\u03cd"
       },
       "re_alarm": {
-        "name": "Επαναλαμβανόμενος συναγερμός"
+        "name": "\u0395\u03c0\u03b1\u03bd\u03b1\u03bb\u03b1\u03bc\u03b2\u03b1\u03bd\u03cc\u03bc\u03b5\u03bd\u03bf\u03c2 \u03c3\u03c5\u03bd\u03b1\u03b3\u03b5\u03c1\u03bc\u03cc\u03c2"
       },
       "time": {
-        "name": "Ώρα αναφοράς"
+        "name": "\u038f\u03c1\u03b1 \u03b1\u03bd\u03b1\u03c6\u03bf\u03c1\u03ac\u03c2"
       },
       "utc_time": {
-        "name": "Ώρα UTC"
+        "name": "\u038f\u03c1\u03b1 UTC"
       },
       "test_time": {
-        "name": "Ώρα δοκιμής συσκευής"
+        "name": "\u038f\u03c1\u03b1 \u03b4\u03bf\u03ba\u03b9\u03bc\u03ae\u03c2 \u03c3\u03c5\u03c3\u03ba\u03b5\u03c5\u03ae\u03c2"
       },
       "timezone": {
-        "name": "Ζώνη ώρας συσκευής"
+        "name": "\u0396\u03ce\u03bd\u03b7 \u03ce\u03c1\u03b1\u03c2 \u03c3\u03c5\u03c3\u03ba\u03b5\u03c5\u03ae\u03c2"
       },
       "zone_name": {
-        "name": "Ζώνη ώρας συσκευής"
+        "name": "\u0396\u03ce\u03bd\u03b7 \u03ce\u03c1\u03b1\u03c2 \u03c3\u03c5\u03c3\u03ba\u03b5\u03c5\u03ae\u03c2"
       },
       "location": {
-        "name": "Τοποθεσία"
+        "name": "\u03a4\u03bf\u03c0\u03bf\u03b8\u03b5\u03c3\u03af\u03b1"
       },
       "color": {
-        "name": "Χρώμα"
+        "name": "\u03a7\u03c1\u03ce\u03bc\u03b1"
       },
       "light_event": {
-        "name": "Συμβάν φωτισμού"
+        "name": "\u03a3\u03c5\u03bc\u03b2\u03ac\u03bd \u03c6\u03c9\u03c4\u03b9\u03c3\u03bc\u03bf\u03cd"
       },
       "device_type": {
-        "name": "Τύπος συσκευής"
+        "name": "\u03a4\u03cd\u03c0\u03bf\u03c2 \u03c3\u03c5\u03c3\u03ba\u03b5\u03c5\u03ae\u03c2"
       },
       "reported_device_type": {
-        "name": "Αναφερόμενος τύπος συσκευής"
+        "name": "\u0391\u03bd\u03b1\u03c6\u03b5\u03c1\u03cc\u03bc\u03b5\u03bd\u03bf\u03c2 \u03c4\u03cd\u03c0\u03bf\u03c2 \u03c3\u03c5\u03c3\u03ba\u03b5\u03c5\u03ae\u03c2"
       },
       "category": {
-        "name": "Κατηγορία"
+        "name": "\u039a\u03b1\u03c4\u03b7\u03b3\u03bf\u03c1\u03af\u03b1"
       },
       "safe_mode": {
-        "name": "Λειτουργία ασφαλείας"
+        "name": "\u039b\u03b5\u03b9\u03c4\u03bf\u03c5\u03c1\u03b3\u03af\u03b1 \u03b1\u03c3\u03c6\u03b1\u03bb\u03b5\u03af\u03b1\u03c2"
       }
     },
     "number": {
       "radon_minimum_threshold": {
-        "name": "Κατώφλι πράσινης γραμμής"
+        "name": "\u039a\u03b1\u03c4\u03ce\u03c6\u03bb\u03b9 \u03c0\u03c1\u03ac\u03c3\u03b9\u03bd\u03b7\u03c2 \u03b3\u03c1\u03b1\u03bc\u03bc\u03ae\u03c2"
       },
       "radon_maximum_threshold": {
-        "name": "Κατώφλι Κόκκινης Γραμμής"
+        "name": "\u039a\u03b1\u03c4\u03ce\u03c6\u03bb\u03b9 \u039a\u03cc\u03ba\u03ba\u03b9\u03bd\u03b7\u03c2 \u0393\u03c1\u03b1\u03bc\u03bc\u03ae\u03c2"
       },
       "alarm_volume": {
-        "name": "Ένταση συναγερμού"
+        "name": "\u0388\u03bd\u03c4\u03b1\u03c3\u03b7 \u03c3\u03c5\u03bd\u03b1\u03b3\u03b5\u03c1\u03bc\u03bf\u03cd"
       },
       "voice_volume": {
-        "name": "Ένταση φωνής"
+        "name": "\u0388\u03bd\u03c4\u03b1\u03c3\u03b7 \u03c6\u03c9\u03bd\u03ae\u03c2"
       },
       "chirp_volume": {
-        "name": "Ένταση Chirp"
+        "name": "\u0388\u03bd\u03c4\u03b1\u03c3\u03b7 Chirp"
       },
       "reminder_volume": {
-        "name": "Όγκος υπενθύμισης"
+        "name": "\u038c\u03b3\u03ba\u03bf\u03c2 \u03c5\u03c0\u03b5\u03bd\u03b8\u03cd\u03bc\u03b9\u03c3\u03b7\u03c2"
       },
       "temperature_adjustment": {
-        "name": "Βαθμονόμηση θερμοκρασίας"
+        "name": "\u0392\u03b1\u03b8\u03bc\u03bf\u03bd\u03cc\u03bc\u03b7\u03c3\u03b7 \u03b8\u03b5\u03c1\u03bc\u03bf\u03ba\u03c1\u03b1\u03c3\u03af\u03b1\u03c2"
       },
       "humidity_adjustment": {
-        "name": "Βαθμονόμηση σχετικής υγρασίας"
+        "name": "\u0392\u03b1\u03b8\u03bc\u03bf\u03bd\u03cc\u03bc\u03b7\u03c3\u03b7 \u03c3\u03c7\u03b5\u03c4\u03b9\u03ba\u03ae\u03c2 \u03c5\u03b3\u03c1\u03b1\u03c3\u03af\u03b1\u03c2"
       },
       "warning_period": {
-        "name": "Προειδοποιητική περίοδος"
+        "name": "\u03a0\u03c1\u03bf\u03b5\u03b9\u03b4\u03bf\u03c0\u03bf\u03b9\u03b7\u03c4\u03b9\u03ba\u03ae \u03c0\u03b5\u03c1\u03af\u03bf\u03b4\u03bf\u03c2"
       },
       "temperature_min": {
-        "name": "Ελάχιστο εύρος θερμοκρασίας"
+        "name": "\u0395\u03bb\u03ac\u03c7\u03b9\u03c3\u03c4\u03bf \u03b5\u03cd\u03c1\u03bf\u03c2 \u03b8\u03b5\u03c1\u03bc\u03bf\u03ba\u03c1\u03b1\u03c3\u03af\u03b1\u03c2"
       },
       "temperature_max": {
-        "name": "Μέγιστο εύρος θερμοκρασίας"
+        "name": "\u039c\u03ad\u03b3\u03b9\u03c3\u03c4\u03bf \u03b5\u03cd\u03c1\u03bf\u03c2 \u03b8\u03b5\u03c1\u03bc\u03bf\u03ba\u03c1\u03b1\u03c3\u03af\u03b1\u03c2"
       },
       "humidity_min": {
-        "name": "Ελάχιστο εύρος σχετικής υγρασίας"
+        "name": "\u0395\u03bb\u03ac\u03c7\u03b9\u03c3\u03c4\u03bf \u03b5\u03cd\u03c1\u03bf\u03c2 \u03c3\u03c7\u03b5\u03c4\u03b9\u03ba\u03ae\u03c2 \u03c5\u03b3\u03c1\u03b1\u03c3\u03af\u03b1\u03c2"
       },
       "humidity_max": {
-        "name": "Μέγιστο εύρος σχετικής υγρασίας"
+        "name": "\u039c\u03ad\u03b3\u03b9\u03c3\u03c4\u03bf \u03b5\u03cd\u03c1\u03bf\u03c2 \u03c3\u03c7\u03b5\u03c4\u03b9\u03ba\u03ae\u03c2 \u03c5\u03b3\u03c1\u03b1\u03c3\u03af\u03b1\u03c2"
       },
       "temperature_comfort_min": {
-        "name": "Ελάχιστη θερμοκρασία άνεσης"
+        "name": "\u0395\u03bb\u03ac\u03c7\u03b9\u03c3\u03c4\u03b7 \u03b8\u03b5\u03c1\u03bc\u03bf\u03ba\u03c1\u03b1\u03c3\u03af\u03b1 \u03ac\u03bd\u03b5\u03c3\u03b7\u03c2"
       },
       "temperature_comfort_max": {
-        "name": "Μέγιστη θερμοκρασία άνεσης"
+        "name": "\u039c\u03ad\u03b3\u03b9\u03c3\u03c4\u03b7 \u03b8\u03b5\u03c1\u03bc\u03bf\u03ba\u03c1\u03b1\u03c3\u03af\u03b1 \u03ac\u03bd\u03b5\u03c3\u03b7\u03c2"
       },
       "humidity_comfort_min": {
-        "name": "Ελάχιστη υγρασία άνεσης"
+        "name": "\u0395\u03bb\u03ac\u03c7\u03b9\u03c3\u03c4\u03b7 \u03c5\u03b3\u03c1\u03b1\u03c3\u03af\u03b1 \u03ac\u03bd\u03b5\u03c3\u03b7\u03c2"
       },
       "humidity_comfort_max": {
-        "name": "Άνεση Υγρασία Μέγιστη"
+        "name": "\u0386\u03bd\u03b5\u03c3\u03b7 \u03a5\u03b3\u03c1\u03b1\u03c3\u03af\u03b1 \u039c\u03ad\u03b3\u03b9\u03c3\u03c4\u03b7"
       },
       "detection_sensitivity": {
-        "name": "Ευαισθησία ανίχνευσης"
+        "name": "\u0395\u03c5\u03b1\u03b9\u03c3\u03b8\u03b7\u03c3\u03af\u03b1 \u03b1\u03bd\u03af\u03c7\u03bd\u03b5\u03c5\u03c3\u03b7\u03c2"
       },
       "driveway_sensitivity": {
-        "name": "Ευαισθησία αισθητήρα"
+        "name": "\u0395\u03c5\u03b1\u03b9\u03c3\u03b8\u03b7\u03c3\u03af\u03b1 \u03b1\u03b9\u03c3\u03b8\u03b7\u03c4\u03ae\u03c1\u03b1"
       },
       "trigger_brightness": {
-        "name": "Φωτεινότητα ενεργοποίησης"
+        "name": "\u03a6\u03c9\u03c4\u03b5\u03b9\u03bd\u03cc\u03c4\u03b7\u03c4\u03b1 \u03b5\u03bd\u03b5\u03c1\u03b3\u03bf\u03c0\u03bf\u03af\u03b7\u03c3\u03b7\u03c2"
       },
       "standby_brightness": {
-        "name": "Φωτεινότητα αναμονής"
+        "name": "\u03a6\u03c9\u03c4\u03b5\u03b9\u03bd\u03cc\u03c4\u03b7\u03c4\u03b1 \u03b1\u03bd\u03b1\u03bc\u03bf\u03bd\u03ae\u03c2"
       },
       "camera_alarm_volume": {
-        "name": "Ένταση συναγερμού"
+        "name": "\u0388\u03bd\u03c4\u03b1\u03c3\u03b7 \u03c3\u03c5\u03bd\u03b1\u03b3\u03b5\u03c1\u03bc\u03bf\u03cd"
       },
       "camera_voice_volume": {
-        "name": "Ένταση φωνής"
+        "name": "\u0388\u03bd\u03c4\u03b1\u03c3\u03b7 \u03c6\u03c9\u03bd\u03ae\u03c2"
       },
       "camera_live_speaker_volume": {
-        "name": "Ένταση ηχείου"
+        "name": "\u0388\u03bd\u03c4\u03b1\u03c3\u03b7 \u03b7\u03c7\u03b5\u03af\u03bf\u03c5"
       },
       "camera_alarm_seconds": {
-        "name": "Διάρκεια συναγερμού"
+        "name": "\u0394\u03b9\u03ac\u03c1\u03ba\u03b5\u03b9\u03b1 \u03c3\u03c5\u03bd\u03b1\u03b3\u03b5\u03c1\u03bc\u03bf\u03cd"
       },
       "camera_night_threshold": {
-        "name": "Ευαισθησία νυχτερινής όρασης"
+        "name": "\u0395\u03c5\u03b1\u03b9\u03c3\u03b8\u03b7\u03c3\u03af\u03b1 \u03bd\u03c5\u03c7\u03c4\u03b5\u03c1\u03b9\u03bd\u03ae\u03c2 \u03cc\u03c1\u03b1\u03c3\u03b7\u03c2"
       },
       "camera_cry_detection_level": {
-        "name": "Ευαισθησία ανίχνευσης κλάματος"
+        "name": "\u0395\u03c5\u03b1\u03b9\u03c3\u03b8\u03b7\u03c3\u03af\u03b1 \u03b1\u03bd\u03af\u03c7\u03bd\u03b5\u03c5\u03c3\u03b7\u03c2 \u03ba\u03bb\u03ac\u03bc\u03b1\u03c4\u03bf\u03c2"
       },
       "camera_cooldown": {
-        "name": "Διάστημα μεταξύ εγγραφών"
+        "name": "\u0394\u03b9\u03ac\u03c3\u03c4\u03b7\u03bc\u03b1 \u03bc\u03b5\u03c4\u03b1\u03be\u03cd \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ce\u03bd"
       },
       "camera_mechanical_ding_dong_duration": {
-        "name": "Διάρκεια μηχανικού κουδουνιού"
+        "name": "\u0394\u03b9\u03ac\u03c1\u03ba\u03b5\u03b9\u03b1 \u03bc\u03b7\u03c7\u03b1\u03bd\u03b9\u03ba\u03bf\u03cd \u03ba\u03bf\u03c5\u03b4\u03bf\u03c5\u03bd\u03b9\u03bf\u03cd"
       },
       "radon_alarm_threshold": {
-        "name": "Όριο προειδοποίησης ραδονίου"
+        "name": "\u038c\u03c1\u03b9\u03bf \u03c0\u03c1\u03bf\u03b5\u03b9\u03b4\u03bf\u03c0\u03bf\u03af\u03b7\u03c3\u03b7\u03c2 \u03c1\u03b1\u03b4\u03bf\u03bd\u03af\u03bf\u03c5"
       }
     },
     "select": {
       "alarm_tone": {
-        "name": "Ήχος συναγερμού"
+        "name": "\u0389\u03c7\u03bf\u03c2 \u03c3\u03c5\u03bd\u03b1\u03b3\u03b5\u03c1\u03bc\u03bf\u03cd"
       },
       "chirp_tone": {
-        "name": "Τόνος κελαηδίσματος"
+        "name": "\u03a4\u03cc\u03bd\u03bf\u03c2 \u03ba\u03b5\u03bb\u03b1\u03b7\u03b4\u03af\u03c3\u03bc\u03b1\u03c4\u03bf\u03c2"
       },
       "reminder_tone": {
-        "name": "Ήχος υπενθύμισης"
+        "name": "\u0389\u03c7\u03bf\u03c2 \u03c5\u03c0\u03b5\u03bd\u03b8\u03cd\u03bc\u03b9\u03c3\u03b7\u03c2"
       },
       "alarm_interval": {
-        "name": "Διάστημα συναγερμού"
+        "name": "\u0394\u03b9\u03ac\u03c3\u03c4\u03b7\u03bc\u03b1 \u03c3\u03c5\u03bd\u03b1\u03b3\u03b5\u03c1\u03bc\u03bf\u03cd"
       },
       "reminder_time": {
-        "name": "Ώρα υπενθύμισης"
+        "name": "\u038f\u03c1\u03b1 \u03c5\u03c0\u03b5\u03bd\u03b8\u03cd\u03bc\u03b9\u03c3\u03b7\u03c2"
       },
       "mailbox_report_interval": {
-        "name": "Διάστημα αναφοράς δεδομένων"
+        "name": "\u0394\u03b9\u03ac\u03c3\u03c4\u03b7\u03bc\u03b1 \u03b1\u03bd\u03b1\u03c6\u03bf\u03c1\u03ac\u03c2 \u03b4\u03b5\u03b4\u03bf\u03bc\u03ad\u03bd\u03c9\u03bd"
       },
       "temperature_unit": {
-        "name": "Μονάδα Θερμοκρασίας"
+        "name": "\u039c\u03bf\u03bd\u03ac\u03b4\u03b1 \u0398\u03b5\u03c1\u03bc\u03bf\u03ba\u03c1\u03b1\u03c3\u03af\u03b1\u03c2"
       },
       "radon_unit": {
-        "name": "Μονάδα Ραδονίου"
+        "name": "\u039c\u03bf\u03bd\u03ac\u03b4\u03b1 \u03a1\u03b1\u03b4\u03bf\u03bd\u03af\u03bf\u03c5"
       },
       "comfort_type": {
-        "name": "Προσαρμόστε τα επίπεδα άνεσης"
+        "name": "\u03a0\u03c1\u03bf\u03c3\u03b1\u03c1\u03bc\u03cc\u03c3\u03c4\u03b5 \u03c4\u03b1 \u03b5\u03c0\u03af\u03c0\u03b5\u03b4\u03b1 \u03ac\u03bd\u03b5\u03c3\u03b7\u03c2"
       },
       "led_brightness": {
-        "name": "Φωτεινότητα LED"
+        "name": "\u03a6\u03c9\u03c4\u03b5\u03b9\u03bd\u03cc\u03c4\u03b7\u03c4\u03b1 LED"
       },
       "light_motion_on_time": {
-        "name": "Αυτόματη Διάρκεια Φωτός"
+        "name": "\u0391\u03c5\u03c4\u03cc\u03bc\u03b1\u03c4\u03b7 \u0394\u03b9\u03ac\u03c1\u03ba\u03b5\u03b9\u03b1 \u03a6\u03c9\u03c4\u03cc\u03c2"
       },
       "light_scene": {
-        "name": "Φωτεινή σκηνή"
+        "name": "\u03a6\u03c9\u03c4\u03b5\u03b9\u03bd\u03ae \u03c3\u03ba\u03b7\u03bd\u03ae"
       },
       "light_app_on_time": {
-        "name": "Διάρκεια ενεργοποίησης μέσω εφαρμογής"
+        "name": "\u0394\u03b9\u03ac\u03c1\u03ba\u03b5\u03b9\u03b1 \u03b5\u03bd\u03b5\u03c1\u03b3\u03bf\u03c0\u03bf\u03af\u03b7\u03c3\u03b7\u03c2 \u03bc\u03ad\u03c3\u03c9 \u03b5\u03c6\u03b1\u03c1\u03bc\u03bf\u03b3\u03ae\u03c2"
       },
       "camera_language": {
-        "name": "Γλώσσα"
+        "name": "\u0393\u03bb\u03ce\u03c3\u03c3\u03b1"
       },
       "camera_recording_resolution": {
-        "name": "Ανάλυση εγγραφής"
+        "name": "\u0391\u03bd\u03ac\u03bb\u03c5\u03c3\u03b7 \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ae\u03c2"
       },
       "camera_motion_sensitivity": {
-        "name": "Ευαισθησία ανίχνευσης",
+        "name": "\u0395\u03c5\u03b1\u03b9\u03c3\u03b8\u03b7\u03c3\u03af\u03b1 \u03b1\u03bd\u03af\u03c7\u03bd\u03b5\u03c5\u03c3\u03b7\u03c2",
         "state": {
-          "high": "Υψηλή",
-          "medium": "Μέτρια",
-          "low": "Χαμηλή",
-          "auto": "Αυτόματη"
+          "high": "\u03a5\u03c8\u03b7\u03bb\u03ae",
+          "medium": "\u039c\u03ad\u03c4\u03c1\u03b9\u03b1",
+          "low": "\u03a7\u03b1\u03bc\u03b7\u03bb\u03ae",
+          "auto": "\u0391\u03c5\u03c4\u03cc\u03bc\u03b1\u03c4\u03b7"
         }
       },
       "camera_video_seconds": {
-        "name": "Διάρκεια βίντεο"
+        "name": "\u0394\u03b9\u03ac\u03c1\u03ba\u03b5\u03b9\u03b1 \u03b2\u03af\u03bd\u03c4\u03b5\u03bf"
       },
       "camera_antiflicker_rate": {
-        "name": "Συχνότητα τρεμοπαίγματος"
+        "name": "\u03a3\u03c5\u03c7\u03bd\u03cc\u03c4\u03b7\u03c4\u03b1 \u03c4\u03c1\u03b5\u03bc\u03bf\u03c0\u03b1\u03af\u03b3\u03bc\u03b1\u03c4\u03bf\u03c2"
       },
       "camera_default_codec": {
-        "name": "Προεπιλεγμένος κωδικοποιητής"
+        "name": "\u03a0\u03c1\u03bf\u03b5\u03c0\u03b9\u03bb\u03b5\u03b3\u03bc\u03ad\u03bd\u03bf\u03c2 \u03ba\u03c9\u03b4\u03b9\u03ba\u03bf\u03c0\u03bf\u03b9\u03b7\u03c4\u03ae\u03c2"
       },
       "camera_motion_tracking_mode": {
-        "name": "Παρακολούθηση κίνησης"
+        "name": "\u03a0\u03b1\u03c1\u03b1\u03ba\u03bf\u03bb\u03bf\u03cd\u03b8\u03b7\u03c3\u03b7 \u03ba\u03af\u03bd\u03b7\u03c3\u03b7\u03c2"
       },
       "camera_night_vision_mode": {
-        "name": "Λειτουργία νυχτερινής όρασης"
+        "name": "\u039b\u03b5\u03b9\u03c4\u03bf\u03c5\u03c1\u03b3\u03af\u03b1 \u03bd\u03c5\u03c7\u03c4\u03b5\u03c1\u03b9\u03bd\u03ae\u03c2 \u03cc\u03c1\u03b1\u03c3\u03b7\u03c2"
       },
       "camera_cooldown": {
-        "name": "Διάστημα μεταξύ εγγραφών στο cloud"
+        "name": "\u0394\u03b9\u03ac\u03c3\u03c4\u03b7\u03bc\u03b1 \u03bc\u03b5\u03c4\u03b1\u03be\u03cd \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ce\u03bd \u03c3\u03c4\u03bf cloud"
       },
       "camera_doorbell_ring_key": {
-        "name": "Ήχος κουδουνιού πόρτας"
+        "name": "\u0389\u03c7\u03bf\u03c2 \u03ba\u03bf\u03c5\u03b4\u03bf\u03c5\u03bd\u03b9\u03bf\u03cd \u03c0\u03cc\u03c1\u03c4\u03b1\u03c2"
       },
       "camera_auto_power_on_capacity": {
-        "name": "Στάθμη μπαταρίας για αυτόματη ενεργοποίηση"
+        "name": "\u03a3\u03c4\u03ac\u03b8\u03bc\u03b7 \u03bc\u03c0\u03b1\u03c4\u03b1\u03c1\u03af\u03b1\u03c2 \u03b3\u03b9\u03b1 \u03b1\u03c5\u03c4\u03cc\u03bc\u03b1\u03c4\u03b7 \u03b5\u03bd\u03b5\u03c1\u03b3\u03bf\u03c0\u03bf\u03af\u03b7\u03c3\u03b7"
       },
       "radon_alarm_monitor_days": {
-        "name": "Ημέρες παρακολούθησης ραδονίου"
+        "name": "\u0397\u03bc\u03ad\u03c1\u03b5\u03c2 \u03c0\u03b1\u03c1\u03b1\u03ba\u03bf\u03bb\u03bf\u03cd\u03b8\u03b7\u03c3\u03b7\u03c2 \u03c1\u03b1\u03b4\u03bf\u03bd\u03af\u03bf\u03c5"
       }
     },
     "switch": {
       "xcg_night_mode": {
-        "name": "Νυχτερινή λειτουργία"
+        "name": "\u039d\u03c5\u03c7\u03c4\u03b5\u03c1\u03b9\u03bd\u03ae \u03bb\u03b5\u03b9\u03c4\u03bf\u03c5\u03c1\u03b3\u03af\u03b1"
       },
       "led_light": {
-        "name": "Ενδεικτική λυχνία LED"
+        "name": "\u0395\u03bd\u03b4\u03b5\u03b9\u03ba\u03c4\u03b9\u03ba\u03ae \u03bb\u03c5\u03c7\u03bd\u03af\u03b1 LED"
       },
       "light_power": {
-        "name": "Φως"
+        "name": "\u03a6\u03c9\u03c2"
       },
       "alarm_enabled": {
-        "name": "Συναγερμός ενεργοποιημένος"
+        "name": "\u03a3\u03c5\u03bd\u03b1\u03b3\u03b5\u03c1\u03bc\u03cc\u03c2 \u03b5\u03bd\u03b5\u03c1\u03b3\u03bf\u03c0\u03bf\u03b9\u03b7\u03bc\u03ad\u03bd\u03bf\u03c2"
       },
       "continued_alarm": {
-        "name": "Συνεχής συναγερμός"
+        "name": "\u03a3\u03c5\u03bd\u03b5\u03c7\u03ae\u03c2 \u03c3\u03c5\u03bd\u03b1\u03b3\u03b5\u03c1\u03bc\u03cc\u03c2"
       },
       "mail_notice": {
-        "name": "Υπενθύμιση αλληλογραφίας"
+        "name": "\u03a5\u03c0\u03b5\u03bd\u03b8\u03cd\u03bc\u03b9\u03c3\u03b7 \u03b1\u03bb\u03bb\u03b7\u03bb\u03bf\u03b3\u03c1\u03b1\u03c6\u03af\u03b1\u03c2"
       },
       "chirp_tone_enabled": {
-        "name": "Σύντομος ηχητικός τόνος ενεργοποιημένος"
+        "name": "\u03a3\u03cd\u03bd\u03c4\u03bf\u03bc\u03bf\u03c2 \u03b7\u03c7\u03b7\u03c4\u03b9\u03ba\u03cc\u03c2 \u03c4\u03cc\u03bd\u03bf\u03c2 \u03b5\u03bd\u03b5\u03c1\u03b3\u03bf\u03c0\u03bf\u03b9\u03b7\u03bc\u03ad\u03bd\u03bf\u03c2"
       },
       "reminder_enabled": {
-        "name": "Υπενθύμιση ενεργοποιημένη"
+        "name": "\u03a5\u03c0\u03b5\u03bd\u03b8\u03cd\u03bc\u03b9\u03c3\u03b7 \u03b5\u03bd\u03b5\u03c1\u03b3\u03bf\u03c0\u03bf\u03b9\u03b7\u03bc\u03ad\u03bd\u03b7"
       },
       "reminder_tone_enabled": {
-        "name": "Ήχος υπενθύμισης ενεργοποιημένος"
+        "name": "\u0389\u03c7\u03bf\u03c2 \u03c5\u03c0\u03b5\u03bd\u03b8\u03cd\u03bc\u03b9\u03c3\u03b7\u03c2 \u03b5\u03bd\u03b5\u03c1\u03b3\u03bf\u03c0\u03bf\u03b9\u03b7\u03bc\u03ad\u03bd\u03bf\u03c2"
       },
       "await_enabled": {
-        "name": "Φωτισμός αναμονής ενεργοποιημένος"
+        "name": "\u03a6\u03c9\u03c4\u03b9\u03c3\u03bc\u03cc\u03c2 \u03b1\u03bd\u03b1\u03bc\u03bf\u03bd\u03ae\u03c2 \u03b5\u03bd\u03b5\u03c1\u03b3\u03bf\u03c0\u03bf\u03b9\u03b7\u03bc\u03ad\u03bd\u03bf\u03c2"
       },
       "pir_enabled": {
-        "name": "PIR ενεργοποιημένο"
+        "name": "PIR \u03b5\u03bd\u03b5\u03c1\u03b3\u03bf\u03c0\u03bf\u03b9\u03b7\u03bc\u03ad\u03bd\u03bf"
       },
       "sunshine_enabled": {
-        "name": "Ανίχνευση φωτισμού περιβάλλοντος ενεργοποιημένη"
+        "name": "\u0391\u03bd\u03af\u03c7\u03bd\u03b5\u03c5\u03c3\u03b7 \u03c6\u03c9\u03c4\u03b9\u03c3\u03bc\u03bf\u03cd \u03c0\u03b5\u03c1\u03b9\u03b2\u03ac\u03bb\u03bb\u03bf\u03bd\u03c4\u03bf\u03c2 \u03b5\u03bd\u03b5\u03c1\u03b3\u03bf\u03c0\u03bf\u03b9\u03b7\u03bc\u03ad\u03bd\u03b7"
       },
       "key_sound_enabled": {
-        "name": "Ήχος πλήκτρων ενεργοποιημένος"
+        "name": "\u0389\u03c7\u03bf\u03c2 \u03c0\u03bb\u03ae\u03ba\u03c4\u03c1\u03c9\u03bd \u03b5\u03bd\u03b5\u03c1\u03b3\u03bf\u03c0\u03bf\u03b9\u03b7\u03bc\u03ad\u03bd\u03bf\u03c2"
       },
       "warning_enabled": {
-        "name": "Προειδοποίηση ενεργοποιημένη"
+        "name": "\u03a0\u03c1\u03bf\u03b5\u03b9\u03b4\u03bf\u03c0\u03bf\u03af\u03b7\u03c3\u03b7 \u03b5\u03bd\u03b5\u03c1\u03b3\u03bf\u03c0\u03bf\u03b9\u03b7\u03bc\u03ad\u03bd\u03b7"
       },
       "camera_motion_detection": {
-        "name": "Ανίχνευση κίνησης"
+        "name": "\u0391\u03bd\u03af\u03c7\u03bd\u03b5\u03c5\u03c3\u03b7 \u03ba\u03af\u03bd\u03b7\u03c3\u03b7\u03c2"
       },
       "camera_person_detection": {
-        "name": "Ανίχνευση ατόμων"
+        "name": "\u0391\u03bd\u03af\u03c7\u03bd\u03b5\u03c5\u03c3\u03b7 \u03b1\u03c4\u03cc\u03bc\u03c9\u03bd"
       },
       "camera_video_recording": {
-        "name": "Εγγραφή βίντεο"
+        "name": "\u0395\u03b3\u03b3\u03c1\u03b1\u03c6\u03ae \u03b2\u03af\u03bd\u03c4\u03b5\u03bf"
       },
       "camera_night_vision": {
-        "name": "Αυτόματη νυχτερινή όραση"
+        "name": "\u0391\u03c5\u03c4\u03cc\u03bc\u03b1\u03c4\u03b7 \u03bd\u03c5\u03c7\u03c4\u03b5\u03c1\u03b9\u03bd\u03ae \u03cc\u03c1\u03b1\u03c3\u03b7"
       },
       "camera_recording_light": {
-        "name": "Λυχνία κατάστασης LED"
+        "name": "\u039b\u03c5\u03c7\u03bd\u03af\u03b1 \u03ba\u03b1\u03c4\u03ac\u03c3\u03c4\u03b1\u03c3\u03b7\u03c2 LED"
       },
       "camera_alarm": {
-        "name": "Συναγερμός κάμερας"
+        "name": "\u03a3\u03c5\u03bd\u03b1\u03b3\u03b5\u03c1\u03bc\u03cc\u03c2 \u03ba\u03ac\u03bc\u03b5\u03c1\u03b1\u03c2"
       },
       "camera_mirror_flip": {
-        "name": "Περιστροφή εικόνας"
+        "name": "\u03a0\u03b5\u03c1\u03b9\u03c3\u03c4\u03c1\u03bf\u03c6\u03ae \u03b5\u03b9\u03ba\u03cc\u03bd\u03b1\u03c2"
       },
       "camera_antiflicker": {
-        "name": "Μείωση τρεμοπαίγματος"
+        "name": "\u039c\u03b5\u03af\u03c9\u03c3\u03b7 \u03c4\u03c1\u03b5\u03bc\u03bf\u03c0\u03b1\u03af\u03b3\u03bc\u03b1\u03c4\u03bf\u03c2"
       },
       "camera_cry_detection": {
-        "name": "Ανίχνευση κλάματος"
+        "name": "\u0391\u03bd\u03af\u03c7\u03bd\u03b5\u03c5\u03c3\u03b7 \u03ba\u03bb\u03ac\u03bc\u03b1\u03c4\u03bf\u03c2"
       },
       "camera_cooldown": {
-        "name": "Διάστημα μεταξύ εγγραφών"
+        "name": "\u0394\u03b9\u03ac\u03c3\u03c4\u03b7\u03bc\u03b1 \u03bc\u03b5\u03c4\u03b1\u03be\u03cd \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ce\u03bd"
       },
       "camera_device_call": {
-        "name": "Κλήσεις συσκευής"
+        "name": "\u039a\u03bb\u03ae\u03c3\u03b5\u03b9\u03c2 \u03c3\u03c5\u03c3\u03ba\u03b5\u03c5\u03ae\u03c2"
       },
       "camera_ding_dong": {
-        "name": "Μηχανικό κουδούνι"
+        "name": "\u039c\u03b7\u03c7\u03b1\u03bd\u03b9\u03ba\u03cc \u03ba\u03bf\u03c5\u03b4\u03bf\u03cd\u03bd\u03b9"
       },
       "camera_motion_tracking": {
-        "name": "Παρακολούθηση κίνησης"
+        "name": "\u03a0\u03b1\u03c1\u03b1\u03ba\u03bf\u03bb\u03bf\u03cd\u03b8\u03b7\u03c3\u03b7 \u03ba\u03af\u03bd\u03b7\u03c3\u03b7\u03c2"
       },
       "camera_voice_volume": {
-        "name": "Ένταση φωνής"
+        "name": "\u0388\u03bd\u03c4\u03b1\u03c3\u03b7 \u03c6\u03c9\u03bd\u03ae\u03c2"
       },
       "camera_live_audio": {
-        "name": "Ζωντανός ήχος"
+        "name": "\u0396\u03c9\u03bd\u03c4\u03b1\u03bd\u03cc\u03c2 \u03ae\u03c7\u03bf\u03c2"
       },
       "camera_recording_audio": {
-        "name": "Ήχος εγγραφής"
+        "name": "\u0389\u03c7\u03bf\u03c2 \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ae\u03c2"
       },
       "camera_auto_power_on": {
-        "name": "Αυτόματη ενεργοποίηση"
+        "name": "\u0391\u03c5\u03c4\u03cc\u03bc\u03b1\u03c4\u03b7 \u03b5\u03bd\u03b5\u03c1\u03b3\u03bf\u03c0\u03bf\u03af\u03b7\u03c3\u03b7"
       },
       "camera_white_light": {
-        "name": "Λευκό φως"
+        "name": "\u039b\u03b5\u03c5\u03ba\u03cc \u03c6\u03c9\u03c2"
       },
       "camera_alarm_when_removed": {
-        "name": "Συναγερμός κατά την αφαίρεση"
+        "name": "\u03a3\u03c5\u03bd\u03b1\u03b3\u03b5\u03c1\u03bc\u03cc\u03c2 \u03ba\u03b1\u03c4\u03ac \u03c4\u03b7\u03bd \u03b1\u03c6\u03b1\u03af\u03c1\u03b5\u03c3\u03b7"
       },
       "camera_sleep": {
-        "name": "Λειτουργία αναστολής"
+        "name": "\u039b\u03b5\u03b9\u03c4\u03bf\u03c5\u03c1\u03b3\u03af\u03b1 \u03b1\u03bd\u03b1\u03c3\u03c4\u03bf\u03bb\u03ae\u03c2"
       },
       "camera_ai_notification_person": {
-        "name": "Ειδοποίηση AI: άτομο"
+        "name": "\u0395\u03b9\u03b4\u03bf\u03c0\u03bf\u03af\u03b7\u03c3\u03b7 AI: \u03ac\u03c4\u03bf\u03bc\u03bf"
       },
       "camera_ai_notification_pet": {
-        "name": "Ειδοποίηση AI: κατοικίδιο"
+        "name": "\u0395\u03b9\u03b4\u03bf\u03c0\u03bf\u03af\u03b7\u03c3\u03b7 AI: \u03ba\u03b1\u03c4\u03bf\u03b9\u03ba\u03af\u03b4\u03b9\u03bf"
       },
       "camera_ai_notification_vehicle_enter": {
-        "name": "Ειδοποίηση AI: είσοδος οχήματος"
+        "name": "\u0395\u03b9\u03b4\u03bf\u03c0\u03bf\u03af\u03b7\u03c3\u03b7 AI: \u03b5\u03af\u03c3\u03bf\u03b4\u03bf\u03c2 \u03bf\u03c7\u03ae\u03bc\u03b1\u03c4\u03bf\u03c2"
       },
       "camera_ai_notification_vehicle_out": {
-        "name": "Ειδοποίηση AI: έξοδος οχήματος"
+        "name": "\u0395\u03b9\u03b4\u03bf\u03c0\u03bf\u03af\u03b7\u03c3\u03b7 AI: \u03ad\u03be\u03bf\u03b4\u03bf\u03c2 \u03bf\u03c7\u03ae\u03bc\u03b1\u03c4\u03bf\u03c2"
       },
       "camera_ai_notification_vehicle_held_up": {
-        "name": "Ειδοποίηση AI: σταθμευμένο όχημα"
+        "name": "\u0395\u03b9\u03b4\u03bf\u03c0\u03bf\u03af\u03b7\u03c3\u03b7 AI: \u03c3\u03c4\u03b1\u03b8\u03bc\u03b5\u03c5\u03bc\u03ad\u03bd\u03bf \u03cc\u03c7\u03b7\u03bc\u03b1"
       },
       "camera_ai_notification_package_exist": {
-        "name": "Ειδοποίηση AI: παρουσία δέματος"
+        "name": "\u0395\u03b9\u03b4\u03bf\u03c0\u03bf\u03af\u03b7\u03c3\u03b7 AI: \u03c0\u03b1\u03c1\u03bf\u03c5\u03c3\u03af\u03b1 \u03b4\u03ad\u03bc\u03b1\u03c4\u03bf\u03c2"
       },
       "camera_ai_notification_package_drop_off": {
-        "name": "Ειδοποίηση AI: παράδοση δέματος"
+        "name": "\u0395\u03b9\u03b4\u03bf\u03c0\u03bf\u03af\u03b7\u03c3\u03b7 AI: \u03c0\u03b1\u03c1\u03ac\u03b4\u03bf\u03c3\u03b7 \u03b4\u03ad\u03bc\u03b1\u03c4\u03bf\u03c2"
       },
       "camera_ai_notification_package_pick_up": {
-        "name": "Ειδοποίηση AI: παραλαβή δέματος"
+        "name": "\u0395\u03b9\u03b4\u03bf\u03c0\u03bf\u03af\u03b7\u03c3\u03b7 AI: \u03c0\u03b1\u03c1\u03b1\u03bb\u03b1\u03b2\u03ae \u03b4\u03ad\u03bc\u03b1\u03c4\u03bf\u03c2"
       },
       "camera_ai_notification_other": {
-        "name": "Άλλες ειδοποιήσεις AI"
+        "name": "\u0386\u03bb\u03bb\u03b5\u03c2 \u03b5\u03b9\u03b4\u03bf\u03c0\u03bf\u03b9\u03ae\u03c3\u03b5\u03b9\u03c2 AI"
       },
       "camera_ai_assistant_person": {
-        "name": "Βοηθός AI: άτομα"
+        "name": "\u0392\u03bf\u03b7\u03b8\u03cc\u03c2 AI: \u03ac\u03c4\u03bf\u03bc\u03b1"
       },
       "camera_ai_assistant_pet": {
-        "name": "Βοηθός AI: κατοικίδια"
+        "name": "\u0392\u03bf\u03b7\u03b8\u03cc\u03c2 AI: \u03ba\u03b1\u03c4\u03bf\u03b9\u03ba\u03af\u03b4\u03b9\u03b1"
       },
       "camera_ai_assistant_vehicle": {
-        "name": "Βοηθός AI: οχήματα"
+        "name": "\u0392\u03bf\u03b7\u03b8\u03cc\u03c2 AI: \u03bf\u03c7\u03ae\u03bc\u03b1\u03c4\u03b1"
       },
       "camera_ai_assistant_package": {
-        "name": "Βοηθός AI: δέματα"
+        "name": "\u0392\u03bf\u03b7\u03b8\u03cc\u03c2 AI: \u03b4\u03ad\u03bc\u03b1\u03c4\u03b1"
       },
       "low_temperature_alarm_enabled": {
-        "name": "Συναγερμός χαμηλής θερμοκρασίας"
+        "name": "\u03a3\u03c5\u03bd\u03b1\u03b3\u03b5\u03c1\u03bc\u03cc\u03c2 \u03c7\u03b1\u03bc\u03b7\u03bb\u03ae\u03c2 \u03b8\u03b5\u03c1\u03bc\u03bf\u03ba\u03c1\u03b1\u03c3\u03af\u03b1\u03c2"
       },
       "radon_alarm_enabled": {
-        "name": "Λειτουργία προειδοποίησης ραδονίου"
+        "name": "\u039b\u03b5\u03b9\u03c4\u03bf\u03c5\u03c1\u03b3\u03af\u03b1 \u03c0\u03c1\u03bf\u03b5\u03b9\u03b4\u03bf\u03c0\u03bf\u03af\u03b7\u03c3\u03b7\u03c2 \u03c1\u03b1\u03b4\u03bf\u03bd\u03af\u03bf\u03c5"
       },
       "motion_walk_test": {
-        "name": "Δοκιμή κίνησης με βάδισμα"
+        "name": "\u0394\u03bf\u03ba\u03b9\u03bc\u03ae \u03ba\u03af\u03bd\u03b7\u03c3\u03b7\u03c2 \u03bc\u03b5 \u03b2\u03ac\u03b4\u03b9\u03c3\u03bc\u03b1"
       }
     },
     "alarm_control_panel": {
       "alarm": {
-        "name": "Συναγερμός"
+        "name": "\u03a3\u03c5\u03bd\u03b1\u03b3\u03b5\u03c1\u03bc\u03cc\u03c2"
       }
     }
   },
   "exceptions": {
     "station_unavailable": {
-      "message": "Ο σταθμός X-Sense δεν είναι πλέον διαθέσιμος"
+      "message": "\u039f \u03c3\u03c4\u03b1\u03b8\u03bc\u03cc\u03c2 X-Sense \u03b4\u03b5\u03bd \u03b5\u03af\u03bd\u03b1\u03b9 \u03c0\u03bb\u03ad\u03bf\u03bd \u03b4\u03b9\u03b1\u03b8\u03ad\u03c3\u03b9\u03bc\u03bf\u03c2"
     },
     "entity_unavailable": {
-      "message": "Η οντότητα X-Sense δεν είναι πλέον διαθέσιμη"
+      "message": "\u0397 \u03bf\u03bd\u03c4\u03cc\u03c4\u03b7\u03c4\u03b1 X-Sense \u03b4\u03b5\u03bd \u03b5\u03af\u03bd\u03b1\u03b9 \u03c0\u03bb\u03ad\u03bf\u03bd \u03b4\u03b9\u03b1\u03b8\u03ad\u03c3\u03b9\u03bc\u03b7"
     },
     "mqtt_not_connected": {
-      "message": "Το MQTT του X-Sense δεν είναι συνδεδεμένο"
+      "message": "\u03a4\u03bf MQTT \u03c4\u03bf\u03c5 X-Sense \u03b4\u03b5\u03bd \u03b5\u03af\u03bd\u03b1\u03b9 \u03c3\u03c5\u03bd\u03b4\u03b5\u03b4\u03b5\u03bc\u03ad\u03bd\u03bf"
     },
     "safe_mode_publish_failed": {
-      "message": "Δεν ήταν δυνατή η δημοσίευση εντολής λειτουργίας ασφαλείας X-Sense"
+      "message": "\u0394\u03b5\u03bd \u03ae\u03c4\u03b1\u03bd \u03b4\u03c5\u03bd\u03b1\u03c4\u03ae \u03b7 \u03b4\u03b7\u03bc\u03bf\u03c3\u03af\u03b5\u03c5\u03c3\u03b7 \u03b5\u03bd\u03c4\u03bf\u03bb\u03ae\u03c2 \u03bb\u03b5\u03b9\u03c4\u03bf\u03c5\u03c1\u03b3\u03af\u03b1\u03c2 \u03b1\u03c3\u03c6\u03b1\u03bb\u03b5\u03af\u03b1\u03c2 X-Sense"
     },
     "force_arm_not_pending": {
-      "message": "Δεν εκκρεμεί αναγκαστικός οπλισμός X-Sense για τη λειτουργία {mode}"
+      "message": "\u0394\u03b5\u03bd \u03b5\u03ba\u03ba\u03c1\u03b5\u03bc\u03b5\u03af \u03b1\u03bd\u03b1\u03b3\u03ba\u03b1\u03c3\u03c4\u03b9\u03ba\u03cc\u03c2 \u03bf\u03c0\u03bb\u03b9\u03c3\u03bc\u03cc\u03c2 X-Sense \u03b3\u03b9\u03b1 \u03c4\u03b7 \u03bb\u03b5\u03b9\u03c4\u03bf\u03c5\u03c1\u03b3\u03af\u03b1 {mode}"
     },
     "cooldown_state_unknown": {
-      "message": "Η κατάσταση ενεργοποίησης του διαστήματος μεταξύ εγγραφών X-Sense είναι άγνωστη"
+      "message": "\u0397 \u03ba\u03b1\u03c4\u03ac\u03c3\u03c4\u03b1\u03c3\u03b7 \u03b5\u03bd\u03b5\u03c1\u03b3\u03bf\u03c0\u03bf\u03af\u03b7\u03c3\u03b7\u03c2 \u03c4\u03bf\u03c5 \u03b4\u03b9\u03b1\u03c3\u03c4\u03ae\u03bc\u03b1\u03c4\u03bf\u03c2 \u03bc\u03b5\u03c4\u03b1\u03be\u03cd \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ce\u03bd X-Sense \u03b5\u03af\u03bd\u03b1\u03b9 \u03ac\u03b3\u03bd\u03c9\u03c3\u03c4\u03b7"
     },
     "unsupported_option": {
-      "message": "Το {option} δεν είναι υποστηριζόμενη επιλογή X-Sense"
+      "message": "\u03a4\u03bf {option} \u03b4\u03b5\u03bd \u03b5\u03af\u03bd\u03b1\u03b9 \u03c5\u03c0\u03bf\u03c3\u03c4\u03b7\u03c1\u03b9\u03b6\u03cc\u03bc\u03b5\u03bd\u03b7 \u03b5\u03c0\u03b9\u03bb\u03bf\u03b3\u03ae X-Sense"
     },
     "select_not_writable": {
-      "message": "Δεν είναι δυνατή η εγγραφή της επιλογής X-Sense"
+      "message": "\u0394\u03b5\u03bd \u03b5\u03af\u03bd\u03b1\u03b9 \u03b4\u03c5\u03bd\u03b1\u03c4\u03ae \u03b7 \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ae \u03c4\u03b7\u03c2 \u03b5\u03c0\u03b9\u03bb\u03bf\u03b3\u03ae\u03c2 X-Sense"
     },
     "invalid_radon_threshold": {
-      "message": "Το όριο ραδονίου X-Sense δεν είναι έγκυρο"
+      "message": "\u03a4\u03bf \u03cc\u03c1\u03b9\u03bf \u03c1\u03b1\u03b4\u03bf\u03bd\u03af\u03bf\u03c5 X-Sense \u03b4\u03b5\u03bd \u03b5\u03af\u03bd\u03b1\u03b9 \u03ad\u03b3\u03ba\u03c5\u03c1\u03bf"
     },
     "range_pair_missing": {
-      "message": "Λείπει η ζευγοποιημένη τιμή της ρύθμισης εύρους X-Sense"
+      "message": "\u039b\u03b5\u03af\u03c0\u03b5\u03b9 \u03b7 \u03b6\u03b5\u03c5\u03b3\u03bf\u03c0\u03bf\u03b9\u03b7\u03bc\u03ad\u03bd\u03b7 \u03c4\u03b9\u03bc\u03ae \u03c4\u03b7\u03c2 \u03c1\u03cd\u03b8\u03bc\u03b9\u03c3\u03b7\u03c2 \u03b5\u03cd\u03c1\u03bf\u03c5\u03c2 X-Sense"
     },
     "minimum_greater_than_maximum": {
-      "message": "Το ελάχιστο X-Sense δεν μπορεί να υπερβαίνει το μέγιστο"
+      "message": "\u03a4\u03bf \u03b5\u03bb\u03ac\u03c7\u03b9\u03c3\u03c4\u03bf X-Sense \u03b4\u03b5\u03bd \u03bc\u03c0\u03bf\u03c1\u03b5\u03af \u03bd\u03b1 \u03c5\u03c0\u03b5\u03c1\u03b2\u03b1\u03af\u03bd\u03b5\u03b9 \u03c4\u03bf \u03bc\u03ad\u03b3\u03b9\u03c3\u03c4\u03bf"
     },
     "light_power_switch_required": {
-      "message": "Το X-Sense {service} απαιτεί διακόπτη τροφοδοσίας φωτός"
+      "message": "\u03a4\u03bf X-Sense {service} \u03b1\u03c0\u03b1\u03b9\u03c4\u03b5\u03af \u03b4\u03b9\u03b1\u03ba\u03cc\u03c0\u03c4\u03b7 \u03c4\u03c1\u03bf\u03c6\u03bf\u03b4\u03bf\u03c3\u03af\u03b1\u03c2 \u03c6\u03c9\u03c4\u03cc\u03c2"
     },
     "sbs50_station_required": {
-      "message": "Το X-Sense {service} απαιτεί σταθμό SBS50"
+      "message": "\u03a4\u03bf X-Sense {service} \u03b1\u03c0\u03b1\u03b9\u03c4\u03b5\u03af \u03c3\u03c4\u03b1\u03b8\u03bc\u03cc SBS50"
     },
     "ids_missing": {
-      "message": "Λείπουν τα ID του X-Sense {service}"
+      "message": "\u039b\u03b5\u03af\u03c0\u03bf\u03c5\u03bd \u03c4\u03b1 ID \u03c4\u03bf\u03c5 X-Sense {service}"
     },
     "invalid_schedule_time_format": {
-      "message": "Η ώρα χρονοδιαγράμματος X-Sense πρέπει να είναι HH:MM ή HHMM"
+      "message": "\u0397 \u03ce\u03c1\u03b1 \u03c7\u03c1\u03bf\u03bd\u03bf\u03b4\u03b9\u03b1\u03b3\u03c1\u03ac\u03bc\u03bc\u03b1\u03c4\u03bf\u03c2 X-Sense \u03c0\u03c1\u03ad\u03c0\u03b5\u03b9 \u03bd\u03b1 \u03b5\u03af\u03bd\u03b1\u03b9 HH:MM \u03ae HHMM"
     },
     "schedule_time_out_of_range": {
-      "message": "Η ώρα χρονοδιαγράμματος X-Sense είναι εκτός ορίων"
+      "message": "\u0397 \u03ce\u03c1\u03b1 \u03c7\u03c1\u03bf\u03bd\u03bf\u03b4\u03b9\u03b1\u03b3\u03c1\u03ac\u03bc\u03bc\u03b1\u03c4\u03bf\u03c2 X-Sense \u03b5\u03af\u03bd\u03b1\u03b9 \u03b5\u03ba\u03c4\u03cc\u03c2 \u03bf\u03c1\u03af\u03c9\u03bd"
     },
     "schedule_weekday_required": {
-      "message": "Το χρονοδιάγραμμα X-Sense πρέπει να περιλαμβάνει τουλάχιστον μία ημέρα της εβδομάδας"
+      "message": "\u03a4\u03bf \u03c7\u03c1\u03bf\u03bd\u03bf\u03b4\u03b9\u03ac\u03b3\u03c1\u03b1\u03bc\u03bc\u03b1 X-Sense \u03c0\u03c1\u03ad\u03c0\u03b5\u03b9 \u03bd\u03b1 \u03c0\u03b5\u03c1\u03b9\u03bb\u03b1\u03bc\u03b2\u03ac\u03bd\u03b5\u03b9 \u03c4\u03bf\u03c5\u03bb\u03ac\u03c7\u03b9\u03c3\u03c4\u03bf\u03bd \u03bc\u03af\u03b1 \u03b7\u03bc\u03ad\u03c1\u03b1 \u03c4\u03b7\u03c2 \u03b5\u03b2\u03b4\u03bf\u03bc\u03ac\u03b4\u03b1\u03c2"
     },
     "schedule_weekday_range": {
-      "message": "Οι ημέρες του χρονοδιαγράμματος X-Sense πρέπει να είναι από 1 έως 7"
+      "message": "\u039f\u03b9 \u03b7\u03bc\u03ad\u03c1\u03b5\u03c2 \u03c4\u03bf\u03c5 \u03c7\u03c1\u03bf\u03bd\u03bf\u03b4\u03b9\u03b1\u03b3\u03c1\u03ac\u03bc\u03bc\u03b1\u03c4\u03bf\u03c2 X-Sense \u03c0\u03c1\u03ad\u03c0\u03b5\u03b9 \u03bd\u03b1 \u03b5\u03af\u03bd\u03b1\u03b9 \u03b1\u03c0\u03cc 1 \u03ad\u03c9\u03c2 7"
     },
     "ids_required": {
-      "message": "Το X-Sense {field} πρέπει να περιλαμβάνει τουλάχιστον ένα ID"
+      "message": "\u03a4\u03bf X-Sense {field} \u03c0\u03c1\u03ad\u03c0\u03b5\u03b9 \u03bd\u03b1 \u03c0\u03b5\u03c1\u03b9\u03bb\u03b1\u03bc\u03b2\u03ac\u03bd\u03b5\u03b9 \u03c4\u03bf\u03c5\u03bb\u03ac\u03c7\u03b9\u03c3\u03c4\u03bf\u03bd \u03ad\u03bd\u03b1 ID"
     },
     "subscription_remove_twice": {
-      "message": "Δεν είναι δυνατή η κατάργηση της συνδρομής δύο φορές"
+      "message": "\u0394\u03b5\u03bd \u03b5\u03af\u03bd\u03b1\u03b9 \u03b4\u03c5\u03bd\u03b1\u03c4\u03ae \u03b7 \u03ba\u03b1\u03c4\u03ac\u03c1\u03b3\u03b7\u03c3\u03b7 \u03c4\u03b7\u03c2 \u03c3\u03c5\u03bd\u03b4\u03c1\u03bf\u03bc\u03ae\u03c2 \u03b4\u03cd\u03bf \u03c6\u03bf\u03c1\u03ad\u03c2"
     },
     "mqtt_topic_not_string": {
-      "message": "Το θέμα πρέπει να είναι συμβολοσειρά"
+      "message": "\u03a4\u03bf \u03b8\u03ad\u03bc\u03b1 \u03c0\u03c1\u03ad\u03c0\u03b5\u03b9 \u03bd\u03b1 \u03b5\u03af\u03bd\u03b1\u03b9 \u03c3\u03c5\u03bc\u03b2\u03bf\u03bb\u03bf\u03c3\u03b5\u03b9\u03c1\u03ac"
     },
     "mqtt_error": {
-      "message": "Σφάλμα επικοινωνίας με MQTT: {error}"
+      "message": "\u03a3\u03c6\u03ac\u03bb\u03bc\u03b1 \u03b5\u03c0\u03b9\u03ba\u03bf\u03b9\u03bd\u03c9\u03bd\u03af\u03b1\u03c2 \u03bc\u03b5 MQTT: {error}"
     },
     "recording_cache_failed": {
-      "message": "Δεν ήταν δυνατή η προσωρινή αποθήκευση {failed} εγγραφών. Έγινε λήψη {downloaded} εγγραφών."
+      "message": "\u0394\u03b5\u03bd \u03ae\u03c4\u03b1\u03bd \u03b4\u03c5\u03bd\u03b1\u03c4\u03ae \u03b7 \u03c0\u03c1\u03bf\u03c3\u03c9\u03c1\u03b9\u03bd\u03ae \u03b1\u03c0\u03bf\u03b8\u03ae\u03ba\u03b5\u03c5\u03c3\u03b7 {failed} \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ce\u03bd. \u0388\u03b3\u03b9\u03bd\u03b5 \u03bb\u03ae\u03c8\u03b7 {downloaded} \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ce\u03bd."
     },
     "force_arm_invalid_link": {
-      "message": "Αυτός ο σύνδεσμος αναγκαστικής όπλισης X-Sense δεν είναι έγκυρος."
+      "message": "\u0391\u03c5\u03c4\u03cc\u03c2 \u03bf \u03c3\u03cd\u03bd\u03b4\u03b5\u03c3\u03bc\u03bf\u03c2 \u03b1\u03bd\u03b1\u03b3\u03ba\u03b1\u03c3\u03c4\u03b9\u03ba\u03ae\u03c2 \u03cc\u03c0\u03bb\u03b9\u03c3\u03b7\u03c2 X-Sense \u03b4\u03b5\u03bd \u03b5\u03af\u03bd\u03b1\u03b9 \u03ad\u03b3\u03ba\u03c5\u03c1\u03bf\u03c2."
     },
     "force_arm_request_failed": {
-      "message": "Το αίτημα αναγκαστικής όπλισης X-Sense απέτυχε."
+      "message": "\u03a4\u03bf \u03b1\u03af\u03c4\u03b7\u03bc\u03b1 \u03b1\u03bd\u03b1\u03b3\u03ba\u03b1\u03c3\u03c4\u03b9\u03ba\u03ae\u03c2 \u03cc\u03c0\u03bb\u03b9\u03c3\u03b7\u03c2 X-Sense \u03b1\u03c0\u03ad\u03c4\u03c5\u03c7\u03b5."
     },
     "settings_cloud_required": {
-      "message": "Οι ρυθμίσεις του {device} απαιτούν συνδεδεμένη συνεδρία MQTT στο cloud X-Sense."
+      "message": "\u039f\u03b9 \u03c1\u03c5\u03b8\u03bc\u03af\u03c3\u03b5\u03b9\u03c2 \u03c4\u03bf\u03c5 {device} \u03b1\u03c0\u03b1\u03b9\u03c4\u03bf\u03cd\u03bd \u03c3\u03c5\u03bd\u03b4\u03b5\u03b4\u03b5\u03bc\u03ad\u03bd\u03b7 \u03c3\u03c5\u03bd\u03b5\u03b4\u03c1\u03af\u03b1 MQTT \u03c3\u03c4\u03bf cloud X-Sense."
     },
     "settings_pending": {
-      "message": "Εκκρεμεί ήδη αλλαγή ρυθμίσεων του {device}."
+      "message": "\u0395\u03ba\u03ba\u03c1\u03b5\u03bc\u03b5\u03af \u03ae\u03b4\u03b7 \u03b1\u03bb\u03bb\u03b1\u03b3\u03ae \u03c1\u03c5\u03b8\u03bc\u03af\u03c3\u03b5\u03c9\u03bd \u03c4\u03bf\u03c5 {device}."
     },
     "settings_disconnected": {
-      "message": "Το MQTT του cloud X-Sense αποσυνδέθηκε πριν αποθηκευτούν οι ρυθμίσεις."
+      "message": "\u03a4\u03bf MQTT \u03c4\u03bf\u03c5 cloud X-Sense \u03b1\u03c0\u03bf\u03c3\u03c5\u03bd\u03b4\u03ad\u03b8\u03b7\u03ba\u03b5 \u03c0\u03c1\u03b9\u03bd \u03b1\u03c0\u03bf\u03b8\u03b7\u03ba\u03b5\u03c5\u03c4\u03bf\u03cd\u03bd \u03bf\u03b9 \u03c1\u03c5\u03b8\u03bc\u03af\u03c3\u03b5\u03b9\u03c2."
     },
     "broker_rejected": {
-      "message": "Το SBS50 απέρριψε τη διαμόρφωση του διαμεσολαβητή."
+      "message": "\u03a4\u03bf SBS50 \u03b1\u03c0\u03ad\u03c1\u03c1\u03b9\u03c8\u03b5 \u03c4\u03b7 \u03b4\u03b9\u03b1\u03bc\u03cc\u03c1\u03c6\u03c9\u03c3\u03b7 \u03c4\u03bf\u03c5 \u03b4\u03b9\u03b1\u03bc\u03b5\u03c3\u03bf\u03bb\u03b1\u03b2\u03b7\u03c4\u03ae."
     },
     "broker_unconfirmed": {
-      "message": "Το SBS50 δεν επιβεβαίωσε τις ρυθμίσεις ή τη σύνδεση του διαμεσολαβητή."
+      "message": "\u03a4\u03bf SBS50 \u03b4\u03b5\u03bd \u03b5\u03c0\u03b9\u03b2\u03b5\u03b2\u03b1\u03af\u03c9\u03c3\u03b5 \u03c4\u03b9\u03c2 \u03c1\u03c5\u03b8\u03bc\u03af\u03c3\u03b5\u03b9\u03c2 \u03ae \u03c4\u03b7 \u03c3\u03cd\u03bd\u03b4\u03b5\u03c3\u03b7 \u03c4\u03bf\u03c5 \u03b4\u03b9\u03b1\u03bc\u03b5\u03c3\u03bf\u03bb\u03b1\u03b2\u03b7\u03c4\u03ae."
     },
     "night_schedule_mqtt_required": {
-      "message": "Τα νυχτερινά προγράμματα συζευγμένων συσκευών απαιτούν X-Sense MQTT."
+      "message": "\u03a4\u03b1 \u03bd\u03c5\u03c7\u03c4\u03b5\u03c1\u03b9\u03bd\u03ac \u03c0\u03c1\u03bf\u03b3\u03c1\u03ac\u03bc\u03bc\u03b1\u03c4\u03b1 \u03c3\u03c5\u03b6\u03b5\u03c5\u03b3\u03bc\u03ad\u03bd\u03c9\u03bd \u03c3\u03c5\u03c3\u03ba\u03b5\u03c5\u03ce\u03bd \u03b1\u03c0\u03b1\u03b9\u03c4\u03bf\u03cd\u03bd X-Sense MQTT."
     },
     "night_schedule_pending": {
-      "message": "Εκκρεμεί ήδη αλλαγή νυχτερινού προγράμματος."
+      "message": "\u0395\u03ba\u03ba\u03c1\u03b5\u03bc\u03b5\u03af \u03ae\u03b4\u03b7 \u03b1\u03bb\u03bb\u03b1\u03b3\u03ae \u03bd\u03c5\u03c7\u03c4\u03b5\u03c1\u03b9\u03bd\u03bf\u03cd \u03c0\u03c1\u03bf\u03b3\u03c1\u03ac\u03bc\u03bc\u03b1\u03c4\u03bf\u03c2."
     },
     "night_schedule_unconfirmed": {
-      "message": "Ο ανιχνευτής δεν επιβεβαίωσε το νυχτερινό πρόγραμμα."
+      "message": "\u039f \u03b1\u03bd\u03b9\u03c7\u03bd\u03b5\u03c5\u03c4\u03ae\u03c2 \u03b4\u03b5\u03bd \u03b5\u03c0\u03b9\u03b2\u03b5\u03b2\u03b1\u03af\u03c9\u03c3\u03b5 \u03c4\u03bf \u03bd\u03c5\u03c7\u03c4\u03b5\u03c1\u03b9\u03bd\u03cc \u03c0\u03c1\u03cc\u03b3\u03c1\u03b1\u03bc\u03bc\u03b1."
     },
     "setting_unconfirmed": {
-      "message": "Το {device} δεν επιβεβαίωσε την αλλαγή ρυθμίσεων."
+      "message": "\u03a4\u03bf {device} \u03b4\u03b5\u03bd \u03b5\u03c0\u03b9\u03b2\u03b5\u03b2\u03b1\u03af\u03c9\u03c3\u03b5 \u03c4\u03b7\u03bd \u03b1\u03bb\u03bb\u03b1\u03b3\u03ae \u03c1\u03c5\u03b8\u03bc\u03af\u03c3\u03b5\u03c9\u03bd."
     },
     "invalid_sbs0a_setting": {
-      "message": "Μη έγκυρη ρύθμιση SBS0A."
+      "message": "\u039c\u03b7 \u03ad\u03b3\u03ba\u03c5\u03c1\u03b7 \u03c1\u03cd\u03b8\u03bc\u03b9\u03c3\u03b7 SBS0A."
     },
     "local_control_unavailable": {
-      "message": "Ο αντίστοιχος τοπικός έλεγχος MQTT δεν είναι διαθέσιμος."
+      "message": "\u039f \u03b1\u03bd\u03c4\u03af\u03c3\u03c4\u03bf\u03b9\u03c7\u03bf\u03c2 \u03c4\u03bf\u03c0\u03b9\u03ba\u03cc\u03c2 \u03ad\u03bb\u03b5\u03b3\u03c7\u03bf\u03c2 MQTT \u03b4\u03b5\u03bd \u03b5\u03af\u03bd\u03b1\u03b9 \u03b4\u03b9\u03b1\u03b8\u03ad\u03c3\u03b9\u03bc\u03bf\u03c2."
     },
     "media_no_camera": {
-      "message": "Οι εγγραφές X-Sense δεν είναι διαθέσιμες χωρίς υποστηριζόμενη κάμερα."
+      "message": "\u039f\u03b9 \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ad\u03c2 X-Sense \u03b4\u03b5\u03bd \u03b5\u03af\u03bd\u03b1\u03b9 \u03b4\u03b9\u03b1\u03b8\u03ad\u03c3\u03b9\u03bc\u03b5\u03c2 \u03c7\u03c9\u03c1\u03af\u03c2 \u03c5\u03c0\u03bf\u03c3\u03c4\u03b7\u03c1\u03b9\u03b6\u03cc\u03bc\u03b5\u03bd\u03b7 \u03ba\u03ac\u03bc\u03b5\u03c1\u03b1."
     },
     "media_unknown_camera": {
-      "message": "Άγνωστη κάμερα X-Sense."
+      "message": "\u0386\u03b3\u03bd\u03c9\u03c3\u03c4\u03b7 \u03ba\u03ac\u03bc\u03b5\u03c1\u03b1 X-Sense."
     },
     "media_unknown_recording": {
-      "message": "Άγνωστη εγγραφή X-Sense."
+      "message": "\u0386\u03b3\u03bd\u03c9\u03c3\u03c4\u03b7 \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ae X-Sense."
     },
     "media_unknown_identifier": {
-      "message": "Άγνωστο αναγνωριστικό πολυμέσων εγγραφών X-Sense."
+      "message": "\u0386\u03b3\u03bd\u03c9\u03c3\u03c4\u03bf \u03b1\u03bd\u03b1\u03b3\u03bd\u03c9\u03c1\u03b9\u03c3\u03c4\u03b9\u03ba\u03cc \u03c0\u03bf\u03bb\u03c5\u03bc\u03ad\u03c3\u03c9\u03bd \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ce\u03bd X-Sense."
     },
     "media_invalid_identifier": {
-      "message": "Μη έγκυρο αναγνωριστικό εγγραφής X-Sense."
+      "message": "\u039c\u03b7 \u03ad\u03b3\u03ba\u03c5\u03c1\u03bf \u03b1\u03bd\u03b1\u03b3\u03bd\u03c9\u03c1\u03b9\u03c3\u03c4\u03b9\u03ba\u03cc \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ae\u03c2 X-Sense."
     },
     "media_waiting_sync": {
-      "message": "Η εγγραφή X-Sense αναμένει συγχρονισμό στο παρασκήνιο."
+      "message": "\u0397 \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ae X-Sense \u03b1\u03bd\u03b1\u03bc\u03ad\u03bd\u03b5\u03b9 \u03c3\u03c5\u03b3\u03c7\u03c1\u03bf\u03bd\u03b9\u03c3\u03bc\u03cc \u03c3\u03c4\u03bf \u03c0\u03b1\u03c1\u03b1\u03c3\u03ba\u03ae\u03bd\u03b9\u03bf."
     },
     "media_playback_url_missing": {
-      "message": "Η διεύθυνση URL αναπαραγωγής της εγγραφής X-Sense δεν είναι διαθέσιμη."
+      "message": "\u0397 \u03b4\u03b9\u03b5\u03cd\u03b8\u03c5\u03bd\u03c3\u03b7 URL \u03b1\u03bd\u03b1\u03c0\u03b1\u03c1\u03b1\u03b3\u03c9\u03b3\u03ae\u03c2 \u03c4\u03b7\u03c2 \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ae\u03c2 X-Sense \u03b4\u03b5\u03bd \u03b5\u03af\u03bd\u03b1\u03b9 \u03b4\u03b9\u03b1\u03b8\u03ad\u03c3\u03b9\u03bc\u03b7."
     },
     "media_cached_unavailable": {
-      "message": "Η εγγραφή στην κρυφή μνήμη δεν είναι πλέον διαθέσιμη."
+      "message": "\u0397 \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ae \u03c3\u03c4\u03b7\u03bd \u03ba\u03c1\u03c5\u03c6\u03ae \u03bc\u03bd\u03ae\u03bc\u03b7 \u03b4\u03b5\u03bd \u03b5\u03af\u03bd\u03b1\u03b9 \u03c0\u03bb\u03ad\u03bf\u03bd \u03b4\u03b9\u03b1\u03b8\u03ad\u03c3\u03b9\u03bc\u03b7."
     },
     "media_direct_url_missing": {
-      "message": "Η εγγραφή X-Sense δεν περιείχε απευθείας URL πολυμέσων."
+      "message": "\u0397 \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ae X-Sense \u03b4\u03b5\u03bd \u03c0\u03b5\u03c1\u03b9\u03b5\u03af\u03c7\u03b5 \u03b1\u03c0\u03b5\u03c5\u03b8\u03b5\u03af\u03b1\u03c2 URL \u03c0\u03bf\u03bb\u03c5\u03bc\u03ad\u03c3\u03c9\u03bd."
     },
     "media_not_playable": {
-      "message": "Η εγγραφή X-Sense δεν ήταν πολυμέσο αναπαραγώγιμο στο πρόγραμμα περιήγησης."
+      "message": "\u0397 \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ae X-Sense \u03b4\u03b5\u03bd \u03ae\u03c4\u03b1\u03bd \u03c0\u03bf\u03bb\u03c5\u03bc\u03ad\u03c3\u03bf \u03b1\u03bd\u03b1\u03c0\u03b1\u03c1\u03b1\u03b3\u03ce\u03b3\u03b9\u03bc\u03bf \u03c3\u03c4\u03bf \u03c0\u03c1\u03cc\u03b3\u03c1\u03b1\u03bc\u03bc\u03b1 \u03c0\u03b5\u03c1\u03b9\u03ae\u03b3\u03b7\u03c3\u03b7\u03c2."
     },
     "media_not_hls": {
-      "message": "Η απευθείας εγγραφή X-Sense δεν ήταν λίστα αναπαραγωγής HLS."
+      "message": "\u0397 \u03b1\u03c0\u03b5\u03c5\u03b8\u03b5\u03af\u03b1\u03c2 \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ae X-Sense \u03b4\u03b5\u03bd \u03ae\u03c4\u03b1\u03bd \u03bb\u03af\u03c3\u03c4\u03b1 \u03b1\u03bd\u03b1\u03c0\u03b1\u03c1\u03b1\u03b3\u03c9\u03b3\u03ae\u03c2 HLS."
     },
     "media_cache_failed": {
-      "message": "Δεν ήταν δυνατή η αποθήκευση της εγγραφής X-Sense στην κρυφή μνήμη ως πολυμέσο."
+      "message": "\u0394\u03b5\u03bd \u03ae\u03c4\u03b1\u03bd \u03b4\u03c5\u03bd\u03b1\u03c4\u03ae \u03b7 \u03b1\u03c0\u03bf\u03b8\u03ae\u03ba\u03b5\u03c5\u03c3\u03b7 \u03c4\u03b7\u03c2 \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ae\u03c2 X-Sense \u03c3\u03c4\u03b7\u03bd \u03ba\u03c1\u03c5\u03c6\u03ae \u03bc\u03bd\u03ae\u03bc\u03b7 \u03c9\u03c2 \u03c0\u03bf\u03bb\u03c5\u03bc\u03ad\u03c3\u03bf."
     },
     "media_hls_cache_failed": {
-      "message": "Δεν ήταν δυνατή η αποθήκευση της εγγραφής HLS X-Sense στην κρυφή μνήμη ως πολυμέσο."
+      "message": "\u0394\u03b5\u03bd \u03ae\u03c4\u03b1\u03bd \u03b4\u03c5\u03bd\u03b1\u03c4\u03ae \u03b7 \u03b1\u03c0\u03bf\u03b8\u03ae\u03ba\u03b5\u03c5\u03c3\u03b7 \u03c4\u03b7\u03c2 \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ae\u03c2 HLS X-Sense \u03c3\u03c4\u03b7\u03bd \u03ba\u03c1\u03c5\u03c6\u03ae \u03bc\u03bd\u03ae\u03bc\u03b7 \u03c9\u03c2 \u03c0\u03bf\u03bb\u03c5\u03bc\u03ad\u03c3\u03bf."
     },
     "media_hls_cache_empty": {
-      "message": "Η κρυφή μνήμη της εγγραφής HLS X-Sense δεν δημιούργησε πολυμέσο."
+      "message": "\u0397 \u03ba\u03c1\u03c5\u03c6\u03ae \u03bc\u03bd\u03ae\u03bc\u03b7 \u03c4\u03b7\u03c2 \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ae\u03c2 HLS X-Sense \u03b4\u03b5\u03bd \u03b4\u03b7\u03bc\u03b9\u03bf\u03cd\u03c1\u03b3\u03b7\u03c3\u03b5 \u03c0\u03bf\u03bb\u03c5\u03bc\u03ad\u03c3\u03bf."
     },
     "media_hls_segment_failed": {
-      "message": "Δεν ήταν δυνατή η προετοιμασία του αρχικού τμήματος της εγγραφής HLS X-Sense για αναπαραγωγή."
+      "message": "\u0394\u03b5\u03bd \u03ae\u03c4\u03b1\u03bd \u03b4\u03c5\u03bd\u03b1\u03c4\u03ae \u03b7 \u03c0\u03c1\u03bf\u03b5\u03c4\u03bf\u03b9\u03bc\u03b1\u03c3\u03af\u03b1 \u03c4\u03bf\u03c5 \u03b1\u03c1\u03c7\u03b9\u03ba\u03bf\u03cd \u03c4\u03bc\u03ae\u03bc\u03b1\u03c4\u03bf\u03c2 \u03c4\u03b7\u03c2 \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ae\u03c2 HLS X-Sense \u03b3\u03b9\u03b1 \u03b1\u03bd\u03b1\u03c0\u03b1\u03c1\u03b1\u03b3\u03c9\u03b3\u03ae."
     },
     "webrtc_unsupported": {
-      "message": "Η κάμερα δεν υποστηρίζει X-Sense WebRTC."
+      "message": "\u0397 \u03ba\u03ac\u03bc\u03b5\u03c1\u03b1 \u03b4\u03b5\u03bd \u03c5\u03c0\u03bf\u03c3\u03c4\u03b7\u03c1\u03af\u03b6\u03b5\u03b9 X-Sense WebRTC."
     },
     "webrtc_ticket_unavailable": {
-      "message": "Δεν ήταν δυνατή η λήψη εισιτηρίου X-Sense WebRTC."
+      "message": "\u0394\u03b5\u03bd \u03ae\u03c4\u03b1\u03bd \u03b4\u03c5\u03bd\u03b1\u03c4\u03ae \u03b7 \u03bb\u03ae\u03c8\u03b7 \u03b5\u03b9\u03c3\u03b9\u03c4\u03b7\u03c1\u03af\u03bf\u03c5 X-Sense WebRTC."
     },
     "webrtc_ticket_invalid": {
-      "message": "Δεν ήταν δυνατή η ανάλυση του εισιτηρίου X-Sense WebRTC."
+      "message": "\u0394\u03b5\u03bd \u03ae\u03c4\u03b1\u03bd \u03b4\u03c5\u03bd\u03b1\u03c4\u03ae \u03b7 \u03b1\u03bd\u03ac\u03bb\u03c5\u03c3\u03b7 \u03c4\u03bf\u03c5 \u03b5\u03b9\u03c3\u03b9\u03c4\u03b7\u03c1\u03af\u03bf\u03c5 X-Sense WebRTC."
     },
     "webrtc_ticket_expired": {
-      "message": "Το εισιτήριο X-Sense WebRTC έληξε."
+      "message": "\u03a4\u03bf \u03b5\u03b9\u03c3\u03b9\u03c4\u03ae\u03c1\u03b9\u03bf X-Sense WebRTC \u03ad\u03bb\u03b7\u03be\u03b5."
     },
     "webrtc_start_failed": {
-      "message": "Η εκκίνηση X-Sense WebRTC απέτυχε: {error}"
+      "message": "\u0397 \u03b5\u03ba\u03ba\u03af\u03bd\u03b7\u03c3\u03b7 X-Sense WebRTC \u03b1\u03c0\u03ad\u03c4\u03c5\u03c7\u03b5: {error}"
     },
     "force_arm_not_pending_home": {
-      "message": "Δεν εκκρεμεί αναγκαστικός οπλισμός X-Sense για τη λειτουργία Στο σπίτι"
+      "message": "\u0394\u03b5\u03bd \u03b5\u03ba\u03ba\u03c1\u03b5\u03bc\u03b5\u03af \u03b1\u03bd\u03b1\u03b3\u03ba\u03b1\u03c3\u03c4\u03b9\u03ba\u03cc\u03c2 \u03bf\u03c0\u03bb\u03b9\u03c3\u03bc\u03cc\u03c2 X-Sense \u03b3\u03b9\u03b1 \u03c4\u03b7 \u03bb\u03b5\u03b9\u03c4\u03bf\u03c5\u03c1\u03b3\u03af\u03b1 \u03a3\u03c4\u03bf \u03c3\u03c0\u03af\u03c4\u03b9"
     },
     "force_arm_not_pending_away": {
-      "message": "Δεν εκκρεμεί αναγκαστικός οπλισμός X-Sense για τη λειτουργία Εκτός σπιτιού"
+      "message": "\u0394\u03b5\u03bd \u03b5\u03ba\u03ba\u03c1\u03b5\u03bc\u03b5\u03af \u03b1\u03bd\u03b1\u03b3\u03ba\u03b1\u03c3\u03c4\u03b9\u03ba\u03cc\u03c2 \u03bf\u03c0\u03bb\u03b9\u03c3\u03bc\u03cc\u03c2 X-Sense \u03b3\u03b9\u03b1 \u03c4\u03b7 \u03bb\u03b5\u03b9\u03c4\u03bf\u03c5\u03c1\u03b3\u03af\u03b1 \u0395\u03ba\u03c4\u03cc\u03c2 \u03c3\u03c0\u03b9\u03c4\u03b9\u03bf\u03cd"
     },
     "mqtt_subscription_rejected": {
-      "message": "Η συνδρομή MQTT απορρίφθηκε."
+      "message": "\u0397 \u03c3\u03c5\u03bd\u03b4\u03c1\u03bf\u03bc\u03ae MQTT \u03b1\u03c0\u03bf\u03c1\u03c1\u03af\u03c6\u03b8\u03b7\u03ba\u03b5."
     },
     "fire_drill_firmware_required": {
-      "message": "Η άσκηση πυρασφάλειας απαιτεί υλικολογισμικό {station} {version} ή νεότερο."
+      "message": "\u0397 \u03ac\u03c3\u03ba\u03b7\u03c3\u03b7 \u03c0\u03c5\u03c1\u03b1\u03c3\u03c6\u03ac\u03bb\u03b5\u03b9\u03b1\u03c2 \u03b1\u03c0\u03b1\u03b9\u03c4\u03b5\u03af \u03c5\u03bb\u03b9\u03ba\u03bf\u03bb\u03bf\u03b3\u03b9\u03c3\u03bc\u03b9\u03ba\u03cc {station} {version} \u03ae \u03bd\u03b5\u03cc\u03c4\u03b5\u03c1\u03bf."
     },
     "broker_firmware_required": {
-      "message": "Το τοπικό MQTT απαιτεί υλικολογισμικό SBS50 {version} ή νεότερο."
+      "message": "\u03a4\u03bf \u03c4\u03bf\u03c0\u03b9\u03ba\u03cc MQTT \u03b1\u03c0\u03b1\u03b9\u03c4\u03b5\u03af \u03c5\u03bb\u03b9\u03ba\u03bf\u03bb\u03bf\u03b3\u03b9\u03c3\u03bc\u03b9\u03ba\u03cc SBS50 {version} \u03ae \u03bd\u03b5\u03cc\u03c4\u03b5\u03c1\u03bf."
     },
     "cloud_command_local_only": {
-      "message": "Η άσκηση πυρασφάλειας είναι εντολή cloud και δεν διατίθεται σε λειτουργία μόνο τοπικού MQTT."
+      "message": "\u0397 \u03ac\u03c3\u03ba\u03b7\u03c3\u03b7 \u03c0\u03c5\u03c1\u03b1\u03c3\u03c6\u03ac\u03bb\u03b5\u03b9\u03b1\u03c2 \u03b5\u03af\u03bd\u03b1\u03b9 \u03b5\u03bd\u03c4\u03bf\u03bb\u03ae cloud \u03ba\u03b1\u03b9 \u03b4\u03b5\u03bd \u03b4\u03b9\u03b1\u03c4\u03af\u03b8\u03b5\u03c4\u03b1\u03b9 \u03c3\u03b5 \u03bb\u03b5\u03b9\u03c4\u03bf\u03c5\u03c1\u03b3\u03af\u03b1 \u03bc\u03cc\u03bd\u03bf \u03c4\u03bf\u03c0\u03b9\u03ba\u03bf\u03cd MQTT."
     },
     "mute_co_state_unsafe": {
-      "message": "Ο συναγερμός {model} δεν μπορεί να σιγήσει με την αναφερόμενη κατάσταση CO."
+      "message": "\u039f \u03c3\u03c5\u03bd\u03b1\u03b3\u03b5\u03c1\u03bc\u03cc\u03c2 {model} \u03b4\u03b5\u03bd \u03bc\u03c0\u03bf\u03c1\u03b5\u03af \u03bd\u03b1 \u03c3\u03b9\u03b3\u03ae\u03c3\u03b5\u03b9 \u03bc\u03b5 \u03c4\u03b7\u03bd \u03b1\u03bd\u03b1\u03c6\u03b5\u03c1\u03cc\u03bc\u03b5\u03bd\u03b7 \u03ba\u03b1\u03c4\u03ac\u03c3\u03c4\u03b1\u03c3\u03b7 CO."
     }
   },
   "selector": {
@@ -1056,395 +1062,395 @@
     },
     "recording_media_days_order": {
       "options": {
-        "ascending": "Αύξουσα",
-        "descending": "Φθίνουσα"
+        "ascending": "\u0391\u03cd\u03be\u03bf\u03c5\u03c3\u03b1",
+        "descending": "\u03a6\u03b8\u03af\u03bd\u03bf\u03c5\u03c3\u03b1"
       }
     },
     "recording_media_clips_order": {
       "options": {
-        "ascending": "Αύξουσα",
-        "descending": "Φθίνουσα"
+        "ascending": "\u0391\u03cd\u03be\u03bf\u03c5\u03c3\u03b1",
+        "descending": "\u03a6\u03b8\u03af\u03bd\u03bf\u03c5\u03c3\u03b1"
       }
     },
     "recording_cache_mode": {
       "options": {
-        "playback_only": "Μόνο αναπαραγωγή",
-        "retained": "Διατήρηση τοπικών εγγραφών"
+        "playback_only": "\u039c\u03cc\u03bd\u03bf \u03b1\u03bd\u03b1\u03c0\u03b1\u03c1\u03b1\u03b3\u03c9\u03b3\u03ae",
+        "retained": "\u0394\u03b9\u03b1\u03c4\u03ae\u03c1\u03b7\u03c3\u03b7 \u03c4\u03bf\u03c0\u03b9\u03ba\u03ce\u03bd \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ce\u03bd"
       }
     },
     "force_arm_mode": {
       "options": {
-        "home": "Στο σπίτι",
-        "away": "Εκτός σπιτιού"
+        "home": "\u03a3\u03c4\u03bf \u03c3\u03c0\u03af\u03c4\u03b9",
+        "away": "\u0395\u03ba\u03c4\u03cc\u03c2 \u03c3\u03c0\u03b9\u03c4\u03b9\u03bf\u03cd"
       }
     },
     "drill_alarm_type": {
       "options": {
-        "smoke": "Καπνός",
-        "co": "Άσκηση συναγερμού μονοξειδίου του άνθρακα",
-        "gas": "Άσκηση συναγερμού αερίου"
+        "smoke": "\u039a\u03b1\u03c0\u03bd\u03cc\u03c2",
+        "co": "\u0386\u03c3\u03ba\u03b7\u03c3\u03b7 \u03c3\u03c5\u03bd\u03b1\u03b3\u03b5\u03c1\u03bc\u03bf\u03cd \u03bc\u03bf\u03bd\u03bf\u03be\u03b5\u03b9\u03b4\u03af\u03bf\u03c5 \u03c4\u03bf\u03c5 \u03ac\u03bd\u03b8\u03c1\u03b1\u03ba\u03b1",
+        "gas": "\u0386\u03c3\u03ba\u03b7\u03c3\u03b7 \u03c3\u03c5\u03bd\u03b1\u03b3\u03b5\u03c1\u03bc\u03bf\u03cd \u03b1\u03b5\u03c1\u03af\u03bf\u03c5"
       }
     }
   },
   "services": {
     "start_fire_drill": {
-      "name": "Έναρξη άσκησης πυρκαγιάς",
-      "description": "Ξεκινήστε άσκηση με συμβατό ανιχνευτή. Ενδέχεται να ηχήσουν συνδεδεμένοι συναγερμοί· απαιτείται πρόσβαση στο cloud.",
+      "name": "\u0388\u03bd\u03b1\u03c1\u03be\u03b7 \u03ac\u03c3\u03ba\u03b7\u03c3\u03b7\u03c2 \u03c0\u03c5\u03c1\u03ba\u03b1\u03b3\u03b9\u03ac\u03c2",
+      "description": "\u039e\u03b5\u03ba\u03b9\u03bd\u03ae\u03c3\u03c4\u03b5 \u03ac\u03c3\u03ba\u03b7\u03c3\u03b7 \u03bc\u03b5 \u03c3\u03c5\u03bc\u03b2\u03b1\u03c4\u03cc \u03b1\u03bd\u03b9\u03c7\u03bd\u03b5\u03c5\u03c4\u03ae. \u0395\u03bd\u03b4\u03ad\u03c7\u03b5\u03c4\u03b1\u03b9 \u03bd\u03b1 \u03b7\u03c7\u03ae\u03c3\u03bf\u03c5\u03bd \u03c3\u03c5\u03bd\u03b4\u03b5\u03b4\u03b5\u03bc\u03ad\u03bd\u03bf\u03b9 \u03c3\u03c5\u03bd\u03b1\u03b3\u03b5\u03c1\u03bc\u03bf\u03af\u00b7 \u03b1\u03c0\u03b1\u03b9\u03c4\u03b5\u03af\u03c4\u03b1\u03b9 \u03c0\u03c1\u03cc\u03c3\u03b2\u03b1\u03c3\u03b7 \u03c3\u03c4\u03bf cloud.",
       "fields": {
         "duration": {
-          "name": "Διάρκεια σε δευτερόλεπτα",
-          "description": "Διάρκεια σε δευτερόλεπτα: 30, 60, 90, 120, 180, 300."
+          "name": "\u0394\u03b9\u03ac\u03c1\u03ba\u03b5\u03b9\u03b1 \u03c3\u03b5 \u03b4\u03b5\u03c5\u03c4\u03b5\u03c1\u03cc\u03bb\u03b5\u03c0\u03c4\u03b1",
+          "description": "\u0394\u03b9\u03ac\u03c1\u03ba\u03b5\u03b9\u03b1 \u03c3\u03b5 \u03b4\u03b5\u03c5\u03c4\u03b5\u03c1\u03cc\u03bb\u03b5\u03c0\u03c4\u03b1: 30, 60, 90, 120, 180, 300."
         },
         "alarm_type": {
-          "name": "Τύπος συναγερμού",
-          "description": "Καπνός / CO / Αέριο."
+          "name": "\u03a4\u03cd\u03c0\u03bf\u03c2 \u03c3\u03c5\u03bd\u03b1\u03b3\u03b5\u03c1\u03bc\u03bf\u03cd",
+          "description": "\u039a\u03b1\u03c0\u03bd\u03cc\u03c2 / CO / \u0391\u03ad\u03c1\u03b9\u03bf."
         }
       }
     },
     "stop_fire_drill": {
-      "name": "Διακοπή άσκησης πυρκαγιάς",
-      "description": "Διακοπή της άσκησης SBS50/SBS0A/Wi-Fi, όχι σίγαση πραγματικού συναγερμού καπνού.",
+      "name": "\u0394\u03b9\u03b1\u03ba\u03bf\u03c0\u03ae \u03ac\u03c3\u03ba\u03b7\u03c3\u03b7\u03c2 \u03c0\u03c5\u03c1\u03ba\u03b1\u03b3\u03b9\u03ac\u03c2",
+      "description": "\u0394\u03b9\u03b1\u03ba\u03bf\u03c0\u03ae \u03c4\u03b7\u03c2 \u03ac\u03c3\u03ba\u03b7\u03c3\u03b7\u03c2 SBS50/SBS0A/Wi-Fi, \u03cc\u03c7\u03b9 \u03c3\u03af\u03b3\u03b1\u03c3\u03b7 \u03c0\u03c1\u03b1\u03b3\u03bc\u03b1\u03c4\u03b9\u03ba\u03bf\u03cd \u03c3\u03c5\u03bd\u03b1\u03b3\u03b5\u03c1\u03bc\u03bf\u03cd \u03ba\u03b1\u03c0\u03bd\u03bf\u03cd.",
       "fields": {
         "alarm_type": {
-          "name": "Τύπος συναγερμού"
+          "name": "\u03a4\u03cd\u03c0\u03bf\u03c2 \u03c3\u03c5\u03bd\u03b1\u03b3\u03b5\u03c1\u03bc\u03bf\u03cd"
         }
       }
     },
     "set_night_schedule": {
-      "name": "Νυχτερινή λειτουργία",
-      "description": "Νυχτερινή λειτουργία: Κατάσταση ενεργοποίησης; Ώρα έναρξης (HH:MM ή HHMM); Ώρα λήξης (HH:MM ή HHMM); Ημέρες εβδομάδας (1 = Κυριακή, 7 = Σάββατο).",
+      "name": "\u039d\u03c5\u03c7\u03c4\u03b5\u03c1\u03b9\u03bd\u03ae \u03bb\u03b5\u03b9\u03c4\u03bf\u03c5\u03c1\u03b3\u03af\u03b1",
+      "description": "\u039d\u03c5\u03c7\u03c4\u03b5\u03c1\u03b9\u03bd\u03ae \u03bb\u03b5\u03b9\u03c4\u03bf\u03c5\u03c1\u03b3\u03af\u03b1: \u039a\u03b1\u03c4\u03ac\u03c3\u03c4\u03b1\u03c3\u03b7 \u03b5\u03bd\u03b5\u03c1\u03b3\u03bf\u03c0\u03bf\u03af\u03b7\u03c3\u03b7\u03c2; \u038f\u03c1\u03b1 \u03ad\u03bd\u03b1\u03c1\u03be\u03b7\u03c2 (HH:MM \u03ae HHMM); \u038f\u03c1\u03b1 \u03bb\u03ae\u03be\u03b7\u03c2 (HH:MM \u03ae HHMM); \u0397\u03bc\u03ad\u03c1\u03b5\u03c2 \u03b5\u03b2\u03b4\u03bf\u03bc\u03ac\u03b4\u03b1\u03c2 (1 = \u039a\u03c5\u03c1\u03b9\u03b1\u03ba\u03ae, 7 = \u03a3\u03ac\u03b2\u03b2\u03b1\u03c4\u03bf).",
       "fields": {
         "enabled": {
-          "name": "Κατάσταση ενεργοποίησης"
+          "name": "\u039a\u03b1\u03c4\u03ac\u03c3\u03c4\u03b1\u03c3\u03b7 \u03b5\u03bd\u03b5\u03c1\u03b3\u03bf\u03c0\u03bf\u03af\u03b7\u03c3\u03b7\u03c2"
         },
         "start_time": {
-          "name": "Ώρα έναρξης (HH:MM ή HHMM)"
+          "name": "\u038f\u03c1\u03b1 \u03ad\u03bd\u03b1\u03c1\u03be\u03b7\u03c2 (HH:MM \u03ae HHMM)"
         },
         "end_time": {
-          "name": "Ώρα λήξης (HH:MM ή HHMM)"
+          "name": "\u038f\u03c1\u03b1 \u03bb\u03ae\u03be\u03b7\u03c2 (HH:MM \u03ae HHMM)"
         },
         "days": {
-          "name": "Ημέρες εβδομάδας (1 = Κυριακή, 7 = Σάββατο)"
+          "name": "\u0397\u03bc\u03ad\u03c1\u03b5\u03c2 \u03b5\u03b2\u03b4\u03bf\u03bc\u03ac\u03b4\u03b1\u03c2 (1 = \u039a\u03c5\u03c1\u03b9\u03b1\u03ba\u03ae, 7 = \u03a3\u03ac\u03b2\u03b2\u03b1\u03c4\u03bf)"
         }
       }
     },
     "force_arm": {
       "fields": {
         "mode": {
-          "name": "Λειτουργία όπλισης"
+          "name": "\u039b\u03b5\u03b9\u03c4\u03bf\u03c5\u03c1\u03b3\u03af\u03b1 \u03cc\u03c0\u03bb\u03b9\u03c3\u03b7\u03c2"
         }
       },
-      "name": "Αναγκαστική όπλιση",
-      "description": "Επιβεβαιώστε ένα εκκρεμές αίτημα όπλισης σε λειτουργία Στο σπίτι ή Εκτός σπιτιού που εμποδίζεται από ανοικτούς αισθητήρες. Οι ανοικτοί αισθητήρες παρακάμπτονται."
+      "name": "\u0391\u03bd\u03b1\u03b3\u03ba\u03b1\u03c3\u03c4\u03b9\u03ba\u03ae \u03cc\u03c0\u03bb\u03b9\u03c3\u03b7",
+      "description": "\u0395\u03c0\u03b9\u03b2\u03b5\u03b2\u03b1\u03b9\u03ce\u03c3\u03c4\u03b5 \u03ad\u03bd\u03b1 \u03b5\u03ba\u03ba\u03c1\u03b5\u03bc\u03ad\u03c2 \u03b1\u03af\u03c4\u03b7\u03bc\u03b1 \u03cc\u03c0\u03bb\u03b9\u03c3\u03b7\u03c2 \u03c3\u03b5 \u03bb\u03b5\u03b9\u03c4\u03bf\u03c5\u03c1\u03b3\u03af\u03b1 \u03a3\u03c4\u03bf \u03c3\u03c0\u03af\u03c4\u03b9 \u03ae \u0395\u03ba\u03c4\u03cc\u03c2 \u03c3\u03c0\u03b9\u03c4\u03b9\u03bf\u03cd \u03c0\u03bf\u03c5 \u03b5\u03bc\u03c0\u03bf\u03b4\u03af\u03b6\u03b5\u03c4\u03b1\u03b9 \u03b1\u03c0\u03cc \u03b1\u03bd\u03bf\u03b9\u03ba\u03c4\u03bf\u03cd\u03c2 \u03b1\u03b9\u03c3\u03b8\u03b7\u03c4\u03ae\u03c1\u03b5\u03c2. \u039f\u03b9 \u03b1\u03bd\u03bf\u03b9\u03ba\u03c4\u03bf\u03af \u03b1\u03b9\u03c3\u03b8\u03b7\u03c4\u03ae\u03c1\u03b5\u03c2 \u03c0\u03b1\u03c1\u03b1\u03ba\u03ac\u03bc\u03c0\u03c4\u03bf\u03bd\u03c4\u03b1\u03b9."
     },
     "force_arm_now": {
       "fields": {
         "mode": {
-          "name": "Λειτουργία όπλισης"
+          "name": "\u039b\u03b5\u03b9\u03c4\u03bf\u03c5\u03c1\u03b3\u03af\u03b1 \u03cc\u03c0\u03bb\u03b9\u03c3\u03b7\u03c2"
         }
       },
-      "name": "Αναγκαστική όπλιση τώρα",
-      "description": "Οπλίστε αμέσως σε λειτουργία Στο σπίτι ή Εκτός σπιτιού, παρακάμπτοντας τους ανοικτούς αισθητήρες χωρίς αίτημα επιβεβαίωσης."
+      "name": "\u0391\u03bd\u03b1\u03b3\u03ba\u03b1\u03c3\u03c4\u03b9\u03ba\u03ae \u03cc\u03c0\u03bb\u03b9\u03c3\u03b7 \u03c4\u03ce\u03c1\u03b1",
+      "description": "\u039f\u03c0\u03bb\u03af\u03c3\u03c4\u03b5 \u03b1\u03bc\u03ad\u03c3\u03c9\u03c2 \u03c3\u03b5 \u03bb\u03b5\u03b9\u03c4\u03bf\u03c5\u03c1\u03b3\u03af\u03b1 \u03a3\u03c4\u03bf \u03c3\u03c0\u03af\u03c4\u03b9 \u03ae \u0395\u03ba\u03c4\u03cc\u03c2 \u03c3\u03c0\u03b9\u03c4\u03b9\u03bf\u03cd, \u03c0\u03b1\u03c1\u03b1\u03ba\u03ac\u03bc\u03c0\u03c4\u03bf\u03bd\u03c4\u03b1\u03c2 \u03c4\u03bf\u03c5\u03c2 \u03b1\u03bd\u03bf\u03b9\u03ba\u03c4\u03bf\u03cd\u03c2 \u03b1\u03b9\u03c3\u03b8\u03b7\u03c4\u03ae\u03c1\u03b5\u03c2 \u03c7\u03c9\u03c1\u03af\u03c2 \u03b1\u03af\u03c4\u03b7\u03bc\u03b1 \u03b5\u03c0\u03b9\u03b2\u03b5\u03b2\u03b1\u03af\u03c9\u03c3\u03b7\u03c2."
     },
     "trigger_sos": {
-      "name": "Ενεργοποίηση συναγερμού SOS",
-      "description": "Ενεργοποιήστε αμέσως τον συναγερμό SOS του SBS50."
+      "name": "\u0395\u03bd\u03b5\u03c1\u03b3\u03bf\u03c0\u03bf\u03af\u03b7\u03c3\u03b7 \u03c3\u03c5\u03bd\u03b1\u03b3\u03b5\u03c1\u03bc\u03bf\u03cd SOS",
+      "description": "\u0395\u03bd\u03b5\u03c1\u03b3\u03bf\u03c0\u03bf\u03b9\u03ae\u03c3\u03c4\u03b5 \u03b1\u03bc\u03ad\u03c3\u03c9\u03c2 \u03c4\u03bf\u03bd \u03c3\u03c5\u03bd\u03b1\u03b3\u03b5\u03c1\u03bc\u03cc SOS \u03c4\u03bf\u03c5 SBS50."
     },
     "cancel_sos": {
-      "name": "Ακύρωση συναγερμού SOS",
-      "description": "Ακυρώστε έναν ενεργό συναγερμό SOS του SBS50."
+      "name": "\u0391\u03ba\u03cd\u03c1\u03c9\u03c3\u03b7 \u03c3\u03c5\u03bd\u03b1\u03b3\u03b5\u03c1\u03bc\u03bf\u03cd SOS",
+      "description": "\u0391\u03ba\u03c5\u03c1\u03ce\u03c3\u03c4\u03b5 \u03ad\u03bd\u03b1\u03bd \u03b5\u03bd\u03b5\u03c1\u03b3\u03cc \u03c3\u03c5\u03bd\u03b1\u03b3\u03b5\u03c1\u03bc\u03cc SOS \u03c4\u03bf\u03c5 SBS50."
     },
     "cancel_alarm": {
-      "name": "Ακύρωση ενεργού συναγερμού",
-      "description": "Ακυρώστε έναν ενεργό συναγερμό αισθητήρα του SBS50."
+      "name": "\u0391\u03ba\u03cd\u03c1\u03c9\u03c3\u03b7 \u03b5\u03bd\u03b5\u03c1\u03b3\u03bf\u03cd \u03c3\u03c5\u03bd\u03b1\u03b3\u03b5\u03c1\u03bc\u03bf\u03cd",
+      "description": "\u0391\u03ba\u03c5\u03c1\u03ce\u03c3\u03c4\u03b5 \u03ad\u03bd\u03b1\u03bd \u03b5\u03bd\u03b5\u03c1\u03b3\u03cc \u03c3\u03c5\u03bd\u03b1\u03b3\u03b5\u03c1\u03bc\u03cc \u03b1\u03b9\u03c3\u03b8\u03b7\u03c4\u03ae\u03c1\u03b1 \u03c4\u03bf\u03c5 SBS50."
     },
     "set_sos_sound": {
       "fields": {
         "audible": {
-          "name": "Ηχητικός συναγερμός SOS"
+          "name": "\u0397\u03c7\u03b7\u03c4\u03b9\u03ba\u03cc\u03c2 \u03c3\u03c5\u03bd\u03b1\u03b3\u03b5\u03c1\u03bc\u03cc\u03c2 SOS"
         }
       },
-      "name": "Ρύθμιση ήχου SOS",
-      "description": "Επιλέξτε αν το SOS θα χρησιμοποιεί μόνο φώτα που αναβοσβήνουν ή θα ενεργοποιεί και τον βομβητή."
+      "name": "\u03a1\u03cd\u03b8\u03bc\u03b9\u03c3\u03b7 \u03ae\u03c7\u03bf\u03c5 SOS",
+      "description": "\u0395\u03c0\u03b9\u03bb\u03ad\u03be\u03c4\u03b5 \u03b1\u03bd \u03c4\u03bf SOS \u03b8\u03b1 \u03c7\u03c1\u03b7\u03c3\u03b9\u03bc\u03bf\u03c0\u03bf\u03b9\u03b5\u03af \u03bc\u03cc\u03bd\u03bf \u03c6\u03ce\u03c4\u03b1 \u03c0\u03bf\u03c5 \u03b1\u03bd\u03b1\u03b2\u03bf\u03c3\u03b2\u03ae\u03bd\u03bf\u03c5\u03bd \u03ae \u03b8\u03b1 \u03b5\u03bd\u03b5\u03c1\u03b3\u03bf\u03c0\u03bf\u03b9\u03b5\u03af \u03ba\u03b1\u03b9 \u03c4\u03bf\u03bd \u03b2\u03bf\u03bc\u03b2\u03b7\u03c4\u03ae."
     },
     "refresh_recordings": {
       "fields": {
         "entry_id": {
-          "name": "Αναγνωριστικό καταχώρισης διαμόρφωσης",
-          "description": "Αφήστε το κενό για εφαρμογή σε όλους τους λογαριασμούς X-Sense."
+          "name": "\u0391\u03bd\u03b1\u03b3\u03bd\u03c9\u03c1\u03b9\u03c3\u03c4\u03b9\u03ba\u03cc \u03ba\u03b1\u03c4\u03b1\u03c7\u03ce\u03c1\u03b9\u03c3\u03b7\u03c2 \u03b4\u03b9\u03b1\u03bc\u03cc\u03c1\u03c6\u03c9\u03c3\u03b7\u03c2",
+          "description": "\u0391\u03c6\u03ae\u03c3\u03c4\u03b5 \u03c4\u03bf \u03ba\u03b5\u03bd\u03cc \u03b3\u03b9\u03b1 \u03b5\u03c6\u03b1\u03c1\u03bc\u03bf\u03b3\u03ae \u03c3\u03b5 \u03cc\u03bb\u03bf\u03c5\u03c2 \u03c4\u03bf\u03c5\u03c2 \u03bb\u03bf\u03b3\u03b1\u03c1\u03b9\u03b1\u03c3\u03bc\u03bf\u03cd\u03c2 X-Sense."
         }
       },
-      "name": "Ανανέωση εγγραφών",
-      "description": "Ανανεώστε το ευρετήριο εγγραφών κάμερας που χρησιμοποιείται από την πλαϊνή στήλη και το πρόγραμμα περιήγησης πολυμέσων."
+      "name": "\u0391\u03bd\u03b1\u03bd\u03ad\u03c9\u03c3\u03b7 \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ce\u03bd",
+      "description": "\u0391\u03bd\u03b1\u03bd\u03b5\u03ce\u03c3\u03c4\u03b5 \u03c4\u03bf \u03b5\u03c5\u03c1\u03b5\u03c4\u03ae\u03c1\u03b9\u03bf \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ce\u03bd \u03ba\u03ac\u03bc\u03b5\u03c1\u03b1\u03c2 \u03c0\u03bf\u03c5 \u03c7\u03c1\u03b7\u03c3\u03b9\u03bc\u03bf\u03c0\u03bf\u03b9\u03b5\u03af\u03c4\u03b1\u03b9 \u03b1\u03c0\u03cc \u03c4\u03b7\u03bd \u03c0\u03bb\u03b1\u03ca\u03bd\u03ae \u03c3\u03c4\u03ae\u03bb\u03b7 \u03ba\u03b1\u03b9 \u03c4\u03bf \u03c0\u03c1\u03cc\u03b3\u03c1\u03b1\u03bc\u03bc\u03b1 \u03c0\u03b5\u03c1\u03b9\u03ae\u03b3\u03b7\u03c3\u03b7\u03c2 \u03c0\u03bf\u03bb\u03c5\u03bc\u03ad\u03c3\u03c9\u03bd."
     },
     "cache_recordings": {
       "fields": {
         "entry_id": {
-          "name": "Αναγνωριστικό καταχώρισης διαμόρφωσης",
-          "description": "Αφήστε το κενό για εφαρμογή σε όλους τους λογαριασμούς X-Sense."
+          "name": "\u0391\u03bd\u03b1\u03b3\u03bd\u03c9\u03c1\u03b9\u03c3\u03c4\u03b9\u03ba\u03cc \u03ba\u03b1\u03c4\u03b1\u03c7\u03ce\u03c1\u03b9\u03c3\u03b7\u03c2 \u03b4\u03b9\u03b1\u03bc\u03cc\u03c1\u03c6\u03c9\u03c3\u03b7\u03c2",
+          "description": "\u0391\u03c6\u03ae\u03c3\u03c4\u03b5 \u03c4\u03bf \u03ba\u03b5\u03bd\u03cc \u03b3\u03b9\u03b1 \u03b5\u03c6\u03b1\u03c1\u03bc\u03bf\u03b3\u03ae \u03c3\u03b5 \u03cc\u03bb\u03bf\u03c5\u03c2 \u03c4\u03bf\u03c5\u03c2 \u03bb\u03bf\u03b3\u03b1\u03c1\u03b9\u03b1\u03c3\u03bc\u03bf\u03cd\u03c2 X-Sense."
         }
       },
-      "name": "Προσωρινή αποθήκευση εγγραφών",
-      "description": "Κατεβάστε εγγραφές κάμερας για τοπική διατήρηση. Απαιτείται η λειτουργία Διατήρηση τοπικών εγγραφών."
+      "name": "\u03a0\u03c1\u03bf\u03c3\u03c9\u03c1\u03b9\u03bd\u03ae \u03b1\u03c0\u03bf\u03b8\u03ae\u03ba\u03b5\u03c5\u03c3\u03b7 \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ce\u03bd",
+      "description": "\u039a\u03b1\u03c4\u03b5\u03b2\u03ac\u03c3\u03c4\u03b5 \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ad\u03c2 \u03ba\u03ac\u03bc\u03b5\u03c1\u03b1\u03c2 \u03b3\u03b9\u03b1 \u03c4\u03bf\u03c0\u03b9\u03ba\u03ae \u03b4\u03b9\u03b1\u03c4\u03ae\u03c1\u03b7\u03c3\u03b7. \u0391\u03c0\u03b1\u03b9\u03c4\u03b5\u03af\u03c4\u03b1\u03b9 \u03b7 \u03bb\u03b5\u03b9\u03c4\u03bf\u03c5\u03c1\u03b3\u03af\u03b1 \u0394\u03b9\u03b1\u03c4\u03ae\u03c1\u03b7\u03c3\u03b7 \u03c4\u03bf\u03c0\u03b9\u03ba\u03ce\u03bd \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ce\u03bd."
     },
     "clear_recordings_cache": {
       "fields": {
         "entry_id": {
-          "name": "Αναγνωριστικό καταχώρισης διαμόρφωσης",
-          "description": "Αφήστε το κενό για εφαρμογή σε όλους τους λογαριασμούς X-Sense."
+          "name": "\u0391\u03bd\u03b1\u03b3\u03bd\u03c9\u03c1\u03b9\u03c3\u03c4\u03b9\u03ba\u03cc \u03ba\u03b1\u03c4\u03b1\u03c7\u03ce\u03c1\u03b9\u03c3\u03b7\u03c2 \u03b4\u03b9\u03b1\u03bc\u03cc\u03c1\u03c6\u03c9\u03c3\u03b7\u03c2",
+          "description": "\u0391\u03c6\u03ae\u03c3\u03c4\u03b5 \u03c4\u03bf \u03ba\u03b5\u03bd\u03cc \u03b3\u03b9\u03b1 \u03b5\u03c6\u03b1\u03c1\u03bc\u03bf\u03b3\u03ae \u03c3\u03b5 \u03cc\u03bb\u03bf\u03c5\u03c2 \u03c4\u03bf\u03c5\u03c2 \u03bb\u03bf\u03b3\u03b1\u03c1\u03b9\u03b1\u03c3\u03bc\u03bf\u03cd\u03c2 X-Sense."
         }
       },
-      "name": "Εκκαθάριση προσωρινής μνήμης εγγραφών",
-      "description": "Διαγράψτε τοπικά ευρετήρια εγγραφών, βίντεο και μικρογραφίες. Οι εγγραφές στο νέφος και στην κάρτα SD παραμένουν αμετάβλητες."
+      "name": "\u0395\u03ba\u03ba\u03b1\u03b8\u03ac\u03c1\u03b9\u03c3\u03b7 \u03c0\u03c1\u03bf\u03c3\u03c9\u03c1\u03b9\u03bd\u03ae\u03c2 \u03bc\u03bd\u03ae\u03bc\u03b7\u03c2 \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ce\u03bd",
+      "description": "\u0394\u03b9\u03b1\u03b3\u03c1\u03ac\u03c8\u03c4\u03b5 \u03c4\u03bf\u03c0\u03b9\u03ba\u03ac \u03b5\u03c5\u03c1\u03b5\u03c4\u03ae\u03c1\u03b9\u03b1 \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ce\u03bd, \u03b2\u03af\u03bd\u03c4\u03b5\u03bf \u03ba\u03b1\u03b9 \u03bc\u03b9\u03ba\u03c1\u03bf\u03b3\u03c1\u03b1\u03c6\u03af\u03b5\u03c2. \u039f\u03b9 \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ad\u03c2 \u03c3\u03c4\u03bf \u03bd\u03ad\u03c6\u03bf\u03c2 \u03ba\u03b1\u03b9 \u03c3\u03c4\u03b7\u03bd \u03ba\u03ac\u03c1\u03c4\u03b1 SD \u03c0\u03b1\u03c1\u03b1\u03bc\u03ad\u03bd\u03bf\u03c5\u03bd \u03b1\u03bc\u03b5\u03c4\u03ac\u03b2\u03bb\u03b7\u03c4\u03b5\u03c2."
     },
     "query_light_schedules": {
-      "name": "Ανάκτηση προγραμμάτων φωτισμού",
-      "description": "Ανάκτηση προγραμμάτων φωτισμού. Επιλέξτε ως στόχο τον διακόπτη τροφοδοσίας φωτισμού του SBS50."
+      "name": "\u0391\u03bd\u03ac\u03ba\u03c4\u03b7\u03c3\u03b7 \u03c0\u03c1\u03bf\u03b3\u03c1\u03b1\u03bc\u03bc\u03ac\u03c4\u03c9\u03bd \u03c6\u03c9\u03c4\u03b9\u03c3\u03bc\u03bf\u03cd",
+      "description": "\u0391\u03bd\u03ac\u03ba\u03c4\u03b7\u03c3\u03b7 \u03c0\u03c1\u03bf\u03b3\u03c1\u03b1\u03bc\u03bc\u03ac\u03c4\u03c9\u03bd \u03c6\u03c9\u03c4\u03b9\u03c3\u03bc\u03bf\u03cd. \u0395\u03c0\u03b9\u03bb\u03ad\u03be\u03c4\u03b5 \u03c9\u03c2 \u03c3\u03c4\u03cc\u03c7\u03bf \u03c4\u03bf\u03bd \u03b4\u03b9\u03b1\u03ba\u03cc\u03c0\u03c4\u03b7 \u03c4\u03c1\u03bf\u03c6\u03bf\u03b4\u03bf\u03c3\u03af\u03b1\u03c2 \u03c6\u03c9\u03c4\u03b9\u03c3\u03bc\u03bf\u03cd \u03c4\u03bf\u03c5 SBS50."
     },
     "create_light_schedule": {
       "fields": {
         "name": {
-          "name": "Εμφανιζόμενο όνομα"
+          "name": "\u0395\u03bc\u03c6\u03b1\u03bd\u03b9\u03b6\u03cc\u03bc\u03b5\u03bd\u03bf \u03cc\u03bd\u03bf\u03bc\u03b1"
         },
         "start_time": {
-          "name": "Ώρα έναρξης (HH:MM ή HHMM)"
+          "name": "\u038f\u03c1\u03b1 \u03ad\u03bd\u03b1\u03c1\u03be\u03b7\u03c2 (HH:MM \u03ae HHMM)"
         },
         "end_time": {
-          "name": "Ώρα λήξης (HH:MM ή HHMM)"
+          "name": "\u038f\u03c1\u03b1 \u03bb\u03ae\u03be\u03b7\u03c2 (HH:MM \u03ae HHMM)"
         },
         "week_days": {
-          "name": "Ημέρες εβδομάδας (1 = Κυριακή, 7 = Σάββατο)"
+          "name": "\u0397\u03bc\u03ad\u03c1\u03b5\u03c2 \u03b5\u03b2\u03b4\u03bf\u03bc\u03ac\u03b4\u03b1\u03c2 (1 = \u039a\u03c5\u03c1\u03b9\u03b1\u03ba\u03ae, 7 = \u03a3\u03ac\u03b2\u03b2\u03b1\u03c4\u03bf)"
         },
         "enabled": {
-          "name": "Κατάσταση ενεργοποίησης"
+          "name": "\u039a\u03b1\u03c4\u03ac\u03c3\u03c4\u03b1\u03c3\u03b7 \u03b5\u03bd\u03b5\u03c1\u03b3\u03bf\u03c0\u03bf\u03af\u03b7\u03c3\u03b7\u03c2"
         },
         "time_zone": {
-          "name": "Ζώνη ώρας"
+          "name": "\u0396\u03ce\u03bd\u03b7 \u03ce\u03c1\u03b1\u03c2"
         }
       },
-      "name": "Δημιουργία προγράμματος φωτισμού",
-      "description": "Δημιουργία προγράμματος φωτισμού. Επιλέξτε ως στόχο τον διακόπτη τροφοδοσίας φωτισμού του SBS50."
+      "name": "\u0394\u03b7\u03bc\u03b9\u03bf\u03c5\u03c1\u03b3\u03af\u03b1 \u03c0\u03c1\u03bf\u03b3\u03c1\u03ac\u03bc\u03bc\u03b1\u03c4\u03bf\u03c2 \u03c6\u03c9\u03c4\u03b9\u03c3\u03bc\u03bf\u03cd",
+      "description": "\u0394\u03b7\u03bc\u03b9\u03bf\u03c5\u03c1\u03b3\u03af\u03b1 \u03c0\u03c1\u03bf\u03b3\u03c1\u03ac\u03bc\u03bc\u03b1\u03c4\u03bf\u03c2 \u03c6\u03c9\u03c4\u03b9\u03c3\u03bc\u03bf\u03cd. \u0395\u03c0\u03b9\u03bb\u03ad\u03be\u03c4\u03b5 \u03c9\u03c2 \u03c3\u03c4\u03cc\u03c7\u03bf \u03c4\u03bf\u03bd \u03b4\u03b9\u03b1\u03ba\u03cc\u03c0\u03c4\u03b7 \u03c4\u03c1\u03bf\u03c6\u03bf\u03b4\u03bf\u03c3\u03af\u03b1\u03c2 \u03c6\u03c9\u03c4\u03b9\u03c3\u03bc\u03bf\u03cd \u03c4\u03bf\u03c5 SBS50."
     },
     "update_light_schedule": {
       "fields": {
         "schedule_id": {
-          "name": "Αναγνωριστικό προγράμματος"
+          "name": "\u0391\u03bd\u03b1\u03b3\u03bd\u03c9\u03c1\u03b9\u03c3\u03c4\u03b9\u03ba\u03cc \u03c0\u03c1\u03bf\u03b3\u03c1\u03ac\u03bc\u03bc\u03b1\u03c4\u03bf\u03c2"
         },
         "start_time": {
-          "name": "Ώρα έναρξης (HH:MM ή HHMM)"
+          "name": "\u038f\u03c1\u03b1 \u03ad\u03bd\u03b1\u03c1\u03be\u03b7\u03c2 (HH:MM \u03ae HHMM)"
         },
         "end_time": {
-          "name": "Ώρα λήξης (HH:MM ή HHMM)"
+          "name": "\u038f\u03c1\u03b1 \u03bb\u03ae\u03be\u03b7\u03c2 (HH:MM \u03ae HHMM)"
         },
         "week_days": {
-          "name": "Ημέρες εβδομάδας (1 = Κυριακή, 7 = Σάββατο)"
+          "name": "\u0397\u03bc\u03ad\u03c1\u03b5\u03c2 \u03b5\u03b2\u03b4\u03bf\u03bc\u03ac\u03b4\u03b1\u03c2 (1 = \u039a\u03c5\u03c1\u03b9\u03b1\u03ba\u03ae, 7 = \u03a3\u03ac\u03b2\u03b2\u03b1\u03c4\u03bf)"
         },
         "enabled": {
-          "name": "Κατάσταση ενεργοποίησης"
+          "name": "\u039a\u03b1\u03c4\u03ac\u03c3\u03c4\u03b1\u03c3\u03b7 \u03b5\u03bd\u03b5\u03c1\u03b3\u03bf\u03c0\u03bf\u03af\u03b7\u03c3\u03b7\u03c2"
         },
         "time_zone": {
-          "name": "Ζώνη ώρας"
+          "name": "\u0396\u03ce\u03bd\u03b7 \u03ce\u03c1\u03b1\u03c2"
         }
       },
-      "name": "Ενημέρωση προγράμματος φωτισμού",
-      "description": "Ενημέρωση προγράμματος φωτισμού. Επιλέξτε ως στόχο τον διακόπτη τροφοδοσίας φωτισμού του SBS50."
+      "name": "\u0395\u03bd\u03b7\u03bc\u03ad\u03c1\u03c9\u03c3\u03b7 \u03c0\u03c1\u03bf\u03b3\u03c1\u03ac\u03bc\u03bc\u03b1\u03c4\u03bf\u03c2 \u03c6\u03c9\u03c4\u03b9\u03c3\u03bc\u03bf\u03cd",
+      "description": "\u0395\u03bd\u03b7\u03bc\u03ad\u03c1\u03c9\u03c3\u03b7 \u03c0\u03c1\u03bf\u03b3\u03c1\u03ac\u03bc\u03bc\u03b1\u03c4\u03bf\u03c2 \u03c6\u03c9\u03c4\u03b9\u03c3\u03bc\u03bf\u03cd. \u0395\u03c0\u03b9\u03bb\u03ad\u03be\u03c4\u03b5 \u03c9\u03c2 \u03c3\u03c4\u03cc\u03c7\u03bf \u03c4\u03bf\u03bd \u03b4\u03b9\u03b1\u03ba\u03cc\u03c0\u03c4\u03b7 \u03c4\u03c1\u03bf\u03c6\u03bf\u03b4\u03bf\u03c3\u03af\u03b1\u03c2 \u03c6\u03c9\u03c4\u03b9\u03c3\u03bc\u03bf\u03cd \u03c4\u03bf\u03c5 SBS50."
     },
     "rename_light_schedule": {
       "fields": {
         "schedule_id": {
-          "name": "Αναγνωριστικό προγράμματος"
+          "name": "\u0391\u03bd\u03b1\u03b3\u03bd\u03c9\u03c1\u03b9\u03c3\u03c4\u03b9\u03ba\u03cc \u03c0\u03c1\u03bf\u03b3\u03c1\u03ac\u03bc\u03bc\u03b1\u03c4\u03bf\u03c2"
         },
         "name": {
-          "name": "Εμφανιζόμενο όνομα"
+          "name": "\u0395\u03bc\u03c6\u03b1\u03bd\u03b9\u03b6\u03cc\u03bc\u03b5\u03bd\u03bf \u03cc\u03bd\u03bf\u03bc\u03b1"
         }
       },
-      "name": "Μετονομασία προγράμματος φωτισμού",
-      "description": "Μετονομασία προγράμματος φωτισμού. Επιλέξτε ως στόχο τον διακόπτη τροφοδοσίας φωτισμού του SBS50."
+      "name": "\u039c\u03b5\u03c4\u03bf\u03bd\u03bf\u03bc\u03b1\u03c3\u03af\u03b1 \u03c0\u03c1\u03bf\u03b3\u03c1\u03ac\u03bc\u03bc\u03b1\u03c4\u03bf\u03c2 \u03c6\u03c9\u03c4\u03b9\u03c3\u03bc\u03bf\u03cd",
+      "description": "\u039c\u03b5\u03c4\u03bf\u03bd\u03bf\u03bc\u03b1\u03c3\u03af\u03b1 \u03c0\u03c1\u03bf\u03b3\u03c1\u03ac\u03bc\u03bc\u03b1\u03c4\u03bf\u03c2 \u03c6\u03c9\u03c4\u03b9\u03c3\u03bc\u03bf\u03cd. \u0395\u03c0\u03b9\u03bb\u03ad\u03be\u03c4\u03b5 \u03c9\u03c2 \u03c3\u03c4\u03cc\u03c7\u03bf \u03c4\u03bf\u03bd \u03b4\u03b9\u03b1\u03ba\u03cc\u03c0\u03c4\u03b7 \u03c4\u03c1\u03bf\u03c6\u03bf\u03b4\u03bf\u03c3\u03af\u03b1\u03c2 \u03c6\u03c9\u03c4\u03b9\u03c3\u03bc\u03bf\u03cd \u03c4\u03bf\u03c5 SBS50."
     },
     "delete_light_schedule": {
       "fields": {
         "schedule_id": {
-          "name": "Αναγνωριστικό προγράμματος"
+          "name": "\u0391\u03bd\u03b1\u03b3\u03bd\u03c9\u03c1\u03b9\u03c3\u03c4\u03b9\u03ba\u03cc \u03c0\u03c1\u03bf\u03b3\u03c1\u03ac\u03bc\u03bc\u03b1\u03c4\u03bf\u03c2"
         }
       },
-      "name": "Διαγραφή προγράμματος φωτισμού",
-      "description": "Διαγραφή προγράμματος φωτισμού. Επιλέξτε ως στόχο τον διακόπτη τροφοδοσίας φωτισμού του SBS50."
+      "name": "\u0394\u03b9\u03b1\u03b3\u03c1\u03b1\u03c6\u03ae \u03c0\u03c1\u03bf\u03b3\u03c1\u03ac\u03bc\u03bc\u03b1\u03c4\u03bf\u03c2 \u03c6\u03c9\u03c4\u03b9\u03c3\u03bc\u03bf\u03cd",
+      "description": "\u0394\u03b9\u03b1\u03b3\u03c1\u03b1\u03c6\u03ae \u03c0\u03c1\u03bf\u03b3\u03c1\u03ac\u03bc\u03bc\u03b1\u03c4\u03bf\u03c2 \u03c6\u03c9\u03c4\u03b9\u03c3\u03bc\u03bf\u03cd. \u0395\u03c0\u03b9\u03bb\u03ad\u03be\u03c4\u03b5 \u03c9\u03c2 \u03c3\u03c4\u03cc\u03c7\u03bf \u03c4\u03bf\u03bd \u03b4\u03b9\u03b1\u03ba\u03cc\u03c0\u03c4\u03b7 \u03c4\u03c1\u03bf\u03c6\u03bf\u03b4\u03bf\u03c3\u03af\u03b1\u03c2 \u03c6\u03c9\u03c4\u03b9\u03c3\u03bc\u03bf\u03cd \u03c4\u03bf\u03c5 SBS50."
     },
     "query_mailbox_schedules": {
-      "name": "Υπενθύμιση αλληλογραφίας (SMA0A): Query mailbox schedules",
-      "description": "Υπενθύμιση αλληλογραφίας (SMA0A). Query schedules. Target the SMA0A Mail Notice switch."
+      "name": "\u03a5\u03c0\u03b5\u03bd\u03b8\u03cd\u03bc\u03b9\u03c3\u03b7 \u03b1\u03bb\u03bb\u03b7\u03bb\u03bf\u03b3\u03c1\u03b1\u03c6\u03af\u03b1\u03c2 (SMA0A): Query mailbox schedules",
+      "description": "\u03a5\u03c0\u03b5\u03bd\u03b8\u03cd\u03bc\u03b9\u03c3\u03b7 \u03b1\u03bb\u03bb\u03b7\u03bb\u03bf\u03b3\u03c1\u03b1\u03c6\u03af\u03b1\u03c2 (SMA0A). Query schedules. Target the SMA0A Mail Notice switch."
     },
     "create_mailbox_schedule": {
-      "name": "Υπενθύμιση αλληλογραφίας (SMA0A): Create mailbox schedule",
-      "description": "Υπενθύμιση αλληλογραφίας (SMA0A). Create a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "\u03a5\u03c0\u03b5\u03bd\u03b8\u03cd\u03bc\u03b9\u03c3\u03b7 \u03b1\u03bb\u03bb\u03b7\u03bb\u03bf\u03b3\u03c1\u03b1\u03c6\u03af\u03b1\u03c2 (SMA0A): Create mailbox schedule",
+      "description": "\u03a5\u03c0\u03b5\u03bd\u03b8\u03cd\u03bc\u03b9\u03c3\u03b7 \u03b1\u03bb\u03bb\u03b7\u03bb\u03bf\u03b3\u03c1\u03b1\u03c6\u03af\u03b1\u03c2 (SMA0A). Create a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "name": {
-          "name": "Εμφανιζόμενο όνομα"
+          "name": "\u0395\u03bc\u03c6\u03b1\u03bd\u03b9\u03b6\u03cc\u03bc\u03b5\u03bd\u03bf \u03cc\u03bd\u03bf\u03bc\u03b1"
         },
         "start_time": {
-          "name": "Ώρα έναρξης (HH:MM ή HHMM)"
+          "name": "\u038f\u03c1\u03b1 \u03ad\u03bd\u03b1\u03c1\u03be\u03b7\u03c2 (HH:MM \u03ae HHMM)"
         },
         "end_time": {
-          "name": "Ώρα λήξης (HH:MM ή HHMM)"
+          "name": "\u038f\u03c1\u03b1 \u03bb\u03ae\u03be\u03b7\u03c2 (HH:MM \u03ae HHMM)"
         },
         "week_days": {
-          "name": "Ημέρες εβδομάδας (1 = Κυριακή, 7 = Σάββατο)"
+          "name": "\u0397\u03bc\u03ad\u03c1\u03b5\u03c2 \u03b5\u03b2\u03b4\u03bf\u03bc\u03ac\u03b4\u03b1\u03c2 (1 = \u039a\u03c5\u03c1\u03b9\u03b1\u03ba\u03ae, 7 = \u03a3\u03ac\u03b2\u03b2\u03b1\u03c4\u03bf)"
         },
         "enabled": {
-          "name": "Κατάσταση ενεργοποίησης"
+          "name": "\u039a\u03b1\u03c4\u03ac\u03c3\u03c4\u03b1\u03c3\u03b7 \u03b5\u03bd\u03b5\u03c1\u03b3\u03bf\u03c0\u03bf\u03af\u03b7\u03c3\u03b7\u03c2"
         },
         "time_zone": {
-          "name": "Ζώνη ώρας"
+          "name": "\u0396\u03ce\u03bd\u03b7 \u03ce\u03c1\u03b1\u03c2"
         }
       }
     },
     "update_mailbox_schedule": {
-      "name": "Υπενθύμιση αλληλογραφίας (SMA0A): Update mailbox schedule",
-      "description": "Υπενθύμιση αλληλογραφίας (SMA0A). Update a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "\u03a5\u03c0\u03b5\u03bd\u03b8\u03cd\u03bc\u03b9\u03c3\u03b7 \u03b1\u03bb\u03bb\u03b7\u03bb\u03bf\u03b3\u03c1\u03b1\u03c6\u03af\u03b1\u03c2 (SMA0A): Update mailbox schedule",
+      "description": "\u03a5\u03c0\u03b5\u03bd\u03b8\u03cd\u03bc\u03b9\u03c3\u03b7 \u03b1\u03bb\u03bb\u03b7\u03bb\u03bf\u03b3\u03c1\u03b1\u03c6\u03af\u03b1\u03c2 (SMA0A). Update a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "schedule_id": {
-          "name": "Αναγνωριστικό προγράμματος"
+          "name": "\u0391\u03bd\u03b1\u03b3\u03bd\u03c9\u03c1\u03b9\u03c3\u03c4\u03b9\u03ba\u03cc \u03c0\u03c1\u03bf\u03b3\u03c1\u03ac\u03bc\u03bc\u03b1\u03c4\u03bf\u03c2"
         },
         "start_time": {
-          "name": "Ώρα έναρξης (HH:MM ή HHMM)"
+          "name": "\u038f\u03c1\u03b1 \u03ad\u03bd\u03b1\u03c1\u03be\u03b7\u03c2 (HH:MM \u03ae HHMM)"
         },
         "end_time": {
-          "name": "Ώρα λήξης (HH:MM ή HHMM)"
+          "name": "\u038f\u03c1\u03b1 \u03bb\u03ae\u03be\u03b7\u03c2 (HH:MM \u03ae HHMM)"
         },
         "week_days": {
-          "name": "Ημέρες εβδομάδας (1 = Κυριακή, 7 = Σάββατο)"
+          "name": "\u0397\u03bc\u03ad\u03c1\u03b5\u03c2 \u03b5\u03b2\u03b4\u03bf\u03bc\u03ac\u03b4\u03b1\u03c2 (1 = \u039a\u03c5\u03c1\u03b9\u03b1\u03ba\u03ae, 7 = \u03a3\u03ac\u03b2\u03b2\u03b1\u03c4\u03bf)"
         },
         "enabled": {
-          "name": "Κατάσταση ενεργοποίησης"
+          "name": "\u039a\u03b1\u03c4\u03ac\u03c3\u03c4\u03b1\u03c3\u03b7 \u03b5\u03bd\u03b5\u03c1\u03b3\u03bf\u03c0\u03bf\u03af\u03b7\u03c3\u03b7\u03c2"
         },
         "time_zone": {
-          "name": "Ζώνη ώρας"
+          "name": "\u0396\u03ce\u03bd\u03b7 \u03ce\u03c1\u03b1\u03c2"
         }
       }
     },
     "rename_mailbox_schedule": {
-      "name": "Υπενθύμιση αλληλογραφίας (SMA0A): Rename mailbox schedule",
-      "description": "Υπενθύμιση αλληλογραφίας (SMA0A). Rename a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "\u03a5\u03c0\u03b5\u03bd\u03b8\u03cd\u03bc\u03b9\u03c3\u03b7 \u03b1\u03bb\u03bb\u03b7\u03bb\u03bf\u03b3\u03c1\u03b1\u03c6\u03af\u03b1\u03c2 (SMA0A): Rename mailbox schedule",
+      "description": "\u03a5\u03c0\u03b5\u03bd\u03b8\u03cd\u03bc\u03b9\u03c3\u03b7 \u03b1\u03bb\u03bb\u03b7\u03bb\u03bf\u03b3\u03c1\u03b1\u03c6\u03af\u03b1\u03c2 (SMA0A). Rename a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "schedule_id": {
-          "name": "Αναγνωριστικό προγράμματος"
+          "name": "\u0391\u03bd\u03b1\u03b3\u03bd\u03c9\u03c1\u03b9\u03c3\u03c4\u03b9\u03ba\u03cc \u03c0\u03c1\u03bf\u03b3\u03c1\u03ac\u03bc\u03bc\u03b1\u03c4\u03bf\u03c2"
         },
         "name": {
-          "name": "Εμφανιζόμενο όνομα"
+          "name": "\u0395\u03bc\u03c6\u03b1\u03bd\u03b9\u03b6\u03cc\u03bc\u03b5\u03bd\u03bf \u03cc\u03bd\u03bf\u03bc\u03b1"
         }
       }
     },
     "delete_mailbox_schedule": {
-      "name": "Υπενθύμιση αλληλογραφίας (SMA0A): Delete mailbox schedule",
-      "description": "Υπενθύμιση αλληλογραφίας (SMA0A). Delete a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "\u03a5\u03c0\u03b5\u03bd\u03b8\u03cd\u03bc\u03b9\u03c3\u03b7 \u03b1\u03bb\u03bb\u03b7\u03bb\u03bf\u03b3\u03c1\u03b1\u03c6\u03af\u03b1\u03c2 (SMA0A): Delete mailbox schedule",
+      "description": "\u03a5\u03c0\u03b5\u03bd\u03b8\u03cd\u03bc\u03b9\u03c3\u03b7 \u03b1\u03bb\u03bb\u03b7\u03bb\u03bf\u03b3\u03c1\u03b1\u03c6\u03af\u03b1\u03c2 (SMA0A). Delete a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "schedule_id": {
-          "name": "Αναγνωριστικό προγράμματος"
+          "name": "\u0391\u03bd\u03b1\u03b3\u03bd\u03c9\u03c1\u03b9\u03c3\u03c4\u03b9\u03ba\u03cc \u03c0\u03c1\u03bf\u03b3\u03c1\u03ac\u03bc\u03bc\u03b1\u03c4\u03bf\u03c2"
         }
       }
     },
     "query_light_groups": {
-      "name": "Ανάκτηση ομάδων φωτισμού",
-      "description": "Ανάκτηση ομάδων φωτισμού. Επιλέξτε ως στόχο τον διακόπτη τροφοδοσίας φωτισμού του SBS50."
+      "name": "\u0391\u03bd\u03ac\u03ba\u03c4\u03b7\u03c3\u03b7 \u03bf\u03bc\u03ac\u03b4\u03c9\u03bd \u03c6\u03c9\u03c4\u03b9\u03c3\u03bc\u03bf\u03cd",
+      "description": "\u0391\u03bd\u03ac\u03ba\u03c4\u03b7\u03c3\u03b7 \u03bf\u03bc\u03ac\u03b4\u03c9\u03bd \u03c6\u03c9\u03c4\u03b9\u03c3\u03bc\u03bf\u03cd. \u0395\u03c0\u03b9\u03bb\u03ad\u03be\u03c4\u03b5 \u03c9\u03c2 \u03c3\u03c4\u03cc\u03c7\u03bf \u03c4\u03bf\u03bd \u03b4\u03b9\u03b1\u03ba\u03cc\u03c0\u03c4\u03b7 \u03c4\u03c1\u03bf\u03c6\u03bf\u03b4\u03bf\u03c3\u03af\u03b1\u03c2 \u03c6\u03c9\u03c4\u03b9\u03c3\u03bc\u03bf\u03cd \u03c4\u03bf\u03c5 SBS50."
     },
     "create_light_group": {
       "fields": {
         "name": {
-          "name": "Εμφανιζόμενο όνομα"
+          "name": "\u0395\u03bc\u03c6\u03b1\u03bd\u03b9\u03b6\u03cc\u03bc\u03b5\u03bd\u03bf \u03cc\u03bd\u03bf\u03bc\u03b1"
         }
       },
-      "name": "Δημιουργία ομάδας φωτισμού",
-      "description": "Δημιουργία ομάδας φωτισμού. Επιλέξτε ως στόχο τον διακόπτη τροφοδοσίας φωτισμού του SBS50."
+      "name": "\u0394\u03b7\u03bc\u03b9\u03bf\u03c5\u03c1\u03b3\u03af\u03b1 \u03bf\u03bc\u03ac\u03b4\u03b1\u03c2 \u03c6\u03c9\u03c4\u03b9\u03c3\u03bc\u03bf\u03cd",
+      "description": "\u0394\u03b7\u03bc\u03b9\u03bf\u03c5\u03c1\u03b3\u03af\u03b1 \u03bf\u03bc\u03ac\u03b4\u03b1\u03c2 \u03c6\u03c9\u03c4\u03b9\u03c3\u03bc\u03bf\u03cd. \u0395\u03c0\u03b9\u03bb\u03ad\u03be\u03c4\u03b5 \u03c9\u03c2 \u03c3\u03c4\u03cc\u03c7\u03bf \u03c4\u03bf\u03bd \u03b4\u03b9\u03b1\u03ba\u03cc\u03c0\u03c4\u03b7 \u03c4\u03c1\u03bf\u03c6\u03bf\u03b4\u03bf\u03c3\u03af\u03b1\u03c2 \u03c6\u03c9\u03c4\u03b9\u03c3\u03bc\u03bf\u03cd \u03c4\u03bf\u03c5 SBS50."
     },
     "rename_light_group": {
       "fields": {
         "group_id": {
-          "name": "Αναγνωριστικό ομάδας"
+          "name": "\u0391\u03bd\u03b1\u03b3\u03bd\u03c9\u03c1\u03b9\u03c3\u03c4\u03b9\u03ba\u03cc \u03bf\u03bc\u03ac\u03b4\u03b1\u03c2"
         },
         "name": {
-          "name": "Εμφανιζόμενο όνομα"
+          "name": "\u0395\u03bc\u03c6\u03b1\u03bd\u03b9\u03b6\u03cc\u03bc\u03b5\u03bd\u03bf \u03cc\u03bd\u03bf\u03bc\u03b1"
         }
       },
-      "name": "Μετονομασία ομάδας φωτισμού",
-      "description": "Μετονομασία ομάδας φωτισμού. Επιλέξτε ως στόχο τον διακόπτη τροφοδοσίας φωτισμού του SBS50."
+      "name": "\u039c\u03b5\u03c4\u03bf\u03bd\u03bf\u03bc\u03b1\u03c3\u03af\u03b1 \u03bf\u03bc\u03ac\u03b4\u03b1\u03c2 \u03c6\u03c9\u03c4\u03b9\u03c3\u03bc\u03bf\u03cd",
+      "description": "\u039c\u03b5\u03c4\u03bf\u03bd\u03bf\u03bc\u03b1\u03c3\u03af\u03b1 \u03bf\u03bc\u03ac\u03b4\u03b1\u03c2 \u03c6\u03c9\u03c4\u03b9\u03c3\u03bc\u03bf\u03cd. \u0395\u03c0\u03b9\u03bb\u03ad\u03be\u03c4\u03b5 \u03c9\u03c2 \u03c3\u03c4\u03cc\u03c7\u03bf \u03c4\u03bf\u03bd \u03b4\u03b9\u03b1\u03ba\u03cc\u03c0\u03c4\u03b7 \u03c4\u03c1\u03bf\u03c6\u03bf\u03b4\u03bf\u03c3\u03af\u03b1\u03c2 \u03c6\u03c9\u03c4\u03b9\u03c3\u03bc\u03bf\u03cd \u03c4\u03bf\u03c5 SBS50."
     },
     "update_light_group_timer": {
       "fields": {
         "group_id": {
-          "name": "Αναγνωριστικό ομάδας"
+          "name": "\u0391\u03bd\u03b1\u03b3\u03bd\u03c9\u03c1\u03b9\u03c3\u03c4\u03b9\u03ba\u03cc \u03bf\u03bc\u03ac\u03b4\u03b1\u03c2"
         },
         "timer": {
-          "name": "Τύπος χρονοδιακόπτη (pirTime ή appTime)"
+          "name": "\u03a4\u03cd\u03c0\u03bf\u03c2 \u03c7\u03c1\u03bf\u03bd\u03bf\u03b4\u03b9\u03b1\u03ba\u03cc\u03c0\u03c4\u03b7 (pirTime \u03ae appTime)"
         },
         "value": {
-          "name": "Τιμή χρονοδιακόπτη"
+          "name": "\u03a4\u03b9\u03bc\u03ae \u03c7\u03c1\u03bf\u03bd\u03bf\u03b4\u03b9\u03b1\u03ba\u03cc\u03c0\u03c4\u03b7"
         }
       },
-      "name": "Ενημέρωση χρονοδιακόπτη ομάδας φωτισμού",
-      "description": "Ενημέρωση χρονοδιακόπτη ομάδας φωτισμού. Επιλέξτε ως στόχο τον διακόπτη τροφοδοσίας φωτισμού του SBS50."
+      "name": "\u0395\u03bd\u03b7\u03bc\u03ad\u03c1\u03c9\u03c3\u03b7 \u03c7\u03c1\u03bf\u03bd\u03bf\u03b4\u03b9\u03b1\u03ba\u03cc\u03c0\u03c4\u03b7 \u03bf\u03bc\u03ac\u03b4\u03b1\u03c2 \u03c6\u03c9\u03c4\u03b9\u03c3\u03bc\u03bf\u03cd",
+      "description": "\u0395\u03bd\u03b7\u03bc\u03ad\u03c1\u03c9\u03c3\u03b7 \u03c7\u03c1\u03bf\u03bd\u03bf\u03b4\u03b9\u03b1\u03ba\u03cc\u03c0\u03c4\u03b7 \u03bf\u03bc\u03ac\u03b4\u03b1\u03c2 \u03c6\u03c9\u03c4\u03b9\u03c3\u03bc\u03bf\u03cd. \u0395\u03c0\u03b9\u03bb\u03ad\u03be\u03c4\u03b5 \u03c9\u03c2 \u03c3\u03c4\u03cc\u03c7\u03bf \u03c4\u03bf\u03bd \u03b4\u03b9\u03b1\u03ba\u03cc\u03c0\u03c4\u03b7 \u03c4\u03c1\u03bf\u03c6\u03bf\u03b4\u03bf\u03c3\u03af\u03b1\u03c2 \u03c6\u03c9\u03c4\u03b9\u03c3\u03bc\u03bf\u03cd \u03c4\u03bf\u03c5 SBS50."
     },
     "bind_light_group": {
       "fields": {
         "name": {
-          "name": "Εμφανιζόμενο όνομα"
+          "name": "\u0395\u03bc\u03c6\u03b1\u03bd\u03b9\u03b6\u03cc\u03bc\u03b5\u03bd\u03bf \u03cc\u03bd\u03bf\u03bc\u03b1"
         },
         "device_ids": {
-          "name": "Αναγνωριστικά συσκευών"
+          "name": "\u0391\u03bd\u03b1\u03b3\u03bd\u03c9\u03c1\u03b9\u03c3\u03c4\u03b9\u03ba\u03ac \u03c3\u03c5\u03c3\u03ba\u03b5\u03c5\u03ce\u03bd"
         }
       },
-      "name": "Σύνδεση ομάδας φωτισμού",
-      "description": "Σύνδεση ομάδας φωτισμού. Επιλέξτε ως στόχο τον διακόπτη τροφοδοσίας φωτισμού του SBS50."
+      "name": "\u03a3\u03cd\u03bd\u03b4\u03b5\u03c3\u03b7 \u03bf\u03bc\u03ac\u03b4\u03b1\u03c2 \u03c6\u03c9\u03c4\u03b9\u03c3\u03bc\u03bf\u03cd",
+      "description": "\u03a3\u03cd\u03bd\u03b4\u03b5\u03c3\u03b7 \u03bf\u03bc\u03ac\u03b4\u03b1\u03c2 \u03c6\u03c9\u03c4\u03b9\u03c3\u03bc\u03bf\u03cd. \u0395\u03c0\u03b9\u03bb\u03ad\u03be\u03c4\u03b5 \u03c9\u03c2 \u03c3\u03c4\u03cc\u03c7\u03bf \u03c4\u03bf\u03bd \u03b4\u03b9\u03b1\u03ba\u03cc\u03c0\u03c4\u03b7 \u03c4\u03c1\u03bf\u03c6\u03bf\u03b4\u03bf\u03c3\u03af\u03b1\u03c2 \u03c6\u03c9\u03c4\u03b9\u03c3\u03bc\u03bf\u03cd \u03c4\u03bf\u03c5 SBS50."
     },
     "delete_light_group": {
       "fields": {
         "group_id": {
-          "name": "Αναγνωριστικό ομάδας"
+          "name": "\u0391\u03bd\u03b1\u03b3\u03bd\u03c9\u03c1\u03b9\u03c3\u03c4\u03b9\u03ba\u03cc \u03bf\u03bc\u03ac\u03b4\u03b1\u03c2"
         }
       },
-      "name": "Διαγραφή ομάδας φωτισμού",
-      "description": "Διαγραφή ομάδας φωτισμού. Επιλέξτε ως στόχο τον διακόπτη τροφοδοσίας φωτισμού του SBS50."
+      "name": "\u0394\u03b9\u03b1\u03b3\u03c1\u03b1\u03c6\u03ae \u03bf\u03bc\u03ac\u03b4\u03b1\u03c2 \u03c6\u03c9\u03c4\u03b9\u03c3\u03bc\u03bf\u03cd",
+      "description": "\u0394\u03b9\u03b1\u03b3\u03c1\u03b1\u03c6\u03ae \u03bf\u03bc\u03ac\u03b4\u03b1\u03c2 \u03c6\u03c9\u03c4\u03b9\u03c3\u03bc\u03bf\u03cd. \u0395\u03c0\u03b9\u03bb\u03ad\u03be\u03c4\u03b5 \u03c9\u03c2 \u03c3\u03c4\u03cc\u03c7\u03bf \u03c4\u03bf\u03bd \u03b4\u03b9\u03b1\u03ba\u03cc\u03c0\u03c4\u03b7 \u03c4\u03c1\u03bf\u03c6\u03bf\u03b4\u03bf\u03c3\u03af\u03b1\u03c2 \u03c6\u03c9\u03c4\u03b9\u03c3\u03bc\u03bf\u03cd \u03c4\u03bf\u03c5 SBS50."
     },
     "remove_light_group_devices": {
       "fields": {
         "device_ids": {
-          "name": "Αναγνωριστικά συσκευών"
+          "name": "\u0391\u03bd\u03b1\u03b3\u03bd\u03c9\u03c1\u03b9\u03c3\u03c4\u03b9\u03ba\u03ac \u03c3\u03c5\u03c3\u03ba\u03b5\u03c5\u03ce\u03bd"
         }
       },
-      "name": "Αφαίρεση συσκευών από ομάδα φωτισμού",
-      "description": "Αφαίρεση συσκευών από ομάδα φωτισμού. Επιλέξτε ως στόχο τον διακόπτη τροφοδοσίας φωτισμού του SBS50."
+      "name": "\u0391\u03c6\u03b1\u03af\u03c1\u03b5\u03c3\u03b7 \u03c3\u03c5\u03c3\u03ba\u03b5\u03c5\u03ce\u03bd \u03b1\u03c0\u03cc \u03bf\u03bc\u03ac\u03b4\u03b1 \u03c6\u03c9\u03c4\u03b9\u03c3\u03bc\u03bf\u03cd",
+      "description": "\u0391\u03c6\u03b1\u03af\u03c1\u03b5\u03c3\u03b7 \u03c3\u03c5\u03c3\u03ba\u03b5\u03c5\u03ce\u03bd \u03b1\u03c0\u03cc \u03bf\u03bc\u03ac\u03b4\u03b1 \u03c6\u03c9\u03c4\u03b9\u03c3\u03bc\u03bf\u03cd. \u0395\u03c0\u03b9\u03bb\u03ad\u03be\u03c4\u03b5 \u03c9\u03c2 \u03c3\u03c4\u03cc\u03c7\u03bf \u03c4\u03bf\u03bd \u03b4\u03b9\u03b1\u03ba\u03cc\u03c0\u03c4\u03b7 \u03c4\u03c1\u03bf\u03c6\u03bf\u03b4\u03bf\u03c3\u03af\u03b1\u03c2 \u03c6\u03c9\u03c4\u03b9\u03c3\u03bc\u03bf\u03cd \u03c4\u03bf\u03c5 SBS50."
     },
     "set_light_group_power": {
       "fields": {
         "group_id": {
-          "name": "Αναγνωριστικό ομάδας"
+          "name": "\u0391\u03bd\u03b1\u03b3\u03bd\u03c9\u03c1\u03b9\u03c3\u03c4\u03b9\u03ba\u03cc \u03bf\u03bc\u03ac\u03b4\u03b1\u03c2"
         },
         "device_ids": {
-          "name": "Σειριακοί αριθμοί συσκευών"
+          "name": "\u03a3\u03b5\u03b9\u03c1\u03b9\u03b1\u03ba\u03bf\u03af \u03b1\u03c1\u03b9\u03b8\u03bc\u03bf\u03af \u03c3\u03c5\u03c3\u03ba\u03b5\u03c5\u03ce\u03bd"
         },
         "enabled": {
-          "name": "Κατάσταση ενεργοποίησης"
+          "name": "\u039a\u03b1\u03c4\u03ac\u03c3\u03c4\u03b1\u03c3\u03b7 \u03b5\u03bd\u03b5\u03c1\u03b3\u03bf\u03c0\u03bf\u03af\u03b7\u03c3\u03b7\u03c2"
         }
       },
-      "name": "Ρύθμιση τροφοδοσίας ομάδας φωτισμού",
-      "description": "Ρύθμιση τροφοδοσίας ομάδας φωτισμού. Επιλέξτε ως στόχο τον διακόπτη τροφοδοσίας φωτισμού του SBS50."
+      "name": "\u03a1\u03cd\u03b8\u03bc\u03b9\u03c3\u03b7 \u03c4\u03c1\u03bf\u03c6\u03bf\u03b4\u03bf\u03c3\u03af\u03b1\u03c2 \u03bf\u03bc\u03ac\u03b4\u03b1\u03c2 \u03c6\u03c9\u03c4\u03b9\u03c3\u03bc\u03bf\u03cd",
+      "description": "\u03a1\u03cd\u03b8\u03bc\u03b9\u03c3\u03b7 \u03c4\u03c1\u03bf\u03c6\u03bf\u03b4\u03bf\u03c3\u03af\u03b1\u03c2 \u03bf\u03bc\u03ac\u03b4\u03b1\u03c2 \u03c6\u03c9\u03c4\u03b9\u03c3\u03bc\u03bf\u03cd. \u0395\u03c0\u03b9\u03bb\u03ad\u03be\u03c4\u03b5 \u03c9\u03c2 \u03c3\u03c4\u03cc\u03c7\u03bf \u03c4\u03bf\u03bd \u03b4\u03b9\u03b1\u03ba\u03cc\u03c0\u03c4\u03b7 \u03c4\u03c1\u03bf\u03c6\u03bf\u03b4\u03bf\u03c3\u03af\u03b1\u03c2 \u03c6\u03c9\u03c4\u03b9\u03c3\u03bc\u03bf\u03cd \u03c4\u03bf\u03c5 SBS50."
     }
   },
   "issues": {
     "unprovided_backup_entities": {
-      "title": "Ελέγξτε τις εισαγόμενες οντότητες X-Sense",
-      "description": "Αυτές οι οντότητες δεν ήταν διαθέσιμες κατά την εισαγωγή. Οι ρυθμίσεις και οι αναφορές τους διατηρήθηκαν:\n\n{entities}\n\nΕλέγξτε τους σχετικούς αυτοματισμούς, τα σενάρια και τους πίνακες ελέγχου. Αφαιρέστε όσες δεν χρειάζεστε από Ρυθμίσεις > Συσκευές και υπηρεσίες > Οντότητες. Η διαγραφή δεν ενημερώνει τις αναφορές. Τίποτα δεν διαγράφεται αυτόματα."
+      "title": "\u0395\u03bb\u03ad\u03b3\u03be\u03c4\u03b5 \u03c4\u03b9\u03c2 \u03b5\u03b9\u03c3\u03b1\u03b3\u03cc\u03bc\u03b5\u03bd\u03b5\u03c2 \u03bf\u03bd\u03c4\u03cc\u03c4\u03b7\u03c4\u03b5\u03c2 X-Sense",
+      "description": "\u0391\u03c5\u03c4\u03ad\u03c2 \u03bf\u03b9 \u03bf\u03bd\u03c4\u03cc\u03c4\u03b7\u03c4\u03b5\u03c2 \u03b4\u03b5\u03bd \u03ae\u03c4\u03b1\u03bd \u03b4\u03b9\u03b1\u03b8\u03ad\u03c3\u03b9\u03bc\u03b5\u03c2 \u03ba\u03b1\u03c4\u03ac \u03c4\u03b7\u03bd \u03b5\u03b9\u03c3\u03b1\u03b3\u03c9\u03b3\u03ae. \u039f\u03b9 \u03c1\u03c5\u03b8\u03bc\u03af\u03c3\u03b5\u03b9\u03c2 \u03ba\u03b1\u03b9 \u03bf\u03b9 \u03b1\u03bd\u03b1\u03c6\u03bf\u03c1\u03ad\u03c2 \u03c4\u03bf\u03c5\u03c2 \u03b4\u03b9\u03b1\u03c4\u03b7\u03c1\u03ae\u03b8\u03b7\u03ba\u03b1\u03bd:\n\n{entities}\n\n\u0395\u03bb\u03ad\u03b3\u03be\u03c4\u03b5 \u03c4\u03bf\u03c5\u03c2 \u03c3\u03c7\u03b5\u03c4\u03b9\u03ba\u03bf\u03cd\u03c2 \u03b1\u03c5\u03c4\u03bf\u03bc\u03b1\u03c4\u03b9\u03c3\u03bc\u03bf\u03cd\u03c2, \u03c4\u03b1 \u03c3\u03b5\u03bd\u03ac\u03c1\u03b9\u03b1 \u03ba\u03b1\u03b9 \u03c4\u03bf\u03c5\u03c2 \u03c0\u03af\u03bd\u03b1\u03ba\u03b5\u03c2 \u03b5\u03bb\u03ad\u03b3\u03c7\u03bf\u03c5. \u0391\u03c6\u03b1\u03b9\u03c1\u03ad\u03c3\u03c4\u03b5 \u03cc\u03c3\u03b5\u03c2 \u03b4\u03b5\u03bd \u03c7\u03c1\u03b5\u03b9\u03ac\u03b6\u03b5\u03c3\u03c4\u03b5 \u03b1\u03c0\u03cc \u03a1\u03c5\u03b8\u03bc\u03af\u03c3\u03b5\u03b9\u03c2 > \u03a3\u03c5\u03c3\u03ba\u03b5\u03c5\u03ad\u03c2 \u03ba\u03b1\u03b9 \u03c5\u03c0\u03b7\u03c1\u03b5\u03c3\u03af\u03b5\u03c2 > \u039f\u03bd\u03c4\u03cc\u03c4\u03b7\u03c4\u03b5\u03c2. \u0397 \u03b4\u03b9\u03b1\u03b3\u03c1\u03b1\u03c6\u03ae \u03b4\u03b5\u03bd \u03b5\u03bd\u03b7\u03bc\u03b5\u03c1\u03ce\u03bd\u03b5\u03b9 \u03c4\u03b9\u03c2 \u03b1\u03bd\u03b1\u03c6\u03bf\u03c1\u03ad\u03c2. \u03a4\u03af\u03c0\u03bf\u03c4\u03b1 \u03b4\u03b5\u03bd \u03b4\u03b9\u03b1\u03b3\u03c1\u03ac\u03c6\u03b5\u03c4\u03b1\u03b9 \u03b1\u03c5\u03c4\u03cc\u03bc\u03b1\u03c4\u03b1."
     }
   },
   "config_panel": {
     "media": {
-      "recordings_title": "Εγγραφές X-Sense",
-      "no_cached_recordings": "Δεν βρέθηκαν ακόμη εγγραφές στην κρυφή μνήμη",
-      "no_clips": "Δεν υπάρχουν αποσπάσματα",
-      "no_sd_cameras": "Δεν βρέθηκαν κάμερες X-Sense με υποστήριξη εγγραφής σε κάρτα SD.",
-      "stale_cache": "Χρησιμοποιείται παλιά κρυφή μνήμη εγγραφών: {error}",
-      "refresh_failed": "Δεν ήταν δυνατή η ανανέωση των εγγραφών X-Sense: {error}",
-      "not_configured": "Δεν έχει διαμορφωθεί λογαριασμός X-Sense.",
-      "no_cameras_found_sentence": "Δεν βρέθηκαν κάμερες."
+      "recordings_title": "\u0395\u03b3\u03b3\u03c1\u03b1\u03c6\u03ad\u03c2 X-Sense",
+      "no_cached_recordings": "\u0394\u03b5\u03bd \u03b2\u03c1\u03ad\u03b8\u03b7\u03ba\u03b1\u03bd \u03b1\u03ba\u03cc\u03bc\u03b7 \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ad\u03c2 \u03c3\u03c4\u03b7\u03bd \u03ba\u03c1\u03c5\u03c6\u03ae \u03bc\u03bd\u03ae\u03bc\u03b7",
+      "no_clips": "\u0394\u03b5\u03bd \u03c5\u03c0\u03ac\u03c1\u03c7\u03bf\u03c5\u03bd \u03b1\u03c0\u03bf\u03c3\u03c0\u03ac\u03c3\u03bc\u03b1\u03c4\u03b1",
+      "no_sd_cameras": "\u0394\u03b5\u03bd \u03b2\u03c1\u03ad\u03b8\u03b7\u03ba\u03b1\u03bd \u03ba\u03ac\u03bc\u03b5\u03c1\u03b5\u03c2 X-Sense \u03bc\u03b5 \u03c5\u03c0\u03bf\u03c3\u03c4\u03ae\u03c1\u03b9\u03be\u03b7 \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ae\u03c2 \u03c3\u03b5 \u03ba\u03ac\u03c1\u03c4\u03b1 SD.",
+      "stale_cache": "\u03a7\u03c1\u03b7\u03c3\u03b9\u03bc\u03bf\u03c0\u03bf\u03b9\u03b5\u03af\u03c4\u03b1\u03b9 \u03c0\u03b1\u03bb\u03b9\u03ac \u03ba\u03c1\u03c5\u03c6\u03ae \u03bc\u03bd\u03ae\u03bc\u03b7 \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ce\u03bd: {error}",
+      "refresh_failed": "\u0394\u03b5\u03bd \u03ae\u03c4\u03b1\u03bd \u03b4\u03c5\u03bd\u03b1\u03c4\u03ae \u03b7 \u03b1\u03bd\u03b1\u03bd\u03ad\u03c9\u03c3\u03b7 \u03c4\u03c9\u03bd \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ce\u03bd X-Sense: {error}",
+      "not_configured": "\u0394\u03b5\u03bd \u03ad\u03c7\u03b5\u03b9 \u03b4\u03b9\u03b1\u03bc\u03bf\u03c1\u03c6\u03c9\u03b8\u03b5\u03af \u03bb\u03bf\u03b3\u03b1\u03c1\u03b9\u03b1\u03c3\u03bc\u03cc\u03c2 X-Sense.",
+      "no_cameras_found_sentence": "\u0394\u03b5\u03bd \u03b2\u03c1\u03ad\u03b8\u03b7\u03ba\u03b1\u03bd \u03ba\u03ac\u03bc\u03b5\u03c1\u03b5\u03c2."
     }
   }
 }

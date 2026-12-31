@@ -174,6 +174,34 @@ def receive(c, station, shadow, **payload):
     )
 
 
+
+
+@pytest.mark.parametrize("hub", ["SBS50", "SBS0A"])
+@pytest.mark.parametrize("model", ["SDS0A", "SMS0A"])
+def test_intrusion_event_resolves_second_gen_hub(hub, model):
+    station = make_station(category=hub)
+    station.set_devices({"devices": [
+        {
+            "deviceId": "sensor-id",
+            "deviceSn": "sensor-serial",
+            "deviceType": model,
+            "deviceName": "Back door",
+            "roomName": "Entry",
+        }
+    ]})
+    c = make_coordinator(station)
+    c.hass = NS(bus=Mock())
+    report = {
+        "stationSn": station.sn,
+        "deviceSn": "sensor-serial",
+        "deviceType": model,
+        "isAlarm": "1",
+    }
+    topic = "@xsense/events/safealarm/house"
+    c.async_event_received(topic, json.dumps({"eventData": report}).encode())
+    assert c.active_intrusion_sensors == {station.sn: {"sensor-serial"}}
+
+
 @pytest.mark.parametrize("model", ["SDS0A", "SMS0A"])
 def test_intrusion_event_uses_sbs50_safealarm_notice(model):
     station = make_station()

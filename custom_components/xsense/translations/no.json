@@ -4,7 +4,7 @@
       "already_configured": "Enheten er allerede konfigurert",
       "reauth_successful": "Re-autentisering var vellykket",
       "reconfigure_successful": "Rekonfigureringen var vellykket",
-      "unique_id_mismatch": "Logg inn med samme X-Sense-konto som denne oppføringen."
+      "unique_id_mismatch": "Logg inn med samme X-Sense-konto som denne oppf\u00f8ringen."
     },
     "error": {
       "cannot_connect": "Kunne ikke koble til",
@@ -14,7 +14,7 @@
     },
     "step": {
       "reauth_confirm": {
-        "description": "Logg på igjen med X-Sense-kontoen din.",
+        "description": "Logg p\u00e5 igjen med X-Sense-kontoen din.",
         "data": {
           "email": "E-mail",
           "password": "Passord"
@@ -28,7 +28,7 @@
         }
       },
       "user": {
-        "description": "Logg på med X-Sense-kontoen din.",
+        "description": "Logg p\u00e5 med X-Sense-kontoen din.",
         "data": {
           "email": "E-mail",
           "password": "Passord"
@@ -38,35 +38,35 @@
         "data": {
           "house_ids": "Hjem"
         },
-        "description": "Velg hvilke X-Sense-hjem som skal være tilgjengelige i Home Assistant."
+        "description": "Velg hvilke X-Sense-hjem som skal v\u00e6re tilgjengelige i Home Assistant."
       }
     }
   },
   "options": {
     "step": {
       "init": {
-        "description": "Bare avspilling er standard og videresender opptak gjennom Home Assistant under avspilling uten å beholde hele klipp. Velg behold lokale opptak for å lagre klipp under Home Assistant-medier med de angitte alders- og størrelsesgrensene. Bakgrunnssynkronisering kjører bare i lagringsmodus.",
+        "description": "Bare avspilling er standard og videresender opptak gjennom Home Assistant under avspilling uten \u00e5 beholde hele klipp. Velg behold lokale opptak for \u00e5 lagre klipp under Home Assistant-medier med de angitte alders- og st\u00f8rrelsesgrensene. Bakgrunnssynkronisering kj\u00f8rer bare i lagringsmodus.",
         "data": {
           "recording_media_sync_enabled": "Synkronisering av opptaksmedier",
           "recording_media_sync_hours": "Bakgrunnssynkroniseringsintervall",
           "recording_media_storage_path": "Opptaksbuffermappe",
           "recording_notification_quality": "Varslingsopptakskvalitet",
           "recording_media_days_order": "Bestilling av opptaksdag",
-          "recording_media_clips_order": "Opptak av klipprekkefølge",
+          "recording_media_clips_order": "Opptak av klipprekkef\u00f8lge",
           "recording_cache_retention_days": "Oppbevaring av cache",
-          "recording_cache_max_size_mb": "Maksimal opptaksbufferstørrelse",
+          "recording_cache_max_size_mb": "Maksimal opptaksbufferst\u00f8rrelse",
           "recording_cache_mode": "Lagringsmodus for opptak"
         },
         "data_description": {
           "recording_media_sync_enabled": "Buffer nylige opptak automatisk. Dette bruker lagringsplass og kan vekke kameraer oftere.",
-          "recording_media_sync_hours": "Hvor ofte den vanlige bakgrunnssynkroniseringen skal kjøres. Nylige opptak kontrolleres hvert par minutter når synkronisering er aktivert.",
+          "recording_media_sync_hours": "Hvor ofte den vanlige bakgrunnssynkroniseringen skal kj\u00f8res. Nylige opptak kontrolleres hvert par minutter n\u00e5r synkronisering er aktivert.",
           "recording_media_storage_path": "Bruk en mappe under /media. Nye bufrede videoer og miniatyrbilder lagres her.",
-          "recording_notification_quality": "HD foretrekker opptaks-URL-er med høyere oppløsning. SD foretrekker standardoppløsning når X-Sense tilbyr den.",
-          "recording_media_days_order": "Velg om nyere eller eldre dager vises først i opptaksvisningen.",
-          "recording_media_clips_order": "Velg om nyere eller eldre klipp vises først i løpet av hver dag.",
+          "recording_notification_quality": "HD foretrekker opptaks-URL-er med h\u00f8yere oppl\u00f8sning. SD foretrekker standardoppl\u00f8sning n\u00e5r X-Sense tilbyr den.",
+          "recording_media_days_order": "Velg om nyere eller eldre dager vises f\u00f8rst i opptaksvisningen.",
+          "recording_media_clips_order": "Velg om nyere eller eldre klipp vises f\u00f8rst i l\u00f8pet av hver dag.",
           "recording_cache_retention_days": "Slett lokale hurtigbufrede opptak etter disse mange dagene. X-Sense sky- og SD-kortopptak endres ikke.",
-          "recording_cache_max_size_mb": "Maksimal lokal bufferstørrelse i MB. Når grensen er nådd, fjernes de minst nylig viste opptakene først.",
-          "recording_cache_mode": "Bare avspilling videresender HLS-medier gjennom Home Assistant ved behov uten å beholde hele klipp. Lagringsmodus beholder lokale kopier etter grensene nedenfor."
+          "recording_cache_max_size_mb": "Maksimal lokal bufferst\u00f8rrelse i MB. N\u00e5r grensen er n\u00e5dd, fjernes de minst nylig viste opptakene f\u00f8rst.",
+          "recording_cache_mode": "Bare avspilling videresender HLS-medier gjennom Home Assistant ved behov uten \u00e5 beholde hele klipp. Lagringsmodus beholder lokale kopier etter grensene nedenfor."
         },
         "menu_options": {
           "backup": "Sikkerhetskopi",
@@ -84,11 +84,11 @@
         }
       },
       "confirm_recording_media_storage_path": {
-        "description": "Opptaksbuffermappen vil endres fra `{old_path}` til `{new_path}`. Eksisterende bufrede videoer og miniatyrbilder flyttes ikke automatisk. Flytt de eksisterende mappene `hls`, `videos` og `thumbs` først hvis du vil at gamle bufrede opptak skal forbli tilgjengelige."
+        "description": "Opptaksbuffermappen vil endres fra `{old_path}` til `{new_path}`. Eksisterende bufrede videoer og miniatyrbilder flyttes ikke automatisk. Flytt de eksisterende mappene `hls`, `videos` og `thumbs` f\u00f8rst hvis du vil at gamle bufrede opptak skal forbli tilgjengelige."
       },
       "local_mqtt": {
         "title": "Lokal MQTT (SBS50)",
-        "description": "Bare lokal MQTT gjelder støttede detektorer på denne SBS50. Deres kontroller og målinger som bare finnes i skyen, blir utilgjengelige; andre stasjoner og kameraer beholder skyforbindelsen.",
+        "description": "Bare lokal MQTT gjelder st\u00f8ttede detektorer p\u00e5 denne SBS50. Deres kontroller og m\u00e5linger som bare finnes i skyen, blir utilgjengelige; andre stasjoner og kameraer beholder skyforbindelsen.",
         "data": {
           "station": "Basestasjon",
           "change_broker": "Endre lagrede meglerinnstillinger",
@@ -105,7 +105,7 @@
       },
       "local_mqtt_broker": {
         "title": "Lokal MQTT (SBS50)",
-        "description": "Bruk en IPv4-adresse og port som SBS50 kan nå, og stasjonens meglerkonto. For Mosquitto bruker du Home Assistant-vertens LAN-adresse og porten som er åpnet i nettverksinnstillingene.",
+        "description": "Bruk en IPv4-adresse og port som SBS50 kan n\u00e5, og stasjonens meglerkonto. For Mosquitto bruker du Home Assistant-vertens LAN-adresse og porten som er \u00e5pnet i nettverksinnstillingene.",
         "data": {
           "host": "Meglerens IPv4-adresse",
           "port": "Meglerport",
@@ -125,7 +125,7 @@
       },
       "local_mqtt_transport": {
         "title": "Enhetstilkobling",
-        "description": "Bare lokal MQTT gjelder støttede detektorer på denne SBS50. Deres kontroller og målinger som bare finnes i skyen, blir utilgjengelige; andre stasjoner og kameraer beholder skyforbindelsen.",
+        "description": "Bare lokal MQTT gjelder st\u00f8ttede detektorer p\u00e5 denne SBS50. Deres kontroller og m\u00e5linger som bare finnes i skyen, blir utilgjengelige; andre stasjoner og kameraer beholder skyforbindelsen.",
         "data": {
           "local_only": "Bruk bare lokal MQTT"
         }
@@ -138,23 +138,23 @@
       }
     },
     "error": {
-      "local_mqtt_unavailable": "Koble først Home Assistants MQTT-integrasjon til megleren.",
-      "local_mqtt_station_not_connected": "SBS50 har ikke meldt om forbindelse til MQTT-megleren ennå. Detektorene bruker fortsatt skyen. Prøv igjen etter tilkobling.",
+      "local_mqtt_unavailable": "Koble f\u00f8rst Home Assistants MQTT-integrasjon til megleren.",
+      "local_mqtt_station_not_connected": "SBS50 har ikke meldt om forbindelse til MQTT-megleren enn\u00e5. Detektorene bruker fortsatt skyen. Pr\u00f8v igjen etter tilkobling.",
       "local_mqtt_invalid_host": "Skriv inn meglerens IPv4-adresse, ikke et vertsnavn eller en URL.",
       "invalid_recording_media_path": "Bruk en mappe under /media.",
       "local_mqtt_failed": "Kunne ikke konfigurere lokal MQTT.",
-      "local_mqtt_settings_cloud_required": "Innstillinger for SBS50 krever en tilkoblet X-Sense-sky-MQTT-økt.",
-      "local_mqtt_settings_pending": "En innstillingsendring for SBS50 venter allerede på bekreftelse.",
-      "local_mqtt_settings_disconnected": "X-Sense-sky-MQTT ble frakoblet før innstillingene ble lagret.",
+      "local_mqtt_settings_cloud_required": "Innstillinger for SBS50 krever en tilkoblet X-Sense-sky-MQTT-\u00f8kt.",
+      "local_mqtt_settings_pending": "En innstillingsendring for SBS50 venter allerede p\u00e5 bekreftelse.",
+      "local_mqtt_settings_disconnected": "X-Sense-sky-MQTT ble frakoblet f\u00f8r innstillingene ble lagret.",
       "local_mqtt_broker_rejected": "SBS50 avviste meglerkonfigurasjonen.",
       "local_mqtt_broker_unconfirmed": "SBS50 bekreftet ikke meglerinnstillingene eller tilkoblingen.",
       "local_mqtt_broker_firmware_required": "Lokal MQTT krever SBS50-fastvare 1.7.0 eller nyere.",
       "house_required": "Velg minst ett hjem."
     },
     "abort": {
-      "local_mqtt_existing": "Stasjonens innstillinger er uendret. Velg enhetstilkobling for å bruke bare lokal MQTT på støttede detektorer.",
-      "local_mqtt_unavailable": "Koble først Home Assistants MQTT-integrasjon til megleren.",
-      "local_mqtt_station_not_connected": "SBS50 har ikke meldt om forbindelse til MQTT-megleren ennå. Detektorene bruker fortsatt skyen. Prøv igjen etter tilkobling.",
+      "local_mqtt_existing": "Stasjonens innstillinger er uendret. Velg enhetstilkobling for \u00e5 bruke bare lokal MQTT p\u00e5 st\u00f8ttede detektorer.",
+      "local_mqtt_unavailable": "Koble f\u00f8rst Home Assistants MQTT-integrasjon til megleren.",
+      "local_mqtt_station_not_connected": "SBS50 har ikke meldt om forbindelse til MQTT-megleren enn\u00e5. Detektorene bruker fortsatt skyen. Pr\u00f8v igjen etter tilkobling.",
       "no_options": "Det er ingen konfigurerbare alternativer for denne X-Sense-kontoen.",
       "local_mqtt_configured": "Innstillinger sendt; kontroller forbindelsen i X-Sense-appen.",
       "cannot_connect": "Kunne ikke koble til",
@@ -182,19 +182,19 @@
         "name": "Alarmstatus"
       },
       "door": {
-        "name": "Dør"
+        "name": "D\u00f8r"
       },
       "mailbox_schedule_active": {
         "name": "Postboksplan er aktiv"
       },
       "ac_break": {
-        "name": "AC-strøm frakoblet"
+        "name": "AC-str\u00f8m frakoblet"
       },
       "battery_end_of_use": {
-        "name": "Batteriets levetid er utløpt"
+        "name": "Batteriets levetid er utl\u00f8pt"
       },
       "is_life_end": {
-        "name": "Levetid utløpt"
+        "name": "Levetid utl\u00f8pt"
       },
       "armed": {
         "name": "Aktivert"
@@ -218,16 +218,16 @@
         "name": "Aktivert"
       },
       "fire_drill_active": {
-        "name": "Alarmøvelse pågår"
+        "name": "Alarm\u00f8velse p\u00e5g\u00e5r"
       },
       "alarm_active": {
         "name": "Alarm aktiv"
       },
       "initiative_alarm": {
-        "name": "Alarm utløst av enheten"
+        "name": "Alarm utl\u00f8st av enheten"
       },
       "test_active": {
-        "name": "Enhetstest pågår"
+        "name": "Enhetstest p\u00e5g\u00e5r"
       },
       "mute": {
         "name": "Enheten er dempet"
@@ -262,13 +262,13 @@
     },
     "button": {
       "gas_drill": {
-        "name": "Gassalarmøvelse"
+        "name": "Gassalarm\u00f8velse"
       },
       "co_drill": {
-        "name": "Karbonmonoksidalarmøvelse"
+        "name": "Karbonmonoksidalarm\u00f8velse"
       },
       "fire_drill": {
-        "name": "Alarmøvelse"
+        "name": "Alarm\u00f8velse"
       },
       "test": {
         "name": "Enhetstest"
@@ -281,6 +281,12 @@
       },
       "reset_co_peak": {
         "name": "Nullstill CO-toppverdi"
+      },
+      "trigger_sos": {
+        "name": "Utl\u00f8s SOS-alarm"
+      },
+      "cancel_sos": {
+        "name": "Avbryt SOS-alarm"
       }
     },
     "event": {
@@ -304,7 +310,7 @@
           "normal": "Normal",
           "low_battery": "Lavt batteri",
           "malfunction": "Feil",
-          "end_of_life": "Levetid utløpt"
+          "end_of_life": "Levetid utl\u00f8pt"
         }
       },
       "alarm_vol": {
@@ -317,16 +323,16 @@
         "name": "IP-adresse"
       },
       "co_reading": {
-        "name": "CO-måling"
+        "name": "CO-m\u00e5ling"
       },
       "co_level": {
-        "name": "CO-nivå"
+        "name": "CO-niv\u00e5"
       },
       "peak_co_level": {
-        "name": "Høyeste CO-nivå"
+        "name": "H\u00f8yeste CO-niv\u00e5"
       },
       "peak_co_level_time": {
-        "name": "Tidspunkt for høyeste CO-nivå"
+        "name": "Tidspunkt for h\u00f8yeste CO-niv\u00e5"
       },
       "mcu_sw_version": {
         "name": "MCU programvareversjon"
@@ -355,7 +361,7 @@
       "last_self_test": {
         "name": "Resultat av enhetstest",
         "state": {
-          "not_run": "Ikke utført",
+          "not_run": "Ikke utf\u00f8rt",
           "success": "Suksess",
           "failed": "Mislyktes"
         }
@@ -364,31 +370,31 @@
         "name": "Enhetstesttid"
       },
       "radon": {
-        "name": "Radonnivå"
+        "name": "Radonniv\u00e5"
       },
       "radon_long_term_day": {
         "name": "Langsiktige radondager"
       },
       "radon_1_day": {
-        "name": "1-dagers radonnivå"
+        "name": "1-dagers radonniv\u00e5"
       },
       "radon_7_day": {
-        "name": "7-dagers radonnivå"
+        "name": "7-dagers radonniv\u00e5"
       },
       "radon_30_day": {
-        "name": "30-dagers radonnivå"
+        "name": "30-dagers radonniv\u00e5"
       },
       "radon_90_day": {
-        "name": "90-dagers radonnivå"
+        "name": "90-dagers radonniv\u00e5"
       },
       "radon_peak": {
-        "name": "Topp radonnivå"
+        "name": "Topp radonniv\u00e5"
       },
       "radon_peak_time": {
-        "name": "Topp tid for radonnivå"
+        "name": "Topp tid for radonniv\u00e5"
       },
       "camera_battery": {
-        "name": "Batterinivå"
+        "name": "Batteriniv\u00e5"
       },
       "wifi_rssi_level": {
         "name": "Wi-Fi Signalstyrke"
@@ -442,7 +448,7 @@
         "name": "Enhetens tidssone"
       },
       "smoke_edition": {
-        "name": "Røykvarslerens modellvariant"
+        "name": "R\u00f8ykvarslerens modellvariant"
       },
       "standard": {
         "name": "CO-alarmstandard"
@@ -454,7 +460,7 @@
         "name": "PIR-intervall"
       },
       "pir_sensitivity": {
-        "name": "Sensorfølsomhet"
+        "name": "Sensorf\u00f8lsomhet"
       },
       "silence_time": {
         "name": "Tidspunkt for demping"
@@ -469,13 +475,13 @@
         "name": "Korttidsvarsel for CO"
       },
       "short_warning_co": {
-        "name": "Korttidsvarselnivå for CO"
+        "name": "Korttidsvarselniv\u00e5 for CO"
       },
       "long_warning": {
         "name": "Langtidsvarsel for CO"
       },
       "long_warning_co": {
-        "name": "Langtidsvarselnivå for CO"
+        "name": "Langtidsvarselniv\u00e5 for CO"
       },
       "alarm_occur": {
         "name": "Alarmforekomst"
@@ -525,10 +531,10 @@
     },
     "number": {
       "radon_minimum_threshold": {
-        "name": "Grønn linjeterskel"
+        "name": "Gr\u00f8nn linjeterskel"
       },
       "radon_maximum_threshold": {
-        "name": "Rød linjeterskel"
+        "name": "R\u00f8d linjeterskel"
       },
       "alarm_volume": {
         "name": "Alarmvolum"
@@ -540,7 +546,7 @@
         "name": "Kvitrevolum"
       },
       "reminder_volume": {
-        "name": "Påminnelsesvolum"
+        "name": "P\u00e5minnelsesvolum"
       },
       "temperature_adjustment": {
         "name": "Temperaturkalibrering"
@@ -552,16 +558,16 @@
         "name": "Advarselsperiode"
       },
       "temperature_min": {
-        "name": "Temperaturområde Minimum"
+        "name": "Temperaturomr\u00e5de Minimum"
       },
       "temperature_max": {
-        "name": "Temperaturområde Maksimum"
+        "name": "Temperaturomr\u00e5de Maksimum"
       },
       "humidity_min": {
         "name": "Relativ luftfuktighet Minimum"
       },
       "humidity_max": {
-        "name": "Relativ fuktighetsområde Maksimum"
+        "name": "Relativ fuktighetsomr\u00e5de Maksimum"
       },
       "temperature_comfort_min": {
         "name": "Komfort Temperatur Minimum"
@@ -576,13 +582,13 @@
         "name": "Komfort Fuktighet Maksimal"
       },
       "detection_sensitivity": {
-        "name": "Deteksjonsfølsomhet"
+        "name": "Deteksjonsf\u00f8lsomhet"
       },
       "driveway_sensitivity": {
-        "name": "Sensorfølsomhet"
+        "name": "Sensorf\u00f8lsomhet"
       },
       "trigger_brightness": {
-        "name": "Utløs lysstyrke"
+        "name": "Utl\u00f8s lysstyrke"
       },
       "standby_brightness": {
         "name": "Standby lysstyrke"
@@ -594,16 +600,16 @@
         "name": "Stemmevolum"
       },
       "camera_live_speaker_volume": {
-        "name": "Høyttalervolum"
+        "name": "H\u00f8yttalervolum"
       },
       "camera_alarm_seconds": {
         "name": "Alarmvarighet"
       },
       "camera_night_threshold": {
-        "name": "Nattsynsfølsomhet"
+        "name": "Nattsynsf\u00f8lsomhet"
       },
       "camera_cry_detection_level": {
-        "name": "Følsomhet for gråtdeteksjon"
+        "name": "F\u00f8lsomhet for gr\u00e5tdeteksjon"
       },
       "camera_cooldown": {
         "name": "Pause mellom opptak"
@@ -623,13 +629,13 @@
         "name": "Kvitre tone"
       },
       "reminder_tone": {
-        "name": "Påminnelsestone"
+        "name": "P\u00e5minnelsestone"
       },
       "alarm_interval": {
         "name": "Alarmintervall"
       },
       "reminder_time": {
-        "name": "Påminnelsestid"
+        "name": "P\u00e5minnelsestid"
       },
       "mailbox_report_interval": {
         "name": "Datarapporteringsintervall"
@@ -641,7 +647,7 @@
         "name": "Radonenhet"
       },
       "comfort_type": {
-        "name": "Tilpass komfortnivåer"
+        "name": "Tilpass komfortniv\u00e5er"
       },
       "led_brightness": {
         "name": "LED lysstyrke"
@@ -656,15 +662,15 @@
         "name": "App i tide"
       },
       "camera_language": {
-        "name": "Språk"
+        "name": "Spr\u00e5k"
       },
       "camera_recording_resolution": {
-        "name": "Opptaksoppløsning"
+        "name": "Opptaksoppl\u00f8sning"
       },
       "camera_motion_sensitivity": {
-        "name": "Deteksjonsfølsomhet",
+        "name": "Deteksjonsf\u00f8lsomhet",
         "state": {
-          "high": "Høy",
+          "high": "H\u00f8y",
           "medium": "Middels",
           "low": "Lav",
           "auto": "Automatisk"
@@ -692,10 +698,10 @@
         "name": "Ringeklokketone"
       },
       "camera_auto_power_on_capacity": {
-        "name": "Batterinivå for automatisk påslåing"
+        "name": "Batteriniv\u00e5 for automatisk p\u00e5sl\u00e5ing"
       },
       "radon_alarm_monitor_days": {
-        "name": "Dager med radonovervåking"
+        "name": "Dager med radonoverv\u00e5king"
       }
     },
     "switch": {
@@ -715,16 +721,16 @@
         "name": "Kontinuerlig alarm"
       },
       "mail_notice": {
-        "name": "E-postpåminnelse"
+        "name": "E-postp\u00e5minnelse"
       },
       "chirp_tone_enabled": {
         "name": "Kort pipetone aktivert"
       },
       "reminder_enabled": {
-        "name": "Påminnelse aktivert"
+        "name": "P\u00e5minnelse aktivert"
       },
       "reminder_tone_enabled": {
-        "name": "Påminnelsestone aktivert"
+        "name": "P\u00e5minnelsestone aktivert"
       },
       "await_enabled": {
         "name": "Hvilebelysning aktivert"
@@ -766,7 +772,7 @@
         "name": "Flimmerreduksjon"
       },
       "camera_cry_detection": {
-        "name": "Gråtdeteksjon"
+        "name": "Gr\u00e5tdeteksjon"
       },
       "camera_cooldown": {
         "name": "Pause mellom opptak"
@@ -790,7 +796,7 @@
         "name": "Opptakslyd"
       },
       "camera_auto_power_on": {
-        "name": "Automatisk påslåing"
+        "name": "Automatisk p\u00e5sl\u00e5ing"
       },
       "camera_white_light": {
         "name": "Hvitt lys"
@@ -805,16 +811,16 @@
         "name": "AI-varsel: person"
       },
       "camera_ai_notification_pet": {
-        "name": "AI-varsel: kjæledyr"
+        "name": "AI-varsel: kj\u00e6ledyr"
       },
       "camera_ai_notification_vehicle_enter": {
-        "name": "AI-varsel: kjøretøy ankommer"
+        "name": "AI-varsel: kj\u00f8ret\u00f8y ankommer"
       },
       "camera_ai_notification_vehicle_out": {
-        "name": "AI-varsel: kjøretøy forlater området"
+        "name": "AI-varsel: kj\u00f8ret\u00f8y forlater omr\u00e5det"
       },
       "camera_ai_notification_vehicle_held_up": {
-        "name": "AI-varsel: parkert kjøretøy"
+        "name": "AI-varsel: parkert kj\u00f8ret\u00f8y"
       },
       "camera_ai_notification_package_exist": {
         "name": "AI-varsel: pakke til stede"
@@ -832,10 +838,10 @@
         "name": "AI-assistent: person"
       },
       "camera_ai_assistant_pet": {
-        "name": "AI-assistent: kjæledyr"
+        "name": "AI-assistent: kj\u00e6ledyr"
       },
       "camera_ai_assistant_vehicle": {
-        "name": "AI-assistent: kjøretøy"
+        "name": "AI-assistent: kj\u00f8ret\u00f8y"
       },
       "camera_ai_assistant_package": {
         "name": "AI-assistent: pakke"
@@ -876,7 +882,7 @@
       "message": "Det er ukjent om X-Sense-pausen mellom opptak er aktivert"
     },
     "unsupported_option": {
-      "message": "{option} er ikke et støttet X-Sense-alternativ"
+      "message": "{option} er ikke et st\u00f8ttet X-Sense-alternativ"
     },
     "select_not_writable": {
       "message": "X-Sense-valgverdien kan ikke endres"
@@ -885,13 +891,13 @@
       "message": "X-Sense-grenseverdien for radon er ugyldig"
     },
     "range_pair_missing": {
-      "message": "Den tilhørende verdien mangler i X-Sense-områdeinnstillingen"
+      "message": "Den tilh\u00f8rende verdien mangler i X-Sense-omr\u00e5deinnstillingen"
     },
     "minimum_greater_than_maximum": {
-      "message": "X-Sense-minimumet kan ikke være større enn maksimumet"
+      "message": "X-Sense-minimumet kan ikke v\u00e6re st\u00f8rre enn maksimumet"
     },
     "light_power_switch_required": {
-      "message": "X-Sense {service} krever en strømbryter for lys"
+      "message": "X-Sense {service} krever en str\u00f8mbryter for lys"
     },
     "sbs50_station_required": {
       "message": "X-Sense {service} krever en SBS50-stasjon"
@@ -900,25 +906,25 @@
       "message": "ID-er for X-Sense {service} mangler"
     },
     "invalid_schedule_time_format": {
-      "message": "X-Sense-tidsplanens klokkeslett må ha formatet HH:MM eller HHMM"
+      "message": "X-Sense-tidsplanens klokkeslett m\u00e5 ha formatet HH:MM eller HHMM"
     },
     "schedule_time_out_of_range": {
-      "message": "X-Sense-tidsplanens klokkeslett er utenfor gyldig område"
+      "message": "X-Sense-tidsplanens klokkeslett er utenfor gyldig omr\u00e5de"
     },
     "schedule_weekday_required": {
-      "message": "X-Sense-tidsplanen må inneholde minst én ukedag"
+      "message": "X-Sense-tidsplanen m\u00e5 inneholde minst \u00e9n ukedag"
     },
     "schedule_weekday_range": {
-      "message": "Ukedagene i X-Sense-tidsplanen må være fra 1 til 7"
+      "message": "Ukedagene i X-Sense-tidsplanen m\u00e5 v\u00e6re fra 1 til 7"
     },
     "ids_required": {
-      "message": "X-Sense {field} må inneholde minst én ID"
+      "message": "X-Sense {field} m\u00e5 inneholde minst \u00e9n ID"
     },
     "subscription_remove_twice": {
       "message": "Et abonnement kan ikke fjernes to ganger"
     },
     "mqtt_topic_not_string": {
-      "message": "Emnet må være en tekststreng"
+      "message": "Emnet m\u00e5 v\u00e6re en tekststreng"
     },
     "mqtt_error": {
       "message": "Feil ved kommunikasjon med MQTT: {error}"
@@ -930,16 +936,16 @@
       "message": "Denne X-Sense-lenken for tvangsaktivering er ugyldig."
     },
     "force_arm_request_failed": {
-      "message": "Forespørselen om tvangsaktivering av X-Sense mislyktes."
+      "message": "Foresp\u00f8rselen om tvangsaktivering av X-Sense mislyktes."
     },
     "settings_cloud_required": {
-      "message": "Innstillinger for {device} krever en tilkoblet X-Sense-sky-MQTT-økt."
+      "message": "Innstillinger for {device} krever en tilkoblet X-Sense-sky-MQTT-\u00f8kt."
     },
     "settings_pending": {
-      "message": "En innstillingsendring for {device} venter allerede på bekreftelse."
+      "message": "En innstillingsendring for {device} venter allerede p\u00e5 bekreftelse."
     },
     "settings_disconnected": {
-      "message": "X-Sense-sky-MQTT ble frakoblet før innstillingene ble lagret."
+      "message": "X-Sense-sky-MQTT ble frakoblet f\u00f8r innstillingene ble lagret."
     },
     "broker_rejected": {
       "message": "SBS50 avviste meglerkonfigurasjonen."
@@ -951,7 +957,7 @@
       "message": "Nattplaner for parede enheter krever X-Sense MQTT."
     },
     "night_schedule_pending": {
-      "message": "En endring av nattplanen venter allerede på bekreftelse."
+      "message": "En endring av nattplanen venter allerede p\u00e5 bekreftelse."
     },
     "night_schedule_unconfirmed": {
       "message": "Detektoren bekreftet ikke nattplanen."
@@ -966,7 +972,7 @@
       "message": "Den tilsvarende lokale MQTT-styringen er utilgjengelig."
     },
     "media_no_camera": {
-      "message": "X-Sense-opptak er utilgjengelige uten et støttet kamera."
+      "message": "X-Sense-opptak er utilgjengelige uten et st\u00f8ttet kamera."
     },
     "media_unknown_camera": {
       "message": "Ukjent X-Sense-kamera."
@@ -981,7 +987,7 @@
       "message": "Ugyldig X-Sense-opptaksidentifikator."
     },
     "media_waiting_sync": {
-      "message": "X-Sense-opptaket venter på bakgrunnssynkronisering."
+      "message": "X-Sense-opptaket venter p\u00e5 bakgrunnssynkronisering."
     },
     "media_playback_url_missing": {
       "message": "Avspillings-URL for X-Sense-opptaket er utilgjengelig."
@@ -1008,10 +1014,10 @@
       "message": "X-Sense-HLS-opptaksbufferen opprettet ingen medier."
     },
     "media_hls_segment_failed": {
-      "message": "Det første segmentet av X-Sense-HLS-opptaket kunne ikke klargjøres for avspilling."
+      "message": "Det f\u00f8rste segmentet av X-Sense-HLS-opptaket kunne ikke klargj\u00f8res for avspilling."
     },
     "webrtc_unsupported": {
-      "message": "Kameraet støtter ikke X-Sense WebRTC."
+      "message": "Kameraet st\u00f8tter ikke X-Sense WebRTC."
     },
     "webrtc_ticket_unavailable": {
       "message": "Kunne ikke hente en X-Sense-WebRTC-billett."
@@ -1020,7 +1026,7 @@
       "message": "Kunne ikke tolke X-Sense-WebRTC-billetten."
     },
     "webrtc_ticket_expired": {
-      "message": "X-Sense-WebRTC-billetten er utløpt."
+      "message": "X-Sense-WebRTC-billetten er utl\u00f8pt."
     },
     "webrtc_start_failed": {
       "message": "X-Sense WebRTC kunne ikke starte: {error}"
@@ -1035,16 +1041,16 @@
       "message": "MQTT-abonnementet ble avvist."
     },
     "fire_drill_firmware_required": {
-      "message": "Brannøvelsen krever {station}-fastvare {version} eller nyere."
+      "message": "Brann\u00f8velsen krever {station}-fastvare {version} eller nyere."
     },
     "broker_firmware_required": {
       "message": "Lokal MQTT krever SBS50-fastvare {version} eller nyere."
     },
     "cloud_command_local_only": {
-      "message": "Brannøvelsen er en skykommando og er utilgjengelig i modusen kun lokal MQTT."
+      "message": "Brann\u00f8velsen er en skykommando og er utilgjengelig i modusen kun lokal MQTT."
     },
     "mute_co_state_unsafe": {
-      "message": "Alarmen på {model} kan ikke dempes med den rapporterte CO-tilstanden."
+      "message": "Alarmen p\u00e5 {model} kan ikke dempes med den rapporterte CO-tilstanden."
     }
   },
   "selector": {
@@ -1080,16 +1086,16 @@
     },
     "drill_alarm_type": {
       "options": {
-        "smoke": "Røyk",
-        "co": "Karbonmonoksidalarmøvelse",
-        "gas": "Gassalarmøvelse"
+        "smoke": "R\u00f8yk",
+        "co": "Karbonmonoksidalarm\u00f8velse",
+        "gas": "Gassalarm\u00f8velse"
       }
     }
   },
   "services": {
     "start_fire_drill": {
-      "name": "Start brannøvelse",
-      "description": "Start en alarmøvelse med en kompatibel detektor. Tilkoblede alarmer kan utløses; tilgang til skyen kreves.",
+      "name": "Start brann\u00f8velse",
+      "description": "Start en alarm\u00f8velse med en kompatibel detektor. Tilkoblede alarmer kan utl\u00f8ses; tilgang til skyen kreves.",
       "fields": {
         "duration": {
           "name": "Varighet i sekunder",
@@ -1097,13 +1103,13 @@
         },
         "alarm_type": {
           "name": "Alarmtype",
-          "description": "Røyk / CO / Gass."
+          "description": "R\u00f8yk / CO / Gass."
         }
       }
     },
     "stop_fire_drill": {
-      "name": "Stopp brannøvelse",
-      "description": "Stopp SBS50/SBS0A/Wi-Fi-øvelsen, ikke en virkelig røykalarm.",
+      "name": "Stopp brann\u00f8velse",
+      "description": "Stopp SBS50/SBS0A/Wi-Fi-\u00f8velsen, ikke en virkelig r\u00f8ykalarm.",
       "fields": {
         "alarm_type": {
           "name": "Alarmtype"
@@ -1112,7 +1118,7 @@
     },
     "set_night_schedule": {
       "name": "Nattmodus",
-      "description": "Nattmodus: Aktivert tilstand; Starttid (HH:MM eller HHMM); Sluttid (HH:MM eller HHMM); Ukedager (1 = søndag, 7 = lørdag).",
+      "description": "Nattmodus: Aktivert tilstand; Starttid (HH:MM eller HHMM); Sluttid (HH:MM eller HHMM); Ukedager (1 = s\u00f8ndag, 7 = l\u00f8rdag).",
       "fields": {
         "enabled": {
           "name": "Aktivert tilstand"
@@ -1124,7 +1130,7 @@
           "name": "Sluttid (HH:MM eller HHMM)"
         },
         "days": {
-          "name": "Ukedager (1 = søndag, 7 = lørdag)"
+          "name": "Ukedager (1 = s\u00f8ndag, 7 = l\u00f8rdag)"
         }
       }
     },
@@ -1135,7 +1141,7 @@
         }
       },
       "name": "Tvangsaktiver alarm",
-      "description": "Bekreft en ventende forespørsel om aktivering i Hjemme- eller Borte-modus som er blokkert av åpne sensorer. Åpne sensorer forbikobles."
+      "description": "Bekreft en ventende foresp\u00f8rsel om aktivering i Hjemme- eller Borte-modus som er blokkert av \u00e5pne sensorer. \u00c5pne sensorer forbikobles."
     },
     "force_arm_now": {
       "fields": {
@@ -1143,35 +1149,35 @@
           "name": "Aktiveringsmodus"
         }
       },
-      "name": "Tvangsaktiver alarm nå",
-      "description": "Aktiver alarmen i Hjemme- eller Borte-modus umiddelbart, og forbikoble åpne sensorer uten å be om bekreftelse."
+      "name": "Tvangsaktiver alarm n\u00e5",
+      "description": "Aktiver alarmen i Hjemme- eller Borte-modus umiddelbart, og forbikoble \u00e5pne sensorer uten \u00e5 be om bekreftelse."
     },
     "trigger_sos": {
-      "name": "Utløs SOS-alarm",
-      "description": "Utløs SOS-alarmen på SBS50 umiddelbart."
+      "name": "Utl\u00f8s SOS-alarm",
+      "description": "Utl\u00f8s SOS-alarmen p\u00e5 SBS50 umiddelbart."
     },
     "cancel_sos": {
       "name": "Avbryt SOS-alarm",
-      "description": "Avbryt en aktiv SOS-alarm på SBS50."
+      "description": "Avbryt en aktiv SOS-alarm p\u00e5 SBS50."
     },
     "cancel_alarm": {
       "name": "Avbryt aktiv alarm",
-      "description": "Avbryt en aktiv sensoralarm på SBS50."
+      "description": "Avbryt en aktiv sensoralarm p\u00e5 SBS50."
     },
     "set_sos_sound": {
       "fields": {
         "audible": {
-          "name": "Hørbar SOS-alarm"
+          "name": "H\u00f8rbar SOS-alarm"
         }
       },
       "name": "Angi SOS-lyd",
-      "description": "Velg om SOS bare bruker blinkende lys eller også aktiverer summeren."
+      "description": "Velg om SOS bare bruker blinkende lys eller ogs\u00e5 aktiverer summeren."
     },
     "refresh_recordings": {
       "fields": {
         "entry_id": {
-          "name": "ID for konfigurasjonsoppføring",
-          "description": "La stå tomt for å bruke på alle X-Sense-kontoer."
+          "name": "ID for konfigurasjonsoppf\u00f8ring",
+          "description": "La st\u00e5 tomt for \u00e5 bruke p\u00e5 alle X-Sense-kontoer."
         }
       },
       "name": "Oppdater opptak",
@@ -1180,8 +1186,8 @@
     "cache_recordings": {
       "fields": {
         "entry_id": {
-          "name": "ID for konfigurasjonsoppføring",
-          "description": "La stå tomt for å bruke på alle X-Sense-kontoer."
+          "name": "ID for konfigurasjonsoppf\u00f8ring",
+          "description": "La st\u00e5 tomt for \u00e5 bruke p\u00e5 alle X-Sense-kontoer."
         }
       },
       "name": "Mellomlagre opptak",
@@ -1190,16 +1196,16 @@
     "clear_recordings_cache": {
       "fields": {
         "entry_id": {
-          "name": "ID for konfigurasjonsoppføring",
-          "description": "La stå tomt for å bruke på alle X-Sense-kontoer."
+          "name": "ID for konfigurasjonsoppf\u00f8ring",
+          "description": "La st\u00e5 tomt for \u00e5 bruke p\u00e5 alle X-Sense-kontoer."
         }
       },
-      "name": "Tøm opptaksbuffer",
-      "description": "Slett lokale opptaksindekser, videoer og miniatyrbilder. Opptak i skyen og på SD-kort forblir uendret."
+      "name": "T\u00f8m opptaksbuffer",
+      "description": "Slett lokale opptaksindekser, videoer og miniatyrbilder. Opptak i skyen og p\u00e5 SD-kort forblir uendret."
     },
     "query_light_schedules": {
       "name": "Hent lysplaner",
-      "description": "Hent lysplaner. Velg lysbryteren på SBS50 som mål."
+      "description": "Hent lysplaner. Velg lysbryteren p\u00e5 SBS50 som m\u00e5l."
     },
     "create_light_schedule": {
       "fields": {
@@ -1213,7 +1219,7 @@
           "name": "Sluttid (HH:MM eller HHMM)"
         },
         "week_days": {
-          "name": "Ukedager (1 = søndag, 7 = lørdag)"
+          "name": "Ukedager (1 = s\u00f8ndag, 7 = l\u00f8rdag)"
         },
         "enabled": {
           "name": "Aktivert tilstand"
@@ -1223,7 +1229,7 @@
         }
       },
       "name": "Opprett lysplan",
-      "description": "Opprett en lysplan. Velg lysbryteren på SBS50 som mål."
+      "description": "Opprett en lysplan. Velg lysbryteren p\u00e5 SBS50 som m\u00e5l."
     },
     "update_light_schedule": {
       "fields": {
@@ -1237,7 +1243,7 @@
           "name": "Sluttid (HH:MM eller HHMM)"
         },
         "week_days": {
-          "name": "Ukedager (1 = søndag, 7 = lørdag)"
+          "name": "Ukedager (1 = s\u00f8ndag, 7 = l\u00f8rdag)"
         },
         "enabled": {
           "name": "Aktivert tilstand"
@@ -1247,7 +1253,7 @@
         }
       },
       "name": "Oppdater lysplan",
-      "description": "Oppdater en lysplan. Velg lysbryteren på SBS50 som mål."
+      "description": "Oppdater en lysplan. Velg lysbryteren p\u00e5 SBS50 som m\u00e5l."
     },
     "rename_light_schedule": {
       "fields": {
@@ -1259,7 +1265,7 @@
         }
       },
       "name": "Gi lysplan nytt navn",
-      "description": "Gi en lysplan nytt navn. Velg lysbryteren på SBS50 som mål."
+      "description": "Gi en lysplan nytt navn. Velg lysbryteren p\u00e5 SBS50 som m\u00e5l."
     },
     "delete_light_schedule": {
       "fields": {
@@ -1268,15 +1274,15 @@
         }
       },
       "name": "Slett lysplan",
-      "description": "Slett en lysplan. Velg lysbryteren på SBS50 som mål."
+      "description": "Slett en lysplan. Velg lysbryteren p\u00e5 SBS50 som m\u00e5l."
     },
     "query_mailbox_schedules": {
-      "name": "E-postpåminnelse (SMA0A): Query mailbox schedules",
-      "description": "E-postpåminnelse (SMA0A). Query schedules. Target the SMA0A Mail Notice switch."
+      "name": "E-postp\u00e5minnelse (SMA0A): Query mailbox schedules",
+      "description": "E-postp\u00e5minnelse (SMA0A). Query schedules. Target the SMA0A Mail Notice switch."
     },
     "create_mailbox_schedule": {
-      "name": "E-postpåminnelse (SMA0A): Create mailbox schedule",
-      "description": "E-postpåminnelse (SMA0A). Create a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "E-postp\u00e5minnelse (SMA0A): Create mailbox schedule",
+      "description": "E-postp\u00e5minnelse (SMA0A). Create a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "name": {
           "name": "Visningsnavn"
@@ -1288,7 +1294,7 @@
           "name": "Sluttid (HH:MM eller HHMM)"
         },
         "week_days": {
-          "name": "Ukedager (1 = søndag, 7 = lørdag)"
+          "name": "Ukedager (1 = s\u00f8ndag, 7 = l\u00f8rdag)"
         },
         "enabled": {
           "name": "Aktivert tilstand"
@@ -1299,8 +1305,8 @@
       }
     },
     "update_mailbox_schedule": {
-      "name": "E-postpåminnelse (SMA0A): Update mailbox schedule",
-      "description": "E-postpåminnelse (SMA0A). Update a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "E-postp\u00e5minnelse (SMA0A): Update mailbox schedule",
+      "description": "E-postp\u00e5minnelse (SMA0A). Update a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "schedule_id": {
           "name": "Planidentifikator"
@@ -1312,7 +1318,7 @@
           "name": "Sluttid (HH:MM eller HHMM)"
         },
         "week_days": {
-          "name": "Ukedager (1 = søndag, 7 = lørdag)"
+          "name": "Ukedager (1 = s\u00f8ndag, 7 = l\u00f8rdag)"
         },
         "enabled": {
           "name": "Aktivert tilstand"
@@ -1323,8 +1329,8 @@
       }
     },
     "rename_mailbox_schedule": {
-      "name": "E-postpåminnelse (SMA0A): Rename mailbox schedule",
-      "description": "E-postpåminnelse (SMA0A). Rename a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "E-postp\u00e5minnelse (SMA0A): Rename mailbox schedule",
+      "description": "E-postp\u00e5minnelse (SMA0A). Rename a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "schedule_id": {
           "name": "Planidentifikator"
@@ -1335,8 +1341,8 @@
       }
     },
     "delete_mailbox_schedule": {
-      "name": "E-postpåminnelse (SMA0A): Delete mailbox schedule",
-      "description": "E-postpåminnelse (SMA0A). Delete a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "E-postp\u00e5minnelse (SMA0A): Delete mailbox schedule",
+      "description": "E-postp\u00e5minnelse (SMA0A). Delete a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "schedule_id": {
           "name": "Planidentifikator"
@@ -1345,7 +1351,7 @@
     },
     "query_light_groups": {
       "name": "Hent lysgrupper",
-      "description": "Hent lysgrupper. Velg lysbryteren på SBS50 som mål."
+      "description": "Hent lysgrupper. Velg lysbryteren p\u00e5 SBS50 som m\u00e5l."
     },
     "create_light_group": {
       "fields": {
@@ -1354,7 +1360,7 @@
         }
       },
       "name": "Opprett lysgruppe",
-      "description": "Opprett en lysgruppe. Velg lysbryteren på SBS50 som mål."
+      "description": "Opprett en lysgruppe. Velg lysbryteren p\u00e5 SBS50 som m\u00e5l."
     },
     "rename_light_group": {
       "fields": {
@@ -1366,7 +1372,7 @@
         }
       },
       "name": "Gi lysgruppe nytt navn",
-      "description": "Gi en lysgruppe nytt navn. Velg lysbryteren på SBS50 som mål."
+      "description": "Gi en lysgruppe nytt navn. Velg lysbryteren p\u00e5 SBS50 som m\u00e5l."
     },
     "update_light_group_timer": {
       "fields": {
@@ -1381,7 +1387,7 @@
         }
       },
       "name": "Oppdater tidsur for lysgruppe",
-      "description": "Oppdater tidsuret for en lysgruppe. Velg lysbryteren på SBS50 som mål."
+      "description": "Oppdater tidsuret for en lysgruppe. Velg lysbryteren p\u00e5 SBS50 som m\u00e5l."
     },
     "bind_light_group": {
       "fields": {
@@ -1393,7 +1399,7 @@
         }
       },
       "name": "Koble lysgruppe",
-      "description": "Koble en lysgruppe. Velg lysbryteren på SBS50 som mål."
+      "description": "Koble en lysgruppe. Velg lysbryteren p\u00e5 SBS50 som m\u00e5l."
     },
     "delete_light_group": {
       "fields": {
@@ -1402,7 +1408,7 @@
         }
       },
       "name": "Slett lysgruppe",
-      "description": "Slett en lysgruppe. Velg lysbryteren på SBS50 som mål."
+      "description": "Slett en lysgruppe. Velg lysbryteren p\u00e5 SBS50 som m\u00e5l."
     },
     "remove_light_group_devices": {
       "fields": {
@@ -1411,7 +1417,7 @@
         }
       },
       "name": "Fjern enheter fra lysgruppe",
-      "description": "Fjern enheter fra en lysgruppe. Velg lysbryteren på SBS50 som mål."
+      "description": "Fjern enheter fra en lysgruppe. Velg lysbryteren p\u00e5 SBS50 som m\u00e5l."
     },
     "set_light_group_power": {
       "fields": {
@@ -1425,22 +1431,22 @@
           "name": "Aktivert tilstand"
         }
       },
-      "name": "Slå lysgruppe på eller av",
-      "description": "Slå en lysgruppe på eller av. Velg lysbryteren på SBS50 som mål."
+      "name": "Sl\u00e5 lysgruppe p\u00e5 eller av",
+      "description": "Sl\u00e5 en lysgruppe p\u00e5 eller av. Velg lysbryteren p\u00e5 SBS50 som m\u00e5l."
     }
   },
   "issues": {
     "unprovided_backup_entities": {
       "title": "Se gjennom importerte X-Sense-entiteter",
-      "description": "Disse entitetene var ikke tilgjengelige ved import. Innstillingene og referansene deres er bevart:\n\n{entities}\n\nKontroller tilknyttede automasjoner, skript og kontrollpaneler. Fjern unødvendige entiteter selv under Innstillinger > Enheter og tjenester > Entiteter. Sletting oppdaterer ikke referanser. Ingenting slettes automatisk."
+      "description": "Disse entitetene var ikke tilgjengelige ved import. Innstillingene og referansene deres er bevart:\n\n{entities}\n\nKontroller tilknyttede automasjoner, skript og kontrollpaneler. Fjern un\u00f8dvendige entiteter selv under Innstillinger > Enheter og tjenester > Entiteter. Sletting oppdaterer ikke referanser. Ingenting slettes automatisk."
     }
   },
   "config_panel": {
     "media": {
       "recordings_title": "X-Sense-opptak",
-      "no_cached_recordings": "Ingen mellomlagrede opptak funnet ennå",
+      "no_cached_recordings": "Ingen mellomlagrede opptak funnet enn\u00e5",
       "no_clips": "Ingen klipp",
-      "no_sd_cameras": "Ingen X-Sense-kameraer med støtte for SD-kortopptak funnet.",
+      "no_sd_cameras": "Ingen X-Sense-kameraer med st\u00f8tte for SD-kortopptak funnet.",
       "stale_cache": "Bruker utdatert opptaksbuffer: {error}",
       "refresh_failed": "Kunne ikke oppdatere X-Sense-opptak: {error}",
       "not_configured": "Ingen X-Sense-konto er konfigurert.",

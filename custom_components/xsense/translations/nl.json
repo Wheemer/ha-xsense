@@ -2,7 +2,7 @@
   "config": {
     "abort": {
       "already_configured": "Apparaat is al geconfigureerd",
-      "reauth_successful": "Opnieuw verifiëren is gelukt",
+      "reauth_successful": "Opnieuw verifi\u00ebren is gelukt",
       "reconfigure_successful": "Herconfiguratie was succesvol",
       "unique_id_mismatch": "Meld je aan met hetzelfde X-Sense-account als voor dit configuratie-item."
     },
@@ -10,7 +10,7 @@
       "cannot_connect": "Kan geen verbinding maken",
       "invalid_auth": "Ongeldige authenticatie",
       "unknown": "Onverwachte fout",
-      "house_required": "Selecteer minstens één woning."
+      "house_required": "Selecteer minstens \u00e9\u00e9n woning."
     },
     "step": {
       "reauth_confirm": {
@@ -66,7 +66,7 @@
           "recording_media_clips_order": "Kies of nieuwere of oudere clips elke dag als eerste verschijnen.",
           "recording_cache_retention_days": "Verwijder lokale opnamen in de cache na dit aantal dagen. X-Sense cloud- en SD-kaartopnamen worden niet gewijzigd.",
           "recording_cache_max_size_mb": "Maximale lokale cachegrootte in MB. Wanneer de limiet is bereikt, worden de minst recent bekeken opnames als eerste verwijderd.",
-          "recording_cache_mode": "Alleen afspelen stuurt HLS-media op aanvraag via Home Assistant door zonder volledige clips te bewaren. De bewaarmodus houdt lokale kopieën bij volgens de onderstaande limieten."
+          "recording_cache_mode": "Alleen afspelen stuurt HLS-media op aanvraag via Home Assistant door zonder volledige clips te bewaren. De bewaarmodus houdt lokale kopie\u00ebn bij volgens de onderstaande limieten."
         },
         "menu_options": {
           "backup": "Reservekopie",
@@ -149,7 +149,7 @@
       "local_mqtt_broker_rejected": "SBS50 heeft de brokerconfiguratie geweigerd.",
       "local_mqtt_broker_unconfirmed": "SBS50 heeft de brokerinstellingen of verbinding niet bevestigd.",
       "local_mqtt_broker_firmware_required": "Lokale MQTT vereist SBS50-firmware 1.7.0 of nieuwer.",
-      "house_required": "Selecteer minstens één woning."
+      "house_required": "Selecteer minstens \u00e9\u00e9n woning."
     },
     "abort": {
       "local_mqtt_existing": "De stationsinstellingen zijn niet gewijzigd. Kies bij apparaatverbinding voor alleen lokale MQTT op ondersteunde melders.",
@@ -281,6 +281,12 @@
       },
       "reset_co_peak": {
         "name": "CO-piekwaarde resetten"
+      },
+      "trigger_sos": {
+        "name": "SOS-alarm activeren"
+      },
+      "cancel_sos": {
+        "name": "SOS-alarm annuleren"
       }
     },
     "event": {
@@ -650,7 +656,7 @@
         "name": "Automatische lichtduur"
       },
       "light_scene": {
-        "name": "Lichte scène"
+        "name": "Lichte sc\u00e8ne"
       },
       "light_app_on_time": {
         "name": "App op tijd"
@@ -906,13 +912,13 @@
       "message": "De X-Sense-schematijd valt buiten het toegestane bereik"
     },
     "schedule_weekday_required": {
-      "message": "Het X-Sense-schema moet minstens één weekdag bevatten"
+      "message": "Het X-Sense-schema moet minstens \u00e9\u00e9n weekdag bevatten"
     },
     "schedule_weekday_range": {
       "message": "De weekdagen in het X-Sense-schema moeten 1 tot en met 7 zijn"
     },
     "ids_required": {
-      "message": "X-Sense {field} moet minstens één ID bevatten"
+      "message": "X-Sense {field} moet minstens \u00e9\u00e9n ID bevatten"
     },
     "subscription_remove_twice": {
       "message": "Een abonnement kan niet tweemaal worden verwijderd"
@@ -948,7 +954,7 @@
       "message": "SBS50 heeft de brokerinstellingen of verbinding niet bevestigd."
     },
     "night_schedule_mqtt_required": {
-      "message": "Nachtschema’s voor gekoppelde apparaten vereisen X-Sense MQTT."
+      "message": "Nachtschema\u2019s voor gekoppelde apparaten vereisen X-Sense MQTT."
     },
     "night_schedule_pending": {
       "message": "Er wacht al een wijziging van het nachtschema op bevestiging."
@@ -1431,7 +1437,7 @@
   },
   "issues": {
     "unprovided_backup_entities": {
-      "title": "Geïmporteerde X-Sense-entiteiten controleren",
+      "title": "Ge\u00efmporteerde X-Sense-entiteiten controleren",
       "description": "Deze entiteiten waren bij het importeren niet beschikbaar. Hun instellingen en verwijzingen zijn behouden:\n\n{entities}\n\nControleer bijbehorende automatiseringen, scripts en dashboards. Verwijder onnodige entiteiten zelf via Instellingen > Apparaten en diensten > Entiteiten. Verwijderen werkt verwijzingen niet bij. Er wordt niets automatisch verwijderd."
     }
   },
@@ -1440,7 +1446,7 @@
       "recordings_title": "X-Sense-opnamen",
       "no_cached_recordings": "Nog geen opnamen in de cache gevonden",
       "no_clips": "Geen clips",
-      "no_sd_cameras": "Geen X-Sense-camera’s met ondersteuning voor opnemen op een SD-kaart gevonden.",
+      "no_sd_cameras": "Geen X-Sense-camera\u2019s met ondersteuning voor opnemen op een SD-kaart gevonden.",
       "stale_cache": "Verouderde opnamecache wordt gebruikt: {error}",
       "refresh_failed": "X-Sense-opnamen konden niet worden vernieuwd: {error}",
       "not_configured": "Er is geen X-Sense-account geconfigureerd.",

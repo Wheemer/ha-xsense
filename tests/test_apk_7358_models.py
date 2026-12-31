@@ -330,6 +330,32 @@ async def test_xcg0a_decodes_independent_indicators_from_house_shadow():
     assert float(ppm.value_fn(station)) == 42
 
 
+
+
+def test_sbs0a_with_security_child_supports_alarm_panel():
+    station = Station(None, category="SBS0A", stationId="hub", stationSn="1234ABCD")
+    station.set_devices({"devices": [
+        {"deviceType": "SDS0A", "deviceId": "door", "deviceSn": "door-sn"},
+    ]})
+    assert station_supports_alarm_panel(station)
+
+
+@pytest.mark.asyncio
+async def test_sbs0a_paired_night_schedule_reads_406002():
+    house = SimpleNamespace(house_id="home", room_name=lambda room: None)
+    station = Station(house, category="SBS0A", stationId="hub", stationSn="1234ABCD")
+    station.set_devices({"devices": [
+        {"deviceType": "XS0AD-MN", "deviceId": "child", "deviceSn": "00000001"},
+    ]})
+    child = station.get_device_by_sn("00000001")
+    row = {"stationId": "hub", "deviceId": "child", "isEnable": "1",
+           "startTime": "2100", "endTime": "0700", "weekDays": "1234567"}
+    client = object.__new__(AsyncXSense)
+    client.api_call = AsyncMock(return_value=[row])
+    await client.refresh_paired_night_schedules(station)
+    client.api_call.assert_awaited_once_with("406002", stationId="hub", deviceIds=["child"])
+    assert child.data["pairedNightMode"] == row
+
 @pytest.mark.asyncio
 async def test_sbs0a_reads_its_own_mainpage_without_sbs50_controls():
     station = Station(None, category="SBS0A", stationId="hub", stationSn="1234ABCD")
@@ -342,13 +368,14 @@ async def test_sbs0a_reads_its_own_mainpage_without_sbs50_controls():
     assert not entities[station.type]["actions"]
     client = object.__new__(AsyncXSense)
     client._lastres = SimpleNamespace(status=200)
+    client.api_call = AsyncMock(return_value=[])
     client.get_thing = AsyncMock(return_value={"state": {"reported": {
         "wifiRSSI": "-58", "devs": {"00000001": {"status": {"alarmStatus": "1"}}},
     }}})
     await client.get_station_state(station)
     await client.get_state(station)
     assert [call.args[1] for call in client.get_thing.await_args_list] == [
-        "2nd_info_1234ABCD", "2nd_mainpage",
+        "2nd_info_1234ABCD", "2nd_mainpage", "2nd_info_00000001",
     ]
     assert station.data["wifiRSSI"] == -58
     alarm = next(sensor for sensor in SENSORS if sensor.key == "alarm_status")

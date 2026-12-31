@@ -1,34 +1,34 @@
 {
   "config": {
     "abort": {
-      "already_configured": "Zariadenie je už nakonfigurované",
-      "reauth_successful": "Opätovné overenie bolo úspešné",
-      "reconfigure_successful": "Rekonfigurácia bola úspešná",
-      "unique_id_mismatch": "Prihláste sa rovnakým účtom X-Sense, aký používa táto položka."
+      "already_configured": "Zariadenie je u\u017e nakonfigurovan\u00e9",
+      "reauth_successful": "Op\u00e4tovn\u00e9 overenie bolo \u00faspe\u0161n\u00e9",
+      "reconfigure_successful": "Rekonfigur\u00e1cia bola \u00faspe\u0161n\u00e1",
+      "unique_id_mismatch": "Prihl\u00e1ste sa rovnak\u00fdm \u00fa\u010dtom X-Sense, ak\u00fd pou\u017e\u00edva t\u00e1to polo\u017eka."
     },
     "error": {
       "cannot_connect": "Pripojenie zlyhalo",
-      "invalid_auth": "Neplatné overenie",
-      "unknown": "Neočakávaná chyba",
-      "house_required": "Vyberte aspoň jednu domácnosť."
+      "invalid_auth": "Neplatn\u00e9 overenie",
+      "unknown": "Neo\u010dak\u00e1van\u00e1 chyba",
+      "house_required": "Vyberte aspo\u0148 jednu dom\u00e1cnos\u0165."
     },
     "step": {
       "reauth_confirm": {
-        "description": "Znova sa prihláste pomocou svojho účtu X-Sense.",
+        "description": "Znova sa prihl\u00e1ste pomocou svojho \u00fa\u010dtu X-Sense.",
         "data": {
           "email": "E-mail",
           "password": "Heslo"
         }
       },
       "reconfigure": {
-        "description": "Aktualizujte účet X-Sense používaný touto integráciou.",
+        "description": "Aktualizujte \u00fa\u010det X-Sense pou\u017e\u00edvan\u00fd touto integr\u00e1ciou.",
         "data": {
           "email": "E-mail",
           "password": "Heslo"
         }
       },
       "user": {
-        "description": "Prihláste sa pomocou svojho účtu X-Sense.",
+        "description": "Prihl\u00e1ste sa pomocou svojho \u00fa\u010dtu X-Sense.",
         "data": {
           "email": "E-mail",
           "password": "Heslo"
@@ -36,86 +36,86 @@
       },
       "houses": {
         "data": {
-          "house_ids": "Domácnosti"
+          "house_ids": "Dom\u00e1cnosti"
         },
-        "description": "Vyberte, ktoré domácnosti X-Sense majú byť v Home Assistant dostupné."
+        "description": "Vyberte, ktor\u00e9 dom\u00e1cnosti X-Sense maj\u00fa by\u0165 v Home Assistant dostupn\u00e9."
       }
     }
   },
   "options": {
     "step": {
       "init": {
-        "description": "Predvolený režim je iba prehrávanie: nahrávky sa počas prehrávania prenášajú cez Home Assistant bez uchovávania celých klipov. Ak chcete ukladať klipy do médií Home Assistant podľa nastavených limitov veku a veľkosti, vyberte uchovávanie miestnych nahrávok. Synchronizácia na pozadí beží iba v režime uchovávania.",
+        "description": "Predvolen\u00fd re\u017eim je iba prehr\u00e1vanie: nahr\u00e1vky sa po\u010das prehr\u00e1vania pren\u00e1\u0161aj\u00fa cez Home Assistant bez uchov\u00e1vania cel\u00fdch klipov. Ak chcete uklada\u0165 klipy do m\u00e9di\u00ed Home Assistant pod\u013ea nastaven\u00fdch limitov veku a ve\u013ekosti, vyberte uchov\u00e1vanie miestnych nahr\u00e1vok. Synchroniz\u00e1cia na pozad\u00ed be\u017e\u00ed iba v re\u017eime uchov\u00e1vania.",
         "data": {
-          "recording_media_sync_enabled": "Synchronizácia záznamov",
-          "recording_media_sync_hours": "Interval synchronizácie na pozadí",
-          "recording_media_storage_path": "Priečinok vyrovnávacej pamäte záznamov",
-          "recording_notification_quality": "Kvalita záznamu upozornení",
-          "recording_media_days_order": "Poradie dní záznamov",
-          "recording_media_clips_order": "Poradie klipov záznamov",
-          "recording_cache_retention_days": "Uchovávanie vyrovnávacej pamäte nahrávania",
-          "recording_cache_max_size_mb": "Maximálna veľkosť vyrovnávacej pamäte nahrávania",
-          "recording_cache_mode": "Režim ukladania nahrávok"
+          "recording_media_sync_enabled": "Synchroniz\u00e1cia z\u00e1znamov",
+          "recording_media_sync_hours": "Interval synchroniz\u00e1cie na pozad\u00ed",
+          "recording_media_storage_path": "Prie\u010dinok vyrovn\u00e1vacej pam\u00e4te z\u00e1znamov",
+          "recording_notification_quality": "Kvalita z\u00e1znamu upozornen\u00ed",
+          "recording_media_days_order": "Poradie dn\u00ed z\u00e1znamov",
+          "recording_media_clips_order": "Poradie klipov z\u00e1znamov",
+          "recording_cache_retention_days": "Uchov\u00e1vanie vyrovn\u00e1vacej pam\u00e4te nahr\u00e1vania",
+          "recording_cache_max_size_mb": "Maxim\u00e1lna ve\u013ekos\u0165 vyrovn\u00e1vacej pam\u00e4te nahr\u00e1vania",
+          "recording_cache_mode": "Re\u017eim ukladania nahr\u00e1vok"
         },
         "data_description": {
-          "recording_media_sync_enabled": "Automaticky ukladať posledné nahrávky do vyrovnávacej pamäte. Toto využíva úložný priestor a môže častejšie prebúdzať kamery.",
-          "recording_media_sync_hours": "Ako často by sa mala spustiť normálna synchronizácia na pozadí. Ak je zapnutá synchronizácia, posledné nahrávky sa kontrolujú každých pár minút.",
-          "recording_media_storage_path": "Použite priečinok pod /media. Tu sa ukladajú nové videá a miniatúry uložené vo vyrovnávacej pamäti.",
-          "recording_notification_quality": "HD uprednostňuje adresy záznamov s vyšším rozlíšením. SD uprednostňuje štandardné rozlíšenie, ak ho X-Sense poskytuje.",
-          "recording_media_days_order": "Vyberte, či sa novšie alebo staršie dni zobrazia ako prvé v prehliadači nahrávok.",
-          "recording_media_clips_order": "Vyberte, či sa novšie alebo staršie klipy zobrazia ako prvé v rámci každého dňa.",
-          "recording_cache_retention_days": "Po uplynutí tohto počtu dní odstráňte lokálne uložené nahrávky. Cloud X-Sense a záznamy na SD karte sa nezmenia.",
-          "recording_cache_max_size_mb": "Maximálna veľkosť lokálnej vyrovnávacej pamäte v MB. Po dosiahnutí limitu sa najskôr odstránia nahrávky, ktoré ste pozerali naposledy.",
-          "recording_cache_mode": "Iba prehrávanie prenáša médiá HLS na požiadanie cez Home Assistant bez uchovávania celých klipov. Režim uchovávania ponecháva miestne kópie podľa limitov nižšie."
+          "recording_media_sync_enabled": "Automaticky uklada\u0165 posledn\u00e9 nahr\u00e1vky do vyrovn\u00e1vacej pam\u00e4te. Toto vyu\u017e\u00edva \u00falo\u017en\u00fd priestor a m\u00f4\u017ee \u010dastej\u0161ie preb\u00fadza\u0165 kamery.",
+          "recording_media_sync_hours": "Ako \u010dasto by sa mala spusti\u0165 norm\u00e1lna synchroniz\u00e1cia na pozad\u00ed. Ak je zapnut\u00e1 synchroniz\u00e1cia, posledn\u00e9 nahr\u00e1vky sa kontroluj\u00fa ka\u017ed\u00fdch p\u00e1r min\u00fat.",
+          "recording_media_storage_path": "Pou\u017eite prie\u010dinok pod /media. Tu sa ukladaj\u00fa nov\u00e9 vide\u00e1 a miniat\u00fary ulo\u017een\u00e9 vo vyrovn\u00e1vacej pam\u00e4ti.",
+          "recording_notification_quality": "HD uprednost\u0148uje adresy z\u00e1znamov s vy\u0161\u0161\u00edm rozl\u00ed\u0161en\u00edm. SD uprednost\u0148uje \u0161tandardn\u00e9 rozl\u00ed\u0161enie, ak ho X-Sense poskytuje.",
+          "recording_media_days_order": "Vyberte, \u010di sa nov\u0161ie alebo star\u0161ie dni zobrazia ako prv\u00e9 v prehliada\u010di nahr\u00e1vok.",
+          "recording_media_clips_order": "Vyberte, \u010di sa nov\u0161ie alebo star\u0161ie klipy zobrazia ako prv\u00e9 v r\u00e1mci ka\u017ed\u00e9ho d\u0148a.",
+          "recording_cache_retention_days": "Po uplynut\u00ed tohto po\u010dtu dn\u00ed odstr\u00e1\u0148te lok\u00e1lne ulo\u017een\u00e9 nahr\u00e1vky. Cloud X-Sense a z\u00e1znamy na SD karte sa nezmenia.",
+          "recording_cache_max_size_mb": "Maxim\u00e1lna ve\u013ekos\u0165 lok\u00e1lnej vyrovn\u00e1vacej pam\u00e4te v MB. Po dosiahnut\u00ed limitu sa najsk\u00f4r odstr\u00e1nia nahr\u00e1vky, ktor\u00e9 ste pozerali naposledy.",
+          "recording_cache_mode": "Iba prehr\u00e1vanie pren\u00e1\u0161a m\u00e9di\u00e1 HLS na po\u017eiadanie cez Home Assistant bez uchov\u00e1vania cel\u00fdch klipov. Re\u017eim uchov\u00e1vania ponech\u00e1va miestne k\u00f3pie pod\u013ea limitov ni\u017e\u0161ie."
         },
         "menu_options": {
-          "backup": "Záloha",
-          "recordings": "Nahrávky",
-          "local_mqtt": "Lokálne MQTT (SBS50)",
+          "backup": "Z\u00e1loha",
+          "recordings": "Nahr\u00e1vky",
+          "local_mqtt": "Lok\u00e1lne MQTT (SBS50)",
           "local_mqtt_device": "Pripojenie zariadenia",
-          "homes": "Domácnosti"
+          "homes": "Dom\u00e1cnosti"
         }
       },
       "backup": {
-        "title": "X-Sense: Záloha",
-        "description": "[Záloha](/xsense-backup): Export a import nastavení.",
+        "title": "X-Sense: Z\u00e1loha",
+        "description": "[Z\u00e1loha](/xsense-backup): Export a import nastaven\u00ed.",
         "data": {
-          "backup_panel_enabled": "Zobraziť panel zálohovania"
+          "backup_panel_enabled": "Zobrazi\u0165 panel z\u00e1lohovania"
         }
       },
       "confirm_recording_media_storage_path": {
-        "description": "Priečinok vyrovnávacej pamäte nahrávania sa zmení z `{old_path}` na `{new_path}`. Existujúce videá a miniatúry vo vyrovnávacej pamäti sa nepresúvajú automaticky. Ak chcete, aby staré nahrávky vo vyrovnávacej pamäti zostali dostupné, najskôr presuňte existujúce priečinky `hls`, `videos` a `thumbs`."
+        "description": "Prie\u010dinok vyrovn\u00e1vacej pam\u00e4te nahr\u00e1vania sa zmen\u00ed z `{old_path}` na `{new_path}`. Existuj\u00face vide\u00e1 a miniat\u00fary vo vyrovn\u00e1vacej pam\u00e4ti sa nepres\u00favaj\u00fa automaticky. Ak chcete, aby star\u00e9 nahr\u00e1vky vo vyrovn\u00e1vacej pam\u00e4ti zostali dostupn\u00e9, najsk\u00f4r presu\u0148te existuj\u00face prie\u010dinky `hls`, `videos` a `thumbs`."
       },
       "local_mqtt": {
-        "title": "Lokálne MQTT (SBS50)",
-        "description": "Režim iba lokálneho MQTT platí pre podporované detektory tejto SBS50. Ich ovládanie a údaje dostupné výlučne v cloude nebudú dostupné; ostatné stanice a kamery si zachovajú cloudové pripojenie.",
+        "title": "Lok\u00e1lne MQTT (SBS50)",
+        "description": "Re\u017eim iba lok\u00e1lneho MQTT plat\u00ed pre podporovan\u00e9 detektory tejto SBS50. Ich ovl\u00e1danie a \u00fadaje dostupn\u00e9 v\u00fdlu\u010dne v cloude nebud\u00fa dostupn\u00e9; ostatn\u00e9 stanice a kamery si zachovaj\u00fa cloudov\u00e9 pripojenie.",
         "data": {
-          "station": "Základňová stanica",
-          "change_broker": "Zmeniť uložené nastavenia brokera",
-          "local_only": "Používať iba lokálne MQTT pre túto SBS50"
+          "station": "Z\u00e1klad\u0148ov\u00e1 stanica",
+          "change_broker": "Zmeni\u0165 ulo\u017een\u00e9 nastavenia brokera",
+          "local_only": "Pou\u017e\u00edva\u0165 iba lok\u00e1lne MQTT pre t\u00fato SBS50"
         }
       },
       "local_mqtt_path": {
-        "title": "Lokálne MQTT (SBS50)",
-        "description": "Ak stanica už odosiela údaje do brokera Home Assistant, ponechajte nastavenia. Meniť ich treba len v prípade potreby.",
+        "title": "Lok\u00e1lne MQTT (SBS50)",
+        "description": "Ak stanica u\u017e odosiela \u00fadaje do brokera Home Assistant, ponechajte nastavenia. Meni\u0165 ich treba len v pr\u00edpade potreby.",
         "menu_options": {
-          "local_mqtt_existing": "Použiť existujúce nastavenia",
-          "local_mqtt_broker": "Zmeniť uložené nastavenia brokera"
+          "local_mqtt_existing": "Pou\u017ei\u0165 existuj\u00face nastavenia",
+          "local_mqtt_broker": "Zmeni\u0165 ulo\u017een\u00e9 nastavenia brokera"
         }
       },
       "local_mqtt_broker": {
-        "title": "Lokálne MQTT (SBS50)",
-        "description": "Použite adresu IPv4 a port dostupné pre SBS50 a jej účet. Pri Mosquitto použite LAN adresu hostiteľa Home Assistant a port sprístupnený v nastaveniach siete.",
+        "title": "Lok\u00e1lne MQTT (SBS50)",
+        "description": "Pou\u017eite adresu IPv4 a port dostupn\u00e9 pre SBS50 a jej \u00fa\u010det. Pri Mosquitto pou\u017eite LAN adresu hostite\u013ea Home Assistant a port spr\u00edstupnen\u00fd v nastaveniach siete.",
         "data": {
           "host": "IPv4 adresa brokera",
           "port": "Port brokera",
-          "username": "Používateľské meno",
+          "username": "Pou\u017e\u00edvate\u013esk\u00e9 meno",
           "password": "Heslo"
         }
       },
       "local_mqtt_done": {
-        "title": "Lokálne MQTT",
-        "description": "SBS50 potvrdila uloženie nastavení. V aplikácii X-Sense skontrolujte jej pripojenie k MQTT brokeru."
+        "title": "Lok\u00e1lne MQTT",
+        "description": "SBS50 potvrdila ulo\u017eenie nastaven\u00ed. V aplik\u00e1cii X-Sense skontrolujte jej pripojenie k MQTT brokeru."
       },
       "local_mqtt_device": {
         "title": "Vyberte detektor",
@@ -125,40 +125,40 @@
       },
       "local_mqtt_transport": {
         "title": "Pripojenie zariadenia",
-        "description": "Režim iba lokálneho MQTT platí pre podporované detektory tejto SBS50. Ich ovládanie a údaje dostupné výlučne v cloude nebudú dostupné; ostatné stanice a kamery si zachovajú cloudové pripojenie.",
+        "description": "Re\u017eim iba lok\u00e1lneho MQTT plat\u00ed pre podporovan\u00e9 detektory tejto SBS50. Ich ovl\u00e1danie a \u00fadaje dostupn\u00e9 v\u00fdlu\u010dne v cloude nebud\u00fa dostupn\u00e9; ostatn\u00e9 stanice a kamery si zachovaj\u00fa cloudov\u00e9 pripojenie.",
         "data": {
-          "local_only": "Používať len miestne MQTT"
+          "local_only": "Pou\u017e\u00edva\u0165 len miestne MQTT"
         }
       },
       "houses": {
         "data": {
-          "house_ids": "Domácnosti"
+          "house_ids": "Dom\u00e1cnosti"
         },
-        "description": "Vyberte, ktoré domácnosti X-Sense majú v Home Assistant zostať dostupné."
+        "description": "Vyberte, ktor\u00e9 dom\u00e1cnosti X-Sense maj\u00fa v Home Assistant zosta\u0165 dostupn\u00e9."
       }
     },
     "error": {
-      "local_mqtt_unavailable": "Najprv pripojte integráciu MQTT v Home Assistant k brokeru.",
-      "local_mqtt_station_not_connected": "SBS50 zatiaľ neoznámila pripojenie k MQTT brokeru. Jej detektory naďalej používajú cloud. Skúste to znova po pripojení.",
-      "local_mqtt_invalid_host": "Zadajte adresu IPv4 brokera, nie názov hostiteľa ani URL.",
-      "invalid_recording_media_path": "Použite priečinok pod /media.",
-      "local_mqtt_failed": "Lokálne MQTT sa nepodarilo nastaviť.",
-      "local_mqtt_settings_cloud_required": "Nastavenia SBS50 vyžadujú pripojenú cloudovú reláciu X-Sense MQTT.",
-      "local_mqtt_settings_pending": "Zmena nastavení SBS50 už čaká na potvrdenie.",
-      "local_mqtt_settings_disconnected": "Cloudové MQTT X-Sense sa odpojilo pred uložením nastavení.",
-      "local_mqtt_broker_rejected": "SBS50 odmietla konfiguráciu brokera.",
+      "local_mqtt_unavailable": "Najprv pripojte integr\u00e1ciu MQTT v Home Assistant k brokeru.",
+      "local_mqtt_station_not_connected": "SBS50 zatia\u013e neozn\u00e1mila pripojenie k MQTT brokeru. Jej detektory na\u010falej pou\u017e\u00edvaj\u00fa cloud. Sk\u00faste to znova po pripojen\u00ed.",
+      "local_mqtt_invalid_host": "Zadajte adresu IPv4 brokera, nie n\u00e1zov hostite\u013ea ani URL.",
+      "invalid_recording_media_path": "Pou\u017eite prie\u010dinok pod /media.",
+      "local_mqtt_failed": "Lok\u00e1lne MQTT sa nepodarilo nastavi\u0165.",
+      "local_mqtt_settings_cloud_required": "Nastavenia SBS50 vy\u017eaduj\u00fa pripojen\u00fa cloudov\u00fa rel\u00e1ciu X-Sense MQTT.",
+      "local_mqtt_settings_pending": "Zmena nastaven\u00ed SBS50 u\u017e \u010dak\u00e1 na potvrdenie.",
+      "local_mqtt_settings_disconnected": "Cloudov\u00e9 MQTT X-Sense sa odpojilo pred ulo\u017een\u00edm nastaven\u00ed.",
+      "local_mqtt_broker_rejected": "SBS50 odmietla konfigur\u00e1ciu brokera.",
       "local_mqtt_broker_unconfirmed": "SBS50 nepotvrdila nastavenia brokera alebo pripojenie.",
-      "local_mqtt_broker_firmware_required": "Miestne MQTT vyžaduje firmvér SBS50 1.7.0 alebo novší.",
-      "house_required": "Vyberte aspoň jednu domácnosť."
+      "local_mqtt_broker_firmware_required": "Miestne MQTT vy\u017eaduje firmv\u00e9r SBS50 1.7.0 alebo nov\u0161\u00ed.",
+      "house_required": "Vyberte aspo\u0148 jednu dom\u00e1cnos\u0165."
     },
     "abort": {
-      "local_mqtt_existing": "Nastavenia stanice sa nezmenili. V nastavení pripojenia zariadenia môžete pre podporované detektory zapnúť iba lokálne MQTT.",
-      "local_mqtt_unavailable": "Najprv pripojte integráciu MQTT v Home Assistant k brokeru.",
-      "local_mqtt_station_not_connected": "SBS50 zatiaľ neoznámila pripojenie k MQTT brokeru. Jej detektory naďalej používajú cloud. Skúste to znova po pripojení.",
-      "no_options": "Pre tento účet X-Sense neexistujú žiadne konfigurovateľné možnosti.",
-      "local_mqtt_configured": "Nastavenia odoslané; overte pripojenie v aplikácii X-Sense.",
+      "local_mqtt_existing": "Nastavenia stanice sa nezmenili. V nastaven\u00ed pripojenia zariadenia m\u00f4\u017eete pre podporovan\u00e9 detektory zapn\u00fa\u0165 iba lok\u00e1lne MQTT.",
+      "local_mqtt_unavailable": "Najprv pripojte integr\u00e1ciu MQTT v Home Assistant k brokeru.",
+      "local_mqtt_station_not_connected": "SBS50 zatia\u013e neozn\u00e1mila pripojenie k MQTT brokeru. Jej detektory na\u010falej pou\u017e\u00edvaj\u00fa cloud. Sk\u00faste to znova po pripojen\u00ed.",
+      "no_options": "Pre tento \u00fa\u010det X-Sense neexistuj\u00fa \u017eiadne konfigurovate\u013en\u00e9 mo\u017enosti.",
+      "local_mqtt_configured": "Nastavenia odoslan\u00e9; overte pripojenie v aplik\u00e1cii X-Sense.",
       "cannot_connect": "Pripojenie zlyhalo",
-      "invalid_auth": "Neplatné overenie"
+      "invalid_auth": "Neplatn\u00e9 overenie"
     }
   },
   "entity": {
@@ -167,16 +167,16 @@
         "name": "Porucha"
       },
       "connected": {
-        "name": "Pripojené"
+        "name": "Pripojen\u00e9"
       },
       "mute_status": {
-        "name": "Zariadenie stíšené"
+        "name": "Zariadenie st\u00ed\u0161en\u00e9"
       },
       "activate": {
-        "name": "Aktivované"
+        "name": "Aktivovan\u00e9"
       },
       "low_co_warning": {
-        "name": "Upozornenie na nízku koncentráciu oxidu uhoľnatého"
+        "name": "Upozornenie na n\u00edzku koncentr\u00e1ciu oxidu uho\u013enat\u00e9ho"
       },
       "alarm_status": {
         "name": "Stav alarmu"
@@ -185,102 +185,108 @@
         "name": "Dvere"
       },
       "mailbox_schedule_active": {
-        "name": "Rozvrh poštovej schránky aktívny"
+        "name": "Rozvrh po\u0161tovej schr\u00e1nky akt\u00edvny"
       },
       "ac_break": {
-        "name": "Sieťové napájanie odpojené"
+        "name": "Sie\u0165ov\u00e9 nap\u00e1janie odpojen\u00e9"
       },
       "battery_end_of_use": {
-        "name": "Koniec životnosti batérie"
+        "name": "Koniec \u017eivotnosti bat\u00e9rie"
       },
       "is_life_end": {
-        "name": "Koniec životnosti"
+        "name": "Koniec \u017eivotnosti"
       },
       "armed": {
-        "name": "Zabezpečené"
+        "name": "Zabezpe\u010den\u00e9"
       },
       "moved": {
-        "name": "Zistený pohyb"
+        "name": "Zisten\u00fd pohyb"
       },
       "usb_charge": {
-        "name": "Nabíjanie cez USB"
+        "name": "Nab\u00edjanie cez USB"
       },
       "charging": {
-        "name": "Nabíjanie"
+        "name": "Nab\u00edjanie"
       },
       "camera_sleeping": {
-        "name": "Spánok"
+        "name": "Sp\u00e1nok"
       },
       "base_removed": {
-        "name": "Montážny držiak odstránený"
+        "name": "Mont\u00e1\u017eny dr\u017eiak odstr\u00e1nen\u00fd"
       },
       "activated": {
-        "name": "Aktivované"
+        "name": "Aktivovan\u00e9"
       },
       "fire_drill_active": {
-        "name": "Poplachové cvičenie aktívne"
+        "name": "Poplachov\u00e9 cvi\u010denie akt\u00edvne"
       },
       "alarm_active": {
-        "name": "Poplach aktívny"
+        "name": "Poplach akt\u00edvny"
       },
       "initiative_alarm": {
-        "name": "Iniciujúci poplach"
+        "name": "Iniciuj\u00faci poplach"
       },
       "test_active": {
-        "name": "Test zariadenia aktívny"
+        "name": "Test zariadenia akt\u00edvny"
       },
       "mute": {
-        "name": "Zariadenie stíšené"
+        "name": "Zariadenie st\u00ed\u0161en\u00e9"
       },
       "alarm_sound_enabled": {
         "name": "Zvuk poplachu"
       },
       "app_tip_enabled": {
-        "name": "Oznámenia aplikácie"
+        "name": "Ozn\u00e1menia aplik\u00e1cie"
       },
       "schedule_tip_enabled": {
-        "name": "Oznámenia rozvrhu"
+        "name": "Ozn\u00e1menia rozvrhu"
       },
       "water_alarm_status": {
-        "name": "Poplach úniku vody"
+        "name": "Poplach \u00faniku vody"
       },
       "water_mute_status": {
-        "name": "Poplach úniku vody stíšený"
+        "name": "Poplach \u00faniku vody st\u00ed\u0161en\u00fd"
       },
       "temperature_alarm_status": {
-        "name": "Teplotný poplach"
+        "name": "Teplotn\u00fd poplach"
       },
       "temperature_mute_status": {
-        "name": "Teplotný poplach stíšený"
+        "name": "Teplotn\u00fd poplach st\u00ed\u0161en\u00fd"
       },
       "timezone_enabled": {
-        "name": "Časové pásmo zariadenia zapnuté"
+        "name": "\u010casov\u00e9 p\u00e1smo zariadenia zapnut\u00e9"
       },
       "timezone_valid": {
-        "name": "Časové pásmo zariadenia platné"
+        "name": "\u010casov\u00e9 p\u00e1smo zariadenia platn\u00e9"
       }
     },
     "button": {
       "gas_drill": {
-        "name": "Nácvik plynového poplachu"
+        "name": "N\u00e1cvik plynov\u00e9ho poplachu"
       },
       "co_drill": {
-        "name": "Nácvik poplachu oxidu uhoľnatého"
+        "name": "N\u00e1cvik poplachu oxidu uho\u013enat\u00e9ho"
       },
       "fire_drill": {
-        "name": "Poplachové cvičenie"
+        "name": "Poplachov\u00e9 cvi\u010denie"
       },
       "test": {
         "name": "Test zariadenia"
       },
       "mute": {
-        "name": "Stíšiť"
+        "name": "St\u00ed\u0161i\u0165"
       },
       "camera_wake": {
-        "name": "Prebudiť"
+        "name": "Prebudi\u0165"
       },
       "reset_co_peak": {
-        "name": "Resetovať maximum CO"
+        "name": "Resetova\u0165 maximum CO"
+      },
+      "trigger_sos": {
+        "name": "Spusti\u0165 alarm SOS"
+      },
+      "cancel_sos": {
+        "name": "Zru\u0161i\u0165 alarm SOS"
       }
     },
     "event": {
@@ -293,7 +299,7 @@
     },
     "sensor": {
       "dew_point": {
-        "name": "Rosný bod"
+        "name": "Rosn\u00fd bod"
       },
       "vapor_pressure_deficit": {
         "name": "VPD"
@@ -301,115 +307,115 @@
       "device_status": {
         "name": "Stav zariadenia",
         "state": {
-          "normal": "Normálne",
-          "low_battery": "Slabá batéria",
+          "normal": "Norm\u00e1lne",
+          "low_battery": "Slab\u00e1 bat\u00e9ria",
           "malfunction": "Porucha",
-          "end_of_life": "Koniec životnosti"
+          "end_of_life": "Koniec \u017eivotnosti"
         }
       },
       "alarm_vol": {
-        "name": "Hlasitosť alarmu"
+        "name": "Hlasitos\u0165 alarmu"
       },
       "wifi_rssi": {
-        "name": "Wi-Fi Sila signálu"
+        "name": "Wi-Fi Sila sign\u00e1lu"
       },
       "ip_address": {
         "name": "IP adresa"
       },
       "co_reading": {
-        "name": "Nameraná hodnota CO"
+        "name": "Nameran\u00e1 hodnota CO"
       },
       "co_level": {
-        "name": "Úroveň CO"
+        "name": "\u00darove\u0148 CO"
       },
       "peak_co_level": {
-        "name": "Najvyššia úroveň CO"
+        "name": "Najvy\u0161\u0161ia \u00farove\u0148 CO"
       },
       "peak_co_level_time": {
-        "name": "Čas najvyššej úrovne CO"
+        "name": "\u010cas najvy\u0161\u0161ej \u00farovne CO"
       },
       "mcu_sw_version": {
-        "name": "Verzia softvéru MCU"
+        "name": "Verzia softv\u00e9ru MCU"
       },
       "rf_level": {
-        "name": "Sila signálu",
+        "name": "Sila sign\u00e1lu",
         "state": {
-          "no_signal": "Žiadny signál",
-          "weak": "slabý",
+          "no_signal": "\u017diadny sign\u00e1l",
+          "weak": "slab\u00fd",
           "moderate": "Mierne",
           "good": "Dobre"
         }
       },
       "sw_version": {
-        "name": "Verzia softvéru"
+        "name": "Verzia softv\u00e9ru"
       },
       "voice_vol": {
-        "name": "Hlasitosť hlasu"
+        "name": "Hlasitos\u0165 hlasu"
       },
       "wifi_ssid": {
         "name": "SSID"
       },
       "wifi_sw": {
-        "name": "Verzia firmvéru modulu Wi-Fi"
+        "name": "Verzia firmv\u00e9ru modulu Wi-Fi"
       },
       "last_self_test": {
-        "name": "Výsledok testu zariadenia",
+        "name": "V\u00fdsledok testu zariadenia",
         "state": {
-          "not_run": "Nevykonané",
-          "success": "Úspech",
+          "not_run": "Nevykonan\u00e9",
+          "success": "\u00daspech",
           "failed": "Nepodarilo sa"
         }
       },
       "last_self_test_time": {
-        "name": "Čas testu zariadenia"
+        "name": "\u010cas testu zariadenia"
       },
       "radon": {
-        "name": "Radón"
+        "name": "Rad\u00f3n"
       },
       "radon_long_term_day": {
-        "name": "Dni dlhodobého radónu"
+        "name": "Dni dlhodob\u00e9ho rad\u00f3nu"
       },
       "radon_1_day": {
-        "name": "1-dňová hladina radónu"
+        "name": "1-d\u0148ov\u00e1 hladina rad\u00f3nu"
       },
       "radon_7_day": {
-        "name": "7-dňová hladina radónu"
+        "name": "7-d\u0148ov\u00e1 hladina rad\u00f3nu"
       },
       "radon_30_day": {
-        "name": "30-dňová hladina radónu"
+        "name": "30-d\u0148ov\u00e1 hladina rad\u00f3nu"
       },
       "radon_90_day": {
-        "name": "90-dňová hladina radónu"
+        "name": "90-d\u0148ov\u00e1 hladina rad\u00f3nu"
       },
       "radon_peak": {
-        "name": "Najvyššia hladina radónu"
+        "name": "Najvy\u0161\u0161ia hladina rad\u00f3nu"
       },
       "radon_peak_time": {
-        "name": "Čas najvyššej úrovne radónu"
+        "name": "\u010cas najvy\u0161\u0161ej \u00farovne rad\u00f3nu"
       },
       "camera_battery": {
-        "name": "Úroveň batérie"
+        "name": "\u00darove\u0148 bat\u00e9rie"
       },
       "wifi_rssi_level": {
-        "name": "Wi-Fi Sila signálu"
+        "name": "Wi-Fi Sila sign\u00e1lu"
       },
       "camera_signal_strength": {
-        "name": "Wi-Fi Sila signálu"
+        "name": "Wi-Fi Sila sign\u00e1lu"
       },
       "camera_status_code": {
-        "name": "Kód stavu kamery"
+        "name": "K\u00f3d stavu kamery"
       },
       "camera_firmware_version": {
-        "name": "Verzia firmvéru"
+        "name": "Verzia firmv\u00e9ru"
       },
       "camera_firmware_status": {
-        "name": "Stav firmvéru kamery"
+        "name": "Stav firmv\u00e9ru kamery"
       },
       "camera_network_name": {
-        "name": "Názov siete Wi-Fi (SSID)"
+        "name": "N\u00e1zov siete Wi-Fi (SSID)"
       },
       "camera_wifi_channel": {
-        "name": "Kanál Wi-Fi"
+        "name": "Kan\u00e1l Wi-Fi"
       },
       "camera_wired_mac_address": {
         "name": "Adresa MAC"
@@ -418,28 +424,28 @@
         "name": "Stav karty SD"
       },
       "camera_sd_card_total": {
-        "name": "Celková kapacita karty SD"
+        "name": "Celkov\u00e1 kapacita karty SD"
       },
       "camera_sd_card_used": {
-        "name": "Využité miesto na karte SD"
+        "name": "Vyu\u017eit\u00e9 miesto na karte SD"
       },
       "camera_activated_time": {
-        "name": "Čas aktivácie kamery"
+        "name": "\u010cas aktiv\u00e1cie kamery"
       },
       "camera_offline_time": {
-        "name": "Čas odpojenia kamery"
+        "name": "\u010cas odpojenia kamery"
       },
       "camera_thumbnail_time": {
-        "name": "Čas miniatúry kamery"
+        "name": "\u010cas miniat\u00fary kamery"
       },
       "camera_dormancy_wake_time": {
-        "name": "Čas prebudenia kamery zo spánku"
+        "name": "\u010cas prebudenia kamery zo sp\u00e1nku"
       },
       "camera_dormancy_message": {
-        "name": "Správa o spánku kamery"
+        "name": "Spr\u00e1va o sp\u00e1nku kamery"
       },
       "camera_time_zone_area": {
-        "name": "Časové pásmo zariadenia"
+        "name": "\u010casov\u00e9 p\u00e1smo zariadenia"
       },
       "smoke_edition": {
         "name": "Variant detektora dymu"
@@ -454,52 +460,52 @@
         "name": "Interval PIR"
       },
       "pir_sensitivity": {
-        "name": "Citlivosť snímača"
+        "name": "Citlivos\u0165 sn\u00edma\u010da"
       },
       "silence_time": {
-        "name": "Čas stíšenia"
+        "name": "\u010cas st\u00ed\u0161enia"
       },
       "temperature_mute_time": {
-        "name": "Čas stíšenia teplotného poplachu"
+        "name": "\u010cas st\u00ed\u0161enia teplotn\u00e9ho poplachu"
       },
       "water_mute_time": {
-        "name": "Čas stíšenia poplachu úniku vody"
+        "name": "\u010cas st\u00ed\u0161enia poplachu \u00faniku vody"
       },
       "short_warning": {
-        "name": "Krátkodobé varovanie pred CO"
+        "name": "Kr\u00e1tkodob\u00e9 varovanie pred CO"
       },
       "short_warning_co": {
-        "name": "Úroveň krátkodobého varovania pred CO"
+        "name": "\u00darove\u0148 kr\u00e1tkodob\u00e9ho varovania pred CO"
       },
       "long_warning": {
-        "name": "Dlhodobé varovanie pred CO"
+        "name": "Dlhodob\u00e9 varovanie pred CO"
       },
       "long_warning_co": {
-        "name": "Úroveň dlhodobého varovania pred CO"
+        "name": "\u00darove\u0148 dlhodob\u00e9ho varovania pred CO"
       },
       "alarm_occur": {
-        "name": "Výskyt poplachu"
+        "name": "V\u00fdskyt poplachu"
       },
       "alarm_source": {
         "name": "Zdroj poplachu"
       },
       "re_alarm": {
-        "name": "Opakovaný poplach"
+        "name": "Opakovan\u00fd poplach"
       },
       "time": {
-        "name": "Čas hlásenia"
+        "name": "\u010cas hl\u00e1senia"
       },
       "utc_time": {
-        "name": "Čas UTC"
+        "name": "\u010cas UTC"
       },
       "test_time": {
-        "name": "Čas testu zariadenia"
+        "name": "\u010cas testu zariadenia"
       },
       "timezone": {
-        "name": "Časové pásmo zariadenia"
+        "name": "\u010casov\u00e9 p\u00e1smo zariadenia"
       },
       "zone_name": {
-        "name": "Časové pásmo zariadenia"
+        "name": "\u010casov\u00e9 p\u00e1smo zariadenia"
       },
       "location": {
         "name": "Umiestnenie"
@@ -508,166 +514,166 @@
         "name": "Farba"
       },
       "light_event": {
-        "name": "Udalosť osvetlenia"
+        "name": "Udalos\u0165 osvetlenia"
       },
       "device_type": {
         "name": "Typ zariadenia"
       },
       "reported_device_type": {
-        "name": "Hlásený typ zariadenia"
+        "name": "Hl\u00e1sen\u00fd typ zariadenia"
       },
       "category": {
-        "name": "Kategória"
+        "name": "Kateg\u00f3ria"
       },
       "safe_mode": {
-        "name": "Režim zabezpečenia"
+        "name": "Re\u017eim zabezpe\u010denia"
       }
     },
     "number": {
       "radon_minimum_threshold": {
-        "name": "Prah zelenej čiary"
+        "name": "Prah zelenej \u010diary"
       },
       "radon_maximum_threshold": {
-        "name": "Prah červenej čiary"
+        "name": "Prah \u010dervenej \u010diary"
       },
       "alarm_volume": {
-        "name": "Hlasitosť alarmu"
+        "name": "Hlasitos\u0165 alarmu"
       },
       "voice_volume": {
-        "name": "Hlasitosť hlasu"
+        "name": "Hlasitos\u0165 hlasu"
       },
       "chirp_volume": {
-        "name": "Hlasitosť cvrlikania"
+        "name": "Hlasitos\u0165 cvrlikania"
       },
       "reminder_volume": {
-        "name": "Hlasitosť pripomenutia"
+        "name": "Hlasitos\u0165 pripomenutia"
       },
       "temperature_adjustment": {
-        "name": "Kalibrácia teploty"
+        "name": "Kalibr\u00e1cia teploty"
       },
       "humidity_adjustment": {
-        "name": "Kalibrácia relatívnej vlhkosti"
+        "name": "Kalibr\u00e1cia relat\u00edvnej vlhkosti"
       },
       "warning_period": {
-        "name": "Výstražné obdobie"
+        "name": "V\u00fdstra\u017en\u00e9 obdobie"
       },
       "temperature_min": {
-        "name": "Minimálny rozsah teploty"
+        "name": "Minim\u00e1lny rozsah teploty"
       },
       "temperature_max": {
-        "name": "Maximálny teplotný rozsah"
+        "name": "Maxim\u00e1lny teplotn\u00fd rozsah"
       },
       "humidity_min": {
-        "name": "Minimálny rozsah relatívnej vlhkosti"
+        "name": "Minim\u00e1lny rozsah relat\u00edvnej vlhkosti"
       },
       "humidity_max": {
-        "name": "Maximálny rozsah relatívnej vlhkosti"
+        "name": "Maxim\u00e1lny rozsah relat\u00edvnej vlhkosti"
       },
       "temperature_comfort_min": {
-        "name": "Komfortná minimálna teplota"
+        "name": "Komfortn\u00e1 minim\u00e1lna teplota"
       },
       "temperature_comfort_max": {
-        "name": "Maximálna komfortná teplota"
+        "name": "Maxim\u00e1lna komfortn\u00e1 teplota"
       },
       "humidity_comfort_min": {
-        "name": "Pohodlná minimálna vlhkosť"
+        "name": "Pohodln\u00e1 minim\u00e1lna vlhkos\u0165"
       },
       "humidity_comfort_max": {
-        "name": "Komfort Maximálna vlhkosť"
+        "name": "Komfort Maxim\u00e1lna vlhkos\u0165"
       },
       "detection_sensitivity": {
-        "name": "Citlivosť detekcie"
+        "name": "Citlivos\u0165 detekcie"
       },
       "driveway_sensitivity": {
-        "name": "Citlivosť snímača"
+        "name": "Citlivos\u0165 sn\u00edma\u010da"
       },
       "trigger_brightness": {
-        "name": "Spustiť Jas"
+        "name": "Spusti\u0165 Jas"
       },
       "standby_brightness": {
-        "name": "Jas v pohotovostnom režime"
+        "name": "Jas v pohotovostnom re\u017eime"
       },
       "camera_alarm_volume": {
-        "name": "Hlasitosť alarmu"
+        "name": "Hlasitos\u0165 alarmu"
       },
       "camera_voice_volume": {
-        "name": "Hlasitosť hlasu"
+        "name": "Hlasitos\u0165 hlasu"
       },
       "camera_live_speaker_volume": {
-        "name": "Hlasitosť reproduktora"
+        "name": "Hlasitos\u0165 reproduktora"
       },
       "camera_alarm_seconds": {
         "name": "Trvanie poplachu"
       },
       "camera_night_threshold": {
-        "name": "Citlivosť nočného videnia"
+        "name": "Citlivos\u0165 no\u010dn\u00e9ho videnia"
       },
       "camera_cry_detection_level": {
-        "name": "Citlivosť detekcie plaču"
+        "name": "Citlivos\u0165 detekcie pla\u010du"
       },
       "camera_cooldown": {
-        "name": "Prestávka medzi nahrávkami"
+        "name": "Prest\u00e1vka medzi nahr\u00e1vkami"
       },
       "camera_mechanical_ding_dong_duration": {
-        "name": "Trvanie mechanického zvončeka"
+        "name": "Trvanie mechanick\u00e9ho zvon\u010deka"
       },
       "radon_alarm_threshold": {
-        "name": "Prah varovania pred radónom"
+        "name": "Prah varovania pred rad\u00f3nom"
       }
     },
     "select": {
       "alarm_tone": {
-        "name": "Tón budíka"
+        "name": "T\u00f3n bud\u00edka"
       },
       "chirp_tone": {
-        "name": "Cvrlikací tón"
+        "name": "Cvrlikac\u00ed t\u00f3n"
       },
       "reminder_tone": {
-        "name": "Tón pripomenutia"
+        "name": "T\u00f3n pripomenutia"
       },
       "alarm_interval": {
         "name": "Interval alarmu"
       },
       "reminder_time": {
-        "name": "Čas pripomenutia"
+        "name": "\u010cas pripomenutia"
       },
       "mailbox_report_interval": {
-        "name": "Interval hlásenia údajov"
+        "name": "Interval hl\u00e1senia \u00fadajov"
       },
       "temperature_unit": {
         "name": "Jednotka teploty"
       },
       "radon_unit": {
-        "name": "Radónová jednotka"
+        "name": "Rad\u00f3nov\u00e1 jednotka"
       },
       "comfort_type": {
-        "name": "Prispôsobte si úrovne pohodlia"
+        "name": "Prisp\u00f4sobte si \u00farovne pohodlia"
       },
       "led_brightness": {
         "name": "Jas LED"
       },
       "light_motion_on_time": {
-        "name": "Automatické trvanie svetla"
+        "name": "Automatick\u00e9 trvanie svetla"
       },
       "light_scene": {
-        "name": "Svetelná scéna"
+        "name": "Sveteln\u00e1 sc\u00e9na"
       },
       "light_app_on_time": {
-        "name": "Aplikácia včas"
+        "name": "Aplik\u00e1cia v\u010das"
       },
       "camera_language": {
         "name": "Jazyk"
       },
       "camera_recording_resolution": {
-        "name": "Rozlíšenie záznamu"
+        "name": "Rozl\u00ed\u0161enie z\u00e1znamu"
       },
       "camera_motion_sensitivity": {
-        "name": "Citlivosť detekcie",
+        "name": "Citlivos\u0165 detekcie",
         "state": {
-          "high": "Vysoká",
-          "medium": "Stredná",
-          "low": "Nízka",
-          "auto": "Automatická"
+          "high": "Vysok\u00e1",
+          "medium": "Stredn\u00e1",
+          "low": "N\u00edzka",
+          "auto": "Automatick\u00e1"
         }
       },
       "camera_video_seconds": {
@@ -677,177 +683,177 @@
         "name": "Frekvencia blikania"
       },
       "camera_default_codec": {
-        "name": "Predvolený kodek"
+        "name": "Predvolen\u00fd kodek"
       },
       "camera_motion_tracking_mode": {
         "name": "Sledovanie pohybu"
       },
       "camera_night_vision_mode": {
-        "name": "Režim nočného videnia"
+        "name": "Re\u017eim no\u010dn\u00e9ho videnia"
       },
       "camera_cooldown": {
-        "name": "Prestávka medzi nahrávkami v cloude"
+        "name": "Prest\u00e1vka medzi nahr\u00e1vkami v cloude"
       },
       "camera_doorbell_ring_key": {
-        "name": "Tón domového zvončeka"
+        "name": "T\u00f3n domov\u00e9ho zvon\u010deka"
       },
       "camera_auto_power_on_capacity": {
-        "name": "Úroveň batérie na automatické zapnutie"
+        "name": "\u00darove\u0148 bat\u00e9rie na automatick\u00e9 zapnutie"
       },
       "radon_alarm_monitor_days": {
-        "name": "Dni sledovania radónu"
+        "name": "Dni sledovania rad\u00f3nu"
       }
     },
     "switch": {
       "xcg_night_mode": {
-        "name": "Nočný režim"
+        "name": "No\u010dn\u00fd re\u017eim"
       },
       "led_light": {
-        "name": "Indikátor LED"
+        "name": "Indik\u00e1tor LED"
       },
       "light_power": {
         "name": "Svetlo"
       },
       "alarm_enabled": {
-        "name": "Poplach zapnutý"
+        "name": "Poplach zapnut\u00fd"
       },
       "continued_alarm": {
-        "name": "Nepretržitý poplach"
+        "name": "Nepretr\u017eit\u00fd poplach"
       },
       "mail_notice": {
-        "name": "Pripomienka pošty"
+        "name": "Pripomienka po\u0161ty"
       },
       "chirp_tone_enabled": {
-        "name": "Zvukový signál zapnutý"
+        "name": "Zvukov\u00fd sign\u00e1l zapnut\u00fd"
       },
       "reminder_enabled": {
-        "name": "Pripomienka zapnutá"
+        "name": "Pripomienka zapnut\u00e1"
       },
       "reminder_tone_enabled": {
-        "name": "Tón pripomienky zapnutý"
+        "name": "T\u00f3n pripomienky zapnut\u00fd"
       },
       "await_enabled": {
-        "name": "Pohotovostné svetlo zapnuté"
+        "name": "Pohotovostn\u00e9 svetlo zapnut\u00e9"
       },
       "pir_enabled": {
-        "name": "PIR zapnutý"
+        "name": "PIR zapnut\u00fd"
       },
       "sunshine_enabled": {
-        "name": "Detekcia okolitého svetla zapnutá"
+        "name": "Detekcia okolit\u00e9ho svetla zapnut\u00e1"
       },
       "key_sound_enabled": {
-        "name": "Zvuk tlačidiel zapnutý"
+        "name": "Zvuk tla\u010didiel zapnut\u00fd"
       },
       "warning_enabled": {
-        "name": "Varovanie zapnuté"
+        "name": "Varovanie zapnut\u00e9"
       },
       "camera_motion_detection": {
         "name": "Detekcia pohybu"
       },
       "camera_person_detection": {
-        "name": "Detekcia osôb"
+        "name": "Detekcia os\u00f4b"
       },
       "camera_video_recording": {
-        "name": "Nahrávanie videa"
+        "name": "Nahr\u00e1vanie videa"
       },
       "camera_night_vision": {
-        "name": "Automatické nočné videnie"
+        "name": "Automatick\u00e9 no\u010dn\u00e9 videnie"
       },
       "camera_recording_light": {
-        "name": "Stavová LED"
+        "name": "Stavov\u00e1 LED"
       },
       "camera_alarm": {
         "name": "Poplach kamery"
       },
       "camera_mirror_flip": {
-        "name": "Otočenie obrazu"
+        "name": "Oto\u010denie obrazu"
       },
       "camera_antiflicker": {
-        "name": "Potlačenie blikania"
+        "name": "Potla\u010denie blikania"
       },
       "camera_cry_detection": {
-        "name": "Detekcia plaču"
+        "name": "Detekcia pla\u010du"
       },
       "camera_cooldown": {
-        "name": "Prestávka medzi nahrávkami"
+        "name": "Prest\u00e1vka medzi nahr\u00e1vkami"
       },
       "camera_device_call": {
         "name": "Volanie zariadenia"
       },
       "camera_ding_dong": {
-        "name": "Mechanický zvonček"
+        "name": "Mechanick\u00fd zvon\u010dek"
       },
       "camera_motion_tracking": {
         "name": "Sledovanie pohybu"
       },
       "camera_voice_volume": {
-        "name": "Hlasitosť hlasu"
+        "name": "Hlasitos\u0165 hlasu"
       },
       "camera_live_audio": {
-        "name": "Živý zvuk"
+        "name": "\u017div\u00fd zvuk"
       },
       "camera_recording_audio": {
-        "name": "Nahrávanie zvuku"
+        "name": "Nahr\u00e1vanie zvuku"
       },
       "camera_auto_power_on": {
-        "name": "Automatické zapnutie"
+        "name": "Automatick\u00e9 zapnutie"
       },
       "camera_white_light": {
         "name": "Biele svetlo"
       },
       "camera_alarm_when_removed": {
-        "name": "Poplach pri odstránení"
+        "name": "Poplach pri odstr\u00e1nen\u00ed"
       },
       "camera_sleep": {
-        "name": "Režim spánku"
+        "name": "Re\u017eim sp\u00e1nku"
       },
       "camera_ai_notification_person": {
-        "name": "Oznámenie AI: osoba"
+        "name": "Ozn\u00e1menie AI: osoba"
       },
       "camera_ai_notification_pet": {
-        "name": "Oznámenie AI: domáce zviera"
+        "name": "Ozn\u00e1menie AI: dom\u00e1ce zviera"
       },
       "camera_ai_notification_vehicle_enter": {
-        "name": "Oznámenie AI: príchod vozidla"
+        "name": "Ozn\u00e1menie AI: pr\u00edchod vozidla"
       },
       "camera_ai_notification_vehicle_out": {
-        "name": "Oznámenie AI: odchod vozidla"
+        "name": "Ozn\u00e1menie AI: odchod vozidla"
       },
       "camera_ai_notification_vehicle_held_up": {
-        "name": "Oznámenie AI: zaparkované vozidlo"
+        "name": "Ozn\u00e1menie AI: zaparkovan\u00e9 vozidlo"
       },
       "camera_ai_notification_package_exist": {
-        "name": "Oznámenie AI: prítomný balík"
+        "name": "Ozn\u00e1menie AI: pr\u00edtomn\u00fd bal\u00edk"
       },
       "camera_ai_notification_package_drop_off": {
-        "name": "Oznámenie AI: doručenie balíka"
+        "name": "Ozn\u00e1menie AI: doru\u010denie bal\u00edka"
       },
       "camera_ai_notification_package_pick_up": {
-        "name": "Oznámenie AI: vyzdvihnutie balíka"
+        "name": "Ozn\u00e1menie AI: vyzdvihnutie bal\u00edka"
       },
       "camera_ai_notification_other": {
-        "name": "Oznámenie AI: iné"
+        "name": "Ozn\u00e1menie AI: in\u00e9"
       },
       "camera_ai_assistant_person": {
         "name": "Asistent AI: osoba"
       },
       "camera_ai_assistant_pet": {
-        "name": "Asistent AI: domáce zviera"
+        "name": "Asistent AI: dom\u00e1ce zviera"
       },
       "camera_ai_assistant_vehicle": {
         "name": "Asistent AI: vozidlo"
       },
       "camera_ai_assistant_package": {
-        "name": "Asistent AI: balík"
+        "name": "Asistent AI: bal\u00edk"
       },
       "low_temperature_alarm_enabled": {
-        "name": "Alarm nízkej teploty"
+        "name": "Alarm n\u00edzkej teploty"
       },
       "radon_alarm_enabled": {
-        "name": "Režim varovania pred radónom"
+        "name": "Re\u017eim varovania pred rad\u00f3nom"
       },
       "motion_walk_test": {
-        "name": "Test pohybu chôdzou"
+        "name": "Test pohybu ch\u00f4dzou"
       }
     },
     "alarm_control_panel": {
@@ -858,193 +864,193 @@
   },
   "exceptions": {
     "station_unavailable": {
-      "message": "Stanica X-Sense už nie je dostupná"
+      "message": "Stanica X-Sense u\u017e nie je dostupn\u00e1"
     },
     "entity_unavailable": {
-      "message": "Entita X-Sense už nie je dostupná"
+      "message": "Entita X-Sense u\u017e nie je dostupn\u00e1"
     },
     "mqtt_not_connected": {
-      "message": "X-Sense nie je pripojený k MQTT"
+      "message": "X-Sense nie je pripojen\u00fd k MQTT"
     },
     "safe_mode_publish_failed": {
-      "message": "Nepodarilo sa publikovať príkaz režimu zabezpečenia X-Sense"
+      "message": "Nepodarilo sa publikova\u0165 pr\u00edkaz re\u017eimu zabezpe\u010denia X-Sense"
     },
     "force_arm_not_pending": {
-      "message": "Vynútené zabezpečenie X-Sense nečaká na režim {mode}"
+      "message": "Vyn\u00faten\u00e9 zabezpe\u010denie X-Sense ne\u010dak\u00e1 na re\u017eim {mode}"
     },
     "cooldown_state_unknown": {
-      "message": "Stav zapnutia prestávky medzi nahrávkami X-Sense nie je známy"
+      "message": "Stav zapnutia prest\u00e1vky medzi nahr\u00e1vkami X-Sense nie je zn\u00e1my"
     },
     "unsupported_option": {
-      "message": "{option} nie je podporovaná možnosť X-Sense"
+      "message": "{option} nie je podporovan\u00e1 mo\u017enos\u0165 X-Sense"
     },
     "select_not_writable": {
-      "message": "Výber X-Sense nie je možné zapísať"
+      "message": "V\u00fdber X-Sense nie je mo\u017en\u00e9 zap\u00edsa\u0165"
     },
     "invalid_radon_threshold": {
-      "message": "Prahová hodnota radónu X-Sense nie je platná"
+      "message": "Prahov\u00e1 hodnota rad\u00f3nu X-Sense nie je platn\u00e1"
     },
     "range_pair_missing": {
-      "message": "Nastaveniu rozsahu X-Sense chýba párová hodnota"
+      "message": "Nastaveniu rozsahu X-Sense ch\u00fdba p\u00e1rov\u00e1 hodnota"
     },
     "minimum_greater_than_maximum": {
-      "message": "Minimum X-Sense nemôže byť väčšie ako maximum"
+      "message": "Minimum X-Sense nem\u00f4\u017ee by\u0165 v\u00e4\u010d\u0161ie ako maximum"
     },
     "light_power_switch_required": {
-      "message": "X-Sense {service} vyžaduje vypínač napájania svetla"
+      "message": "X-Sense {service} vy\u017eaduje vyp\u00edna\u010d nap\u00e1jania svetla"
     },
     "sbs50_station_required": {
-      "message": "X-Sense {service} vyžaduje stanicu SBS50"
+      "message": "X-Sense {service} vy\u017eaduje stanicu SBS50"
     },
     "ids_missing": {
-      "message": "Chýbajú identifikátory X-Sense {service}"
+      "message": "Ch\u00fdbaj\u00fa identifik\u00e1tory X-Sense {service}"
     },
     "invalid_schedule_time_format": {
-      "message": "Čas rozvrhu X-Sense musí mať formát HH:MM alebo HHMM"
+      "message": "\u010cas rozvrhu X-Sense mus\u00ed ma\u0165 form\u00e1t HH:MM alebo HHMM"
     },
     "schedule_time_out_of_range": {
-      "message": "Čas rozvrhu X-Sense je mimo rozsahu"
+      "message": "\u010cas rozvrhu X-Sense je mimo rozsahu"
     },
     "schedule_weekday_required": {
-      "message": "Rozvrh X-Sense musí obsahovať aspoň jeden deň v týždni"
+      "message": "Rozvrh X-Sense mus\u00ed obsahova\u0165 aspo\u0148 jeden de\u0148 v t\u00fd\u017edni"
     },
     "schedule_weekday_range": {
-      "message": "Dni v týždni rozvrhu X-Sense musia byť od 1 do 7"
+      "message": "Dni v t\u00fd\u017edni rozvrhu X-Sense musia by\u0165 od 1 do 7"
     },
     "ids_required": {
-      "message": "X-Sense {field} musí obsahovať aspoň jeden identifikátor"
+      "message": "X-Sense {field} mus\u00ed obsahova\u0165 aspo\u0148 jeden identifik\u00e1tor"
     },
     "subscription_remove_twice": {
-      "message": "Odber nie je možné odstrániť dvakrát"
+      "message": "Odber nie je mo\u017en\u00e9 odstr\u00e1ni\u0165 dvakr\u00e1t"
     },
     "mqtt_topic_not_string": {
-      "message": "Téma musí byť reťazec"
+      "message": "T\u00e9ma mus\u00ed by\u0165 re\u0165azec"
     },
     "mqtt_error": {
-      "message": "Chyba komunikácie s MQTT: {error}"
+      "message": "Chyba komunik\u00e1cie s MQTT: {error}"
     },
     "recording_cache_failed": {
-      "message": "Do vyrovnávacej pamäte sa nepodarilo uložiť {failed} nahrávok. Stiahnutých bolo {downloaded} nahrávok."
+      "message": "Do vyrovn\u00e1vacej pam\u00e4te sa nepodarilo ulo\u017ei\u0165 {failed} nahr\u00e1vok. Stiahnut\u00fdch bolo {downloaded} nahr\u00e1vok."
     },
     "force_arm_invalid_link": {
-      "message": "Tento odkaz na vynútené zabezpečenie X-Sense je neplatný."
+      "message": "Tento odkaz na vyn\u00faten\u00e9 zabezpe\u010denie X-Sense je neplatn\u00fd."
     },
     "force_arm_request_failed": {
-      "message": "Požiadavka na vynútené zabezpečenie X-Sense zlyhala."
+      "message": "Po\u017eiadavka na vyn\u00faten\u00e9 zabezpe\u010denie X-Sense zlyhala."
     },
     "settings_cloud_required": {
-      "message": "Nastavenia {device} vyžadujú pripojenú cloudovú reláciu X-Sense MQTT."
+      "message": "Nastavenia {device} vy\u017eaduj\u00fa pripojen\u00fa cloudov\u00fa rel\u00e1ciu X-Sense MQTT."
     },
     "settings_pending": {
-      "message": "Zmena nastavení {device} už čaká na potvrdenie."
+      "message": "Zmena nastaven\u00ed {device} u\u017e \u010dak\u00e1 na potvrdenie."
     },
     "settings_disconnected": {
-      "message": "Cloudové MQTT X-Sense sa odpojilo pred uložením nastavení."
+      "message": "Cloudov\u00e9 MQTT X-Sense sa odpojilo pred ulo\u017een\u00edm nastaven\u00ed."
     },
     "broker_rejected": {
-      "message": "SBS50 odmietla konfiguráciu brokera."
+      "message": "SBS50 odmietla konfigur\u00e1ciu brokera."
     },
     "broker_unconfirmed": {
       "message": "SBS50 nepotvrdila nastavenia brokera alebo pripojenie."
     },
     "night_schedule_mqtt_required": {
-      "message": "Nočné plány spárovaných zariadení vyžadujú X-Sense MQTT."
+      "message": "No\u010dn\u00e9 pl\u00e1ny sp\u00e1rovan\u00fdch zariaden\u00ed vy\u017eaduj\u00fa X-Sense MQTT."
     },
     "night_schedule_pending": {
-      "message": "Zmena nočného plánu už čaká na potvrdenie."
+      "message": "Zmena no\u010dn\u00e9ho pl\u00e1nu u\u017e \u010dak\u00e1 na potvrdenie."
     },
     "night_schedule_unconfirmed": {
-      "message": "Detektor nepotvrdil nočný plán."
+      "message": "Detektor nepotvrdil no\u010dn\u00fd pl\u00e1n."
     },
     "setting_unconfirmed": {
       "message": "{device} nepotvrdilo zmenu nastavenia."
     },
     "invalid_sbs0a_setting": {
-      "message": "Neplatné nastavenie SBS0A."
+      "message": "Neplatn\u00e9 nastavenie SBS0A."
     },
     "local_control_unavailable": {
-      "message": "Zodpovedajúce miestne ovládanie MQTT nie je dostupné."
+      "message": "Zodpovedaj\u00face miestne ovl\u00e1danie MQTT nie je dostupn\u00e9."
     },
     "media_no_camera": {
-      "message": "Záznamy X-Sense nie sú dostupné bez podporovanej kamery."
+      "message": "Z\u00e1znamy X-Sense nie s\u00fa dostupn\u00e9 bez podporovanej kamery."
     },
     "media_unknown_camera": {
-      "message": "Neznáma kamera X-Sense."
+      "message": "Nezn\u00e1ma kamera X-Sense."
     },
     "media_unknown_recording": {
-      "message": "Neznámy záznam X-Sense."
+      "message": "Nezn\u00e1my z\u00e1znam X-Sense."
     },
     "media_unknown_identifier": {
-      "message": "Neznámy identifikátor médií záznamov X-Sense."
+      "message": "Nezn\u00e1my identifik\u00e1tor m\u00e9di\u00ed z\u00e1znamov X-Sense."
     },
     "media_invalid_identifier": {
-      "message": "Neplatný identifikátor záznamu X-Sense."
+      "message": "Neplatn\u00fd identifik\u00e1tor z\u00e1znamu X-Sense."
     },
     "media_waiting_sync": {
-      "message": "Záznam X-Sense čaká na synchronizáciu na pozadí."
+      "message": "Z\u00e1znam X-Sense \u010dak\u00e1 na synchroniz\u00e1ciu na pozad\u00ed."
     },
     "media_playback_url_missing": {
-      "message": "URL na prehrávanie záznamu X-Sense nie je dostupná."
+      "message": "URL na prehr\u00e1vanie z\u00e1znamu X-Sense nie je dostupn\u00e1."
     },
     "media_cached_unavailable": {
-      "message": "Záznam vo vyrovnávacej pamäti už nie je dostupný."
+      "message": "Z\u00e1znam vo vyrovn\u00e1vacej pam\u00e4ti u\u017e nie je dostupn\u00fd."
     },
     "media_direct_url_missing": {
-      "message": "Záznam X-Sense neobsahoval priamu URL média."
+      "message": "Z\u00e1znam X-Sense neobsahoval priamu URL m\u00e9dia."
     },
     "media_not_playable": {
-      "message": "Záznam X-Sense nebol médiom prehrateľným v prehliadači."
+      "message": "Z\u00e1znam X-Sense nebol m\u00e9diom prehrate\u013en\u00fdm v prehliada\u010di."
     },
     "media_not_hls": {
-      "message": "Priamy záznam X-Sense nebol zoznamom skladieb HLS."
+      "message": "Priamy z\u00e1znam X-Sense nebol zoznamom skladieb HLS."
     },
     "media_cache_failed": {
-      "message": "Záznam X-Sense sa nepodarilo uložiť do vyrovnávacej pamäti ako médium."
+      "message": "Z\u00e1znam X-Sense sa nepodarilo ulo\u017ei\u0165 do vyrovn\u00e1vacej pam\u00e4ti ako m\u00e9dium."
     },
     "media_hls_cache_failed": {
-      "message": "Záznam HLS X-Sense sa nepodarilo uložiť do vyrovnávacej pamäti ako médium."
+      "message": "Z\u00e1znam HLS X-Sense sa nepodarilo ulo\u017ei\u0165 do vyrovn\u00e1vacej pam\u00e4ti ako m\u00e9dium."
     },
     "media_hls_cache_empty": {
-      "message": "Vyrovnávacia pamäť záznamu HLS X-Sense nevytvorila médium."
+      "message": "Vyrovn\u00e1vacia pam\u00e4\u0165 z\u00e1znamu HLS X-Sense nevytvorila m\u00e9dium."
     },
     "media_hls_segment_failed": {
-      "message": "Úvodný segment záznamu HLS X-Sense sa nepodarilo pripraviť na prehrávanie."
+      "message": "\u00davodn\u00fd segment z\u00e1znamu HLS X-Sense sa nepodarilo pripravi\u0165 na prehr\u00e1vanie."
     },
     "webrtc_unsupported": {
       "message": "Kamera nepodporuje X-Sense WebRTC."
     },
     "webrtc_ticket_unavailable": {
-      "message": "Nepodarilo sa získať lístok X-Sense WebRTC."
+      "message": "Nepodarilo sa z\u00edska\u0165 l\u00edstok X-Sense WebRTC."
     },
     "webrtc_ticket_invalid": {
-      "message": "Nepodarilo sa spracovať lístok X-Sense WebRTC."
+      "message": "Nepodarilo sa spracova\u0165 l\u00edstok X-Sense WebRTC."
     },
     "webrtc_ticket_expired": {
-      "message": "Platnosť lístka X-Sense WebRTC vypršala."
+      "message": "Platnos\u0165 l\u00edstka X-Sense WebRTC vypr\u0161ala."
     },
     "webrtc_start_failed": {
       "message": "Spustenie X-Sense WebRTC zlyhalo: {error}"
     },
     "force_arm_not_pending_home": {
-      "message": "Vynútené zabezpečenie X-Sense nečaká na režim Doma"
+      "message": "Vyn\u00faten\u00e9 zabezpe\u010denie X-Sense ne\u010dak\u00e1 na re\u017eim Doma"
     },
     "force_arm_not_pending_away": {
-      "message": "Vynútené zabezpečenie X-Sense nečaká na režim Mimo domu"
+      "message": "Vyn\u00faten\u00e9 zabezpe\u010denie X-Sense ne\u010dak\u00e1 na re\u017eim Mimo domu"
     },
     "mqtt_subscription_rejected": {
-      "message": "Odber MQTT bol odmietnutý."
+      "message": "Odber MQTT bol odmietnut\u00fd."
     },
     "fire_drill_firmware_required": {
-      "message": "Cvičenie požiarneho poplachu vyžaduje firmvér {station} {version} alebo novší."
+      "message": "Cvi\u010denie po\u017eiarneho poplachu vy\u017eaduje firmv\u00e9r {station} {version} alebo nov\u0161\u00ed."
     },
     "broker_firmware_required": {
-      "message": "Miestne MQTT vyžaduje firmvér SBS50 {version} alebo novší."
+      "message": "Miestne MQTT vy\u017eaduje firmv\u00e9r SBS50 {version} alebo nov\u0161\u00ed."
     },
     "cloud_command_local_only": {
-      "message": "Cvičenie požiarneho poplachu je cloudový príkaz, nedostupný v režime iba miestneho MQTT."
+      "message": "Cvi\u010denie po\u017eiarneho poplachu je cloudov\u00fd pr\u00edkaz, nedostupn\u00fd v re\u017eime iba miestneho MQTT."
     },
     "mute_co_state_unsafe": {
-      "message": "Poplach {model} nemožno pri hlásenom stave CO stíšiť."
+      "message": "Poplach {model} nemo\u017eno pri hl\u00e1senom stave CO st\u00ed\u0161i\u0165."
     }
   },
   "selector": {
@@ -1068,8 +1074,8 @@
     },
     "recording_cache_mode": {
       "options": {
-        "playback_only": "Iba prehrávanie",
-        "retained": "Uchovávať miestne nahrávky"
+        "playback_only": "Iba prehr\u00e1vanie",
+        "retained": "Uchov\u00e1va\u0165 miestne nahr\u00e1vky"
       }
     },
     "force_arm_mode": {
@@ -1081,19 +1087,19 @@
     "drill_alarm_type": {
       "options": {
         "smoke": "Dym",
-        "co": "Nácvik poplachu oxidu uhoľnatého",
-        "gas": "Nácvik plynového poplachu"
+        "co": "N\u00e1cvik poplachu oxidu uho\u013enat\u00e9ho",
+        "gas": "N\u00e1cvik plynov\u00e9ho poplachu"
       }
     }
   },
   "services": {
     "start_fire_drill": {
-      "name": "Spustiť požiarne cvičenie",
-      "description": "Spustí cvičný poplach cez kompatibilný detektor. Prepojené alarmy môžu zaznieť; vyžaduje sa prístup ku cloudu.",
+      "name": "Spusti\u0165 po\u017eiarne cvi\u010denie",
+      "description": "Spust\u00ed cvi\u010dn\u00fd poplach cez kompatibiln\u00fd detektor. Prepojen\u00e9 alarmy m\u00f4\u017eu zaznie\u0165; vy\u017eaduje sa pr\u00edstup ku cloudu.",
       "fields": {
         "duration": {
-          "name": "Trvanie v sekundách",
-          "description": "Trvanie v sekundách: 30, 60, 90, 120, 180, 300."
+          "name": "Trvanie v sekund\u00e1ch",
+          "description": "Trvanie v sekund\u00e1ch: 30, 60, 90, 120, 180, 300."
         },
         "alarm_type": {
           "name": "Typ poplachu",
@@ -1102,8 +1108,8 @@
       }
     },
     "stop_fire_drill": {
-      "name": "Zastaviť požiarne cvičenie",
-      "description": "Zastaviť cvičenie SBS50/SBS0A/Wi-Fi, nie stíšiť skutočný dymový alarm.",
+      "name": "Zastavi\u0165 po\u017eiarne cvi\u010denie",
+      "description": "Zastavi\u0165 cvi\u010denie SBS50/SBS0A/Wi-Fi, nie st\u00ed\u0161i\u0165 skuto\u010dn\u00fd dymov\u00fd alarm.",
       "fields": {
         "alarm_type": {
           "name": "Typ poplachu"
@@ -1111,340 +1117,340 @@
       }
     },
     "set_night_schedule": {
-      "name": "Nočný režim",
-      "description": "Nočný režim: Stav zapnutia; Čas začiatku (HH:MM alebo HHMM); Čas konca (HH:MM alebo HHMM); Dni v týždni (1 = nedeľa, 7 = sobota).",
+      "name": "No\u010dn\u00fd re\u017eim",
+      "description": "No\u010dn\u00fd re\u017eim: Stav zapnutia; \u010cas za\u010diatku (HH:MM alebo HHMM); \u010cas konca (HH:MM alebo HHMM); Dni v t\u00fd\u017edni (1 = nede\u013ea, 7 = sobota).",
       "fields": {
         "enabled": {
           "name": "Stav zapnutia"
         },
         "start_time": {
-          "name": "Čas začiatku (HH:MM alebo HHMM)"
+          "name": "\u010cas za\u010diatku (HH:MM alebo HHMM)"
         },
         "end_time": {
-          "name": "Čas konca (HH:MM alebo HHMM)"
+          "name": "\u010cas konca (HH:MM alebo HHMM)"
         },
         "days": {
-          "name": "Dni v týždni (1 = nedeľa, 7 = sobota)"
+          "name": "Dni v t\u00fd\u017edni (1 = nede\u013ea, 7 = sobota)"
         }
       }
     },
     "force_arm": {
       "fields": {
         "mode": {
-          "name": "Režim zabezpečenia"
+          "name": "Re\u017eim zabezpe\u010denia"
         }
       },
-      "name": "Vynútiť zabezpečenie",
-      "description": "Potvrďte čakajúcu požiadavku na zabezpečenie v režime Doma alebo Mimo domu zablokovanú otvorenými senzormi. Otvorené senzory sa obídu."
+      "name": "Vyn\u00fati\u0165 zabezpe\u010denie",
+      "description": "Potvr\u010fte \u010dakaj\u00facu po\u017eiadavku na zabezpe\u010denie v re\u017eime Doma alebo Mimo domu zablokovan\u00fa otvoren\u00fdmi senzormi. Otvoren\u00e9 senzory sa ob\u00eddu."
     },
     "force_arm_now": {
       "fields": {
         "mode": {
-          "name": "Režim zabezpečenia"
+          "name": "Re\u017eim zabezpe\u010denia"
         }
       },
-      "name": "Vynútiť zabezpečenie teraz",
-      "description": "Okamžite zabezpečte systém v režime Doma alebo Mimo domu s obídením otvorených senzorov bez žiadosti o potvrdenie."
+      "name": "Vyn\u00fati\u0165 zabezpe\u010denie teraz",
+      "description": "Okam\u017eite zabezpe\u010dte syst\u00e9m v re\u017eime Doma alebo Mimo domu s ob\u00edden\u00edm otvoren\u00fdch senzorov bez \u017eiadosti o potvrdenie."
     },
     "trigger_sos": {
-      "name": "Spustiť alarm SOS",
-      "description": "Okamžite spustite alarm SOS zariadenia SBS50."
+      "name": "Spusti\u0165 alarm SOS",
+      "description": "Okam\u017eite spustite alarm SOS zariadenia SBS50."
     },
     "cancel_sos": {
-      "name": "Zrušiť alarm SOS",
-      "description": "Zrušte aktívny alarm SOS zariadenia SBS50."
+      "name": "Zru\u0161i\u0165 alarm SOS",
+      "description": "Zru\u0161te akt\u00edvny alarm SOS zariadenia SBS50."
     },
     "cancel_alarm": {
-      "name": "Zrušiť aktívny alarm",
-      "description": "Zrušte aktívny alarm senzora zariadenia SBS50."
+      "name": "Zru\u0161i\u0165 akt\u00edvny alarm",
+      "description": "Zru\u0161te akt\u00edvny alarm senzora zariadenia SBS50."
     },
     "set_sos_sound": {
       "fields": {
         "audible": {
-          "name": "Zvukový alarm SOS"
+          "name": "Zvukov\u00fd alarm SOS"
         }
       },
-      "name": "Nastaviť zvuk SOS",
-      "description": "Vyberte, či SOS používa iba blikajúce svetlá alebo spustí aj zvukovú signalizáciu."
+      "name": "Nastavi\u0165 zvuk SOS",
+      "description": "Vyberte, \u010di SOS pou\u017e\u00edva iba blikaj\u00face svetl\u00e1 alebo spust\u00ed aj zvukov\u00fa signaliz\u00e1ciu."
     },
     "refresh_recordings": {
       "fields": {
         "entry_id": {
-          "name": "ID položky konfigurácie",
-          "description": "Nechajte prázdne, ak chcete použiť pre všetky účty X-Sense."
+          "name": "ID polo\u017eky konfigur\u00e1cie",
+          "description": "Nechajte pr\u00e1zdne, ak chcete pou\u017ei\u0165 pre v\u0161etky \u00fa\u010dty X-Sense."
         }
       },
-      "name": "Obnoviť nahrávky",
-      "description": "Obnovte index nahrávok kamier používaný bočným panelom a prehliadačom médií."
+      "name": "Obnovi\u0165 nahr\u00e1vky",
+      "description": "Obnovte index nahr\u00e1vok kamier pou\u017e\u00edvan\u00fd bo\u010dn\u00fdm panelom a prehliada\u010dom m\u00e9di\u00ed."
     },
     "cache_recordings": {
       "fields": {
         "entry_id": {
-          "name": "ID položky konfigurácie",
-          "description": "Nechajte prázdne, ak chcete použiť pre všetky účty X-Sense."
+          "name": "ID polo\u017eky konfigur\u00e1cie",
+          "description": "Nechajte pr\u00e1zdne, ak chcete pou\u017ei\u0165 pre v\u0161etky \u00fa\u010dty X-Sense."
         }
       },
-      "name": "Uložiť nahrávky do vyrovnávacej pamäte",
-      "description": "Stiahnite nahrávky kamier na miestne uchovávanie. Vyžaduje režim Uchovávať miestne nahrávky."
+      "name": "Ulo\u017ei\u0165 nahr\u00e1vky do vyrovn\u00e1vacej pam\u00e4te",
+      "description": "Stiahnite nahr\u00e1vky kamier na miestne uchov\u00e1vanie. Vy\u017eaduje re\u017eim Uchov\u00e1va\u0165 miestne nahr\u00e1vky."
     },
     "clear_recordings_cache": {
       "fields": {
         "entry_id": {
-          "name": "ID položky konfigurácie",
-          "description": "Nechajte prázdne, ak chcete použiť pre všetky účty X-Sense."
+          "name": "ID polo\u017eky konfigur\u00e1cie",
+          "description": "Nechajte pr\u00e1zdne, ak chcete pou\u017ei\u0165 pre v\u0161etky \u00fa\u010dty X-Sense."
         }
       },
-      "name": "Vymazať vyrovnávaciu pamäť nahrávok",
-      "description": "Odstráňte miestne indexy nahrávok, videá a miniatúry. Nahrávky v cloude a na karte SD zostanú nezmenené."
+      "name": "Vymaza\u0165 vyrovn\u00e1vaciu pam\u00e4\u0165 nahr\u00e1vok",
+      "description": "Odstr\u00e1\u0148te miestne indexy nahr\u00e1vok, vide\u00e1 a miniat\u00fary. Nahr\u00e1vky v cloude a na karte SD zostan\u00fa nezmenen\u00e9."
     },
     "query_light_schedules": {
-      "name": "Načítať plány osvetlenia",
-      "description": "Načítajte plány osvetlenia. Ako cieľ vyberte vypínač napájania osvetlenia SBS50."
+      "name": "Na\u010d\u00edta\u0165 pl\u00e1ny osvetlenia",
+      "description": "Na\u010d\u00edtajte pl\u00e1ny osvetlenia. Ako cie\u013e vyberte vyp\u00edna\u010d nap\u00e1jania osvetlenia SBS50."
     },
     "create_light_schedule": {
       "fields": {
         "name": {
-          "name": "Zobrazovaný názov"
+          "name": "Zobrazovan\u00fd n\u00e1zov"
         },
         "start_time": {
-          "name": "Čas začiatku (HH:MM alebo HHMM)"
+          "name": "\u010cas za\u010diatku (HH:MM alebo HHMM)"
         },
         "end_time": {
-          "name": "Čas konca (HH:MM alebo HHMM)"
+          "name": "\u010cas konca (HH:MM alebo HHMM)"
         },
         "week_days": {
-          "name": "Dni v týždni (1 = nedeľa, 7 = sobota)"
+          "name": "Dni v t\u00fd\u017edni (1 = nede\u013ea, 7 = sobota)"
         },
         "enabled": {
           "name": "Stav zapnutia"
         },
         "time_zone": {
-          "name": "Časové pásmo"
+          "name": "\u010casov\u00e9 p\u00e1smo"
         }
       },
-      "name": "Vytvoriť plán osvetlenia",
-      "description": "Vytvorte plán osvetlenia. Ako cieľ vyberte vypínač napájania osvetlenia SBS50."
+      "name": "Vytvori\u0165 pl\u00e1n osvetlenia",
+      "description": "Vytvorte pl\u00e1n osvetlenia. Ako cie\u013e vyberte vyp\u00edna\u010d nap\u00e1jania osvetlenia SBS50."
     },
     "update_light_schedule": {
       "fields": {
         "schedule_id": {
-          "name": "Identifikátor plánu"
+          "name": "Identifik\u00e1tor pl\u00e1nu"
         },
         "start_time": {
-          "name": "Čas začiatku (HH:MM alebo HHMM)"
+          "name": "\u010cas za\u010diatku (HH:MM alebo HHMM)"
         },
         "end_time": {
-          "name": "Čas konca (HH:MM alebo HHMM)"
+          "name": "\u010cas konca (HH:MM alebo HHMM)"
         },
         "week_days": {
-          "name": "Dni v týždni (1 = nedeľa, 7 = sobota)"
+          "name": "Dni v t\u00fd\u017edni (1 = nede\u013ea, 7 = sobota)"
         },
         "enabled": {
           "name": "Stav zapnutia"
         },
         "time_zone": {
-          "name": "Časové pásmo"
+          "name": "\u010casov\u00e9 p\u00e1smo"
         }
       },
-      "name": "Aktualizovať plán osvetlenia",
-      "description": "Aktualizujte plán osvetlenia. Ako cieľ vyberte vypínač napájania osvetlenia SBS50."
+      "name": "Aktualizova\u0165 pl\u00e1n osvetlenia",
+      "description": "Aktualizujte pl\u00e1n osvetlenia. Ako cie\u013e vyberte vyp\u00edna\u010d nap\u00e1jania osvetlenia SBS50."
     },
     "rename_light_schedule": {
       "fields": {
         "schedule_id": {
-          "name": "Identifikátor plánu"
+          "name": "Identifik\u00e1tor pl\u00e1nu"
         },
         "name": {
-          "name": "Zobrazovaný názov"
+          "name": "Zobrazovan\u00fd n\u00e1zov"
         }
       },
-      "name": "Premenovať plán osvetlenia",
-      "description": "Premenujte plán osvetlenia. Ako cieľ vyberte vypínač napájania osvetlenia SBS50."
+      "name": "Premenova\u0165 pl\u00e1n osvetlenia",
+      "description": "Premenujte pl\u00e1n osvetlenia. Ako cie\u013e vyberte vyp\u00edna\u010d nap\u00e1jania osvetlenia SBS50."
     },
     "delete_light_schedule": {
       "fields": {
         "schedule_id": {
-          "name": "Identifikátor plánu"
+          "name": "Identifik\u00e1tor pl\u00e1nu"
         }
       },
-      "name": "Odstrániť plán osvetlenia",
-      "description": "Odstráňte plán osvetlenia. Ako cieľ vyberte vypínač napájania osvetlenia SBS50."
+      "name": "Odstr\u00e1ni\u0165 pl\u00e1n osvetlenia",
+      "description": "Odstr\u00e1\u0148te pl\u00e1n osvetlenia. Ako cie\u013e vyberte vyp\u00edna\u010d nap\u00e1jania osvetlenia SBS50."
     },
     "query_mailbox_schedules": {
-      "name": "Pripomienka pošty (SMA0A): Query mailbox schedules",
-      "description": "Pripomienka pošty (SMA0A). Query schedules. Target the SMA0A Mail Notice switch."
+      "name": "Pripomienka po\u0161ty (SMA0A): Query mailbox schedules",
+      "description": "Pripomienka po\u0161ty (SMA0A). Query schedules. Target the SMA0A Mail Notice switch."
     },
     "create_mailbox_schedule": {
-      "name": "Pripomienka pošty (SMA0A): Create mailbox schedule",
-      "description": "Pripomienka pošty (SMA0A). Create a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "Pripomienka po\u0161ty (SMA0A): Create mailbox schedule",
+      "description": "Pripomienka po\u0161ty (SMA0A). Create a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "name": {
-          "name": "Zobrazovaný názov"
+          "name": "Zobrazovan\u00fd n\u00e1zov"
         },
         "start_time": {
-          "name": "Čas začiatku (HH:MM alebo HHMM)"
+          "name": "\u010cas za\u010diatku (HH:MM alebo HHMM)"
         },
         "end_time": {
-          "name": "Čas konca (HH:MM alebo HHMM)"
+          "name": "\u010cas konca (HH:MM alebo HHMM)"
         },
         "week_days": {
-          "name": "Dni v týždni (1 = nedeľa, 7 = sobota)"
+          "name": "Dni v t\u00fd\u017edni (1 = nede\u013ea, 7 = sobota)"
         },
         "enabled": {
           "name": "Stav zapnutia"
         },
         "time_zone": {
-          "name": "Časové pásmo"
+          "name": "\u010casov\u00e9 p\u00e1smo"
         }
       }
     },
     "update_mailbox_schedule": {
-      "name": "Pripomienka pošty (SMA0A): Update mailbox schedule",
-      "description": "Pripomienka pošty (SMA0A). Update a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "Pripomienka po\u0161ty (SMA0A): Update mailbox schedule",
+      "description": "Pripomienka po\u0161ty (SMA0A). Update a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "schedule_id": {
-          "name": "Identifikátor plánu"
+          "name": "Identifik\u00e1tor pl\u00e1nu"
         },
         "start_time": {
-          "name": "Čas začiatku (HH:MM alebo HHMM)"
+          "name": "\u010cas za\u010diatku (HH:MM alebo HHMM)"
         },
         "end_time": {
-          "name": "Čas konca (HH:MM alebo HHMM)"
+          "name": "\u010cas konca (HH:MM alebo HHMM)"
         },
         "week_days": {
-          "name": "Dni v týždni (1 = nedeľa, 7 = sobota)"
+          "name": "Dni v t\u00fd\u017edni (1 = nede\u013ea, 7 = sobota)"
         },
         "enabled": {
           "name": "Stav zapnutia"
         },
         "time_zone": {
-          "name": "Časové pásmo"
+          "name": "\u010casov\u00e9 p\u00e1smo"
         }
       }
     },
     "rename_mailbox_schedule": {
-      "name": "Pripomienka pošty (SMA0A): Rename mailbox schedule",
-      "description": "Pripomienka pošty (SMA0A). Rename a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "Pripomienka po\u0161ty (SMA0A): Rename mailbox schedule",
+      "description": "Pripomienka po\u0161ty (SMA0A). Rename a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "schedule_id": {
-          "name": "Identifikátor plánu"
+          "name": "Identifik\u00e1tor pl\u00e1nu"
         },
         "name": {
-          "name": "Zobrazovaný názov"
+          "name": "Zobrazovan\u00fd n\u00e1zov"
         }
       }
     },
     "delete_mailbox_schedule": {
-      "name": "Pripomienka pošty (SMA0A): Delete mailbox schedule",
-      "description": "Pripomienka pošty (SMA0A). Delete a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "Pripomienka po\u0161ty (SMA0A): Delete mailbox schedule",
+      "description": "Pripomienka po\u0161ty (SMA0A). Delete a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "schedule_id": {
-          "name": "Identifikátor plánu"
+          "name": "Identifik\u00e1tor pl\u00e1nu"
         }
       }
     },
     "query_light_groups": {
-      "name": "Načítať skupiny osvetlenia",
-      "description": "Načítajte skupiny osvetlenia. Ako cieľ vyberte vypínač napájania osvetlenia SBS50."
+      "name": "Na\u010d\u00edta\u0165 skupiny osvetlenia",
+      "description": "Na\u010d\u00edtajte skupiny osvetlenia. Ako cie\u013e vyberte vyp\u00edna\u010d nap\u00e1jania osvetlenia SBS50."
     },
     "create_light_group": {
       "fields": {
         "name": {
-          "name": "Zobrazovaný názov"
+          "name": "Zobrazovan\u00fd n\u00e1zov"
         }
       },
-      "name": "Vytvoriť skupinu osvetlenia",
-      "description": "Vytvorte skupinu osvetlenia. Ako cieľ vyberte vypínač napájania osvetlenia SBS50."
+      "name": "Vytvori\u0165 skupinu osvetlenia",
+      "description": "Vytvorte skupinu osvetlenia. Ako cie\u013e vyberte vyp\u00edna\u010d nap\u00e1jania osvetlenia SBS50."
     },
     "rename_light_group": {
       "fields": {
         "group_id": {
-          "name": "Identifikátor skupiny"
+          "name": "Identifik\u00e1tor skupiny"
         },
         "name": {
-          "name": "Zobrazovaný názov"
+          "name": "Zobrazovan\u00fd n\u00e1zov"
         }
       },
-      "name": "Premenovať skupinu osvetlenia",
-      "description": "Premenujte skupinu osvetlenia. Ako cieľ vyberte vypínač napájania osvetlenia SBS50."
+      "name": "Premenova\u0165 skupinu osvetlenia",
+      "description": "Premenujte skupinu osvetlenia. Ako cie\u013e vyberte vyp\u00edna\u010d nap\u00e1jania osvetlenia SBS50."
     },
     "update_light_group_timer": {
       "fields": {
         "group_id": {
-          "name": "Identifikátor skupiny"
+          "name": "Identifik\u00e1tor skupiny"
         },
         "timer": {
-          "name": "Typ časovača (pirTime alebo appTime)"
+          "name": "Typ \u010dasova\u010da (pirTime alebo appTime)"
         },
         "value": {
-          "name": "Hodnota časovača"
+          "name": "Hodnota \u010dasova\u010da"
         }
       },
-      "name": "Aktualizovať časovač skupiny osvetlenia",
-      "description": "Aktualizujte časovač skupiny osvetlenia. Ako cieľ vyberte vypínač napájania osvetlenia SBS50."
+      "name": "Aktualizova\u0165 \u010dasova\u010d skupiny osvetlenia",
+      "description": "Aktualizujte \u010dasova\u010d skupiny osvetlenia. Ako cie\u013e vyberte vyp\u00edna\u010d nap\u00e1jania osvetlenia SBS50."
     },
     "bind_light_group": {
       "fields": {
         "name": {
-          "name": "Zobrazovaný názov"
+          "name": "Zobrazovan\u00fd n\u00e1zov"
         },
         "device_ids": {
-          "name": "Identifikátory zariadení"
+          "name": "Identifik\u00e1tory zariaden\u00ed"
         }
       },
-      "name": "Priradiť skupinu osvetlenia",
-      "description": "Priraďte skupinu osvetlenia. Ako cieľ vyberte vypínač napájania osvetlenia SBS50."
+      "name": "Priradi\u0165 skupinu osvetlenia",
+      "description": "Prira\u010fte skupinu osvetlenia. Ako cie\u013e vyberte vyp\u00edna\u010d nap\u00e1jania osvetlenia SBS50."
     },
     "delete_light_group": {
       "fields": {
         "group_id": {
-          "name": "Identifikátor skupiny"
+          "name": "Identifik\u00e1tor skupiny"
         }
       },
-      "name": "Odstrániť skupinu osvetlenia",
-      "description": "Odstráňte skupinu osvetlenia. Ako cieľ vyberte vypínač napájania osvetlenia SBS50."
+      "name": "Odstr\u00e1ni\u0165 skupinu osvetlenia",
+      "description": "Odstr\u00e1\u0148te skupinu osvetlenia. Ako cie\u013e vyberte vyp\u00edna\u010d nap\u00e1jania osvetlenia SBS50."
     },
     "remove_light_group_devices": {
       "fields": {
         "device_ids": {
-          "name": "Identifikátory zariadení"
+          "name": "Identifik\u00e1tory zariaden\u00ed"
         }
       },
-      "name": "Odstrániť zariadenia zo skupiny osvetlenia",
-      "description": "Odstráňte zariadenia zo skupiny osvetlenia. Ako cieľ vyberte vypínač napájania osvetlenia SBS50."
+      "name": "Odstr\u00e1ni\u0165 zariadenia zo skupiny osvetlenia",
+      "description": "Odstr\u00e1\u0148te zariadenia zo skupiny osvetlenia. Ako cie\u013e vyberte vyp\u00edna\u010d nap\u00e1jania osvetlenia SBS50."
     },
     "set_light_group_power": {
       "fields": {
         "group_id": {
-          "name": "Identifikátor skupiny"
+          "name": "Identifik\u00e1tor skupiny"
         },
         "device_ids": {
-          "name": "Sériové čísla zariadení"
+          "name": "S\u00e9riov\u00e9 \u010d\u00edsla zariaden\u00ed"
         },
         "enabled": {
           "name": "Stav zapnutia"
         }
       },
-      "name": "Zapnúť alebo vypnúť skupinu osvetlenia",
-      "description": "Zapnite alebo vypnite skupinu osvetlenia. Ako cieľ vyberte vypínač napájania osvetlenia SBS50."
+      "name": "Zapn\u00fa\u0165 alebo vypn\u00fa\u0165 skupinu osvetlenia",
+      "description": "Zapnite alebo vypnite skupinu osvetlenia. Ako cie\u013e vyberte vyp\u00edna\u010d nap\u00e1jania osvetlenia SBS50."
     }
   },
   "issues": {
     "unprovided_backup_entities": {
-      "title": "Skontrolujte importované entity X-Sense",
-      "description": "Tieto entity neboli pri importe dostupné. Ich nastavenia a odkazy boli zachované:\n\n{entities}\n\nSkontrolujte súvisiace automatizácie, skripty a panely. Nepotrebné entity odstráňte sami v Nastavenia > Zariadenia a služby > Entity. Odstránenie neaktualizuje odkazy. Nič sa neodstraňuje automaticky."
+      "title": "Skontrolujte importovan\u00e9 entity X-Sense",
+      "description": "Tieto entity neboli pri importe dostupn\u00e9. Ich nastavenia a odkazy boli zachovan\u00e9:\n\n{entities}\n\nSkontrolujte s\u00favisiace automatiz\u00e1cie, skripty a panely. Nepotrebn\u00e9 entity odstr\u00e1\u0148te sami v Nastavenia > Zariadenia a slu\u017eby > Entity. Odstr\u00e1nenie neaktualizuje odkazy. Ni\u010d sa neodstra\u0148uje automaticky."
     }
   },
   "config_panel": {
     "media": {
-      "recordings_title": "Záznamy X-Sense",
-      "no_cached_recordings": "Zatiaľ sa nenašli žiadne záznamy vo vyrovnávacej pamäti",
-      "no_clips": "Žiadne klipy",
-      "no_sd_cameras": "Nenašli sa kamery X-Sense podporujúce záznam na SD kartu.",
-      "stale_cache": "Používa sa zastaraná vyrovnávacia pamäť záznamov: {error}",
-      "refresh_failed": "Záznamy X-Sense sa nepodarilo obnoviť: {error}",
-      "not_configured": "Nie je nakonfigurovaný žiadny účet X-Sense.",
-      "no_cameras_found_sentence": "Nenašli sa žiadne kamery."
+      "recordings_title": "Z\u00e1znamy X-Sense",
+      "no_cached_recordings": "Zatia\u013e sa nena\u0161li \u017eiadne z\u00e1znamy vo vyrovn\u00e1vacej pam\u00e4ti",
+      "no_clips": "\u017diadne klipy",
+      "no_sd_cameras": "Nena\u0161li sa kamery X-Sense podporuj\u00face z\u00e1znam na SD kartu.",
+      "stale_cache": "Pou\u017e\u00edva sa zastaran\u00e1 vyrovn\u00e1vacia pam\u00e4\u0165 z\u00e1znamov: {error}",
+      "refresh_failed": "Z\u00e1znamy X-Sense sa nepodarilo obnovi\u0165: {error}",
+      "not_configured": "Nie je nakonfigurovan\u00fd \u017eiadny \u00fa\u010det X-Sense.",
+      "no_cameras_found_sentence": "Nena\u0161li sa \u017eiadne kamery."
     }
   }
 }
