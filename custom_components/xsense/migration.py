@@ -117,17 +117,21 @@ def _registry_serial_tokens(device):
 
 def _resolve_current_device_for_export_entity(old, source, current):
     """Match export entities to the current registry device when IDs rolled."""
+    device_id = old.get("device_id")
+    if not device_id:
+        return None
     old_devices = {item["id"]: item for item in source["devices"]}
-    parent = old_devices.get(old.get("device_id"))
-    if parent is not None:
-        identifiers = _xsense_identifier_set(parent)
-        if identifiers:
-            matches = [
-                item for item in current["devices"]
-                if identifiers & _xsense_identifier_set(item)
-            ]
-            if len(matches) == 1:
-                return matches[0]
+    parent = old_devices.get(device_id)
+    if parent is None:
+        return None
+    identifiers = _xsense_identifier_set(parent)
+    if identifiers:
+        matches = [
+            item for item in current["devices"]
+            if identifiers & _xsense_identifier_set(item)
+        ]
+        if len(matches) == 1:
+            return matches[0]
     serial = _serial_prefix_from_unique_id(old.get("unique_id"))
     if serial is None:
         return None

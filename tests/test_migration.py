@@ -407,8 +407,7 @@ def test_unprovided_matches_device_after_route_identifier_rollover():
     planned, pending = unprovided_entity_snapshot(source, current, set())
     assert len(pending) == 1
     assert pending[0]["entity_id"] == old["entity_id"]
-    plan = build_plan(source, planned, set())
-    assert plan["operations"][1]["apply"]["new_entity_id"] == old["entity_id"]
+    assert pending[0]["device_id"] == current["devices"][0]["id"]
 
 
 
