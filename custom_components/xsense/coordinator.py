@@ -24,7 +24,12 @@ from homeassistant.helpers.event import async_call_later, async_track_time_inter
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from homeassistant.util.logging import catch_log_exception
 
+from .python_xsense.entity_map import _SECOND_GENERATION_HUB_TYPES
 from .callback_timing import CallbackTiming, StateWriteProbe
+
+
+def _second_generation_hub(station) -> bool:
+    return getattr(station, "type", None) in _SECOND_GENERATION_HUB_TYPES
 from .errors import xsense_error
 from .const import (
     CAMERA_AI_HISTORY_SCAN_INTERVAL,
@@ -1065,7 +1070,7 @@ class XSenseDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     if include_state_update and not is_camera_entity(s):
                         await self.xsense.get_station_state(s)
                         await self._async_refresh_station_state(s)
-                    if include_state_update and s.type == "SBS50":
+                    if include_state_update and _second_generation_hub(s):
                         await self._update_safe_mode(s)
                         if s.online is False:
                             await self._async_reconcile_station_online(s)
@@ -1636,7 +1641,7 @@ class XSenseDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 _merge_camera_metadata(cached, existing)
 
     async def _async_refresh_station_state(self, station) -> None:
-        """Reconcile active alarms against the fresh SBS50 main-page shadow."""
+        """Reconcile active alarms against the fresh second-gen main-page shadow."""
         hass = getattr(self, "hass", None)
         if station.type == "XR0A-iR" and "recorder" in getattr(getattr(hass, "config", None), "components", ()):
             from .history_statistics import XSenseHistoryStatistics
@@ -1645,7 +1650,7 @@ class XSenseDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 self._history_statistics = XSenseHistoryStatistics(hass)
             self.xsense.environment_history_callback = self._history_statistics.async_import_page
         active = self.active_intrusion_sensors
-        snapshot = active.get(station.sn) if station.type == "SBS50" else None
+        snapshot = active.get(station.sn) if _second_generation_hub(station) else None
         reported = await self.xsense.get_state(station)
         # An alarm notice received while polling is newer than this snapshot.
         if not snapshot or active.get(station.sn) is not snapshot:
@@ -1988,9 +1993,9 @@ class XSenseDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     timestamps[client_id] = timestamp
                 station._xsense_presence_revision = object()
                 online = event_type == "connected"
-                is_sbs50 = getattr(station, "type", None) == "SBS50"
+                is_second_gen_hub = _second_generation_hub(station)
                 unchanged = (
-                    is_sbs50
+                    is_second_gen_hub
                     and station.online is online
                     and getattr(station, "_online_from_explicit_flag", False)
                 )
@@ -2021,7 +2026,7 @@ class XSenseDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             station._xsense_mode_result = {**station_data, "kind": mode_result}
             try:
                 self.xsense.parse_get_state(station, station_data, mode_result=mode_result)
-                if mode_result == "mode" and station.type == "SBS50":
+                if mode_result == "mode" and _second_generation_hub(station):
                     revisions = self._mqtt_mode_revisions
                     revisions[station.sn] = revisions.get(station.sn, 0) + 1
                     if station_data.get("safeMode") == "Disarmed":
@@ -2110,7 +2115,7 @@ class XSenseDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         else:
             stations = (getattr(self, "data", None) or {}).get("stations", {})
             published = stations.get(getattr(station, "entity_id", None)) is station
-            if published and getattr(station, "type", None) == "SBS50":
+            if published and _second_generation_hub(station):
                 reported_online = bool_state(station_data.get("online", station_data.get("onLine")))
                 refresh_parent_availability = reported_online is not None
                 explicit = getattr(station, "_online_from_explicit_flag", False)
@@ -2167,11 +2172,11 @@ class XSenseDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             self._mqtt_availability_observations = previous_availability_observations
 
     def _async_notify_mqtt_station(self, station, *, station_only: bool = False) -> None:
-        """Notify listeners while limiting opted-in SBS50 writes to one station."""
+        """Notify listeners while limiting opted-in second-gen writes to one station."""
         previous = getattr(self, "_mqtt_write_station", None)
-        sbs50 = getattr(station, "type", None) == "SBS50"
-        self._mqtt_write_station = station if sbs50 else None
-        station_only = station_only and sbs50
+        second_gen = _second_generation_hub(station)
+        self._mqtt_write_station = station if second_gen else None
+        station_only = station_only and second_gen
         if station_only:
             previous_scope = getattr(self, "_mqtt_child_write_scope", None)
             previous_station = getattr(self, "_mqtt_rssi_write_station", None)
@@ -2221,7 +2226,7 @@ class XSenseDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self._async_notify_mqtt_station(station, station_only=True)
 
     def _async_handle_intrusion_notice(self, topic: str, envelope: dict, report: dict) -> None:
-        """Track SBS50 alarms and clears per sensor, independently of armed mode."""
+        """Track second-gen intrusion alarms and clears per sensor."""
         house_id = topic.removeprefix("@xsense/events/safealarm/")
         device_type = report.get("deviceType")
         alarm = str(report.get("isAlarm"))
@@ -2244,7 +2249,7 @@ class XSenseDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             (
                 item
                 for item in house.stations.values()
-                if item.type == "SBS50"
+                if item.type in _SECOND_GENERATION_HUB_TYPES
                 and item.sn == station_sn
                 and (not station_id or item.entity_id == station_id)
             ),
@@ -2405,7 +2410,7 @@ def _mqtt_child_write_scope(station, report, *, published=False, allow_parent_av
                 continue
             # Only compare against the station already visible to listeners.
             if (
-                key == "safeMode" and published and getattr(station, "type", None) == "SBS50"
+                key == "safeMode" and published and _second_generation_hub(station)
                 and (mode := fields[key]) and mode == station.safe_mode
             ):
                 continue

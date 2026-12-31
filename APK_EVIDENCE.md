@@ -23,6 +23,19 @@ Before changing APK-sensitive behavior, recover or refresh the APK evidence and 
 - **XCG0A-iA:** Distinct gas and CO state, CO concentration, device test, distinct gas and CO drills, proximity-gated mute, and night schedule. The low-CO warning is `warnLong` from the shadow parser (`V.java`), not the `warnIsOpen` preference. The home card (`P1/N.java`, `p245s5/m.java`) shows it only online and outside the APK's active-alarm condition. Leave low-CO preference (`104023`/ `104022`) and notification settings in the app.
 - **Not established as parity:** XCG0A-iA whole-home linking is a separate app setup workflow, not a mapped Home Assistant control. Data charts, export, and hazard education are not device controls. Neither Wi-Fi model's support implies remote mute where the APK requires phone proximity.
 
+### SBS hub capability matrix (Home Assistant)
+
+| Hub | State shadows | Security alarm panel | Local MQTT provision | SOS trigger path | Hub settings (6) | Paired `XS0AD-MN` night schedule |
+|-----|---------------|----------------------|--------------------|------------------|------------------|----------------------------------|
+| **SBS10** | `mainpage` / `info_{sn}` | No | No | `sosdown` + `sosStatus` (station buttons) | Volume/tone via `info_{sn}` | No |
+| **SBS50** | `2nd_mainpage` / `2nd_info_{sn}` | Yes, with `SDS0A`/`SMS0A`/`SKP0A` child | Yes | `2nd_sosdown` + `sosType` (alarm panel services) | Volumes/LED/tones + lights/groups | Yes (`406002` / `406001`) |
+| **SBS0A** | `2nd_mainpage` / `2nd_info_{sn}` | Yes, with `SDS0A`/`SMS0A`/`SKP0A` children (`T.java` / `Y0.java`) | No | `2nd_sosdown` via main SOS (`T.sosSBS50`); alarm panel when security children exist | Six `W3/c.java` controls via `2nd_cfg_{sn}` | Yes (`406002` / `406001`, `D5/b.java`) |
+
+
+XR0A radon rollups (`day1Value`, `longTermValue`, …) come from `SmokeMainPageShadowBean` on the house/mainpage path in APK 7358, not from `104026` chart pages (`QuerySTHChartResult.ReDataBean` only exposes `dataList`, `lastTime`, `nextToken`). Home Assistant must not merge rollups from chart polling.
+
+Paired second-generation child commands (`2nd_selftest`, `app2ndSelfTest`, mutes, drills) use the **SBS50 or SBS0A** parent interchangeably for routing; legacy RF children on **SBS10** keep `appselftest_{sn}`.
+
 ### APK 7358 paired detectors and hub
 
 - **XS0AD-MN:** Paired smoke state, self-test, smoke drill, and alarm volume and tone when reported. The app reuses `Sbs50Xs0bmrAlarmSoundActivity` for alarm audio. Remote mute is restricted to the serial-based exemption; commissioning and app notification preferences are out of scope.
@@ -114,8 +127,8 @@ Local APK evidence:
   them, so they are not exposed as invented reset/delete buttons.
 - The APK SOS path is model-specific: SBS10 sends `sosStatus` to `sosdown`,
   while SBS50 sends `sosType` through its second-generation path. Home Assistant
-  routes `trigger_sos` / `cancel_sos` accordingly and exposes SBS10 SOS through
-  dedicated station buttons; SBS50 keeps the alarm-panel services.
+  routes `trigger_sos` / `cancel_sos` accordingly: SBS10 station buttons,
+  `2nd_sosdown` on second-gen hubs (SBS50/SBS0A) through the alarm panel.
 - APK 1400 maps `SWS51` to `s1/F.java`, which reads `alarmStatus`, `muteStatus`,
   and `silenceTime`. The dual `waterAlarmStatus`/`waterMuteStatus` and
   `tempAlarmStatus`/`tempMuteStatus` UI in `s1/D.java` belongs to `SWS0B`, as

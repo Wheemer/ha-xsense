@@ -48,20 +48,6 @@ async def test_radon_chart_pagination_stale_rows_and_failure_retry():
 
 
 @pytest.mark.asyncio
-async def test_radon_chart_merge_rollups_from_104026():
-    client, device = api(), station("XR0A-iR")
-    client.api_call.return_value = {
-        **page(),
-        "day1Value": "88.0",
-        "day7Value": "70.0",
-        "longTermDay": "30",
-    }
-    await client.get_state(device)
-    assert device.data["day1Value"] == 88.0
-    assert device.data["day7Value"] == 70.0
-    assert device.data["longTermDay"] == 30
-    assert device.data["temperature"] == 22.5
-
 async def test_radon_chart_columns_do_not_overwrite_live_radon_values():
     client, device = api(), station("XR0A-iR")
     device.set_data({"day1Value": 72, "alarmStatus": "1"})

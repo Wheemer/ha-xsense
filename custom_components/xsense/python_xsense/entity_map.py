@@ -2,6 +2,14 @@ from collections.abc import Callable
 from enum import Enum
 
 
+_SECOND_GENERATION_HUB_TYPES = frozenset({"SBS50", "SBS0A"})
+SECOND_GENERATION_HUB_TYPES = _SECOND_GENERATION_HUB_TYPES
+
+
+def _second_generation_hub(station) -> bool:
+    return getattr(station, "type", None) in _SECOND_GENERATION_HUB_TYPES
+
+
 class EntityType(Enum):
     ALARM = "alarm"
     BASE = "base"
@@ -88,28 +96,28 @@ def _smoke_rf_test_shadow(entity) -> str:
 
 def _smoke_rf_test_target(entity):
     station = getattr(entity, "station", entity)
-    if _is_smoke_v9(entity) or getattr(station, "type", None) == "SBS50":
+    if _is_smoke_v9(entity) or _second_generation_hub(station):
         return station
     return _ThingTarget(station, station.sn)
 
 
 def _smoke_rf_test_topic(entity):
     station = getattr(entity, "station", entity)
-    if _is_smoke_v9(entity) or getattr(station, "type", None) == "SBS50":
+    if _is_smoke_v9(entity) or _second_generation_hub(station):
         return f"2nd_selftest_{entity.sn}"
     return f"appselftest_{entity.sn}"
 
 
 def _smoke_rf_test_time_format(entity) -> str | None:
     station = getattr(entity, "station", entity)
-    if _is_smoke_v9(entity) or getattr(station, "type", None) == "SBS50":
+    if _is_smoke_v9(entity) or _second_generation_hub(station):
         return "epoch_ms"
     return None
 
 
 def _smoke_rf_test_extra(entity) -> dict:
     station = getattr(entity, "station", entity)
-    if _is_smoke_v9(entity) or getattr(station, "type", None) == "SBS50":
+    if _is_smoke_v9(entity) or _second_generation_hub(station):
         return {"userParam": "source=1"}
     return {}
 

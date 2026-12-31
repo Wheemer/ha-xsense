@@ -817,6 +817,23 @@ def test_alarm_control_panel_requires_security_device_family():
     assert not station_supports_alarm_panel(remote_station)
     assert station_supports_alarm_panel(security_station)
 
+    security_station_sbs0a = _xs01_wx_from_real_shadow()
+    security_station_sbs0a.type = "SBS0A"
+    security_station_sbs0a.set_devices(
+        {
+            "devices": [
+                {
+                    "deviceId": "door-id",
+                    "deviceName": "Door",
+                    "deviceSn": "door-sn",
+                    "deviceType": "SDS0A",
+                    "roomName": "Kitchen",
+                }
+            ]
+        }
+    )
+    assert station_supports_alarm_panel(security_station_sbs0a)
+
     for security_type in ("SDS0A", "SMS0A", "SKP0A"):
         security_station.set_devices(
             {
