@@ -16,7 +16,7 @@ from custom_components.xsense.config_flow import XSenseOptionsFlow
 from custom_components.xsense.mqtt import XSenseMQTT
 from custom_components.xsense.python_xsense import AsyncXSense
 from custom_components.xsense.python_xsense.device import Device
-from custom_components.xsense.python_xsense.exceptions import XSenseError
+from custom_components.xsense.python_xsense.exceptions import FeatureUnavailable, XSenseError
 
 
 @pytest.mark.asyncio
@@ -72,6 +72,44 @@ async def test_local_mqtt_invalid_input_never_writes(changes):
 
 
 @pytest.mark.asyncio
+
+
+@pytest.mark.asyncio
+async def test_local_mqtt_sbs0a_provisioning():
+    client = AsyncXSense.__new__(AsyncXSense)
+    client.user_id_code = "user"
+    client.do_thing = AsyncMock()
+    client._utc_timestamp = lambda: "2026-01-01T00:00:00Z"
+    station = SimpleNamespace(type="SBS0A", sn="aabbccdd", data={"sw": "v1.0.1"})
+    await client.configure_local_mqtt(
+        station, enabled=True, host="192.168.1.2", port=1883, username="u", password="p",
+    )
+    client.do_thing.assert_awaited_once()
+    payload = client.do_thing.await_args.args[2]
+    assert payload["state"]["desired"]["shadow"] == "appHaParam"
+
+
+@pytest.mark.asyncio
+async def test_local_mqtt_sbs0a_old_firmware_rejected():
+    client = AsyncXSense.__new__(AsyncXSense)
+    client.user_id_code = "user"
+    client.do_thing = AsyncMock()
+    with pytest.raises(FeatureUnavailable, match="1.0.0"):
+        await client.configure_local_mqtt(
+            SimpleNamespace(type="SBS0A", sn="s", data={"sw": "v0.9.9"}),
+            enabled=True, host="192.168.1.2", port=1883, username="u", password="p",
+        )
+    client.do_thing.assert_not_called()
+
+
+@pytest.mark.asyncio
+async def test_local_mqtt_node_includes_sbs0a_prefix():
+    station = SimpleNamespace(type="SBS0A", sn="11223344")
+    device = SimpleNamespace(type="XS01-M", sn="55667788", station=station)
+    from custom_components.xsense.local_transport import _sbs50_node
+
+    assert _sbs50_node(device) == "SBS0A11223344_55667788"
+
 async def test_local_mqtt_other_models_rejected():
     client = AsyncXSense.__new__(AsyncXSense)
     client.get_thing = AsyncMock()

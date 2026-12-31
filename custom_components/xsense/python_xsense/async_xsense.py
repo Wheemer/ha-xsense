@@ -56,6 +56,28 @@ def _station_drill_firmware_supported(station: Station) -> bool:
     )
 
 
+
+
+_LOCAL_MQTT_HUB_TYPES = frozenset({"SBS50", "SBS0A"})
+
+
+def _station_version_code(station: Station) -> int | None:
+    firmware = str((getattr(station, "data", None) or {}).get("sw") or "")
+    if not re.fullmatch(r"[vV]?\d+\.\d+\.\d+", firmware):
+        return None
+    return int(firmware.lstrip("vV").replace(".", ""))
+
+
+def _local_mqtt_firmware_requirement(station: Station) -> tuple[int, str]:
+    if station.type == "SBS0A":
+        return 100, "1.0.0"
+    return 170, "1.7.0"
+
+
+def _require_local_mqtt_hub(station: Station) -> None:
+    if station.type not in _LOCAL_MQTT_HUB_TYPES:
+        raise XSenseError("Local MQTT provisioning requires SBS50 or SBS0A")
+
 async def _response_object(response, service: str) -> dict:
     try:
         value = await response.json()
@@ -2948,36 +2970,30 @@ class AsyncXSense(XSenseBase):
 
     async def get_local_mqtt_settings(self, station: Station):
         """Read APK broker settings; response contains secrets, never log it."""
-        if station.type != "SBS50":
-            raise XSenseError("Local MQTT provisioning requires SBS50")
+        _require_local_mqtt_hub(station)
         return await self.get_thing(station, "2nd_haparamup")
 
     async def get_local_mqtt_status(self, station: Station):
         """Read the APK's separate local MQTT connection status."""
-        if station.type != "SBS50":
-            raise XSenseError("Local MQTT provisioning requires SBS50")
+        _require_local_mqtt_hub(station)
         return await self.get_thing(station, "2nd_halinkup")
 
     async def configure_local_mqtt(
         self, station: Station, *, enabled: bool, host: str, port: int,
         username: str, password: str, request_time: str | None = None,
     ):
-        """Provision an SBS50 broker with the APK appHaParam command."""
+        """Provision SBS50 or SBS0A broker settings through APK appHaParam."""
         from ipaddress import IPv4Address
 
-        if station.type != "SBS50":
-            raise XSenseError("Local MQTT provisioning requires SBS50")
-        # APK Q2.d gates the native broker feature at firmware 1.7.0.
-        firmware = (getattr(station, "data", None) or {}).get("sw")
-        if firmware is not None:
-            import re
-
-            match = re.fullmatch(r"v?(\d+)\.(\d+)\.(\d+)", str(firmware).strip())
-            if match and tuple(map(int, match.groups())) < (1, 7, 0):
-                raise FeatureUnavailable(
-                    "Local MQTT requires SBS50 firmware 1.7.0 or newer",
-                    reason="broker_firmware_required", version="1.7.0",
-                )
+        _require_local_mqtt_hub(station)
+        minimum_code, minimum_label = _local_mqtt_firmware_requirement(station)
+        version_code = _station_version_code(station)
+        if version_code is not None and version_code < minimum_code:
+            raise FeatureUnavailable(
+                f"Local MQTT requires {station.type} firmware {minimum_label} or newer",
+                reason="broker_firmware_required",
+                version=minimum_label,
+            )
         if not isinstance(enabled, bool):
             raise XSenseError("Enabled must be a boolean")
         if not isinstance(host, str):

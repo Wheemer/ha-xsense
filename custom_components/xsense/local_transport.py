@@ -12,6 +12,8 @@ from .python_xsense.station import Station
 CONF_LOCAL_MQTT_ONLY = "local_mqtt_only"
 CONF_LOCAL_MQTT_STATIONS = "local_mqtt_stations"
 _SMOKE_MODELS = frozenset({"XS0B-MR", "XS01-M"})
+LOCAL_MQTT_HUB_TYPES = frozenset({"SBS50", "SBS0A"})
+
 _SERIAL = re.compile(r"[0-9A-Fa-f]{8}")
 _DISCOVERY_CLASSES = {
     ("XC01-M", "alarm_status"): "carbon_monoxide",
@@ -51,13 +53,15 @@ def supports_local_only_discovery(device: Any, key: str) -> bool:
 
 
 def _sbs50_node(device: Any) -> str | None:
+    """HA MQTT discovery node id for Link+ Pro (SBS50) and SBS0A hubs."""
     station = getattr(device, "station", None)
-    if getattr(station, "type", None) != "SBS50":
+    hub_type = getattr(station, "type", None)
+    if hub_type not in LOCAL_MQTT_HUB_TYPES:
         return None
     station_sn, child_sn = getattr(station, "sn", None), getattr(device, "sn", None)
     if not all(isinstance(sn, str) and _SERIAL.fullmatch(sn) for sn in (station_sn, child_sn)):
         return None
-    return f"SBS50{station_sn}_{child_sn}"
+    return f"{hub_type}{station_sn}_{child_sn}"
 
 
 @dataclass(frozen=True, slots=True)

@@ -28,7 +28,7 @@ Before changing APK-sensitive behavior, recover or refresh the APK evidence and 
 - **XS0AD-MN:** Paired smoke state, self-test, smoke drill, and alarm volume and tone when reported. The app reuses `Sbs50Xs0bmrAlarmSoundActivity` for alarm audio. Remote mute is restricted to the serial-based exemption; commissioning and app notification preferences are out of scope.
 - **XS0AD-MN paired night schedule:** `D5/b.java` uses `406002` (station plus child IDs) and `406001` (station plus one child ID). `E5/g.java` matches the server request ID in the `nightMode` event on the house MQTT topic. The integration additionally binds confirmation to the station and child and ignores retained events.
 - **XC0M-MR:** Paired CO state and concentration, self-test, CO drill, and reported alarm volume and tone. The settings handler `p072f5/r.java` targets the child config shadow with both serials. The alarm screen acknowledges rather than silences high CO under its standard-0 guard.
-- **SBS0A:** `S1/a.java` reads the second-generation mainpage shadow. `W3/c.java` defines six writable hub controls; `W3/b.java` requires config acceptance and a matching hub report. Do not infer SBS50 security or local MQTT provisioning from the shared second-generation shadow layout.
+- **SBS0A:** `S1/a.java` reads the second-generation mainpage shadow. `W3/c.java` defines six writable hub controls; `W3/b.java` requires config acceptance and a matching hub report. Local HA MQTT uses the same `2nd_haparam` / `appHaParam` path as SBS50; `S2/f.isSupportSbs50Sw` gates SBS0A at firmware **≥ 1.0.0** (version code 100) and discovery nodes use the `SBS0A{stationSn}_{childSn}` prefix.
 
 Local APK evidence:
 

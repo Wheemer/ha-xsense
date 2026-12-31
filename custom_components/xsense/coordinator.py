@@ -1156,7 +1156,7 @@ class XSenseDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         known_keys = {local_device_key(device) for device in local_devices.values()}
         for station in stations.values():
             if (
-                getattr(station, "type", None) != "SBS50"
+                getattr(station, "type", None) not in {"SBS50", "SBS0A"}
                 or not isinstance(station.sn, str)
                 or station.sn.casefold() not in selected_stations
             ):

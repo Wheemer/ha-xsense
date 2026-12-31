@@ -1,6 +1,6 @@
 # SBS50 Local MQTT
 
-The integration can provision the SBS50 native MQTT feature from its options
+The integration can provision the SBS50 and SBS0A native MQTT feature from its options (APK `S2/f.isSupportSbs50Sw`: SBS50 firmware ≥ 1.7.0, SBS0A ≥ 1.0.0)
 menu. This follows the X-Sense Android app's Home Assistant configuration path.
 
 ## Setup
