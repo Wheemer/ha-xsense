@@ -379,6 +379,21 @@ def test_unprovided_entity_preview_preserves_exported_identity_and_every_referen
 
 
 @pytest.mark.parametrize("problem", ["collision", "missing_parent", "wrong_parent", "ambiguous_parent"])
+
+
+def test_unprovided_matches_device_after_route_identifier_rollover():
+    source, current = pair()
+    old = source["entities"][0]
+    old.update(unique_id="serial_location", entity_id="sensor.base_station_location")
+    source["devices"][0]["identifiers"] = [["xsense", "SBS50:old-route"]]
+    current["devices"][0]["identifiers"] = [["xsense", "SBS50:serial"]]
+    current["entities"] = []
+    planned, pending = unprovided_entity_snapshot(source, current, set())
+    assert len(pending) == 1
+    assert pending[0]["entity_id"] == old["entity_id"]
+    plan = build_plan(source, planned, set())
+    assert plan["operations"][1]["apply"]["new_entity_id"] == old["entity_id"]
+
 def test_unprovided_entity_preservation_does_not_override_device_or_id_safety(problem):
     source, current = pair()
     current["entities"] = []
