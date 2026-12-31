@@ -266,6 +266,34 @@ def test_options_flow_rejects_storage_path_outside_media_without_schema_crash():
     }
 
 
+
+
+def test_options_homes_menu_reaches_houses_step(monkeypatch):
+    """Regression: menu key homes must map to async_step_homes (#176)."""
+
+    entry = SimpleNamespace(entry_id="entry-homes", data={}, options={})
+
+    async def fake_fetch(self):
+        return [
+            {"house_id": "1", "house_name": "Home A"},
+            {"house_id": "2", "house_name": "Home B"},
+        ]
+
+    monkeypatch.setattr(XSenseOptionsFlow, "_async_fetch_houses_for_entry", fake_fetch)
+
+    flow = XSenseOptionsFlow(entry)
+    flow.hass = SimpleNamespace(
+        config_entries=SimpleNamespace(
+            async_update_entry=lambda *a, **k: None,
+            async_schedule_reload=lambda *a, **k: None,
+        )
+    )
+
+    result = asyncio.run(flow.async_step_homes())
+    assert result["type"] == "form"
+    assert result["step_id"] == "houses"
+
+
 def test_options_flow_offers_local_mqtt_without_cameras():
     flow = XSenseOptionsFlow(
         SimpleNamespace(

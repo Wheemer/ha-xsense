@@ -740,6 +740,12 @@ class XSenseOptionsFlow(config_entries.OptionsFlow):
         finally:
             await _async_close_xsense_session(session)
 
+    async def async_step_homes(
+        self, user_input: dict[str, Any] | None = None
+    ) -> FlowResult:
+        """Options menu uses step id ``homes``; delegate to ``houses``."""
+        return await self.async_step_houses(user_input)
+
     async def async_step_houses(
         self, user_input: dict[str, Any] | None = None
     ) -> FlowResult:
