@@ -9,7 +9,8 @@
     "error": {
       "cannot_connect": "Neizdevās izveidot savienojumu",
       "invalid_auth": "Nederīga autentifikācija",
-      "unknown": "Negaidīta kļūda"
+      "unknown": "Negaidīta kļūda",
+      "house_required": "Izvēlieties vismaz vienu māju."
     },
     "step": {
       "reauth_confirm": {
@@ -32,6 +33,12 @@
           "email": "E-mail",
           "password": "Parole"
         }
+      },
+      "houses": {
+        "data": {
+          "house_ids": "Mājas"
+        },
+        "description": "Izvēlieties, kuras X-Sense mājas būs pieejamas Home Assistant."
       }
     }
   },
@@ -65,10 +72,17 @@
           "backup": "Rezerves kopija",
           "recordings": "Ieraksti",
           "local_mqtt": "Lokālais MQTT (SBS50)",
-          "local_mqtt_device": "Ierīces savienojums"
+          "local_mqtt_device": "Ierīces savienojums",
+          "homes": "Mājas"
         }
       },
-      "backup": {"title":"X-Sense: Rezerves kopija","description":"[Rezerves kopija](/xsense-backup): Eksportēt un importēt iestatījumus.","data":{"backup_panel_enabled":"Rādīt rezerves kopiju paneli"}},
+      "backup": {
+        "title": "X-Sense: Rezerves kopija",
+        "description": "[Rezerves kopija](/xsense-backup): Eksportēt un importēt iestatījumus.",
+        "data": {
+          "backup_panel_enabled": "Rādīt rezerves kopiju paneli"
+        }
+      },
       "confirm_recording_media_storage_path": {
         "description": "Ierakstu kešatmiņas mape tiks mainīta no `{old_path}` uz `{new_path}`. Esošie kešatmiņā saglabātie videoklipi un sīktēli netiek automātiski pārvietoti. Ja vēlaties, lai vecie kešatmiņā saglabātie ieraksti būtu pieejami, vispirms pārvietojiet esošās mapes `hls`, `videos` un `thumbs`."
       },
@@ -77,8 +91,9 @@
         "description": "Tikai lokālā MQTT režīms attiecas uz šīs SBS50 atbalstītajiem detektoriem. To tikai mākonī pieejamā vadība un mērījumi nebūs pieejami; citas stacijas un kameras saglabās mākoņa savienojumu.",
         "data": {
           "station": "Bāzes stacija",
-          "change_broker": "Mainīt saglabātos brokera iestatījumus"
-        , "local_only": "Šai SBS50 izmantot tikai lokālo MQTT"}
+          "change_broker": "Mainīt saglabātos brokera iestatījumus",
+          "local_only": "Šai SBS50 izmantot tikai lokālo MQTT"
+        }
       },
       "local_mqtt_path": {
         "title": "Lokālais MQTT (SBS50)",
@@ -104,12 +119,22 @@
       },
       "local_mqtt_device": {
         "title": "Izvēlieties detektoru",
-        "data": {"device": "Ierīce"}
+        "data": {
+          "device": "Ierīce"
+        }
       },
       "local_mqtt_transport": {
         "title": "Ierīces savienojums",
         "description": "Tikai lokālā MQTT režīms attiecas uz šīs SBS50 atbalstītajiem detektoriem. To tikai mākonī pieejamā vadība un mērījumi nebūs pieejami; citas stacijas un kameras saglabās mākoņa savienojumu.",
-        "data": {"local_only": "Izmantot tikai lokālo MQTT"}
+        "data": {
+          "local_only": "Izmantot tikai lokālo MQTT"
+        }
+      },
+      "houses": {
+        "data": {
+          "house_ids": "Mājas"
+        },
+        "description": "Izvēlieties, kuras X-Sense mājas paliks pieejamas Home Assistant."
       }
     },
     "error": {
@@ -123,14 +148,17 @@
       "local_mqtt_settings_disconnected": "X-Sense mākoņa MQTT savienojums pārtrūka pirms iestatījumu saglabāšanas.",
       "local_mqtt_broker_rejected": "SBS50 noraidīja brokera konfigurāciju.",
       "local_mqtt_broker_unconfirmed": "SBS50 neapstiprināja brokera iestatījumus vai savienojumu.",
-      "local_mqtt_broker_firmware_required": "Lokālajam MQTT nepieciešama SBS50 programmaparatūra 1.7.0 vai jaunāka."
+      "local_mqtt_broker_firmware_required": "Lokālajam MQTT nepieciešama SBS50 programmaparatūra 1.7.0 vai jaunāka.",
+      "house_required": "Izvēlieties vismaz vienu māju."
     },
     "abort": {
       "local_mqtt_existing": "Stacijas iestatījumi nav mainīti. Ierīces savienojuma iestatījumos atbalstītajiem detektoriem var izvēlēties tikai lokālo MQTT.",
       "local_mqtt_unavailable": "Vispirms savienojiet Home Assistant MQTT integrāciju ar brokeri.",
       "local_mqtt_station_not_connected": "SBS50 vēl nav ziņojusi par savienojumu ar MQTT starpnieku. Tās detektori joprojām izmanto mākoni. Mēģiniet vēlreiz pēc savienošanās.",
       "no_options": "Šim X-Sense kontam nav konfigurējamu opciju.",
-      "local_mqtt_configured": "Iestatījumi nosūtīti; pārbaudiet savienojumu X-Sense lietotnē."
+      "local_mqtt_configured": "Iestatījumi nosūtīti; pārbaudiet savienojumu X-Sense lietotnē.",
+      "cannot_connect": "Neizdevās izveidot savienojumu",
+      "invalid_auth": "Nederīga autentifikācija"
     }
   },
   "entity": {
@@ -148,7 +176,7 @@
         "name": "Aktivizēts"
       },
       "low_co_warning": {
-        "name": "Br\u012bdin\u0101jums par zemu oglek\u013ca monoks\u012bda koncentr\u0101ciju"
+        "name": "Brīdinājums par zemu oglekļa monoksīda koncentrāciju"
       },
       "alarm_status": {
         "name": "Trauksmes statuss"
@@ -234,10 +262,10 @@
     },
     "button": {
       "gas_drill": {
-        "name": "G\u0101zes trauksmes m\u0101c\u012bbas"
+        "name": "Gāzes trauksmes mācības"
       },
       "co_drill": {
-        "name": "Oglek\u013ca monoks\u012bda trauksmes m\u0101c\u012bbas"
+        "name": "Oglekļa monoksīda trauksmes mācības"
       },
       "fire_drill": {
         "name": "Trauksmes mācības"
@@ -672,7 +700,7 @@
     },
     "switch": {
       "xcg_night_mode": {
-        "name": "Nakts re\u017e\u012bms"
+        "name": "Nakts režīms"
       },
       "led_light": {
         "name": "LED indikators"
@@ -1083,20 +1111,20 @@
       }
     },
     "set_night_schedule": {
-      "name": "Nakts re\u017e\u012bms",
-      "description": "Nakts re\u017e\u012bms: Iesp\u0113jo\u0161anas st\u0101voklis; S\u0101kuma laiks (HH:MM vai HHMM); Beigu laiks (HH:MM vai HHMM); Ned\u0113\u013cas dienas (1 = sv\u0113tdiena, 7 = sestdiena).",
+      "name": "Nakts režīms",
+      "description": "Nakts režīms: Iespējošanas stāvoklis; Sākuma laiks (HH:MM vai HHMM); Beigu laiks (HH:MM vai HHMM); Nedēļas dienas (1 = svētdiena, 7 = sestdiena).",
       "fields": {
         "enabled": {
-          "name": "Iesp\u0113jo\u0161anas st\u0101voklis"
+          "name": "Iespējošanas stāvoklis"
         },
         "start_time": {
-          "name": "S\u0101kuma laiks (HH:MM vai HHMM)"
+          "name": "Sākuma laiks (HH:MM vai HHMM)"
         },
         "end_time": {
           "name": "Beigu laiks (HH:MM vai HHMM)"
         },
         "days": {
-          "name": "Ned\u0113\u013cas dienas (1 = sv\u0113tdiena, 7 = sestdiena)"
+          "name": "Nedēļas dienas (1 = svētdiena, 7 = sestdiena)"
         }
       }
     },

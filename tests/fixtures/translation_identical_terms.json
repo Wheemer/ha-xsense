@@ -1,119 +1,94 @@
 {
-  "ar": {},
-  "as": {},
-  "cs": {},
   "da": {
-    "entity.sensor.device_status.state.normal": {
-      "text": "Normal",
-      "reason": "Native word has the same spelling as English"
-    },
     "entity.alarm_control_panel.alarm.name": {
-      "text": "Alarm",
-      "reason": "Native word has the same spelling as English"
+      "reason": "Native word has the same spelling as English",
+      "text": "Alarm"
+    },
+    "entity.sensor.device_status.state.normal": {
+      "reason": "Native word has the same spelling as English",
+      "text": "Normal"
     }
   },
   "de": {
-    "entity.sensor.device_status.state.normal": {
-      "text": "Normal",
-      "reason": "Native word has the same spelling as English"
-    },
     "entity.alarm_control_panel.alarm.name": {
-      "text": "Alarm",
-      "reason": "Native word has the same spelling as English"
-    }
-  },
-  "el": {},
-  "es": {
-    "entity.sensor.device_status.state.normal": {
-      "text": "Normal",
-      "reason": "Native word has the same spelling as English"
+      "reason": "Native word has the same spelling as English",
+      "text": "Alarm"
     },
-    "entity.sensor.color.name": {
-      "text": "Color",
-      "reason": "Native word has the same spelling as English"
+    "entity.sensor.device_status.state.normal": {
+      "reason": "Native word has the same spelling as English",
+      "text": "Normal"
     }
   },
-  "et": {},
-  "fa": {},
-  "fi": {},
-  "fr": {},
-  "he": {},
-  "hi": {},
+  "es": {
+    "entity.sensor.color.name": {
+      "reason": "Native word has the same spelling as English",
+      "text": "Color"
+    },
+    "entity.sensor.device_status.state.normal": {
+      "reason": "Native word has the same spelling as English",
+      "text": "Normal"
+    }
+  },
   "hr": {
     "entity.alarm_control_panel.alarm.name": {
-      "text": "Alarm",
-      "reason": "Alarm is also the native noun in this locale"
+      "reason": "Alarm is also the native noun in this locale",
+      "text": "Alarm"
     }
   },
-  "hu": {},
   "id": {
     "entity.alarm_control_panel.alarm.name": {
-      "text": "Alarm",
-      "reason": "Alarm is also the native noun in this locale"
+      "reason": "Alarm is also the native noun in this locale",
+      "text": "Alarm"
     }
   },
-  "it": {},
-  "ja": {},
-  "ko": {},
-  "lt": {},
-  "lv": {},
   "nl": {
     "entity.alarm_control_panel.alarm.name": {
-      "text": "Alarm",
-      "reason": "Alarm is also the native noun in this locale"
+      "reason": "Alarm is also the native noun in this locale",
+      "text": "Alarm"
     }
   },
   "no": {
-    "entity.sensor.device_status.state.normal": {
-      "text": "Normal",
-      "reason": "Normal is native Norwegian for the normal state"
-    },
     "entity.alarm_control_panel.alarm.name": {
-      "text": "Alarm",
-      "reason": "Alarm is also the native noun in this locale"
+      "reason": "Alarm is also the native noun in this locale",
+      "text": "Alarm"
+    },
+    "entity.sensor.device_status.state.normal": {
+      "reason": "Normal is native Norwegian for the normal state",
+      "text": "Normal"
     }
   },
   "pl": {
     "entity.alarm_control_panel.alarm.name": {
-      "text": "Alarm",
-      "reason": "Native word has the same spelling as English"
+      "reason": "Native word has the same spelling as English",
+      "text": "Alarm"
     }
   },
-  "pt": {},
-  "pt-BR": {},
   "ro": {
     "entity.sensor.device_status.state.normal": {
-      "text": "Normal",
-      "reason": "Native word has the same spelling as English"
+      "reason": "Native word has the same spelling as English",
+      "text": "Normal"
     }
   },
-  "ru": {},
-  "sk": {},
   "sl": {
     "entity.alarm_control_panel.alarm.name": {
-      "text": "Alarm",
-      "reason": "Native word has the same spelling as English"
+      "reason": "Native word has the same spelling as English",
+      "text": "Alarm"
     }
   },
   "sv": {
     "entity.sensor.device_status.state.normal": {
-      "text": "Normal",
-      "reason": "Native word has the same spelling as English"
+      "reason": "Native word has the same spelling as English",
+      "text": "Normal"
     }
   },
-  "th": {},
   "tr": {
-    "entity.sensor.device_status.state.normal": {
-      "text": "Normal",
-      "reason": "Native word has the same spelling as English"
-    },
     "entity.alarm_control_panel.alarm.name": {
-      "text": "Alarm",
-      "reason": "Native word has the same spelling as English"
+      "reason": "Native word has the same spelling as English",
+      "text": "Alarm"
+    },
+    "entity.sensor.device_status.state.normal": {
+      "reason": "Native word has the same spelling as English",
+      "text": "Normal"
     }
-  },
-  "uk": {},
-  "vi": {},
-  "zh-CN": {},
-  "zh-TW": {}
+  }
 }

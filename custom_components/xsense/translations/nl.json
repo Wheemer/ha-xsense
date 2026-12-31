@@ -9,7 +9,8 @@
     "error": {
       "cannot_connect": "Kan geen verbinding maken",
       "invalid_auth": "Ongeldige authenticatie",
-      "unknown": "Onverwachte fout"
+      "unknown": "Onverwachte fout",
+      "house_required": "Selecteer minstens één woning."
     },
     "step": {
       "reauth_confirm": {
@@ -32,6 +33,12 @@
           "email": "E-mail",
           "password": "Wachtwoord"
         }
+      },
+      "houses": {
+        "data": {
+          "house_ids": "Woningen"
+        },
+        "description": "Kies welke X-Sense-woningen beschikbaar zijn in Home Assistant."
       }
     }
   },
@@ -65,10 +72,17 @@
           "backup": "Reservekopie",
           "recordings": "Opnamen",
           "local_mqtt": "Lokale MQTT (SBS50)",
-          "local_mqtt_device": "Apparaatverbinding"
+          "local_mqtt_device": "Apparaatverbinding",
+          "homes": "Woningen"
         }
       },
-      "backup": {"title":"X-Sense: Reservekopie","description":"[Reservekopie](/xsense-backup): Instellingen exporteren en importeren.","data":{"backup_panel_enabled":"Back-uppaneel tonen"}},
+      "backup": {
+        "title": "X-Sense: Reservekopie",
+        "description": "[Reservekopie](/xsense-backup): Instellingen exporteren en importeren.",
+        "data": {
+          "backup_panel_enabled": "Back-uppaneel tonen"
+        }
+      },
       "confirm_recording_media_storage_path": {
         "description": "De map voor de opnamecache verandert van `{old_path}` in `{new_path}`. Bestaande video's en thumbnails in de cache worden niet automatisch verplaatst. Verplaats eerst de bestaande mappen `hls`, `videos` en `thumbs` als u wilt dat oude opnamen in de cache beschikbaar blijven."
       },
@@ -77,8 +91,9 @@
         "description": "Alleen lokale MQTT geldt voor de ondersteunde melders op deze SBS50. Bediening en meetwaarden die uitsluitend via de cloud beschikbaar zijn, vervallen voor die melders; andere basisstations en camera's behouden hun cloudverbinding.",
         "data": {
           "station": "Basisstation",
-          "change_broker": "Opgeslagen brokerinstellingen wijzigen"
-        , "local_only": "Alleen lokale MQTT gebruiken voor deze SBS50"}
+          "change_broker": "Opgeslagen brokerinstellingen wijzigen",
+          "local_only": "Alleen lokale MQTT gebruiken voor deze SBS50"
+        }
       },
       "local_mqtt_path": {
         "title": "Lokale MQTT (SBS50)",
@@ -104,12 +119,22 @@
       },
       "local_mqtt_device": {
         "title": "Selecteer een melder",
-        "data": {"device": "Apparaat"}
+        "data": {
+          "device": "Apparaat"
+        }
       },
       "local_mqtt_transport": {
         "title": "Apparaatverbinding",
         "description": "Alleen lokale MQTT geldt voor de ondersteunde melders op deze SBS50. Bediening en meetwaarden die uitsluitend via de cloud beschikbaar zijn, vervallen voor die melders; andere basisstations en camera's behouden hun cloudverbinding.",
-        "data": {"local_only": "Alleen lokale MQTT gebruiken"}
+        "data": {
+          "local_only": "Alleen lokale MQTT gebruiken"
+        }
+      },
+      "houses": {
+        "data": {
+          "house_ids": "Woningen"
+        },
+        "description": "Kies welke X-Sense-woningen beschikbaar blijven in Home Assistant."
       }
     },
     "error": {
@@ -123,14 +148,17 @@
       "local_mqtt_settings_disconnected": "De X-Sense-cloud-MQTT-verbinding werd verbroken voordat de instellingen waren opgeslagen.",
       "local_mqtt_broker_rejected": "SBS50 heeft de brokerconfiguratie geweigerd.",
       "local_mqtt_broker_unconfirmed": "SBS50 heeft de brokerinstellingen of verbinding niet bevestigd.",
-      "local_mqtt_broker_firmware_required": "Lokale MQTT vereist SBS50-firmware 1.7.0 of nieuwer."
+      "local_mqtt_broker_firmware_required": "Lokale MQTT vereist SBS50-firmware 1.7.0 of nieuwer.",
+      "house_required": "Selecteer minstens één woning."
     },
     "abort": {
       "local_mqtt_existing": "De stationsinstellingen zijn niet gewijzigd. Kies bij apparaatverbinding voor alleen lokale MQTT op ondersteunde melders.",
       "local_mqtt_unavailable": "Verbind eerst de MQTT-integratie van Home Assistant met de broker.",
       "local_mqtt_station_not_connected": "De SBS50 heeft nog geen verbinding met de MQTT-broker gemeld. De gekoppelde melders blijven de cloud gebruiken. Probeer het opnieuw zodra de verbinding tot stand is gebracht.",
       "no_options": "Er zijn geen configureerbare opties voor dit X-Sense-account.",
-      "local_mqtt_configured": "Instellingen verzonden; controleer de verbinding in de X-Sense-app."
+      "local_mqtt_configured": "Instellingen verzonden; controleer de verbinding in de X-Sense-app.",
+      "cannot_connect": "Kan geen verbinding maken",
+      "invalid_auth": "Ongeldige authenticatie"
     }
   },
   "entity": {

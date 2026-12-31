@@ -9,7 +9,8 @@
     "error": {
       "cannot_connect": "Povezava ni uspela",
       "invalid_auth": "Neveljavna avtentikacija",
-      "unknown": "Nepričakovana napaka"
+      "unknown": "Nepričakovana napaka",
+      "house_required": "Izberite vsaj en dom."
     },
     "step": {
       "reauth_confirm": {
@@ -32,6 +33,12 @@
           "email": "E-mail",
           "password": "Geslo"
         }
+      },
+      "houses": {
+        "data": {
+          "house_ids": "Domovi"
+        },
+        "description": "Izberite, kateri X-Sense domovi naj bodo na voljo v Home Assistant."
       }
     }
   },
@@ -65,10 +72,17 @@
           "backup": "Varnostna kopija",
           "recordings": "Posnetki",
           "local_mqtt": "Lokalni MQTT (SBS50)",
-          "local_mqtt_device": "Povezava naprave"
+          "local_mqtt_device": "Povezava naprave",
+          "homes": "Domovi"
         }
       },
-      "backup": {"title":"X-Sense: Varnostna kopija","description":"[Varnostna kopija](/xsense-backup): Izvoz in uvoz nastavitev.","data":{"backup_panel_enabled":"Prikaži ploščo varnostnih kopij"}},
+      "backup": {
+        "title": "X-Sense: Varnostna kopija",
+        "description": "[Varnostna kopija](/xsense-backup): Izvoz in uvoz nastavitev.",
+        "data": {
+          "backup_panel_enabled": "Prikaži ploščo varnostnih kopij"
+        }
+      },
       "confirm_recording_media_storage_path": {
         "description": "Mapa predpomnilnika snemanja se bo spremenila iz `{old_path}` v `{new_path}`. Obstoječi predpomnjeni videoposnetki in sličice se ne premaknejo samodejno. Če želite, da stari predpomnjeni posnetki ostanejo na voljo, najprej premaknite obstoječe mape `hls`, `videos` in `thumbs`."
       },
@@ -77,8 +91,9 @@
         "description": "Način samo lokalnega MQTT velja za podprte detektorje na tej SBS50. Njihovo upravljanje in meritve, ki so na voljo samo v oblaku, ne bodo dosegljivi; druge postaje in kamere ohranijo povezavo z oblakom.",
         "data": {
           "station": "Bazna postaja",
-          "change_broker": "Spremeni shranjene nastavitve posrednika"
-        , "local_only": "Za to SBS50 uporabljaj samo lokalni MQTT"}
+          "change_broker": "Spremeni shranjene nastavitve posrednika",
+          "local_only": "Za to SBS50 uporabljaj samo lokalni MQTT"
+        }
       },
       "local_mqtt_path": {
         "title": "Lokalni MQTT (SBS50)",
@@ -104,12 +119,22 @@
       },
       "local_mqtt_device": {
         "title": "Izberite detektor",
-        "data": {"device": "Naprava"}
+        "data": {
+          "device": "Naprava"
+        }
       },
       "local_mqtt_transport": {
         "title": "Povezava naprave",
         "description": "Način samo lokalnega MQTT velja za podprte detektorje na tej SBS50. Njihovo upravljanje in meritve, ki so na voljo samo v oblaku, ne bodo dosegljivi; druge postaje in kamere ohranijo povezavo z oblakom.",
-        "data": {"local_only": "Uporabi samo lokalni MQTT"}
+        "data": {
+          "local_only": "Uporabi samo lokalni MQTT"
+        }
+      },
+      "houses": {
+        "data": {
+          "house_ids": "Domovi"
+        },
+        "description": "Izberite, kateri X-Sense domovi naj ostanejo na voljo v Home Assistant."
       }
     },
     "error": {
@@ -123,14 +148,17 @@
       "local_mqtt_settings_disconnected": "Povezava MQTT z oblakom X-Sense je bila prekinjena pred shranjevanjem nastavitev.",
       "local_mqtt_broker_rejected": "SBS50 je zavrnil konfiguracijo posrednika.",
       "local_mqtt_broker_unconfirmed": "SBS50 ni potrdil nastavitev posrednika ali povezave.",
-      "local_mqtt_broker_firmware_required": "Lokalni MQTT zahteva strojno programsko opremo SBS50 1.7.0 ali novejšo."
+      "local_mqtt_broker_firmware_required": "Lokalni MQTT zahteva strojno programsko opremo SBS50 1.7.0 ali novejšo.",
+      "house_required": "Izberite vsaj en dom."
     },
     "abort": {
       "local_mqtt_existing": "Nastavitve postaje niso bile spremenjene. V povezavi naprave lahko za podprte detektorje izberete samo lokalni MQTT.",
       "local_mqtt_unavailable": "Najprej povežite integracijo MQTT v Home Assistant s posrednikom.",
       "local_mqtt_station_not_connected": "SBS50 še ni sporočila povezave s posrednikom MQTT. Njeni detektorji še vedno uporabljajo oblak. Poskusite znova po vzpostavitvi povezave.",
       "no_options": "Za ta račun X-Sense ni nastavljivih možnosti.",
-      "local_mqtt_configured": "Nastavitve poslane; preverite povezavo v aplikaciji X-Sense."
+      "local_mqtt_configured": "Nastavitve poslane; preverite povezavo v aplikaciji X-Sense.",
+      "cannot_connect": "Povezava ni uspela",
+      "invalid_auth": "Neveljavna avtentikacija"
     }
   },
   "entity": {
@@ -672,7 +700,7 @@
     },
     "switch": {
       "xcg_night_mode": {
-        "name": "No\u010dni na\u010din"
+        "name": "Nočni način"
       },
       "led_light": {
         "name": "Indikator LED"
@@ -1083,17 +1111,17 @@
       }
     },
     "set_night_schedule": {
-      "name": "No\u010dni na\u010din",
-      "description": "No\u010dni na\u010din: Stanje omogo\u010denosti; Za\u010detni \u010das (HH:MM ali HHMM); Kon\u010dni \u010das (HH:MM ali HHMM); Dnevi v tednu (1 = nedelja, 7 = sobota).",
+      "name": "Nočni način",
+      "description": "Nočni način: Stanje omogočenosti; Začetni čas (HH:MM ali HHMM); Končni čas (HH:MM ali HHMM); Dnevi v tednu (1 = nedelja, 7 = sobota).",
       "fields": {
         "enabled": {
-          "name": "Stanje omogo\u010denosti"
+          "name": "Stanje omogočenosti"
         },
         "start_time": {
-          "name": "Za\u010detni \u010das (HH:MM ali HHMM)"
+          "name": "Začetni čas (HH:MM ali HHMM)"
         },
         "end_time": {
-          "name": "Kon\u010dni \u010das (HH:MM ali HHMM)"
+          "name": "Končni čas (HH:MM ali HHMM)"
         },
         "days": {
           "name": "Dnevi v tednu (1 = nedelja, 7 = sobota)"

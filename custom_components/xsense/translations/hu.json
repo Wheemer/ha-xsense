@@ -9,7 +9,8 @@
     "error": {
       "cannot_connect": "Nem sikerült csatlakozni",
       "invalid_auth": "Érvénytelen hitelesítés",
-      "unknown": "Váratlan hiba"
+      "unknown": "Váratlan hiba",
+      "house_required": "Válasszon legalább egy otthont."
     },
     "step": {
       "reauth_confirm": {
@@ -32,6 +33,12 @@
           "email": "E-mail",
           "password": "Jelszó"
         }
+      },
+      "houses": {
+        "data": {
+          "house_ids": "Otthonok"
+        },
+        "description": "Válassza ki, mely X-Sense otthonok legyenek elérhetők a Home Assistantben."
       }
     }
   },
@@ -65,10 +72,17 @@
           "backup": "Biztonsági mentés",
           "recordings": "Felvételek",
           "local_mqtt": "Helyi MQTT (SBS50)",
-          "local_mqtt_device": "Eszközkapcsolat"
+          "local_mqtt_device": "Eszközkapcsolat",
+          "homes": "Otthonok"
         }
       },
-      "backup": {"title":"X-Sense: Biztonsági mentés","description":"[Biztonsági mentés](/xsense-backup): Beállítások exportálása és importálása.","data":{"backup_panel_enabled":"Biztonsági mentés panel megjelenítése"}},
+      "backup": {
+        "title": "X-Sense: Biztonsági mentés",
+        "description": "[Biztonsági mentés](/xsense-backup): Beállítások exportálása és importálása.",
+        "data": {
+          "backup_panel_enabled": "Biztonsági mentés panel megjelenítése"
+        }
+      },
       "confirm_recording_media_storage_path": {
         "description": "A rögzítési gyorsítótár mappa `{old_path}`-ről `{new_path}`-re változik. A meglévő gyorsítótárazott videók és miniatűrök nem kerülnek át automatikusan. Először helyezze át a meglévő `hls`, `videos` és `thumbs` mappákat, ha azt szeretné, hogy a régi gyorsítótárazott felvételek elérhetők maradjanak."
       },
@@ -77,8 +91,9 @@
         "description": "A csak helyi MQTT mód ennek az SBS50-nek a támogatott érzékelőire vonatkozik. A kizárólag felhőn elérhető vezérléseik és méréseik nem lesznek elérhetők; a többi állomás és kamera megtartja felhőkapcsolatát.",
         "data": {
           "station": "Bázisállomás",
-          "change_broker": "Mentett brokerbeállítások módosítása"
-        , "local_only": "Csak helyi MQTT használata ehhez az SBS50-hez"}
+          "change_broker": "Mentett brokerbeállítások módosítása",
+          "local_only": "Csak helyi MQTT használata ehhez az SBS50-hez"
+        }
       },
       "local_mqtt_path": {
         "title": "Helyi MQTT (SBS50)",
@@ -104,12 +119,22 @@
       },
       "local_mqtt_device": {
         "title": "Válasszon érzékelőt",
-        "data": {"device": "Eszköz"}
+        "data": {
+          "device": "Eszköz"
+        }
       },
       "local_mqtt_transport": {
         "title": "Eszközkapcsolat",
         "description": "A csak helyi MQTT mód ennek az SBS50-nek a támogatott érzékelőire vonatkozik. A kizárólag felhőn elérhető vezérléseik és méréseik nem lesznek elérhetők; a többi állomás és kamera megtartja felhőkapcsolatát.",
-        "data": {"local_only": "Csak helyi MQTT használata"}
+        "data": {
+          "local_only": "Csak helyi MQTT használata"
+        }
+      },
+      "houses": {
+        "data": {
+          "house_ids": "Otthonok"
+        },
+        "description": "Válassza ki, mely X-Sense otthonok maradjanak elérhetők a Home Assistantben."
       }
     },
     "error": {
@@ -123,14 +148,17 @@
       "local_mqtt_settings_disconnected": "Az X-Sense felhő MQTT-kapcsolata megszakadt a beállítások mentése előtt.",
       "local_mqtt_broker_rejected": "Az SBS50 elutasította a közvetítő beállításait.",
       "local_mqtt_broker_unconfirmed": "Az SBS50 nem erősítette meg a közvetítő beállításait vagy a kapcsolatot.",
-      "local_mqtt_broker_firmware_required": "A helyi MQTT-hez SBS50 1.7.0 vagy újabb firmware szükséges."
+      "local_mqtt_broker_firmware_required": "A helyi MQTT-hez SBS50 1.7.0 vagy újabb firmware szükséges.",
+      "house_required": "Válasszon legalább egy otthont."
     },
     "abort": {
       "local_mqtt_existing": "Az állomás beállításai nem változtak. Az eszköz kapcsolatánál állítható be a csak helyi MQTT a támogatott érzékelőkhöz.",
       "local_mqtt_unavailable": "Először csatlakoztassa a Home Assistant MQTT-integrációját a brokerhez.",
       "local_mqtt_station_not_connected": "Az SBS50 még nem jelzett kapcsolatot az MQTT-kiszolgálóval. Az érzékelői továbbra is a felhőt használják. Próbálja újra a csatlakozás után.",
       "no_options": "Ehhez az X-Sense-fiókhoz nincsenek konfigurálható beállítások.",
-      "local_mqtt_configured": "Beállítások elküldve; ellenőrizze a kapcsolatot az X-Sense alkalmazásban."
+      "local_mqtt_configured": "Beállítások elküldve; ellenőrizze a kapcsolatot az X-Sense alkalmazásban.",
+      "cannot_connect": "Nem sikerült csatlakozni",
+      "invalid_auth": "Érvénytelen hitelesítés"
     }
   },
   "entity": {
@@ -148,7 +176,7 @@
         "name": "Aktiválva"
       },
       "low_co_warning": {
-        "name": "Alacsony sz\u00e9n-monoxid-koncentr\u00e1ci\u00f3ra figyelmeztet\u00e9s"
+        "name": "Alacsony szén-monoxid-koncentrációra figyelmeztetés"
       },
       "alarm_status": {
         "name": "Riasztás állapota"
@@ -234,10 +262,10 @@
     },
     "button": {
       "gas_drill": {
-        "name": "G\u00e1zriaszt\u00e1si gyakorlat"
+        "name": "Gázriasztási gyakorlat"
       },
       "co_drill": {
-        "name": "Sz\u00e9n-monoxid-riaszt\u00e1si gyakorlat"
+        "name": "Szén-monoxid-riasztási gyakorlat"
       },
       "fire_drill": {
         "name": "Riasztási gyakorlat"
@@ -672,7 +700,7 @@
     },
     "switch": {
       "xcg_night_mode": {
-        "name": "\u00c9jszakai m\u00f3d"
+        "name": "Éjszakai mód"
       },
       "led_light": {
         "name": "LED-jelző"
@@ -1083,20 +1111,20 @@
       }
     },
     "set_night_schedule": {
-      "name": "\u00c9jszakai m\u00f3d",
-      "description": "\u00c9jszakai m\u00f3d: Enged\u00e9lyezett \u00e1llapot; Kezd\u00e9si id\u0151 (HH:MM vagy HHMM); Befejez\u00e9si id\u0151 (HH:MM vagy HHMM); A h\u00e9t napjai (1 = vas\u00e1rnap, 7 = szombat).",
+      "name": "Éjszakai mód",
+      "description": "Éjszakai mód: Engedélyezett állapot; Kezdési idő (HH:MM vagy HHMM); Befejezési idő (HH:MM vagy HHMM); A hét napjai (1 = vasárnap, 7 = szombat).",
       "fields": {
         "enabled": {
-          "name": "Enged\u00e9lyezett \u00e1llapot"
+          "name": "Engedélyezett állapot"
         },
         "start_time": {
-          "name": "Kezd\u00e9si id\u0151 (HH:MM vagy HHMM)"
+          "name": "Kezdési idő (HH:MM vagy HHMM)"
         },
         "end_time": {
-          "name": "Befejez\u00e9si id\u0151 (HH:MM vagy HHMM)"
+          "name": "Befejezési idő (HH:MM vagy HHMM)"
         },
         "days": {
-          "name": "A h\u00e9t napjai (1 = vas\u00e1rnap, 7 = szombat)"
+          "name": "A hét napjai (1 = vasárnap, 7 = szombat)"
         }
       }
     },

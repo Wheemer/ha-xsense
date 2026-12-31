@@ -9,7 +9,8 @@
     "error": {
       "cannot_connect": "Nepavyko prisijungti",
       "invalid_auth": "Neteisingas autentifikavimas",
-      "unknown": "Netikėta klaida"
+      "unknown": "Netikėta klaida",
+      "house_required": "Pasirinkite bent vieną namą."
     },
     "step": {
       "reauth_confirm": {
@@ -32,6 +33,12 @@
           "email": "E-mail",
           "password": "Slaptažodis"
         }
+      },
+      "houses": {
+        "data": {
+          "house_ids": "Namai"
+        },
+        "description": "Pasirinkite, kurie X-Sense namai bus pasiekiami Home Assistant."
       }
     }
   },
@@ -65,10 +72,17 @@
           "backup": "Atsarginė kopija",
           "recordings": "Įrašai",
           "local_mqtt": "Vietinis MQTT (SBS50)",
-          "local_mqtt_device": "Įrenginio ryšys"
+          "local_mqtt_device": "Įrenginio ryšys",
+          "homes": "Namai"
         }
       },
-      "backup": {"title":"X-Sense: Atsarginė kopija","description":"[Atsarginė kopija](/xsense-backup): Eksportuoti ir importuoti nustatymus.","data":{"backup_panel_enabled":"Rodyti atsarginių kopijų skydelį"}},
+      "backup": {
+        "title": "X-Sense: Atsarginė kopija",
+        "description": "[Atsarginė kopija](/xsense-backup): Eksportuoti ir importuoti nustatymus.",
+        "data": {
+          "backup_panel_enabled": "Rodyti atsarginių kopijų skydelį"
+        }
+      },
       "confirm_recording_media_storage_path": {
         "description": "Įrašymo talpyklos aplankas pasikeis iš `{old_path}` į `{new_path}`. Esami talpykloje esantys vaizdo įrašai ir miniatiūros neperkeliami automatiškai. Pirmiausia perkelkite esamus aplankus `hls`, `videos` ir `thumbs`, jei norite, kad seni talpykloje esantys įrašai liktų pasiekiami."
       },
@@ -77,8 +91,9 @@
         "description": "Tik vietinio MQTT režimas taikomas šios SBS50 palaikomiems detektoriams. Jų tik debesyje pasiekiamas valdymas ir rodmenys bus neprieinami; kitos stotys ir kameros išlaikys ryšį su debesimi.",
         "data": {
           "station": "Bazinė stotis",
-          "change_broker": "Keisti įrašytus brokerio nustatymus"
-        , "local_only": "Šiai SBS50 naudoti tik vietinį MQTT"}
+          "change_broker": "Keisti įrašytus brokerio nustatymus",
+          "local_only": "Šiai SBS50 naudoti tik vietinį MQTT"
+        }
       },
       "local_mqtt_path": {
         "title": "Vietinis MQTT (SBS50)",
@@ -104,12 +119,22 @@
       },
       "local_mqtt_device": {
         "title": "Pasirinkite detektorių",
-        "data": {"device": "Įrenginys"}
+        "data": {
+          "device": "Įrenginys"
+        }
       },
       "local_mqtt_transport": {
         "title": "Įrenginio ryšys",
         "description": "Tik vietinio MQTT režimas taikomas šios SBS50 palaikomiems detektoriams. Jų tik debesyje pasiekiamas valdymas ir rodmenys bus neprieinami; kitos stotys ir kameros išlaikys ryšį su debesimi.",
-        "data": {"local_only": "Naudoti tik vietinį MQTT"}
+        "data": {
+          "local_only": "Naudoti tik vietinį MQTT"
+        }
+      },
+      "houses": {
+        "data": {
+          "house_ids": "Namai"
+        },
+        "description": "Pasirinkite, kurie X-Sense namai liks pasiekiami Home Assistant."
       }
     },
     "error": {
@@ -123,14 +148,17 @@
       "local_mqtt_settings_disconnected": "X-Sense debesijos MQTT ryšys nutrūko prieš išsaugant nustatymus.",
       "local_mqtt_broker_rejected": "SBS50 atmetė tarpininko konfigūraciją.",
       "local_mqtt_broker_unconfirmed": "SBS50 nepatvirtino tarpininko nustatymų arba ryšio.",
-      "local_mqtt_broker_firmware_required": "Vietiniam MQTT reikalinga SBS50 programinė aparatinė įranga 1.7.0 arba naujesnė."
+      "local_mqtt_broker_firmware_required": "Vietiniam MQTT reikalinga SBS50 programinė aparatinė įranga 1.7.0 arba naujesnė.",
+      "house_required": "Pasirinkite bent vieną namą."
     },
     "abort": {
       "local_mqtt_existing": "Stoties nustatymai nepakeisti. Įrenginio ryšio nustatymuose galite pasirinkti tik vietinį MQTT palaikomiems detektoriams.",
       "local_mqtt_unavailable": "Pirmiausia prijunkite Home Assistant MQTT integraciją prie brokerio.",
       "local_mqtt_station_not_connected": "SBS50 dar nepranešė apie ryšį su MQTT tarpininku. Jos detektoriai vis dar naudoja debesį. Bandykite dar kartą prisijungus.",
       "no_options": "Nėra konfigūruojamų šios X-Sense paskyros parinkčių.",
-      "local_mqtt_configured": "Nustatymai išsiųsti; patikrinkite ryšį X-Sense programėlėje."
+      "local_mqtt_configured": "Nustatymai išsiųsti; patikrinkite ryšį X-Sense programėlėje.",
+      "cannot_connect": "Nepavyko prisijungti",
+      "invalid_auth": "Neteisingas autentifikavimas"
     }
   },
   "entity": {
@@ -148,7 +176,7 @@
         "name": "Aktyvuota"
       },
       "low_co_warning": {
-        "name": "\u012esp\u0117jimas apie ma\u017e\u0105 anglies monoksido koncentracij\u0105"
+        "name": "Įspėjimas apie mažą anglies monoksido koncentraciją"
       },
       "alarm_status": {
         "name": "Signalizacijos būsena"
@@ -234,7 +262,7 @@
     },
     "button": {
       "gas_drill": {
-        "name": "Duj\u0173 pavojaus pratybos"
+        "name": "Dujų pavojaus pratybos"
       },
       "co_drill": {
         "name": "Anglies monoksido pavojaus pratybos"
@@ -672,7 +700,7 @@
     },
     "switch": {
       "xcg_night_mode": {
-        "name": "Naktinis re\u017eimas"
+        "name": "Naktinis režimas"
       },
       "led_light": {
         "name": "LED indikatorius"
@@ -1083,20 +1111,20 @@
       }
     },
     "set_night_schedule": {
-      "name": "Naktinis re\u017eimas",
-      "description": "Naktinis re\u017eimas: \u012ejungimo b\u016bsena; Prad\u017eios laikas (HH:MM arba HHMM); Pabaigos laikas (HH:MM arba HHMM); Savait\u0117s dienos (1 = sekmadienis, 7 = \u0161e\u0161tadienis).",
+      "name": "Naktinis režimas",
+      "description": "Naktinis režimas: Įjungimo būsena; Pradžios laikas (HH:MM arba HHMM); Pabaigos laikas (HH:MM arba HHMM); Savaitės dienos (1 = sekmadienis, 7 = šeštadienis).",
       "fields": {
         "enabled": {
-          "name": "\u012ejungimo b\u016bsena"
+          "name": "Įjungimo būsena"
         },
         "start_time": {
-          "name": "Prad\u017eios laikas (HH:MM arba HHMM)"
+          "name": "Pradžios laikas (HH:MM arba HHMM)"
         },
         "end_time": {
           "name": "Pabaigos laikas (HH:MM arba HHMM)"
         },
         "days": {
-          "name": "Savait\u0117s dienos (1 = sekmadienis, 7 = \u0161e\u0161tadienis)"
+          "name": "Savaitės dienos (1 = sekmadienis, 7 = šeštadienis)"
         }
       }
     },

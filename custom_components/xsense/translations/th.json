@@ -9,7 +9,8 @@
     "error": {
       "cannot_connect": "ไม่สามารถเชื่อมต่อได้",
       "invalid_auth": "การรับรองความถูกต้องไม่ถูกต้อง",
-      "unknown": "ข้อผิดพลาดที่ไม่คาดคิด"
+      "unknown": "ข้อผิดพลาดที่ไม่คาดคิด",
+      "house_required": "เลือกอย่างน้อยหนึ่งบ้าน"
     },
     "step": {
       "reauth_confirm": {
@@ -32,6 +33,12 @@
           "email": "E-mail",
           "password": "รหัสผ่าน"
         }
+      },
+      "houses": {
+        "data": {
+          "house_ids": "บ้าน"
+        },
+        "description": "เลือกบ้าน X-Sense ที่จะให้ใช้งานได้ใน Home Assistant"
       }
     }
   },
@@ -65,10 +72,17 @@
           "backup": "ข้อมูลสำรอง",
           "recordings": "การบันทึก",
           "local_mqtt": "MQTT ภายในเครือข่าย (SBS50)",
-          "local_mqtt_device": "การเชื่อมต่ออุปกรณ์"
+          "local_mqtt_device": "การเชื่อมต่ออุปกรณ์",
+          "homes": "บ้าน"
         }
       },
-      "backup": {"title":"X-Sense: ข้อมูลสำรอง","description":"[ข้อมูลสำรอง](/xsense-backup): ส่งออกและนำเข้าการตั้งค่า","data":{"backup_panel_enabled":"แสดงแผงข้อมูลสำรอง"}},
+      "backup": {
+        "title": "X-Sense: ข้อมูลสำรอง",
+        "description": "[ข้อมูลสำรอง](/xsense-backup): ส่งออกและนำเข้าการตั้งค่า",
+        "data": {
+          "backup_panel_enabled": "แสดงแผงข้อมูลสำรอง"
+        }
+      },
       "confirm_recording_media_storage_path": {
         "description": "โฟลเดอร์แคชการบันทึกจะเปลี่ยนจาก `{old_path}` เป็น `{new_path}` วิดีโอและภาพขนาดย่อที่แคชไว้จะไม่ถูกย้ายโดยอัตโนมัติ ย้ายโฟลเดอร์ `hls`, `videos` และ `thumbs` ที่มีอยู่ก่อน หากคุณต้องการให้การบันทึกแคชเก่ายังคงอยู่"
       },
@@ -77,8 +91,9 @@
         "description": "โหมดใช้เฉพาะ MQTT ภายในเครือข่ายมีผลกับเครื่องตรวจจับที่รองรับบน SBS50 นี้ การควบคุมและค่าที่อ่านได้ซึ่งใช้ได้ผ่านคลาวด์เท่านั้นจะไม่พร้อมใช้งานสำหรับเครื่องตรวจจับเหล่านี้ สถานีอื่นและกล้องยังคงเชื่อมต่อกับคลาวด์",
         "data": {
           "station": "สถานีฐาน",
-          "change_broker": "เปลี่ยนการตั้งค่าโบรกเกอร์ที่บันทึกไว้"
-        , "local_only": "ใช้เฉพาะ MQTT ภายในเครือข่ายสำหรับ SBS50 นี้"}
+          "change_broker": "เปลี่ยนการตั้งค่าโบรกเกอร์ที่บันทึกไว้",
+          "local_only": "ใช้เฉพาะ MQTT ภายในเครือข่ายสำหรับ SBS50 นี้"
+        }
       },
       "local_mqtt_path": {
         "title": "MQTT ภายในเครือข่าย (SBS50)",
@@ -104,12 +119,22 @@
       },
       "local_mqtt_device": {
         "title": "เลือกเครื่องตรวจจับ",
-        "data": {"device": "อุปกรณ์"}
+        "data": {
+          "device": "อุปกรณ์"
+        }
       },
       "local_mqtt_transport": {
         "title": "การเชื่อมต่ออุปกรณ์",
         "description": "โหมดใช้เฉพาะ MQTT ภายในเครือข่ายมีผลกับเครื่องตรวจจับที่รองรับบน SBS50 นี้ การควบคุมและค่าที่อ่านได้ซึ่งใช้ได้ผ่านคลาวด์เท่านั้นจะไม่พร้อมใช้งานสำหรับเครื่องตรวจจับเหล่านี้ สถานีอื่นและกล้องยังคงเชื่อมต่อกับคลาวด์",
-        "data": {"local_only": "ใช้เฉพาะ MQTT ในเครือข่ายท้องถิ่น"}
+        "data": {
+          "local_only": "ใช้เฉพาะ MQTT ในเครือข่ายท้องถิ่น"
+        }
+      },
+      "houses": {
+        "data": {
+          "house_ids": "บ้าน"
+        },
+        "description": "เลือกบ้าน X-Sense ที่จะคงให้ใช้งานได้ใน Home Assistant"
       }
     },
     "error": {
@@ -123,14 +148,17 @@
       "local_mqtt_settings_disconnected": "MQTT ของคลาวด์ X-Sense ถูกตัดการเชื่อมต่อก่อนบันทึกการตั้งค่า",
       "local_mqtt_broker_rejected": "SBS50 ปฏิเสธการกำหนดค่าโบรกเกอร์",
       "local_mqtt_broker_unconfirmed": "SBS50 ไม่ได้ยืนยันการตั้งค่าโบรกเกอร์หรือการเชื่อมต่อ",
-      "local_mqtt_broker_firmware_required": "MQTT ภายในต้องใช้เฟิร์มแวร์ SBS50 1.7.0 หรือใหม่กว่า"
+      "local_mqtt_broker_firmware_required": "MQTT ภายในต้องใช้เฟิร์มแวร์ SBS50 1.7.0 หรือใหม่กว่า",
+      "house_required": "เลือกอย่างน้อยหนึ่งบ้าน"
     },
     "abort": {
       "local_mqtt_existing": "ไม่ได้เปลี่ยนการตั้งค่าของสถานี เลือกการเชื่อมต่ออุปกรณ์เพื่อใช้เฉพาะ MQTT ในเครื่องกับเครื่องตรวจจับที่รองรับ",
       "local_mqtt_unavailable": "เชื่อมต่อการผสานรวม MQTT ของ Home Assistant กับโบรกเกอร์ก่อน",
       "local_mqtt_station_not_connected": "SBS50 ยังไม่ได้รายงานการเชื่อมต่อกับโบรกเกอร์ MQTT เครื่องตรวจจับที่เชื่อมต่อยังใช้คลาวด์อยู่ โปรดลองอีกครั้งหลังจากเชื่อมต่อแล้ว",
       "no_options": "ไม่มีตัวเลือกที่กำหนดค่าได้สำหรับบัญชี X-Sense นี้",
-      "local_mqtt_configured": "ส่งการตั้งค่าแล้ว โปรดตรวจสอบการเชื่อมต่อในแอป X-Sense"
+      "local_mqtt_configured": "ส่งการตั้งค่าแล้ว โปรดตรวจสอบการเชื่อมต่อในแอป X-Sense",
+      "cannot_connect": "ไม่สามารถเชื่อมต่อได้",
+      "invalid_auth": "การรับรองความถูกต้องไม่ถูกต้อง"
     }
   },
   "entity": {
@@ -148,7 +176,7 @@
         "name": "เปิดใช้งานแล้ว"
       },
       "low_co_warning": {
-        "name": "\u0e04\u0e33\u0e40\u0e15\u0e37\u0e2d\u0e19\u0e04\u0e32\u0e23\u0e4c\u0e1a\u0e2d\u0e19\u0e21\u0e2d\u0e19\u0e2d\u0e01\u0e44\u0e0b\u0e14\u0e4c\u0e04\u0e27\u0e32\u0e21\u0e40\u0e02\u0e49\u0e21\u0e02\u0e49\u0e19\u0e15\u0e48\u0e33"
+        "name": "คำเตือนคาร์บอนมอนอกไซด์ความเข้มข้นต่ำ"
       },
       "alarm_status": {
         "name": "สถานะการเตือน"
@@ -234,10 +262,10 @@
     },
     "button": {
       "gas_drill": {
-        "name": "\u0e01\u0e32\u0e23\u0e0b\u0e49\u0e2d\u0e21\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e40\u0e15\u0e37\u0e2d\u0e19\u0e01\u0e4a\u0e32\u0e0b"
+        "name": "การซ้อมสัญญาณเตือนก๊าซ"
       },
       "co_drill": {
-        "name": "\u0e01\u0e32\u0e23\u0e0b\u0e49\u0e2d\u0e21\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e40\u0e15\u0e37\u0e2d\u0e19\u0e04\u0e32\u0e23\u0e4c\u0e1a\u0e2d\u0e19\u0e21\u0e2d\u0e19\u0e2d\u0e01\u0e44\u0e0b\u0e14\u0e4c"
+        "name": "การซ้อมสัญญาณเตือนคาร์บอนมอนอกไซด์"
       },
       "fire_drill": {
         "name": "การฝึกซ้อมสัญญาณเตือน"
@@ -672,7 +700,7 @@
     },
     "switch": {
       "xcg_night_mode": {
-        "name": "\u0e42\u0e2b\u0e21\u0e14\u0e01\u0e25\u0e32\u0e07\u0e04\u0e37\u0e19"
+        "name": "โหมดกลางคืน"
       },
       "led_light": {
         "name": "ไฟแสดงสถานะ LED"
@@ -1083,20 +1111,20 @@
       }
     },
     "set_night_schedule": {
-      "name": "\u0e42\u0e2b\u0e21\u0e14\u0e01\u0e25\u0e32\u0e07\u0e04\u0e37\u0e19",
-      "description": "\u0e42\u0e2b\u0e21\u0e14\u0e01\u0e25\u0e32\u0e07\u0e04\u0e37\u0e19: \u0e2a\u0e16\u0e32\u0e19\u0e30\u0e01\u0e32\u0e23\u0e40\u0e1b\u0e34\u0e14\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19; \u0e40\u0e27\u0e25\u0e32\u0e40\u0e23\u0e34\u0e48\u0e21\u0e15\u0e49\u0e19 (HH:MM \u0e2b\u0e23\u0e37\u0e2d HHMM); \u0e40\u0e27\u0e25\u0e32\u0e2a\u0e34\u0e49\u0e19\u0e2a\u0e38\u0e14 (HH:MM \u0e2b\u0e23\u0e37\u0e2d HHMM); \u0e27\u0e31\u0e19\u0e43\u0e19\u0e2a\u0e31\u0e1b\u0e14\u0e32\u0e2b\u0e4c (1 = \u0e27\u0e31\u0e19\u0e2d\u0e32\u0e17\u0e34\u0e15\u0e22\u0e4c, 7 = \u0e27\u0e31\u0e19\u0e40\u0e2a\u0e32\u0e23\u0e4c).",
+      "name": "โหมดกลางคืน",
+      "description": "โหมดกลางคืน: สถานะการเปิดใช้งาน; เวลาเริ่มต้น (HH:MM หรือ HHMM); เวลาสิ้นสุด (HH:MM หรือ HHMM); วันในสัปดาห์ (1 = วันอาทิตย์, 7 = วันเสาร์).",
       "fields": {
         "enabled": {
-          "name": "\u0e2a\u0e16\u0e32\u0e19\u0e30\u0e01\u0e32\u0e23\u0e40\u0e1b\u0e34\u0e14\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19"
+          "name": "สถานะการเปิดใช้งาน"
         },
         "start_time": {
-          "name": "\u0e40\u0e27\u0e25\u0e32\u0e40\u0e23\u0e34\u0e48\u0e21\u0e15\u0e49\u0e19 (HH:MM \u0e2b\u0e23\u0e37\u0e2d HHMM)"
+          "name": "เวลาเริ่มต้น (HH:MM หรือ HHMM)"
         },
         "end_time": {
-          "name": "\u0e40\u0e27\u0e25\u0e32\u0e2a\u0e34\u0e49\u0e19\u0e2a\u0e38\u0e14 (HH:MM \u0e2b\u0e23\u0e37\u0e2d HHMM)"
+          "name": "เวลาสิ้นสุด (HH:MM หรือ HHMM)"
         },
         "days": {
-          "name": "\u0e27\u0e31\u0e19\u0e43\u0e19\u0e2a\u0e31\u0e1b\u0e14\u0e32\u0e2b\u0e4c (1 = \u0e27\u0e31\u0e19\u0e2d\u0e32\u0e17\u0e34\u0e15\u0e22\u0e4c, 7 = \u0e27\u0e31\u0e19\u0e40\u0e2a\u0e32\u0e23\u0e4c)"
+          "name": "วันในสัปดาห์ (1 = วันอาทิตย์, 7 = วันเสาร์)"
         }
       }
     },

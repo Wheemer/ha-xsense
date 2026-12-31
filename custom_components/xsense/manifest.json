@@ -1,7 +1,10 @@
 {
   "domain": "xsense",
   "name": "X-Sense Home Security",
-  "after_dependencies": ["mqtt", "recorder"],
+  "after_dependencies": [
+    "mqtt",
+    "recorder"
+  ],
   "codeowners": [
     "@Wheemer",
     "@Jarnsen",
@@ -26,6 +29,6 @@
     "paho-mqtt>=2.1.0"
   ],
   "ssdp": [],
-  "version": "1.7.18",
+  "version": "1.7.19-1",
   "zeroconf": []
 }

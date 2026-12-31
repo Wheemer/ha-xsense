@@ -9,7 +9,8 @@
     "error": {
       "cannot_connect": "Kunne ikke oprette forbindelse",
       "invalid_auth": "Ugyldig godkendelse",
-      "unknown": "Uventet fejl"
+      "unknown": "Uventet fejl",
+      "house_required": "Vælg mindst ét hjem."
     },
     "step": {
       "reauth_confirm": {
@@ -32,6 +33,12 @@
           "email": "E-mail",
           "password": "Adgangskode"
         }
+      },
+      "houses": {
+        "data": {
+          "house_ids": "Hjem"
+        },
+        "description": "Vælg hvilke X-Sense-hjem der skal være tilgængelige i Home Assistant."
       }
     }
   },
@@ -65,10 +72,17 @@
           "backup": "Sikkerhedskopi",
           "recordings": "Optagelser",
           "local_mqtt": "Lokal MQTT (SBS50)",
-          "local_mqtt_device": "Enhedsforbindelse"
+          "local_mqtt_device": "Enhedsforbindelse",
+          "homes": "Hjem"
         }
       },
-      "backup": {"title":"X-Sense: Sikkerhedskopi","description":"[Sikkerhedskopi](/xsense-backup): Eksportér og importér indstillinger.","data":{"backup_panel_enabled":"Vis sikkerhedskopipanel"}},
+      "backup": {
+        "title": "X-Sense: Sikkerhedskopi",
+        "description": "[Sikkerhedskopi](/xsense-backup): Eksportér og importér indstillinger.",
+        "data": {
+          "backup_panel_enabled": "Vis sikkerhedskopipanel"
+        }
+      },
       "confirm_recording_media_storage_path": {
         "description": "Optagelsescache-mappen ændres fra `{old_path}` til `{new_path}`. Eksisterende cachelagrede videoer og miniaturer flyttes ikke automatisk. Flyt de eksisterende mapper `hls`, `videos` og `thumbs` først, hvis du ønsker, at gamle cachelagrede optagelser skal forblive tilgængelige."
       },
@@ -77,8 +91,9 @@
         "description": "Kun lokal MQTT gælder understøttede detektorer på denne SBS50. Deres skybaserede funktioner og målinger bliver utilgængelige; andre stationer og kameraer beholder deres skyforbindelse.",
         "data": {
           "station": "Basestation",
-          "change_broker": "Skift gemte brokerindstillinger"
-        , "local_only": "Brug kun lokal MQTT for denne SBS50"}
+          "change_broker": "Skift gemte brokerindstillinger",
+          "local_only": "Brug kun lokal MQTT for denne SBS50"
+        }
       },
       "local_mqtt_path": {
         "title": "Lokal MQTT (SBS50)",
@@ -104,12 +119,22 @@
       },
       "local_mqtt_device": {
         "title": "Vælg en detektor",
-        "data": {"device": "Enhed"}
+        "data": {
+          "device": "Enhed"
+        }
       },
       "local_mqtt_transport": {
         "title": "Enhedsforbindelse",
         "description": "Kun lokal MQTT gælder understøttede detektorer på denne SBS50. Deres skybaserede funktioner og målinger bliver utilgængelige; andre stationer og kameraer beholder deres skyforbindelse.",
-        "data": {"local_only": "Brug kun lokal MQTT"}
+        "data": {
+          "local_only": "Brug kun lokal MQTT"
+        }
+      },
+      "houses": {
+        "data": {
+          "house_ids": "Hjem"
+        },
+        "description": "Vælg hvilke X-Sense-hjem der skal forblive tilgængelige i Home Assistant."
       }
     },
     "error": {
@@ -123,14 +148,17 @@
       "local_mqtt_settings_disconnected": "X-Sense-cloud-MQTT blev afbrudt, før indstillingerne blev gemt.",
       "local_mqtt_broker_rejected": "SBS50 afviste mæglerkonfigurationen.",
       "local_mqtt_broker_unconfirmed": "SBS50 bekræftede ikke mæglerindstillingerne eller forbindelsen.",
-      "local_mqtt_broker_firmware_required": "Lokal MQTT kræver SBS50-firmware 1.7.0 eller nyere."
+      "local_mqtt_broker_firmware_required": "Lokal MQTT kræver SBS50-firmware 1.7.0 eller nyere.",
+      "house_required": "Vælg mindst ét hjem."
     },
     "abort": {
       "local_mqtt_existing": "Stationens indstillinger er uændrede. Vælg enhedsforbindelse for at bruge kun lokal MQTT på understøttede detektorer.",
       "local_mqtt_unavailable": "Forbind først Home Assistants MQTT-integration til brokeren.",
       "local_mqtt_station_not_connected": "SBS50 har endnu ikke meldt forbindelse til MQTT-brokeren. Dens detektorer bruger fortsat skyen. Prøv igen, når forbindelsen er oprettet.",
       "no_options": "Der er ingen konfigurerbare muligheder for denne X-Sense-konto.",
-      "local_mqtt_configured": "Indstillinger sendt; kontrollér forbindelsen i X-Sense-appen."
+      "local_mqtt_configured": "Indstillinger sendt; kontrollér forbindelsen i X-Sense-appen.",
+      "cannot_connect": "Kunne ikke oprette forbindelse",
+      "invalid_auth": "Ugyldig godkendelse"
     }
   },
   "entity": {
@@ -234,10 +262,10 @@
     },
     "button": {
       "gas_drill": {
-        "name": "Gasalarms\u00f8velse"
+        "name": "Gasalarmsøvelse"
       },
       "co_drill": {
-        "name": "Kuliltealarms\u00f8velse"
+        "name": "Kuliltealarmsøvelse"
       },
       "fire_drill": {
         "name": "Alarmøvelse"
@@ -1084,7 +1112,7 @@
     },
     "set_night_schedule": {
       "name": "Nattilstand",
-      "description": "Nattilstand: Aktiveringstilstand; Starttidspunkt (HH:MM eller HHMM); Sluttidspunkt (HH:MM eller HHMM); Ugedage (1 = s\u00f8ndag, 7 = l\u00f8rdag).",
+      "description": "Nattilstand: Aktiveringstilstand; Starttidspunkt (HH:MM eller HHMM); Sluttidspunkt (HH:MM eller HHMM); Ugedage (1 = søndag, 7 = lørdag).",
       "fields": {
         "enabled": {
           "name": "Aktiveringstilstand"
@@ -1096,7 +1124,7 @@
           "name": "Sluttidspunkt (HH:MM eller HHMM)"
         },
         "days": {
-          "name": "Ugedage (1 = s\u00f8ndag, 7 = l\u00f8rdag)"
+          "name": "Ugedage (1 = søndag, 7 = lørdag)"
         }
       }
     },

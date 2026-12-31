@@ -43,7 +43,7 @@ async def main():
         assert response.status == 200, response.text
         menu = json.loads(response.text)
         assert menu["type"] == "menu", menu
-        assert menu["menu_options"] == ["recordings", "backup", "local_mqtt"], menu
+        assert menu["menu_options"] == ["recordings", "backup", "homes", "local_mqtt"], menu
         backup = await hass.config_entries.options.async_configure(
             menu["flow_id"], {"next_step_id": "backup"},
         )

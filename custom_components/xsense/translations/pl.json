@@ -9,7 +9,8 @@
     "error": {
       "cannot_connect": "Nie udało się połączyć",
       "invalid_auth": "Nieprawidłowe uwierzytelnienie",
-      "unknown": "Nieoczekiwany błąd"
+      "unknown": "Nieoczekiwany błąd",
+      "house_required": "Wybierz co najmniej jeden dom."
     },
     "step": {
       "reauth_confirm": {
@@ -32,6 +33,12 @@
           "email": "POSIADACZ MIEJSCA E-MAIL",
           "password": "Hasło"
         }
+      },
+      "houses": {
+        "data": {
+          "house_ids": "Domy"
+        },
+        "description": "Wybierz, które domy X-Sense mają być dostępne w Home Assistant."
       }
     }
   },
@@ -65,10 +72,17 @@
           "backup": "Kopia zapasowa",
           "recordings": "Nagrania",
           "local_mqtt": "Lokalny MQTT (SBS50)",
-          "local_mqtt_device": "Połączenie urządzenia"
+          "local_mqtt_device": "Połączenie urządzenia",
+          "homes": "Domy"
         }
       },
-      "backup": {"title":"X-Sense: Kopia zapasowa","description":"[Kopia zapasowa](/xsense-backup): Eksportuj i importuj ustawienia.","data":{"backup_panel_enabled":"Pokaż panel kopii zapasowych"}},
+      "backup": {
+        "title": "X-Sense: Kopia zapasowa",
+        "description": "[Kopia zapasowa](/xsense-backup): Eksportuj i importuj ustawienia.",
+        "data": {
+          "backup_panel_enabled": "Pokaż panel kopii zapasowych"
+        }
+      },
       "confirm_recording_media_storage_path": {
         "description": "Folder pamięci podręcznej nagrań zmieni się z `{old_path}` na `{new_path}`. Istniejące filmy i miniatury zapisane w pamięci podręcznej nie są przenoszone automatycznie. Jeśli chcesz, aby stare nagrania w pamięci podręcznej pozostały dostępne, przenieś najpierw istniejące foldery `hls`, `videos` i `thumbs`."
       },
@@ -77,8 +91,9 @@
         "description": "Tryb tylko lokalnego MQTT dotyczy obsługiwanych czujników tej SBS50. Ich sterowanie i odczyty dostępne wyłącznie w chmurze nie będą dostępne; inne stacje i kamery zachowają połączenie z chmurą.",
         "data": {
           "station": "Stacja bazowa",
-          "change_broker": "Zmień zapisane ustawienia brokera"
-        , "local_only": "Używaj tylko lokalnego MQTT dla tej SBS50"}
+          "change_broker": "Zmień zapisane ustawienia brokera",
+          "local_only": "Używaj tylko lokalnego MQTT dla tej SBS50"
+        }
       },
       "local_mqtt_path": {
         "title": "Lokalny MQTT (SBS50)",
@@ -104,12 +119,22 @@
       },
       "local_mqtt_device": {
         "title": "Wybierz czujnik",
-        "data": {"device": "Urządzenie"}
+        "data": {
+          "device": "Urządzenie"
+        }
       },
       "local_mqtt_transport": {
         "title": "Połączenie urządzenia",
         "description": "Tryb tylko lokalnego MQTT dotyczy obsługiwanych czujników tej SBS50. Ich sterowanie i odczyty dostępne wyłącznie w chmurze nie będą dostępne; inne stacje i kamery zachowają połączenie z chmurą.",
-        "data": {"local_only": "Używaj tylko lokalnego MQTT"}
+        "data": {
+          "local_only": "Używaj tylko lokalnego MQTT"
+        }
+      },
+      "houses": {
+        "data": {
+          "house_ids": "Domy"
+        },
+        "description": "Wybierz, które domy X-Sense mają pozostać dostępne w Home Assistant."
       }
     },
     "error": {
@@ -123,14 +148,17 @@
       "local_mqtt_settings_disconnected": "Połączenie MQTT z chmurą X-Sense zostało przerwane przed zapisaniem ustawień.",
       "local_mqtt_broker_rejected": "SBS50 odrzuciła konfigurację brokera.",
       "local_mqtt_broker_unconfirmed": "SBS50 nie potwierdziła ustawień brokera lub połączenia.",
-      "local_mqtt_broker_firmware_required": "Lokalne MQTT wymaga firmware SBS50 w wersji 1.7.0 lub nowszej."
+      "local_mqtt_broker_firmware_required": "Lokalne MQTT wymaga firmware SBS50 w wersji 1.7.0 lub nowszej.",
+      "house_required": "Wybierz co najmniej jeden dom."
     },
     "abort": {
       "local_mqtt_existing": "Ustawienia stacji nie zostały zmienione. W ustawieniach połączenia urządzenia można wybrać tylko lokalne MQTT dla obsługiwanych czujników.",
       "local_mqtt_unavailable": "Najpierw połącz integrację MQTT Home Assistant z brokerem.",
       "local_mqtt_station_not_connected": "SBS50 nie zgłosiła jeszcze połączenia z brokerem MQTT. Jej czujniki nadal korzystają z chmury. Spróbuj ponownie po nawiązaniu połączenia.",
       "no_options": "Nie ma żadnych konfigurowalnych opcji dla tego konta X-Sense.",
-      "local_mqtt_configured": "Ustawienia wysłane; sprawdź połączenie w aplikacji X-Sense."
+      "local_mqtt_configured": "Ustawienia wysłane; sprawdź połączenie w aplikacji X-Sense.",
+      "cannot_connect": "Nie udało się połączyć",
+      "invalid_auth": "Nieprawidłowe uwierzytelnienie"
     }
   },
   "entity": {
@@ -148,7 +176,7 @@
         "name": "Aktywowano"
       },
       "low_co_warning": {
-        "name": "Ostrze\u017cenie o niskim st\u0119\u017ceniu tlenku w\u0119gla"
+        "name": "Ostrzeżenie o niskim stężeniu tlenku węgla"
       },
       "alarm_status": {
         "name": "Stan alarmu"
@@ -234,10 +262,10 @@
     },
     "button": {
       "gas_drill": {
-        "name": "\u0106wiczenie alarmu gazowego"
+        "name": "Ćwiczenie alarmu gazowego"
       },
       "co_drill": {
-        "name": "\u0106wiczenie alarmu tlenku w\u0119gla"
+        "name": "Ćwiczenie alarmu tlenku węgla"
       },
       "fire_drill": {
         "name": "Ćwiczenie alarmowe"
@@ -1084,16 +1112,16 @@
     },
     "set_night_schedule": {
       "name": "Tryb nocny",
-      "description": "Tryb nocny: Stan w\u0142\u0105czenia; Czas rozpocz\u0119cia (HH:MM lub HHMM); Czas zako\u0144czenia (HH:MM lub HHMM); Dni tygodnia (1 = niedziela, 7 = sobota).",
+      "description": "Tryb nocny: Stan włączenia; Czas rozpoczęcia (HH:MM lub HHMM); Czas zakończenia (HH:MM lub HHMM); Dni tygodnia (1 = niedziela, 7 = sobota).",
       "fields": {
         "enabled": {
-          "name": "Stan w\u0142\u0105czenia"
+          "name": "Stan włączenia"
         },
         "start_time": {
-          "name": "Czas rozpocz\u0119cia (HH:MM lub HHMM)"
+          "name": "Czas rozpoczęcia (HH:MM lub HHMM)"
         },
         "end_time": {
-          "name": "Czas zako\u0144czenia (HH:MM lub HHMM)"
+          "name": "Czas zakończenia (HH:MM lub HHMM)"
         },
         "days": {
           "name": "Dni tygodnia (1 = niedziela, 7 = sobota)"

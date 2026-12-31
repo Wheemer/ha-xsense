@@ -9,7 +9,8 @@
     "error": {
       "cannot_connect": "Αποτυχία σύνδεσης",
       "invalid_auth": "Μη έγκυρος έλεγχος ταυτότητας",
-      "unknown": "Απροσδόκητο σφάλμα"
+      "unknown": "Απροσδόκητο σφάλμα",
+      "house_required": "Επιλέξτε τουλάχιστον ένα σπίτι."
     },
     "step": {
       "reauth_confirm": {
@@ -32,6 +33,12 @@
           "email": "ΚΑΤΟΧΟΣ E-mail",
           "password": "Κωδικός πρόσβασης"
         }
+      },
+      "houses": {
+        "data": {
+          "house_ids": "Σπίτια"
+        },
+        "description": "Επιλέξτε ποια σπίτια X-Sense θα είναι διαθέσιμα στο Home Assistant."
       }
     }
   },
@@ -65,10 +72,17 @@
           "backup": "Αντίγραφο ασφαλείας",
           "recordings": "Εγγραφές",
           "local_mqtt": "Τοπικό MQTT (SBS50)",
-          "local_mqtt_device": "Σύνδεση συσκευής"
+          "local_mqtt_device": "Σύνδεση συσκευής",
+          "homes": "Σπίτια"
         }
       },
-      "backup": {"title":"X-Sense: Αντίγραφο ασφαλείας","description":"[Αντίγραφο ασφαλείας](/xsense-backup): Εξαγωγή και εισαγωγή ρυθμίσεων.","data":{"backup_panel_enabled":"Εμφάνιση πίνακα αντιγράφων ασφαλείας"}},
+      "backup": {
+        "title": "X-Sense: Αντίγραφο ασφαλείας",
+        "description": "[Αντίγραφο ασφαλείας](/xsense-backup): Εξαγωγή και εισαγωγή ρυθμίσεων.",
+        "data": {
+          "backup_panel_enabled": "Εμφάνιση πίνακα αντιγράφων ασφαλείας"
+        }
+      },
       "confirm_recording_media_storage_path": {
         "description": "Ο φάκελος της προσωρινής μνήμης εγγραφής θα αλλάξει από `{old_path}` σε `{new_path}`. Τα υπάρχοντα αποθηκευμένα βίντεο και μικρογραφίες δεν μετακινούνται αυτόματα. Μετακινήστε πρώτα τους υπάρχοντες φακέλους `hls`, `videos` και `thumbs` εάν θέλετε να παραμείνουν διαθέσιμες παλιές αποθηκευμένες εγγραφές."
       },
@@ -77,8 +91,9 @@
         "description": "Η χρήση μόνο τοπικού MQTT αφορά τους υποστηριζόμενους ανιχνευτές αυτού του SBS50. Οι λειτουργίες ελέγχου και οι μετρήσεις τους που απαιτούν cloud δεν θα είναι διαθέσιμες· οι άλλοι σταθμοί και οι κάμερες διατηρούν τη σύνδεσή τους στο cloud.",
         "data": {
           "station": "Σταθμός βάσης",
-          "change_broker": "Αλλαγή αποθηκευμένων ρυθμίσεων διαμεσολαβητή"
-        , "local_only": "Χρήση μόνο τοπικού MQTT για αυτό το SBS50"}
+          "change_broker": "Αλλαγή αποθηκευμένων ρυθμίσεων διαμεσολαβητή",
+          "local_only": "Χρήση μόνο τοπικού MQTT για αυτό το SBS50"
+        }
       },
       "local_mqtt_path": {
         "title": "Τοπικό MQTT (SBS50)",
@@ -104,12 +119,22 @@
       },
       "local_mqtt_device": {
         "title": "Επιλέξτε ανιχνευτή",
-        "data": {"device": "Συσκευή"}
+        "data": {
+          "device": "Συσκευή"
+        }
       },
       "local_mqtt_transport": {
         "title": "Σύνδεση συσκευής",
         "description": "Η χρήση μόνο τοπικού MQTT αφορά τους υποστηριζόμενους ανιχνευτές αυτού του SBS50. Οι λειτουργίες ελέγχου και οι μετρήσεις τους που απαιτούν cloud δεν θα είναι διαθέσιμες· οι άλλοι σταθμοί και οι κάμερες διατηρούν τη σύνδεσή τους στο cloud.",
-        "data": {"local_only": "Χρήση μόνο τοπικού MQTT"}
+        "data": {
+          "local_only": "Χρήση μόνο τοπικού MQTT"
+        }
+      },
+      "houses": {
+        "data": {
+          "house_ids": "Σπίτια"
+        },
+        "description": "Επιλέξτε ποια σπίτια X-Sense θα παραμένουν διαθέσιμα στο Home Assistant."
       }
     },
     "error": {
@@ -123,14 +148,17 @@
       "local_mqtt_settings_disconnected": "Το MQTT του cloud X-Sense αποσυνδέθηκε πριν αποθηκευτούν οι ρυθμίσεις.",
       "local_mqtt_broker_rejected": "Το SBS50 απέρριψε τη διαμόρφωση του διαμεσολαβητή.",
       "local_mqtt_broker_unconfirmed": "Το SBS50 δεν επιβεβαίωσε τις ρυθμίσεις ή τη σύνδεση του διαμεσολαβητή.",
-      "local_mqtt_broker_firmware_required": "Το τοπικό MQTT απαιτεί υλικολογισμικό SBS50 1.7.0 ή νεότερο."
+      "local_mqtt_broker_firmware_required": "Το τοπικό MQTT απαιτεί υλικολογισμικό SBS50 1.7.0 ή νεότερο.",
+      "house_required": "Επιλέξτε τουλάχιστον ένα σπίτι."
     },
     "abort": {
       "local_mqtt_existing": "Οι ρυθμίσεις του σταθμού δεν άλλαξαν. Επιλέξτε τη σύνδεση συσκευής για αποκλειστικά τοπικό MQTT στους υποστηριζόμενους ανιχνευτές.",
       "local_mqtt_unavailable": "Συνδέστε πρώτα την ενσωμάτωση MQTT του Home Assistant στον διαμεσολαβητή.",
       "local_mqtt_station_not_connected": "Το SBS50 δεν έχει αναφέρει σύνδεση με τον διαμεσολαβητή MQTT. Οι ανιχνευτές του συνεχίζουν να χρησιμοποιούν το cloud. Δοκιμάστε ξανά μετά τη σύνδεση.",
       "no_options": "Δεν υπάρχουν επιλογές με δυνατότητα διαμόρφωσης για αυτόν τον λογαριασμό X-Sense.",
-      "local_mqtt_configured": "Οι ρυθμίσεις στάλθηκαν· ελέγξτε τη σύνδεση στην εφαρμογή X-Sense."
+      "local_mqtt_configured": "Οι ρυθμίσεις στάλθηκαν· ελέγξτε τη σύνδεση στην εφαρμογή X-Sense.",
+      "cannot_connect": "Αποτυχία σύνδεσης",
+      "invalid_auth": "Μη έγκυρος έλεγχος ταυτότητας"
     }
   },
   "entity": {
@@ -148,7 +176,7 @@
         "name": "Ενεργοποιήθηκε"
       },
       "low_co_warning": {
-        "name": "\u03a0\u03c1\u03bf\u03b5\u03b9\u03b4\u03bf\u03c0\u03bf\u03af\u03b7\u03c3\u03b7 \u03c7\u03b1\u03bc\u03b7\u03bb\u03ae\u03c2 \u03c3\u03c5\u03b3\u03ba\u03ad\u03bd\u03c4\u03c1\u03c9\u03c3\u03b7\u03c2 \u03bc\u03bf\u03bd\u03bf\u03be\u03b5\u03b9\u03b4\u03af\u03bf\u03c5 \u03c4\u03bf\u03c5 \u03ac\u03bd\u03b8\u03c1\u03b1\u03ba\u03b1"
+        "name": "Προειδοποίηση χαμηλής συγκέντρωσης μονοξειδίου του άνθρακα"
       },
       "alarm_status": {
         "name": "Κατάσταση συναγερμού"
@@ -234,10 +262,10 @@
     },
     "button": {
       "gas_drill": {
-        "name": "\u0386\u03c3\u03ba\u03b7\u03c3\u03b7 \u03c3\u03c5\u03bd\u03b1\u03b3\u03b5\u03c1\u03bc\u03bf\u03cd \u03b1\u03b5\u03c1\u03af\u03bf\u03c5"
+        "name": "Άσκηση συναγερμού αερίου"
       },
       "co_drill": {
-        "name": "\u0386\u03c3\u03ba\u03b7\u03c3\u03b7 \u03c3\u03c5\u03bd\u03b1\u03b3\u03b5\u03c1\u03bc\u03bf\u03cd \u03bc\u03bf\u03bd\u03bf\u03be\u03b5\u03b9\u03b4\u03af\u03bf\u03c5 \u03c4\u03bf\u03c5 \u03ac\u03bd\u03b8\u03c1\u03b1\u03ba\u03b1"
+        "name": "Άσκηση συναγερμού μονοξειδίου του άνθρακα"
       },
       "fire_drill": {
         "name": "Άσκηση συναγερμού"
@@ -672,7 +700,7 @@
     },
     "switch": {
       "xcg_night_mode": {
-        "name": "\u039d\u03c5\u03c7\u03c4\u03b5\u03c1\u03b9\u03bd\u03ae \u03bb\u03b5\u03b9\u03c4\u03bf\u03c5\u03c1\u03b3\u03af\u03b1"
+        "name": "Νυχτερινή λειτουργία"
       },
       "led_light": {
         "name": "Ενδεικτική λυχνία LED"
@@ -1083,20 +1111,20 @@
       }
     },
     "set_night_schedule": {
-      "name": "\u039d\u03c5\u03c7\u03c4\u03b5\u03c1\u03b9\u03bd\u03ae \u03bb\u03b5\u03b9\u03c4\u03bf\u03c5\u03c1\u03b3\u03af\u03b1",
-      "description": "\u039d\u03c5\u03c7\u03c4\u03b5\u03c1\u03b9\u03bd\u03ae \u03bb\u03b5\u03b9\u03c4\u03bf\u03c5\u03c1\u03b3\u03af\u03b1: \u039a\u03b1\u03c4\u03ac\u03c3\u03c4\u03b1\u03c3\u03b7 \u03b5\u03bd\u03b5\u03c1\u03b3\u03bf\u03c0\u03bf\u03af\u03b7\u03c3\u03b7\u03c2; \u038f\u03c1\u03b1 \u03ad\u03bd\u03b1\u03c1\u03be\u03b7\u03c2 (HH:MM \u03ae HHMM); \u038f\u03c1\u03b1 \u03bb\u03ae\u03be\u03b7\u03c2 (HH:MM \u03ae HHMM); \u0397\u03bc\u03ad\u03c1\u03b5\u03c2 \u03b5\u03b2\u03b4\u03bf\u03bc\u03ac\u03b4\u03b1\u03c2 (1 = \u039a\u03c5\u03c1\u03b9\u03b1\u03ba\u03ae, 7 = \u03a3\u03ac\u03b2\u03b2\u03b1\u03c4\u03bf).",
+      "name": "Νυχτερινή λειτουργία",
+      "description": "Νυχτερινή λειτουργία: Κατάσταση ενεργοποίησης; Ώρα έναρξης (HH:MM ή HHMM); Ώρα λήξης (HH:MM ή HHMM); Ημέρες εβδομάδας (1 = Κυριακή, 7 = Σάββατο).",
       "fields": {
         "enabled": {
-          "name": "\u039a\u03b1\u03c4\u03ac\u03c3\u03c4\u03b1\u03c3\u03b7 \u03b5\u03bd\u03b5\u03c1\u03b3\u03bf\u03c0\u03bf\u03af\u03b7\u03c3\u03b7\u03c2"
+          "name": "Κατάσταση ενεργοποίησης"
         },
         "start_time": {
-          "name": "\u038f\u03c1\u03b1 \u03ad\u03bd\u03b1\u03c1\u03be\u03b7\u03c2 (HH:MM \u03ae HHMM)"
+          "name": "Ώρα έναρξης (HH:MM ή HHMM)"
         },
         "end_time": {
-          "name": "\u038f\u03c1\u03b1 \u03bb\u03ae\u03be\u03b7\u03c2 (HH:MM \u03ae HHMM)"
+          "name": "Ώρα λήξης (HH:MM ή HHMM)"
         },
         "days": {
-          "name": "\u0397\u03bc\u03ad\u03c1\u03b5\u03c2 \u03b5\u03b2\u03b4\u03bf\u03bc\u03ac\u03b4\u03b1\u03c2 (1 = \u039a\u03c5\u03c1\u03b9\u03b1\u03ba\u03ae, 7 = \u03a3\u03ac\u03b2\u03b2\u03b1\u03c4\u03bf)"
+          "name": "Ημέρες εβδομάδας (1 = Κυριακή, 7 = Σάββατο)"
         }
       }
     },

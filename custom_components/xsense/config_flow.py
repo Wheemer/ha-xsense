@@ -22,6 +22,7 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .runtime import get_entry_coordinator
 from .const import (
+    CONF_HOUSE_IDS,
     CONF_RECORDING_CACHE_MAX_SIZE_MB,
     CONF_RECORDING_CACHE_MODE,
     CONF_RECORDING_CACHE_RETENTION_DAYS,
@@ -52,6 +53,7 @@ from .local_transport import (
     local_device_record,
     local_station_serials,
 )
+from .house_selection import normalize_house_ids, parse_house_rows
 from .python_xsense import AsyncXSense
 from .python_xsense.async_xsense import is_camera_entity
 from .python_xsense.exceptions import APIFailure, AuthFailed, XSenseError
@@ -340,6 +342,16 @@ def _safe_recording_quality(value: Any) -> str:
     return DEFAULT_RECORDING_NOTIFICATION_QUALITY
 
 
+async def _async_close_xsense_session(session) -> None:
+    """Close a real AsyncXSense client without breaking test doubles."""
+    close = getattr(session, "close", None)
+    if close is None:
+        return
+    result = close()
+    if asyncio.iscoroutine(result):
+        await result
+
+
 async def _async_init_and_login(session: AsyncXSense, email, password) -> None:
     """Initialize the X-Sense client and log in."""
     await session.init()
@@ -351,20 +363,56 @@ async def validate_input(hass: HomeAssistant, email, password) -> dict[str, Any]
 
     Data has the keys from STEP_USER_DATA_SCHEMA with values provided by the user.
     """
+    info, _houses = await async_list_account_houses(hass, email, password)
+    return info
 
+
+async def async_list_account_houses(
+    hass: HomeAssistant, email: str, password: str
+) -> tuple[dict[str, Any], list[dict[str, str]]]:
+    """Log into X-Sense and return account metadata plus available homes."""
     session = AsyncXSense(async_get_clientsession(hass))
-
     try:
         await _async_init_and_login(session, email, password)
     except AuthFailed as ex:
         raise InvalidAuth(f"Login failed: {ex!s}") from ex
     except (APIFailure, aiohttp.ClientError, TimeoutError, OSError) as ex:
         raise CannotConnect from ex
-    if not session.access_token:
-        raise InvalidAuth
+    else:
+        if not session.access_token:
+            raise InvalidAuth
+        try:
+            houses = parse_house_rows(await session.get_houses())
+        except (APIFailure, aiohttp.ClientError, TimeoutError, OSError) as ex:
+            raise CannotConnect from ex
+        if not houses:
+            raise CannotConnect
+        return {"title": f"XSense Account {session.username}"}, houses
+    finally:
+        await _async_close_xsense_session(session)
 
-    # Return info that you want to store in the config entry.
-    return {"title": f"XSense Account {session.username}"}
+
+def _houses_schema(
+    houses: list[dict[str, str]], defaults: list[str] | None = None
+) -> vol.Schema:
+    options = [
+      selector.SelectOptionDict(value=house["house_id"], label=house["house_name"])
+      for house in houses
+    ]
+    if defaults is None:
+        defaults = [house["house_id"] for house in houses]
+    return vol.Schema(
+      {
+          vol.Required(CONF_HOUSE_IDS, default=defaults): selector.SelectSelector(
+              selector.SelectSelectorConfig(
+                  options=options,
+                  multiple=True,
+                  mode=selector.SelectSelectorMode.DROPDOWN,
+                  translation_key=CONF_HOUSE_IDS,
+              )
+          )
+      }
+  )
 
 
 class XSenseConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
@@ -389,7 +437,7 @@ class XSenseConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             email = user_input[CONF_EMAIL].strip().lower()
             password = user_input[CONF_PASSWORD]
             try:
-                info = await validate_input(self.hass, email, password)
+                info, houses = await async_list_account_houses(self.hass, email, password)
             except CannotConnect:
                 errors["base"] = "cannot_connect"
             except InvalidAuth:
@@ -404,13 +452,58 @@ class XSenseConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                        for entry in self._async_current_entries()):
                     raise AbortFlow("already_configured")
 
-                return self.async_create_entry(
-                    title=info["title"],
-                    data={CONF_EMAIL: email, CONF_PASSWORD: password},
-                )
+                if len(houses) == 1:
+                    return self.async_create_entry(
+                        title=info["title"],
+                        data={
+                            CONF_EMAIL: email,
+                            CONF_PASSWORD: password,
+                            CONF_HOUSE_IDS: [houses[0]["house_id"]],
+                        },
+                    )
+                self._house_setup = {
+                    "title": info["title"],
+                    "email": email,
+                    "password": password,
+                    "houses": houses,
+                }
+                return await self.async_step_houses()
 
         return self.async_show_form(
             step_id="user", data_schema=STEP_USER_DATA_SCHEMA, errors=errors
+        )
+
+
+    async def async_step_houses(
+        self, user_input: dict[str, Any] | None = None
+    ) -> FlowResult:
+        """Let the user choose which X-Sense homes to import."""
+        setup = getattr(self, "_house_setup", None)
+        if not setup:
+            return await self.async_step_user()
+
+        houses = setup["houses"]
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            selected = normalize_house_ids(user_input.get(CONF_HOUSE_IDS))
+            valid = {house["house_id"] for house in houses}
+            selected = [house_id for house_id in selected if house_id in valid]
+            if not selected:
+                errors["base"] = "house_required"
+            else:
+                return self.async_create_entry(
+                    title=setup["title"],
+                    data={
+                        CONF_EMAIL: setup["email"],
+                        CONF_PASSWORD: setup["password"],
+                        CONF_HOUSE_IDS: selected,
+                    },
+                )
+
+        return self.async_show_form(
+            step_id="houses",
+            data_schema=_houses_schema(houses),
+            errors=errors,
         )
 
     async def async_step_reauth(self, user_input=None):
@@ -611,7 +704,7 @@ class XSenseOptionsFlow(config_entries.OptionsFlow):
     ) -> FlowResult:
         """Manage X-Sense options."""
         if user_input is None:
-            choices = ["backup"]
+            choices = ["backup", "homes"]
             if self._local_mqtt_stations():
                 choices.append("local_mqtt")
         else:
@@ -621,6 +714,70 @@ class XSenseOptionsFlow(config_entries.OptionsFlow):
                 choices.insert(0, "recordings")
             return self.async_show_menu(step_id="init", menu_options=choices)
         return await self.async_step_recordings(user_input)
+
+
+    async def _async_fetch_houses_for_entry(self) -> list[dict[str, str]]:
+        entry = self._entry
+        session = AsyncXSense(async_get_clientsession(self.hass))
+        try:
+            await _async_init_and_login(
+                session, entry.data[CONF_EMAIL], entry.data[CONF_PASSWORD]
+            )
+        except AuthFailed as ex:
+            raise InvalidAuth(f"Login failed: {ex!s}") from ex
+        except (APIFailure, aiohttp.ClientError, TimeoutError, OSError) as ex:
+            raise CannotConnect from ex
+        else:
+            if not session.access_token:
+                raise InvalidAuth
+            try:
+                rows = parse_house_rows(await session.get_houses())
+            except (APIFailure, aiohttp.ClientError, TimeoutError, OSError) as ex:
+                raise CannotConnect from ex
+            if not rows:
+                raise CannotConnect
+            return rows
+        finally:
+            await _async_close_xsense_session(session)
+
+    async def async_step_houses(
+        self, user_input: dict[str, Any] | None = None
+    ) -> FlowResult:
+        """Reconfigure which X-Sense homes this Home Assistant instance imports."""
+        errors: dict[str, str] = {}
+        try:
+            houses = await self._async_fetch_houses_for_entry()
+        except CannotConnect:
+            return self.async_abort(reason="cannot_connect")
+        except InvalidAuth:
+            return self.async_abort(reason="invalid_auth")
+
+        current = normalize_house_ids(self._entry.data.get(CONF_HOUSE_IDS))
+        if not current:
+            current = [house["house_id"] for house in houses]
+        valid = {house["house_id"] for house in houses}
+        current = [house_id for house_id in current if house_id in valid]
+        if not current and houses:
+            current = [houses[0]["house_id"]]
+
+        if user_input is not None:
+            selected = normalize_house_ids(user_input.get(CONF_HOUSE_IDS))
+            selected = [house_id for house_id in selected if house_id in valid]
+            if not selected:
+                errors["base"] = "house_required"
+            else:
+                data = dict(self._entry.data)
+                data[CONF_HOUSE_IDS] = selected
+                self.hass.config_entries.async_update_entry(self._entry, data=data)
+                self.hass.config_entries.async_schedule_reload(self._entry_id)
+                options = await self._async_current_options()
+                return self.async_create_entry(title="", data=options)
+
+        return self.async_show_form(
+            step_id="houses",
+            data_schema=_houses_schema(houses, defaults=current),
+            errors=errors,
+        )
 
     async def async_step_backup(self, user_input=None):
         """Show the permanent backup panel without changing device transport."""

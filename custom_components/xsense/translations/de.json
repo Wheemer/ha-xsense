@@ -352,7 +352,8 @@
     "error": {
       "cannot_connect": "Verbindung konnte nicht hergestellt werden",
       "invalid_auth": "Ungültige Authentifizierung",
-      "unknown": "Unerwarteter Fehler"
+      "unknown": "Unerwarteter Fehler",
+      "house_required": "Wählen Sie mindestens ein Zuhause aus."
     },
     "step": {
       "reauth_confirm": {
@@ -375,6 +376,12 @@
           "email": "E-Mail",
           "password": "Passwort"
         }
+      },
+      "houses": {
+        "data": {
+          "house_ids": "Zuhause"
+        },
+        "description": "Wählen Sie, welche X-Sense-Zuhause in Home Assistant verfügbar sein sollen."
       }
     }
   },
@@ -408,17 +415,28 @@
           "backup": "Sicherung",
           "recordings": "Aufnahmen",
           "local_mqtt": "Lokales MQTT (SBS50)",
-          "local_mqtt_device": "Geräteverbindung"
+          "local_mqtt_device": "Geräteverbindung",
+          "homes": "Zuhause"
         }
       },
-      "backup": {"title":"X-Sense: Sicherung","description":"[Sicherung](/xsense-backup): Einstellungen exportieren und importieren.","data":{"backup_panel_enabled":"Sicherungspanel anzeigen"}},
+      "backup": {
+        "title": "X-Sense: Sicherung",
+        "description": "[Sicherung](/xsense-backup): Einstellungen exportieren und importieren.",
+        "data": {
+          "backup_panel_enabled": "Sicherungspanel anzeigen"
+        }
+      },
       "confirm_recording_media_storage_path": {
         "description": "Der Aufnahme-Cache-Ordner ändert sich von `{old_path}` zu `{new_path}`. Vorhandene zwischengespeicherte Videos und Miniaturansichten werden nicht automatisch verschoben. Verschieben Sie zuerst die vorhandenen Ordner `hls`, `videos` und `thumbs`, wenn alte zwischengespeicherte Aufnahmen weiterhin verfügbar bleiben sollen."
       },
       "local_mqtt": {
         "title": "Lokales MQTT (SBS50)",
         "description": "Nur lokales MQTT gilt für unterstützte Melder dieser SBS50. Ausschließlich über die Cloud verfügbare Steuerungen und Messwerte dieser Melder entfallen; andere Stationen und Kameras behalten ihre Cloud-Verbindung.",
-        "data": {"station": "Basisstation", "change_broker": "Gespeicherte Broker-Einstellungen ändern", "local_only": "Nur lokales MQTT für diese SBS50 verwenden"}
+        "data": {
+          "station": "Basisstation",
+          "change_broker": "Gespeicherte Broker-Einstellungen ändern",
+          "local_only": "Nur lokales MQTT für diese SBS50 verwenden"
+        }
       },
       "local_mqtt_path": {
         "title": "SBS50-MQTT-Einstellungen",
@@ -444,12 +462,22 @@
       },
       "local_mqtt_device": {
         "title": "Melder auswählen",
-        "data": {"device": "Gerät"}
+        "data": {
+          "device": "Gerät"
+        }
       },
       "local_mqtt_transport": {
         "title": "Geräteverbindung",
         "description": "Nur lokales MQTT gilt für unterstützte Melder dieser SBS50. Ausschließlich über die Cloud verfügbare Steuerungen und Messwerte dieser Melder entfallen; andere Stationen und Kameras behalten ihre Cloud-Verbindung.",
-        "data": {"local_only": "Nur lokales MQTT verwenden"}
+        "data": {
+          "local_only": "Nur lokales MQTT verwenden"
+        }
+      },
+      "houses": {
+        "data": {
+          "house_ids": "Zuhause"
+        },
+        "description": "Wählen Sie, welche X-Sense-Zuhause in Home Assistant verfügbar bleiben sollen."
       }
     },
     "error": {
@@ -463,14 +491,17 @@
       "local_mqtt_settings_disconnected": "Die X-Sense-Cloud-MQTT-Verbindung wurde vor dem Speichern der Einstellungen getrennt.",
       "local_mqtt_broker_rejected": "SBS50 hat die Brokerkonfiguration abgelehnt.",
       "local_mqtt_broker_unconfirmed": "SBS50 hat die Brokereinstellungen oder die Verbindung nicht bestätigt.",
-      "local_mqtt_broker_firmware_required": "Lokales MQTT erfordert SBS50-Firmware 1.7.0 oder neuer."
+      "local_mqtt_broker_firmware_required": "Lokales MQTT erfordert SBS50-Firmware 1.7.0 oder neuer.",
+      "house_required": "Wählen Sie mindestens ein Zuhause aus."
     },
     "abort": {
       "local_mqtt_existing": "Die Einstellungen der Basisstation wurden nicht geändert. Unter Geräteverbindung können Sie unterstützte Melder auf lokales MQTT umstellen.",
       "local_mqtt_unavailable": "Verbinden Sie zuerst die MQTT-Integration von Home Assistant mit Ihrem Broker.",
       "local_mqtt_station_not_connected": "Die SBS50 hat noch keine Verbindung zum MQTT-Broker gemeldet. Ihre Melder verwenden weiterhin die Cloud. Versuchen Sie es nach dem Verbindungsaufbau erneut.",
       "no_options": "Für dieses X-Sense-Konto gibt es keine konfigurierbaren Optionen.",
-      "local_mqtt_configured": "Einstellungen gesendet; Verbindung in der X-Sense-App prüfen."
+      "local_mqtt_configured": "Einstellungen gesendet; Verbindung in der X-Sense-App prüfen.",
+      "cannot_connect": "Verbindung konnte nicht hergestellt werden",
+      "invalid_auth": "Ungültige Authentifizierung"
     }
   },
   "entity": {
@@ -574,10 +605,10 @@
     },
     "button": {
       "gas_drill": {
-        "name": "Gasalarm\u00fcbung"
+        "name": "Gasalarmübung"
       },
       "co_drill": {
-        "name": "Kohlenmonoxid-Alarm\u00fcbung"
+        "name": "Kohlenmonoxid-Alarmübung"
       },
       "fire_drill": {
         "name": "Alarmübung"

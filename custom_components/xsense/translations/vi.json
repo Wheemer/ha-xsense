@@ -9,7 +9,8 @@
     "error": {
       "cannot_connect": "Không thể kết nối",
       "invalid_auth": "Xác thực không hợp lệ",
-      "unknown": "Lỗi không mong muốn"
+      "unknown": "Lỗi không mong muốn",
+      "house_required": "Chọn ít nhất một nhà."
     },
     "step": {
       "reauth_confirm": {
@@ -32,6 +33,12 @@
           "email": "E-mail",
           "password": "Mật khẩu"
         }
+      },
+      "houses": {
+        "data": {
+          "house_ids": "Nhà"
+        },
+        "description": "Chọn nhà X-Sense nào sẽ khả dụng trong Home Assistant."
       }
     }
   },
@@ -65,10 +72,17 @@
           "backup": "Bản sao lưu",
           "recordings": "Bản ghi",
           "local_mqtt": "MQTT cục bộ (SBS50)",
-          "local_mqtt_device": "Kết nối thiết bị"
+          "local_mqtt_device": "Kết nối thiết bị",
+          "homes": "Nhà"
         }
       },
-      "backup": {"title":"X-Sense: Bản sao lưu","description":"[Bản sao lưu](/xsense-backup): Xuất và nhập cài đặt.","data":{"backup_panel_enabled":"Hiện bảng sao lưu"}},
+      "backup": {
+        "title": "X-Sense: Bản sao lưu",
+        "description": "[Bản sao lưu](/xsense-backup): Xuất và nhập cài đặt.",
+        "data": {
+          "backup_panel_enabled": "Hiện bảng sao lưu"
+        }
+      },
       "confirm_recording_media_storage_path": {
         "description": "Thư mục bộ đệm ghi âm sẽ thay đổi từ `{old_path}` thành `{new_path}`. Các video và hình thu nhỏ hiện có trong bộ nhớ đệm không được di chuyển tự động. Trước tiên, hãy di chuyển các thư mục `hls`, `videos` và `thumbs` hiện có nếu bạn muốn các bản ghi cũ được lưu trong bộ nhớ đệm vẫn khả dụng."
       },
@@ -77,8 +91,9 @@
         "description": "Chế độ chỉ MQTT cục bộ áp dụng cho các đầu báo được hỗ trợ trên SBS50 này. Các điều khiển và giá trị chỉ có trên đám mây sẽ không khả dụng cho các đầu báo đó; các trạm khác và camera vẫn kết nối với đám mây.",
         "data": {
           "station": "Trạm gốc",
-          "change_broker": "Đổi cài đặt broker đã lưu"
-        , "local_only": "Chỉ dùng MQTT cục bộ cho SBS50 này"}
+          "change_broker": "Đổi cài đặt broker đã lưu",
+          "local_only": "Chỉ dùng MQTT cục bộ cho SBS50 này"
+        }
       },
       "local_mqtt_path": {
         "title": "MQTT cục bộ (SBS50)",
@@ -104,12 +119,22 @@
       },
       "local_mqtt_device": {
         "title": "Chọn đầu báo",
-        "data": {"device": "Thiết bị"}
+        "data": {
+          "device": "Thiết bị"
+        }
       },
       "local_mqtt_transport": {
         "title": "Kết nối thiết bị",
         "description": "Chế độ chỉ MQTT cục bộ áp dụng cho các đầu báo được hỗ trợ trên SBS50 này. Các điều khiển và giá trị chỉ có trên đám mây sẽ không khả dụng cho các đầu báo đó; các trạm khác và camera vẫn kết nối với đám mây.",
-        "data": {"local_only": "Chỉ sử dụng MQTT cục bộ"}
+        "data": {
+          "local_only": "Chỉ sử dụng MQTT cục bộ"
+        }
+      },
+      "houses": {
+        "data": {
+          "house_ids": "Nhà"
+        },
+        "description": "Chọn nhà X-Sense nào sẽ tiếp tục khả dụng trong Home Assistant."
       }
     },
     "error": {
@@ -123,14 +148,17 @@
       "local_mqtt_settings_disconnected": "MQTT đám mây X-Sense đã ngắt kết nối trước khi lưu cài đặt.",
       "local_mqtt_broker_rejected": "SBS50 đã từ chối cấu hình broker.",
       "local_mqtt_broker_unconfirmed": "SBS50 không xác nhận cài đặt broker hoặc kết nối.",
-      "local_mqtt_broker_firmware_required": "MQTT cục bộ yêu cầu firmware SBS50 1.7.0 trở lên."
+      "local_mqtt_broker_firmware_required": "MQTT cục bộ yêu cầu firmware SBS50 1.7.0 trở lên.",
+      "house_required": "Chọn ít nhất một nhà."
     },
     "abort": {
       "local_mqtt_existing": "Cài đặt trạm vẫn giữ nguyên. Trong mục kết nối thiết bị, chọn chỉ dùng MQTT cục bộ cho các đầu báo được hỗ trợ.",
       "local_mqtt_unavailable": "Trước tiên, kết nối tích hợp MQTT của Home Assistant với broker.",
       "local_mqtt_station_not_connected": "SBS50 chưa báo cáo kết nối với MQTT broker. Các đầu báo của trạm vẫn sử dụng đám mây. Hãy thử lại sau khi kết nối.",
       "no_options": "Không có tùy chọn có thể định cấu hình nào cho tài khoản X-Sense này.",
-      "local_mqtt_configured": "Đã gửi cài đặt; kiểm tra kết nối trong ứng dụng X-Sense."
+      "local_mqtt_configured": "Đã gửi cài đặt; kiểm tra kết nối trong ứng dụng X-Sense.",
+      "cannot_connect": "Không thể kết nối",
+      "invalid_auth": "Xác thực không hợp lệ"
     }
   },
   "entity": {
@@ -148,7 +176,7 @@
         "name": "Đã kích hoạt"
       },
       "low_co_warning": {
-        "name": "C\u1ea3nh b\u00e1o n\u1ed3ng \u0111\u1ed9 carbon monoxide th\u1ea5p"
+        "name": "Cảnh báo nồng độ carbon monoxide thấp"
       },
       "alarm_status": {
         "name": "Trạng thái cảnh báo"
@@ -234,10 +262,10 @@
     },
     "button": {
       "gas_drill": {
-        "name": "Di\u1ec5n t\u1eadp b\u00e1o \u0111\u1ed9ng kh\u00ed \u0111\u1ed1t"
+        "name": "Diễn tập báo động khí đốt"
       },
       "co_drill": {
-        "name": "Di\u1ec5n t\u1eadp b\u00e1o \u0111\u1ed9ng carbon monoxide"
+        "name": "Diễn tập báo động carbon monoxide"
       },
       "fire_drill": {
         "name": "Diễn tập báo động"
@@ -672,7 +700,7 @@
     },
     "switch": {
       "xcg_night_mode": {
-        "name": "Ch\u1ebf \u0111\u1ed9 ban \u0111\u00eam"
+        "name": "Chế độ ban đêm"
       },
       "led_light": {
         "name": "Đèn chỉ báo LED"
@@ -1083,20 +1111,20 @@
       }
     },
     "set_night_schedule": {
-      "name": "Ch\u1ebf \u0111\u1ed9 ban \u0111\u00eam",
-      "description": "Ch\u1ebf \u0111\u1ed9 ban \u0111\u00eam: Tr\u1ea1ng th\u00e1i b\u1eadt; Gi\u1edd b\u1eaft \u0111\u1ea7u (HH:MM ho\u1eb7c HHMM); Gi\u1edd k\u1ebft th\u00fac (HH:MM ho\u1eb7c HHMM); Ng\u00e0y trong tu\u1ea7n (1 = Ch\u1ee7 nh\u1eadt, 7 = Th\u1ee9 b\u1ea3y).",
+      "name": "Chế độ ban đêm",
+      "description": "Chế độ ban đêm: Trạng thái bật; Giờ bắt đầu (HH:MM hoặc HHMM); Giờ kết thúc (HH:MM hoặc HHMM); Ngày trong tuần (1 = Chủ nhật, 7 = Thứ bảy).",
       "fields": {
         "enabled": {
-          "name": "Tr\u1ea1ng th\u00e1i b\u1eadt"
+          "name": "Trạng thái bật"
         },
         "start_time": {
-          "name": "Gi\u1edd b\u1eaft \u0111\u1ea7u (HH:MM ho\u1eb7c HHMM)"
+          "name": "Giờ bắt đầu (HH:MM hoặc HHMM)"
         },
         "end_time": {
-          "name": "Gi\u1edd k\u1ebft th\u00fac (HH:MM ho\u1eb7c HHMM)"
+          "name": "Giờ kết thúc (HH:MM hoặc HHMM)"
         },
         "days": {
-          "name": "Ng\u00e0y trong tu\u1ea7n (1 = Ch\u1ee7 nh\u1eadt, 7 = Th\u1ee9 b\u1ea3y)"
+          "name": "Ngày trong tuần (1 = Chủ nhật, 7 = Thứ bảy)"
         }
       }
     },

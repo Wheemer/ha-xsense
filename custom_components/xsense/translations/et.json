@@ -9,7 +9,8 @@
     "error": {
       "cannot_connect": "Ühenduse loomine ebaõnnestus",
       "invalid_auth": "Kehtetu autentimine",
-      "unknown": "Ootamatu viga"
+      "unknown": "Ootamatu viga",
+      "house_required": "Valige vähemalt üks kodu."
     },
     "step": {
       "reauth_confirm": {
@@ -32,6 +33,12 @@
           "email": "E-mail",
           "password": "Parool"
         }
+      },
+      "houses": {
+        "data": {
+          "house_ids": "Kodud"
+        },
+        "description": "Valige, millised X-Sense'i kodud on Home Assistantis saadaval."
       }
     }
   },
@@ -65,10 +72,17 @@
           "backup": "Varukoopia",
           "recordings": "Salvestised",
           "local_mqtt": "Kohalik MQTT (SBS50)",
-          "local_mqtt_device": "Seadme ühendus"
+          "local_mqtt_device": "Seadme ühendus",
+          "homes": "Kodud"
         }
       },
-      "backup": {"title":"X-Sense: Varukoopia","description":"[Varukoopia](/xsense-backup): Seadete eksportimine ja importimine.","data":{"backup_panel_enabled":"Kuva varunduspaneel"}},
+      "backup": {
+        "title": "X-Sense: Varukoopia",
+        "description": "[Varukoopia](/xsense-backup): Seadete eksportimine ja importimine.",
+        "data": {
+          "backup_panel_enabled": "Kuva varunduspaneel"
+        }
+      },
       "confirm_recording_media_storage_path": {
         "description": "Salvestamise vahemälu kaust muudetakse kaustast `{old_path}` kaustaks `{new_path}`. Olemasolevaid vahemällu salvestatud videoid ja pisipilte ei teisaldata automaatselt. Kui soovite, et vanad vahemällu salvestatud salvestised jääksid kättesaadavaks, teisaldage esmalt olemasolevad kaustad `hls`, `videos` ja `thumbs`."
       },
@@ -77,8 +91,9 @@
         "description": "Ainult kohalik MQTT kehtib selle SBS50 toetatud anduritele. Nende ainult pilves saadaval olevad juhtfunktsioonid ja näidud pole kättesaadavad; teised jaamad ja kaamerad säilitavad pilveühenduse.",
         "data": {
           "station": "Tugijaam",
-          "change_broker": "Muuda salvestatud maakleri seadeid"
-        , "local_only": "Kasuta selle SBS50 jaoks ainult kohalikku MQTT-d"}
+          "change_broker": "Muuda salvestatud maakleri seadeid",
+          "local_only": "Kasuta selle SBS50 jaoks ainult kohalikku MQTT-d"
+        }
       },
       "local_mqtt_path": {
         "title": "Kohalik MQTT (SBS50)",
@@ -104,12 +119,22 @@
       },
       "local_mqtt_device": {
         "title": "Vali andur",
-        "data": {"device": "Seade"}
+        "data": {
+          "device": "Seade"
+        }
       },
       "local_mqtt_transport": {
         "title": "Seadme ühendus",
         "description": "Ainult kohalik MQTT kehtib selle SBS50 toetatud anduritele. Nende ainult pilves saadaval olevad juhtfunktsioonid ja näidud pole kättesaadavad; teised jaamad ja kaamerad säilitavad pilveühenduse.",
-        "data": {"local_only": "Kasuta ainult kohalikku MQTT-d"}
+        "data": {
+          "local_only": "Kasuta ainult kohalikku MQTT-d"
+        }
+      },
+      "houses": {
+        "data": {
+          "house_ids": "Kodud"
+        },
+        "description": "Valige, millised X-Sense'i kodud jäävad Home Assistantis saadaval."
       }
     },
     "error": {
@@ -123,14 +148,17 @@
       "local_mqtt_settings_disconnected": "X-Sense'i pilve MQTT-ühendus katkes enne seadistuse salvestamist.",
       "local_mqtt_broker_rejected": "SBS50 lükkas maakleri seadistuse tagasi.",
       "local_mqtt_broker_unconfirmed": "SBS50 ei kinnitanud maakleri seadistust või ühendust.",
-      "local_mqtt_broker_firmware_required": "Kohalik MQTT nõuab SBS50 püsivara 1.7.0 või uuemat."
+      "local_mqtt_broker_firmware_required": "Kohalik MQTT nõuab SBS50 püsivara 1.7.0 või uuemat.",
+      "house_required": "Valige vähemalt üks kodu."
     },
     "abort": {
       "local_mqtt_existing": "Jaama seadeid ei muudetud. Toetatud andurite puhul vali seadme ühenduse alt ainult kohalik MQTT.",
       "local_mqtt_unavailable": "Ühenda Home Assistanti MQTT-integratsioon esmalt maakleriga.",
       "local_mqtt_station_not_connected": "SBS50 pole veel teatanud ühendusest MQTT vahendajaga. Selle andurid kasutavad endiselt pilve. Proovi pärast ühenduse loomist uuesti.",
       "no_options": "Selle X-Sense konto jaoks pole konfigureeritavaid valikuid.",
-      "local_mqtt_configured": "Seaded saadetud; kontrollige ühendust X-Sense’i rakenduses."
+      "local_mqtt_configured": "Seaded saadetud; kontrollige ühendust X-Sense’i rakenduses.",
+      "cannot_connect": "Ühenduse loomine ebaõnnestus",
+      "invalid_auth": "Kehtetu autentimine"
     }
   },
   "entity": {
@@ -234,10 +262,10 @@
     },
     "button": {
       "gas_drill": {
-        "name": "Gaasi h\u00e4ire\u00f5ppus"
+        "name": "Gaasi häireõppus"
       },
       "co_drill": {
-        "name": "Vingugaasi h\u00e4ire\u00f5ppus"
+        "name": "Vingugaasi häireõppus"
       },
       "fire_drill": {
         "name": "Häireõppus"
@@ -672,7 +700,7 @@
     },
     "switch": {
       "xcg_night_mode": {
-        "name": "\u00d6\u00f6re\u017eiim"
+        "name": "Öörežiim"
       },
       "led_light": {
         "name": "LED-märgutuli"
@@ -1083,20 +1111,20 @@
       }
     },
     "set_night_schedule": {
-      "name": "\u00d6\u00f6re\u017eiim",
-      "description": "\u00d6\u00f6re\u017eiim: Lubatud olek; Algusaeg (HH:MM v\u00f5i HHMM); L\u00f5puaeg (HH:MM v\u00f5i HHMM); N\u00e4dalap\u00e4evad (1 = p\u00fchap\u00e4ev, 7 = laup\u00e4ev).",
+      "name": "Öörežiim",
+      "description": "Öörežiim: Lubatud olek; Algusaeg (HH:MM või HHMM); Lõpuaeg (HH:MM või HHMM); Nädalapäevad (1 = pühapäev, 7 = laupäev).",
       "fields": {
         "enabled": {
           "name": "Lubatud olek"
         },
         "start_time": {
-          "name": "Algusaeg (HH:MM v\u00f5i HHMM)"
+          "name": "Algusaeg (HH:MM või HHMM)"
         },
         "end_time": {
-          "name": "L\u00f5puaeg (HH:MM v\u00f5i HHMM)"
+          "name": "Lõpuaeg (HH:MM või HHMM)"
         },
         "days": {
-          "name": "N\u00e4dalap\u00e4evad (1 = p\u00fchap\u00e4ev, 7 = laup\u00e4ev)"
+          "name": "Nädalapäevad (1 = pühapäev, 7 = laupäev)"
         }
       }
     },
