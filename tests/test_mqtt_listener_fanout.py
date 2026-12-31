@@ -16,8 +16,10 @@ from custom_components.xsense import (
     switch,
 )
 from custom_components.xsense.coordinator import (
+    _house_needs_cloud_mqtt,
     _mqtt_child_write_scope,
     _mqtt_house_for_mainpage_topic,
+    _station_uses_cloud_mqtt,
 )
 from custom_components.xsense.entity import _serial_identity
 from custom_components.xsense.python_xsense.base import XSenseBase
@@ -454,8 +456,7 @@ def test_uncertain_collection_shapes_keep_global_fallback(report):
 
 
 @pytest.mark.parametrize("extra", [
-    {"onLine": "0"}, {"safeMode": "Away"}, {"coLevel": 1},
-    {"groupId": "group"}, {"newUnknownField": 1},
+    {"onLine": "0"}, {"safeMode": "Away"}, {"newUnknownField": 1},
 ])
 def test_station_fields_disable_child_only_scope(extra):
     station = station_with_children()
