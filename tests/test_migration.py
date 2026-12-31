@@ -379,7 +379,7 @@ def test_unprovided_entity_preview_preserves_exported_identity_and_every_referen
 
 
 @pytest.mark.parametrize("problem", ["collision", "missing_parent", "wrong_parent", "ambiguous_parent"])
-
+def test_unprovided_entity_preservation_does_not_override_device_or_id_safety(problem):
 
 def test_unprovided_matches_device_after_route_identifier_rollover():
     source, current = pair()
@@ -394,7 +394,7 @@ def test_unprovided_matches_device_after_route_identifier_rollover():
     plan = build_plan(source, planned, set())
     assert plan["operations"][1]["apply"]["new_entity_id"] == old["entity_id"]
 
-def test_unprovided_entity_preservation_does_not_override_device_or_id_safety(problem):
+
     source, current = pair()
     current["entities"] = []
     occupied = set()
