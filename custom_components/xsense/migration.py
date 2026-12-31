@@ -92,6 +92,58 @@ def legacy_alarm_snapshot(source, current, stations, occupied_entity_ids, *, sta
     return result, restorations
 
 
+def _xsense_identifier_set(device):
+    return {tuple(pair) for pair in device.get("identifiers", []) if pair[0] == "xsense"}
+
+
+def _serial_prefix_from_unique_id(unique_id):
+    if not isinstance(unique_id, str) or "_" not in unique_id:
+        return None
+    prefix = unique_id.split("_", 1)[0]
+    return prefix or None
+
+
+def _registry_serial_tokens(device):
+    tokens = set()
+    for _domain, value in device.get("identifiers", []):
+        if not isinstance(value, str) or not value:
+            continue
+        tokens.add(value)
+        for separator in (":", "-"):
+            if separator in value:
+                tokens.add(value.rsplit(separator, 1)[-1])
+    return tokens
+
+
+def _resolve_current_device_for_export_entity(old, source, current):
+    """Match export entities to the current registry device when IDs rolled."""
+    device_id = old.get("device_id")
+    if not device_id:
+        return None
+    old_devices = {item["id"]: item for item in source["devices"]}
+    parent = old_devices.get(device_id)
+    if parent is None:
+        return None
+    identifiers = _xsense_identifier_set(parent)
+    if identifiers:
+        matches = [
+            item for item in current["devices"]
+            if identifiers & _xsense_identifier_set(item)
+        ]
+        if len(matches) == 1:
+            return matches[0]
+    serial = _serial_prefix_from_unique_id(old.get("unique_id"))
+    if serial is None:
+        return None
+    matches = [
+        item for item in current["devices"]
+        if serial in _registry_serial_tokens(item)
+    ]
+    if len(matches) == 1:
+        return matches[0]
+    return None
+
+
 def unprovided_entity_snapshot(source, current, occupied_entity_ids):
     """Preview registry-only preservation; restoration requires explicit consent."""
     from homeassistant.core import valid_entity_id
@@ -106,19 +158,14 @@ def unprovided_entity_snapshot(source, current, occupied_entity_ids):
             continue
         if not valid_entity_id(old["entity_id"]) or not isinstance(old["unique_id"], str) or not old["unique_id"]:
             raise MigrationError("Invalid exported entity identity")
-        parent = old_devices.get(old.get("device_id"))
-        if parent is None:
-            continue
-        identifiers = {tuple(pair) for pair in parent["identifiers"] if pair[0] == "xsense"}
-        matches = [item for item in current["devices"]
-                   if identifiers & {tuple(pair) for pair in item["identifiers"]}]
-        if len(matches) != 1:
+        target = _resolve_current_device_for_export_entity(old, source, current)
+        if target is None:
             continue
         if old["entity_id"] in occupied_entity_ids:
             raise MigrationError(f"Entity ID already occupied: {old['entity_id']}")
         record = {
             "id": f"unprovided:{old['id']}", "unique_id": old["unique_id"],
-            "entity_id": old["entity_id"], "device_id": matches[0]["id"],
+            "entity_id": old["entity_id"], "device_id": target["id"],
             "name": None, "icon": None, "area_id": None, "labels": [],
             "aliases": [], "device_class": None, "disabled_by": None,
             "hidden_by": None, "categories": {}, "options": {},

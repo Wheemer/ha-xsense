@@ -397,6 +397,20 @@ def test_unprovided_entity_preservation_does_not_override_device_or_id_safety(pr
         build_plan(source, planned, occupied)
 
 
+def test_unprovided_matches_device_after_route_identifier_rollover():
+    source, current = pair()
+    old = source["entities"][0]
+    old.update(unique_id="serial_location", entity_id="sensor.base_station_location")
+    source["devices"][0]["identifiers"] = [["xsense", "SBS50:old-route"]]
+    current["devices"][0]["identifiers"] = [["xsense", "SBS50:serial"]]
+    current["entities"] = []
+    planned, pending = unprovided_entity_snapshot(source, current, set())
+    assert len(pending) == 1
+    assert pending[0]["entity_id"] == old["entity_id"]
+    assert pending[0]["device_id"] == current["devices"][0]["id"]
+
+
+
 def test_settings_never_include_authentication_data():
     assert settings({"password": "secret", "token": "secret", "email": "private",
                      "recording_cache_mode": "temporary"}) == {"recording_cache_mode": "temporary"}

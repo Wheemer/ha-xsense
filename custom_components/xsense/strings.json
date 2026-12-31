@@ -388,7 +388,7 @@
   "options": {
     "step": {
       "init": {
-        "description": "Playback only is the default and proxies recordings through Home Assistant as they play without retaining complete clips. Choose retained local recordings to keep clips under Home Assistant media using the configured age and size limits. Background sync only runs in retained mode.",
+        "description": "Choose what to configure. Backup exports and restores device and entity settings for migration between repositories; enable the sidebar panel from that screen if needed. Recordings options below apply when you open Recordings. Playback only is the default and proxies recordings through Home Assistant as they play without retaining complete clips. Choose retained local recordings to keep clips under Home Assistant media using the configured age and size limits. Background sync only runs in retained mode.",
         "data": {
           "recording_cache_mode": "Recording storage mode",
           "recording_media_sync_enabled": "Recording media sync",
@@ -412,7 +412,7 @@
           "recording_media_clips_order": "Choose whether newer or older clips appear first within each day."
         },
         "menu_options": {
-          "backup": "Backup",
+          "backup": "Backup / migration export",
           "recordings": "Recordings",
           "local_mqtt": "Set up SBS50 broker",
           "local_mqtt_device": "Device transport",
