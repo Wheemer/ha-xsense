@@ -129,6 +129,16 @@ def test_changelog_top_entry_matches_manifest_version():
     assert entries[0] == f"- [{version}](.github/release-notes/{version}.md)"
 
 
+
+
+def test_prerelease_notes_do_not_use_hotfix_wording():
+    """Pre-releases are validation builds, not marketed as hotfixes."""
+    for path in RELEASE_NOTES.glob("*.md"):
+        version = _release_note_version(path)
+        if _version_key(version)[3] != 0:
+            continue
+        body = path.read_text(encoding="utf-8").lower()
+        assert "hotfix" not in body and "hot fix" not in body, version
 def test_latest_release_note_heading_matches_manifest_version():
     version = _manifest_version()
     release_note = RELEASE_NOTES / f"{version}.md"
