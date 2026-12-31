@@ -8,6 +8,28 @@ DERIVED_ENVIRONMENT_MODELS = frozenset({"STH0A", "STH0B", "STH0C"})
 ENVIRONMENT_HISTORY_MODELS = DERIVED_ENVIRONMENT_MODELS | {"XC0M-iR", "XR0A-iR"}
 
 
+XR0A_CHART_SUMMARY_KEYS = frozenset({
+    "day1Value",
+    "day7Value",
+    "day30Value",
+    "day90Value",
+    "longTermValue",
+    "longTermDay",
+})
+
+
+def chart_summary_from_response(station_type: str, result: object) -> dict:
+    """Merge rollup fields returned alongside 104026 chart pages."""
+    from .mapping import map_values
+
+    if station_type != "XR0A-iR" or not isinstance(result, dict):
+        return {}
+    subset = {key: result[key] for key in XR0A_CHART_SUMMARY_KEYS if key in result}
+    if not subset:
+        return {}
+    return map_values(station_type, subset)
+
+
 def sample_time(value: object) -> datetime | None:
     if type(value) is int:
         value = str(value)

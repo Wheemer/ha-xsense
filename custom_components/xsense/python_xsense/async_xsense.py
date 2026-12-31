@@ -21,6 +21,7 @@ from .entity_map import EntityType
 from .environment import (
     DERIVED_ENVIRONMENT_MODELS,
     ENVIRONMENT_HISTORY_MODELS,
+    chart_summary_from_response,
     latest_environment_samples,
     sample_time,
 )
@@ -2733,6 +2734,8 @@ class AsyncXSense(XSenseBase):
                             raise APIFailure("Temperature/humidity history omitted data and cursor")
                         station.set_environment_history(latest_environment_samples(
                             rows, derived=station.type in DERIVED_ENVIRONMENT_MODELS))
+                        if summary := chart_summary_from_response(station.type, result):
+                            station.set_data(summary)
                         if station.type == "XR0A-iR" and (import_history := getattr(self, "environment_history_callback", None)):
                             if await import_history(station, rows) is False:
                                 return  # Retry this page without losing a failed import.
@@ -3057,7 +3060,15 @@ class AsyncXSense(XSenseBase):
         return await self.do_thing(station, "2nd_appmode", data)
 
     async def trigger_sos(self, station: Station, sos_type: str = "1"):
-        """Trigger station SOS through the APK shadow command."""
+        """Trigger station SOS through the model-specific APK shadow command."""
+        if station.type == "SBS10":
+            station, data = self.build_command_state(
+                station,
+                "sosDown",
+                {"sosStatus": sos_type},
+                include_device=False,
+            )
+            return await self.do_thing(station, "sosdown", data)
         station, data = self.build_command_state(
             station,
             "sosDown",

@@ -113,9 +113,9 @@ Local APK evidence:
   unused transport classes in APK 1400: no current activity or presenter calls
   them, so they are not exposed as invented reset/delete buttons.
 - The APK SOS path is model-specific: SBS10 sends `sosStatus` to `sosdown`,
-  while SBS50 sends `sosType` through its second-generation path. The existing
-  client helper only implements the latter shape, so no generic SOS entity is
-  exposed until both model routes are represented and guarded independently.
+  while SBS50 sends `sosType` through its second-generation path. Home Assistant
+  routes `trigger_sos` / `cancel_sos` accordingly and exposes SBS10 SOS through
+  dedicated station buttons; SBS50 keeps the alarm-panel services.
 - APK 1400 maps `SWS51` to `s1/F.java`, which reads `alarmStatus`, `muteStatus`,
   and `silenceTime`. The dual `waterAlarmStatus`/`waterMuteStatus` and
   `tempAlarmStatus`/`tempMuteStatus` UI in `s1/D.java` belongs to `SWS0B`, as

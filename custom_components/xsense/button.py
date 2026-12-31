@@ -49,6 +49,20 @@ async def wake_camera(entity: Entity, xsense: AsyncXSense) -> None:
     await xsense.wake_camera(entity)
 
 
+
+
+def _sbs10_station(entity: Entity, xsense: AsyncXSense) -> bool:
+    """Return whether the APK exposes first-generation SOS on this base station."""
+    return entity.type == "SBS10"
+
+
+async def _trigger_station_sos(entity: Entity, xsense: AsyncXSense) -> None:
+    await xsense.trigger_sos(entity, sos_type="1")
+
+
+async def _cancel_station_sos(entity: Entity, xsense: AsyncXSense) -> None:
+    await xsense.cancel_sos(entity)
+
 async def reset_co_peak(entity: Entity, xsense: AsyncXSense) -> None:
     """Request peak reset; subsequent cloud state confirms the result."""
     await xsense.reset_co_peak(entity)
@@ -133,6 +147,22 @@ BUTTONS: tuple[XSenseButtonEntityDescription, ...] = (
         entity_category=EntityCategory.CONFIG,
         exists_fn=lambda entity, xsense: xsense.has_action(entity, "co_drill"),
         press_fn=partial(run_action, action="co_drill"),
+    ),
+    XSenseButtonEntityDescription(
+        key="trigger_sos",
+        translation_key="trigger_sos",
+        icon="mdi:alarm-light",
+        entity_category=EntityCategory.CONFIG,
+        exists_fn=_sbs10_station,
+        press_fn=_trigger_station_sos,
+    ),
+    XSenseButtonEntityDescription(
+        key="cancel_sos",
+        translation_key="cancel_sos",
+        icon="mdi:alarm-off",
+        entity_category=EntityCategory.CONFIG,
+        exists_fn=_sbs10_station,
+        press_fn=_cancel_station_sos,
     ),
 )
 

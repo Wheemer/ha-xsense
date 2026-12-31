@@ -61,11 +61,11 @@
     },
     "trigger_sos": {
       "name": "Trigger SOS alarm",
-      "description": "Trigger the SBS50 SOS alarm immediately."
+      "description": "Trigger the SOS alarm on a supported base station immediately."
     },
     "cancel_sos": {
       "name": "Cancel SOS alarm",
-      "description": "Cancel an active SBS50 SOS alarm."
+      "description": "Cancel an active SOS alarm on a supported base station."
     },
     "cancel_alarm": {
       "name": "Cancel active alarm",
@@ -630,6 +630,12 @@
       },
       "reset_co_peak": {
         "name": "Reset CO peak"
+      },
+      "trigger_sos": {
+        "name": "Trigger SOS alarm"
+      },
+      "cancel_sos": {
+        "name": "Cancel SOS alarm"
       }
     },
     "event": {

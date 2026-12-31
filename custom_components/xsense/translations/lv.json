@@ -1,27 +1,27 @@
 {
   "config": {
     "abort": {
-      "already_configured": "Ierīce jau ir konfigurēta",
-      "reauth_successful": "Atkārtota autentifikācija bija veiksmīga",
-      "reconfigure_successful": "Pārkonfigurācija bija veiksmīga",
-      "unique_id_mismatch": "Pierakstieties ar to pašu X-Sense kontu, kas saistīts ar šo ierakstu."
+      "already_configured": "Ier\u012bce jau ir konfigur\u0113ta",
+      "reauth_successful": "Atk\u0101rtota autentifik\u0101cija bija veiksm\u012bga",
+      "reconfigure_successful": "P\u0101rkonfigur\u0101cija bija veiksm\u012bga",
+      "unique_id_mismatch": "Pierakstieties ar to pa\u0161u X-Sense kontu, kas saist\u012bts ar \u0161o ierakstu."
     },
     "error": {
-      "cannot_connect": "Neizdevās izveidot savienojumu",
-      "invalid_auth": "Nederīga autentifikācija",
-      "unknown": "Negaidīta kļūda",
-      "house_required": "Izvēlieties vismaz vienu māju."
+      "cannot_connect": "Neizdev\u0101s izveidot savienojumu",
+      "invalid_auth": "Neder\u012bga autentifik\u0101cija",
+      "unknown": "Negaid\u012bta k\u013c\u016bda",
+      "house_required": "Izv\u0113lieties vismaz vienu m\u0101ju."
     },
     "step": {
       "reauth_confirm": {
-        "description": "Pierakstieties vēlreiz, izmantojot savu X-Sense kontu.",
+        "description": "Pierakstieties v\u0113lreiz, izmantojot savu X-Sense kontu.",
         "data": {
           "email": "E-mail",
           "password": "Parole"
         }
       },
       "reconfigure": {
-        "description": "Atjauniniet X-Sense kontu, ko izmanto šī integrācija.",
+        "description": "Atjauniniet X-Sense kontu, ko izmanto \u0161\u012b integr\u0101cija.",
         "data": {
           "email": "E-mail",
           "password": "Parole"
@@ -36,147 +36,147 @@
       },
       "houses": {
         "data": {
-          "house_ids": "Mājas"
+          "house_ids": "M\u0101jas"
         },
-        "description": "Izvēlieties, kuras X-Sense mājas būs pieejamas Home Assistant."
+        "description": "Izv\u0113lieties, kuras X-Sense m\u0101jas b\u016bs pieejamas Home Assistant."
       }
     }
   },
   "options": {
     "step": {
       "init": {
-        "description": "Noklusējums ir tikai atskaņošana: ieraksti atskaņošanas laikā tiek pārsūtīti caur Home Assistant, nesaglabājot pilnus klipus. Izvēlieties vietējo ierakstu saglabāšanu, lai glabātu klipus Home Assistant multividē atbilstoši iestatītajiem vecuma un izmēra ierobežojumiem. Fona sinhronizācija darbojas tikai saglabāšanas režīmā.",
+        "description": "Noklus\u0113jums ir tikai atska\u0146o\u0161ana: ieraksti atska\u0146o\u0161anas laik\u0101 tiek p\u0101rs\u016bt\u012bti caur Home Assistant, nesaglab\u0101jot pilnus klipus. Izv\u0113lieties viet\u0113jo ierakstu saglab\u0101\u0161anu, lai glab\u0101tu klipus Home Assistant multivid\u0113 atbilsto\u0161i iestat\u012btajiem vecuma un izm\u0113ra ierobe\u017eojumiem. Fona sinhroniz\u0101cija darbojas tikai saglab\u0101\u0161anas re\u017e\u012bm\u0101.",
         "data": {
-          "recording_media_sync_enabled": "Ierakstīšanas multivides sinhronizācija",
-          "recording_media_sync_hours": "Fona sinhronizācijas intervāls",
-          "recording_media_storage_path": "Ierakstīšanas kešatmiņas mape",
-          "recording_notification_quality": "Paziņojumu ierakstīšanas kvalitāte",
-          "recording_media_days_order": "Ierakstīšanas dienas pasūtījums",
-          "recording_media_clips_order": "Ierakstīšanas klipa pasūtījums",
-          "recording_cache_retention_days": "Ieraksta kešatmiņas saglabāšana",
-          "recording_cache_max_size_mb": "Maksimālais ierakstīšanas kešatmiņas lielums",
-          "recording_cache_mode": "Ierakstu glabāšanas režīms"
+          "recording_media_sync_enabled": "Ierakst\u012b\u0161anas multivides sinhroniz\u0101cija",
+          "recording_media_sync_hours": "Fona sinhroniz\u0101cijas interv\u0101ls",
+          "recording_media_storage_path": "Ierakst\u012b\u0161anas ke\u0161atmi\u0146as mape",
+          "recording_notification_quality": "Pazi\u0146ojumu ierakst\u012b\u0161anas kvalit\u0101te",
+          "recording_media_days_order": "Ierakst\u012b\u0161anas dienas pas\u016bt\u012bjums",
+          "recording_media_clips_order": "Ierakst\u012b\u0161anas klipa pas\u016bt\u012bjums",
+          "recording_cache_retention_days": "Ieraksta ke\u0161atmi\u0146as saglab\u0101\u0161ana",
+          "recording_cache_max_size_mb": "Maksim\u0101lais ierakst\u012b\u0161anas ke\u0161atmi\u0146as lielums",
+          "recording_cache_mode": "Ierakstu glab\u0101\u0161anas re\u017e\u012bms"
         },
         "data_description": {
-          "recording_media_sync_enabled": "Automātiski saglabājiet jaunākos ierakstus kešatmiņā. Tas izmanto krātuves vietu un var biežāk pamodināt kameras.",
-          "recording_media_sync_hours": "Cik bieži vajadzētu darboties parastajai fona panākšanas sinhronizācijai. Kad sinhronizācija ir iespējota, pēdējie ieraksti tiek pārbaudīti ik pēc pāris minūtēm.",
-          "recording_media_storage_path": "Izmantojiet mapi sadaļā /media. Šeit tiek glabāti jauni kešatmiņā saglabātie videoklipi un sīktēli.",
-          "recording_notification_quality": "HD dod priekšroku augstākas izšķirtspējas ierakstu URL. SD dod priekšroku standarta izšķirtspējai, ja X-Sense to nodrošina.",
-          "recording_media_days_order": "Izvēlieties, vai ierakstu skatītājā vispirms tiek rādītas jaunākas vai vecākas dienas.",
-          "recording_media_clips_order": "Izvēlieties, vai katru dienu vispirms tiek rādīti jaunāki vai vecāki klipi.",
-          "recording_cache_retention_days": "Pēc daudzām dienām izdzēsiet lokālos kešatmiņā saglabātos ierakstus. X-Sense mākoņa un SD kartes ieraksti netiek mainīti.",
-          "recording_cache_max_size_mb": "Maksimālais vietējās kešatmiņas lielums MB. Kad limits ir sasniegts, vispirms tiek noņemti vismazāk skatītie ieraksti.",
-          "recording_cache_mode": "Tikai atskaņošana pēc pieprasījuma pārsūta HLS multividi caur Home Assistant, nesaglabājot pilnus klipus. Saglabāšanas režīms glabā vietējās kopijas atbilstoši zemāk norādītajiem ierobežojumiem."
+          "recording_media_sync_enabled": "Autom\u0101tiski saglab\u0101jiet jaun\u0101kos ierakstus ke\u0161atmi\u0146\u0101. Tas izmanto kr\u0101tuves vietu un var bie\u017e\u0101k pamodin\u0101t kameras.",
+          "recording_media_sync_hours": "Cik bie\u017ei vajadz\u0113tu darboties parastajai fona pan\u0101k\u0161anas sinhroniz\u0101cijai. Kad sinhroniz\u0101cija ir iesp\u0113jota, p\u0113d\u0113jie ieraksti tiek p\u0101rbaud\u012bti ik p\u0113c p\u0101ris min\u016bt\u0113m.",
+          "recording_media_storage_path": "Izmantojiet mapi sada\u013c\u0101 /media. \u0160eit tiek glab\u0101ti jauni ke\u0161atmi\u0146\u0101 saglab\u0101tie videoklipi un s\u012bkt\u0113li.",
+          "recording_notification_quality": "HD dod priek\u0161roku augst\u0101kas iz\u0161\u0137irtsp\u0113jas ierakstu URL. SD dod priek\u0161roku standarta iz\u0161\u0137irtsp\u0113jai, ja X-Sense to nodro\u0161ina.",
+          "recording_media_days_order": "Izv\u0113lieties, vai ierakstu skat\u012bt\u0101j\u0101 vispirms tiek r\u0101d\u012btas jaun\u0101kas vai vec\u0101kas dienas.",
+          "recording_media_clips_order": "Izv\u0113lieties, vai katru dienu vispirms tiek r\u0101d\u012bti jaun\u0101ki vai vec\u0101ki klipi.",
+          "recording_cache_retention_days": "P\u0113c daudz\u0101m dien\u0101m izdz\u0113siet lok\u0101los ke\u0161atmi\u0146\u0101 saglab\u0101tos ierakstus. X-Sense m\u0101ko\u0146a un SD kartes ieraksti netiek main\u012bti.",
+          "recording_cache_max_size_mb": "Maksim\u0101lais viet\u0113j\u0101s ke\u0161atmi\u0146as lielums MB. Kad limits ir sasniegts, vispirms tiek no\u0146emti vismaz\u0101k skat\u012btie ieraksti.",
+          "recording_cache_mode": "Tikai atska\u0146o\u0161ana p\u0113c piepras\u012bjuma p\u0101rs\u016bta HLS multividi caur Home Assistant, nesaglab\u0101jot pilnus klipus. Saglab\u0101\u0161anas re\u017e\u012bms glab\u0101 viet\u0113j\u0101s kopijas atbilsto\u0161i zem\u0101k nor\u0101d\u012btajiem ierobe\u017eojumiem."
         },
         "menu_options": {
           "backup": "Rezerves kopija",
           "recordings": "Ieraksti",
-          "local_mqtt": "Lokālais MQTT (SBS50)",
-          "local_mqtt_device": "Ierīces savienojums",
-          "homes": "Mājas"
+          "local_mqtt": "Lok\u0101lais MQTT (SBS50)",
+          "local_mqtt_device": "Ier\u012bces savienojums",
+          "homes": "M\u0101jas"
         }
       },
       "backup": {
         "title": "X-Sense: Rezerves kopija",
-        "description": "[Rezerves kopija](/xsense-backup): Eksportēt un importēt iestatījumus.",
+        "description": "[Rezerves kopija](/xsense-backup): Eksport\u0113t un import\u0113t iestat\u012bjumus.",
         "data": {
-          "backup_panel_enabled": "Rādīt rezerves kopiju paneli"
+          "backup_panel_enabled": "R\u0101d\u012bt rezerves kopiju paneli"
         }
       },
       "confirm_recording_media_storage_path": {
-        "description": "Ierakstu kešatmiņas mape tiks mainīta no `{old_path}` uz `{new_path}`. Esošie kešatmiņā saglabātie videoklipi un sīktēli netiek automātiski pārvietoti. Ja vēlaties, lai vecie kešatmiņā saglabātie ieraksti būtu pieejami, vispirms pārvietojiet esošās mapes `hls`, `videos` un `thumbs`."
+        "description": "Ierakstu ke\u0161atmi\u0146as mape tiks main\u012bta no `{old_path}` uz `{new_path}`. Eso\u0161ie ke\u0161atmi\u0146\u0101 saglab\u0101tie videoklipi un s\u012bkt\u0113li netiek autom\u0101tiski p\u0101rvietoti. Ja v\u0113laties, lai vecie ke\u0161atmi\u0146\u0101 saglab\u0101tie ieraksti b\u016btu pieejami, vispirms p\u0101rvietojiet eso\u0161\u0101s mapes `hls`, `videos` un `thumbs`."
       },
       "local_mqtt": {
-        "title": "Lokālais MQTT (SBS50)",
-        "description": "Tikai lokālā MQTT režīms attiecas uz šīs SBS50 atbalstītajiem detektoriem. To tikai mākonī pieejamā vadība un mērījumi nebūs pieejami; citas stacijas un kameras saglabās mākoņa savienojumu.",
+        "title": "Lok\u0101lais MQTT (SBS50)",
+        "description": "Tikai lok\u0101l\u0101 MQTT re\u017e\u012bms attiecas uz \u0161\u012bs SBS50 atbalst\u012btajiem detektoriem. To tikai m\u0101kon\u012b pieejam\u0101 vad\u012bba un m\u0113r\u012bjumi neb\u016bs pieejami; citas stacijas un kameras saglab\u0101s m\u0101ko\u0146a savienojumu.",
         "data": {
-          "station": "Bāzes stacija",
-          "change_broker": "Mainīt saglabātos brokera iestatījumus",
-          "local_only": "Šai SBS50 izmantot tikai lokālo MQTT"
+          "station": "B\u0101zes stacija",
+          "change_broker": "Main\u012bt saglab\u0101tos brokera iestat\u012bjumus",
+          "local_only": "\u0160ai SBS50 izmantot tikai lok\u0101lo MQTT"
         }
       },
       "local_mqtt_path": {
-        "title": "Lokālais MQTT (SBS50)",
-        "description": "Ja stacija jau publicē Home Assistant brokerī, saglabājiet iestatījumus. Mainiet tos tikai nepieciešamības gadījumā.",
+        "title": "Lok\u0101lais MQTT (SBS50)",
+        "description": "Ja stacija jau public\u0113 Home Assistant broker\u012b, saglab\u0101jiet iestat\u012bjumus. Mainiet tos tikai nepiecie\u0161am\u012bbas gad\u012bjum\u0101.",
         "menu_options": {
-          "local_mqtt_existing": "Lietot esošos iestatījumus",
-          "local_mqtt_broker": "Mainīt saglabātos brokera iestatījumus"
+          "local_mqtt_existing": "Lietot eso\u0161os iestat\u012bjumus",
+          "local_mqtt_broker": "Main\u012bt saglab\u0101tos brokera iestat\u012bjumus"
         }
       },
       "local_mqtt_broker": {
-        "title": "Lokālais MQTT (SBS50)",
-        "description": "Izmantojiet SBS50 pieejamu IPv4 adresi un portu, kā arī tās brokera kontu. Mosquitto gadījumā izmantojiet Home Assistant resursdatora LAN adresi un tīkla iestatījumos atvērto portu.",
+        "title": "Lok\u0101lais MQTT (SBS50)",
+        "description": "Izmantojiet SBS50 pieejamu IPv4 adresi un portu, k\u0101 ar\u012b t\u0101s brokera kontu. Mosquitto gad\u012bjum\u0101 izmantojiet Home Assistant resursdatora LAN adresi un t\u012bkla iestat\u012bjumos atv\u0113rto portu.",
         "data": {
           "host": "Starpnieka IPv4 adrese",
           "port": "Starpnieka ports",
-          "username": "Lietotājvārds",
+          "username": "Lietot\u0101jv\u0101rds",
           "password": "Parole"
         }
       },
       "local_mqtt_done": {
-        "title": "Lokālais MQTT",
-        "description": "SBS50 apstiprināja iestatījumu saglabāšanu. Pārbaudiet tās savienojumu ar MQTT starpnieku lietotnē X-Sense."
+        "title": "Lok\u0101lais MQTT",
+        "description": "SBS50 apstiprin\u0101ja iestat\u012bjumu saglab\u0101\u0161anu. P\u0101rbaudiet t\u0101s savienojumu ar MQTT starpnieku lietotn\u0113 X-Sense."
       },
       "local_mqtt_device": {
-        "title": "Izvēlieties detektoru",
+        "title": "Izv\u0113lieties detektoru",
         "data": {
-          "device": "Ierīce"
+          "device": "Ier\u012bce"
         }
       },
       "local_mqtt_transport": {
-        "title": "Ierīces savienojums",
-        "description": "Tikai lokālā MQTT režīms attiecas uz šīs SBS50 atbalstītajiem detektoriem. To tikai mākonī pieejamā vadība un mērījumi nebūs pieejami; citas stacijas un kameras saglabās mākoņa savienojumu.",
+        "title": "Ier\u012bces savienojums",
+        "description": "Tikai lok\u0101l\u0101 MQTT re\u017e\u012bms attiecas uz \u0161\u012bs SBS50 atbalst\u012btajiem detektoriem. To tikai m\u0101kon\u012b pieejam\u0101 vad\u012bba un m\u0113r\u012bjumi neb\u016bs pieejami; citas stacijas un kameras saglab\u0101s m\u0101ko\u0146a savienojumu.",
         "data": {
-          "local_only": "Izmantot tikai lokālo MQTT"
+          "local_only": "Izmantot tikai lok\u0101lo MQTT"
         }
       },
       "houses": {
         "data": {
-          "house_ids": "Mājas"
+          "house_ids": "M\u0101jas"
         },
-        "description": "Izvēlieties, kuras X-Sense mājas paliks pieejamas Home Assistant."
+        "description": "Izv\u0113lieties, kuras X-Sense m\u0101jas paliks pieejamas Home Assistant."
       }
     },
     "error": {
-      "local_mqtt_unavailable": "Vispirms savienojiet Home Assistant MQTT integrāciju ar brokeri.",
-      "local_mqtt_station_not_connected": "SBS50 vēl nav ziņojusi par savienojumu ar MQTT starpnieku. Tās detektori joprojām izmanto mākoni. Mēģiniet vēlreiz pēc savienošanās.",
+      "local_mqtt_unavailable": "Vispirms savienojiet Home Assistant MQTT integr\u0101ciju ar brokeri.",
+      "local_mqtt_station_not_connected": "SBS50 v\u0113l nav zi\u0146ojusi par savienojumu ar MQTT starpnieku. T\u0101s detektori joproj\u0101m izmanto m\u0101koni. M\u0113\u0123iniet v\u0113lreiz p\u0113c savieno\u0161an\u0101s.",
       "local_mqtt_invalid_host": "Ievadiet brokera IPv4 adresi, nevis resursdatora nosaukumu vai URL.",
-      "invalid_recording_media_path": "Izmantojiet mapi sadaļā /media.",
-      "local_mqtt_failed": "Neizdevās iestatīt lokālo MQTT.",
-      "local_mqtt_settings_cloud_required": "SBS50 iestatījumiem ir nepieciešama savienota X-Sense mākoņa MQTT sesija.",
-      "local_mqtt_settings_pending": "SBS50 iestatījumu maiņa jau gaida apstiprinājumu.",
-      "local_mqtt_settings_disconnected": "X-Sense mākoņa MQTT savienojums pārtrūka pirms iestatījumu saglabāšanas.",
-      "local_mqtt_broker_rejected": "SBS50 noraidīja brokera konfigurāciju.",
-      "local_mqtt_broker_unconfirmed": "SBS50 neapstiprināja brokera iestatījumus vai savienojumu.",
-      "local_mqtt_broker_firmware_required": "Lokālajam MQTT nepieciešama SBS50 programmaparatūra 1.7.0 vai jaunāka.",
-      "house_required": "Izvēlieties vismaz vienu māju."
+      "invalid_recording_media_path": "Izmantojiet mapi sada\u013c\u0101 /media.",
+      "local_mqtt_failed": "Neizdev\u0101s iestat\u012bt lok\u0101lo MQTT.",
+      "local_mqtt_settings_cloud_required": "SBS50 iestat\u012bjumiem ir nepiecie\u0161ama savienota X-Sense m\u0101ko\u0146a MQTT sesija.",
+      "local_mqtt_settings_pending": "SBS50 iestat\u012bjumu mai\u0146a jau gaida apstiprin\u0101jumu.",
+      "local_mqtt_settings_disconnected": "X-Sense m\u0101ko\u0146a MQTT savienojums p\u0101rtr\u016bka pirms iestat\u012bjumu saglab\u0101\u0161anas.",
+      "local_mqtt_broker_rejected": "SBS50 noraid\u012bja brokera konfigur\u0101ciju.",
+      "local_mqtt_broker_unconfirmed": "SBS50 neapstiprin\u0101ja brokera iestat\u012bjumus vai savienojumu.",
+      "local_mqtt_broker_firmware_required": "Lok\u0101lajam MQTT nepiecie\u0161ama SBS50 programmaparat\u016bra 1.7.0 vai jaun\u0101ka.",
+      "house_required": "Izv\u0113lieties vismaz vienu m\u0101ju."
     },
     "abort": {
-      "local_mqtt_existing": "Stacijas iestatījumi nav mainīti. Ierīces savienojuma iestatījumos atbalstītajiem detektoriem var izvēlēties tikai lokālo MQTT.",
-      "local_mqtt_unavailable": "Vispirms savienojiet Home Assistant MQTT integrāciju ar brokeri.",
-      "local_mqtt_station_not_connected": "SBS50 vēl nav ziņojusi par savienojumu ar MQTT starpnieku. Tās detektori joprojām izmanto mākoni. Mēģiniet vēlreiz pēc savienošanās.",
-      "no_options": "Šim X-Sense kontam nav konfigurējamu opciju.",
-      "local_mqtt_configured": "Iestatījumi nosūtīti; pārbaudiet savienojumu X-Sense lietotnē.",
-      "cannot_connect": "Neizdevās izveidot savienojumu",
-      "invalid_auth": "Nederīga autentifikācija"
+      "local_mqtt_existing": "Stacijas iestat\u012bjumi nav main\u012bti. Ier\u012bces savienojuma iestat\u012bjumos atbalst\u012btajiem detektoriem var izv\u0113l\u0113ties tikai lok\u0101lo MQTT.",
+      "local_mqtt_unavailable": "Vispirms savienojiet Home Assistant MQTT integr\u0101ciju ar brokeri.",
+      "local_mqtt_station_not_connected": "SBS50 v\u0113l nav zi\u0146ojusi par savienojumu ar MQTT starpnieku. T\u0101s detektori joproj\u0101m izmanto m\u0101koni. M\u0113\u0123iniet v\u0113lreiz p\u0113c savieno\u0161an\u0101s.",
+      "no_options": "\u0160im X-Sense kontam nav konfigur\u0113jamu opciju.",
+      "local_mqtt_configured": "Iestat\u012bjumi nos\u016bt\u012bti; p\u0101rbaudiet savienojumu X-Sense lietotn\u0113.",
+      "cannot_connect": "Neizdev\u0101s izveidot savienojumu",
+      "invalid_auth": "Neder\u012bga autentifik\u0101cija"
     }
   },
   "entity": {
     "binary_sensor": {
       "fault_status": {
-        "name": "Nepareiza darbība"
+        "name": "Nepareiza darb\u012bba"
       },
       "connected": {
         "name": "Savienots"
       },
       "mute_status": {
-        "name": "Ierīce ir apklusināta"
+        "name": "Ier\u012bce ir apklusin\u0101ta"
       },
       "activate": {
-        "name": "Aktivizēts"
+        "name": "Aktiviz\u0113ts"
       },
       "low_co_warning": {
-        "name": "Brīdinājums par zemu oglekļa monoksīda koncentrāciju"
+        "name": "Br\u012bdin\u0101jums par zemu oglek\u013ca monoks\u012bda koncentr\u0101ciju"
       },
       "alarm_status": {
         "name": "Trauksmes statuss"
@@ -185,110 +185,116 @@
         "name": "Durvis"
       },
       "mailbox_schedule_active": {
-        "name": "Pastkastes grafiks ir aktīvs"
+        "name": "Pastkastes grafiks ir akt\u012bvs"
       },
       "ac_break": {
-        "name": "AC barošana atvienota"
+        "name": "AC baro\u0161ana atvienota"
       },
       "battery_end_of_use": {
-        "name": "Baterijas darbmūža beigas"
+        "name": "Baterijas darbm\u016b\u017ea beigas"
       },
       "is_life_end": {
-        "name": "Ierīces darbmūža beigas"
+        "name": "Ier\u012bces darbm\u016b\u017ea beigas"
       },
       "armed": {
-        "name": "Apsardze ieslēgta"
+        "name": "Apsardze iesl\u0113gta"
       },
       "moved": {
-        "name": "Konstatēta kustība"
+        "name": "Konstat\u0113ta kust\u012bba"
       },
       "usb_charge": {
-        "name": "USB uzlāde"
+        "name": "USB uzl\u0101de"
       },
       "charging": {
-        "name": "Notiek uzlāde"
+        "name": "Notiek uzl\u0101de"
       },
       "camera_sleeping": {
-        "name": "Miega režīmā"
+        "name": "Miega re\u017e\u012bm\u0101"
       },
       "base_removed": {
-        "name": "Montāžas kronšteins noņemts"
+        "name": "Mont\u0101\u017eas kron\u0161teins no\u0146emts"
       },
       "activated": {
-        "name": "Aktivizēts"
+        "name": "Aktiviz\u0113ts"
       },
       "fire_drill_active": {
-        "name": "Notiek trauksmes mācības"
+        "name": "Notiek trauksmes m\u0101c\u012bbas"
       },
       "alarm_active": {
-        "name": "Trauksme aktīva"
+        "name": "Trauksme akt\u012bva"
       },
       "initiative_alarm": {
-        "name": "Ierīces ierosināta trauksme"
+        "name": "Ier\u012bces ierosin\u0101ta trauksme"
       },
       "test_active": {
-        "name": "Notiek ierīces pārbaude"
+        "name": "Notiek ier\u012bces p\u0101rbaude"
       },
       "mute": {
-        "name": "Ierīce ir apklusināta"
+        "name": "Ier\u012bce ir apklusin\u0101ta"
       },
       "alarm_sound_enabled": {
-        "name": "Trauksmes skaņa"
+        "name": "Trauksmes ska\u0146a"
       },
       "app_tip_enabled": {
-        "name": "Lietotnes paziņojumi"
+        "name": "Lietotnes pazi\u0146ojumi"
       },
       "schedule_tip_enabled": {
-        "name": "Grafika paziņojumi"
+        "name": "Grafika pazi\u0146ojumi"
       },
       "water_alarm_status": {
-        "name": "Ūdens noplūdes trauksme"
+        "name": "\u016adens nopl\u016bdes trauksme"
       },
       "water_mute_status": {
-        "name": "Ūdens noplūdes trauksme apklusināta"
+        "name": "\u016adens nopl\u016bdes trauksme apklusin\u0101ta"
       },
       "temperature_alarm_status": {
-        "name": "Temperatūras trauksme"
+        "name": "Temperat\u016bras trauksme"
       },
       "temperature_mute_status": {
-        "name": "Temperatūras trauksme apklusināta"
+        "name": "Temperat\u016bras trauksme apklusin\u0101ta"
       },
       "timezone_enabled": {
-        "name": "Ierīces laika josla iespējota"
+        "name": "Ier\u012bces laika josla iesp\u0113jota"
       },
       "timezone_valid": {
-        "name": "Ierīces laika josla derīga"
+        "name": "Ier\u012bces laika josla der\u012bga"
       }
     },
     "button": {
       "gas_drill": {
-        "name": "Gāzes trauksmes mācības"
+        "name": "G\u0101zes trauksmes m\u0101c\u012bbas"
       },
       "co_drill": {
-        "name": "Oglekļa monoksīda trauksmes mācības"
+        "name": "Oglek\u013ca monoks\u012bda trauksmes m\u0101c\u012bbas"
       },
       "fire_drill": {
-        "name": "Trauksmes mācības"
+        "name": "Trauksmes m\u0101c\u012bbas"
       },
       "test": {
-        "name": "Ierīces pārbaude"
+        "name": "Ier\u012bces p\u0101rbaude"
       },
       "mute": {
-        "name": "Izslēgt skaņu"
+        "name": "Izsl\u0113gt ska\u0146u"
       },
       "camera_wake": {
-        "name": "Pamodināt"
+        "name": "Pamodin\u0101t"
       },
       "reset_co_peak": {
-        "name": "Atiestatīt CO maksimumu"
+        "name": "Atiestat\u012bt CO maksimumu"
+      },
+      "trigger_sos": {
+        "name": "Aktiviz\u0113t SOS trauksmi"
+      },
+      "cancel_sos": {
+        "name": "Atcelt SOS trauksmi"
       }
     },
     "event": {
       "ai_detection": {
-        "name": "AI noteikšana"
+        "name": "AI noteik\u0161ana"
       },
       "motion": {
-        "name": "Kustība"
+        "name": "Kust\u012bba"
       }
     },
     "sensor": {
@@ -299,117 +305,117 @@
         "name": "VPD"
       },
       "device_status": {
-        "name": "Ierīces statuss",
+        "name": "Ier\u012bces statuss",
         "state": {
-          "normal": "Normāls",
+          "normal": "Norm\u0101ls",
           "low_battery": "Zems akumulators",
-          "malfunction": "Nepareiza darbība",
-          "end_of_life": "Ierīces darbmūža beigas"
+          "malfunction": "Nepareiza darb\u012bba",
+          "end_of_life": "Ier\u012bces darbm\u016b\u017ea beigas"
         }
       },
       "alarm_vol": {
-        "name": "Signalizācijas skaļums"
+        "name": "Signaliz\u0101cijas ska\u013cums"
       },
       "wifi_rssi": {
-        "name": "Wi-Fi signāla stiprums"
+        "name": "Wi-Fi sign\u0101la stiprums"
       },
       "ip_address": {
         "name": "IP adrese"
       },
       "co_reading": {
-        "name": "CO rādījums"
+        "name": "CO r\u0101d\u012bjums"
       },
       "co_level": {
-        "name": "CO līmenis"
+        "name": "CO l\u012bmenis"
       },
       "peak_co_level": {
-        "name": "Augstākais CO līmenis"
+        "name": "Augst\u0101kais CO l\u012bmenis"
       },
       "peak_co_level_time": {
-        "name": "Augstākā CO līmeņa laiks"
+        "name": "Augst\u0101k\u0101 CO l\u012bme\u0146a laiks"
       },
       "mcu_sw_version": {
-        "name": "MCU programmatūras versija"
+        "name": "MCU programmat\u016bras versija"
       },
       "rf_level": {
-        "name": "Signāla stiprums",
+        "name": "Sign\u0101la stiprums",
         "state": {
-          "no_signal": "Nav signāla",
-          "weak": "Vāja",
-          "moderate": "Mērens",
+          "no_signal": "Nav sign\u0101la",
+          "weak": "V\u0101ja",
+          "moderate": "M\u0113rens",
           "good": "Labi"
         }
       },
       "sw_version": {
-        "name": "Programmatūras versija"
+        "name": "Programmat\u016bras versija"
       },
       "voice_vol": {
-        "name": "Balss skaļums"
+        "name": "Balss ska\u013cums"
       },
       "wifi_ssid": {
         "name": "SSID"
       },
       "wifi_sw": {
-        "name": "Wi-Fi moduļa programmaparatūras versija"
+        "name": "Wi-Fi modu\u013ca programmaparat\u016bras versija"
       },
       "last_self_test": {
-        "name": "Ierīces pārbaudes rezultāts",
+        "name": "Ier\u012bces p\u0101rbaudes rezult\u0101ts",
         "state": {
           "not_run": "Nav veikts",
-          "success": "Panākumi",
-          "failed": "Neizdevās"
+          "success": "Pan\u0101kumi",
+          "failed": "Neizdev\u0101s"
         }
       },
       "last_self_test_time": {
-        "name": "Ierīces pārbaudes laiks"
+        "name": "Ier\u012bces p\u0101rbaudes laiks"
       },
       "radon": {
         "name": "Radons"
       },
       "radon_long_term_day": {
-        "name": "Ilgtermiņa radona dienas"
+        "name": "Ilgtermi\u0146a radona dienas"
       },
       "radon_1_day": {
-        "name": "1 dienas radona līmenis"
+        "name": "1 dienas radona l\u012bmenis"
       },
       "radon_7_day": {
-        "name": "7 dienu radona līmenis"
+        "name": "7 dienu radona l\u012bmenis"
       },
       "radon_30_day": {
-        "name": "30 dienu radona līmenis"
+        "name": "30 dienu radona l\u012bmenis"
       },
       "radon_90_day": {
-        "name": "90 dienu radona līmenis"
+        "name": "90 dienu radona l\u012bmenis"
       },
       "radon_peak": {
-        "name": "Maksimālais radona līmenis"
+        "name": "Maksim\u0101lais radona l\u012bmenis"
       },
       "radon_peak_time": {
-        "name": "Maksimālā radona līmeņa laiks"
+        "name": "Maksim\u0101l\u0101 radona l\u012bme\u0146a laiks"
       },
       "camera_battery": {
-        "name": "Baterijas līmenis"
+        "name": "Baterijas l\u012bmenis"
       },
       "wifi_rssi_level": {
-        "name": "Wi-Fi signāla stiprums"
+        "name": "Wi-Fi sign\u0101la stiprums"
       },
       "camera_signal_strength": {
-        "name": "Wi-Fi signāla stiprums"
+        "name": "Wi-Fi sign\u0101la stiprums"
       },
       "camera_status_code": {
         "name": "Kameras statusa kods"
       },
       "camera_firmware_version": {
-        "name": "Aparātprogrammatūras versija"
+        "name": "Apar\u0101tprogrammat\u016bras versija"
       },
       "camera_firmware_status": {
-        "name": "Kameras aparātprogrammatūras statuss"
+        "name": "Kameras apar\u0101tprogrammat\u016bras statuss"
       },
       "camera_network_name": {
         "name": "Wi-Fi nosaukums (SSID)"
       },
       "camera_wifi_channel": {
-        "name": "Wi-Fi kanāls"
+        "name": "Wi-Fi kan\u0101ls"
       },
       "camera_wired_mac_address": {
         "name": "MAC adrese"
@@ -418,64 +424,64 @@
         "name": "SD kartes statuss"
       },
       "camera_sd_card_total": {
-        "name": "SD kartes kopējā ietilpība"
+        "name": "SD kartes kop\u0113j\u0101 ietilp\u012bba"
       },
       "camera_sd_card_used": {
-        "name": "SD kartes izmantotā vieta"
+        "name": "SD kartes izmantot\u0101 vieta"
       },
       "camera_activated_time": {
-        "name": "Kameras aktivizēšanas laiks"
+        "name": "Kameras aktiviz\u0113\u0161anas laiks"
       },
       "camera_offline_time": {
-        "name": "Kameras atvienošanās laiks"
+        "name": "Kameras atvieno\u0161an\u0101s laiks"
       },
       "camera_thumbnail_time": {
-        "name": "Kameras sīktēla laiks"
+        "name": "Kameras s\u012bkt\u0113la laiks"
       },
       "camera_dormancy_wake_time": {
-        "name": "Kameras pamošanās laiks"
+        "name": "Kameras pamo\u0161an\u0101s laiks"
       },
       "camera_dormancy_message": {
-        "name": "Kameras miega režīma ziņojums"
+        "name": "Kameras miega re\u017e\u012bma zi\u0146ojums"
       },
       "camera_time_zone_area": {
-        "name": "Ierīces laika josla"
+        "name": "Ier\u012bces laika josla"
       },
       "smoke_edition": {
-        "name": "Dūmu detektora modeļa variants"
+        "name": "D\u016bmu detektora mode\u013ca variants"
       },
       "standard": {
         "name": "CO signalizatora standarts"
       },
       "check_type": {
-        "name": "Pārbaudes veids"
+        "name": "P\u0101rbaudes veids"
       },
       "pir_interval": {
-        "name": "PIR intervāls"
+        "name": "PIR interv\u0101ls"
       },
       "pir_sensitivity": {
-        "name": "Sensora jutība"
+        "name": "Sensora jut\u012bba"
       },
       "silence_time": {
-        "name": "Apklusināšanas laiks"
+        "name": "Apklusin\u0101\u0161anas laiks"
       },
       "temperature_mute_time": {
-        "name": "Temperatūras trauksmes apklusināšanas laiks"
+        "name": "Temperat\u016bras trauksmes apklusin\u0101\u0161anas laiks"
       },
       "water_mute_time": {
-        "name": "Ūdens noplūdes trauksmes apklusināšanas laiks"
+        "name": "\u016adens nopl\u016bdes trauksmes apklusin\u0101\u0161anas laiks"
       },
       "short_warning": {
-        "name": "Īstermiņa CO brīdinājums"
+        "name": "\u012astermi\u0146a CO br\u012bdin\u0101jums"
       },
       "short_warning_co": {
-        "name": "Īstermiņa CO brīdinājuma līmenis"
+        "name": "\u012astermi\u0146a CO br\u012bdin\u0101juma l\u012bmenis"
       },
       "long_warning": {
-        "name": "Ilgtermiņa CO brīdinājums"
+        "name": "Ilgtermi\u0146a CO br\u012bdin\u0101jums"
       },
       "long_warning_co": {
-        "name": "Ilgtermiņa CO brīdinājuma līmenis"
+        "name": "Ilgtermi\u0146a CO br\u012bdin\u0101juma l\u012bmenis"
       },
       "alarm_occur": {
         "name": "Trauksmes notikums"
@@ -484,223 +490,223 @@
         "name": "Trauksmes avots"
       },
       "re_alarm": {
-        "name": "Atkārtota trauksme"
+        "name": "Atk\u0101rtota trauksme"
       },
       "time": {
-        "name": "Ziņojuma laiks"
+        "name": "Zi\u0146ojuma laiks"
       },
       "utc_time": {
         "name": "UTC laiks"
       },
       "test_time": {
-        "name": "Ierīces pārbaudes laiks"
+        "name": "Ier\u012bces p\u0101rbaudes laiks"
       },
       "timezone": {
-        "name": "Ierīces laika josla"
+        "name": "Ier\u012bces laika josla"
       },
       "zone_name": {
-        "name": "Ierīces laika josla"
+        "name": "Ier\u012bces laika josla"
       },
       "location": {
-        "name": "Atrašanās vieta"
+        "name": "Atra\u0161an\u0101s vieta"
       },
       "color": {
-        "name": "Krāsa"
+        "name": "Kr\u0101sa"
       },
       "light_event": {
         "name": "Apgaismojuma notikums"
       },
       "device_type": {
-        "name": "Ierīces veids"
+        "name": "Ier\u012bces veids"
       },
       "reported_device_type": {
-        "name": "Ziņotais ierīces veids"
+        "name": "Zi\u0146otais ier\u012bces veids"
       },
       "category": {
         "name": "Kategorija"
       },
       "safe_mode": {
-        "name": "Drošības režīms"
+        "name": "Dro\u0161\u012bbas re\u017e\u012bms"
       }
     },
     "number": {
       "radon_minimum_threshold": {
-        "name": "Zaļās līnijas slieksnis"
+        "name": "Za\u013c\u0101s l\u012bnijas slieksnis"
       },
       "radon_maximum_threshold": {
-        "name": "Sarkanās līnijas slieksnis"
+        "name": "Sarkan\u0101s l\u012bnijas slieksnis"
       },
       "alarm_volume": {
-        "name": "Signalizācijas skaļums"
+        "name": "Signaliz\u0101cijas ska\u013cums"
       },
       "voice_volume": {
-        "name": "Balss skaļums"
+        "name": "Balss ska\u013cums"
       },
       "chirp_volume": {
-        "name": "Čivināt skaļums"
+        "name": "\u010civin\u0101t ska\u013cums"
       },
       "reminder_volume": {
-        "name": "Atgādinājuma skaļums"
+        "name": "Atg\u0101din\u0101juma ska\u013cums"
       },
       "temperature_adjustment": {
-        "name": "Temperatūras kalibrēšana"
+        "name": "Temperat\u016bras kalibr\u0113\u0161ana"
       },
       "humidity_adjustment": {
-        "name": "Relatīvā mitruma kalibrēšana"
+        "name": "Relat\u012bv\u0101 mitruma kalibr\u0113\u0161ana"
       },
       "warning_period": {
-        "name": "Brīdinājuma periods"
+        "name": "Br\u012bdin\u0101juma periods"
       },
       "temperature_min": {
-        "name": "Temperatūras diapazons Minimālais"
+        "name": "Temperat\u016bras diapazons Minim\u0101lais"
       },
       "temperature_max": {
-        "name": "Temperatūras diapazons Maksimālais"
+        "name": "Temperat\u016bras diapazons Maksim\u0101lais"
       },
       "humidity_min": {
-        "name": "Relatīvais mitruma diapazons Minimālais"
+        "name": "Relat\u012bvais mitruma diapazons Minim\u0101lais"
       },
       "humidity_max": {
-        "name": "Relatīvais mitruma diapazons Maksimums"
+        "name": "Relat\u012bvais mitruma diapazons Maksimums"
       },
       "temperature_comfort_min": {
-        "name": "Komforta temperatūras minimums"
+        "name": "Komforta temperat\u016bras minimums"
       },
       "temperature_comfort_max": {
-        "name": "Komforta temperatūra Maksimālā"
+        "name": "Komforta temperat\u016bra Maksim\u0101l\u0101"
       },
       "humidity_comfort_min": {
-        "name": "Komforta minimālais mitrums"
+        "name": "Komforta minim\u0101lais mitrums"
       },
       "humidity_comfort_max": {
-        "name": "Komforts Maksimālais mitrums"
+        "name": "Komforts Maksim\u0101lais mitrums"
       },
       "detection_sensitivity": {
-        "name": "Atklāšanas jutība"
+        "name": "Atkl\u0101\u0161anas jut\u012bba"
       },
       "driveway_sensitivity": {
-        "name": "Sensora jutība"
+        "name": "Sensora jut\u012bba"
       },
       "trigger_brightness": {
-        "name": "Sprūda spilgtums"
+        "name": "Spr\u016bda spilgtums"
       },
       "standby_brightness": {
-        "name": "Gaidstāves spilgtums"
+        "name": "Gaidst\u0101ves spilgtums"
       },
       "camera_alarm_volume": {
-        "name": "Signalizācijas skaļums"
+        "name": "Signaliz\u0101cijas ska\u013cums"
       },
       "camera_voice_volume": {
-        "name": "Balss skaļums"
+        "name": "Balss ska\u013cums"
       },
       "camera_live_speaker_volume": {
-        "name": "Skaļruņa skaļums"
+        "name": "Ska\u013cru\u0146a ska\u013cums"
       },
       "camera_alarm_seconds": {
         "name": "Trauksmes ilgums"
       },
       "camera_night_threshold": {
-        "name": "Nakts redzamības jutība"
+        "name": "Nakts redzam\u012bbas jut\u012bba"
       },
       "camera_cry_detection_level": {
-        "name": "Raudāšanas noteikšanas jutība"
+        "name": "Raud\u0101\u0161anas noteik\u0161anas jut\u012bba"
       },
       "camera_cooldown": {
         "name": "Pauze starp ierakstiem"
       },
       "camera_mechanical_ding_dong_duration": {
-        "name": "Mehāniskā zvana ilgums"
+        "name": "Meh\u0101nisk\u0101 zvana ilgums"
       },
       "radon_alarm_threshold": {
-        "name": "Radona brīdinājuma slieksnis"
+        "name": "Radona br\u012bdin\u0101juma slieksnis"
       }
     },
     "select": {
       "alarm_tone": {
-        "name": "Trauksmes signāls"
+        "name": "Trauksmes sign\u0101ls"
       },
       "chirp_tone": {
-        "name": "Čaušanas tonis"
+        "name": "\u010cau\u0161anas tonis"
       },
       "reminder_tone": {
-        "name": "Atgādinājuma signāls"
+        "name": "Atg\u0101din\u0101juma sign\u0101ls"
       },
       "alarm_interval": {
-        "name": "Trauksmes intervāls"
+        "name": "Trauksmes interv\u0101ls"
       },
       "reminder_time": {
-        "name": "Atgādinājuma laiks"
+        "name": "Atg\u0101din\u0101juma laiks"
       },
       "mailbox_report_interval": {
-        "name": "Datu ziņošanas intervāls"
+        "name": "Datu zi\u0146o\u0161anas interv\u0101ls"
       },
       "temperature_unit": {
-        "name": "Temperatūras mērvienība"
+        "name": "Temperat\u016bras m\u0113rvien\u012bba"
       },
       "radon_unit": {
-        "name": "Radona vienība"
+        "name": "Radona vien\u012bba"
       },
       "comfort_type": {
-        "name": "Pielāgojiet komforta līmeņus"
+        "name": "Piel\u0101gojiet komforta l\u012bme\u0146us"
       },
       "led_brightness": {
         "name": "LED spilgtums"
       },
       "light_motion_on_time": {
-        "name": "Automātiskais apgaismojuma ilgums"
+        "name": "Autom\u0101tiskais apgaismojuma ilgums"
       },
       "light_scene": {
         "name": "Gaismas aina"
       },
       "light_app_on_time": {
-        "name": "Lietotne laicīgi"
+        "name": "Lietotne laic\u012bgi"
       },
       "camera_language": {
         "name": "Valoda"
       },
       "camera_recording_resolution": {
-        "name": "Ieraksta izšķirtspēja"
+        "name": "Ieraksta iz\u0161\u0137irtsp\u0113ja"
       },
       "camera_motion_sensitivity": {
-        "name": "Atklāšanas jutība",
+        "name": "Atkl\u0101\u0161anas jut\u012bba",
         "state": {
           "high": "Augsta",
-          "medium": "Vidēja",
+          "medium": "Vid\u0113ja",
           "low": "Zema",
-          "auto": "Automātiska"
+          "auto": "Autom\u0101tiska"
         }
       },
       "camera_video_seconds": {
         "name": "Video ilgums"
       },
       "camera_antiflicker_rate": {
-        "name": "Mirgošanas frekvence"
+        "name": "Mirgo\u0161anas frekvence"
       },
       "camera_default_codec": {
-        "name": "Noklusējuma kodeks"
+        "name": "Noklus\u0113juma kodeks"
       },
       "camera_motion_tracking_mode": {
-        "name": "Kustības izsekošana"
+        "name": "Kust\u012bbas izseko\u0161ana"
       },
       "camera_night_vision_mode": {
-        "name": "Nakts redzamības režīms"
+        "name": "Nakts redzam\u012bbas re\u017e\u012bms"
       },
       "camera_cooldown": {
-        "name": "Pauze starp mākoņa ierakstiem"
+        "name": "Pauze starp m\u0101ko\u0146a ierakstiem"
       },
       "camera_doorbell_ring_key": {
         "name": "Durvju zvana melodija"
       },
       "camera_auto_power_on_capacity": {
-        "name": "Baterijas līmenis automātiskai ieslēgšanai"
+        "name": "Baterijas l\u012bmenis autom\u0101tiskai iesl\u0113g\u0161anai"
       },
       "radon_alarm_monitor_days": {
-        "name": "Radona uzraudzības dienas"
+        "name": "Radona uzraudz\u012bbas dienas"
       }
     },
     "switch": {
       "xcg_night_mode": {
-        "name": "Nakts režīms"
+        "name": "Nakts re\u017e\u012bms"
       },
       "led_light": {
         "name": "LED indikators"
@@ -709,49 +715,49 @@
         "name": "Apgaismojums"
       },
       "alarm_enabled": {
-        "name": "Trauksme iespējota"
+        "name": "Trauksme iesp\u0113jota"
       },
       "continued_alarm": {
-        "name": "Nepārtraukta trauksme"
+        "name": "Nep\u0101rtraukta trauksme"
       },
       "mail_notice": {
-        "name": "E-pasta atgādinājums"
+        "name": "E-pasta atg\u0101din\u0101jums"
       },
       "chirp_tone_enabled": {
-        "name": "Īss skaņas signāls iespējots"
+        "name": "\u012ass ska\u0146as sign\u0101ls iesp\u0113jots"
       },
       "reminder_enabled": {
-        "name": "Atgādinājums iespējots"
+        "name": "Atg\u0101din\u0101jums iesp\u0113jots"
       },
       "reminder_tone_enabled": {
-        "name": "Atgādinājuma skaņa iespējota"
+        "name": "Atg\u0101din\u0101juma ska\u0146a iesp\u0113jota"
       },
       "await_enabled": {
-        "name": "Gaidstāves apgaismojums iespējots"
+        "name": "Gaidst\u0101ves apgaismojums iesp\u0113jots"
       },
       "pir_enabled": {
-        "name": "PIR iespējots"
+        "name": "PIR iesp\u0113jots"
       },
       "sunshine_enabled": {
-        "name": "Apkārtējā apgaismojuma noteikšana iespējota"
+        "name": "Apk\u0101rt\u0113j\u0101 apgaismojuma noteik\u0161ana iesp\u0113jota"
       },
       "key_sound_enabled": {
-        "name": "Taustiņu skaņa iespējota"
+        "name": "Tausti\u0146u ska\u0146a iesp\u0113jota"
       },
       "warning_enabled": {
-        "name": "Brīdinājums iespējots"
+        "name": "Br\u012bdin\u0101jums iesp\u0113jots"
       },
       "camera_motion_detection": {
-        "name": "Kustības noteikšana"
+        "name": "Kust\u012bbas noteik\u0161ana"
       },
       "camera_person_detection": {
-        "name": "Cilvēku noteikšana"
+        "name": "Cilv\u0113ku noteik\u0161ana"
       },
       "camera_video_recording": {
-        "name": "Ierakstīt video"
+        "name": "Ierakst\u012bt video"
       },
       "camera_night_vision": {
-        "name": "Automātiska nakts redzamība"
+        "name": "Autom\u0101tiska nakts redzam\u012bba"
       },
       "camera_recording_light": {
         "name": "Statusa LED"
@@ -760,94 +766,94 @@
         "name": "Kameras trauksme"
       },
       "camera_mirror_flip": {
-        "name": "Pagriezt attēlu"
+        "name": "Pagriezt att\u0113lu"
       },
       "camera_antiflicker": {
-        "name": "Mirgošanas novēršana"
+        "name": "Mirgo\u0161anas nov\u0113r\u0161ana"
       },
       "camera_cry_detection": {
-        "name": "Raudāšanas noteikšana"
+        "name": "Raud\u0101\u0161anas noteik\u0161ana"
       },
       "camera_cooldown": {
         "name": "Pauze starp ierakstiem"
       },
       "camera_device_call": {
-        "name": "Ierīces zvans"
+        "name": "Ier\u012bces zvans"
       },
       "camera_ding_dong": {
-        "name": "Mehāniskais zvans"
+        "name": "Meh\u0101niskais zvans"
       },
       "camera_motion_tracking": {
-        "name": "Kustības izsekošana"
+        "name": "Kust\u012bbas izseko\u0161ana"
       },
       "camera_voice_volume": {
-        "name": "Balss skaļums"
+        "name": "Balss ska\u013cums"
       },
       "camera_live_audio": {
-        "name": "Tiešraides skaņa"
+        "name": "Tie\u0161raides ska\u0146a"
       },
       "camera_recording_audio": {
-        "name": "Ieraksta skaņa"
+        "name": "Ieraksta ska\u0146a"
       },
       "camera_auto_power_on": {
-        "name": "Automātiska ieslēgšana"
+        "name": "Autom\u0101tiska iesl\u0113g\u0161ana"
       },
       "camera_white_light": {
         "name": "Balta gaisma"
       },
       "camera_alarm_when_removed": {
-        "name": "Trauksme noņemot ierīci"
+        "name": "Trauksme no\u0146emot ier\u012bci"
       },
       "camera_sleep": {
-        "name": "Miega režīms"
+        "name": "Miega re\u017e\u012bms"
       },
       "camera_ai_notification_person": {
-        "name": "AI paziņojums: cilvēks"
+        "name": "AI pazi\u0146ojums: cilv\u0113ks"
       },
       "camera_ai_notification_pet": {
-        "name": "AI paziņojums: mājdzīvnieks"
+        "name": "AI pazi\u0146ojums: m\u0101jdz\u012bvnieks"
       },
       "camera_ai_notification_vehicle_enter": {
-        "name": "AI paziņojums: transportlīdzekļa iebraukšana"
+        "name": "AI pazi\u0146ojums: transportl\u012bdzek\u013ca iebrauk\u0161ana"
       },
       "camera_ai_notification_vehicle_out": {
-        "name": "AI paziņojums: transportlīdzekļa izbraukšana"
+        "name": "AI pazi\u0146ojums: transportl\u012bdzek\u013ca izbrauk\u0161ana"
       },
       "camera_ai_notification_vehicle_held_up": {
-        "name": "AI paziņojums: novietots transportlīdzeklis"
+        "name": "AI pazi\u0146ojums: novietots transportl\u012bdzeklis"
       },
       "camera_ai_notification_package_exist": {
-        "name": "AI paziņojums: sūtījums ir klāt"
+        "name": "AI pazi\u0146ojums: s\u016bt\u012bjums ir kl\u0101t"
       },
       "camera_ai_notification_package_drop_off": {
-        "name": "AI paziņojums: sūtījums piegādāts"
+        "name": "AI pazi\u0146ojums: s\u016bt\u012bjums pieg\u0101d\u0101ts"
       },
       "camera_ai_notification_package_pick_up": {
-        "name": "AI paziņojums: sūtījums paņemts"
+        "name": "AI pazi\u0146ojums: s\u016bt\u012bjums pa\u0146emts"
       },
       "camera_ai_notification_other": {
-        "name": "AI paziņojums: cits"
+        "name": "AI pazi\u0146ojums: cits"
       },
       "camera_ai_assistant_person": {
-        "name": "AI palīgs: cilvēks"
+        "name": "AI pal\u012bgs: cilv\u0113ks"
       },
       "camera_ai_assistant_pet": {
-        "name": "AI palīgs: mājdzīvnieks"
+        "name": "AI pal\u012bgs: m\u0101jdz\u012bvnieks"
       },
       "camera_ai_assistant_vehicle": {
-        "name": "AI palīgs: transportlīdzeklis"
+        "name": "AI pal\u012bgs: transportl\u012bdzeklis"
       },
       "camera_ai_assistant_package": {
-        "name": "AI palīgs: sūtījums"
+        "name": "AI pal\u012bgs: s\u016bt\u012bjums"
       },
       "low_temperature_alarm_enabled": {
-        "name": "Zemas temperatūras trauksme"
+        "name": "Zemas temperat\u016bras trauksme"
       },
       "radon_alarm_enabled": {
-        "name": "Radona brīdinājuma režīms"
+        "name": "Radona br\u012bdin\u0101juma re\u017e\u012bms"
       },
       "motion_walk_test": {
-        "name": "Kustības pārbaude ejot"
+        "name": "Kust\u012bbas p\u0101rbaude ejot"
       }
     },
     "alarm_control_panel": {
@@ -861,190 +867,190 @@
       "message": "X-Sense stacija vairs nav pieejama"
     },
     "entity_unavailable": {
-      "message": "X-Sense entītija vairs nav pieejama"
+      "message": "X-Sense ent\u012btija vairs nav pieejama"
     },
     "mqtt_not_connected": {
       "message": "X-Sense MQTT nav savienots"
     },
     "safe_mode_publish_failed": {
-      "message": "Neizdevās publicēt X-Sense drošības režīma komandu"
+      "message": "Neizdev\u0101s public\u0113t X-Sense dro\u0161\u012bbas re\u017e\u012bma komandu"
     },
     "force_arm_not_pending": {
-      "message": "Režīmam {mode} nav gaidošas X-Sense piespiedu apsardzes ieslēgšanas"
+      "message": "Re\u017e\u012bmam {mode} nav gaido\u0161as X-Sense piespiedu apsardzes iesl\u0113g\u0161anas"
     },
     "cooldown_state_unknown": {
-      "message": "Nav zināms, vai X-Sense pauze starp ierakstiem ir iespējota"
+      "message": "Nav zin\u0101ms, vai X-Sense pauze starp ierakstiem ir iesp\u0113jota"
     },
     "unsupported_option": {
-      "message": "{option} nav atbalstīta X-Sense opcija"
+      "message": "{option} nav atbalst\u012bta X-Sense opcija"
     },
     "select_not_writable": {
-      "message": "X-Sense atlases vērtību nevar ierakstīt"
+      "message": "X-Sense atlases v\u0113rt\u012bbu nevar ierakst\u012bt"
     },
     "invalid_radon_threshold": {
-      "message": "X-Sense radona slieksnis nav derīgs"
+      "message": "X-Sense radona slieksnis nav der\u012bgs"
     },
     "range_pair_missing": {
-      "message": "X-Sense diapazona iestatījumam trūkst pāra vērtības"
+      "message": "X-Sense diapazona iestat\u012bjumam tr\u016bkst p\u0101ra v\u0113rt\u012bbas"
     },
     "minimum_greater_than_maximum": {
-      "message": "X-Sense minimālā vērtība nevar būt lielāka par maksimālo"
+      "message": "X-Sense minim\u0101l\u0101 v\u0113rt\u012bba nevar b\u016bt liel\u0101ka par maksim\u0101lo"
     },
     "light_power_switch_required": {
-      "message": "X-Sense {service} ir nepieciešams apgaismojuma barošanas slēdzis"
+      "message": "X-Sense {service} ir nepiecie\u0161ams apgaismojuma baro\u0161anas sl\u0113dzis"
     },
     "sbs50_station_required": {
-      "message": "X-Sense {service} ir nepieciešama SBS50 stacija"
+      "message": "X-Sense {service} ir nepiecie\u0161ama SBS50 stacija"
     },
     "ids_missing": {
-      "message": "Trūkst X-Sense {service} ID"
+      "message": "Tr\u016bkst X-Sense {service} ID"
     },
     "invalid_schedule_time_format": {
-      "message": "X-Sense grafika laikam jābūt HH:MM vai HHMM formātā"
+      "message": "X-Sense grafika laikam j\u0101b\u016bt HH:MM vai HHMM form\u0101t\u0101"
     },
     "schedule_time_out_of_range": {
-      "message": "X-Sense grafika laiks ir ārpus diapazona"
+      "message": "X-Sense grafika laiks ir \u0101rpus diapazona"
     },
     "schedule_weekday_required": {
-      "message": "X-Sense grafikā jāiekļauj vismaz viena nedēļas diena"
+      "message": "X-Sense grafik\u0101 j\u0101iek\u013cauj vismaz viena ned\u0113\u013cas diena"
     },
     "schedule_weekday_range": {
-      "message": "X-Sense grafika nedēļas dienām jābūt no 1 līdz 7"
+      "message": "X-Sense grafika ned\u0113\u013cas dien\u0101m j\u0101b\u016bt no 1 l\u012bdz 7"
     },
     "ids_required": {
-      "message": "X-Sense {field} jāiekļauj vismaz viens ID"
+      "message": "X-Sense {field} j\u0101iek\u013cauj vismaz viens ID"
     },
     "subscription_remove_twice": {
-      "message": "Abonementu nevar noņemt divreiz"
+      "message": "Abonementu nevar no\u0146emt divreiz"
     },
     "mqtt_topic_not_string": {
-      "message": "Tēmai jābūt virknei"
+      "message": "T\u0113mai j\u0101b\u016bt virknei"
     },
     "mqtt_error": {
-      "message": "Kļūda saziņā ar MQTT: {error}"
+      "message": "K\u013c\u016bda sazi\u0146\u0101 ar MQTT: {error}"
     },
     "recording_cache_failed": {
-      "message": "Neizdevās saglabāt kešatmiņā {failed} ierakstus. Lejupielādēti {downloaded} ieraksti."
+      "message": "Neizdev\u0101s saglab\u0101t ke\u0161atmi\u0146\u0101 {failed} ierakstus. Lejupiel\u0101d\u0113ti {downloaded} ieraksti."
     },
     "force_arm_invalid_link": {
-      "message": "Šī X-Sense piespiedu apsardzes ieslēgšanas saite nav derīga."
+      "message": "\u0160\u012b X-Sense piespiedu apsardzes iesl\u0113g\u0161anas saite nav der\u012bga."
     },
     "force_arm_request_failed": {
-      "message": "X-Sense piespiedu apsardzes ieslēgšanas pieprasījums neizdevās."
+      "message": "X-Sense piespiedu apsardzes iesl\u0113g\u0161anas piepras\u012bjums neizdev\u0101s."
     },
     "settings_cloud_required": {
-      "message": "{device} iestatījumiem ir nepieciešama savienota X-Sense mākoņa MQTT sesija."
+      "message": "{device} iestat\u012bjumiem ir nepiecie\u0161ama savienota X-Sense m\u0101ko\u0146a MQTT sesija."
     },
     "settings_pending": {
-      "message": "{device} iestatījumu maiņa jau gaida apstiprinājumu."
+      "message": "{device} iestat\u012bjumu mai\u0146a jau gaida apstiprin\u0101jumu."
     },
     "settings_disconnected": {
-      "message": "X-Sense mākoņa MQTT savienojums pārtrūka pirms iestatījumu saglabāšanas."
+      "message": "X-Sense m\u0101ko\u0146a MQTT savienojums p\u0101rtr\u016bka pirms iestat\u012bjumu saglab\u0101\u0161anas."
     },
     "broker_rejected": {
-      "message": "SBS50 noraidīja brokera konfigurāciju."
+      "message": "SBS50 noraid\u012bja brokera konfigur\u0101ciju."
     },
     "broker_unconfirmed": {
-      "message": "SBS50 neapstiprināja brokera iestatījumus vai savienojumu."
+      "message": "SBS50 neapstiprin\u0101ja brokera iestat\u012bjumus vai savienojumu."
     },
     "night_schedule_mqtt_required": {
-      "message": "Pārī savienoto ierīču nakts grafikiem ir nepieciešams X-Sense MQTT."
+      "message": "P\u0101r\u012b savienoto ier\u012b\u010du nakts grafikiem ir nepiecie\u0161ams X-Sense MQTT."
     },
     "night_schedule_pending": {
-      "message": "Nakts grafika maiņa jau gaida apstiprinājumu."
+      "message": "Nakts grafika mai\u0146a jau gaida apstiprin\u0101jumu."
     },
     "night_schedule_unconfirmed": {
-      "message": "Detektors neapstiprināja nakts grafiku."
+      "message": "Detektors neapstiprin\u0101ja nakts grafiku."
     },
     "setting_unconfirmed": {
-      "message": "{device} neapstiprināja iestatījuma maiņu."
+      "message": "{device} neapstiprin\u0101ja iestat\u012bjuma mai\u0146u."
     },
     "invalid_sbs0a_setting": {
-      "message": "Nederīgs SBS0A iestatījums."
+      "message": "Neder\u012bgs SBS0A iestat\u012bjums."
     },
     "local_control_unavailable": {
-      "message": "Atbilstošā lokālā MQTT vadība nav pieejama."
+      "message": "Atbilsto\u0161\u0101 lok\u0101l\u0101 MQTT vad\u012bba nav pieejama."
     },
     "media_no_camera": {
-      "message": "X-Sense ieraksti nav pieejami bez atbalstītas kameras."
+      "message": "X-Sense ieraksti nav pieejami bez atbalst\u012btas kameras."
     },
     "media_unknown_camera": {
-      "message": "Nezināma X-Sense kamera."
+      "message": "Nezin\u0101ma X-Sense kamera."
     },
     "media_unknown_recording": {
-      "message": "Nezināms X-Sense ieraksts."
+      "message": "Nezin\u0101ms X-Sense ieraksts."
     },
     "media_unknown_identifier": {
-      "message": "Nezināms X-Sense ierakstu multivides identifikators."
+      "message": "Nezin\u0101ms X-Sense ierakstu multivides identifikators."
     },
     "media_invalid_identifier": {
-      "message": "Nederīgs X-Sense ieraksta identifikators."
+      "message": "Neder\u012bgs X-Sense ieraksta identifikators."
     },
     "media_waiting_sync": {
-      "message": "X-Sense ieraksts gaida fona sinhronizāciju."
+      "message": "X-Sense ieraksts gaida fona sinhroniz\u0101ciju."
     },
     "media_playback_url_missing": {
-      "message": "X-Sense ieraksta atskaņošanas URL nav pieejams."
+      "message": "X-Sense ieraksta atska\u0146o\u0161anas URL nav pieejams."
     },
     "media_cached_unavailable": {
-      "message": "Kešatmiņā saglabātais ieraksts vairs nav pieejams."
+      "message": "Ke\u0161atmi\u0146\u0101 saglab\u0101tais ieraksts vairs nav pieejams."
     },
     "media_direct_url_missing": {
-      "message": "X-Sense ierakstā nebija tieša multivides URL."
+      "message": "X-Sense ierakst\u0101 nebija tie\u0161a multivides URL."
     },
     "media_not_playable": {
-      "message": "X-Sense ieraksts nebija pārlūkā atskaņojama multivide."
+      "message": "X-Sense ieraksts nebija p\u0101rl\u016bk\u0101 atska\u0146ojama multivide."
     },
     "media_not_hls": {
-      "message": "Tiešais X-Sense ieraksts nebija HLS atskaņošanas saraksts."
+      "message": "Tie\u0161ais X-Sense ieraksts nebija HLS atska\u0146o\u0161anas saraksts."
     },
     "media_cache_failed": {
-      "message": "X-Sense ierakstu neizdevās saglabāt kešatmiņā kā multividi."
+      "message": "X-Sense ierakstu neizdev\u0101s saglab\u0101t ke\u0161atmi\u0146\u0101 k\u0101 multividi."
     },
     "media_hls_cache_failed": {
-      "message": "X-Sense HLS ierakstu neizdevās saglabāt kešatmiņā kā multividi."
+      "message": "X-Sense HLS ierakstu neizdev\u0101s saglab\u0101t ke\u0161atmi\u0146\u0101 k\u0101 multividi."
     },
     "media_hls_cache_empty": {
-      "message": "X-Sense HLS ieraksta kešatmiņa neizveidoja multividi."
+      "message": "X-Sense HLS ieraksta ke\u0161atmi\u0146a neizveidoja multividi."
     },
     "media_hls_segment_failed": {
-      "message": "Neizdevās sagatavot X-Sense HLS ieraksta sākuma segmentu atskaņošanai."
+      "message": "Neizdev\u0101s sagatavot X-Sense HLS ieraksta s\u0101kuma segmentu atska\u0146o\u0161anai."
     },
     "webrtc_unsupported": {
       "message": "Kamera neatbalsta X-Sense WebRTC."
     },
     "webrtc_ticket_unavailable": {
-      "message": "Neizdevās iegūt X-Sense WebRTC biļeti."
+      "message": "Neizdev\u0101s ieg\u016bt X-Sense WebRTC bi\u013ceti."
     },
     "webrtc_ticket_invalid": {
-      "message": "Neizdevās parsēt X-Sense WebRTC biļeti."
+      "message": "Neizdev\u0101s pars\u0113t X-Sense WebRTC bi\u013ceti."
     },
     "webrtc_ticket_expired": {
-      "message": "X-Sense WebRTC biļetes derīguma termiņš ir beidzies."
+      "message": "X-Sense WebRTC bi\u013cetes der\u012bguma termi\u0146\u0161 ir beidzies."
     },
     "webrtc_start_failed": {
-      "message": "X-Sense WebRTC palaišana neizdevās: {error}"
+      "message": "X-Sense WebRTC palai\u0161ana neizdev\u0101s: {error}"
     },
     "force_arm_not_pending_home": {
-      "message": "Režīmam Mājās nav gaidošas X-Sense piespiedu apsardzes ieslēgšanas"
+      "message": "Re\u017e\u012bmam M\u0101j\u0101s nav gaido\u0161as X-Sense piespiedu apsardzes iesl\u0113g\u0161anas"
     },
     "force_arm_not_pending_away": {
-      "message": "Režīmam Prom nav gaidošas X-Sense piespiedu apsardzes ieslēgšanas"
+      "message": "Re\u017e\u012bmam Prom nav gaido\u0161as X-Sense piespiedu apsardzes iesl\u0113g\u0161anas"
     },
     "mqtt_subscription_rejected": {
-      "message": "MQTT abonements noraidīts."
+      "message": "MQTT abonements noraid\u012bts."
     },
     "fire_drill_firmware_required": {
-      "message": "Ugunsgrēka trauksmes mācībām nepieciešama {station} programmaparatūra {version} vai jaunāka."
+      "message": "Ugunsgr\u0113ka trauksmes m\u0101c\u012bb\u0101m nepiecie\u0161ama {station} programmaparat\u016bra {version} vai jaun\u0101ka."
     },
     "broker_firmware_required": {
-      "message": "Lokālajam MQTT nepieciešama SBS50 programmaparatūra {version} vai jaunāka."
+      "message": "Lok\u0101lajam MQTT nepiecie\u0161ama SBS50 programmaparat\u016bra {version} vai jaun\u0101ka."
     },
     "cloud_command_local_only": {
-      "message": "Ugunsgrēka trauksmes mācības ir mākoņa komanda, kas nav pieejama tikai lokālā MQTT režīmā."
+      "message": "Ugunsgr\u0113ka trauksmes m\u0101c\u012bbas ir m\u0101ko\u0146a komanda, kas nav pieejama tikai lok\u0101l\u0101 MQTT re\u017e\u012bm\u0101."
     },
     "mute_co_state_unsafe": {
-      "message": "Ziņotajā CO stāvoklī {model} trauksmi nevar apklusināt."
+      "message": "Zi\u0146otaj\u0101 CO st\u0101vokl\u012b {model} trauksmi nevar apklusin\u0101t."
     }
   },
   "selector": {
@@ -1056,54 +1062,54 @@
     },
     "recording_media_days_order": {
       "options": {
-        "ascending": "Augošā secībā",
-        "descending": "Dilstošā secībā"
+        "ascending": "Augo\u0161\u0101 sec\u012bb\u0101",
+        "descending": "Dilsto\u0161\u0101 sec\u012bb\u0101"
       }
     },
     "recording_media_clips_order": {
       "options": {
-        "ascending": "Augošā secībā",
-        "descending": "Dilstošā secībā"
+        "ascending": "Augo\u0161\u0101 sec\u012bb\u0101",
+        "descending": "Dilsto\u0161\u0101 sec\u012bb\u0101"
       }
     },
     "recording_cache_mode": {
       "options": {
-        "playback_only": "Tikai atskaņošana",
-        "retained": "Saglabāt vietējos ierakstus"
+        "playback_only": "Tikai atska\u0146o\u0161ana",
+        "retained": "Saglab\u0101t viet\u0113jos ierakstus"
       }
     },
     "force_arm_mode": {
       "options": {
-        "home": "Mājās",
+        "home": "M\u0101j\u0101s",
         "away": "Prom"
       }
     },
     "drill_alarm_type": {
       "options": {
-        "smoke": "Dūmi",
-        "co": "Oglekļa monoksīda trauksmes mācības",
-        "gas": "Gāzes trauksmes mācības"
+        "smoke": "D\u016bmi",
+        "co": "Oglek\u013ca monoks\u012bda trauksmes m\u0101c\u012bbas",
+        "gas": "G\u0101zes trauksmes m\u0101c\u012bbas"
       }
     }
   },
   "services": {
     "start_fire_drill": {
-      "name": "Sākt ugunsgrēka mācības",
-      "description": "Sāciet mācību trauksmi ar saderīgu detektoru. Saistītās trauksmes ierīces var skanēt; nepieciešama piekļuve mākonim.",
+      "name": "S\u0101kt ugunsgr\u0113ka m\u0101c\u012bbas",
+      "description": "S\u0101ciet m\u0101c\u012bbu trauksmi ar sader\u012bgu detektoru. Saist\u012bt\u0101s trauksmes ier\u012bces var skan\u0113t; nepiecie\u0161ama piek\u013cuve m\u0101konim.",
       "fields": {
         "duration": {
-          "name": "Ilgums sekundēs",
-          "description": "Ilgums sekundēs: 30, 60, 90, 120, 180, 300."
+          "name": "Ilgums sekund\u0113s",
+          "description": "Ilgums sekund\u0113s: 30, 60, 90, 120, 180, 300."
         },
         "alarm_type": {
           "name": "Trauksmes veids",
-          "description": "Dūmi / CO / Gāze."
+          "description": "D\u016bmi / CO / G\u0101ze."
         }
       }
     },
     "stop_fire_drill": {
-      "name": "Apturēt ugunsgrēka mācības",
-      "description": "Apturēt SBS50/SBS0A/Wi-Fi mācības, nevis apklusināt īstu dūmu trauksmi.",
+      "name": "Aptur\u0113t ugunsgr\u0113ka m\u0101c\u012bbas",
+      "description": "Aptur\u0113t SBS50/SBS0A/Wi-Fi m\u0101c\u012bbas, nevis apklusin\u0101t \u012bstu d\u016bmu trauksmi.",
       "fields": {
         "alarm_type": {
           "name": "Trauksmes veids"
@@ -1111,114 +1117,114 @@
       }
     },
     "set_night_schedule": {
-      "name": "Nakts režīms",
-      "description": "Nakts režīms: Iespējošanas stāvoklis; Sākuma laiks (HH:MM vai HHMM); Beigu laiks (HH:MM vai HHMM); Nedēļas dienas (1 = svētdiena, 7 = sestdiena).",
+      "name": "Nakts re\u017e\u012bms",
+      "description": "Nakts re\u017e\u012bms: Iesp\u0113jo\u0161anas st\u0101voklis; S\u0101kuma laiks (HH:MM vai HHMM); Beigu laiks (HH:MM vai HHMM); Ned\u0113\u013cas dienas (1 = sv\u0113tdiena, 7 = sestdiena).",
       "fields": {
         "enabled": {
-          "name": "Iespējošanas stāvoklis"
+          "name": "Iesp\u0113jo\u0161anas st\u0101voklis"
         },
         "start_time": {
-          "name": "Sākuma laiks (HH:MM vai HHMM)"
+          "name": "S\u0101kuma laiks (HH:MM vai HHMM)"
         },
         "end_time": {
           "name": "Beigu laiks (HH:MM vai HHMM)"
         },
         "days": {
-          "name": "Nedēļas dienas (1 = svētdiena, 7 = sestdiena)"
+          "name": "Ned\u0113\u013cas dienas (1 = sv\u0113tdiena, 7 = sestdiena)"
         }
       }
     },
     "force_arm": {
-      "name": "Piespiedu apsardzes ieslēgšana",
-      "description": "Apstipriniet gaidošu apsardzes ieslēgšanas pieprasījumu režīmā Mājās vai Prom, ko bloķē atvērti sensori. Atvērtie sensori tiks apieti.",
+      "name": "Piespiedu apsardzes iesl\u0113g\u0161ana",
+      "description": "Apstipriniet gaido\u0161u apsardzes iesl\u0113g\u0161anas piepras\u012bjumu re\u017e\u012bm\u0101 M\u0101j\u0101s vai Prom, ko blo\u0137\u0113 atv\u0113rti sensori. Atv\u0113rtie sensori tiks apieti.",
       "fields": {
         "mode": {
-          "name": "Apsardzes ieslēgšanas režīms"
+          "name": "Apsardzes iesl\u0113g\u0161anas re\u017e\u012bms"
         }
       }
     },
     "force_arm_now": {
-      "name": "Tūlītēja piespiedu apsardzes ieslēgšana",
-      "description": "Nekavējoties ieslēdziet apsardzi režīmā Mājās vai Prom, apejot atvērtus sensorus bez apstiprinājuma pieprasījuma.",
+      "name": "T\u016bl\u012bt\u0113ja piespiedu apsardzes iesl\u0113g\u0161ana",
+      "description": "Nekav\u0113joties iesl\u0113dziet apsardzi re\u017e\u012bm\u0101 M\u0101j\u0101s vai Prom, apejot atv\u0113rtus sensorus bez apstiprin\u0101juma piepras\u012bjuma.",
       "fields": {
         "mode": {
-          "name": "Apsardzes ieslēgšanas režīms"
+          "name": "Apsardzes iesl\u0113g\u0161anas re\u017e\u012bms"
         }
       }
     },
     "trigger_sos": {
-      "name": "Aktivizēt SOS trauksmi",
-      "description": "Nekavējoties aktivizējiet SBS50 SOS trauksmi."
+      "name": "Aktiviz\u0113t SOS trauksmi",
+      "description": "Nekav\u0113joties aktiviz\u0113jiet SBS50 SOS trauksmi."
     },
     "cancel_sos": {
       "name": "Atcelt SOS trauksmi",
-      "description": "Atceliet aktīvu SBS50 SOS trauksmi."
+      "description": "Atceliet akt\u012bvu SBS50 SOS trauksmi."
     },
     "cancel_alarm": {
-      "name": "Atcelt aktīvo trauksmi",
-      "description": "Atceliet aktīvu SBS50 sensora trauksmi."
+      "name": "Atcelt akt\u012bvo trauksmi",
+      "description": "Atceliet akt\u012bvu SBS50 sensora trauksmi."
     },
     "set_sos_sound": {
-      "name": "Iestatīt SOS skaņu",
-      "description": "Izvēlieties, vai SOS izmanto tikai mirgojošas gaismas vai arī skaņas signālu.",
+      "name": "Iestat\u012bt SOS ska\u0146u",
+      "description": "Izv\u0113lieties, vai SOS izmanto tikai mirgojo\u0161as gaismas vai ar\u012b ska\u0146as sign\u0101lu.",
       "fields": {
         "audible": {
-          "name": "SOS skaņas trauksme"
+          "name": "SOS ska\u0146as trauksme"
         }
       }
     },
     "refresh_recordings": {
-      "name": "Atsvaidzināt ierakstus",
-      "description": "Atsvaidziniet kameras ierakstu indeksu, ko izmanto sānjosla un multivides pārlūks.",
+      "name": "Atsvaidzin\u0101t ierakstus",
+      "description": "Atsvaidziniet kameras ierakstu indeksu, ko izmanto s\u0101njosla un multivides p\u0101rl\u016bks.",
       "fields": {
         "entry_id": {
-          "name": "Konfigurācijas ieraksta ID",
-          "description": "Atstājiet tukšu, lai piemērotu visiem X-Sense kontiem."
+          "name": "Konfigur\u0101cijas ieraksta ID",
+          "description": "Atst\u0101jiet tuk\u0161u, lai piem\u0113rotu visiem X-Sense kontiem."
         }
       }
     },
     "cache_recordings": {
-      "name": "Saglabāt ierakstus kešatmiņā",
-      "description": "Lejupielādējiet kameras ierakstus vietējai glabāšanai. Nepieciešams režīms Saglabāt vietējos ierakstus.",
+      "name": "Saglab\u0101t ierakstus ke\u0161atmi\u0146\u0101",
+      "description": "Lejupiel\u0101d\u0113jiet kameras ierakstus viet\u0113jai glab\u0101\u0161anai. Nepiecie\u0161ams re\u017e\u012bms Saglab\u0101t viet\u0113jos ierakstus.",
       "fields": {
         "entry_id": {
-          "name": "Konfigurācijas ieraksta ID",
-          "description": "Atstājiet tukšu, lai piemērotu visiem X-Sense kontiem."
+          "name": "Konfigur\u0101cijas ieraksta ID",
+          "description": "Atst\u0101jiet tuk\u0161u, lai piem\u0113rotu visiem X-Sense kontiem."
         }
       }
     },
     "clear_recordings_cache": {
-      "name": "Notīrīt ierakstu kešatmiņu",
-      "description": "Dzēsiet vietējos ierakstu indeksus, video un sīktēlus. Ieraksti mākonī un SD kartē netiek mainīti.",
+      "name": "Not\u012br\u012bt ierakstu ke\u0161atmi\u0146u",
+      "description": "Dz\u0113siet viet\u0113jos ierakstu indeksus, video un s\u012bkt\u0113lus. Ieraksti m\u0101kon\u012b un SD kart\u0113 netiek main\u012bti.",
       "fields": {
         "entry_id": {
-          "name": "Konfigurācijas ieraksta ID",
-          "description": "Atstājiet tukšu, lai piemērotu visiem X-Sense kontiem."
+          "name": "Konfigur\u0101cijas ieraksta ID",
+          "description": "Atst\u0101jiet tuk\u0161u, lai piem\u0113rotu visiem X-Sense kontiem."
         }
       }
     },
     "query_light_schedules": {
-      "name": "Iegūt apgaismojuma grafikus",
-      "description": "Iegūstiet apgaismojuma grafikus. Kā mērķi izvēlieties SBS50 apgaismojuma barošanas slēdzi."
+      "name": "Ieg\u016bt apgaismojuma grafikus",
+      "description": "Ieg\u016bstiet apgaismojuma grafikus. K\u0101 m\u0113r\u0137i izv\u0113lieties SBS50 apgaismojuma baro\u0161anas sl\u0113dzi."
     },
     "create_light_schedule": {
       "name": "Izveidot apgaismojuma grafiku",
-      "description": "Izveidojiet apgaismojuma grafiku. Kā mērķi izvēlieties SBS50 apgaismojuma barošanas slēdzi.",
+      "description": "Izveidojiet apgaismojuma grafiku. K\u0101 m\u0113r\u0137i izv\u0113lieties SBS50 apgaismojuma baro\u0161anas sl\u0113dzi.",
       "fields": {
         "name": {
-          "name": "Parādāmais nosaukums"
+          "name": "Par\u0101d\u0101mais nosaukums"
         },
         "start_time": {
-          "name": "Sākuma laiks (HH:MM vai HHMM)"
+          "name": "S\u0101kuma laiks (HH:MM vai HHMM)"
         },
         "end_time": {
           "name": "Beigu laiks (HH:MM vai HHMM)"
         },
         "week_days": {
-          "name": "Nedēļas dienas (1 = svētdiena, 7 = sestdiena)"
+          "name": "Ned\u0113\u013cas dienas (1 = sv\u0113tdiena, 7 = sestdiena)"
         },
         "enabled": {
-          "name": "Iespējošanas stāvoklis"
+          "name": "Iesp\u0113jo\u0161anas st\u0101voklis"
         },
         "time_zone": {
           "name": "Laika josla"
@@ -1226,23 +1232,23 @@
       }
     },
     "update_light_schedule": {
-      "name": "Atjaunināt apgaismojuma grafiku",
-      "description": "Atjauniniet apgaismojuma grafiku. Kā mērķi izvēlieties SBS50 apgaismojuma barošanas slēdzi.",
+      "name": "Atjaunin\u0101t apgaismojuma grafiku",
+      "description": "Atjauniniet apgaismojuma grafiku. K\u0101 m\u0113r\u0137i izv\u0113lieties SBS50 apgaismojuma baro\u0161anas sl\u0113dzi.",
       "fields": {
         "schedule_id": {
           "name": "Grafika identifikators"
         },
         "start_time": {
-          "name": "Sākuma laiks (HH:MM vai HHMM)"
+          "name": "S\u0101kuma laiks (HH:MM vai HHMM)"
         },
         "end_time": {
           "name": "Beigu laiks (HH:MM vai HHMM)"
         },
         "week_days": {
-          "name": "Nedēļas dienas (1 = svētdiena, 7 = sestdiena)"
+          "name": "Ned\u0113\u013cas dienas (1 = sv\u0113tdiena, 7 = sestdiena)"
         },
         "enabled": {
-          "name": "Iespējošanas stāvoklis"
+          "name": "Iesp\u0113jo\u0161anas st\u0101voklis"
         },
         "time_zone": {
           "name": "Laika josla"
@@ -1250,20 +1256,20 @@
       }
     },
     "rename_light_schedule": {
-      "name": "Pārdēvēt apgaismojuma grafiku",
-      "description": "Pārdēvējiet apgaismojuma grafiku. Kā mērķi izvēlieties SBS50 apgaismojuma barošanas slēdzi.",
+      "name": "P\u0101rd\u0113v\u0113t apgaismojuma grafiku",
+      "description": "P\u0101rd\u0113v\u0113jiet apgaismojuma grafiku. K\u0101 m\u0113r\u0137i izv\u0113lieties SBS50 apgaismojuma baro\u0161anas sl\u0113dzi.",
       "fields": {
         "schedule_id": {
           "name": "Grafika identifikators"
         },
         "name": {
-          "name": "Parādāmais nosaukums"
+          "name": "Par\u0101d\u0101mais nosaukums"
         }
       }
     },
     "delete_light_schedule": {
-      "name": "Dzēst apgaismojuma grafiku",
-      "description": "Dzēsiet apgaismojuma grafiku. Kā mērķi izvēlieties SBS50 apgaismojuma barošanas slēdzi.",
+      "name": "Dz\u0113st apgaismojuma grafiku",
+      "description": "Dz\u0113siet apgaismojuma grafiku. K\u0101 m\u0113r\u0137i izv\u0113lieties SBS50 apgaismojuma baro\u0161anas sl\u0113dzi.",
       "fields": {
         "schedule_id": {
           "name": "Grafika identifikators"
@@ -1271,27 +1277,27 @@
       }
     },
     "query_mailbox_schedules": {
-      "name": "E-pasta atgādinājums (SMA0A): Query mailbox schedules",
-      "description": "E-pasta atgādinājums (SMA0A). Query schedules. Target the SMA0A Mail Notice switch."
+      "name": "E-pasta atg\u0101din\u0101jums (SMA0A): Query mailbox schedules",
+      "description": "E-pasta atg\u0101din\u0101jums (SMA0A). Query schedules. Target the SMA0A Mail Notice switch."
     },
     "create_mailbox_schedule": {
-      "name": "E-pasta atgādinājums (SMA0A): Create mailbox schedule",
-      "description": "E-pasta atgādinājums (SMA0A). Create a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "E-pasta atg\u0101din\u0101jums (SMA0A): Create mailbox schedule",
+      "description": "E-pasta atg\u0101din\u0101jums (SMA0A). Create a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "name": {
-          "name": "Parādāmais nosaukums"
+          "name": "Par\u0101d\u0101mais nosaukums"
         },
         "start_time": {
-          "name": "Sākuma laiks (HH:MM vai HHMM)"
+          "name": "S\u0101kuma laiks (HH:MM vai HHMM)"
         },
         "end_time": {
           "name": "Beigu laiks (HH:MM vai HHMM)"
         },
         "week_days": {
-          "name": "Nedēļas dienas (1 = svētdiena, 7 = sestdiena)"
+          "name": "Ned\u0113\u013cas dienas (1 = sv\u0113tdiena, 7 = sestdiena)"
         },
         "enabled": {
-          "name": "Iespējošanas stāvoklis"
+          "name": "Iesp\u0113jo\u0161anas st\u0101voklis"
         },
         "time_zone": {
           "name": "Laika josla"
@@ -1299,23 +1305,23 @@
       }
     },
     "update_mailbox_schedule": {
-      "name": "E-pasta atgādinājums (SMA0A): Update mailbox schedule",
-      "description": "E-pasta atgādinājums (SMA0A). Update a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "E-pasta atg\u0101din\u0101jums (SMA0A): Update mailbox schedule",
+      "description": "E-pasta atg\u0101din\u0101jums (SMA0A). Update a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "schedule_id": {
           "name": "Grafika identifikators"
         },
         "start_time": {
-          "name": "Sākuma laiks (HH:MM vai HHMM)"
+          "name": "S\u0101kuma laiks (HH:MM vai HHMM)"
         },
         "end_time": {
           "name": "Beigu laiks (HH:MM vai HHMM)"
         },
         "week_days": {
-          "name": "Nedēļas dienas (1 = svētdiena, 7 = sestdiena)"
+          "name": "Ned\u0113\u013cas dienas (1 = sv\u0113tdiena, 7 = sestdiena)"
         },
         "enabled": {
-          "name": "Iespējošanas stāvoklis"
+          "name": "Iesp\u0113jo\u0161anas st\u0101voklis"
         },
         "time_zone": {
           "name": "Laika josla"
@@ -1323,20 +1329,20 @@
       }
     },
     "rename_mailbox_schedule": {
-      "name": "E-pasta atgādinājums (SMA0A): Rename mailbox schedule",
-      "description": "E-pasta atgādinājums (SMA0A). Rename a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "E-pasta atg\u0101din\u0101jums (SMA0A): Rename mailbox schedule",
+      "description": "E-pasta atg\u0101din\u0101jums (SMA0A). Rename a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "schedule_id": {
           "name": "Grafika identifikators"
         },
         "name": {
-          "name": "Parādāmais nosaukums"
+          "name": "Par\u0101d\u0101mais nosaukums"
         }
       }
     },
     "delete_mailbox_schedule": {
-      "name": "E-pasta atgādinājums (SMA0A): Delete mailbox schedule",
-      "description": "E-pasta atgādinājums (SMA0A). Delete a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "E-pasta atg\u0101din\u0101jums (SMA0A): Delete mailbox schedule",
+      "description": "E-pasta atg\u0101din\u0101jums (SMA0A). Delete a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "schedule_id": {
           "name": "Grafika identifikators"
@@ -1344,33 +1350,33 @@
       }
     },
     "query_light_groups": {
-      "name": "Iegūt apgaismojuma grupas",
-      "description": "Iegūstiet apgaismojuma grupas. Kā mērķi izvēlieties SBS50 apgaismojuma barošanas slēdzi."
+      "name": "Ieg\u016bt apgaismojuma grupas",
+      "description": "Ieg\u016bstiet apgaismojuma grupas. K\u0101 m\u0113r\u0137i izv\u0113lieties SBS50 apgaismojuma baro\u0161anas sl\u0113dzi."
     },
     "create_light_group": {
       "name": "Izveidot apgaismojuma grupu",
-      "description": "Izveidojiet apgaismojuma grupu. Kā mērķi izvēlieties SBS50 apgaismojuma barošanas slēdzi.",
+      "description": "Izveidojiet apgaismojuma grupu. K\u0101 m\u0113r\u0137i izv\u0113lieties SBS50 apgaismojuma baro\u0161anas sl\u0113dzi.",
       "fields": {
         "name": {
-          "name": "Parādāmais nosaukums"
+          "name": "Par\u0101d\u0101mais nosaukums"
         }
       }
     },
     "rename_light_group": {
-      "name": "Pārdēvēt apgaismojuma grupu",
-      "description": "Pārdēvējiet apgaismojuma grupu. Kā mērķi izvēlieties SBS50 apgaismojuma barošanas slēdzi.",
+      "name": "P\u0101rd\u0113v\u0113t apgaismojuma grupu",
+      "description": "P\u0101rd\u0113v\u0113jiet apgaismojuma grupu. K\u0101 m\u0113r\u0137i izv\u0113lieties SBS50 apgaismojuma baro\u0161anas sl\u0113dzi.",
       "fields": {
         "group_id": {
           "name": "Grupas identifikators"
         },
         "name": {
-          "name": "Parādāmais nosaukums"
+          "name": "Par\u0101d\u0101mais nosaukums"
         }
       }
     },
     "update_light_group_timer": {
-      "name": "Atjaunināt apgaismojuma grupas taimeri",
-      "description": "Atjauniniet apgaismojuma grupas taimeri. Kā mērķi izvēlieties SBS50 apgaismojuma barošanas slēdzi.",
+      "name": "Atjaunin\u0101t apgaismojuma grupas taimeri",
+      "description": "Atjauniniet apgaismojuma grupas taimeri. K\u0101 m\u0113r\u0137i izv\u0113lieties SBS50 apgaismojuma baro\u0161anas sl\u0113dzi.",
       "fields": {
         "group_id": {
           "name": "Grupas identifikators"
@@ -1379,25 +1385,25 @@
           "name": "Taimera veids (pirTime vai appTime)"
         },
         "value": {
-          "name": "Taimera vērtība"
+          "name": "Taimera v\u0113rt\u012bba"
         }
       }
     },
     "bind_light_group": {
-      "name": "Piesaistīt apgaismojuma grupu",
-      "description": "Piesaistiet apgaismojuma grupu. Kā mērķi izvēlieties SBS50 apgaismojuma barošanas slēdzi.",
+      "name": "Piesaist\u012bt apgaismojuma grupu",
+      "description": "Piesaistiet apgaismojuma grupu. K\u0101 m\u0113r\u0137i izv\u0113lieties SBS50 apgaismojuma baro\u0161anas sl\u0113dzi.",
       "fields": {
         "name": {
-          "name": "Parādāmais nosaukums"
+          "name": "Par\u0101d\u0101mais nosaukums"
         },
         "device_ids": {
-          "name": "Ierīču identifikatori"
+          "name": "Ier\u012b\u010du identifikatori"
         }
       }
     },
     "delete_light_group": {
-      "name": "Dzēst apgaismojuma grupu",
-      "description": "Dzēsiet apgaismojuma grupu. Kā mērķi izvēlieties SBS50 apgaismojuma barošanas slēdzi.",
+      "name": "Dz\u0113st apgaismojuma grupu",
+      "description": "Dz\u0113siet apgaismojuma grupu. K\u0101 m\u0113r\u0137i izv\u0113lieties SBS50 apgaismojuma baro\u0161anas sl\u0113dzi.",
       "fields": {
         "group_id": {
           "name": "Grupas identifikators"
@@ -1405,45 +1411,45 @@
       }
     },
     "remove_light_group_devices": {
-      "name": "Noņemt ierīces no apgaismojuma grupas",
-      "description": "Noņemiet ierīces no apgaismojuma grupas. Kā mērķi izvēlieties SBS50 apgaismojuma barošanas slēdzi.",
+      "name": "No\u0146emt ier\u012bces no apgaismojuma grupas",
+      "description": "No\u0146emiet ier\u012bces no apgaismojuma grupas. K\u0101 m\u0113r\u0137i izv\u0113lieties SBS50 apgaismojuma baro\u0161anas sl\u0113dzi.",
       "fields": {
         "device_ids": {
-          "name": "Ierīču identifikatori"
+          "name": "Ier\u012b\u010du identifikatori"
         }
       }
     },
     "set_light_group_power": {
-      "name": "Iestatīt apgaismojuma grupas barošanu",
-      "description": "Iestatiet apgaismojuma grupas barošanu. Kā mērķi izvēlieties SBS50 apgaismojuma barošanas slēdzi.",
+      "name": "Iestat\u012bt apgaismojuma grupas baro\u0161anu",
+      "description": "Iestatiet apgaismojuma grupas baro\u0161anu. K\u0101 m\u0113r\u0137i izv\u0113lieties SBS50 apgaismojuma baro\u0161anas sl\u0113dzi.",
       "fields": {
         "group_id": {
           "name": "Grupas identifikators"
         },
         "device_ids": {
-          "name": "Ierīču sērijas numuri"
+          "name": "Ier\u012b\u010du s\u0113rijas numuri"
         },
         "enabled": {
-          "name": "Iespējošanas stāvoklis"
+          "name": "Iesp\u0113jo\u0161anas st\u0101voklis"
         }
       }
     }
   },
   "issues": {
     "unprovided_backup_entities": {
-      "title": "Pārskatiet importētās X-Sense entītijas",
-      "description": "Importēšanas laikā šīs entītijas nebija pieejamas. To iestatījumi un atsauces ir saglabātas:\n\n{entities}\n\nPārbaudiet saistītās automatizācijas, skriptus un paneļus. Nevajadzīgās entītijas noņemiet pats sadaļā Iestatījumi > Ierīces un pakalpojumi > Entītijas. Dzēšana neatjaunina atsauces. Nekas netiek dzēsts automātiski."
+      "title": "P\u0101rskatiet import\u0113t\u0101s X-Sense ent\u012btijas",
+      "description": "Import\u0113\u0161anas laik\u0101 \u0161\u012bs ent\u012btijas nebija pieejamas. To iestat\u012bjumi un atsauces ir saglab\u0101tas:\n\n{entities}\n\nP\u0101rbaudiet saist\u012bt\u0101s automatiz\u0101cijas, skriptus un pane\u013cus. Nevajadz\u012bg\u0101s ent\u012btijas no\u0146emiet pats sada\u013c\u0101 Iestat\u012bjumi > Ier\u012bces un pakalpojumi > Ent\u012btijas. Dz\u0113\u0161ana neatjaunina atsauces. Nekas netiek dz\u0113sts autom\u0101tiski."
     }
   },
   "config_panel": {
     "media": {
       "recordings_title": "X-Sense ieraksti",
-      "no_cached_recordings": "Kešatmiņā vēl nav atrasts neviens ieraksts",
+      "no_cached_recordings": "Ke\u0161atmi\u0146\u0101 v\u0113l nav atrasts neviens ieraksts",
       "no_clips": "Nav klipu",
-      "no_sd_cameras": "Nav atrasta neviena X-Sense kamera ar SD kartes ierakstīšanas atbalstu.",
-      "stale_cache": "Tiek izmantota novecojusi ierakstu kešatmiņa: {error}",
-      "refresh_failed": "Neizdevās atsvaidzināt X-Sense ierakstus: {error}",
-      "not_configured": "nav konfigurēts neviens X-Sense konts.",
+      "no_sd_cameras": "Nav atrasta neviena X-Sense kamera ar SD kartes ierakst\u012b\u0161anas atbalstu.",
+      "stale_cache": "Tiek izmantota novecojusi ierakstu ke\u0161atmi\u0146a: {error}",
+      "refresh_failed": "Neizdev\u0101s atsvaidzin\u0101t X-Sense ierakstus: {error}",
+      "not_configured": "nav konfigur\u0113ts neviens X-Sense konts.",
       "no_cameras_found_sentence": "Nav atrasta neviena kamera."
     }
   }
