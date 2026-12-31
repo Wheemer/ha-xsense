@@ -25,7 +25,14 @@ export function backupText(hass, source, params = {}) {
   });
 }
 
-const templates = Object.keys(BACKUP_TRANSLATIONS.en).filter(text => /\{\w+\}/.test(text)).map(source => {
+const templates = Object.keys(BACKUP_TRANSLATIONS.en)
+  .filter(text => /\{\w+\}/.test(text))
+  .sort((left, right) => {
+    const weight = (template) =>
+      (template.match(/\{\w+\}/g)?.length ?? 0) * 1000 + template.length;
+    return weight(right) - weight(left);
+  })
+  .map(source => {
   const names = [];
   const escaped = source.split(/(\{\w+\})/g).map(part => {
     if (/^\{\w+\}$/.test(part)) { names.push(part.slice(1, -1)); return "([\\s\\S]+?)"; }

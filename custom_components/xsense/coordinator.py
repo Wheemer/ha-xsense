@@ -112,6 +112,7 @@ _LOCAL_MQTT_CONFIRM_TIMEOUT = 60
 INVENTORY_REFRESH_INTERVAL_SECONDS = 15 * 60
 INVENTORY_REFRESH_TIMEOUT_SECONDS = 30
 _MAINPAGE_ROUTING_FIELDS = frozenset({"stationSN", "stationSn", "devs"})
+_HOUSE_MAINPAGE_SHADOWS = frozenset({"mainpage", "2nd_mainpage"})
 _STATION_NETWORK_FIELDS = frozenset({"wifiRSSI", "wifiRssi", "ssid", "ip", "wifi_sw"})
 _SCOPED_STATION_FIELDS = _STATION_NETWORK_FIELDS | {"stationSN", "stationSn"}
 _FLAT_AVAILABILITY_FIELDS = _SCOPED_STATION_FIELDS | {"online", "onLine", "safeMode", "devs"}
@@ -129,6 +130,24 @@ _INTRUSION_DEVICE_TYPES = {"SDS0A", "SMS0A"}
 # observed event time, not the polling clock (AI history has no time filter).
 _HISTORY_DEDUP_WINDOW = timedelta(days=1)
 _HISTORY_FUTURE_TOLERANCE = timedelta(minutes=5)
+
+
+
+
+def _mqtt_house_for_mainpage_topic(topic: str, houses: dict | None):
+    """Return the house targeted by a house-level mainpage shadow MQTT topic."""
+    if not houses or not topic.startswith("$aws/things/"):
+        return None
+    marker = "/shadow/name/"
+    if marker not in topic or not topic.endswith("/update"):
+        return None
+    parts = topic.split("/")
+    if len(parts) < 6:
+        return None
+    shadow = topic.partition(marker)[2].removesuffix("/update")
+    if shadow not in _HOUSE_MAINPAGE_SHADOWS:
+        return None
+    return houses.get(parts[2])
 
 
 def _history_timestamp(value: Any) -> datetime | None:
@@ -1894,6 +1913,20 @@ class XSenseDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             and station_data.keys() <= _MAINPAGE_ROUTING_FIELDS
             and not station_data.get("devs")
         ):
+            return
+        house = _mqtt_house_for_mainpage_topic(
+            topic,
+            getattr(self.xsense, "houses", None) if self.xsense else None,
+        )
+        if (
+            house is not None
+            and isinstance(station_data, dict)
+            and not (station_data.keys() <= _MAINPAGE_ROUTING_FIELDS)
+        ):
+            self.xsense._parse_get_house_state(house, station_data)
+            for key in station_data:
+                if station := house.get_station_by_sn(key):
+                    self._async_notify_mqtt_station(station)
             return
         if (
             isinstance(station_data, dict)

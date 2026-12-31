@@ -167,7 +167,12 @@ def build_plan(source, current, occupied_entity_ids):
     for identity, old in old_entities.items():
         new = new_entities.get(identity)
         if new is None:
-            raise MigrationError(f"Entity not discovered yet: {old['entity_id']}")
+            raise MigrationError(
+                f"Entity not discovered yet: {old["entity_id"]} (unique_id={old.get("unique_id")!r}). "
+                "Reload the X-Sense integration and wait until devices finish loading, then run Check import again. "
+                "If this integration no longer provides the entity, the preview should list it under "
+                "\"Not currently provided\"; enable preserve on restore."
+            )
         if old.get("device_id") and replacements.get(old["device_id"]) != new.get("device_id"):
             raise MigrationError("Entity belongs to a different device")
         if old["entity_id"] != new["entity_id"] and old["entity_id"] in occupied_entity_ids:

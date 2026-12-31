@@ -15,8 +15,13 @@ from custom_components.xsense import (
     sensor,
     switch,
 )
-from custom_components.xsense.coordinator import _mqtt_child_write_scope
+from custom_components.xsense.coordinator import (
+    _mqtt_child_write_scope,
+    _mqtt_house_for_mainpage_topic,
+)
 from custom_components.xsense.entity import _serial_identity
+from custom_components.xsense.python_xsense.base import XSenseBase
+from custom_components.xsense.python_xsense.house import House
 
 
 def station_with_children(model="SWS51"):
@@ -75,7 +80,54 @@ def test_child_scope_contains_every_reported_child():
     assert scope == frozenset(_serial_identity(child) for child in station.devices.values())
 
 
+
+
+def test_house_mainpage_mqtt_fanout_applies_xr0a_rollups():
+    house = House.__new__(House)
+    house.house_id = "house"
+    radon = make_station(serial="radon-sn", category="XR0A-iR")
+    house.stations = {radon.entity_id: radon}
+    parser = XSenseBase.__new__(XSenseBase)
+    coordinator = make_coordinator(radon)
+    coordinator.xsense.houses = {"house": house}
+    coordinator.xsense._parse_get_house_state = parser._parse_get_house_state
+    coordinator.async_update_listeners = Mock()
+    topic = "$aws/things/house/shadow/name/2nd_mainpage/update"
+    payload = {
+        "state": {
+            "reported": {
+                "XR0A-iR-radon-sn": {
+                    "day1Value": "55.0",
+                    "longTermValue": "82.0",
+                    "longTermDay": "14",
+                }
+            }
+        }
+    }
+    coordinator.async_event_received(topic, json.dumps(payload).encode())
+    assert radon.data["day1Value"] == 55.0
+    assert radon.data["longTermValue"] == 82.0
+    assert radon.data["longTermDay"] == 14
+    coordinator.async_update_listeners.assert_called_once()
+
+
+@pytest.mark.parametrize("topic", [
+    "$aws/things/house/shadow/name/2nd_mainpage/update",
+    "$aws/things/house/shadow/name/mainpage/update",
+    "$aws/things/SBS50-hub/shadow/name/2nd_mainpage/update",
+])
+def test_mqtt_house_for_mainpage_topic(topic):
+    house = House.__new__(House)
+    house.house_id = "house"
+    houses = {"house": house}
+    if topic.startswith("$aws/things/house/"):
+        assert _mqtt_house_for_mainpage_topic(topic, houses) is house
+    else:
+        assert _mqtt_house_for_mainpage_topic(topic, houses) is None
+
+
 @pytest.mark.parametrize("children", [None, {}, []])
+
 def test_mainpage_routing_metadata_alone_does_not_dispatch(children):
     station = station_with_children()
     coordinator = make_coordinator(station)
