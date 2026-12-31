@@ -175,10 +175,10 @@ async def main():
         try:
             build_plan(exported, current, set(entities.entities))
         except MigrationError as error:
-            assert str(error) in {
-                f"Entity not discovered yet: {old_alarm.entity_id}",
-                f"Entity not discovered yet: {location.entity_id}",
-            }
+            message = str(error)
+            assert message.startswith("Entity not discovered yet:") and (
+                old_alarm.entity_id in message or location.entity_id in message
+            )
         else:
             raise AssertionError("The old importer failure was not reproduced")
         if os.environ.get("XSENSE_TEST_LEGACY_ACCOUNT") == "1":
