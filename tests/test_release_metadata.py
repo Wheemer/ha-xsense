@@ -135,7 +135,8 @@ def test_prerelease_notes_do_not_use_hotfix_wording():
     """Pre-releases are validation builds, not marketed as hotfixes."""
     for path in RELEASE_NOTES.glob("*.md"):
         version = _release_note_version(path)
-        if _version_key(version)[3] != 0:
+        # Only modern explicit pre-release tags like 1.7.19-3, not legacy 1.2.6.9 builds.
+        if not re.fullmatch(r"\d+\.\d+\.\d+-\d+", version):
             continue
         body = path.read_text(encoding="utf-8").lower()
         assert "hotfix" not in body and "hot fix" not in body, version
