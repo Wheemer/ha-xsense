@@ -197,8 +197,16 @@ class Entity:
             if cached is None or cached[0] != serial:
                 cached = self._sbs50_shadow_name_cache = (serial, f"SBS50{serial}")
             return cached[1]
+        if self.type == "SBS0A":
+            serial = self.sn
+            if type(serial) is not str:
+                return f"SBS0A{serial}"
+            return f"SBS0A{serial}"
         if self.type in _SBS50_THING_TYPES:
-            return f"SBS50{self._station_sn()}"
+            station = getattr(self, "station", None)
+            hub = getattr(station, "type", "SBS50")
+            prefix = hub if hub in {"SBS50", "SBS0A"} else "SBS50"
+            return f"{prefix}{self._station_sn()}"
         if self.type in _DASHED_THING_TYPES:
             return f"{self.type}-{self.sn}"
         if self.type == "XS01-WX":

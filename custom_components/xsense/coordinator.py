@@ -1065,6 +1065,8 @@ class XSenseDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                     if include_state_update and not is_camera_entity(s):
                         await self.xsense.get_station_state(s)
                         await self._async_refresh_station_state(s)
+                    if include_state_update and s.type in {"SBS50", "SBS0A"}:
+                        await self.xsense.async_refresh_ha_mqtt_capabilities(s)
                     if include_state_update and s.type == "SBS50":
                         await self._update_safe_mode(s)
                         if s.online is False:
@@ -1156,7 +1158,7 @@ class XSenseDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         known_keys = {local_device_key(device) for device in local_devices.values()}
         for station in stations.values():
             if (
-                getattr(station, "type", None) != "SBS50"
+                getattr(station, "type", None) not in {"SBS50", "SBS0A"}
                 or not isinstance(station.sn, str)
                 or station.sn.casefold() not in selected_stations
             ):

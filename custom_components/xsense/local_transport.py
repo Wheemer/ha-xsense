@@ -7,6 +7,11 @@ from types import SimpleNamespace
 from typing import Any
 
 from .python_xsense.device import Device
+from .python_xsense.device_capability import (
+    LOCAL_MQTT_HUB_TYPES,
+    hub_supports_ha_firmware,
+    is_capability_shadow_supported,
+)
 from .python_xsense.station import Station
 
 CONF_LOCAL_MQTT_ONLY = "local_mqtt_only"
@@ -51,13 +56,15 @@ def supports_local_only_discovery(device: Any, key: str) -> bool:
 
 
 def _sbs50_node(device: Any) -> str | None:
+    """HA MQTT discovery node prefix SBS50{hub} or SBS0A{hub} (APK discovery)."""
     station = getattr(device, "station", None)
-    if getattr(station, "type", None) != "SBS50":
+    hub_type = getattr(station, "type", None)
+    if hub_type not in LOCAL_MQTT_HUB_TYPES:
         return None
     station_sn, child_sn = getattr(station, "sn", None), getattr(device, "sn", None)
     if not all(isinstance(sn, str) and _SERIAL.fullmatch(sn) for sn in (station_sn, child_sn)):
         return None
-    return f"SBS50{station_sn}_{child_sn}"
+    return f"{hub_type}{station_sn}_{child_sn}"
 
 
 @dataclass(frozen=True, slots=True)
@@ -269,27 +276,55 @@ def local_availability_topic(device: Any) -> str | None:
     return f"homeassistant/binary_sensor/{node}/{node}_online/state"
 
 
-def local_device_key(device: Any) -> str | None:
-    """Identify an eligible detector and its station, not a cloud object ID."""
+
+
+def _local_mqtt_hub_child(device: Any) -> bool:
+    """Paired hub child eligible for local MQTT transport (not camera / hub)."""
+    from .python_xsense.async_xsense import is_camera_entity
+
     station = getattr(device, "station", None)
-    if getattr(station, "type", None) != "SBS50":
-        return None
-    station_sn, child_sn = getattr(station, "sn", None), getattr(device, "sn", None)
+    if getattr(station, "type", None) not in LOCAL_MQTT_HUB_TYPES:
+        return False
+    if is_camera_entity(device):
+        return False
+    return getattr(device, "type", None) not in LOCAL_MQTT_HUB_TYPES
+
+
+def _has_known_local_mqtt_path(device: Any) -> bool:
     model = getattr(device, "type", None)
-    if (
-        (local_state_mapping(model, "alarm_status") is None and model not in _DISCOVERY_ONLY_CHANNELS
-         and getattr(device, "native_mqtt_verified", False) is not True)
-        or not isinstance(station_sn, str) or not _SERIAL.fullmatch(station_sn)
-        or not isinstance(child_sn, str) or not _SERIAL.fullmatch(child_sn)
-    ):
+    if local_state_mapping(model, "alarm_status") is not None:
+        return True
+    if model in _DISCOVERY_ONLY_CHANNELS:
+        return True
+    return getattr(device, "native_mqtt_verified", False) is True
+
+def local_device_key(device: Any) -> str | None:
+    """Identify a hub child that official local HA MQTT can back in local-only mode."""
+    station = getattr(device, "station", None)
+    station_sn, child_sn = getattr(station, "sn", None), getattr(device, "sn", None)
+    if not _local_mqtt_hub_child(device):
         return None
-    return f"{station_sn.casefold()}:{child_sn.casefold()}"
+    if not isinstance(station_sn, str) or not _SERIAL.fullmatch(station_sn):
+        return None
+    if not isinstance(child_sn, str) or not _SERIAL.fullmatch(child_sn):
+        return None
+    ha = getattr(device, "ha_mqtt_supported", None)
+    if ha is False:
+        return None
+    if ha is True or _has_known_local_mqtt_path(device):
+        return f"{station_sn.casefold()}:{child_sn.casefold()}"
+    model = getattr(device, "type", None)
+    if not is_capability_shadow_supported(model) and hub_supports_ha_firmware(station):
+        return f"{station_sn.casefold()}:{child_sn.casefold()}"
+    return None
 
 
 def local_state_topic(device: Any, key: str) -> str | None:
     if local_device_key(device) is None or (mapping := local_state_mapping(device.type, key)) is None:
         return None
-    node = f"SBS50{device.station.sn}_{device.sn}"
+    node = _sbs50_node(device)
+    if node is None:
+        return None
     return f"homeassistant/binary_sensor/{node}/{node}_{mapping[0]}/state"
 
 

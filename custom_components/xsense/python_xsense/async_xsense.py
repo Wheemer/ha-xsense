@@ -2798,7 +2798,7 @@ class AsyncXSense(XSenseBase):
 
     async def _get_sbs50_child_info_state(self, station: Station) -> None:
         """Merge optional APK per-device info shadows for SBS50 children."""
-        if station.type != "SBS50":
+        if station.type not in {"SBS50", "SBS0A"}:
             return
         for device in getattr(station, "devices", {}).values():
             if not getattr(device, "sn", None):
@@ -2806,7 +2806,7 @@ class AsyncXSense(XSenseBase):
             info_key = (station.sn, device.sn)
             if info_key in self._sbs50_child_info_loaded:
                 continue
-            target = _ThingShadowTarget(station, f"SBS50{station.sn}")
+            target = _ThingShadowTarget(station, f"{station.type}{station.sn}")
             page = f"2nd_info_{device.sn}"
             try:
                 res = await self.get_thing(target, page)
@@ -2946,16 +2946,53 @@ class AsyncXSense(XSenseBase):
         values = {**extra, **data}
         return self.build_command_state(entity, shadow, values)
 
+
+    async def async_refresh_ha_mqtt_capabilities(self, station: Station) -> None:
+        """Apply APK supportsHaOrFirmware to paired children (2nd_capability when required)."""
+        from .device_capability import (
+            ha_supported_from_reported,
+            hub_supports_ha_firmware,
+            is_capability_shadow_supported,
+            parse_capability_reported,
+            supports_ha_or_firmware,
+        )
+
+        if station.type not in {"SBS50", "SBS0A"}:
+            return
+        hub_ok = hub_supports_ha_firmware(station)
+        for device in getattr(station, "devices", {}).values():
+            if not is_capability_shadow_supported(getattr(device, "type", None)):
+                device.ha_mqtt_supported = hub_ok
+                continue
+            cache_key = (device.shadow_name, str(getattr(station, "data", {}).get("sw") or ""))
+            cached = getattr(self, "_ha_mqtt_capability_cache", {}).get(cache_key)
+            if cached is not None:
+                device.ha_mqtt_supported = cached
+                continue
+            ha_flag = None
+            if hub_ok:
+                target = _ThingShadowTarget(station, device.shadow_name)
+                try:
+                    res = await self.get_thing(target, "2nd_capability")
+                    ha_flag = ha_supported_from_reported(parse_capability_reported(res))
+                except APIFailure:
+                    ha_flag = None
+            supported = supports_ha_or_firmware(device.type, ha_flag, station)
+            if not hasattr(self, "_ha_mqtt_capability_cache"):
+                self._ha_mqtt_capability_cache = {}
+            self._ha_mqtt_capability_cache[cache_key] = supported
+            device.ha_mqtt_supported = supported
+
     async def get_local_mqtt_settings(self, station: Station):
         """Read APK broker settings; response contains secrets, never log it."""
-        if station.type != "SBS50":
-            raise XSenseError("Local MQTT provisioning requires SBS50")
+        if station.type not in {"SBS50", "SBS0A"}:
+            raise XSenseError("Local MQTT provisioning requires SBS50 or SBS0A")
         return await self.get_thing(station, "2nd_haparamup")
 
     async def get_local_mqtt_status(self, station: Station):
         """Read the APK's separate local MQTT connection status."""
-        if station.type != "SBS50":
-            raise XSenseError("Local MQTT provisioning requires SBS50")
+        if station.type not in {"SBS50", "SBS0A"}:
+            raise XSenseError("Local MQTT provisioning requires SBS50 or SBS0A")
         return await self.get_thing(station, "2nd_halinkup")
 
     async def configure_local_mqtt(
@@ -2965,19 +3002,19 @@ class AsyncXSense(XSenseBase):
         """Provision an SBS50 broker with the APK appHaParam command."""
         from ipaddress import IPv4Address
 
-        if station.type != "SBS50":
-            raise XSenseError("Local MQTT provisioning requires SBS50")
-        # APK Q2.d gates the native broker feature at firmware 1.7.0.
-        firmware = (getattr(station, "data", None) or {}).get("sw")
-        if firmware is not None:
-            import re
+        if station.type not in {"SBS50", "SBS0A"}:
+            raise XSenseError("Local MQTT provisioning requires SBS50 or SBS0A")
+        from .device_capability import hub_supports_ha_firmware, station_firmware_version_code
 
-            match = re.fullmatch(r"v?(\d+)\.(\d+)\.(\d+)", str(firmware).strip())
-            if match and tuple(map(int, match.groups())) < (1, 7, 0):
-                raise FeatureUnavailable(
-                    "Local MQTT requires SBS50 firmware 1.7.0 or newer",
-                    reason="broker_firmware_required", version="1.7.0",
-                )
+        minimum = "1.0.0" if station.type == "SBS0A" else "1.7.0"
+        min_code = 100 if station.type == "SBS0A" else 170
+        code = station_firmware_version_code(station)
+        if code is not None and code < min_code:
+            raise FeatureUnavailable(
+                f"Local MQTT requires {station.type} firmware {minimum} or newer",
+                reason="broker_firmware_required",
+                version=minimum,
+            )
         if not isinstance(enabled, bool):
             raise XSenseError("Enabled must be a boolean")
         if not isinstance(host, str):

@@ -78,13 +78,14 @@ _PRIMARY_FIELDS = {
 
 def _identity(device):
     station = getattr(device, "station", None)
+    hub_type = getattr(station, "type", None)
     serials = (getattr(station, "sn", None), getattr(device, "sn", None))
-    if getattr(station, "type", None) != "SBS50" or not all(
+    if hub_type not in {"SBS50", "SBS0A"} or not all(
         isinstance(value, str) and re.fullmatch(r"[0-9a-fA-F]{8}", value)
         for value in serials
     ):
         return None
-    return f"SBS50{serials[0]}_{serials[1]}", device.type
+    return f"{hub_type}{serials[0]}_{serials[1]}", device.type
 
 
 class NativeMQTTIndex:
@@ -178,7 +179,7 @@ class NativeMQTTIndex:
                 classes[entry.entity_id] = entry.original_device_class
                 for provider, node in device.identifiers:
                     if provider == "mqtt" and re.fullmatch(
-                        r"SBS50[0-9a-fA-F]{8}_[0-9a-fA-F]{8}", node
+                        r"(?:SBS50|SBS0A)[0-9a-fA-F]{8}_[0-9a-fA-F]{8}", node
                     ):
                         result.setdefault((node, device.model, domain, key), []).append(
                             entry.entity_id
