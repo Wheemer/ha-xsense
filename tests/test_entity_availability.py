@@ -632,6 +632,10 @@ def test_child_controls_require_parent_station_online():
     station._set_online(False)
 
     assert not button.available
+    assert (
+        button.extra_state_attributes["xsense_control_unavailable_reason"]
+        == "parent_station_offline"
+    )
 
 
 def test_child_controls_ignore_timestamp_only_offline_guess():
