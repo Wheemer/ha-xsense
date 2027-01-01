@@ -243,6 +243,30 @@ class XSenseButtonEntity(NativeMQTTEntity, XSenseEntity, ButtonEntity):
             and self.entity_description.available_fn(device)
         )
 
+    @property
+    def extra_state_attributes(self) -> dict[str, str]:
+        """Expose why cloud controls are unavailable for support diagnostics."""
+        attrs = dict(super().extra_state_attributes or {})
+        if getattr(self, "_native_local_only", False):
+            if not self.available:
+                attrs["xsense_control_unavailable_reason"] = "native_local_unavailable"
+            return attrs
+        device = self._current_entity()
+        exists = (
+            device is not None
+            and self.entity_description.exists_fn(device, self.coordinator.xsense)
+        )
+        action_available = (
+            device is not None and self.entity_description.available_fn(device)
+        )
+        if not self.available:
+            if reason := self._control_unavailable_reason(
+                exists=exists,
+                action_available=action_available,
+            ):
+                attrs["xsense_control_unavailable_reason"] = reason
+        return attrs
+
     async def _async_request_drill(
         self, *, active: bool, duration: int = 30, alarm_type: str | None = None,
     ) -> None:

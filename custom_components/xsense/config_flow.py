@@ -377,6 +377,7 @@ async def async_list_account_houses(
     except AuthFailed as ex:
         raise InvalidAuth(f"Login failed: {ex!s}") from ex
     except (APIFailure, aiohttp.ClientError, TimeoutError, OSError) as ex:
+        _LOGGER.warning("X-Sense account connection failed during setup: %s", ex)
         raise CannotConnect from ex
     else:
         if not session.access_token:

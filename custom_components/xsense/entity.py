@@ -535,6 +535,43 @@ class XSenseEntity(CoordinatorEntity):
 
         return _apk_entity_is_available(entity)
 
+    def _control_unavailable_reason(
+        self,
+        *,
+        exists: bool = True,
+        action_available: bool = True,
+    ) -> str | None:
+        """Return a stable diagnostic when a control entity is unavailable."""
+        if not super().available:
+            return "coordinator_unavailable"
+        device = self._current_entity()
+        if device is None:
+            return "device_not_found"
+        if self._station_id:
+            data = self.coordinator.data
+            if not data or not (stations := data.get("stations")):
+                return "parent_station_not_found"
+            lookup_id = getattr(self, "_lookup_station_id", self._station_id)
+            station = _entity_by_id_or_serial(
+                stations,
+                lookup_id,
+                self._station_serial,
+                self._parent_identity,
+            )
+            if station is None:
+                return "parent_station_not_found"
+            if not _entity_is_not_explicitly_offline(station):
+                return "parent_station_offline"
+            if not _entity_is_not_explicitly_offline(device):
+                return "device_offline"
+        elif not _apk_entity_is_available(device):
+            return "device_offline"
+        if not exists:
+            return "action_not_supported"
+        if not action_available:
+            return "action_not_available"
+        return None
+
     @property
     def available(self) -> bool:
         """Return if entity data is available."""
