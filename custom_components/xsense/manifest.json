@@ -15,7 +15,8 @@
     "ffmpeg",
     "frontend",
     "http",
-    "panel_custom"
+    "panel_custom",
+    "repairs"
   ],
   "documentation": "https://github.com/Wheemer/ha-xsense",
   "homekit": {},
@@ -29,6 +30,6 @@
     "paho-mqtt>=2.1.0"
   ],
   "ssdp": [],
-  "version": "1.7.19-3",
+  "version": "1.8.0",
   "zeroconf": []
 }

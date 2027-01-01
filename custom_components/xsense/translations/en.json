@@ -508,6 +508,17 @@
     "unprovided_backup_entities": {
       "title": "Review entities preserved from your X-Sense backup",
       "description": "These entities were not provided when your backup was imported. Their registry records, customizations and automation references were preserved:\n\n{entities}\n\nReview the automations, scripts and dashboards that use them. If an entity is no longer needed, remove it yourself under **Settings > Devices & services > Entities**. Removing an entity does not update its automation references. No entity or X-Sense device has been deleted automatically."
+    },
+    "not_imported_devices": {
+      "title": "Remove X-Sense devices no longer imported",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Remove devices no longer imported",
+            "description": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+          }
+        }
+      }
     }
   },
   "entity": {

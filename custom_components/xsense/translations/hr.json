@@ -1,34 +1,34 @@
 {
   "config": {
     "abort": {
-      "already_configured": "Ure\u0111aj je ve\u0107 konfiguriran",
-      "reauth_successful": "Ponovna provjera autenti\u010dnosti bila je uspje\u0161na",
-      "reconfigure_successful": "Rekonfiguracija je bila uspje\u0161na",
-      "unique_id_mismatch": "Prijavite se istim X-Sense ra\u010dunom koji je povezan s ovim unosom."
+      "already_configured": "Uređaj je već konfiguriran",
+      "reauth_successful": "Ponovna provjera autentičnosti bila je uspješna",
+      "reconfigure_successful": "Rekonfiguracija je bila uspješna",
+      "unique_id_mismatch": "Prijavite se istim X-Sense računom koji je povezan s ovim unosom."
     },
     "error": {
       "cannot_connect": "Povezivanje nije uspjelo",
-      "invalid_auth": "Neva\u017ee\u0107a provjera autenti\u010dnosti",
-      "unknown": "Neo\u010dekivana pogre\u0161ka",
+      "invalid_auth": "Nevažeća provjera autentičnosti",
+      "unknown": "Neočekivana pogreška",
       "house_required": "Odaberite barem jedan dom."
     },
     "step": {
       "reauth_confirm": {
-        "description": "Prijavite se ponovo svojim X-Sense ra\u010dunom.",
+        "description": "Prijavite se ponovo svojim X-Sense računom.",
         "data": {
           "email": "E-mail",
           "password": "Lozinka"
         }
       },
       "reconfigure": {
-        "description": "A\u017eurirajte X-Sense ra\u010dun koji koristi ova integracija.",
+        "description": "Ažurirajte X-Sense račun koji koristi ova integracija.",
         "data": {
           "email": "E-mail",
           "password": "Lozinka"
         }
       },
       "user": {
-        "description": "Prijavite se svojim ra\u010dunom X-Sense.",
+        "description": "Prijavite se svojim računom X-Sense.",
         "data": {
           "email": "E-mail",
           "password": "Lozinka"
@@ -45,34 +45,34 @@
   "options": {
     "step": {
       "init": {
-        "description": "Samo reprodukcija zadani je na\u010din i proslje\u0111uje snimke kroz Home Assistant tijekom reprodukcije bez \u010duvanja cijelih isje\u010daka. Odaberite \u010duvanje lokalnih snimki kako biste spremili isje\u010dke u medije Home Assistanta prema zadanim ograni\u010denjima starosti i veli\u010dine. Pozadinska sinkronizacija radi samo u na\u010dinu \u010duvanja.",
+        "description": "Samo reprodukcija zadani je način i prosljeđuje snimke kroz Home Assistant tijekom reprodukcije bez čuvanja cijelih isječaka. Odaberite čuvanje lokalnih snimki kako biste spremili isječke u medije Home Assistanta prema zadanim ograničenjima starosti i veličine. Pozadinska sinkronizacija radi samo u načinu čuvanja.",
         "data": {
           "recording_media_sync_enabled": "Sinkronizacija medija za snimanje",
           "recording_media_sync_hours": "Interval sinkronizacije u pozadini",
           "recording_media_storage_path": "Mapa predmemorije snimanja",
           "recording_notification_quality": "Kvaliteta snimanja obavijesti",
           "recording_media_days_order": "Dnevni red snimanja",
-          "recording_media_clips_order": "Redoslijed snimanja isje\u010daka",
-          "recording_cache_retention_days": "Zadr\u017eavanje predmemorije snimanja",
-          "recording_cache_max_size_mb": "Maksimalna veli\u010dina predmemorije snimanja",
-          "recording_cache_mode": "Na\u010din pohrane snimki"
+          "recording_media_clips_order": "Redoslijed snimanja isječaka",
+          "recording_cache_retention_days": "Zadržavanje predmemorije snimanja",
+          "recording_cache_max_size_mb": "Maksimalna veličina predmemorije snimanja",
+          "recording_cache_mode": "Način pohrane snimki"
         },
         "data_description": {
-          "recording_media_sync_enabled": "Automatski spremite nedavne snimke u predmemoriju. To koristi prostor za pohranu i mo\u017ee \u010de\u0161\u0107e probuditi kamere.",
-          "recording_media_sync_hours": "Koliko \u010desto bi se normalna pozadinska sinkronizacija trebala izvoditi. Nedavne snimke provjeravaju se svakih nekoliko minuta kada je sinkronizacija omogu\u0107ena.",
-          "recording_media_storage_path": "Koristite mapu ispod /media. Ovdje se pohranjuju novi predmemorirani videozapisi i sli\u010dice.",
-          "recording_notification_quality": "HD daje prednost URL-ovima snimki vi\u0161e rezolucije. SD daje prednost standardnoj rezoluciji ako je X-Sense pru\u017ea.",
-          "recording_media_days_order": "Odaberite ho\u0107e li se noviji ili stariji dani prvi pojaviti u pregledniku snimaka.",
-          "recording_media_clips_order": "Odaberite ho\u0107e li se noviji ili stariji isje\u010dci pojaviti prvi unutar svakog dana.",
-          "recording_cache_retention_days": "Izbri\u0161ite lokalno predmemorirane snimke nakon toliko dana. X-Sense cloud i snimke SD kartice se ne mijenjaju.",
-          "recording_cache_max_size_mb": "Maksimalna veli\u010dina lokalne predmemorije u MB. Kada se dosegne ograni\u010denje, najprije se uklanjaju posljednje gledane snimke.",
-          "recording_cache_mode": "Samo reprodukcija proslje\u0111uje HLS medije kroz Home Assistant na zahtjev bez \u010duvanja cijelih isje\u010daka. Na\u010din \u010duvanja zadr\u017eava lokalne kopije prema ograni\u010denjima u nastavku."
+          "recording_media_sync_enabled": "Automatski spremite nedavne snimke u predmemoriju. To koristi prostor za pohranu i može češće probuditi kamere.",
+          "recording_media_sync_hours": "Koliko često bi se normalna pozadinska sinkronizacija trebala izvoditi. Nedavne snimke provjeravaju se svakih nekoliko minuta kada je sinkronizacija omogućena.",
+          "recording_media_storage_path": "Koristite mapu ispod /media. Ovdje se pohranjuju novi predmemorirani videozapisi i sličice.",
+          "recording_notification_quality": "HD daje prednost URL-ovima snimki više rezolucije. SD daje prednost standardnoj rezoluciji ako je X-Sense pruža.",
+          "recording_media_days_order": "Odaberite hoće li se noviji ili stariji dani prvi pojaviti u pregledniku snimaka.",
+          "recording_media_clips_order": "Odaberite hoće li se noviji ili stariji isječci pojaviti prvi unutar svakog dana.",
+          "recording_cache_retention_days": "Izbrišite lokalno predmemorirane snimke nakon toliko dana. X-Sense cloud i snimke SD kartice se ne mijenjaju.",
+          "recording_cache_max_size_mb": "Maksimalna veličina lokalne predmemorije u MB. Kada se dosegne ograničenje, najprije se uklanjaju posljednje gledane snimke.",
+          "recording_cache_mode": "Samo reprodukcija prosljeđuje HLS medije kroz Home Assistant na zahtjev bez čuvanja cijelih isječaka. Način čuvanja zadržava lokalne kopije prema ograničenjima u nastavku."
         },
         "menu_options": {
           "backup": "Sigurnosna kopija",
           "recordings": "Snimke",
           "local_mqtt": "Lokalni MQTT (SBS50)",
-          "local_mqtt_device": "Veza ure\u0111aja",
+          "local_mqtt_device": "Veza uređaja",
           "homes": "Domovi"
         }
       },
@@ -80,15 +80,15 @@
         "title": "X-Sense: Sigurnosna kopija",
         "description": "[Sigurnosna kopija](/xsense-backup): Izvoz i uvoz postavki.",
         "data": {
-          "backup_panel_enabled": "Prika\u017ei plo\u010du sigurnosnih kopija"
+          "backup_panel_enabled": "Prikaži ploču sigurnosnih kopija"
         }
       },
       "confirm_recording_media_storage_path": {
-        "description": "Mapa predmemorije snimanja promijenit \u0107e se iz `{old_path}` u `{new_path}`. Postoje\u0107i predmemorirani videozapisi i minijature ne premje\u0161taju se automatski. Najprije premjestite postoje\u0107e mape `hls`, `videos` i `thumbs` ako \u017eelite da stare predmemorirane snimke ostanu dostupne."
+        "description": "Mapa predmemorije snimanja promijenit će se iz `{old_path}` u `{new_path}`. Postojeći predmemorirani videozapisi i minijature ne premještaju se automatski. Najprije premjestite postojeće mape `hls`, `videos` i `thumbs` ako želite da stare predmemorirane snimke ostanu dostupne."
       },
       "local_mqtt": {
         "title": "Lokalni MQTT (SBS50)",
-        "description": "Samo lokalni MQTT odnosi se na podr\u017eane detektore ove SBS50. Njihove kontrole i o\u010ditanja dostupni isklju\u010divo u oblaku ne\u0107e biti dostupni; ostale stanice i kamere zadr\u017eavaju vezu s oblakom.",
+        "description": "Samo lokalni MQTT odnosi se na podržane detektore ove SBS50. Njihove kontrole i očitanja dostupni isključivo u oblaku neće biti dostupni; ostale stanice i kamere zadržavaju vezu s oblakom.",
         "data": {
           "station": "Bazna stanica",
           "change_broker": "Promijeni spremljene postavke posrednika",
@@ -97,19 +97,19 @@
       },
       "local_mqtt_path": {
         "title": "Lokalni MQTT (SBS50)",
-        "description": "Zadr\u017eite postavke ako stanica ve\u0107 \u0161alje podatke na posrednik Home Assistanta. Mijenjajte ih samo po potrebi.",
+        "description": "Zadržite postavke ako stanica već šalje podatke na posrednik Home Assistanta. Mijenjajte ih samo po potrebi.",
         "menu_options": {
-          "local_mqtt_existing": "Koristi postoje\u0107e postavke",
+          "local_mqtt_existing": "Koristi postojeće postavke",
           "local_mqtt_broker": "Promijeni spremljene postavke posrednika"
         }
       },
       "local_mqtt_broker": {
         "title": "Lokalni MQTT (SBS50)",
-        "description": "Koristite IPv4 adresu i priklju\u010dak dostupne SBS50 te njegov ra\u010dun. Za Mosquitto koristite LAN adresu ra\u010dunala Home Assistant i priklju\u010dak izlo\u017een u mre\u017enim postavkama.",
+        "description": "Koristite IPv4 adresu i priključak dostupne SBS50 te njegov račun. Za Mosquitto koristite LAN adresu računala Home Assistant i priključak izložen u mrežnim postavkama.",
         "data": {
           "host": "IPv4 adresa posrednika",
           "port": "Port posrednika",
-          "username": "Korisni\u010dko ime",
+          "username": "Korisničko ime",
           "password": "Lozinka"
         }
       },
@@ -120,12 +120,12 @@
       "local_mqtt_device": {
         "title": "Odaberite detektor",
         "data": {
-          "device": "Ure\u0111aj"
+          "device": "Uređaj"
         }
       },
       "local_mqtt_transport": {
-        "title": "Veza ure\u0111aja",
-        "description": "Samo lokalni MQTT odnosi se na podr\u017eane detektore ove SBS50. Njihove kontrole i o\u010ditanja dostupni isklju\u010divo u oblaku ne\u0107e biti dostupni; ostale stanice i kamere zadr\u017eavaju vezu s oblakom.",
+        "title": "Veza uređaja",
+        "description": "Samo lokalni MQTT odnosi se na podržane detektore ove SBS50. Njihove kontrole i očitanja dostupni isključivo u oblaku neće biti dostupni; ostale stanice i kamere zadržavaju vezu s oblakom.",
         "data": {
           "local_only": "Koristi samo lokalni MQTT"
         }
@@ -138,13 +138,13 @@
       }
     },
     "error": {
-      "local_mqtt_unavailable": "Prvo pove\u017eite MQTT integraciju Home Assistanta s posrednikom.",
-      "local_mqtt_station_not_connected": "SBS50 jo\u0161 nije prijavila vezu s MQTT posrednikom. Njezini detektori i dalje koriste oblak. Poku\u0161ajte ponovno nakon povezivanja.",
-      "local_mqtt_invalid_host": "Unesite IPv4 adresu posrednika, ne naziv ra\u010dunala ili URL.",
+      "local_mqtt_unavailable": "Prvo povežite MQTT integraciju Home Assistanta s posrednikom.",
+      "local_mqtt_station_not_connected": "SBS50 još nije prijavila vezu s MQTT posrednikom. Njezini detektori i dalje koriste oblak. Pokušajte ponovno nakon povezivanja.",
+      "local_mqtt_invalid_host": "Unesite IPv4 adresu posrednika, ne naziv računala ili URL.",
       "invalid_recording_media_path": "Koristite mapu ispod /media.",
-      "local_mqtt_failed": "Lokalni MQTT nije mogu\u0107e postaviti.",
+      "local_mqtt_failed": "Lokalni MQTT nije moguće postaviti.",
       "local_mqtt_settings_cloud_required": "Postavke za SBS50 zahtijevaju povezanu sesiju MQTT s oblakom X-Sense.",
-      "local_mqtt_settings_pending": "Promjena postavki za SBS50 ve\u0107 \u010deka potvrdu.",
+      "local_mqtt_settings_pending": "Promjena postavki za SBS50 već čeka potvrdu.",
       "local_mqtt_settings_disconnected": "Veza MQTT s oblakom X-Sense prekinuta je prije spremanja postavki.",
       "local_mqtt_broker_rejected": "SBS50 je odbio konfiguraciju posrednika.",
       "local_mqtt_broker_unconfirmed": "SBS50 nije potvrdio postavke posrednika ili vezu.",
@@ -152,13 +152,13 @@
       "house_required": "Odaberite barem jedan dom."
     },
     "abort": {
-      "local_mqtt_existing": "Postavke stanice nisu promijenjene. U postavkama veze ure\u0111aja odaberite samo lokalni MQTT za podr\u017eane detektore.",
-      "local_mqtt_unavailable": "Prvo pove\u017eite MQTT integraciju Home Assistanta s posrednikom.",
-      "local_mqtt_station_not_connected": "SBS50 jo\u0161 nije prijavila vezu s MQTT posrednikom. Njezini detektori i dalje koriste oblak. Poku\u0161ajte ponovno nakon povezivanja.",
-      "no_options": "Nema konfigurabilnih opcija za ovaj X-Sense ra\u010dun.",
+      "local_mqtt_existing": "Postavke stanice nisu promijenjene. U postavkama veze uređaja odaberite samo lokalni MQTT za podržane detektore.",
+      "local_mqtt_unavailable": "Prvo povežite MQTT integraciju Home Assistanta s posrednikom.",
+      "local_mqtt_station_not_connected": "SBS50 još nije prijavila vezu s MQTT posrednikom. Njezini detektori i dalje koriste oblak. Pokušajte ponovno nakon povezivanja.",
+      "no_options": "Nema konfigurabilnih opcija za ovaj X-Sense račun.",
       "local_mqtt_configured": "Postavke su poslane; provjerite vezu u aplikaciji X-Sense.",
       "cannot_connect": "Povezivanje nije uspjelo",
-      "invalid_auth": "Neva\u017ee\u0107a provjera autenti\u010dnosti"
+      "invalid_auth": "Nevažeća provjera autentičnosti"
     }
   },
   "entity": {
@@ -170,7 +170,7 @@
         "name": "Povezan"
       },
       "mute_status": {
-        "name": "Ure\u0111aj uti\u0161an"
+        "name": "Uređaj utišan"
       },
       "activate": {
         "name": "Aktiviran"
@@ -185,19 +185,19 @@
         "name": "vrata"
       },
       "mailbox_schedule_active": {
-        "name": "Raspored po\u0161tanskog sandu\u010di\u0107a aktivan"
+        "name": "Raspored poštanskog sandučića aktivan"
       },
       "ac_break": {
-        "name": "Napajanje izmjeni\u010dnom strujom odspojeno"
+        "name": "Napajanje izmjeničnom strujom odspojeno"
       },
       "battery_end_of_use": {
         "name": "Kraj vijeka baterije"
       },
       "is_life_end": {
-        "name": "Kraj \u017eivotnog vijeka"
+        "name": "Kraj životnog vijeka"
       },
       "armed": {
-        "name": "Za\u0161tita uklju\u010dena"
+        "name": "Zaštita uključena"
       },
       "moved": {
         "name": "Otkriveno kretanje"
@@ -212,25 +212,25 @@
         "name": "U mirovanju"
       },
       "base_removed": {
-        "name": "Nosa\u010d uklonjen"
+        "name": "Nosač uklonjen"
       },
       "activated": {
         "name": "Aktiviran"
       },
       "fire_drill_active": {
-        "name": "Vje\u017eba alarma aktivna"
+        "name": "Vježba alarma aktivna"
       },
       "alarm_active": {
         "name": "Alarm aktivan"
       },
       "initiative_alarm": {
-        "name": "Alarm pokrenut na ure\u0111aju"
+        "name": "Alarm pokrenut na uređaju"
       },
       "test_active": {
-        "name": "Test ure\u0111aja aktivan"
+        "name": "Test uređaja aktivan"
       },
       "mute": {
-        "name": "Ure\u0111aj uti\u0161an"
+        "name": "Uređaj utišan"
       },
       "alarm_sound_enabled": {
         "name": "Zvuk alarma"
@@ -245,42 +245,42 @@
         "name": "Alarm curenja vode"
       },
       "water_mute_status": {
-        "name": "Alarm curenja vode uti\u0161an"
+        "name": "Alarm curenja vode utišan"
       },
       "temperature_alarm_status": {
         "name": "Temperaturni alarm"
       },
       "temperature_mute_status": {
-        "name": "Temperaturni alarm uti\u0161an"
+        "name": "Temperaturni alarm utišan"
       },
       "timezone_enabled": {
-        "name": "Vremenska zona ure\u0111aja omogu\u0107ena"
+        "name": "Vremenska zona uređaja omogućena"
       },
       "timezone_valid": {
-        "name": "Vremenska zona ure\u0111aja valjana"
+        "name": "Vremenska zona uređaja valjana"
       }
     },
     "button": {
       "gas_drill": {
-        "name": "Vje\u017eba alarma za plin"
+        "name": "Vježba alarma za plin"
       },
       "co_drill": {
-        "name": "Vje\u017eba alarma za ugljikov monoksid"
+        "name": "Vježba alarma za ugljikov monoksid"
       },
       "fire_drill": {
-        "name": "Vje\u017eba alarma"
+        "name": "Vježba alarma"
       },
       "test": {
-        "name": "Test ure\u0111aja"
+        "name": "Test uređaja"
       },
       "mute": {
-        "name": "Isklju\u010di zvuk"
+        "name": "Isključi zvuk"
       },
       "camera_wake": {
         "name": "Probudi"
       },
       "reset_co_peak": {
-        "name": "Poni\u0161ti vr\u0161nu vrijednost CO"
+        "name": "Poništi vršnu vrijednost CO"
       },
       "trigger_sos": {
         "name": "Pokreni SOS alarm"
@@ -299,22 +299,22 @@
     },
     "sensor": {
       "dew_point": {
-        "name": "Rosi\u0161te"
+        "name": "Rosište"
       },
       "vapor_pressure_deficit": {
         "name": "VPD"
       },
       "device_status": {
-        "name": "Status ure\u0111aja",
+        "name": "Status uređaja",
         "state": {
           "normal": "normalno",
           "low_battery": "Prazna baterija",
           "malfunction": "Kvar",
-          "end_of_life": "Kraj \u017eivotnog vijeka"
+          "end_of_life": "Kraj životnog vijeka"
         }
       },
       "alarm_vol": {
-        "name": "Glasno\u0107a alarma"
+        "name": "Glasnoća alarma"
       },
       "wifi_rssi": {
         "name": "Wi-Fi Snaga signala"
@@ -323,16 +323,16 @@
         "name": "IP adresa"
       },
       "co_reading": {
-        "name": "O\u010ditanje CO"
+        "name": "Očitanje CO"
       },
       "co_level": {
         "name": "Razina CO"
       },
       "peak_co_level": {
-        "name": "Najvi\u0161a razina CO"
+        "name": "Najviša razina CO"
       },
       "peak_co_level_time": {
-        "name": "Vrijeme najvi\u0161e razine CO"
+        "name": "Vrijeme najviše razine CO"
       },
       "mcu_sw_version": {
         "name": "Verzija softvera MCU"
@@ -350,7 +350,7 @@
         "name": "Verzija softvera"
       },
       "voice_vol": {
-        "name": "Glasno\u0107a glasa"
+        "name": "Glasnoća glasa"
       },
       "wifi_ssid": {
         "name": "SSID"
@@ -359,21 +359,21 @@
         "name": "Verzija firmvera modula Wi-Fi"
       },
       "last_self_test": {
-        "name": "Rezultat testiranja ure\u0111aja",
+        "name": "Rezultat testiranja uređaja",
         "state": {
           "not_run": "Nije provedeno",
           "success": "Uspjeh",
-          "failed": "neuspje\u0161no"
+          "failed": "neuspješno"
         }
       },
       "last_self_test_time": {
-        "name": "Vrijeme testiranja ure\u0111aja"
+        "name": "Vrijeme testiranja uređaja"
       },
       "radon": {
         "name": "Razina radona"
       },
       "radon_long_term_day": {
-        "name": "Dugoro\u010dni dani radona"
+        "name": "Dugoročni dani radona"
       },
       "radon_1_day": {
         "name": "1-dnevna razina radona"
@@ -388,10 +388,10 @@
         "name": "90-dnevna razina radona"
       },
       "radon_peak": {
-        "name": "Najvi\u0161a razina radona"
+        "name": "Najviša razina radona"
       },
       "radon_peak_time": {
-        "name": "Vrijeme najve\u0107e razine radona"
+        "name": "Vrijeme najveće razine radona"
       },
       "camera_battery": {
         "name": "Razina baterije"
@@ -412,7 +412,7 @@
         "name": "Stanje firmvera kamere"
       },
       "camera_network_name": {
-        "name": "Naziv Wi-Fi mre\u017ee (SSID)"
+        "name": "Naziv Wi-Fi mreže (SSID)"
       },
       "camera_wifi_channel": {
         "name": "Wi-Fi kanal"
@@ -427,7 +427,7 @@
         "name": "Ukupni kapacitet SD kartice"
       },
       "camera_sd_card_used": {
-        "name": "Zauze\u0107e SD kartice"
+        "name": "Zauzeće SD kartice"
       },
       "camera_activated_time": {
         "name": "Vrijeme aktivacije kamere"
@@ -436,16 +436,16 @@
         "name": "Vrijeme prekida veze kamere"
       },
       "camera_thumbnail_time": {
-        "name": "Vrijeme sli\u010dice kamere"
+        "name": "Vrijeme sličice kamere"
       },
       "camera_dormancy_wake_time": {
-        "name": "Vrijeme bu\u0111enja kamere iz mirovanja"
+        "name": "Vrijeme buđenja kamere iz mirovanja"
       },
       "camera_dormancy_message": {
         "name": "Poruka mirovanja kamere"
       },
       "camera_time_zone_area": {
-        "name": "Vremenska zona ure\u0111aja"
+        "name": "Vremenska zona uređaja"
       },
       "smoke_edition": {
         "name": "Varijanta modela detektora dima"
@@ -463,25 +463,25 @@
         "name": "Osjetljivost senzora"
       },
       "silence_time": {
-        "name": "Vrijeme uti\u0161avanja"
+        "name": "Vrijeme utišavanja"
       },
       "temperature_mute_time": {
-        "name": "Vrijeme uti\u0161avanja temperaturnog alarma"
+        "name": "Vrijeme utišavanja temperaturnog alarma"
       },
       "water_mute_time": {
-        "name": "Vrijeme uti\u0161avanja alarma curenja vode"
+        "name": "Vrijeme utišavanja alarma curenja vode"
       },
       "short_warning": {
-        "name": "Kratkoro\u010dno upozorenje za CO"
+        "name": "Kratkoročno upozorenje za CO"
       },
       "short_warning_co": {
-        "name": "Razina kratkoro\u010dnog upozorenja za CO"
+        "name": "Razina kratkoročnog upozorenja za CO"
       },
       "long_warning": {
-        "name": "Dugoro\u010dno upozorenje za CO"
+        "name": "Dugoročno upozorenje za CO"
       },
       "long_warning_co": {
-        "name": "Razina dugoro\u010dnog upozorenja za CO"
+        "name": "Razina dugoročnog upozorenja za CO"
       },
       "alarm_occur": {
         "name": "Pojava alarma"
@@ -493,19 +493,19 @@
         "name": "Ponovljeni alarm"
       },
       "time": {
-        "name": "Vrijeme izvje\u0161\u0107a"
+        "name": "Vrijeme izvješća"
       },
       "utc_time": {
         "name": "UTC vrijeme"
       },
       "test_time": {
-        "name": "Vrijeme testiranja ure\u0111aja"
+        "name": "Vrijeme testiranja uređaja"
       },
       "timezone": {
-        "name": "Vremenska zona ure\u0111aja"
+        "name": "Vremenska zona uređaja"
       },
       "zone_name": {
-        "name": "Vremenska zona ure\u0111aja"
+        "name": "Vremenska zona uređaja"
       },
       "location": {
         "name": "Lokacija"
@@ -514,19 +514,19 @@
         "name": "Boja"
       },
       "light_event": {
-        "name": "Doga\u0111aj svjetla"
+        "name": "Događaj svjetla"
       },
       "device_type": {
-        "name": "Vrsta ure\u0111aja"
+        "name": "Vrsta uređaja"
       },
       "reported_device_type": {
-        "name": "Prijavljena vrsta ure\u0111aja"
+        "name": "Prijavljena vrsta uređaja"
       },
       "category": {
         "name": "Kategorija"
       },
       "safe_mode": {
-        "name": "Sigurnosni na\u010din"
+        "name": "Sigurnosni način"
       }
     },
     "number": {
@@ -537,22 +537,22 @@
         "name": "Prag crvene linije"
       },
       "alarm_volume": {
-        "name": "Glasno\u0107a alarma"
+        "name": "Glasnoća alarma"
       },
       "voice_volume": {
-        "name": "Glasno\u0107a glasa"
+        "name": "Glasnoća glasa"
       },
       "chirp_volume": {
-        "name": "Glasno\u0107a cvrkutanja"
+        "name": "Glasnoća cvrkutanja"
       },
       "reminder_volume": {
-        "name": "Glasno\u0107a podsjetnika"
+        "name": "Glasnoća podsjetnika"
       },
       "temperature_adjustment": {
         "name": "Kalibracija temperature"
       },
       "humidity_adjustment": {
-        "name": "Kalibracija relativne vla\u017enosti"
+        "name": "Kalibracija relativne vlažnosti"
       },
       "warning_period": {
         "name": "Razdoblje upozorenja"
@@ -564,10 +564,10 @@
         "name": "Maksimalni raspon temperature"
       },
       "humidity_min": {
-        "name": "Minimalni raspon relativne vla\u017enosti"
+        "name": "Minimalni raspon relativne vlažnosti"
       },
       "humidity_max": {
-        "name": "Maksimalni raspon relativne vla\u017enosti"
+        "name": "Maksimalni raspon relativne vlažnosti"
       },
       "temperature_comfort_min": {
         "name": "Minimalna ugodna temperatura"
@@ -576,10 +576,10 @@
         "name": "Maksimalna ugodna temperatura"
       },
       "humidity_comfort_min": {
-        "name": "Ugodna vla\u017enost Minimalna"
+        "name": "Ugodna vlažnost Minimalna"
       },
       "humidity_comfort_max": {
-        "name": "Maksimalna udobna vla\u017enost"
+        "name": "Maksimalna udobna vlažnost"
       },
       "detection_sensitivity": {
         "name": "Osjetljivost detekcije"
@@ -588,34 +588,34 @@
         "name": "Osjetljivost senzora"
       },
       "trigger_brightness": {
-        "name": "Svjetlina okida\u010da"
+        "name": "Svjetlina okidača"
       },
       "standby_brightness": {
         "name": "Svjetlina u stanju mirovanja"
       },
       "camera_alarm_volume": {
-        "name": "Glasno\u0107a alarma"
+        "name": "Glasnoća alarma"
       },
       "camera_voice_volume": {
-        "name": "Glasno\u0107a glasa"
+        "name": "Glasnoća glasa"
       },
       "camera_live_speaker_volume": {
-        "name": "Glasno\u0107a zvu\u010dnika"
+        "name": "Glasnoća zvučnika"
       },
       "camera_alarm_seconds": {
         "name": "Trajanje alarma"
       },
       "camera_night_threshold": {
-        "name": "Osjetljivost no\u0107nog vida"
+        "name": "Osjetljivost noćnog vida"
       },
       "camera_cry_detection_level": {
-        "name": "Osjetljivost otkrivanja pla\u010da"
+        "name": "Osjetljivost otkrivanja plača"
       },
       "camera_cooldown": {
-        "name": "Razmak izme\u0111u snimanja"
+        "name": "Razmak između snimanja"
       },
       "camera_mechanical_ding_dong_duration": {
-        "name": "Trajanje mehani\u010dkog zvona"
+        "name": "Trajanje mehaničkog zvona"
       },
       "radon_alarm_threshold": {
         "name": "Prag upozorenja na radon"
@@ -638,7 +638,7 @@
         "name": "Vrijeme podsjetnika"
       },
       "mailbox_report_interval": {
-        "name": "Interval izvje\u0161\u0107ivanja podataka"
+        "name": "Interval izvješćivanja podataka"
       },
       "temperature_unit": {
         "name": "Jedinica za temperaturu"
@@ -665,7 +665,7 @@
         "name": "Jezik"
       },
       "camera_recording_resolution": {
-        "name": "Razlu\u010divost snimanja"
+        "name": "Razlučivost snimanja"
       },
       "camera_motion_sensitivity": {
         "name": "Osjetljivost detekcije",
@@ -686,66 +686,66 @@
         "name": "Zadani kodek"
       },
       "camera_motion_tracking_mode": {
-        "name": "Pra\u0107enje kretanja"
+        "name": "Praćenje kretanja"
       },
       "camera_night_vision_mode": {
-        "name": "Na\u010din no\u0107nog vida"
+        "name": "Način noćnog vida"
       },
       "camera_cooldown": {
-        "name": "Razmak izme\u0111u snimanja u oblak"
+        "name": "Razmak između snimanja u oblak"
       },
       "camera_doorbell_ring_key": {
         "name": "Zvuk zvona na vratima"
       },
       "camera_auto_power_on_capacity": {
-        "name": "Razina baterije za automatsko uklju\u010divanje"
+        "name": "Razina baterije za automatsko uključivanje"
       },
       "radon_alarm_monitor_days": {
-        "name": "Dani pra\u0107enja radona"
+        "name": "Dani praćenja radona"
       }
     },
     "switch": {
       "xcg_night_mode": {
-        "name": "No\u0107ni na\u010din rada"
+        "name": "Noćni način rada"
       },
       "led_light": {
-        "name": "LED pokaziva\u010d"
+        "name": "LED pokazivač"
       },
       "light_power": {
         "name": "Svjetlo"
       },
       "alarm_enabled": {
-        "name": "Alarm omogu\u0107en"
+        "name": "Alarm omogućen"
       },
       "continued_alarm": {
         "name": "Neprekidni alarm"
       },
       "mail_notice": {
-        "name": "Podsjetnik e-po\u0161tom"
+        "name": "Podsjetnik e-poštom"
       },
       "chirp_tone_enabled": {
-        "name": "Kratki zvu\u010dni signal omogu\u0107en"
+        "name": "Kratki zvučni signal omogućen"
       },
       "reminder_enabled": {
-        "name": "Podsjetnik omogu\u0107en"
+        "name": "Podsjetnik omogućen"
       },
       "reminder_tone_enabled": {
-        "name": "Zvuk podsjetnika omogu\u0107en"
+        "name": "Zvuk podsjetnika omogućen"
       },
       "await_enabled": {
-        "name": "Svjetlo u stanju pripravnosti omogu\u0107eno"
+        "name": "Svjetlo u stanju pripravnosti omogućeno"
       },
       "pir_enabled": {
-        "name": "PIR omogu\u0107en"
+        "name": "PIR omogućen"
       },
       "sunshine_enabled": {
-        "name": "Otkrivanje okolnog svjetla omogu\u0107eno"
+        "name": "Otkrivanje okolnog svjetla omogućeno"
       },
       "key_sound_enabled": {
-        "name": "Zvuk tipki omogu\u0107en"
+        "name": "Zvuk tipki omogućen"
       },
       "warning_enabled": {
-        "name": "Upozorenje omogu\u0107eno"
+        "name": "Upozorenje omogućeno"
       },
       "camera_motion_detection": {
         "name": "Otkrivanje kretanja"
@@ -757,7 +757,7 @@
         "name": "Snimanje videa"
       },
       "camera_night_vision": {
-        "name": "Automatski no\u0107ni vid"
+        "name": "Automatski noćni vid"
       },
       "camera_recording_light": {
         "name": "LED stanja"
@@ -772,31 +772,31 @@
         "name": "Smanjenje treperenja"
       },
       "camera_cry_detection": {
-        "name": "Otkrivanje pla\u010da"
+        "name": "Otkrivanje plača"
       },
       "camera_cooldown": {
-        "name": "Razmak izme\u0111u snimanja"
+        "name": "Razmak između snimanja"
       },
       "camera_device_call": {
-        "name": "Poziv ure\u0111aja"
+        "name": "Poziv uređaja"
       },
       "camera_ding_dong": {
-        "name": "Mehani\u010dko zvono"
+        "name": "Mehaničko zvono"
       },
       "camera_motion_tracking": {
-        "name": "Pra\u0107enje kretanja"
+        "name": "Praćenje kretanja"
       },
       "camera_voice_volume": {
-        "name": "Glasno\u0107a glasa"
+        "name": "Glasnoća glasa"
       },
       "camera_live_audio": {
-        "name": "Zvuk u\u017eivo"
+        "name": "Zvuk uživo"
       },
       "camera_recording_audio": {
         "name": "Zvuk snimke"
       },
       "camera_auto_power_on": {
-        "name": "Automatsko uklju\u010divanje"
+        "name": "Automatsko uključivanje"
       },
       "camera_white_light": {
         "name": "Bijelo svjetlo"
@@ -805,13 +805,13 @@
         "name": "Alarm pri uklanjanju"
       },
       "camera_sleep": {
-        "name": "Na\u010din mirovanja"
+        "name": "Način mirovanja"
       },
       "camera_ai_notification_person": {
         "name": "AI obavijest: osoba"
       },
       "camera_ai_notification_pet": {
-        "name": "AI obavijest: ku\u0107ni ljubimac"
+        "name": "AI obavijest: kućni ljubimac"
       },
       "camera_ai_notification_vehicle_enter": {
         "name": "AI obavijest: dolazak vozila"
@@ -835,22 +835,22 @@
         "name": "AI obavijest: ostalo"
       },
       "camera_ai_assistant_person": {
-        "name": "AI pomo\u0107nik: osoba"
+        "name": "AI pomoćnik: osoba"
       },
       "camera_ai_assistant_pet": {
-        "name": "AI pomo\u0107nik: ku\u0107ni ljubimac"
+        "name": "AI pomoćnik: kućni ljubimac"
       },
       "camera_ai_assistant_vehicle": {
-        "name": "AI pomo\u0107nik: vozilo"
+        "name": "AI pomoćnik: vozilo"
       },
       "camera_ai_assistant_package": {
-        "name": "AI pomo\u0107nik: paket"
+        "name": "AI pomoćnik: paket"
       },
       "low_temperature_alarm_enabled": {
         "name": "Alarm niske temperature"
       },
       "radon_alarm_enabled": {
-        "name": "Na\u010din upozorenja na radon"
+        "name": "Način upozorenja na radon"
       },
       "motion_walk_test": {
         "name": "Test kretanja hodanjem"
@@ -864,28 +864,28 @@
   },
   "exceptions": {
     "station_unavailable": {
-      "message": "X-Sense stanica vi\u0161e nije dostupna"
+      "message": "X-Sense stanica više nije dostupna"
     },
     "entity_unavailable": {
-      "message": "X-Sense entitet vi\u0161e nije dostupan"
+      "message": "X-Sense entitet više nije dostupan"
     },
     "mqtt_not_connected": {
       "message": "X-Sense MQTT nije povezan"
     },
     "safe_mode_publish_failed": {
-      "message": "Nije mogu\u0107e objaviti naredbu sigurnosnog na\u010dina X-Sense"
+      "message": "Nije moguće objaviti naredbu sigurnosnog načina X-Sense"
     },
     "force_arm_not_pending": {
-      "message": "Prisilno uklju\u010divanje za\u0161tite X-Sense nije na \u010dekanju za na\u010din {mode}"
+      "message": "Prisilno uključivanje zaštite X-Sense nije na čekanju za način {mode}"
     },
     "cooldown_state_unknown": {
-      "message": "Nije poznato je li razmak izme\u0111u snimanja X-Sense omogu\u0107en"
+      "message": "Nije poznato je li razmak između snimanja X-Sense omogućen"
     },
     "unsupported_option": {
-      "message": "{option} nije podr\u017eana opcija X-Sense"
+      "message": "{option} nije podržana opcija X-Sense"
     },
     "select_not_writable": {
-      "message": "Nije mogu\u0107e upisati vrijednost odabira X-Sense"
+      "message": "Nije moguće upisati vrijednost odabira X-Sense"
     },
     "invalid_radon_threshold": {
       "message": "Prag radona X-Sense nije valjan"
@@ -894,10 +894,10 @@
       "message": "Postavci raspona X-Sense nedostaje druga vrijednost para"
     },
     "minimum_greater_than_maximum": {
-      "message": "Minimalna vrijednost X-Sense ne mo\u017ee biti ve\u0107a od maksimalne"
+      "message": "Minimalna vrijednost X-Sense ne može biti veća od maksimalne"
     },
     "light_power_switch_required": {
-      "message": "X-Sense {service} zahtijeva prekida\u010d napajanja svjetla"
+      "message": "X-Sense {service} zahtijeva prekidač napajanja svjetla"
     },
     "sbs50_station_required": {
       "message": "X-Sense {service} zahtijeva SBS50 stanicu"
@@ -912,37 +912,37 @@
       "message": "Vrijeme rasporeda X-Sense izvan je raspona"
     },
     "schedule_weekday_required": {
-      "message": "Raspored X-Sense mora uklju\u010divati barem jedan dan u tjednu"
+      "message": "Raspored X-Sense mora uključivati barem jedan dan u tjednu"
     },
     "schedule_weekday_range": {
       "message": "Dani u tjednu za raspored X-Sense moraju biti od 1 do 7"
     },
     "ids_required": {
-      "message": "X-Sense {field} mora uklju\u010divati barem jedan ID"
+      "message": "X-Sense {field} mora uključivati barem jedan ID"
     },
     "subscription_remove_twice": {
-      "message": "Pretplatu nije mogu\u0107e ukloniti dvaput"
+      "message": "Pretplatu nije moguće ukloniti dvaput"
     },
     "mqtt_topic_not_string": {
       "message": "Tema mora biti tekstualni niz"
     },
     "mqtt_error": {
-      "message": "Pogre\u0161ka u komunikaciji s MQTT-om: {error}"
+      "message": "Pogreška u komunikaciji s MQTT-om: {error}"
     },
     "recording_cache_failed": {
-      "message": "Nije mogu\u0107e spremiti {failed} snimki u predmemoriju. Preuzeto je {downloaded} snimki."
+      "message": "Nije moguće spremiti {failed} snimki u predmemoriju. Preuzeto je {downloaded} snimki."
     },
     "force_arm_invalid_link": {
-      "message": "Ova poveznica za prisilno uklju\u010divanje za\u0161tite X-Sense nije valjana."
+      "message": "Ova poveznica za prisilno uključivanje zaštite X-Sense nije valjana."
     },
     "force_arm_request_failed": {
-      "message": "Zahtjev za prisilno uklju\u010divanje za\u0161tite X-Sense nije uspio."
+      "message": "Zahtjev za prisilno uključivanje zaštite X-Sense nije uspio."
     },
     "settings_cloud_required": {
       "message": "Postavke za {device} zahtijevaju povezanu sesiju MQTT s oblakom X-Sense."
     },
     "settings_pending": {
-      "message": "Promjena postavki za {device} ve\u0107 \u010deka potvrdu."
+      "message": "Promjena postavki za {device} već čeka potvrdu."
     },
     "settings_disconnected": {
       "message": "Veza MQTT s oblakom X-Sense prekinuta je prije spremanja postavki."
@@ -954,13 +954,13 @@
       "message": "SBS50 nije potvrdio postavke posrednika ili vezu."
     },
     "night_schedule_mqtt_required": {
-      "message": "No\u0107ni rasporedi uparenih ure\u0111aja zahtijevaju X-Sense MQTT."
+      "message": "Noćni rasporedi uparenih uređaja zahtijevaju X-Sense MQTT."
     },
     "night_schedule_pending": {
-      "message": "Promjena no\u0107nog rasporeda ve\u0107 \u010deka potvrdu."
+      "message": "Promjena noćnog rasporeda već čeka potvrdu."
     },
     "night_schedule_unconfirmed": {
-      "message": "Detektor nije potvrdio no\u0107ni raspored."
+      "message": "Detektor nije potvrdio noćni raspored."
     },
     "setting_unconfirmed": {
       "message": "{device} nije potvrdio promjenu postavke."
@@ -969,10 +969,10 @@
       "message": "Nevaljana postavka SBS0A."
     },
     "local_control_unavailable": {
-      "message": "Odgovaraju\u0107e lokalno upravljanje MQTT nije dostupno."
+      "message": "Odgovarajuće lokalno upravljanje MQTT nije dostupno."
     },
     "media_no_camera": {
-      "message": "Snimke X-Sense nisu dostupne bez podr\u017eane kamere."
+      "message": "Snimke X-Sense nisu dostupne bez podržane kamere."
     },
     "media_unknown_camera": {
       "message": "Nepoznata kamera X-Sense."
@@ -987,43 +987,43 @@
       "message": "Nevaljan identifikator snimke X-Sense."
     },
     "media_waiting_sync": {
-      "message": "Snimka X-Sense \u010deka sinkronizaciju u pozadini."
+      "message": "Snimka X-Sense čeka sinkronizaciju u pozadini."
     },
     "media_playback_url_missing": {
       "message": "URL za reprodukciju snimke X-Sense nije dostupan."
     },
     "media_cached_unavailable": {
-      "message": "Predmemorirana snimka vi\u0161e nije dostupna."
+      "message": "Predmemorirana snimka više nije dostupna."
     },
     "media_direct_url_missing": {
-      "message": "Snimka X-Sense nije sadr\u017eavala izravan medijski URL."
+      "message": "Snimka X-Sense nije sadržavala izravan medijski URL."
     },
     "media_not_playable": {
-      "message": "Snimka X-Sense nije bila medij koji se mo\u017ee reproducirati u pregledniku."
+      "message": "Snimka X-Sense nije bila medij koji se može reproducirati u pregledniku."
     },
     "media_not_hls": {
       "message": "Izravna snimka X-Sense nije bila HLS popis za reprodukciju."
     },
     "media_cache_failed": {
-      "message": "Snimku X-Sense nije mogu\u0107e predmemorirati kao medij."
+      "message": "Snimku X-Sense nije moguće predmemorirati kao medij."
     },
     "media_hls_cache_failed": {
-      "message": "HLS snimku X-Sense nije mogu\u0107e predmemorirati kao medij."
+      "message": "HLS snimku X-Sense nije moguće predmemorirati kao medij."
     },
     "media_hls_cache_empty": {
       "message": "Predmemorija HLS snimke X-Sense nije stvorila medij."
     },
     "media_hls_segment_failed": {
-      "message": "Po\u010detni segment HLS snimke X-Sense nije mogu\u0107e pripremiti za reprodukciju."
+      "message": "Početni segment HLS snimke X-Sense nije moguće pripremiti za reprodukciju."
     },
     "webrtc_unsupported": {
-      "message": "Kamera ne podr\u017eava X-Sense WebRTC."
+      "message": "Kamera ne podržava X-Sense WebRTC."
     },
     "webrtc_ticket_unavailable": {
-      "message": "Nije mogu\u0107e dohvatiti ulaznicu X-Sense WebRTC."
+      "message": "Nije moguće dohvatiti ulaznicu X-Sense WebRTC."
     },
     "webrtc_ticket_invalid": {
-      "message": "Nije mogu\u0107e obraditi ulaznicu X-Sense WebRTC."
+      "message": "Nije moguće obraditi ulaznicu X-Sense WebRTC."
     },
     "webrtc_ticket_expired": {
       "message": "Ulaznica X-Sense WebRTC je istekla."
@@ -1032,25 +1032,25 @@
       "message": "Pokretanje X-Sense WebRTC nije uspjelo: {error}"
     },
     "force_arm_not_pending_home": {
-      "message": "Prisilno uklju\u010divanje za\u0161tite X-Sense nije na \u010dekanju za na\u010din Kod ku\u0107e"
+      "message": "Prisilno uključivanje zaštite X-Sense nije na čekanju za način Kod kuće"
     },
     "force_arm_not_pending_away": {
-      "message": "Prisilno uklju\u010divanje za\u0161tite X-Sense nije na \u010dekanju za na\u010din Odsutan"
+      "message": "Prisilno uključivanje zaštite X-Sense nije na čekanju za način Odsutan"
     },
     "mqtt_subscription_rejected": {
       "message": "Pretplata MQTT je odbijena."
     },
     "fire_drill_firmware_required": {
-      "message": "Vje\u017eba po\u017earnog alarma zahtijeva {station} firmware {version} ili noviji."
+      "message": "Vježba požarnog alarma zahtijeva {station} firmware {version} ili noviji."
     },
     "broker_firmware_required": {
       "message": "Lokalni MQTT zahtijeva SBS50 firmware {version} ili noviji."
     },
     "cloud_command_local_only": {
-      "message": "Vje\u017eba po\u017earnog alarma je naredba u oblaku, nedostupna u na\u010dinu rada samo s lokalnim MQTT-om."
+      "message": "Vježba požarnog alarma je naredba u oblaku, nedostupna u načinu rada samo s lokalnim MQTT-om."
     },
     "mute_co_state_unsafe": {
-      "message": "Alarm ure\u0111aja {model} nije mogu\u0107e uti\u0161ati uz prijavljeno stanje CO."
+      "message": "Alarm uređaja {model} nije moguće utišati uz prijavljeno stanje CO."
     }
   },
   "selector": {
@@ -1075,27 +1075,27 @@
     "recording_cache_mode": {
       "options": {
         "playback_only": "Samo reprodukcija",
-        "retained": "\u010cuvaj lokalne snimke"
+        "retained": "Čuvaj lokalne snimke"
       }
     },
     "force_arm_mode": {
       "options": {
-        "home": "Kod ku\u0107e",
+        "home": "Kod kuće",
         "away": "Odsutan"
       }
     },
     "drill_alarm_type": {
       "options": {
         "smoke": "Dim",
-        "co": "Vje\u017eba alarma za ugljikov monoksid",
-        "gas": "Vje\u017eba alarma za plin"
+        "co": "Vježba alarma za ugljikov monoksid",
+        "gas": "Vježba alarma za plin"
       }
     }
   },
   "services": {
     "start_fire_drill": {
-      "name": "Pokreni protupo\u017earnu vje\u017ebu",
-      "description": "Pokrenite vje\u017ebu putem kompatibilnog detektora. Povezani alarmi mogu se oglasiti; potreban je pristup oblaku.",
+      "name": "Pokreni protupožarnu vježbu",
+      "description": "Pokrenite vježbu putem kompatibilnog detektora. Povezani alarmi mogu se oglasiti; potreban je pristup oblaku.",
       "fields": {
         "duration": {
           "name": "Trajanje u sekundama",
@@ -1108,8 +1108,8 @@
       }
     },
     "stop_fire_drill": {
-      "name": "Zaustavi protupo\u017earnu vje\u017ebu",
-      "description": "Zaustavi vje\u017ebu SBS50/SBS0A/Wi-Fi, ne uti\u0161avaj pravi dimni alarm.",
+      "name": "Zaustavi protupožarnu vježbu",
+      "description": "Zaustavi vježbu SBS50/SBS0A/Wi-Fi, ne utišavaj pravi dimni alarm.",
       "fields": {
         "alarm_type": {
           "name": "Vrsta alarma"
@@ -1117,17 +1117,17 @@
       }
     },
     "set_night_schedule": {
-      "name": "No\u0107ni na\u010din rada",
-      "description": "No\u0107ni na\u010din rada: Omogu\u0107eno stanje; Vrijeme po\u010detka (HH:MM ili HHMM); Vrijeme zavr\u0161etka (HH:MM ili HHMM); Dani u tjednu (1 = nedjelja, 7 = subota).",
+      "name": "Noćni način rada",
+      "description": "Noćni način rada: Omogućeno stanje; Vrijeme početka (HH:MM ili HHMM); Vrijeme završetka (HH:MM ili HHMM); Dani u tjednu (1 = nedjelja, 7 = subota).",
       "fields": {
         "enabled": {
-          "name": "Omogu\u0107eno stanje"
+          "name": "Omogućeno stanje"
         },
         "start_time": {
-          "name": "Vrijeme po\u010detka (HH:MM ili HHMM)"
+          "name": "Vrijeme početka (HH:MM ili HHMM)"
         },
         "end_time": {
-          "name": "Vrijeme zavr\u0161etka (HH:MM ili HHMM)"
+          "name": "Vrijeme završetka (HH:MM ili HHMM)"
         },
         "days": {
           "name": "Dani u tjednu (1 = nedjelja, 7 = subota)"
@@ -1135,20 +1135,20 @@
       }
     },
     "force_arm": {
-      "name": "Prisilno uklju\u010di za\u0161titu",
-      "description": "Potvrdite zahtjev na \u010dekanju za uklju\u010divanje za\u0161tite u na\u010dinu Kod ku\u0107e ili Odsutan koji blokiraju otvoreni senzori. Otvoreni senzori se zaobilaze.",
+      "name": "Prisilno uključi zaštitu",
+      "description": "Potvrdite zahtjev na čekanju za uključivanje zaštite u načinu Kod kuće ili Odsutan koji blokiraju otvoreni senzori. Otvoreni senzori se zaobilaze.",
       "fields": {
         "mode": {
-          "name": "Na\u010din uklju\u010divanja za\u0161tite"
+          "name": "Način uključivanja zaštite"
         }
       }
     },
     "force_arm_now": {
-      "name": "Odmah prisilno uklju\u010di za\u0161titu",
-      "description": "Odmah uklju\u010dite za\u0161titu u na\u010dinu Kod ku\u0107e ili Odsutan, zaobilaze\u0107i otvorene senzore bez tra\u017eenja potvrde.",
+      "name": "Odmah prisilno uključi zaštitu",
+      "description": "Odmah uključite zaštitu u načinu Kod kuće ili Odsutan, zaobilazeći otvorene senzore bez traženja potvrde.",
       "fields": {
         "mode": {
-          "name": "Na\u010din uklju\u010divanja za\u0161tite"
+          "name": "Način uključivanja zaštite"
         }
       }
     },
@@ -1166,65 +1166,65 @@
     },
     "set_sos_sound": {
       "name": "Postavi zvuk SOS alarma",
-      "description": "Odaberite koristi li SOS samo treptaju\u0107a svjetla ili i zvu\u010dni signal.",
+      "description": "Odaberite koristi li SOS samo treptajuća svjetla ili i zvučni signal.",
       "fields": {
         "audible": {
-          "name": "Zvu\u010dni SOS alarm"
+          "name": "Zvučni SOS alarm"
         }
       }
     },
     "refresh_recordings": {
-      "name": "Osvje\u017ei snimke",
-      "description": "Osvje\u017eite indeks snimki kamere koji koriste bo\u010dna traka i preglednik medija.",
+      "name": "Osvježi snimke",
+      "description": "Osvježite indeks snimki kamere koji koriste bočna traka i preglednik medija.",
       "fields": {
         "entry_id": {
           "name": "ID konfiguracijskog unosa",
-          "description": "Ostavite prazno za primjenu na sve X-Sense ra\u010dune."
+          "description": "Ostavite prazno za primjenu na sve X-Sense račune."
         }
       }
     },
     "cache_recordings": {
       "name": "Spremi snimke u predmemoriju",
-      "description": "Preuzmite snimke kamere za lokalno \u010duvanje. Potreban je na\u010din \u010cuvaj lokalne snimke.",
+      "description": "Preuzmite snimke kamere za lokalno čuvanje. Potreban je način Čuvaj lokalne snimke.",
       "fields": {
         "entry_id": {
           "name": "ID konfiguracijskog unosa",
-          "description": "Ostavite prazno za primjenu na sve X-Sense ra\u010dune."
+          "description": "Ostavite prazno za primjenu na sve X-Sense račune."
         }
       }
     },
     "clear_recordings_cache": {
-      "name": "O\u010disti predmemoriju snimki",
-      "description": "Izbri\u0161ite lokalne indekse snimki, videozapise i sli\u010dice. Snimke u oblaku i na SD kartici ostaju nepromijenjene.",
+      "name": "Očisti predmemoriju snimki",
+      "description": "Izbrišite lokalne indekse snimki, videozapise i sličice. Snimke u oblaku i na SD kartici ostaju nepromijenjene.",
       "fields": {
         "entry_id": {
           "name": "ID konfiguracijskog unosa",
-          "description": "Ostavite prazno za primjenu na sve X-Sense ra\u010dune."
+          "description": "Ostavite prazno za primjenu na sve X-Sense račune."
         }
       }
     },
     "query_light_schedules": {
       "name": "Dohvati rasporede svjetla",
-      "description": "Dohvatite rasporede svjetla. Kao cilj odaberite prekida\u010d napajanja svjetla SBS50."
+      "description": "Dohvatite rasporede svjetla. Kao cilj odaberite prekidač napajanja svjetla SBS50."
     },
     "create_light_schedule": {
       "name": "Stvori raspored svjetla",
-      "description": "Stvorite raspored svjetla. Kao cilj odaberite prekida\u010d napajanja svjetla SBS50.",
+      "description": "Stvorite raspored svjetla. Kao cilj odaberite prekidač napajanja svjetla SBS50.",
       "fields": {
         "name": {
           "name": "Prikazni naziv"
         },
         "start_time": {
-          "name": "Vrijeme po\u010detka (HH:MM ili HHMM)"
+          "name": "Vrijeme početka (HH:MM ili HHMM)"
         },
         "end_time": {
-          "name": "Vrijeme zavr\u0161etka (HH:MM ili HHMM)"
+          "name": "Vrijeme završetka (HH:MM ili HHMM)"
         },
         "week_days": {
           "name": "Dani u tjednu (1 = nedjelja, 7 = subota)"
         },
         "enabled": {
-          "name": "Omogu\u0107eno stanje"
+          "name": "Omogućeno stanje"
         },
         "time_zone": {
           "name": "Vremenska zona"
@@ -1232,23 +1232,23 @@
       }
     },
     "update_light_schedule": {
-      "name": "A\u017euriraj raspored svjetla",
-      "description": "A\u017eurirajte raspored svjetla. Kao cilj odaberite prekida\u010d napajanja svjetla SBS50.",
+      "name": "Ažuriraj raspored svjetla",
+      "description": "Ažurirajte raspored svjetla. Kao cilj odaberite prekidač napajanja svjetla SBS50.",
       "fields": {
         "schedule_id": {
           "name": "Identifikator rasporeda"
         },
         "start_time": {
-          "name": "Vrijeme po\u010detka (HH:MM ili HHMM)"
+          "name": "Vrijeme početka (HH:MM ili HHMM)"
         },
         "end_time": {
-          "name": "Vrijeme zavr\u0161etka (HH:MM ili HHMM)"
+          "name": "Vrijeme završetka (HH:MM ili HHMM)"
         },
         "week_days": {
           "name": "Dani u tjednu (1 = nedjelja, 7 = subota)"
         },
         "enabled": {
-          "name": "Omogu\u0107eno stanje"
+          "name": "Omogućeno stanje"
         },
         "time_zone": {
           "name": "Vremenska zona"
@@ -1257,7 +1257,7 @@
     },
     "rename_light_schedule": {
       "name": "Preimenuj raspored svjetla",
-      "description": "Preimenujte raspored svjetla. Kao cilj odaberite prekida\u010d napajanja svjetla SBS50.",
+      "description": "Preimenujte raspored svjetla. Kao cilj odaberite prekidač napajanja svjetla SBS50.",
       "fields": {
         "schedule_id": {
           "name": "Identifikator rasporeda"
@@ -1268,8 +1268,8 @@
       }
     },
     "delete_light_schedule": {
-      "name": "Izbri\u0161i raspored svjetla",
-      "description": "Izbri\u0161ite raspored svjetla. Kao cilj odaberite prekida\u010d napajanja svjetla SBS50.",
+      "name": "Izbriši raspored svjetla",
+      "description": "Izbrišite raspored svjetla. Kao cilj odaberite prekidač napajanja svjetla SBS50.",
       "fields": {
         "schedule_id": {
           "name": "Identifikator rasporeda"
@@ -1277,27 +1277,27 @@
       }
     },
     "query_mailbox_schedules": {
-      "name": "Podsjetnik e-po\u0161tom (SMA0A): Query mailbox schedules",
-      "description": "Podsjetnik e-po\u0161tom (SMA0A). Query schedules. Target the SMA0A Mail Notice switch."
+      "name": "Podsjetnik e-poštom (SMA0A): Query mailbox schedules",
+      "description": "Podsjetnik e-poštom (SMA0A). Query schedules. Target the SMA0A Mail Notice switch."
     },
     "create_mailbox_schedule": {
-      "name": "Podsjetnik e-po\u0161tom (SMA0A): Create mailbox schedule",
-      "description": "Podsjetnik e-po\u0161tom (SMA0A). Create a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "Podsjetnik e-poštom (SMA0A): Create mailbox schedule",
+      "description": "Podsjetnik e-poštom (SMA0A). Create a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "name": {
           "name": "Prikazni naziv"
         },
         "start_time": {
-          "name": "Vrijeme po\u010detka (HH:MM ili HHMM)"
+          "name": "Vrijeme početka (HH:MM ili HHMM)"
         },
         "end_time": {
-          "name": "Vrijeme zavr\u0161etka (HH:MM ili HHMM)"
+          "name": "Vrijeme završetka (HH:MM ili HHMM)"
         },
         "week_days": {
           "name": "Dani u tjednu (1 = nedjelja, 7 = subota)"
         },
         "enabled": {
-          "name": "Omogu\u0107eno stanje"
+          "name": "Omogućeno stanje"
         },
         "time_zone": {
           "name": "Vremenska zona"
@@ -1305,23 +1305,23 @@
       }
     },
     "update_mailbox_schedule": {
-      "name": "Podsjetnik e-po\u0161tom (SMA0A): Update mailbox schedule",
-      "description": "Podsjetnik e-po\u0161tom (SMA0A). Update a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "Podsjetnik e-poštom (SMA0A): Update mailbox schedule",
+      "description": "Podsjetnik e-poštom (SMA0A). Update a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "schedule_id": {
           "name": "Identifikator rasporeda"
         },
         "start_time": {
-          "name": "Vrijeme po\u010detka (HH:MM ili HHMM)"
+          "name": "Vrijeme početka (HH:MM ili HHMM)"
         },
         "end_time": {
-          "name": "Vrijeme zavr\u0161etka (HH:MM ili HHMM)"
+          "name": "Vrijeme završetka (HH:MM ili HHMM)"
         },
         "week_days": {
           "name": "Dani u tjednu (1 = nedjelja, 7 = subota)"
         },
         "enabled": {
-          "name": "Omogu\u0107eno stanje"
+          "name": "Omogućeno stanje"
         },
         "time_zone": {
           "name": "Vremenska zona"
@@ -1329,8 +1329,8 @@
       }
     },
     "rename_mailbox_schedule": {
-      "name": "Podsjetnik e-po\u0161tom (SMA0A): Rename mailbox schedule",
-      "description": "Podsjetnik e-po\u0161tom (SMA0A). Rename a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "Podsjetnik e-poštom (SMA0A): Rename mailbox schedule",
+      "description": "Podsjetnik e-poštom (SMA0A). Rename a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "schedule_id": {
           "name": "Identifikator rasporeda"
@@ -1341,8 +1341,8 @@
       }
     },
     "delete_mailbox_schedule": {
-      "name": "Podsjetnik e-po\u0161tom (SMA0A): Delete mailbox schedule",
-      "description": "Podsjetnik e-po\u0161tom (SMA0A). Delete a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "Podsjetnik e-poštom (SMA0A): Delete mailbox schedule",
+      "description": "Podsjetnik e-poštom (SMA0A). Delete a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "schedule_id": {
           "name": "Identifikator rasporeda"
@@ -1351,11 +1351,11 @@
     },
     "query_light_groups": {
       "name": "Dohvati grupe svjetala",
-      "description": "Dohvatite grupe svjetala. Kao cilj odaberite prekida\u010d napajanja svjetla SBS50."
+      "description": "Dohvatite grupe svjetala. Kao cilj odaberite prekidač napajanja svjetla SBS50."
     },
     "create_light_group": {
       "name": "Stvori grupu svjetala",
-      "description": "Stvorite grupu svjetala. Kao cilj odaberite prekida\u010d napajanja svjetla SBS50.",
+      "description": "Stvorite grupu svjetala. Kao cilj odaberite prekidač napajanja svjetla SBS50.",
       "fields": {
         "name": {
           "name": "Prikazni naziv"
@@ -1364,7 +1364,7 @@
     },
     "rename_light_group": {
       "name": "Preimenuj grupu svjetala",
-      "description": "Preimenujte grupu svjetala. Kao cilj odaberite prekida\u010d napajanja svjetla SBS50.",
+      "description": "Preimenujte grupu svjetala. Kao cilj odaberite prekidač napajanja svjetla SBS50.",
       "fields": {
         "group_id": {
           "name": "Identifikator grupe"
@@ -1375,35 +1375,35 @@
       }
     },
     "update_light_group_timer": {
-      "name": "A\u017euriraj vremenski mjera\u010d grupe svjetala",
-      "description": "A\u017eurirajte vremenski mjera\u010d grupe svjetala. Kao cilj odaberite prekida\u010d napajanja svjetla SBS50.",
+      "name": "Ažuriraj vremenski mjerač grupe svjetala",
+      "description": "Ažurirajte vremenski mjerač grupe svjetala. Kao cilj odaberite prekidač napajanja svjetla SBS50.",
       "fields": {
         "group_id": {
           "name": "Identifikator grupe"
         },
         "timer": {
-          "name": "Vrsta vremenskog mjera\u010da (pirTime ili appTime)"
+          "name": "Vrsta vremenskog mjerača (pirTime ili appTime)"
         },
         "value": {
-          "name": "Vrijednost vremenskog mjera\u010da"
+          "name": "Vrijednost vremenskog mjerača"
         }
       }
     },
     "bind_light_group": {
-      "name": "Pove\u017ei grupu svjetala",
-      "description": "Pove\u017eite grupu svjetala. Kao cilj odaberite prekida\u010d napajanja svjetla SBS50.",
+      "name": "Poveži grupu svjetala",
+      "description": "Povežite grupu svjetala. Kao cilj odaberite prekidač napajanja svjetla SBS50.",
       "fields": {
         "name": {
           "name": "Prikazni naziv"
         },
         "device_ids": {
-          "name": "Identifikatori ure\u0111aja"
+          "name": "Identifikatori uređaja"
         }
       }
     },
     "delete_light_group": {
-      "name": "Izbri\u0161i grupu svjetala",
-      "description": "Izbri\u0161ite grupu svjetala. Kao cilj odaberite prekida\u010d napajanja svjetla SBS50.",
+      "name": "Izbriši grupu svjetala",
+      "description": "Izbrišite grupu svjetala. Kao cilj odaberite prekidač napajanja svjetla SBS50.",
       "fields": {
         "group_id": {
           "name": "Identifikator grupe"
@@ -1411,26 +1411,26 @@
       }
     },
     "remove_light_group_devices": {
-      "name": "Ukloni ure\u0111aje iz grupe svjetala",
-      "description": "Uklonite ure\u0111aje iz grupe svjetala. Kao cilj odaberite prekida\u010d napajanja svjetla SBS50.",
+      "name": "Ukloni uređaje iz grupe svjetala",
+      "description": "Uklonite uređaje iz grupe svjetala. Kao cilj odaberite prekidač napajanja svjetla SBS50.",
       "fields": {
         "device_ids": {
-          "name": "Identifikatori ure\u0111aja"
+          "name": "Identifikatori uređaja"
         }
       }
     },
     "set_light_group_power": {
       "name": "Postavi napajanje grupe svjetala",
-      "description": "Postavite napajanje grupe svjetala. Kao cilj odaberite prekida\u010d napajanja svjetla SBS50.",
+      "description": "Postavite napajanje grupe svjetala. Kao cilj odaberite prekidač napajanja svjetla SBS50.",
       "fields": {
         "group_id": {
           "name": "Identifikator grupe"
         },
         "device_ids": {
-          "name": "Serijski brojevi ure\u0111aja"
+          "name": "Serijski brojevi uređaja"
         },
         "enabled": {
-          "name": "Omogu\u0107eno stanje"
+          "name": "Omogućeno stanje"
         }
       }
     }
@@ -1438,19 +1438,30 @@
   "issues": {
     "unprovided_backup_entities": {
       "title": "Pregledajte uvezene X-Sense entitete",
-      "description": "Ovi entiteti nisu bili dostupni tijekom uvoza. Njihove postavke i reference su sa\u010duvane:\n\n{entities}\n\nProvjerite povezane automatizacije, skripte i nadzorne plo\u010de. Nepotrebne entitete uklonite sami u Postavke > Ure\u0111aji i usluge > Entiteti. Brisanje ne a\u017eurira reference. Ni\u0161ta se ne bri\u0161e automatski."
+      "description": "Ovi entiteti nisu bili dostupni tijekom uvoza. Njihove postavke i reference su sačuvane:\n\n{entities}\n\nProvjerite povezane automatizacije, skripte i nadzorne ploče. Nepotrebne entitete uklonite sami u Postavke > Uređaji i usluge > Entiteti. Brisanje ne ažurira reference. Ništa se ne briše automatski."
+    },
+    "not_imported_devices": {
+      "title": "Remove X-Sense devices no longer imported",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Remove devices no longer imported",
+            "description": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+          }
+        }
+      }
     }
   },
   "config_panel": {
     "media": {
       "recordings_title": "Snimke X-Sense",
-      "no_cached_recordings": "Jo\u0161 nisu prona\u0111ene predmemorirane snimke",
-      "no_clips": "Nema isje\u010daka",
-      "no_sd_cameras": "Nisu prona\u0111ene kamere X-Sense s podr\u0161kom za snimanje na SD karticu.",
+      "no_cached_recordings": "Još nisu pronađene predmemorirane snimke",
+      "no_clips": "Nema isječaka",
+      "no_sd_cameras": "Nisu pronađene kamere X-Sense s podrškom za snimanje na SD karticu.",
       "stale_cache": "Upotrebljava se zastarjela predmemorija snimki: {error}",
-      "refresh_failed": "Nije mogu\u0107e osvje\u017eiti snimke X-Sense: {error}",
-      "not_configured": "X-Sense ra\u010dun nije konfiguriran.",
-      "no_cameras_found_sentence": "Nema prona\u0111enih kamera."
+      "refresh_failed": "Nije moguće osvježiti snimke X-Sense: {error}",
+      "not_configured": "X-Sense račun nije konfiguriran.",
+      "no_cameras_found_sentence": "Nema pronađenih kamera."
     }
   }
 }

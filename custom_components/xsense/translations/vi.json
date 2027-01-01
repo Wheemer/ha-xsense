@@ -1,1056 +1,1056 @@
 {
   "config": {
     "abort": {
-      "already_configured": "Thi\u1ebft b\u1ecb \u0111\u00e3 \u0111\u01b0\u1ee3c \u0111\u1ecbnh c\u1ea5u h\u00ecnh",
-      "reauth_successful": "X\u00e1c th\u1ef1c l\u1ea1i th\u00e0nh c\u00f4ng",
-      "reconfigure_successful": "C\u1ea5u h\u00ecnh l\u1ea1i \u0111\u00e3 th\u00e0nh c\u00f4ng",
-      "unique_id_mismatch": "\u0110\u0103ng nh\u1eadp b\u1eb1ng c\u00f9ng t\u00e0i kho\u1ea3n X-Sense \u0111\u01b0\u1ee3c d\u00f9ng cho m\u1ee5c n\u00e0y."
+      "already_configured": "Thiết bị đã được định cấu hình",
+      "reauth_successful": "Xác thực lại thành công",
+      "reconfigure_successful": "Cấu hình lại đã thành công",
+      "unique_id_mismatch": "Đăng nhập bằng cùng tài khoản X-Sense được dùng cho mục này."
     },
     "error": {
-      "cannot_connect": "Kh\u00f4ng th\u1ec3 k\u1ebft n\u1ed1i",
-      "invalid_auth": "X\u00e1c th\u1ef1c kh\u00f4ng h\u1ee3p l\u1ec7",
-      "unknown": "L\u1ed7i kh\u00f4ng mong mu\u1ed1n",
-      "house_required": "Ch\u1ecdn \u00edt nh\u1ea5t m\u1ed9t nh\u00e0."
+      "cannot_connect": "Không thể kết nối",
+      "invalid_auth": "Xác thực không hợp lệ",
+      "unknown": "Lỗi không mong muốn",
+      "house_required": "Chọn ít nhất một nhà."
     },
     "step": {
       "reauth_confirm": {
-        "description": "\u0110\u0103ng nh\u1eadp l\u1ea1i b\u1eb1ng t\u00e0i kho\u1ea3n X-Sense c\u1ee7a b\u1ea1n.",
+        "description": "Đăng nhập lại bằng tài khoản X-Sense của bạn.",
         "data": {
           "email": "E-mail",
-          "password": "M\u1eadt kh\u1ea9u"
+          "password": "Mật khẩu"
         }
       },
       "reconfigure": {
-        "description": "C\u1eadp nh\u1eadt t\u00e0i kho\u1ea3n X-Sense \u0111\u01b0\u1ee3c t\u00edch h\u1ee3p n\u00e0y s\u1eed d\u1ee5ng.",
+        "description": "Cập nhật tài khoản X-Sense được tích hợp này sử dụng.",
         "data": {
           "email": "E-mail",
-          "password": "M\u1eadt kh\u1ea9u"
+          "password": "Mật khẩu"
         }
       },
       "user": {
-        "description": "\u0110\u0103ng nh\u1eadp b\u1eb1ng t\u00e0i kho\u1ea3n X-Sense c\u1ee7a b\u1ea1n.",
+        "description": "Đăng nhập bằng tài khoản X-Sense của bạn.",
         "data": {
           "email": "E-mail",
-          "password": "M\u1eadt kh\u1ea9u"
+          "password": "Mật khẩu"
         }
       },
       "houses": {
         "data": {
-          "house_ids": "Nh\u00e0"
+          "house_ids": "Nhà"
         },
-        "description": "Ch\u1ecdn nh\u00e0 X-Sense n\u00e0o s\u1ebd kh\u1ea3 d\u1ee5ng trong Home Assistant."
+        "description": "Chọn nhà X-Sense nào sẽ khả dụng trong Home Assistant."
       }
     }
   },
   "options": {
     "step": {
       "init": {
-        "description": "M\u1eb7c \u0111\u1ecbnh l\u00e0 ch\u1ec9 ph\u00e1t l\u1ea1i, chuy\u1ec3n ti\u1ebfp b\u1ea3n ghi qua Home Assistant khi ph\u00e1t m\u00e0 kh\u00f4ng l\u01b0u to\u00e0n b\u1ed9 clip. Ch\u1ecdn gi\u1eef b\u1ea3n ghi c\u1ee5c b\u1ed9 \u0111\u1ec3 l\u01b0u clip trong th\u01b0 m\u1ee5c media c\u1ee7a Home Assistant theo gi\u1edbi h\u1ea1n th\u1eddi gian v\u00e0 dung l\u01b0\u1ee3ng \u0111\u00e3 \u0111\u1eb7t. \u0110\u1ed3ng b\u1ed9 n\u1ec1n ch\u1ec9 ch\u1ea1y trong ch\u1ebf \u0111\u1ed9 l\u01b0u gi\u1eef.",
+        "description": "Mặc định là chỉ phát lại, chuyển tiếp bản ghi qua Home Assistant khi phát mà không lưu toàn bộ clip. Chọn giữ bản ghi cục bộ để lưu clip trong thư mục media của Home Assistant theo giới hạn thời gian và dung lượng đã đặt. Đồng bộ nền chỉ chạy trong chế độ lưu giữ.",
         "data": {
-          "recording_media_sync_enabled": "Ghi \u0111\u1ed3ng b\u1ed9 h\u00f3a ph\u01b0\u01a1ng ti\u1ec7n",
-          "recording_media_sync_hours": "Kho\u1ea3ng th\u1eddi gian \u0111\u1ed3ng b\u1ed9 h\u00f3a n\u1ec1n",
-          "recording_media_storage_path": "Ghi th\u01b0 m\u1ee5c b\u1ed9 \u0111\u1ec7m",
-          "recording_notification_quality": "Ch\u1ea5t l\u01b0\u1ee3ng ghi th\u00f4ng b\u00e1o",
-          "recording_media_days_order": "Ghi th\u1ee9 t\u1ef1 ng\u00e0y",
-          "recording_media_clips_order": "Th\u1ee9 t\u1ef1 ghi clip",
-          "recording_cache_retention_days": "Ghi l\u1ea1i vi\u1ec7c l\u01b0u gi\u1eef b\u1ed9 nh\u1edb \u0111\u1ec7m",
-          "recording_cache_max_size_mb": "K\u00edch th\u01b0\u1edbc b\u1ed9 \u0111\u1ec7m ghi t\u1ed1i \u0111a",
-          "recording_cache_mode": "Ch\u1ebf \u0111\u1ed9 l\u01b0u tr\u1eef b\u1ea3n ghi"
+          "recording_media_sync_enabled": "Ghi đồng bộ hóa phương tiện",
+          "recording_media_sync_hours": "Khoảng thời gian đồng bộ hóa nền",
+          "recording_media_storage_path": "Ghi thư mục bộ đệm",
+          "recording_notification_quality": "Chất lượng ghi thông báo",
+          "recording_media_days_order": "Ghi thứ tự ngày",
+          "recording_media_clips_order": "Thứ tự ghi clip",
+          "recording_cache_retention_days": "Ghi lại việc lưu giữ bộ nhớ đệm",
+          "recording_cache_max_size_mb": "Kích thước bộ đệm ghi tối đa",
+          "recording_cache_mode": "Chế độ lưu trữ bản ghi"
         },
         "data_description": {
-          "recording_media_sync_enabled": "T\u1ef1 \u0111\u1ed9ng l\u01b0u tr\u1eef c\u00e1c b\u1ea3n ghi g\u1ea7n \u0111\u00e2y. \u0110i\u1ec1u n\u00e0y s\u1eed d\u1ee5ng kh\u00f4ng gian l\u01b0u tr\u1eef v\u00e0 c\u00f3 th\u1ec3 \u0111\u00e1nh th\u1ee9c camera th\u01b0\u1eddng xuy\u00ean h\u01a1n.",
-          "recording_media_sync_hours": "T\u1ea7n su\u1ea5t ch\u1ea1y \u0111\u1ed3ng b\u1ed9 h\u00f3a b\u1eaft k\u1ecbp n\u1ec1n th\u00f4ng th\u01b0\u1eddng. C\u00e1c b\u1ea3n ghi g\u1ea7n \u0111\u00e2y \u0111\u01b0\u1ee3c ki\u1ec3m tra v\u00e0i ph\u00fat m\u1ed9t l\u1ea7n khi b\u1eadt \u0111\u1ed3ng b\u1ed9 h\u00f3a.",
-          "recording_media_storage_path": "S\u1eed d\u1ee5ng th\u01b0 m\u1ee5c trong /media. C\u00e1c video v\u00e0 h\u00ecnh thu nh\u1ecf m\u1edbi \u0111\u01b0\u1ee3c l\u01b0u trong b\u1ed9 nh\u1edb \u0111\u1ec7m \u0111\u01b0\u1ee3c l\u01b0u tr\u1eef t\u1ea1i \u0111\u00e2y.",
-          "recording_notification_quality": "HD \u01b0u ti\u00ean URL b\u1ea3n ghi c\u00f3 \u0111\u1ed9 ph\u00e2n gi\u1ea3i cao h\u01a1n. SD \u01b0u ti\u00ean \u0111\u1ed9 ph\u00e2n gi\u1ea3i ti\u00eau chu\u1ea9n khi X-Sense cung c\u1ea5p.",
-          "recording_media_days_order": "Ch\u1ecdn xem ng\u00e0y m\u1edbi h\u01a1n hay c\u0169 h\u01a1n s\u1ebd xu\u1ea5t hi\u1ec7n \u0111\u1ea7u ti\u00ean trong tr\u00ecnh xem b\u1ea3n ghi.",
-          "recording_media_clips_order": "Ch\u1ecdn xem c\u00e1c clip m\u1edbi h\u01a1n hay c\u0169 h\u01a1n s\u1ebd xu\u1ea5t hi\u1ec7n \u0111\u1ea7u ti\u00ean trong m\u1ed7i ng\u00e0y.",
-          "recording_cache_retention_days": "X\u00f3a c\u00e1c b\u1ea3n ghi \u0111\u01b0\u1ee3c l\u01b0u trong b\u1ed9 nh\u1edb \u0111\u1ec7m c\u1ee5c b\u1ed9 sau nhi\u1ec1u ng\u00e0y. B\u1ea3n ghi tr\u00ean \u0111\u00e1m m\u00e2y X-Sense v\u00e0 th\u1ebb SD kh\u00f4ng b\u1ecb thay \u0111\u1ed5i.",
-          "recording_cache_max_size_mb": "K\u00edch th\u01b0\u1edbc b\u1ed9 \u0111\u1ec7m c\u1ee5c b\u1ed9 t\u1ed1i \u0111a t\u00ednh b\u1eb1ng MB. Khi \u0111\u1ea1t \u0111\u1ebfn gi\u1edbi h\u1ea1n, b\u1ea3n ghi \u00edt \u0111\u01b0\u1ee3c xem g\u1ea7n \u0111\u00e2y nh\u1ea5t s\u1ebd b\u1ecb x\u00f3a tr\u01b0\u1edbc ti\u00ean.",
-          "recording_cache_mode": "Ch\u1ebf \u0111\u1ed9 ch\u1ec9 ph\u00e1t l\u1ea1i chuy\u1ec3n ti\u1ebfp n\u1ed9i dung HLS qua Home Assistant theo y\u00eau c\u1ea7u m\u00e0 kh\u00f4ng l\u01b0u to\u00e0n b\u1ed9 clip. Ch\u1ebf \u0111\u1ed9 l\u01b0u gi\u1eef gi\u1eef b\u1ea3n sao c\u1ee5c b\u1ed9 theo c\u00e1c gi\u1edbi h\u1ea1n b\u00ean d\u01b0\u1edbi."
+          "recording_media_sync_enabled": "Tự động lưu trữ các bản ghi gần đây. Điều này sử dụng không gian lưu trữ và có thể đánh thức camera thường xuyên hơn.",
+          "recording_media_sync_hours": "Tần suất chạy đồng bộ hóa bắt kịp nền thông thường. Các bản ghi gần đây được kiểm tra vài phút một lần khi bật đồng bộ hóa.",
+          "recording_media_storage_path": "Sử dụng thư mục trong /media. Các video và hình thu nhỏ mới được lưu trong bộ nhớ đệm được lưu trữ tại đây.",
+          "recording_notification_quality": "HD ưu tiên URL bản ghi có độ phân giải cao hơn. SD ưu tiên độ phân giải tiêu chuẩn khi X-Sense cung cấp.",
+          "recording_media_days_order": "Chọn xem ngày mới hơn hay cũ hơn sẽ xuất hiện đầu tiên trong trình xem bản ghi.",
+          "recording_media_clips_order": "Chọn xem các clip mới hơn hay cũ hơn sẽ xuất hiện đầu tiên trong mỗi ngày.",
+          "recording_cache_retention_days": "Xóa các bản ghi được lưu trong bộ nhớ đệm cục bộ sau nhiều ngày. Bản ghi trên đám mây X-Sense và thẻ SD không bị thay đổi.",
+          "recording_cache_max_size_mb": "Kích thước bộ đệm cục bộ tối đa tính bằng MB. Khi đạt đến giới hạn, bản ghi ít được xem gần đây nhất sẽ bị xóa trước tiên.",
+          "recording_cache_mode": "Chế độ chỉ phát lại chuyển tiếp nội dung HLS qua Home Assistant theo yêu cầu mà không lưu toàn bộ clip. Chế độ lưu giữ giữ bản sao cục bộ theo các giới hạn bên dưới."
         },
         "menu_options": {
-          "backup": "B\u1ea3n sao l\u01b0u",
-          "recordings": "B\u1ea3n ghi",
-          "local_mqtt": "MQTT c\u1ee5c b\u1ed9 (SBS50)",
-          "local_mqtt_device": "K\u1ebft n\u1ed1i thi\u1ebft b\u1ecb",
-          "homes": "Nh\u00e0"
+          "backup": "Bản sao lưu",
+          "recordings": "Bản ghi",
+          "local_mqtt": "MQTT cục bộ (SBS50)",
+          "local_mqtt_device": "Kết nối thiết bị",
+          "homes": "Nhà"
         }
       },
       "backup": {
-        "title": "X-Sense: B\u1ea3n sao l\u01b0u",
-        "description": "[B\u1ea3n sao l\u01b0u](/xsense-backup): Xu\u1ea5t v\u00e0 nh\u1eadp c\u00e0i \u0111\u1eb7t.",
+        "title": "X-Sense: Bản sao lưu",
+        "description": "[Bản sao lưu](/xsense-backup): Xuất và nhập cài đặt.",
         "data": {
-          "backup_panel_enabled": "Hi\u1ec7n b\u1ea3ng sao l\u01b0u"
+          "backup_panel_enabled": "Hiện bảng sao lưu"
         }
       },
       "confirm_recording_media_storage_path": {
-        "description": "Th\u01b0 m\u1ee5c b\u1ed9 \u0111\u1ec7m ghi \u00e2m s\u1ebd thay \u0111\u1ed5i t\u1eeb `{old_path}` th\u00e0nh `{new_path}`. C\u00e1c video v\u00e0 h\u00ecnh thu nh\u1ecf hi\u1ec7n c\u00f3 trong b\u1ed9 nh\u1edb \u0111\u1ec7m kh\u00f4ng \u0111\u01b0\u1ee3c di chuy\u1ec3n t\u1ef1 \u0111\u1ed9ng. Tr\u01b0\u1edbc ti\u00ean, h\u00e3y di chuy\u1ec3n c\u00e1c th\u01b0 m\u1ee5c `hls`, `videos` v\u00e0 `thumbs` hi\u1ec7n c\u00f3 n\u1ebfu b\u1ea1n mu\u1ed1n c\u00e1c b\u1ea3n ghi c\u0169 \u0111\u01b0\u1ee3c l\u01b0u trong b\u1ed9 nh\u1edb \u0111\u1ec7m v\u1eabn kh\u1ea3 d\u1ee5ng."
+        "description": "Thư mục bộ đệm ghi âm sẽ thay đổi từ `{old_path}` thành `{new_path}`. Các video và hình thu nhỏ hiện có trong bộ nhớ đệm không được di chuyển tự động. Trước tiên, hãy di chuyển các thư mục `hls`, `videos` và `thumbs` hiện có nếu bạn muốn các bản ghi cũ được lưu trong bộ nhớ đệm vẫn khả dụng."
       },
       "local_mqtt": {
-        "title": "MQTT c\u1ee5c b\u1ed9 (SBS50)",
-        "description": "Ch\u1ebf \u0111\u1ed9 ch\u1ec9 MQTT c\u1ee5c b\u1ed9 \u00e1p d\u1ee5ng cho c\u00e1c \u0111\u1ea7u b\u00e1o \u0111\u01b0\u1ee3c h\u1ed7 tr\u1ee3 tr\u00ean SBS50 n\u00e0y. C\u00e1c \u0111i\u1ec1u khi\u1ec3n v\u00e0 gi\u00e1 tr\u1ecb ch\u1ec9 c\u00f3 tr\u00ean \u0111\u00e1m m\u00e2y s\u1ebd kh\u00f4ng kh\u1ea3 d\u1ee5ng cho c\u00e1c \u0111\u1ea7u b\u00e1o \u0111\u00f3; c\u00e1c tr\u1ea1m kh\u00e1c v\u00e0 camera v\u1eabn k\u1ebft n\u1ed1i v\u1edbi \u0111\u00e1m m\u00e2y.",
+        "title": "MQTT cục bộ (SBS50)",
+        "description": "Chế độ chỉ MQTT cục bộ áp dụng cho các đầu báo được hỗ trợ trên SBS50 này. Các điều khiển và giá trị chỉ có trên đám mây sẽ không khả dụng cho các đầu báo đó; các trạm khác và camera vẫn kết nối với đám mây.",
         "data": {
-          "station": "Tr\u1ea1m g\u1ed1c",
-          "change_broker": "\u0110\u1ed5i c\u00e0i \u0111\u1eb7t broker \u0111\u00e3 l\u01b0u",
-          "local_only": "Ch\u1ec9 d\u00f9ng MQTT c\u1ee5c b\u1ed9 cho SBS50 n\u00e0y"
+          "station": "Trạm gốc",
+          "change_broker": "Đổi cài đặt broker đã lưu",
+          "local_only": "Chỉ dùng MQTT cục bộ cho SBS50 này"
         }
       },
       "local_mqtt_path": {
-        "title": "MQTT c\u1ee5c b\u1ed9 (SBS50)",
-        "description": "Gi\u1eef nguy\u00ean c\u00e0i \u0111\u1eb7t n\u1ebfu tr\u1ea1m \u0111\u00e3 g\u1eedi d\u1eef li\u1ec7u \u0111\u1ebfn broker c\u1ee7a Home Assistant. Ch\u1ec9 thay \u0111\u1ed5i khi c\u1ea7n.",
+        "title": "MQTT cục bộ (SBS50)",
+        "description": "Giữ nguyên cài đặt nếu trạm đã gửi dữ liệu đến broker của Home Assistant. Chỉ thay đổi khi cần.",
         "menu_options": {
-          "local_mqtt_existing": "D\u00f9ng c\u00e0i \u0111\u1eb7t hi\u1ec7n c\u00f3",
-          "local_mqtt_broker": "\u0110\u1ed5i c\u00e0i \u0111\u1eb7t broker \u0111\u00e3 l\u01b0u"
+          "local_mqtt_existing": "Dùng cài đặt hiện có",
+          "local_mqtt_broker": "Đổi cài đặt broker đã lưu"
         }
       },
       "local_mqtt_broker": {
-        "title": "MQTT c\u1ee5c b\u1ed9 (SBS50)",
-        "description": "D\u00f9ng \u0111\u1ecba ch\u1ec9 IPv4, c\u1ed5ng m\u00e0 SBS50 truy c\u1eadp \u0111\u01b0\u1ee3c v\u00e0 t\u00e0i kho\u1ea3n broker d\u00e0nh cho tr\u1ea1m. V\u1edbi Mosquitto, d\u00f9ng \u0111\u1ecba ch\u1ec9 LAN c\u1ee7a m\u00e1y ch\u1ee7 Home Assistant v\u00e0 c\u1ed5ng \u0111\u01b0\u1ee3c m\u1edf trong c\u00e0i \u0111\u1eb7t m\u1ea1ng.",
+        "title": "MQTT cục bộ (SBS50)",
+        "description": "Dùng địa chỉ IPv4, cổng mà SBS50 truy cập được và tài khoản broker dành cho trạm. Với Mosquitto, dùng địa chỉ LAN của máy chủ Home Assistant và cổng được mở trong cài đặt mạng.",
         "data": {
-          "host": "\u0110\u1ecba ch\u1ec9 IPv4 c\u1ee7a broker",
-          "port": "C\u1ed5ng broker",
-          "username": "T\u00ean ng\u01b0\u1eddi d\u00f9ng",
-          "password": "M\u1eadt kh\u1ea9u"
+          "host": "Địa chỉ IPv4 của broker",
+          "port": "Cổng broker",
+          "username": "Tên người dùng",
+          "password": "Mật khẩu"
         }
       },
       "local_mqtt_done": {
-        "title": "MQTT c\u1ee5c b\u1ed9",
-        "description": "SBS50 \u0111\u00e3 x\u00e1c nh\u1eadn l\u01b0u c\u00e0i \u0111\u1eb7t. Ki\u1ec3m tra k\u1ebft n\u1ed1i v\u1edbi MQTT broker trong \u1ee9ng d\u1ee5ng X-Sense."
+        "title": "MQTT cục bộ",
+        "description": "SBS50 đã xác nhận lưu cài đặt. Kiểm tra kết nối với MQTT broker trong ứng dụng X-Sense."
       },
       "local_mqtt_device": {
-        "title": "Ch\u1ecdn \u0111\u1ea7u b\u00e1o",
+        "title": "Chọn đầu báo",
         "data": {
-          "device": "Thi\u1ebft b\u1ecb"
+          "device": "Thiết bị"
         }
       },
       "local_mqtt_transport": {
-        "title": "K\u1ebft n\u1ed1i thi\u1ebft b\u1ecb",
-        "description": "Ch\u1ebf \u0111\u1ed9 ch\u1ec9 MQTT c\u1ee5c b\u1ed9 \u00e1p d\u1ee5ng cho c\u00e1c \u0111\u1ea7u b\u00e1o \u0111\u01b0\u1ee3c h\u1ed7 tr\u1ee3 tr\u00ean SBS50 n\u00e0y. C\u00e1c \u0111i\u1ec1u khi\u1ec3n v\u00e0 gi\u00e1 tr\u1ecb ch\u1ec9 c\u00f3 tr\u00ean \u0111\u00e1m m\u00e2y s\u1ebd kh\u00f4ng kh\u1ea3 d\u1ee5ng cho c\u00e1c \u0111\u1ea7u b\u00e1o \u0111\u00f3; c\u00e1c tr\u1ea1m kh\u00e1c v\u00e0 camera v\u1eabn k\u1ebft n\u1ed1i v\u1edbi \u0111\u00e1m m\u00e2y.",
+        "title": "Kết nối thiết bị",
+        "description": "Chế độ chỉ MQTT cục bộ áp dụng cho các đầu báo được hỗ trợ trên SBS50 này. Các điều khiển và giá trị chỉ có trên đám mây sẽ không khả dụng cho các đầu báo đó; các trạm khác và camera vẫn kết nối với đám mây.",
         "data": {
-          "local_only": "Ch\u1ec9 s\u1eed d\u1ee5ng MQTT c\u1ee5c b\u1ed9"
+          "local_only": "Chỉ sử dụng MQTT cục bộ"
         }
       },
       "houses": {
         "data": {
-          "house_ids": "Nh\u00e0"
+          "house_ids": "Nhà"
         },
-        "description": "Ch\u1ecdn nh\u00e0 X-Sense n\u00e0o s\u1ebd ti\u1ebfp t\u1ee5c kh\u1ea3 d\u1ee5ng trong Home Assistant."
+        "description": "Chọn nhà X-Sense nào sẽ tiếp tục khả dụng trong Home Assistant."
       }
     },
     "error": {
-      "local_mqtt_unavailable": "Tr\u01b0\u1edbc ti\u00ean, k\u1ebft n\u1ed1i t\u00edch h\u1ee3p MQTT c\u1ee7a Home Assistant v\u1edbi broker.",
-      "local_mqtt_station_not_connected": "SBS50 ch\u01b0a b\u00e1o c\u00e1o k\u1ebft n\u1ed1i v\u1edbi MQTT broker. C\u00e1c \u0111\u1ea7u b\u00e1o c\u1ee7a tr\u1ea1m v\u1eabn s\u1eed d\u1ee5ng \u0111\u00e1m m\u00e2y. H\u00e3y th\u1eed l\u1ea1i sau khi k\u1ebft n\u1ed1i.",
-      "local_mqtt_invalid_host": "Nh\u1eadp \u0111\u1ecba ch\u1ec9 IPv4 c\u1ee7a broker, kh\u00f4ng ph\u1ea3i t\u00ean m\u00e1y ch\u1ee7 hay URL.",
-      "invalid_recording_media_path": "S\u1eed d\u1ee5ng th\u01b0 m\u1ee5c trong /media.",
-      "local_mqtt_failed": "Kh\u00f4ng th\u1ec3 c\u1ea5u h\u00ecnh MQTT c\u1ee5c b\u1ed9.",
-      "local_mqtt_settings_cloud_required": "C\u00e0i \u0111\u1eb7t SBS50 y\u00eau c\u1ea7u phi\u00ean MQTT \u0111\u00e1m m\u00e2y X-Sense \u0111\u00e3 k\u1ebft n\u1ed1i.",
-      "local_mqtt_settings_pending": "\u0110\u00e3 c\u00f3 thay \u0111\u1ed5i c\u00e0i \u0111\u1eb7t SBS50 \u0111ang ch\u1edd x\u00e1c nh\u1eadn.",
-      "local_mqtt_settings_disconnected": "MQTT \u0111\u00e1m m\u00e2y X-Sense \u0111\u00e3 ng\u1eaft k\u1ebft n\u1ed1i tr\u01b0\u1edbc khi l\u01b0u c\u00e0i \u0111\u1eb7t.",
-      "local_mqtt_broker_rejected": "SBS50 \u0111\u00e3 t\u1eeb ch\u1ed1i c\u1ea5u h\u00ecnh broker.",
-      "local_mqtt_broker_unconfirmed": "SBS50 kh\u00f4ng x\u00e1c nh\u1eadn c\u00e0i \u0111\u1eb7t broker ho\u1eb7c k\u1ebft n\u1ed1i.",
-      "local_mqtt_broker_firmware_required": "MQTT c\u1ee5c b\u1ed9 y\u00eau c\u1ea7u firmware SBS50 1.7.0 tr\u1edf l\u00ean.",
-      "house_required": "Ch\u1ecdn \u00edt nh\u1ea5t m\u1ed9t nh\u00e0."
+      "local_mqtt_unavailable": "Trước tiên, kết nối tích hợp MQTT của Home Assistant với broker.",
+      "local_mqtt_station_not_connected": "SBS50 chưa báo cáo kết nối với MQTT broker. Các đầu báo của trạm vẫn sử dụng đám mây. Hãy thử lại sau khi kết nối.",
+      "local_mqtt_invalid_host": "Nhập địa chỉ IPv4 của broker, không phải tên máy chủ hay URL.",
+      "invalid_recording_media_path": "Sử dụng thư mục trong /media.",
+      "local_mqtt_failed": "Không thể cấu hình MQTT cục bộ.",
+      "local_mqtt_settings_cloud_required": "Cài đặt SBS50 yêu cầu phiên MQTT đám mây X-Sense đã kết nối.",
+      "local_mqtt_settings_pending": "Đã có thay đổi cài đặt SBS50 đang chờ xác nhận.",
+      "local_mqtt_settings_disconnected": "MQTT đám mây X-Sense đã ngắt kết nối trước khi lưu cài đặt.",
+      "local_mqtt_broker_rejected": "SBS50 đã từ chối cấu hình broker.",
+      "local_mqtt_broker_unconfirmed": "SBS50 không xác nhận cài đặt broker hoặc kết nối.",
+      "local_mqtt_broker_firmware_required": "MQTT cục bộ yêu cầu firmware SBS50 1.7.0 trở lên.",
+      "house_required": "Chọn ít nhất một nhà."
     },
     "abort": {
-      "local_mqtt_existing": "C\u00e0i \u0111\u1eb7t tr\u1ea1m v\u1eabn gi\u1eef nguy\u00ean. Trong m\u1ee5c k\u1ebft n\u1ed1i thi\u1ebft b\u1ecb, ch\u1ecdn ch\u1ec9 d\u00f9ng MQTT c\u1ee5c b\u1ed9 cho c\u00e1c \u0111\u1ea7u b\u00e1o \u0111\u01b0\u1ee3c h\u1ed7 tr\u1ee3.",
-      "local_mqtt_unavailable": "Tr\u01b0\u1edbc ti\u00ean, k\u1ebft n\u1ed1i t\u00edch h\u1ee3p MQTT c\u1ee7a Home Assistant v\u1edbi broker.",
-      "local_mqtt_station_not_connected": "SBS50 ch\u01b0a b\u00e1o c\u00e1o k\u1ebft n\u1ed1i v\u1edbi MQTT broker. C\u00e1c \u0111\u1ea7u b\u00e1o c\u1ee7a tr\u1ea1m v\u1eabn s\u1eed d\u1ee5ng \u0111\u00e1m m\u00e2y. H\u00e3y th\u1eed l\u1ea1i sau khi k\u1ebft n\u1ed1i.",
-      "no_options": "Kh\u00f4ng c\u00f3 t\u00f9y ch\u1ecdn c\u00f3 th\u1ec3 \u0111\u1ecbnh c\u1ea5u h\u00ecnh n\u00e0o cho t\u00e0i kho\u1ea3n X-Sense n\u00e0y.",
-      "local_mqtt_configured": "\u0110\u00e3 g\u1eedi c\u00e0i \u0111\u1eb7t; ki\u1ec3m tra k\u1ebft n\u1ed1i trong \u1ee9ng d\u1ee5ng X-Sense.",
-      "cannot_connect": "Kh\u00f4ng th\u1ec3 k\u1ebft n\u1ed1i",
-      "invalid_auth": "X\u00e1c th\u1ef1c kh\u00f4ng h\u1ee3p l\u1ec7"
+      "local_mqtt_existing": "Cài đặt trạm vẫn giữ nguyên. Trong mục kết nối thiết bị, chọn chỉ dùng MQTT cục bộ cho các đầu báo được hỗ trợ.",
+      "local_mqtt_unavailable": "Trước tiên, kết nối tích hợp MQTT của Home Assistant với broker.",
+      "local_mqtt_station_not_connected": "SBS50 chưa báo cáo kết nối với MQTT broker. Các đầu báo của trạm vẫn sử dụng đám mây. Hãy thử lại sau khi kết nối.",
+      "no_options": "Không có tùy chọn có thể định cấu hình nào cho tài khoản X-Sense này.",
+      "local_mqtt_configured": "Đã gửi cài đặt; kiểm tra kết nối trong ứng dụng X-Sense.",
+      "cannot_connect": "Không thể kết nối",
+      "invalid_auth": "Xác thực không hợp lệ"
     }
   },
   "entity": {
     "binary_sensor": {
       "fault_status": {
-        "name": "Tr\u1ee5c tr\u1eb7c"
+        "name": "Trục trặc"
       },
       "connected": {
-        "name": "\u0110\u00e3 k\u1ebft n\u1ed1i"
+        "name": "Đã kết nối"
       },
       "mute_status": {
-        "name": "Thi\u1ebft b\u1ecb \u0111\u00e3 im l\u1eb7ng"
+        "name": "Thiết bị đã im lặng"
       },
       "activate": {
-        "name": "\u0110\u00e3 k\u00edch ho\u1ea1t"
+        "name": "Đã kích hoạt"
       },
       "low_co_warning": {
-        "name": "C\u1ea3nh b\u00e1o n\u1ed3ng \u0111\u1ed9 carbon monoxide th\u1ea5p"
+        "name": "Cảnh báo nồng độ carbon monoxide thấp"
       },
       "alarm_status": {
-        "name": "Tr\u1ea1ng th\u00e1i c\u1ea3nh b\u00e1o"
+        "name": "Trạng thái cảnh báo"
       },
       "door": {
-        "name": "c\u1eeda"
+        "name": "cửa"
       },
       "mailbox_schedule_active": {
-        "name": "L\u1ecbch bi\u1ec3u h\u1ed9p th\u01b0 \u0111ang ho\u1ea1t \u0111\u1ed9ng"
+        "name": "Lịch biểu hộp thư đang hoạt động"
       },
       "ac_break": {
-        "name": "\u0110\u00e3 ng\u1eaft ngu\u1ed3n \u0111i\u1ec7n xoay chi\u1ec1u"
+        "name": "Đã ngắt nguồn điện xoay chiều"
       },
       "battery_end_of_use": {
-        "name": "Pin h\u1ebft tu\u1ed5i th\u1ecd"
+        "name": "Pin hết tuổi thọ"
       },
       "is_life_end": {
-        "name": "H\u1ebft tu\u1ed5i th\u1ecd s\u1eed d\u1ee5ng"
+        "name": "Hết tuổi thọ sử dụng"
       },
       "armed": {
-        "name": "\u0110\u00e3 b\u1eadt b\u1ea3o v\u1ec7"
+        "name": "Đã bật bảo vệ"
       },
       "moved": {
-        "name": "Ph\u00e1t hi\u1ec7n chuy\u1ec3n \u0111\u1ed9ng"
+        "name": "Phát hiện chuyển động"
       },
       "usb_charge": {
-        "name": "\u0110ang s\u1ea1c qua USB"
+        "name": "Đang sạc qua USB"
       },
       "charging": {
-        "name": "\u0110ang s\u1ea1c"
+        "name": "Đang sạc"
       },
       "camera_sleeping": {
-        "name": "\u0110ang ng\u1ee7"
+        "name": "Đang ngủ"
       },
       "base_removed": {
-        "name": "\u0110\u00e3 th\u00e1o gi\u00e1 \u0111\u1ee1"
+        "name": "Đã tháo giá đỡ"
       },
       "activated": {
-        "name": "\u0110\u00e3 k\u00edch ho\u1ea1t"
+        "name": "Đã kích hoạt"
       },
       "fire_drill_active": {
-        "name": "Di\u1ec5n t\u1eadp b\u00e1o \u0111\u1ed9ng \u0111ang ho\u1ea1t \u0111\u1ed9ng"
+        "name": "Diễn tập báo động đang hoạt động"
       },
       "alarm_active": {
-        "name": "B\u00e1o \u0111\u1ed9ng \u0111ang ho\u1ea1t \u0111\u1ed9ng"
+        "name": "Báo động đang hoạt động"
       },
       "initiative_alarm": {
-        "name": "B\u00e1o \u0111\u1ed9ng kh\u1edfi ph\u00e1t"
+        "name": "Báo động khởi phát"
       },
       "test_active": {
-        "name": "\u0110ang ki\u1ec3m tra thi\u1ebft b\u1ecb"
+        "name": "Đang kiểm tra thiết bị"
       },
       "mute": {
-        "name": "Thi\u1ebft b\u1ecb \u0111\u00e3 im l\u1eb7ng"
+        "name": "Thiết bị đã im lặng"
       },
       "alarm_sound_enabled": {
-        "name": "\u00c2m thanh b\u00e1o \u0111\u1ed9ng"
+        "name": "Âm thanh báo động"
       },
       "app_tip_enabled": {
-        "name": "Th\u00f4ng b\u00e1o \u1ee9ng d\u1ee5ng"
+        "name": "Thông báo ứng dụng"
       },
       "schedule_tip_enabled": {
-        "name": "Th\u00f4ng b\u00e1o theo l\u1ecbch"
+        "name": "Thông báo theo lịch"
       },
       "water_alarm_status": {
-        "name": "B\u00e1o \u0111\u1ed9ng r\u00f2 r\u1ec9 n\u01b0\u1edbc"
+        "name": "Báo động rò rỉ nước"
       },
       "water_mute_status": {
-        "name": "\u0110\u00e3 t\u1eaft ti\u1ebfng b\u00e1o \u0111\u1ed9ng r\u00f2 r\u1ec9 n\u01b0\u1edbc"
+        "name": "Đã tắt tiếng báo động rò rỉ nước"
       },
       "temperature_alarm_status": {
-        "name": "B\u00e1o \u0111\u1ed9ng nhi\u1ec7t \u0111\u1ed9"
+        "name": "Báo động nhiệt độ"
       },
       "temperature_mute_status": {
-        "name": "\u0110\u00e3 t\u1eaft ti\u1ebfng b\u00e1o \u0111\u1ed9ng nhi\u1ec7t \u0111\u1ed9"
+        "name": "Đã tắt tiếng báo động nhiệt độ"
       },
       "timezone_enabled": {
-        "name": "\u0110\u00e3 b\u1eadt m\u00fai gi\u1edd thi\u1ebft b\u1ecb"
+        "name": "Đã bật múi giờ thiết bị"
       },
       "timezone_valid": {
-        "name": "M\u00fai gi\u1edd thi\u1ebft b\u1ecb h\u1ee3p l\u1ec7"
+        "name": "Múi giờ thiết bị hợp lệ"
       }
     },
     "button": {
       "gas_drill": {
-        "name": "Di\u1ec5n t\u1eadp b\u00e1o \u0111\u1ed9ng kh\u00ed \u0111\u1ed1t"
+        "name": "Diễn tập báo động khí đốt"
       },
       "co_drill": {
-        "name": "Di\u1ec5n t\u1eadp b\u00e1o \u0111\u1ed9ng carbon monoxide"
+        "name": "Diễn tập báo động carbon monoxide"
       },
       "fire_drill": {
-        "name": "Di\u1ec5n t\u1eadp b\u00e1o \u0111\u1ed9ng"
+        "name": "Diễn tập báo động"
       },
       "test": {
-        "name": "Ki\u1ec3m tra thi\u1ebft b\u1ecb"
+        "name": "Kiểm tra thiết bị"
       },
       "mute": {
-        "name": "T\u1eaft ti\u1ebfng"
+        "name": "Tắt tiếng"
       },
       "camera_wake": {
-        "name": "\u0110\u00e1nh th\u1ee9c"
+        "name": "Đánh thức"
       },
       "reset_co_peak": {
-        "name": "\u0110\u1eb7t l\u1ea1i \u0111\u1ec9nh CO"
+        "name": "Đặt lại đỉnh CO"
       },
       "trigger_sos": {
-        "name": "K\u00edch ho\u1ea1t b\u00e1o \u0111\u1ed9ng SOS"
+        "name": "Kích hoạt báo động SOS"
       },
       "cancel_sos": {
-        "name": "H\u1ee7y b\u00e1o \u0111\u1ed9ng SOS"
+        "name": "Hủy báo động SOS"
       }
     },
     "event": {
       "ai_detection": {
-        "name": "Ph\u00e1t hi\u1ec7n AI"
+        "name": "Phát hiện AI"
       },
       "motion": {
-        "name": "chuy\u1ec3n \u0111\u1ed9ng"
+        "name": "chuyển động"
       }
     },
     "sensor": {
       "dew_point": {
-        "name": "\u0110i\u1ec3m s\u01b0\u01a1ng"
+        "name": "Điểm sương"
       },
       "vapor_pressure_deficit": {
         "name": "VPD"
       },
       "device_status": {
-        "name": "Tr\u1ea1ng th\u00e1i thi\u1ebft b\u1ecb",
+        "name": "Trạng thái thiết bị",
         "state": {
-          "normal": "B\u00ecnh th\u01b0\u1eddng",
-          "low_battery": "Pin y\u1ebfu",
-          "malfunction": "Tr\u1ee5c tr\u1eb7c",
-          "end_of_life": "H\u1ebft tu\u1ed5i th\u1ecd s\u1eed d\u1ee5ng"
+          "normal": "Bình thường",
+          "low_battery": "Pin yếu",
+          "malfunction": "Trục trặc",
+          "end_of_life": "Hết tuổi thọ sử dụng"
         }
       },
       "alarm_vol": {
-        "name": "\u00c2m l\u01b0\u1ee3ng b\u00e1o \u0111\u1ed9ng"
+        "name": "Âm lượng báo động"
       },
       "wifi_rssi": {
-        "name": "C\u01b0\u1eddng \u0111\u1ed9 t\u00edn hi\u1ec7u Wi-Fi"
+        "name": "Cường độ tín hiệu Wi-Fi"
       },
       "ip_address": {
-        "name": "\u0110\u1ecba ch\u1ec9 IP"
+        "name": "Địa chỉ IP"
       },
       "co_reading": {
-        "name": "Gi\u00e1 tr\u1ecb CO"
+        "name": "Giá trị CO"
       },
       "co_level": {
-        "name": "M\u1ee9c CO"
+        "name": "Mức CO"
       },
       "peak_co_level": {
-        "name": "N\u1ed3ng \u0111\u1ed9 CO cao nh\u1ea5t"
+        "name": "Nồng độ CO cao nhất"
       },
       "peak_co_level_time": {
-        "name": "Th\u1eddi \u0111i\u1ec3m n\u1ed3ng \u0111\u1ed9 CO cao nh\u1ea5t"
+        "name": "Thời điểm nồng độ CO cao nhất"
       },
       "mcu_sw_version": {
-        "name": "Phi\u00ean b\u1ea3n ph\u1ea7n m\u1ec1m MCU"
+        "name": "Phiên bản phần mềm MCU"
       },
       "rf_level": {
-        "name": "C\u01b0\u1eddng \u0111\u1ed9 t\u00edn hi\u1ec7u",
+        "name": "Cường độ tín hiệu",
         "state": {
-          "no_signal": "Kh\u00f4ng c\u00f3 t\u00edn hi\u1ec7u",
-          "weak": "y\u1ebfu",
-          "moderate": "Trung b\u00ecnh",
-          "good": "T\u1ed1t"
+          "no_signal": "Không có tín hiệu",
+          "weak": "yếu",
+          "moderate": "Trung bình",
+          "good": "Tốt"
         }
       },
       "sw_version": {
-        "name": "Phi\u00ean b\u1ea3n ph\u1ea7n m\u1ec1m"
+        "name": "Phiên bản phần mềm"
       },
       "voice_vol": {
-        "name": "\u00c2m l\u01b0\u1ee3ng gi\u1ecdng n\u00f3i"
+        "name": "Âm lượng giọng nói"
       },
       "wifi_ssid": {
         "name": "SSID"
       },
       "wifi_sw": {
-        "name": "Phi\u00ean b\u1ea3n ph\u1ea7n m\u1ec1m m\u00f4-\u0111un Wi-Fi"
+        "name": "Phiên bản phần mềm mô-đun Wi-Fi"
       },
       "last_self_test": {
-        "name": "K\u1ebft qu\u1ea3 ki\u1ec3m tra thi\u1ebft b\u1ecb",
+        "name": "Kết quả kiểm tra thiết bị",
         "state": {
-          "not_run": "Ch\u01b0a th\u1ef1c hi\u1ec7n",
-          "success": "th\u00e0nh c\u00f4ng",
-          "failed": "th\u1ea5t b\u1ea1i"
+          "not_run": "Chưa thực hiện",
+          "success": "thành công",
+          "failed": "thất bại"
         }
       },
       "last_self_test_time": {
-        "name": "Th\u1eddi gian ki\u1ec3m tra thi\u1ebft b\u1ecb"
+        "name": "Thời gian kiểm tra thiết bị"
       },
       "radon": {
-        "name": "M\u1ee9c radon"
+        "name": "Mức radon"
       },
       "radon_long_term_day": {
-        "name": "S\u1ed1 ng\u00e0y radon d\u00e0i h\u1ea1n"
+        "name": "Số ngày radon dài hạn"
       },
       "radon_1_day": {
-        "name": "M\u1ee9c radon 1 ng\u00e0y"
+        "name": "Mức radon 1 ngày"
       },
       "radon_7_day": {
-        "name": "M\u1ee9c radon 7 ng\u00e0y"
+        "name": "Mức radon 7 ngày"
       },
       "radon_30_day": {
-        "name": "M\u1ee9c radon 30 ng\u00e0y"
+        "name": "Mức radon 30 ngày"
       },
       "radon_90_day": {
-        "name": "M\u1ee9c radon 90 ng\u00e0y"
+        "name": "Mức radon 90 ngày"
       },
       "radon_peak": {
-        "name": "M\u1ee9c Radon cao nh\u1ea5t"
+        "name": "Mức Radon cao nhất"
       },
       "radon_peak_time": {
-        "name": "Th\u1eddi gian m\u1ee9c Radon cao nh\u1ea5t"
+        "name": "Thời gian mức Radon cao nhất"
       },
       "camera_battery": {
-        "name": "M\u1ee9c pin"
+        "name": "Mức pin"
       },
       "wifi_rssi_level": {
-        "name": "C\u01b0\u1eddng \u0111\u1ed9 t\u00edn hi\u1ec7u Wi-Fi"
+        "name": "Cường độ tín hiệu Wi-Fi"
       },
       "camera_signal_strength": {
-        "name": "C\u01b0\u1eddng \u0111\u1ed9 t\u00edn hi\u1ec7u Wi-Fi"
+        "name": "Cường độ tín hiệu Wi-Fi"
       },
       "camera_status_code": {
-        "name": "M\u00e3 tr\u1ea1ng th\u00e1i camera"
+        "name": "Mã trạng thái camera"
       },
       "camera_firmware_version": {
-        "name": "Phi\u00ean b\u1ea3n ph\u1ea7n s\u1ee5n"
+        "name": "Phiên bản phần sụn"
       },
       "camera_firmware_status": {
-        "name": "Tr\u1ea1ng th\u00e1i ph\u1ea7n s\u1ee5n camera"
+        "name": "Trạng thái phần sụn camera"
       },
       "camera_network_name": {
-        "name": "T\u00ean Wi-Fi (SSID)"
+        "name": "Tên Wi-Fi (SSID)"
       },
       "camera_wifi_channel": {
-        "name": "K\u00eanh Wi-Fi"
+        "name": "Kênh Wi-Fi"
       },
       "camera_wired_mac_address": {
-        "name": "\u0110\u1ecba ch\u1ec9 MAC"
+        "name": "Địa chỉ MAC"
       },
       "camera_sd_card_status": {
-        "name": "Tr\u1ea1ng th\u00e1i th\u1ebb SD"
+        "name": "Trạng thái thẻ SD"
       },
       "camera_sd_card_total": {
-        "name": "T\u1ed5ng dung l\u01b0\u1ee3ng th\u1ebb SD"
+        "name": "Tổng dung lượng thẻ SD"
       },
       "camera_sd_card_used": {
-        "name": "Dung l\u01b0\u1ee3ng th\u1ebb SD \u0111\u00e3 d\u00f9ng"
+        "name": "Dung lượng thẻ SD đã dùng"
       },
       "camera_activated_time": {
-        "name": "Th\u1eddi gian k\u00edch ho\u1ea1t camera"
+        "name": "Thời gian kích hoạt camera"
       },
       "camera_offline_time": {
-        "name": "Th\u1eddi gian camera ngo\u1ea1i tuy\u1ebfn"
+        "name": "Thời gian camera ngoại tuyến"
       },
       "camera_thumbnail_time": {
-        "name": "Th\u1eddi gian \u1ea3nh thu nh\u1ecf camera"
+        "name": "Thời gian ảnh thu nhỏ camera"
       },
       "camera_dormancy_wake_time": {
-        "name": "Th\u1eddi gian \u0111\u00e1nh th\u1ee9c camera"
+        "name": "Thời gian đánh thức camera"
       },
       "camera_dormancy_message": {
-        "name": "Th\u00f4ng b\u00e1o ch\u1ebf \u0111\u1ed9 ng\u1ee7 c\u1ee7a camera"
+        "name": "Thông báo chế độ ngủ của camera"
       },
       "camera_time_zone_area": {
-        "name": "M\u00fai gi\u1edd thi\u1ebft b\u1ecb"
+        "name": "Múi giờ thiết bị"
       },
       "smoke_edition": {
-        "name": "Bi\u1ebfn th\u1ec3 \u0111\u1ea7u b\u00e1o kh\u00f3i"
+        "name": "Biến thể đầu báo khói"
       },
       "standard": {
-        "name": "Ti\u00eau chu\u1ea9n b\u00e1o \u0111\u1ed9ng CO"
+        "name": "Tiêu chuẩn báo động CO"
       },
       "check_type": {
-        "name": "Lo\u1ea1i ki\u1ec3m tra"
+        "name": "Loại kiểm tra"
       },
       "pir_interval": {
-        "name": "Kho\u1ea3ng th\u1eddi gian PIR"
+        "name": "Khoảng thời gian PIR"
       },
       "pir_sensitivity": {
-        "name": "\u0110\u1ed9 nh\u1ea1y c\u1ea3m bi\u1ebfn"
+        "name": "Độ nhạy cảm biến"
       },
       "silence_time": {
-        "name": "Th\u1eddi gian t\u1eaft ti\u1ebfng"
+        "name": "Thời gian tắt tiếng"
       },
       "temperature_mute_time": {
-        "name": "Th\u1eddi gian t\u1eaft ti\u1ebfng b\u00e1o \u0111\u1ed9ng nhi\u1ec7t \u0111\u1ed9"
+        "name": "Thời gian tắt tiếng báo động nhiệt độ"
       },
       "water_mute_time": {
-        "name": "Th\u1eddi gian t\u1eaft ti\u1ebfng b\u00e1o \u0111\u1ed9ng r\u00f2 r\u1ec9 n\u01b0\u1edbc"
+        "name": "Thời gian tắt tiếng báo động rò rỉ nước"
       },
       "short_warning": {
-        "name": "C\u1ea3nh b\u00e1o CO ng\u1eafn h\u1ea1n"
+        "name": "Cảnh báo CO ngắn hạn"
       },
       "short_warning_co": {
-        "name": "M\u1ee9c c\u1ea3nh b\u00e1o CO ng\u1eafn h\u1ea1n"
+        "name": "Mức cảnh báo CO ngắn hạn"
       },
       "long_warning": {
-        "name": "C\u1ea3nh b\u00e1o CO d\u00e0i h\u1ea1n"
+        "name": "Cảnh báo CO dài hạn"
       },
       "long_warning_co": {
-        "name": "M\u1ee9c c\u1ea3nh b\u00e1o CO d\u00e0i h\u1ea1n"
+        "name": "Mức cảnh báo CO dài hạn"
       },
       "alarm_occur": {
-        "name": "S\u1ef1 xu\u1ea5t hi\u1ec7n b\u00e1o \u0111\u1ed9ng"
+        "name": "Sự xuất hiện báo động"
       },
       "alarm_source": {
-        "name": "Ngu\u1ed3n b\u00e1o \u0111\u1ed9ng"
+        "name": "Nguồn báo động"
       },
       "re_alarm": {
-        "name": "B\u00e1o \u0111\u1ed9ng l\u1eb7p l\u1ea1i"
+        "name": "Báo động lặp lại"
       },
       "time": {
-        "name": "Th\u1eddi gian b\u00e1o c\u00e1o"
+        "name": "Thời gian báo cáo"
       },
       "utc_time": {
-        "name": "Th\u1eddi gian UTC"
+        "name": "Thời gian UTC"
       },
       "test_time": {
-        "name": "Th\u1eddi gian ki\u1ec3m tra thi\u1ebft b\u1ecb"
+        "name": "Thời gian kiểm tra thiết bị"
       },
       "timezone": {
-        "name": "M\u00fai gi\u1edd thi\u1ebft b\u1ecb"
+        "name": "Múi giờ thiết bị"
       },
       "zone_name": {
-        "name": "M\u00fai gi\u1edd thi\u1ebft b\u1ecb"
+        "name": "Múi giờ thiết bị"
       },
       "location": {
-        "name": "V\u1ecb tr\u00ed"
+        "name": "Vị trí"
       },
       "color": {
-        "name": "M\u00e0u s\u1eafc"
+        "name": "Màu sắc"
       },
       "light_event": {
-        "name": "S\u1ef1 ki\u1ec7n chi\u1ebfu s\u00e1ng"
+        "name": "Sự kiện chiếu sáng"
       },
       "device_type": {
-        "name": "Lo\u1ea1i thi\u1ebft b\u1ecb"
+        "name": "Loại thiết bị"
       },
       "reported_device_type": {
-        "name": "Lo\u1ea1i thi\u1ebft b\u1ecb \u0111\u01b0\u1ee3c b\u00e1o c\u00e1o"
+        "name": "Loại thiết bị được báo cáo"
       },
       "category": {
-        "name": "Danh m\u1ee5c"
+        "name": "Danh mục"
       },
       "safe_mode": {
-        "name": "Ch\u1ebf \u0111\u1ed9 b\u1ea3o m\u1eadt"
+        "name": "Chế độ bảo mật"
       }
     },
     "number": {
       "radon_minimum_threshold": {
-        "name": "Ng\u01b0\u1ee1ng \u0111\u01b0\u1eddng m\u00e0u xanh l\u00e1 c\u00e2y"
+        "name": "Ngưỡng đường màu xanh lá cây"
       },
       "radon_maximum_threshold": {
-        "name": "Ng\u01b0\u1ee1ng \u0111\u01b0\u1eddng m\u00e0u \u0111\u1ecf"
+        "name": "Ngưỡng đường màu đỏ"
       },
       "alarm_volume": {
-        "name": "\u00c2m l\u01b0\u1ee3ng b\u00e1o \u0111\u1ed9ng"
+        "name": "Âm lượng báo động"
       },
       "voice_volume": {
-        "name": "\u00c2m l\u01b0\u1ee3ng gi\u1ecdng n\u00f3i"
+        "name": "Âm lượng giọng nói"
       },
       "chirp_volume": {
-        "name": "\u00c2m l\u01b0\u1ee3ng k\u00eau"
+        "name": "Âm lượng kêu"
       },
       "reminder_volume": {
-        "name": "\u00c2m l\u01b0\u1ee3ng nh\u1eafc nh\u1edf"
+        "name": "Âm lượng nhắc nhở"
       },
       "temperature_adjustment": {
-        "name": "Hi\u1ec7u chu\u1ea9n nhi\u1ec7t \u0111\u1ed9"
+        "name": "Hiệu chuẩn nhiệt độ"
       },
       "humidity_adjustment": {
-        "name": "Hi\u1ec7u chu\u1ea9n \u0111\u1ed9 \u1ea9m t\u01b0\u01a1ng \u0111\u1ed1i"
+        "name": "Hiệu chuẩn độ ẩm tương đối"
       },
       "warning_period": {
-        "name": "Th\u1eddi gian c\u1ea3nh b\u00e1o"
+        "name": "Thời gian cảnh báo"
       },
       "temperature_min": {
-        "name": "Ph\u1ea1m vi nhi\u1ec7t \u0111\u1ed9 t\u1ed1i thi\u1ec3u"
+        "name": "Phạm vi nhiệt độ tối thiểu"
       },
       "temperature_max": {
-        "name": "Ph\u1ea1m vi nhi\u1ec7t \u0111\u1ed9 t\u1ed1i \u0111a"
+        "name": "Phạm vi nhiệt độ tối đa"
       },
       "humidity_min": {
-        "name": "Ph\u1ea1m vi \u0111\u1ed9 \u1ea9m t\u01b0\u01a1ng \u0111\u1ed1i t\u1ed1i thi\u1ec3u"
+        "name": "Phạm vi độ ẩm tương đối tối thiểu"
       },
       "humidity_max": {
-        "name": "Ph\u1ea1m vi \u0111\u1ed9 \u1ea9m t\u01b0\u01a1ng \u0111\u1ed1i t\u1ed1i \u0111a"
+        "name": "Phạm vi độ ẩm tương đối tối đa"
       },
       "temperature_comfort_min": {
-        "name": "Nhi\u1ec7t \u0111\u1ed9 tho\u1ea3i m\u00e1i t\u1ed1i thi\u1ec3u"
+        "name": "Nhiệt độ thoải mái tối thiểu"
       },
       "temperature_comfort_max": {
-        "name": "Nhi\u1ec7t \u0111\u1ed9 tho\u1ea3i m\u00e1i t\u1ed1i \u0111a"
+        "name": "Nhiệt độ thoải mái tối đa"
       },
       "humidity_comfort_min": {
-        "name": "\u0110\u1ed9 \u1ea9m tho\u1ea3i m\u00e1i t\u1ed1i thi\u1ec3u"
+        "name": "Độ ẩm thoải mái tối thiểu"
       },
       "humidity_comfort_max": {
-        "name": "\u0110\u1ed9 \u1ea9m tho\u1ea3i m\u00e1i t\u1ed1i \u0111a"
+        "name": "Độ ẩm thoải mái tối đa"
       },
       "detection_sensitivity": {
-        "name": "\u0110\u1ed9 nh\u1ea1y ph\u00e1t hi\u1ec7n"
+        "name": "Độ nhạy phát hiện"
       },
       "driveway_sensitivity": {
-        "name": "\u0110\u1ed9 nh\u1ea1y c\u1ea3m bi\u1ebfn"
+        "name": "Độ nhạy cảm biến"
       },
       "trigger_brightness": {
-        "name": "\u0110\u1ed9 s\u00e1ng k\u00edch ho\u1ea1t"
+        "name": "Độ sáng kích hoạt"
       },
       "standby_brightness": {
-        "name": "\u0110\u1ed9 s\u00e1ng ch\u1edd"
+        "name": "Độ sáng chờ"
       },
       "camera_alarm_volume": {
-        "name": "\u00c2m l\u01b0\u1ee3ng b\u00e1o \u0111\u1ed9ng"
+        "name": "Âm lượng báo động"
       },
       "camera_voice_volume": {
-        "name": "\u00c2m l\u01b0\u1ee3ng gi\u1ecdng n\u00f3i"
+        "name": "Âm lượng giọng nói"
       },
       "camera_live_speaker_volume": {
-        "name": "\u00c2m l\u01b0\u1ee3ng loa"
+        "name": "Âm lượng loa"
       },
       "camera_alarm_seconds": {
-        "name": "Th\u1eddi l\u01b0\u1ee3ng b\u00e1o \u0111\u1ed9ng"
+        "name": "Thời lượng báo động"
       },
       "camera_night_threshold": {
-        "name": "\u0110\u1ed9 nh\u1ea1y nh\u00ecn \u0111\u00eam"
+        "name": "Độ nhạy nhìn đêm"
       },
       "camera_cry_detection_level": {
-        "name": "\u0110\u1ed9 nh\u1ea1y ph\u00e1t hi\u1ec7n ti\u1ebfng kh\u00f3c"
+        "name": "Độ nhạy phát hiện tiếng khóc"
       },
       "camera_cooldown": {
-        "name": "Kho\u1ea3ng ngh\u1ec9 gi\u1eefa c\u00e1c l\u1ea7n ghi h\u00ecnh"
+        "name": "Khoảng nghỉ giữa các lần ghi hình"
       },
       "camera_mechanical_ding_dong_duration": {
-        "name": "Th\u1eddi l\u01b0\u1ee3ng chu\u00f4ng c\u01a1"
+        "name": "Thời lượng chuông cơ"
       },
       "radon_alarm_threshold": {
-        "name": "Ng\u01b0\u1ee1ng c\u1ea3nh b\u00e1o radon"
+        "name": "Ngưỡng cảnh báo radon"
       }
     },
     "select": {
       "alarm_tone": {
-        "name": "\u00c2m b\u00e1o th\u1ee9c"
+        "name": "Âm báo thức"
       },
       "chirp_tone": {
-        "name": "giai \u0111i\u1ec7u chirp"
+        "name": "giai điệu chirp"
       },
       "reminder_tone": {
-        "name": "\u00c2m nh\u1eafc nh\u1edf"
+        "name": "Âm nhắc nhở"
       },
       "alarm_interval": {
-        "name": "Kho\u1ea3ng th\u1eddi gian b\u00e1o \u0111\u1ed9ng"
+        "name": "Khoảng thời gian báo động"
       },
       "reminder_time": {
-        "name": "Th\u1eddi gian nh\u1eafc nh\u1edf"
+        "name": "Thời gian nhắc nhở"
       },
       "mailbox_report_interval": {
-        "name": "Kho\u1ea3ng th\u1eddi gian b\u00e1o c\u00e1o d\u1eef li\u1ec7u"
+        "name": "Khoảng thời gian báo cáo dữ liệu"
       },
       "temperature_unit": {
-        "name": "\u0110\u01a1n v\u1ecb nhi\u1ec7t \u0111\u1ed9"
+        "name": "Đơn vị nhiệt độ"
       },
       "radon_unit": {
-        "name": "\u0110\u01a1n v\u1ecb Radon"
+        "name": "Đơn vị Radon"
       },
       "comfort_type": {
-        "name": "T\u00f9y ch\u1ec9nh m\u1ee9c \u0111\u1ed9 tho\u1ea3i m\u00e1i"
+        "name": "Tùy chỉnh mức độ thoải mái"
       },
       "led_brightness": {
-        "name": "\u0110\u1ed9 s\u00e1ng LED"
+        "name": "Độ sáng LED"
       },
       "light_motion_on_time": {
-        "name": "Th\u1eddi l\u01b0\u1ee3ng \u00e1nh s\u00e1ng t\u1ef1 \u0111\u1ed9ng"
+        "name": "Thời lượng ánh sáng tự động"
       },
       "light_scene": {
-        "name": "C\u1ea3nh nh\u1eb9"
+        "name": "Cảnh nhẹ"
       },
       "light_app_on_time": {
-        "name": "\u1ee8ng d\u1ee5ng \u0111\u00fang gi\u1edd"
+        "name": "Ứng dụng đúng giờ"
       },
       "camera_language": {
-        "name": "Ng\u00f4n ng\u1eef"
+        "name": "Ngôn ngữ"
       },
       "camera_recording_resolution": {
-        "name": "\u0110\u1ed9 ph\u00e2n gi\u1ea3i ghi h\u00ecnh"
+        "name": "Độ phân giải ghi hình"
       },
       "camera_motion_sensitivity": {
-        "name": "\u0110\u1ed9 nh\u1ea1y ph\u00e1t hi\u1ec7n",
+        "name": "Độ nhạy phát hiện",
         "state": {
           "high": "Cao",
-          "medium": "Trung b\u00ecnh",
-          "low": "Th\u1ea5p",
-          "auto": "T\u1ef1 \u0111\u1ed9ng"
+          "medium": "Trung bình",
+          "low": "Thấp",
+          "auto": "Tự động"
         }
       },
       "camera_video_seconds": {
-        "name": "Th\u1eddi l\u01b0\u1ee3ng video"
+        "name": "Thời lượng video"
       },
       "camera_antiflicker_rate": {
-        "name": "T\u1ea7n s\u1ed1 nh\u1ea5p nh\u00e1y"
+        "name": "Tần số nhấp nháy"
       },
       "camera_default_codec": {
-        "name": "B\u1ed9 m\u00e3 h\u00f3a m\u1eb7c \u0111\u1ecbnh"
+        "name": "Bộ mã hóa mặc định"
       },
       "camera_motion_tracking_mode": {
-        "name": "Theo d\u00f5i chuy\u1ec3n \u0111\u1ed9ng"
+        "name": "Theo dõi chuyển động"
       },
       "camera_night_vision_mode": {
-        "name": "Ch\u1ebf \u0111\u1ed9 nh\u00ecn \u0111\u00eam"
+        "name": "Chế độ nhìn đêm"
       },
       "camera_cooldown": {
-        "name": "Kho\u1ea3ng ngh\u1ec9 gi\u1eefa c\u00e1c l\u1ea7n ghi h\u00ecnh tr\u00ean \u0111\u00e1m m\u00e2y"
+        "name": "Khoảng nghỉ giữa các lần ghi hình trên đám mây"
       },
       "camera_doorbell_ring_key": {
-        "name": "\u00c2m chu\u00f4ng c\u1eeda"
+        "name": "Âm chuông cửa"
       },
       "camera_auto_power_on_capacity": {
-        "name": "M\u1ee9c pin \u0111\u1ec3 t\u1ef1 \u0111\u1ed9ng b\u1eadt ngu\u1ed3n"
+        "name": "Mức pin để tự động bật nguồn"
       },
       "radon_alarm_monitor_days": {
-        "name": "S\u1ed1 ng\u00e0y gi\u00e1m s\u00e1t radon"
+        "name": "Số ngày giám sát radon"
       }
     },
     "switch": {
       "xcg_night_mode": {
-        "name": "Ch\u1ebf \u0111\u1ed9 ban \u0111\u00eam"
+        "name": "Chế độ ban đêm"
       },
       "led_light": {
-        "name": "\u0110\u00e8n ch\u1ec9 b\u00e1o LED"
+        "name": "Đèn chỉ báo LED"
       },
       "light_power": {
-        "name": "\u0110\u00e8n"
+        "name": "Đèn"
       },
       "alarm_enabled": {
-        "name": "\u0110\u00e3 b\u1eadt b\u00e1o \u0111\u1ed9ng"
+        "name": "Đã bật báo động"
       },
       "continued_alarm": {
-        "name": "B\u00e1o \u0111\u1ed9ng li\u00ean t\u1ee5c"
+        "name": "Báo động liên tục"
       },
       "mail_notice": {
-        "name": "Nh\u1eafc nh\u1edf th\u01b0"
+        "name": "Nhắc nhở thư"
       },
       "chirp_tone_enabled": {
-        "name": "\u0110\u00e3 b\u1eadt ti\u1ebfng b\u00edp"
+        "name": "Đã bật tiếng bíp"
       },
       "reminder_enabled": {
-        "name": "\u0110\u00e3 b\u1eadt l\u1eddi nh\u1eafc"
+        "name": "Đã bật lời nhắc"
       },
       "reminder_tone_enabled": {
-        "name": "\u0110\u00e3 b\u1eadt \u00e2m l\u1eddi nh\u1eafc"
+        "name": "Đã bật âm lời nhắc"
       },
       "await_enabled": {
-        "name": "\u0110\u00e3 b\u1eadt \u0111\u00e8n ch\u1edd"
+        "name": "Đã bật đèn chờ"
       },
       "pir_enabled": {
-        "name": "\u0110\u00e3 b\u1eadt PIR"
+        "name": "Đã bật PIR"
       },
       "sunshine_enabled": {
-        "name": "\u0110\u00e3 b\u1eadt ph\u00e1t hi\u1ec7n \u00e1nh s\u00e1ng m\u00f4i tr\u01b0\u1eddng"
+        "name": "Đã bật phát hiện ánh sáng môi trường"
       },
       "key_sound_enabled": {
-        "name": "\u0110\u00e3 b\u1eadt \u00e2m ph\u00edm"
+        "name": "Đã bật âm phím"
       },
       "warning_enabled": {
-        "name": "\u0110\u00e3 b\u1eadt c\u1ea3nh b\u00e1o"
+        "name": "Đã bật cảnh báo"
       },
       "camera_motion_detection": {
-        "name": "Ph\u00e1t hi\u1ec7n chuy\u1ec3n \u0111\u1ed9ng"
+        "name": "Phát hiện chuyển động"
       },
       "camera_person_detection": {
-        "name": "Ph\u00e1t hi\u1ec7n ng\u01b0\u1eddi"
+        "name": "Phát hiện người"
       },
       "camera_video_recording": {
         "name": "Ghi video"
       },
       "camera_night_vision": {
-        "name": "T\u1ef1 \u0111\u1ed9ng nh\u00ecn \u0111\u00eam"
+        "name": "Tự động nhìn đêm"
       },
       "camera_recording_light": {
-        "name": "\u0110\u00e8n LED tr\u1ea1ng th\u00e1i"
+        "name": "Đèn LED trạng thái"
       },
       "camera_alarm": {
-        "name": "B\u00e1o \u0111\u1ed9ng camera"
+        "name": "Báo động camera"
       },
       "camera_mirror_flip": {
-        "name": "Xoay h\u00ecnh \u1ea3nh"
+        "name": "Xoay hình ảnh"
       },
       "camera_antiflicker": {
-        "name": "Ch\u1ed1ng nh\u1ea5p nh\u00e1y"
+        "name": "Chống nhấp nháy"
       },
       "camera_cry_detection": {
-        "name": "Ph\u00e1t hi\u1ec7n ti\u1ebfng kh\u00f3c"
+        "name": "Phát hiện tiếng khóc"
       },
       "camera_cooldown": {
-        "name": "Kho\u1ea3ng ngh\u1ec9 gi\u1eefa c\u00e1c l\u1ea7n ghi h\u00ecnh"
+        "name": "Khoảng nghỉ giữa các lần ghi hình"
       },
       "camera_device_call": {
-        "name": "Cu\u1ed9c g\u1ecdi thi\u1ebft b\u1ecb"
+        "name": "Cuộc gọi thiết bị"
       },
       "camera_ding_dong": {
-        "name": "Chu\u00f4ng c\u01a1"
+        "name": "Chuông cơ"
       },
       "camera_motion_tracking": {
-        "name": "Theo d\u00f5i chuy\u1ec3n \u0111\u1ed9ng"
+        "name": "Theo dõi chuyển động"
       },
       "camera_voice_volume": {
-        "name": "\u00c2m l\u01b0\u1ee3ng gi\u1ecdng n\u00f3i"
+        "name": "Âm lượng giọng nói"
       },
       "camera_live_audio": {
-        "name": "\u00c2m thanh tr\u1ef1c ti\u1ebfp"
+        "name": "Âm thanh trực tiếp"
       },
       "camera_recording_audio": {
-        "name": "Ghi \u00e2m"
+        "name": "Ghi âm"
       },
       "camera_auto_power_on": {
-        "name": "T\u1ef1 \u0111\u1ed9ng b\u1eadt ngu\u1ed3n"
+        "name": "Tự động bật nguồn"
       },
       "camera_white_light": {
-        "name": "\u00c1nh s\u00e1ng tr\u1eafng"
+        "name": "Ánh sáng trắng"
       },
       "camera_alarm_when_removed": {
-        "name": "B\u00e1o \u0111\u1ed9ng khi th\u00e1o"
+        "name": "Báo động khi tháo"
       },
       "camera_sleep": {
-        "name": "Ch\u1ebf \u0111\u1ed9 ng\u1ee7"
+        "name": "Chế độ ngủ"
       },
       "camera_ai_notification_person": {
-        "name": "Th\u00f4ng b\u00e1o AI: ng\u01b0\u1eddi"
+        "name": "Thông báo AI: người"
       },
       "camera_ai_notification_pet": {
-        "name": "Th\u00f4ng b\u00e1o AI: th\u00fa c\u01b0ng"
+        "name": "Thông báo AI: thú cưng"
       },
       "camera_ai_notification_vehicle_enter": {
-        "name": "Th\u00f4ng b\u00e1o AI: xe \u0111i v\u00e0o"
+        "name": "Thông báo AI: xe đi vào"
       },
       "camera_ai_notification_vehicle_out": {
-        "name": "Th\u00f4ng b\u00e1o AI: xe \u0111i ra"
+        "name": "Thông báo AI: xe đi ra"
       },
       "camera_ai_notification_vehicle_held_up": {
-        "name": "Th\u00f4ng b\u00e1o AI: xe \u0111ang \u0111\u1ed7"
+        "name": "Thông báo AI: xe đang đỗ"
       },
       "camera_ai_notification_package_exist": {
-        "name": "Th\u00f4ng b\u00e1o AI: c\u00f3 b\u01b0u ki\u1ec7n"
+        "name": "Thông báo AI: có bưu kiện"
       },
       "camera_ai_notification_package_drop_off": {
-        "name": "Th\u00f4ng b\u00e1o AI: giao b\u01b0u ki\u1ec7n"
+        "name": "Thông báo AI: giao bưu kiện"
       },
       "camera_ai_notification_package_pick_up": {
-        "name": "Th\u00f4ng b\u00e1o AI: l\u1ea5y b\u01b0u ki\u1ec7n"
+        "name": "Thông báo AI: lấy bưu kiện"
       },
       "camera_ai_notification_other": {
-        "name": "Th\u00f4ng b\u00e1o AI: kh\u00e1c"
+        "name": "Thông báo AI: khác"
       },
       "camera_ai_assistant_person": {
-        "name": "Tr\u1ee3 l\u00fd AI: ng\u01b0\u1eddi"
+        "name": "Trợ lý AI: người"
       },
       "camera_ai_assistant_pet": {
-        "name": "Tr\u1ee3 l\u00fd AI: th\u00fa c\u01b0ng"
+        "name": "Trợ lý AI: thú cưng"
       },
       "camera_ai_assistant_vehicle": {
-        "name": "Tr\u1ee3 l\u00fd AI: xe"
+        "name": "Trợ lý AI: xe"
       },
       "camera_ai_assistant_package": {
-        "name": "Tr\u1ee3 l\u00fd AI: b\u01b0u ki\u1ec7n"
+        "name": "Trợ lý AI: bưu kiện"
       },
       "low_temperature_alarm_enabled": {
-        "name": "B\u00e1o \u0111\u1ed9ng nhi\u1ec7t \u0111\u1ed9 th\u1ea5p"
+        "name": "Báo động nhiệt độ thấp"
       },
       "radon_alarm_enabled": {
-        "name": "Ch\u1ebf \u0111\u1ed9 c\u1ea3nh b\u00e1o radon"
+        "name": "Chế độ cảnh báo radon"
       },
       "motion_walk_test": {
-        "name": "Ki\u1ec3m tra chuy\u1ec3n \u0111\u1ed9ng b\u1eb1ng c\u00e1ch \u0111i b\u1ed9"
+        "name": "Kiểm tra chuyển động bằng cách đi bộ"
       }
     },
     "alarm_control_panel": {
       "alarm": {
-        "name": "B\u00e1o \u0111\u1ed9ng"
+        "name": "Báo động"
       }
     }
   },
   "exceptions": {
     "station_unavailable": {
-      "message": "Tr\u1ea1m X-Sense kh\u00f4ng c\u00f2n kh\u1ea3 d\u1ee5ng"
+      "message": "Trạm X-Sense không còn khả dụng"
     },
     "entity_unavailable": {
-      "message": "Th\u1ef1c th\u1ec3 X-Sense kh\u00f4ng c\u00f2n kh\u1ea3 d\u1ee5ng"
+      "message": "Thực thể X-Sense không còn khả dụng"
     },
     "mqtt_not_connected": {
-      "message": "X-Sense ch\u01b0a k\u1ebft n\u1ed1i MQTT"
+      "message": "X-Sense chưa kết nối MQTT"
     },
     "safe_mode_publish_failed": {
-      "message": "Kh\u00f4ng th\u1ec3 g\u1eedi l\u1ec7nh ch\u1ebf \u0111\u1ed9 b\u1ea3o m\u1eadt X-Sense"
+      "message": "Không thể gửi lệnh chế độ bảo mật X-Sense"
     },
     "force_arm_not_pending": {
-      "message": "Kh\u00f4ng c\u00f3 y\u00eau c\u1ea7u b\u1eaft bu\u1ed9c b\u1eadt b\u1ea3o v\u1ec7 X-Sense \u0111ang ch\u1edd cho ch\u1ebf \u0111\u1ed9 {mode}"
+      "message": "Không có yêu cầu bắt buộc bật bảo vệ X-Sense đang chờ cho chế độ {mode}"
     },
     "cooldown_state_unknown": {
-      "message": "Kh\u00f4ng r\u00f5 tr\u1ea1ng th\u00e1i b\u1eadt kho\u1ea3ng ngh\u1ec9 gi\u1eefa c\u00e1c l\u1ea7n ghi h\u00ecnh X-Sense"
+      "message": "Không rõ trạng thái bật khoảng nghỉ giữa các lần ghi hình X-Sense"
     },
     "unsupported_option": {
-      "message": "{option} kh\u00f4ng ph\u1ea3i l\u00e0 t\u00f9y ch\u1ecdn \u0111\u01b0\u1ee3c X-Sense h\u1ed7 tr\u1ee3"
+      "message": "{option} không phải là tùy chọn được X-Sense hỗ trợ"
     },
     "select_not_writable": {
-      "message": "Kh\u00f4ng th\u1ec3 ghi gi\u00e1 tr\u1ecb l\u1ef1a ch\u1ecdn X-Sense"
+      "message": "Không thể ghi giá trị lựa chọn X-Sense"
     },
     "invalid_radon_threshold": {
-      "message": "Ng\u01b0\u1ee1ng radon X-Sense kh\u00f4ng h\u1ee3p l\u1ec7"
+      "message": "Ngưỡng radon X-Sense không hợp lệ"
     },
     "range_pair_missing": {
-      "message": "C\u00e0i \u0111\u1eb7t ph\u1ea1m vi X-Sense thi\u1ebfu gi\u00e1 tr\u1ecb gh\u00e9p c\u1eb7p"
+      "message": "Cài đặt phạm vi X-Sense thiếu giá trị ghép cặp"
     },
     "minimum_greater_than_maximum": {
-      "message": "Gi\u00e1 tr\u1ecb t\u1ed1i thi\u1ec3u X-Sense kh\u00f4ng \u0111\u01b0\u1ee3c l\u1edbn h\u01a1n gi\u00e1 tr\u1ecb t\u1ed1i \u0111a"
+      "message": "Giá trị tối thiểu X-Sense không được lớn hơn giá trị tối đa"
     },
     "light_power_switch_required": {
-      "message": "X-Sense {service} y\u00eau c\u1ea7u c\u00f4ng t\u1eafc ngu\u1ed3n \u0111\u00e8n"
+      "message": "X-Sense {service} yêu cầu công tắc nguồn đèn"
     },
     "sbs50_station_required": {
-      "message": "X-Sense {service} y\u00eau c\u1ea7u tr\u1ea1m SBS50"
+      "message": "X-Sense {service} yêu cầu trạm SBS50"
     },
     "ids_missing": {
-      "message": "Thi\u1ebfu m\u00e3 \u0111\u1ecbnh danh X-Sense {service}"
+      "message": "Thiếu mã định danh X-Sense {service}"
     },
     "invalid_schedule_time_format": {
-      "message": "Th\u1eddi gian l\u1ecbch X-Sense ph\u1ea3i c\u00f3 \u0111\u1ecbnh d\u1ea1ng HH:MM ho\u1eb7c HHMM"
+      "message": "Thời gian lịch X-Sense phải có định dạng HH:MM hoặc HHMM"
     },
     "schedule_time_out_of_range": {
-      "message": "Th\u1eddi gian l\u1ecbch X-Sense n\u1eb1m ngo\u00e0i ph\u1ea1m vi"
+      "message": "Thời gian lịch X-Sense nằm ngoài phạm vi"
     },
     "schedule_weekday_required": {
-      "message": "L\u1ecbch X-Sense ph\u1ea3i c\u00f3 \u00edt nh\u1ea5t m\u1ed9t ng\u00e0y trong tu\u1ea7n"
+      "message": "Lịch X-Sense phải có ít nhất một ngày trong tuần"
     },
     "schedule_weekday_range": {
-      "message": "C\u00e1c ng\u00e0y trong tu\u1ea7n c\u1ee7a l\u1ecbch X-Sense ph\u1ea3i t\u1eeb 1 \u0111\u1ebfn 7"
+      "message": "Các ngày trong tuần của lịch X-Sense phải từ 1 đến 7"
     },
     "ids_required": {
-      "message": "X-Sense {field} ph\u1ea3i c\u00f3 \u00edt nh\u1ea5t m\u1ed9t m\u00e3 \u0111\u1ecbnh danh"
+      "message": "X-Sense {field} phải có ít nhất một mã định danh"
     },
     "subscription_remove_twice": {
-      "message": "Kh\u00f4ng th\u1ec3 x\u00f3a \u0111\u0103ng k\u00fd hai l\u1ea7n"
+      "message": "Không thể xóa đăng ký hai lần"
     },
     "mqtt_topic_not_string": {
-      "message": "Ch\u1ee7 \u0111\u1ec1 ph\u1ea3i l\u00e0 m\u1ed9t chu\u1ed7i"
+      "message": "Chủ đề phải là một chuỗi"
     },
     "mqtt_error": {
-      "message": "L\u1ed7i giao ti\u1ebfp v\u1edbi MQTT: {error}"
+      "message": "Lỗi giao tiếp với MQTT: {error}"
     },
     "recording_cache_failed": {
-      "message": "Kh\u00f4ng th\u1ec3 l\u01b0u {failed} b\u1ea3n ghi v\u00e0o b\u1ed9 nh\u1edb \u0111\u1ec7m. \u0110\u00e3 t\u1ea3i xu\u1ed1ng {downloaded} b\u1ea3n ghi."
+      "message": "Không thể lưu {failed} bản ghi vào bộ nhớ đệm. Đã tải xuống {downloaded} bản ghi."
     },
     "force_arm_invalid_link": {
-      "message": "Li\u00ean k\u1ebft b\u1eaft bu\u1ed9c b\u1eadt b\u1ea3o v\u1ec7 X-Sense n\u00e0y kh\u00f4ng h\u1ee3p l\u1ec7."
+      "message": "Liên kết bắt buộc bật bảo vệ X-Sense này không hợp lệ."
     },
     "force_arm_request_failed": {
-      "message": "Y\u00eau c\u1ea7u b\u1eaft bu\u1ed9c b\u1eadt b\u1ea3o v\u1ec7 X-Sense th\u1ea5t b\u1ea1i."
+      "message": "Yêu cầu bắt buộc bật bảo vệ X-Sense thất bại."
     },
     "settings_cloud_required": {
-      "message": "C\u00e0i \u0111\u1eb7t {device} y\u00eau c\u1ea7u phi\u00ean MQTT \u0111\u00e1m m\u00e2y X-Sense \u0111\u00e3 k\u1ebft n\u1ed1i."
+      "message": "Cài đặt {device} yêu cầu phiên MQTT đám mây X-Sense đã kết nối."
     },
     "settings_pending": {
-      "message": "\u0110\u00e3 c\u00f3 thay \u0111\u1ed5i c\u00e0i \u0111\u1eb7t {device} \u0111ang ch\u1edd x\u00e1c nh\u1eadn."
+      "message": "Đã có thay đổi cài đặt {device} đang chờ xác nhận."
     },
     "settings_disconnected": {
-      "message": "MQTT \u0111\u00e1m m\u00e2y X-Sense \u0111\u00e3 ng\u1eaft k\u1ebft n\u1ed1i tr\u01b0\u1edbc khi l\u01b0u c\u00e0i \u0111\u1eb7t."
+      "message": "MQTT đám mây X-Sense đã ngắt kết nối trước khi lưu cài đặt."
     },
     "broker_rejected": {
-      "message": "SBS50 \u0111\u00e3 t\u1eeb ch\u1ed1i c\u1ea5u h\u00ecnh broker."
+      "message": "SBS50 đã từ chối cấu hình broker."
     },
     "broker_unconfirmed": {
-      "message": "SBS50 kh\u00f4ng x\u00e1c nh\u1eadn c\u00e0i \u0111\u1eb7t broker ho\u1eb7c k\u1ebft n\u1ed1i."
+      "message": "SBS50 không xác nhận cài đặt broker hoặc kết nối."
     },
     "night_schedule_mqtt_required": {
-      "message": "L\u1ecbch ban \u0111\u00eam c\u1ee7a thi\u1ebft b\u1ecb \u0111\u00e3 gh\u00e9p n\u1ed1i y\u00eau c\u1ea7u X-Sense MQTT."
+      "message": "Lịch ban đêm của thiết bị đã ghép nối yêu cầu X-Sense MQTT."
     },
     "night_schedule_pending": {
-      "message": "\u0110\u00e3 c\u00f3 thay \u0111\u1ed5i l\u1ecbch ban \u0111\u00eam \u0111ang ch\u1edd x\u00e1c nh\u1eadn."
+      "message": "Đã có thay đổi lịch ban đêm đang chờ xác nhận."
     },
     "night_schedule_unconfirmed": {
-      "message": "\u0110\u1ea7u b\u00e1o kh\u00f4ng x\u00e1c nh\u1eadn l\u1ecbch ban \u0111\u00eam."
+      "message": "Đầu báo không xác nhận lịch ban đêm."
     },
     "setting_unconfirmed": {
-      "message": "{device} kh\u00f4ng x\u00e1c nh\u1eadn thay \u0111\u1ed5i c\u00e0i \u0111\u1eb7t."
+      "message": "{device} không xác nhận thay đổi cài đặt."
     },
     "invalid_sbs0a_setting": {
-      "message": "C\u00e0i \u0111\u1eb7t SBS0A kh\u00f4ng h\u1ee3p l\u1ec7."
+      "message": "Cài đặt SBS0A không hợp lệ."
     },
     "local_control_unavailable": {
-      "message": "\u0110i\u1ec1u khi\u1ec3n MQTT c\u1ee5c b\u1ed9 t\u01b0\u01a1ng \u1ee9ng kh\u00f4ng kh\u1ea3 d\u1ee5ng."
+      "message": "Điều khiển MQTT cục bộ tương ứng không khả dụng."
     },
     "media_no_camera": {
-      "message": "Kh\u00f4ng th\u1ec3 s\u1eed d\u1ee5ng b\u1ea3n ghi X-Sense n\u1ebfu kh\u00f4ng c\u00f3 camera \u0111\u01b0\u1ee3c h\u1ed7 tr\u1ee3."
+      "message": "Không thể sử dụng bản ghi X-Sense nếu không có camera được hỗ trợ."
     },
     "media_unknown_camera": {
-      "message": "Camera X-Sense kh\u00f4ng x\u00e1c \u0111\u1ecbnh."
+      "message": "Camera X-Sense không xác định."
     },
     "media_unknown_recording": {
-      "message": "B\u1ea3n ghi X-Sense kh\u00f4ng x\u00e1c \u0111\u1ecbnh."
+      "message": "Bản ghi X-Sense không xác định."
     },
     "media_unknown_identifier": {
-      "message": "M\u00e3 \u0111\u1ecbnh danh ph\u01b0\u01a1ng ti\u1ec7n b\u1ea3n ghi X-Sense kh\u00f4ng x\u00e1c \u0111\u1ecbnh."
+      "message": "Mã định danh phương tiện bản ghi X-Sense không xác định."
     },
     "media_invalid_identifier": {
-      "message": "M\u00e3 \u0111\u1ecbnh danh b\u1ea3n ghi X-Sense kh\u00f4ng h\u1ee3p l\u1ec7."
+      "message": "Mã định danh bản ghi X-Sense không hợp lệ."
     },
     "media_waiting_sync": {
-      "message": "B\u1ea3n ghi X-Sense \u0111ang ch\u1edd \u0111\u1ed3ng b\u1ed9 h\u00f3a n\u1ec1n."
+      "message": "Bản ghi X-Sense đang chờ đồng bộ hóa nền."
     },
     "media_playback_url_missing": {
-      "message": "URL ph\u00e1t b\u1ea3n ghi X-Sense kh\u00f4ng kh\u1ea3 d\u1ee5ng."
+      "message": "URL phát bản ghi X-Sense không khả dụng."
     },
     "media_cached_unavailable": {
-      "message": "B\u1ea3n ghi trong b\u1ed9 nh\u1edb \u0111\u1ec7m kh\u00f4ng c\u00f2n kh\u1ea3 d\u1ee5ng."
+      "message": "Bản ghi trong bộ nhớ đệm không còn khả dụng."
     },
     "media_direct_url_missing": {
-      "message": "B\u1ea3n ghi X-Sense kh\u00f4ng c\u00f3 URL ph\u01b0\u01a1ng ti\u1ec7n tr\u1ef1c ti\u1ebfp."
+      "message": "Bản ghi X-Sense không có URL phương tiện trực tiếp."
     },
     "media_not_playable": {
-      "message": "B\u1ea3n ghi X-Sense kh\u00f4ng ph\u1ea3i ph\u01b0\u01a1ng ti\u1ec7n c\u00f3 th\u1ec3 ph\u00e1t trong tr\u00ecnh duy\u1ec7t."
+      "message": "Bản ghi X-Sense không phải phương tiện có thể phát trong trình duyệt."
     },
     "media_not_hls": {
-      "message": "B\u1ea3n ghi tr\u1ef1c ti\u1ebfp X-Sense kh\u00f4ng ph\u1ea3i danh s\u00e1ch ph\u00e1t HLS."
+      "message": "Bản ghi trực tiếp X-Sense không phải danh sách phát HLS."
     },
     "media_cache_failed": {
-      "message": "Kh\u00f4ng th\u1ec3 l\u01b0u b\u1ea3n ghi X-Sense v\u00e0o b\u1ed9 nh\u1edb \u0111\u1ec7m d\u01b0\u1edbi d\u1ea1ng ph\u01b0\u01a1ng ti\u1ec7n."
+      "message": "Không thể lưu bản ghi X-Sense vào bộ nhớ đệm dưới dạng phương tiện."
     },
     "media_hls_cache_failed": {
-      "message": "Kh\u00f4ng th\u1ec3 l\u01b0u b\u1ea3n ghi HLS X-Sense v\u00e0o b\u1ed9 nh\u1edb \u0111\u1ec7m d\u01b0\u1edbi d\u1ea1ng ph\u01b0\u01a1ng ti\u1ec7n."
+      "message": "Không thể lưu bản ghi HLS X-Sense vào bộ nhớ đệm dưới dạng phương tiện."
     },
     "media_hls_cache_empty": {
-      "message": "B\u1ed9 nh\u1edb \u0111\u1ec7m b\u1ea3n ghi HLS X-Sense kh\u00f4ng t\u1ea1o ra ph\u01b0\u01a1ng ti\u1ec7n."
+      "message": "Bộ nhớ đệm bản ghi HLS X-Sense không tạo ra phương tiện."
     },
     "media_hls_segment_failed": {
-      "message": "Kh\u00f4ng th\u1ec3 chu\u1ea9n b\u1ecb ph\u00e2n \u0111o\u1ea1n \u0111\u1ea7u c\u1ee7a b\u1ea3n ghi HLS X-Sense \u0111\u1ec3 ph\u00e1t."
+      "message": "Không thể chuẩn bị phân đoạn đầu của bản ghi HLS X-Sense để phát."
     },
     "webrtc_unsupported": {
-      "message": "Camera kh\u00f4ng h\u1ed7 tr\u1ee3 X-Sense WebRTC."
+      "message": "Camera không hỗ trợ X-Sense WebRTC."
     },
     "webrtc_ticket_unavailable": {
-      "message": "Kh\u00f4ng th\u1ec3 l\u1ea5y v\u00e9 X-Sense WebRTC."
+      "message": "Không thể lấy vé X-Sense WebRTC."
     },
     "webrtc_ticket_invalid": {
-      "message": "Kh\u00f4ng th\u1ec3 ph\u00e2n t\u00edch v\u00e9 X-Sense WebRTC."
+      "message": "Không thể phân tích vé X-Sense WebRTC."
     },
     "webrtc_ticket_expired": {
-      "message": "V\u00e9 X-Sense WebRTC \u0111\u00e3 h\u1ebft h\u1ea1n."
+      "message": "Vé X-Sense WebRTC đã hết hạn."
     },
     "webrtc_start_failed": {
-      "message": "Kh\u00f4ng th\u1ec3 kh\u1edfi \u0111\u1ed9ng X-Sense WebRTC: {error}"
+      "message": "Không thể khởi động X-Sense WebRTC: {error}"
     },
     "force_arm_not_pending_home": {
-      "message": "Kh\u00f4ng c\u00f3 y\u00eau c\u1ea7u b\u1eaft bu\u1ed9c b\u1eadt b\u1ea3o v\u1ec7 X-Sense \u0111ang ch\u1edd cho ch\u1ebf \u0111\u1ed9 \u1ede nh\u00e0"
+      "message": "Không có yêu cầu bắt buộc bật bảo vệ X-Sense đang chờ cho chế độ Ở nhà"
     },
     "force_arm_not_pending_away": {
-      "message": "Kh\u00f4ng c\u00f3 y\u00eau c\u1ea7u b\u1eaft bu\u1ed9c b\u1eadt b\u1ea3o v\u1ec7 X-Sense \u0111ang ch\u1edd cho ch\u1ebf \u0111\u1ed9 V\u1eafng nh\u00e0"
+      "message": "Không có yêu cầu bắt buộc bật bảo vệ X-Sense đang chờ cho chế độ Vắng nhà"
     },
     "mqtt_subscription_rejected": {
-      "message": "\u0110\u0103ng k\u00fd MQTT b\u1ecb t\u1eeb ch\u1ed1i."
+      "message": "Đăng ký MQTT bị từ chối."
     },
     "fire_drill_firmware_required": {
-      "message": "Di\u1ec5n t\u1eadp b\u00e1o ch\u00e1y y\u00eau c\u1ea7u firmware {station} {version} tr\u1edf l\u00ean."
+      "message": "Diễn tập báo cháy yêu cầu firmware {station} {version} trở lên."
     },
     "broker_firmware_required": {
-      "message": "MQTT c\u1ee5c b\u1ed9 y\u00eau c\u1ea7u firmware SBS50 {version} tr\u1edf l\u00ean."
+      "message": "MQTT cục bộ yêu cầu firmware SBS50 {version} trở lên."
     },
     "cloud_command_local_only": {
-      "message": "Di\u1ec5n t\u1eadp b\u00e1o ch\u00e1y l\u00e0 l\u1ec7nh \u0111\u00e1m m\u00e2y, kh\u00f4ng kh\u1ea3 d\u1ee5ng \u1edf ch\u1ebf \u0111\u1ed9 ch\u1ec9 MQTT c\u1ee5c b\u1ed9."
+      "message": "Diễn tập báo cháy là lệnh đám mây, không khả dụng ở chế độ chỉ MQTT cục bộ."
     },
     "mute_co_state_unsafe": {
-      "message": "Kh\u00f4ng th\u1ec3 t\u1eaft ti\u1ebfng b\u00e1o \u0111\u1ed9ng {model} v\u1edbi tr\u1ea1ng th\u00e1i CO \u0111\u01b0\u1ee3c b\u00e1o c\u00e1o."
+      "message": "Không thể tắt tiếng báo động {model} với trạng thái CO được báo cáo."
     }
   },
   "selector": {
@@ -1062,395 +1062,406 @@
     },
     "recording_media_days_order": {
       "options": {
-        "ascending": "T\u0103ng d\u1ea7n",
-        "descending": "Gi\u1ea3m d\u1ea7n"
+        "ascending": "Tăng dần",
+        "descending": "Giảm dần"
       }
     },
     "recording_media_clips_order": {
       "options": {
-        "ascending": "T\u0103ng d\u1ea7n",
-        "descending": "Gi\u1ea3m d\u1ea7n"
+        "ascending": "Tăng dần",
+        "descending": "Giảm dần"
       }
     },
     "recording_cache_mode": {
       "options": {
-        "playback_only": "Ch\u1ec9 ph\u00e1t l\u1ea1i",
-        "retained": "Gi\u1eef b\u1ea3n ghi c\u1ee5c b\u1ed9"
+        "playback_only": "Chỉ phát lại",
+        "retained": "Giữ bản ghi cục bộ"
       }
     },
     "force_arm_mode": {
       "options": {
-        "home": "\u1ede nh\u00e0",
-        "away": "V\u1eafng nh\u00e0"
+        "home": "Ở nhà",
+        "away": "Vắng nhà"
       }
     },
     "drill_alarm_type": {
       "options": {
-        "smoke": "Kh\u00f3i",
-        "co": "Di\u1ec5n t\u1eadp b\u00e1o \u0111\u1ed9ng carbon monoxide",
-        "gas": "Di\u1ec5n t\u1eadp b\u00e1o \u0111\u1ed9ng kh\u00ed \u0111\u1ed1t"
+        "smoke": "Khói",
+        "co": "Diễn tập báo động carbon monoxide",
+        "gas": "Diễn tập báo động khí đốt"
       }
     }
   },
   "services": {
     "start_fire_drill": {
-      "name": "B\u1eaft \u0111\u1ea7u di\u1ec5n t\u1eadp ch\u00e1y",
-      "description": "B\u1eaft \u0111\u1ea7u di\u1ec5n t\u1eadp qua \u0111\u1ea7u b\u00e1o t\u01b0\u01a1ng th\u00edch. C\u00e1c b\u00e1o \u0111\u1ed9ng li\u00ean k\u1ebft c\u00f3 th\u1ec3 k\u00eau; c\u1ea7n k\u1ebft n\u1ed1i \u0111\u00e1m m\u00e2y.",
+      "name": "Bắt đầu diễn tập cháy",
+      "description": "Bắt đầu diễn tập qua đầu báo tương thích. Các báo động liên kết có thể kêu; cần kết nối đám mây.",
       "fields": {
         "duration": {
-          "name": "Th\u1eddi l\u01b0\u1ee3ng theo gi\u00e2y",
-          "description": "Th\u1eddi l\u01b0\u1ee3ng theo gi\u00e2y: 30, 60, 90, 120, 180, 300."
+          "name": "Thời lượng theo giây",
+          "description": "Thời lượng theo giây: 30, 60, 90, 120, 180, 300."
         },
         "alarm_type": {
-          "name": "Lo\u1ea1i b\u00e1o \u0111\u1ed9ng",
-          "description": "Kh\u00f3i / CO / Kh\u00ed gas."
+          "name": "Loại báo động",
+          "description": "Khói / CO / Khí gas."
         }
       }
     },
     "stop_fire_drill": {
-      "name": "D\u1eebng di\u1ec5n t\u1eadp ch\u00e1y",
-      "description": "D\u1eebng di\u1ec5n t\u1eadp SBS50/SBS0A/Wi-Fi, kh\u00f4ng t\u1eaft b\u00e1o \u0111\u1ed9ng kh\u00f3i th\u1ef1c s\u1ef1.",
+      "name": "Dừng diễn tập cháy",
+      "description": "Dừng diễn tập SBS50/SBS0A/Wi-Fi, không tắt báo động khói thực sự.",
       "fields": {
         "alarm_type": {
-          "name": "Lo\u1ea1i b\u00e1o \u0111\u1ed9ng"
+          "name": "Loại báo động"
         }
       }
     },
     "set_night_schedule": {
-      "name": "Ch\u1ebf \u0111\u1ed9 ban \u0111\u00eam",
-      "description": "Ch\u1ebf \u0111\u1ed9 ban \u0111\u00eam: Tr\u1ea1ng th\u00e1i b\u1eadt; Gi\u1edd b\u1eaft \u0111\u1ea7u (HH:MM ho\u1eb7c HHMM); Gi\u1edd k\u1ebft th\u00fac (HH:MM ho\u1eb7c HHMM); Ng\u00e0y trong tu\u1ea7n (1 = Ch\u1ee7 nh\u1eadt, 7 = Th\u1ee9 b\u1ea3y).",
+      "name": "Chế độ ban đêm",
+      "description": "Chế độ ban đêm: Trạng thái bật; Giờ bắt đầu (HH:MM hoặc HHMM); Giờ kết thúc (HH:MM hoặc HHMM); Ngày trong tuần (1 = Chủ nhật, 7 = Thứ bảy).",
       "fields": {
         "enabled": {
-          "name": "Tr\u1ea1ng th\u00e1i b\u1eadt"
+          "name": "Trạng thái bật"
         },
         "start_time": {
-          "name": "Gi\u1edd b\u1eaft \u0111\u1ea7u (HH:MM ho\u1eb7c HHMM)"
+          "name": "Giờ bắt đầu (HH:MM hoặc HHMM)"
         },
         "end_time": {
-          "name": "Gi\u1edd k\u1ebft th\u00fac (HH:MM ho\u1eb7c HHMM)"
+          "name": "Giờ kết thúc (HH:MM hoặc HHMM)"
         },
         "days": {
-          "name": "Ng\u00e0y trong tu\u1ea7n (1 = Ch\u1ee7 nh\u1eadt, 7 = Th\u1ee9 b\u1ea3y)"
+          "name": "Ngày trong tuần (1 = Chủ nhật, 7 = Thứ bảy)"
         }
       }
     },
     "force_arm": {
       "fields": {
         "mode": {
-          "name": "Ch\u1ebf \u0111\u1ed9 b\u1eadt b\u1ea3o v\u1ec7"
+          "name": "Chế độ bật bảo vệ"
         }
       },
-      "name": "B\u1eaft bu\u1ed9c b\u1eadt b\u1ea3o v\u1ec7",
-      "description": "X\u00e1c nh\u1eadn y\u00eau c\u1ea7u b\u1eadt b\u1ea3o v\u1ec7 \u1edf ch\u1ebf \u0111\u1ed9 \u1ede nh\u00e0 ho\u1eb7c V\u1eafng nh\u00e0 \u0111ang ch\u1edd do b\u1ecb ch\u1eb7n b\u1edfi c\u00e1c c\u1ea3m bi\u1ebfn b\u00e1o m\u1edf. C\u00e1c c\u1ea3m bi\u1ebfn b\u00e1o m\u1edf s\u1ebd \u0111\u01b0\u1ee3c b\u1ecf qua."
+      "name": "Bắt buộc bật bảo vệ",
+      "description": "Xác nhận yêu cầu bật bảo vệ ở chế độ Ở nhà hoặc Vắng nhà đang chờ do bị chặn bởi các cảm biến báo mở. Các cảm biến báo mở sẽ được bỏ qua."
     },
     "force_arm_now": {
       "fields": {
         "mode": {
-          "name": "Ch\u1ebf \u0111\u1ed9 b\u1eadt b\u1ea3o v\u1ec7"
+          "name": "Chế độ bật bảo vệ"
         }
       },
-      "name": "B\u1eaft bu\u1ed9c b\u1eadt b\u1ea3o v\u1ec7 ngay",
-      "description": "B\u1eadt b\u1ea3o v\u1ec7 ngay \u1edf ch\u1ebf \u0111\u1ed9 \u1ede nh\u00e0 ho\u1eb7c V\u1eafng nh\u00e0, b\u1ecf qua c\u00e1c c\u1ea3m bi\u1ebfn b\u00e1o m\u1edf m\u00e0 kh\u00f4ng y\u00eau c\u1ea7u x\u00e1c nh\u1eadn."
+      "name": "Bắt buộc bật bảo vệ ngay",
+      "description": "Bật bảo vệ ngay ở chế độ Ở nhà hoặc Vắng nhà, bỏ qua các cảm biến báo mở mà không yêu cầu xác nhận."
     },
     "trigger_sos": {
-      "name": "K\u00edch ho\u1ea1t b\u00e1o \u0111\u1ed9ng SOS",
-      "description": "K\u00edch ho\u1ea1t ngay b\u00e1o \u0111\u1ed9ng SOS c\u1ee7a SBS50."
+      "name": "Kích hoạt báo động SOS",
+      "description": "Kích hoạt ngay báo động SOS của SBS50."
     },
     "cancel_sos": {
-      "name": "H\u1ee7y b\u00e1o \u0111\u1ed9ng SOS",
-      "description": "H\u1ee7y b\u00e1o \u0111\u1ed9ng SOS \u0111ang ho\u1ea1t \u0111\u1ed9ng c\u1ee7a SBS50."
+      "name": "Hủy báo động SOS",
+      "description": "Hủy báo động SOS đang hoạt động của SBS50."
     },
     "cancel_alarm": {
-      "name": "H\u1ee7y b\u00e1o \u0111\u1ed9ng \u0111ang ho\u1ea1t \u0111\u1ed9ng",
-      "description": "H\u1ee7y b\u00e1o \u0111\u1ed9ng c\u1ea3m bi\u1ebfn \u0111ang ho\u1ea1t \u0111\u1ed9ng c\u1ee7a SBS50."
+      "name": "Hủy báo động đang hoạt động",
+      "description": "Hủy báo động cảm biến đang hoạt động của SBS50."
     },
     "set_sos_sound": {
       "fields": {
         "audible": {
-          "name": "B\u00e1o \u0111\u1ed9ng SOS c\u00f3 \u00e2m thanh"
+          "name": "Báo động SOS có âm thanh"
         }
       },
-      "name": "\u0110\u1eb7t \u00e2m thanh SOS",
-      "description": "Ch\u1ecdn SOS ch\u1ec9 nh\u1ea5p nh\u00e1y \u0111\u00e8n hay \u0111\u1ed3ng th\u1eddi ph\u00e1t \u00e2m b\u00e1o."
+      "name": "Đặt âm thanh SOS",
+      "description": "Chọn SOS chỉ nhấp nháy đèn hay đồng thời phát âm báo."
     },
     "refresh_recordings": {
       "fields": {
         "entry_id": {
-          "name": "ID m\u1ee5c c\u1ea5u h\u00ecnh",
-          "description": "\u0110\u1ec3 tr\u1ed1ng \u0111\u1ec3 \u00e1p d\u1ee5ng cho t\u1ea5t c\u1ea3 t\u00e0i kho\u1ea3n X-Sense."
+          "name": "ID mục cấu hình",
+          "description": "Để trống để áp dụng cho tất cả tài khoản X-Sense."
         }
       },
-      "name": "L\u00e0m m\u1edbi b\u1ea3n ghi",
-      "description": "L\u00e0m m\u1edbi ch\u1ec9 m\u1ee5c b\u1ea3n ghi c\u1ee7a camera \u0111\u01b0\u1ee3c d\u00f9ng trong thanh b\u00ean v\u00e0 tr\u00ecnh duy\u1ec7t \u0111a ph\u01b0\u01a1ng ti\u1ec7n."
+      "name": "Làm mới bản ghi",
+      "description": "Làm mới chỉ mục bản ghi của camera được dùng trong thanh bên và trình duyệt đa phương tiện."
     },
     "cache_recordings": {
       "fields": {
         "entry_id": {
-          "name": "ID m\u1ee5c c\u1ea5u h\u00ecnh",
-          "description": "\u0110\u1ec3 tr\u1ed1ng \u0111\u1ec3 \u00e1p d\u1ee5ng cho t\u1ea5t c\u1ea3 t\u00e0i kho\u1ea3n X-Sense."
+          "name": "ID mục cấu hình",
+          "description": "Để trống để áp dụng cho tất cả tài khoản X-Sense."
         }
       },
-      "name": "L\u01b0u b\u1ea3n ghi v\u00e0o b\u1ed9 nh\u1edb \u0111\u1ec7m",
-      "description": "T\u1ea3i xu\u1ed1ng b\u1ea3n ghi c\u1ee7a camera \u0111\u1ec3 l\u01b0u tr\u1eef c\u1ee5c b\u1ed9. Y\u00eau c\u1ea7u ch\u1ebf \u0111\u1ed9 Gi\u1eef b\u1ea3n ghi c\u1ee5c b\u1ed9."
+      "name": "Lưu bản ghi vào bộ nhớ đệm",
+      "description": "Tải xuống bản ghi của camera để lưu trữ cục bộ. Yêu cầu chế độ Giữ bản ghi cục bộ."
     },
     "clear_recordings_cache": {
       "fields": {
         "entry_id": {
-          "name": "ID m\u1ee5c c\u1ea5u h\u00ecnh",
-          "description": "\u0110\u1ec3 tr\u1ed1ng \u0111\u1ec3 \u00e1p d\u1ee5ng cho t\u1ea5t c\u1ea3 t\u00e0i kho\u1ea3n X-Sense."
+          "name": "ID mục cấu hình",
+          "description": "Để trống để áp dụng cho tất cả tài khoản X-Sense."
         }
       },
-      "name": "X\u00f3a b\u1ed9 nh\u1edb \u0111\u1ec7m b\u1ea3n ghi",
-      "description": "X\u00f3a ch\u1ec9 m\u1ee5c b\u1ea3n ghi, video v\u00e0 \u1ea3nh thu nh\u1ecf c\u1ee5c b\u1ed9. B\u1ea3n ghi tr\u00ean \u0111\u00e1m m\u00e2y v\u00e0 th\u1ebb SD kh\u00f4ng thay \u0111\u1ed5i."
+      "name": "Xóa bộ nhớ đệm bản ghi",
+      "description": "Xóa chỉ mục bản ghi, video và ảnh thu nhỏ cục bộ. Bản ghi trên đám mây và thẻ SD không thay đổi."
     },
     "query_light_schedules": {
-      "name": "Truy v\u1ea5n l\u1ecbch \u0111\u00e8n",
-      "description": "Truy v\u1ea5n l\u1ecbch \u0111\u00e8n. Ch\u1ecdn c\u00f4ng t\u1eafc ngu\u1ed3n \u0111\u00e8n SBS50 l\u00e0m \u0111\u1ed1i t\u01b0\u1ee3ng."
+      "name": "Truy vấn lịch đèn",
+      "description": "Truy vấn lịch đèn. Chọn công tắc nguồn đèn SBS50 làm đối tượng."
     },
     "create_light_schedule": {
       "fields": {
         "name": {
-          "name": "T\u00ean hi\u1ec3n th\u1ecb"
+          "name": "Tên hiển thị"
         },
         "start_time": {
-          "name": "Gi\u1edd b\u1eaft \u0111\u1ea7u (HH:MM ho\u1eb7c HHMM)"
+          "name": "Giờ bắt đầu (HH:MM hoặc HHMM)"
         },
         "end_time": {
-          "name": "Gi\u1edd k\u1ebft th\u00fac (HH:MM ho\u1eb7c HHMM)"
+          "name": "Giờ kết thúc (HH:MM hoặc HHMM)"
         },
         "week_days": {
-          "name": "Ng\u00e0y trong tu\u1ea7n (1 = Ch\u1ee7 nh\u1eadt, 7 = Th\u1ee9 b\u1ea3y)"
+          "name": "Ngày trong tuần (1 = Chủ nhật, 7 = Thứ bảy)"
         },
         "enabled": {
-          "name": "Tr\u1ea1ng th\u00e1i b\u1eadt"
+          "name": "Trạng thái bật"
         },
         "time_zone": {
-          "name": "M\u00fai gi\u1edd"
+          "name": "Múi giờ"
         }
       },
-      "name": "T\u1ea1o l\u1ecbch \u0111\u00e8n",
-      "description": "T\u1ea1o l\u1ecbch \u0111\u00e8n. Ch\u1ecdn c\u00f4ng t\u1eafc ngu\u1ed3n \u0111\u00e8n SBS50 l\u00e0m \u0111\u1ed1i t\u01b0\u1ee3ng."
+      "name": "Tạo lịch đèn",
+      "description": "Tạo lịch đèn. Chọn công tắc nguồn đèn SBS50 làm đối tượng."
     },
     "update_light_schedule": {
       "fields": {
         "schedule_id": {
-          "name": "M\u00e3 \u0111\u1ecbnh danh l\u1ecbch"
+          "name": "Mã định danh lịch"
         },
         "start_time": {
-          "name": "Gi\u1edd b\u1eaft \u0111\u1ea7u (HH:MM ho\u1eb7c HHMM)"
+          "name": "Giờ bắt đầu (HH:MM hoặc HHMM)"
         },
         "end_time": {
-          "name": "Gi\u1edd k\u1ebft th\u00fac (HH:MM ho\u1eb7c HHMM)"
+          "name": "Giờ kết thúc (HH:MM hoặc HHMM)"
         },
         "week_days": {
-          "name": "Ng\u00e0y trong tu\u1ea7n (1 = Ch\u1ee7 nh\u1eadt, 7 = Th\u1ee9 b\u1ea3y)"
+          "name": "Ngày trong tuần (1 = Chủ nhật, 7 = Thứ bảy)"
         },
         "enabled": {
-          "name": "Tr\u1ea1ng th\u00e1i b\u1eadt"
+          "name": "Trạng thái bật"
         },
         "time_zone": {
-          "name": "M\u00fai gi\u1edd"
+          "name": "Múi giờ"
         }
       },
-      "name": "C\u1eadp nh\u1eadt l\u1ecbch \u0111\u00e8n",
-      "description": "C\u1eadp nh\u1eadt l\u1ecbch \u0111\u00e8n. Ch\u1ecdn c\u00f4ng t\u1eafc ngu\u1ed3n \u0111\u00e8n SBS50 l\u00e0m \u0111\u1ed1i t\u01b0\u1ee3ng."
+      "name": "Cập nhật lịch đèn",
+      "description": "Cập nhật lịch đèn. Chọn công tắc nguồn đèn SBS50 làm đối tượng."
     },
     "rename_light_schedule": {
       "fields": {
         "schedule_id": {
-          "name": "M\u00e3 \u0111\u1ecbnh danh l\u1ecbch"
+          "name": "Mã định danh lịch"
         },
         "name": {
-          "name": "T\u00ean hi\u1ec3n th\u1ecb"
+          "name": "Tên hiển thị"
         }
       },
-      "name": "\u0110\u1ed5i t\u00ean l\u1ecbch \u0111\u00e8n",
-      "description": "\u0110\u1ed5i t\u00ean l\u1ecbch \u0111\u00e8n. Ch\u1ecdn c\u00f4ng t\u1eafc ngu\u1ed3n \u0111\u00e8n SBS50 l\u00e0m \u0111\u1ed1i t\u01b0\u1ee3ng."
+      "name": "Đổi tên lịch đèn",
+      "description": "Đổi tên lịch đèn. Chọn công tắc nguồn đèn SBS50 làm đối tượng."
     },
     "delete_light_schedule": {
       "fields": {
         "schedule_id": {
-          "name": "M\u00e3 \u0111\u1ecbnh danh l\u1ecbch"
+          "name": "Mã định danh lịch"
         }
       },
-      "name": "X\u00f3a l\u1ecbch \u0111\u00e8n",
-      "description": "X\u00f3a l\u1ecbch \u0111\u00e8n. Ch\u1ecdn c\u00f4ng t\u1eafc ngu\u1ed3n \u0111\u00e8n SBS50 l\u00e0m \u0111\u1ed1i t\u01b0\u1ee3ng."
+      "name": "Xóa lịch đèn",
+      "description": "Xóa lịch đèn. Chọn công tắc nguồn đèn SBS50 làm đối tượng."
     },
     "query_mailbox_schedules": {
-      "name": "Nh\u1eafc nh\u1edf th\u01b0 (SMA0A): Query mailbox schedules",
-      "description": "Nh\u1eafc nh\u1edf th\u01b0 (SMA0A). Query schedules. Target the SMA0A Mail Notice switch."
+      "name": "Nhắc nhở thư (SMA0A): Query mailbox schedules",
+      "description": "Nhắc nhở thư (SMA0A). Query schedules. Target the SMA0A Mail Notice switch."
     },
     "create_mailbox_schedule": {
-      "name": "Nh\u1eafc nh\u1edf th\u01b0 (SMA0A): Create mailbox schedule",
-      "description": "Nh\u1eafc nh\u1edf th\u01b0 (SMA0A). Create a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "Nhắc nhở thư (SMA0A): Create mailbox schedule",
+      "description": "Nhắc nhở thư (SMA0A). Create a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "name": {
-          "name": "T\u00ean hi\u1ec3n th\u1ecb"
+          "name": "Tên hiển thị"
         },
         "start_time": {
-          "name": "Gi\u1edd b\u1eaft \u0111\u1ea7u (HH:MM ho\u1eb7c HHMM)"
+          "name": "Giờ bắt đầu (HH:MM hoặc HHMM)"
         },
         "end_time": {
-          "name": "Gi\u1edd k\u1ebft th\u00fac (HH:MM ho\u1eb7c HHMM)"
+          "name": "Giờ kết thúc (HH:MM hoặc HHMM)"
         },
         "week_days": {
-          "name": "Ng\u00e0y trong tu\u1ea7n (1 = Ch\u1ee7 nh\u1eadt, 7 = Th\u1ee9 b\u1ea3y)"
+          "name": "Ngày trong tuần (1 = Chủ nhật, 7 = Thứ bảy)"
         },
         "enabled": {
-          "name": "Tr\u1ea1ng th\u00e1i b\u1eadt"
+          "name": "Trạng thái bật"
         },
         "time_zone": {
-          "name": "M\u00fai gi\u1edd"
+          "name": "Múi giờ"
         }
       }
     },
     "update_mailbox_schedule": {
-      "name": "Nh\u1eafc nh\u1edf th\u01b0 (SMA0A): Update mailbox schedule",
-      "description": "Nh\u1eafc nh\u1edf th\u01b0 (SMA0A). Update a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "Nhắc nhở thư (SMA0A): Update mailbox schedule",
+      "description": "Nhắc nhở thư (SMA0A). Update a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "schedule_id": {
-          "name": "M\u00e3 \u0111\u1ecbnh danh l\u1ecbch"
+          "name": "Mã định danh lịch"
         },
         "start_time": {
-          "name": "Gi\u1edd b\u1eaft \u0111\u1ea7u (HH:MM ho\u1eb7c HHMM)"
+          "name": "Giờ bắt đầu (HH:MM hoặc HHMM)"
         },
         "end_time": {
-          "name": "Gi\u1edd k\u1ebft th\u00fac (HH:MM ho\u1eb7c HHMM)"
+          "name": "Giờ kết thúc (HH:MM hoặc HHMM)"
         },
         "week_days": {
-          "name": "Ng\u00e0y trong tu\u1ea7n (1 = Ch\u1ee7 nh\u1eadt, 7 = Th\u1ee9 b\u1ea3y)"
+          "name": "Ngày trong tuần (1 = Chủ nhật, 7 = Thứ bảy)"
         },
         "enabled": {
-          "name": "Tr\u1ea1ng th\u00e1i b\u1eadt"
+          "name": "Trạng thái bật"
         },
         "time_zone": {
-          "name": "M\u00fai gi\u1edd"
+          "name": "Múi giờ"
         }
       }
     },
     "rename_mailbox_schedule": {
-      "name": "Nh\u1eafc nh\u1edf th\u01b0 (SMA0A): Rename mailbox schedule",
-      "description": "Nh\u1eafc nh\u1edf th\u01b0 (SMA0A). Rename a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "Nhắc nhở thư (SMA0A): Rename mailbox schedule",
+      "description": "Nhắc nhở thư (SMA0A). Rename a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "schedule_id": {
-          "name": "M\u00e3 \u0111\u1ecbnh danh l\u1ecbch"
+          "name": "Mã định danh lịch"
         },
         "name": {
-          "name": "T\u00ean hi\u1ec3n th\u1ecb"
+          "name": "Tên hiển thị"
         }
       }
     },
     "delete_mailbox_schedule": {
-      "name": "Nh\u1eafc nh\u1edf th\u01b0 (SMA0A): Delete mailbox schedule",
-      "description": "Nh\u1eafc nh\u1edf th\u01b0 (SMA0A). Delete a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "Nhắc nhở thư (SMA0A): Delete mailbox schedule",
+      "description": "Nhắc nhở thư (SMA0A). Delete a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "schedule_id": {
-          "name": "M\u00e3 \u0111\u1ecbnh danh l\u1ecbch"
+          "name": "Mã định danh lịch"
         }
       }
     },
     "query_light_groups": {
-      "name": "Truy v\u1ea5n nh\u00f3m \u0111\u00e8n",
-      "description": "Truy v\u1ea5n nh\u00f3m \u0111\u00e8n. Ch\u1ecdn c\u00f4ng t\u1eafc ngu\u1ed3n \u0111\u00e8n SBS50 l\u00e0m \u0111\u1ed1i t\u01b0\u1ee3ng."
+      "name": "Truy vấn nhóm đèn",
+      "description": "Truy vấn nhóm đèn. Chọn công tắc nguồn đèn SBS50 làm đối tượng."
     },
     "create_light_group": {
       "fields": {
         "name": {
-          "name": "T\u00ean hi\u1ec3n th\u1ecb"
+          "name": "Tên hiển thị"
         }
       },
-      "name": "T\u1ea1o nh\u00f3m \u0111\u00e8n",
-      "description": "T\u1ea1o nh\u00f3m \u0111\u00e8n. Ch\u1ecdn c\u00f4ng t\u1eafc ngu\u1ed3n \u0111\u00e8n SBS50 l\u00e0m \u0111\u1ed1i t\u01b0\u1ee3ng."
+      "name": "Tạo nhóm đèn",
+      "description": "Tạo nhóm đèn. Chọn công tắc nguồn đèn SBS50 làm đối tượng."
     },
     "rename_light_group": {
       "fields": {
         "group_id": {
-          "name": "M\u00e3 \u0111\u1ecbnh danh nh\u00f3m"
+          "name": "Mã định danh nhóm"
         },
         "name": {
-          "name": "T\u00ean hi\u1ec3n th\u1ecb"
+          "name": "Tên hiển thị"
         }
       },
-      "name": "\u0110\u1ed5i t\u00ean nh\u00f3m \u0111\u00e8n",
-      "description": "\u0110\u1ed5i t\u00ean nh\u00f3m \u0111\u00e8n. Ch\u1ecdn c\u00f4ng t\u1eafc ngu\u1ed3n \u0111\u00e8n SBS50 l\u00e0m \u0111\u1ed1i t\u01b0\u1ee3ng."
+      "name": "Đổi tên nhóm đèn",
+      "description": "Đổi tên nhóm đèn. Chọn công tắc nguồn đèn SBS50 làm đối tượng."
     },
     "update_light_group_timer": {
       "fields": {
         "group_id": {
-          "name": "M\u00e3 \u0111\u1ecbnh danh nh\u00f3m"
+          "name": "Mã định danh nhóm"
         },
         "timer": {
-          "name": "Lo\u1ea1i b\u1ed9 h\u1eb9n gi\u1edd (pirTime ho\u1eb7c appTime)"
+          "name": "Loại bộ hẹn giờ (pirTime hoặc appTime)"
         },
         "value": {
-          "name": "Gi\u00e1 tr\u1ecb b\u1ed9 h\u1eb9n gi\u1edd"
+          "name": "Giá trị bộ hẹn giờ"
         }
       },
-      "name": "C\u1eadp nh\u1eadt b\u1ed9 h\u1eb9n gi\u1edd nh\u00f3m \u0111\u00e8n",
-      "description": "C\u1eadp nh\u1eadt b\u1ed9 h\u1eb9n gi\u1edd nh\u00f3m \u0111\u00e8n. Ch\u1ecdn c\u00f4ng t\u1eafc ngu\u1ed3n \u0111\u00e8n SBS50 l\u00e0m \u0111\u1ed1i t\u01b0\u1ee3ng."
+      "name": "Cập nhật bộ hẹn giờ nhóm đèn",
+      "description": "Cập nhật bộ hẹn giờ nhóm đèn. Chọn công tắc nguồn đèn SBS50 làm đối tượng."
     },
     "bind_light_group": {
       "fields": {
         "name": {
-          "name": "T\u00ean hi\u1ec3n th\u1ecb"
+          "name": "Tên hiển thị"
         },
         "device_ids": {
-          "name": "M\u00e3 \u0111\u1ecbnh danh thi\u1ebft b\u1ecb"
+          "name": "Mã định danh thiết bị"
         }
       },
-      "name": "Li\u00ean k\u1ebft nh\u00f3m \u0111\u00e8n",
-      "description": "Li\u00ean k\u1ebft nh\u00f3m \u0111\u00e8n. Ch\u1ecdn c\u00f4ng t\u1eafc ngu\u1ed3n \u0111\u00e8n SBS50 l\u00e0m \u0111\u1ed1i t\u01b0\u1ee3ng."
+      "name": "Liên kết nhóm đèn",
+      "description": "Liên kết nhóm đèn. Chọn công tắc nguồn đèn SBS50 làm đối tượng."
     },
     "delete_light_group": {
       "fields": {
         "group_id": {
-          "name": "M\u00e3 \u0111\u1ecbnh danh nh\u00f3m"
+          "name": "Mã định danh nhóm"
         }
       },
-      "name": "X\u00f3a nh\u00f3m \u0111\u00e8n",
-      "description": "X\u00f3a nh\u00f3m \u0111\u00e8n. Ch\u1ecdn c\u00f4ng t\u1eafc ngu\u1ed3n \u0111\u00e8n SBS50 l\u00e0m \u0111\u1ed1i t\u01b0\u1ee3ng."
+      "name": "Xóa nhóm đèn",
+      "description": "Xóa nhóm đèn. Chọn công tắc nguồn đèn SBS50 làm đối tượng."
     },
     "remove_light_group_devices": {
       "fields": {
         "device_ids": {
-          "name": "M\u00e3 \u0111\u1ecbnh danh thi\u1ebft b\u1ecb"
+          "name": "Mã định danh thiết bị"
         }
       },
-      "name": "X\u00f3a thi\u1ebft b\u1ecb kh\u1ecfi nh\u00f3m \u0111\u00e8n",
-      "description": "X\u00f3a thi\u1ebft b\u1ecb kh\u1ecfi nh\u00f3m \u0111\u00e8n. Ch\u1ecdn c\u00f4ng t\u1eafc ngu\u1ed3n \u0111\u00e8n SBS50 l\u00e0m \u0111\u1ed1i t\u01b0\u1ee3ng."
+      "name": "Xóa thiết bị khỏi nhóm đèn",
+      "description": "Xóa thiết bị khỏi nhóm đèn. Chọn công tắc nguồn đèn SBS50 làm đối tượng."
     },
     "set_light_group_power": {
       "fields": {
         "group_id": {
-          "name": "M\u00e3 \u0111\u1ecbnh danh nh\u00f3m"
+          "name": "Mã định danh nhóm"
         },
         "device_ids": {
-          "name": "S\u1ed1 s\u00ea-ri thi\u1ebft b\u1ecb"
+          "name": "Số sê-ri thiết bị"
         },
         "enabled": {
-          "name": "Tr\u1ea1ng th\u00e1i b\u1eadt"
+          "name": "Trạng thái bật"
         }
       },
-      "name": "\u0110\u1eb7t tr\u1ea1ng th\u00e1i ngu\u1ed3n nh\u00f3m \u0111\u00e8n",
-      "description": "\u0110\u1eb7t tr\u1ea1ng th\u00e1i ngu\u1ed3n nh\u00f3m \u0111\u00e8n. Ch\u1ecdn c\u00f4ng t\u1eafc ngu\u1ed3n \u0111\u00e8n SBS50 l\u00e0m \u0111\u1ed1i t\u01b0\u1ee3ng."
+      "name": "Đặt trạng thái nguồn nhóm đèn",
+      "description": "Đặt trạng thái nguồn nhóm đèn. Chọn công tắc nguồn đèn SBS50 làm đối tượng."
     }
   },
   "issues": {
     "unprovided_backup_entities": {
-      "title": "Ki\u1ec3m tra c\u00e1c th\u1ef1c th\u1ec3 X-Sense \u0111\u00e3 nh\u1eadp",
-      "description": "C\u00e1c th\u1ef1c th\u1ec3 n\u00e0y kh\u00f4ng kh\u1ea3 d\u1ee5ng khi nh\u1eadp. C\u00e0i \u0111\u1eb7t v\u00e0 tham chi\u1ebfu c\u1ee7a ch\u00fang \u0111\u00e3 \u0111\u01b0\u1ee3c gi\u1eef l\u1ea1i:\n\n{entities}\n\nKi\u1ec3m tra c\u00e1c t\u1ef1 \u0111\u1ed9ng h\u00f3a, t\u1eadp l\u1ec7nh v\u00e0 b\u1ea3ng \u0111i\u1ec1u khi\u1ec3n li\u00ean quan. N\u1ebfu kh\u00f4ng c\u1ea7n n\u1eefa, h\u00e3y t\u1ef1 x\u00f3a trong C\u00e0i \u0111\u1eb7t > Thi\u1ebft b\u1ecb v\u00e0 d\u1ecbch v\u1ee5 > Th\u1ef1c th\u1ec3. Vi\u1ec7c x\u00f3a kh\u00f4ng c\u1eadp nh\u1eadt tham chi\u1ebfu. Kh\u00f4ng c\u00f3 g\u00ec b\u1ecb x\u00f3a t\u1ef1 \u0111\u1ed9ng."
+      "title": "Kiểm tra các thực thể X-Sense đã nhập",
+      "description": "Các thực thể này không khả dụng khi nhập. Cài đặt và tham chiếu của chúng đã được giữ lại:\n\n{entities}\n\nKiểm tra các tự động hóa, tập lệnh và bảng điều khiển liên quan. Nếu không cần nữa, hãy tự xóa trong Cài đặt > Thiết bị và dịch vụ > Thực thể. Việc xóa không cập nhật tham chiếu. Không có gì bị xóa tự động."
+    },
+    "not_imported_devices": {
+      "title": "Remove X-Sense devices no longer imported",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Remove devices no longer imported",
+            "description": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+          }
+        }
+      }
     }
   },
   "config_panel": {
     "media": {
-      "recordings_title": "B\u1ea3n ghi X-Sense",
-      "no_cached_recordings": "Ch\u01b0a t\u00ecm th\u1ea5y b\u1ea3n ghi \u0111\u01b0\u1ee3c l\u01b0u trong b\u1ed9 nh\u1edb \u0111\u1ec7m",
-      "no_clips": "Kh\u00f4ng c\u00f3 \u0111o\u1ea1n video",
-      "no_sd_cameras": "Kh\u00f4ng t\u00ecm th\u1ea5y camera X-Sense h\u1ed7 tr\u1ee3 ghi v\u00e0o th\u1ebb SD.",
-      "stale_cache": "\u0110ang s\u1eed d\u1ee5ng b\u1ed9 nh\u1edb \u0111\u1ec7m b\u1ea3n ghi \u0111\u00e3 c\u0169: {error}",
-      "refresh_failed": "Kh\u00f4ng th\u1ec3 l\u00e0m m\u1edbi b\u1ea3n ghi X-Sense: {error}",
-      "not_configured": "Kh\u00f4ng c\u00f3 t\u00e0i kho\u1ea3n X-Sense n\u00e0o \u0111\u01b0\u1ee3c \u0111\u1ecbnh c\u1ea5u h\u00ecnh.",
-      "no_cameras_found_sentence": "Kh\u00f4ng t\u00ecm th\u1ea5y m\u00e1y \u1ea3nh."
+      "recordings_title": "Bản ghi X-Sense",
+      "no_cached_recordings": "Chưa tìm thấy bản ghi được lưu trong bộ nhớ đệm",
+      "no_clips": "Không có đoạn video",
+      "no_sd_cameras": "Không tìm thấy camera X-Sense hỗ trợ ghi vào thẻ SD.",
+      "stale_cache": "Đang sử dụng bộ nhớ đệm bản ghi đã cũ: {error}",
+      "refresh_failed": "Không thể làm mới bản ghi X-Sense: {error}",
+      "not_configured": "Không có tài khoản X-Sense nào được định cấu hình.",
+      "no_cameras_found_sentence": "Không tìm thấy máy ảnh."
     }
   }
 }

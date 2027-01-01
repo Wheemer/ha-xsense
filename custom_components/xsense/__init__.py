@@ -60,7 +60,7 @@ from .recordings_media import (
     async_unregister_recording_services,
     async_unregister_recordings_media_source,
 )
-from .repairs import async_check_stale_camera_blueprints, async_track_unprovided_entities, unprovided_registry_ids
+from .repairs import async_check_stale_camera_blueprints, async_sync_absent_import_device_repair, async_track_unprovided_entities, unprovided_registry_ids
 
 PLATFORMS: list[Platform] = [
     Platform.ALARM_CONTROL_PANEL,
@@ -817,6 +817,7 @@ async def _async_run_startup_maintenance(
     )
     _remove_obsolete_device_metadata(hass, coordinator.data, entry)
     _migrate_legacy_none_entity_ids(hass, entry)
+    await async_sync_absent_import_device_repair(hass, entry, coordinator)
     await async_check_stale_camera_blueprints(hass)
 
 

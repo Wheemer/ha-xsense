@@ -1439,6 +1439,17 @@
     "unprovided_backup_entities": {
       "title": "Tinjau entitas X-Sense yang diimpor",
       "description": "Entitas ini tidak tersedia saat diimpor. Pengaturan dan referensinya telah dipertahankan:\n\n{entities}\n\nPeriksa otomatisasi, skrip, dan dasbor terkait. Hapus sendiri entitas yang tidak diperlukan melalui Pengaturan > Perangkat dan layanan > Entitas. Penghapusan tidak memperbarui referensi. Tidak ada yang dihapus secara otomatis."
+    },
+    "not_imported_devices": {
+      "title": "Remove X-Sense devices no longer imported",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Remove devices no longer imported",
+            "description": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+          }
+        }
+      }
     }
   },
   "config_panel": {

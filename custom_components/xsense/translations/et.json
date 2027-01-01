@@ -2,15 +2,15 @@
   "config": {
     "abort": {
       "already_configured": "Seade on juba konfigureeritud",
-      "reauth_successful": "Taasautentimine \u00f5nnestus",
-      "reconfigure_successful": "\u00dcmberseadistamine \u00f5nnestus",
+      "reauth_successful": "Taasautentimine õnnestus",
+      "reconfigure_successful": "Ümberseadistamine õnnestus",
       "unique_id_mismatch": "Logi sisse selle kirjega seotud X-Sense'i kontoga."
     },
     "error": {
-      "cannot_connect": "\u00dchenduse loomine eba\u00f5nnestus",
+      "cannot_connect": "Ühenduse loomine ebaõnnestus",
       "invalid_auth": "Kehtetu autentimine",
       "unknown": "Ootamatu viga",
-      "house_required": "Valige v\u00e4hemalt \u00fcks kodu."
+      "house_required": "Valige vähemalt üks kodu."
     },
     "step": {
       "reauth_confirm": {
@@ -21,7 +21,7 @@
         }
       },
       "reconfigure": {
-        "description": "V\u00e4rskendage selle integratsiooni poolt kasutatavat X-Sense kontot.",
+        "description": "Värskendage selle integratsiooni poolt kasutatavat X-Sense kontot.",
         "data": {
           "email": "E-mail",
           "password": "Parool"
@@ -45,34 +45,34 @@
   "options": {
     "step": {
       "init": {
-        "description": "Vaikimisi kasutatakse ainult taasesitust: salvestised edastatakse esitamise ajal Home Assistanti kaudu ilma terveid klippe s\u00e4ilitamata. Klippide hoidmiseks Home Assistanti meedias m\u00e4\u00e4ratud vanuse- ja mahupiirangutega valige kohalike salvestiste s\u00e4ilitamine. Tausts\u00fcnkroonimine t\u00f6\u00f6tab ainult s\u00e4ilitamisre\u017eiimis.",
+        "description": "Vaikimisi kasutatakse ainult taasesitust: salvestised edastatakse esitamise ajal Home Assistanti kaudu ilma terveid klippe säilitamata. Klippide hoidmiseks Home Assistanti meedias määratud vanuse- ja mahupiirangutega valige kohalike salvestiste säilitamine. Taustsünkroonimine töötab ainult säilitamisrežiimis.",
         "data": {
-          "recording_media_sync_enabled": "Salvestusmeediumi s\u00fcnkroonimine",
-          "recording_media_sync_hours": "Taustal s\u00fcnkroonimise intervall",
-          "recording_media_storage_path": "Salvestamise vahem\u00e4lu kaust",
+          "recording_media_sync_enabled": "Salvestusmeediumi sünkroonimine",
+          "recording_media_sync_hours": "Taustal sünkroonimise intervall",
+          "recording_media_storage_path": "Salvestamise vahemälu kaust",
           "recording_notification_quality": "Teavituste salvestamise kvaliteet",
-          "recording_media_days_order": "Salvestusp\u00e4eva tellimus",
+          "recording_media_days_order": "Salvestuspäeva tellimus",
           "recording_media_clips_order": "Klipi salvestamise tellimus",
-          "recording_cache_retention_days": "Salvestamise vahem\u00e4lu s\u00e4ilitamine",
-          "recording_cache_max_size_mb": "Salvestamise vahem\u00e4lu maksimaalne suurus",
-          "recording_cache_mode": "Salvestiste talletusre\u017eiim"
+          "recording_cache_retention_days": "Salvestamise vahemälu säilitamine",
+          "recording_cache_max_size_mb": "Salvestamise vahemälu maksimaalne suurus",
+          "recording_cache_mode": "Salvestiste talletusrežiim"
         },
         "data_description": {
-          "recording_media_sync_enabled": "Salvestage hiljutised salvestised automaatselt vahem\u00e4llu. See kasutab salvestusruumi ja v\u00f5ib kaameraid sagedamini \u00e4ratada.",
-          "recording_media_sync_hours": "Kui tihti peaks k\u00e4ima tavaline tausta j\u00e4rels\u00fcnkroonimine. Kui s\u00fcnkroonimine on lubatud, kontrollitakse hiljutisi salvestisi iga paari minuti j\u00e4rel.",
-          "recording_media_storage_path": "Kasutage /media all olevat kausta. Siia salvestatakse uued vahem\u00e4llu salvestatud videod ja pisipildid.",
-          "recording_notification_quality": "HD eelistab suurema eraldusv\u00f5imega salvestiste URL-e. SD eelistab standardlahutust, kui X-Sense seda pakub.",
-          "recording_media_days_order": "Valige, kas salvestiste vaatajas kuvatakse esimesena uuemad v\u00f5i vanemad p\u00e4evad.",
-          "recording_media_clips_order": "Valige, kas iga p\u00e4ev kuvatakse esimesena uuemad v\u00f5i vanemad klipid.",
-          "recording_cache_retention_days": "Kustutage kohalikud vahem\u00e4llu salvestatud salvestised p\u00e4rast seda mitut p\u00e4eva. X-Sense pilve ja SD-kaardi salvestusi ei muudeta.",
-          "recording_cache_max_size_mb": "Kohaliku vahem\u00e4lu maksimaalne maht MB. Kui limiit on t\u00e4is, eemaldatakse k\u00f5igepealt viimati vaadatud salvestised.",
-          "recording_cache_mode": "Ainult taasesitus edastab HLS-meedia n\u00f5udmisel Home Assistanti kaudu ilma terveid klippe s\u00e4ilitamata. S\u00e4ilitamisre\u017eiim hoiab kohalikke koopiaid allolevate piirangute j\u00e4rgi."
+          "recording_media_sync_enabled": "Salvestage hiljutised salvestised automaatselt vahemällu. See kasutab salvestusruumi ja võib kaameraid sagedamini äratada.",
+          "recording_media_sync_hours": "Kui tihti peaks käima tavaline tausta järelsünkroonimine. Kui sünkroonimine on lubatud, kontrollitakse hiljutisi salvestisi iga paari minuti järel.",
+          "recording_media_storage_path": "Kasutage /media all olevat kausta. Siia salvestatakse uued vahemällu salvestatud videod ja pisipildid.",
+          "recording_notification_quality": "HD eelistab suurema eraldusvõimega salvestiste URL-e. SD eelistab standardlahutust, kui X-Sense seda pakub.",
+          "recording_media_days_order": "Valige, kas salvestiste vaatajas kuvatakse esimesena uuemad või vanemad päevad.",
+          "recording_media_clips_order": "Valige, kas iga päev kuvatakse esimesena uuemad või vanemad klipid.",
+          "recording_cache_retention_days": "Kustutage kohalikud vahemällu salvestatud salvestised pärast seda mitut päeva. X-Sense pilve ja SD-kaardi salvestusi ei muudeta.",
+          "recording_cache_max_size_mb": "Kohaliku vahemälu maksimaalne maht MB. Kui limiit on täis, eemaldatakse kõigepealt viimati vaadatud salvestised.",
+          "recording_cache_mode": "Ainult taasesitus edastab HLS-meedia nõudmisel Home Assistanti kaudu ilma terveid klippe säilitamata. Säilitamisrežiim hoiab kohalikke koopiaid allolevate piirangute järgi."
         },
         "menu_options": {
           "backup": "Varukoopia",
           "recordings": "Salvestised",
           "local_mqtt": "Kohalik MQTT (SBS50)",
-          "local_mqtt_device": "Seadme \u00fchendus",
+          "local_mqtt_device": "Seadme ühendus",
           "homes": "Kodud"
         }
       },
@@ -84,11 +84,11 @@
         }
       },
       "confirm_recording_media_storage_path": {
-        "description": "Salvestamise vahem\u00e4lu kaust muudetakse kaustast `{old_path}` kaustaks `{new_path}`. Olemasolevaid vahem\u00e4llu salvestatud videoid ja pisipilte ei teisaldata automaatselt. Kui soovite, et vanad vahem\u00e4llu salvestatud salvestised j\u00e4\u00e4ksid k\u00e4ttesaadavaks, teisaldage esmalt olemasolevad kaustad `hls`, `videos` ja `thumbs`."
+        "description": "Salvestamise vahemälu kaust muudetakse kaustast `{old_path}` kaustaks `{new_path}`. Olemasolevaid vahemällu salvestatud videoid ja pisipilte ei teisaldata automaatselt. Kui soovite, et vanad vahemällu salvestatud salvestised jääksid kättesaadavaks, teisaldage esmalt olemasolevad kaustad `hls`, `videos` ja `thumbs`."
       },
       "local_mqtt": {
         "title": "Kohalik MQTT (SBS50)",
-        "description": "Ainult kohalik MQTT kehtib selle SBS50 toetatud anduritele. Nende ainult pilves saadaval olevad juhtfunktsioonid ja n\u00e4idud pole k\u00e4ttesaadavad; teised jaamad ja kaamerad s\u00e4ilitavad pilve\u00fchenduse.",
+        "description": "Ainult kohalik MQTT kehtib selle SBS50 toetatud anduritele. Nende ainult pilves saadaval olevad juhtfunktsioonid ja näidud pole kättesaadavad; teised jaamad ja kaamerad säilitavad pilveühenduse.",
         "data": {
           "station": "Tugijaam",
           "change_broker": "Muuda salvestatud maakleri seadeid",
@@ -105,7 +105,7 @@
       },
       "local_mqtt_broker": {
         "title": "Kohalik MQTT (SBS50)",
-        "description": "Kasuta SBS50-le k\u00e4ttesaadavat IPv4-aadressi ja porti ning selle maaklerikontot. Mosquitto puhul kasuta Home Assistanti hosti LAN-aadressi ja v\u00f5rgu seadetes avaldatud porti.",
+        "description": "Kasuta SBS50-le kättesaadavat IPv4-aadressi ja porti ning selle maaklerikontot. Mosquitto puhul kasuta Home Assistanti hosti LAN-aadressi ja võrgu seadetes avaldatud porti.",
         "data": {
           "host": "Maakleri IPv4-aadress",
           "port": "Maakleri port",
@@ -115,7 +115,7 @@
       },
       "local_mqtt_done": {
         "title": "Kohalik MQTT",
-        "description": "SBS50 kinnitas seadete salvestamise. Kontrolli selle MQTT \u00fchendust X-Sense'i rakenduses."
+        "description": "SBS50 kinnitas seadete salvestamise. Kontrolli selle MQTT ühendust X-Sense'i rakenduses."
       },
       "local_mqtt_device": {
         "title": "Vali andur",
@@ -124,8 +124,8 @@
         }
       },
       "local_mqtt_transport": {
-        "title": "Seadme \u00fchendus",
-        "description": "Ainult kohalik MQTT kehtib selle SBS50 toetatud anduritele. Nende ainult pilves saadaval olevad juhtfunktsioonid ja n\u00e4idud pole k\u00e4ttesaadavad; teised jaamad ja kaamerad s\u00e4ilitavad pilve\u00fchenduse.",
+        "title": "Seadme ühendus",
+        "description": "Ainult kohalik MQTT kehtib selle SBS50 toetatud anduritele. Nende ainult pilves saadaval olevad juhtfunktsioonid ja näidud pole kättesaadavad; teised jaamad ja kaamerad säilitavad pilveühenduse.",
         "data": {
           "local_only": "Kasuta ainult kohalikku MQTT-d"
         }
@@ -134,40 +134,40 @@
         "data": {
           "house_ids": "Kodud"
         },
-        "description": "Valige, millised X-Sense'i kodud j\u00e4\u00e4vad Home Assistantis saadaval."
+        "description": "Valige, millised X-Sense'i kodud jäävad Home Assistantis saadaval."
       }
     },
     "error": {
-      "local_mqtt_unavailable": "\u00dchenda Home Assistanti MQTT-integratsioon esmalt maakleriga.",
-      "local_mqtt_station_not_connected": "SBS50 pole veel teatanud \u00fchendusest MQTT vahendajaga. Selle andurid kasutavad endiselt pilve. Proovi p\u00e4rast \u00fchenduse loomist uuesti.",
+      "local_mqtt_unavailable": "Ühenda Home Assistanti MQTT-integratsioon esmalt maakleriga.",
+      "local_mqtt_station_not_connected": "SBS50 pole veel teatanud ühendusest MQTT vahendajaga. Selle andurid kasutavad endiselt pilve. Proovi pärast ühenduse loomist uuesti.",
       "local_mqtt_invalid_host": "Sisesta maakleri IPv4-aadress, mitte hostinimi ega URL.",
       "invalid_recording_media_path": "Kasutage /media all olevat kausta.",
-      "local_mqtt_failed": "Kohaliku MQTT seadistamine eba\u00f5nnestus.",
-      "local_mqtt_settings_cloud_required": "SBS50 seadistamine n\u00f5uab \u00fchendatud X-Sense'i pilve MQTT-seanssi.",
+      "local_mqtt_failed": "Kohaliku MQTT seadistamine ebaõnnestus.",
+      "local_mqtt_settings_cloud_required": "SBS50 seadistamine nõuab ühendatud X-Sense'i pilve MQTT-seanssi.",
       "local_mqtt_settings_pending": "SBS50 seadistuse muudatus ootab juba kinnitust.",
-      "local_mqtt_settings_disconnected": "X-Sense'i pilve MQTT-\u00fchendus katkes enne seadistuse salvestamist.",
-      "local_mqtt_broker_rejected": "SBS50 l\u00fckkas maakleri seadistuse tagasi.",
-      "local_mqtt_broker_unconfirmed": "SBS50 ei kinnitanud maakleri seadistust v\u00f5i \u00fchendust.",
-      "local_mqtt_broker_firmware_required": "Kohalik MQTT n\u00f5uab SBS50 p\u00fcsivara 1.7.0 v\u00f5i uuemat.",
-      "house_required": "Valige v\u00e4hemalt \u00fcks kodu."
+      "local_mqtt_settings_disconnected": "X-Sense'i pilve MQTT-ühendus katkes enne seadistuse salvestamist.",
+      "local_mqtt_broker_rejected": "SBS50 lükkas maakleri seadistuse tagasi.",
+      "local_mqtt_broker_unconfirmed": "SBS50 ei kinnitanud maakleri seadistust või ühendust.",
+      "local_mqtt_broker_firmware_required": "Kohalik MQTT nõuab SBS50 püsivara 1.7.0 või uuemat.",
+      "house_required": "Valige vähemalt üks kodu."
     },
     "abort": {
-      "local_mqtt_existing": "Jaama seadeid ei muudetud. Toetatud andurite puhul vali seadme \u00fchenduse alt ainult kohalik MQTT.",
-      "local_mqtt_unavailable": "\u00dchenda Home Assistanti MQTT-integratsioon esmalt maakleriga.",
-      "local_mqtt_station_not_connected": "SBS50 pole veel teatanud \u00fchendusest MQTT vahendajaga. Selle andurid kasutavad endiselt pilve. Proovi p\u00e4rast \u00fchenduse loomist uuesti.",
+      "local_mqtt_existing": "Jaama seadeid ei muudetud. Toetatud andurite puhul vali seadme ühenduse alt ainult kohalik MQTT.",
+      "local_mqtt_unavailable": "Ühenda Home Assistanti MQTT-integratsioon esmalt maakleriga.",
+      "local_mqtt_station_not_connected": "SBS50 pole veel teatanud ühendusest MQTT vahendajaga. Selle andurid kasutavad endiselt pilve. Proovi pärast ühenduse loomist uuesti.",
       "no_options": "Selle X-Sense konto jaoks pole konfigureeritavaid valikuid.",
-      "local_mqtt_configured": "Seaded saadetud; kontrollige \u00fchendust X-Sense\u2019i rakenduses.",
-      "cannot_connect": "\u00dchenduse loomine eba\u00f5nnestus",
+      "local_mqtt_configured": "Seaded saadetud; kontrollige ühendust X-Sense’i rakenduses.",
+      "cannot_connect": "Ühenduse loomine ebaõnnestus",
       "invalid_auth": "Kehtetu autentimine"
     }
   },
   "entity": {
     "binary_sensor": {
       "fault_status": {
-        "name": "Talitlush\u00e4ire"
+        "name": "Talitlushäire"
       },
       "connected": {
-        "name": "\u00dchendatud"
+        "name": "Ühendatud"
       },
       "mute_status": {
         "name": "Seade vaigistatud"
@@ -179,7 +179,7 @@
         "name": "Madala vingugaasisisalduse hoiatus"
       },
       "alarm_status": {
-        "name": "H\u00e4ire olek"
+        "name": "Häire olek"
       },
       "door": {
         "name": "Uks"
@@ -188,13 +188,13 @@
         "name": "Postkasti ajakava aktiivne"
       },
       "ac_break": {
-        "name": "V\u00f5rgutoide katkenud"
+        "name": "Võrgutoide katkenud"
       },
       "battery_end_of_use": {
-        "name": "Aku kasutusea l\u00f5pp"
+        "name": "Aku kasutusea lõpp"
       },
       "is_life_end": {
-        "name": "Kasutusea l\u00f5pp"
+        "name": "Kasutusea lõpp"
       },
       "armed": {
         "name": "Valvestatud"
@@ -218,22 +218,22 @@
         "name": "Aktiveeritud"
       },
       "fire_drill_active": {
-        "name": "H\u00e4ire\u00f5ppus k\u00e4ib"
+        "name": "Häireõppus käib"
       },
       "alarm_active": {
-        "name": "H\u00e4ire aktiivne"
+        "name": "Häire aktiivne"
       },
       "initiative_alarm": {
-        "name": "H\u00e4ire k\u00e4ivitanud seade"
+        "name": "Häire käivitanud seade"
       },
       "test_active": {
-        "name": "Seadme test k\u00e4ib"
+        "name": "Seadme test käib"
       },
       "mute": {
         "name": "Seade vaigistatud"
       },
       "alarm_sound_enabled": {
-        "name": "H\u00e4ireheli"
+        "name": "Häireheli"
       },
       "app_tip_enabled": {
         "name": "Rakenduse teavitused"
@@ -242,33 +242,33 @@
         "name": "Ajakava teavitused"
       },
       "water_alarm_status": {
-        "name": "Veelekke h\u00e4ire"
+        "name": "Veelekke häire"
       },
       "water_mute_status": {
-        "name": "Veelekke h\u00e4ire vaigistatud"
+        "name": "Veelekke häire vaigistatud"
       },
       "temperature_alarm_status": {
-        "name": "Temperatuurih\u00e4ire"
+        "name": "Temperatuurihäire"
       },
       "temperature_mute_status": {
-        "name": "Temperatuurih\u00e4ire vaigistatud"
+        "name": "Temperatuurihäire vaigistatud"
       },
       "timezone_enabled": {
-        "name": "Seadme ajav\u00f6\u00f6nd lubatud"
+        "name": "Seadme ajavöönd lubatud"
       },
       "timezone_valid": {
-        "name": "Seadme ajav\u00f6\u00f6nd kehtiv"
+        "name": "Seadme ajavöönd kehtiv"
       }
     },
     "button": {
       "gas_drill": {
-        "name": "Gaasi h\u00e4ire\u00f5ppus"
+        "name": "Gaasi häireõppus"
       },
       "co_drill": {
-        "name": "Vingugaasi h\u00e4ire\u00f5ppus"
+        "name": "Vingugaasi häireõppus"
       },
       "fire_drill": {
-        "name": "H\u00e4ire\u00f5ppus"
+        "name": "Häireõppus"
       },
       "test": {
         "name": "Seadme test"
@@ -277,16 +277,16 @@
         "name": "Vaigista"
       },
       "camera_wake": {
-        "name": "\u00c4rata"
+        "name": "Ärata"
       },
       "reset_co_peak": {
-        "name": "L\u00e4htesta CO tippv\u00e4\u00e4rtus"
+        "name": "Lähtesta CO tippväärtus"
       },
       "trigger_sos": {
-        "name": "K\u00e4ivita SOS-h\u00e4ire"
+        "name": "Käivita SOS-häire"
       },
       "cancel_sos": {
-        "name": "T\u00fchista SOS-h\u00e4ire"
+        "name": "Tühista SOS-häire"
       }
     },
     "event": {
@@ -308,13 +308,13 @@
         "name": "Seadme olek",
         "state": {
           "normal": "Tavaline",
-          "low_battery": "Aku t\u00fchi",
-          "malfunction": "Talitlush\u00e4ire",
-          "end_of_life": "Kasutusea l\u00f5pp"
+          "low_battery": "Aku tühi",
+          "malfunction": "Talitlushäire",
+          "end_of_life": "Kasutusea lõpp"
         }
       },
       "alarm_vol": {
-        "name": "H\u00e4ire helitugevus"
+        "name": "Häire helitugevus"
       },
       "wifi_rssi": {
         "name": "WIFIPLACEHOIDER Signaali tugevus"
@@ -323,7 +323,7 @@
         "name": "IP-aadress"
       },
       "co_reading": {
-        "name": "CO n\u00e4it"
+        "name": "CO näit"
       },
       "co_level": {
         "name": "CO tase"
@@ -341,8 +341,8 @@
         "name": "Signaali tugevus",
         "state": {
           "no_signal": "Signaali pole",
-          "weak": "N\u00f5rk",
-          "moderate": "M\u00f5\u00f5dukas",
+          "weak": "Nõrk",
+          "moderate": "Mõõdukas",
           "good": "Hea"
         }
       },
@@ -350,20 +350,20 @@
         "name": "Tarkvara versioon"
       },
       "voice_vol": {
-        "name": "H\u00e4\u00e4le helitugevus"
+        "name": "Hääle helitugevus"
       },
       "wifi_ssid": {
         "name": "SSID"
       },
       "wifi_sw": {
-        "name": "Wi-Fi mooduli p\u00fcsivara versioon"
+        "name": "Wi-Fi mooduli püsivara versioon"
       },
       "last_self_test": {
         "name": "Seadme testimise tulemus",
         "state": {
           "not_run": "Pole tehtud",
           "success": "Edu",
-          "failed": "Eba\u00f5nnestunud"
+          "failed": "Ebaõnnestunud"
         }
       },
       "last_self_test_time": {
@@ -373,19 +373,19 @@
         "name": "Radoon"
       },
       "radon_long_term_day": {
-        "name": "Pikaajalised radoonip\u00e4evad"
+        "name": "Pikaajalised radoonipäevad"
       },
       "radon_1_day": {
-        "name": "1 p\u00e4eva radoonitase"
+        "name": "1 päeva radoonitase"
       },
       "radon_7_day": {
-        "name": "7 p\u00e4eva radoonitase"
+        "name": "7 päeva radoonitase"
       },
       "radon_30_day": {
-        "name": "30 p\u00e4eva radoonitase"
+        "name": "30 päeva radoonitase"
       },
       "radon_90_day": {
-        "name": "90 p\u00e4eva radoonitase"
+        "name": "90 päeva radoonitase"
       },
       "radon_peak": {
         "name": "Radooni tipptase"
@@ -406,10 +406,10 @@
         "name": "Kaamera olekukood"
       },
       "camera_firmware_version": {
-        "name": "P\u00fcsivara versioon"
+        "name": "Püsivara versioon"
       },
       "camera_firmware_status": {
-        "name": "Kaamera p\u00fcsivara olek"
+        "name": "Kaamera püsivara olek"
       },
       "camera_network_name": {
         "name": "Wi-Fi nimi (SSID)"
@@ -433,28 +433,28 @@
         "name": "Kaamera aktiveerimise aeg"
       },
       "camera_offline_time": {
-        "name": "Kaamera \u00fchenduse katkemise aeg"
+        "name": "Kaamera ühenduse katkemise aeg"
       },
       "camera_thumbnail_time": {
         "name": "Kaamera pisipildi aeg"
       },
       "camera_dormancy_wake_time": {
-        "name": "Kaamera puhkeolekust \u00e4rkamise aeg"
+        "name": "Kaamera puhkeolekust ärkamise aeg"
       },
       "camera_dormancy_message": {
         "name": "Kaamera puhkeoleku teade"
       },
       "camera_time_zone_area": {
-        "name": "Seadme ajav\u00f6\u00f6nd"
+        "name": "Seadme ajavöönd"
       },
       "smoke_edition": {
         "name": "Suitsuanduri variant"
       },
       "standard": {
-        "name": "CO-h\u00e4ire standard"
+        "name": "CO-häire standard"
       },
       "check_type": {
-        "name": "Kontrolli t\u00fc\u00fcp"
+        "name": "Kontrolli tüüp"
       },
       "pir_interval": {
         "name": "PIR-intervall"
@@ -466,16 +466,16 @@
         "name": "Vaigistamise aeg"
       },
       "temperature_mute_time": {
-        "name": "Temperatuurih\u00e4ire vaigistamise aeg"
+        "name": "Temperatuurihäire vaigistamise aeg"
       },
       "water_mute_time": {
-        "name": "Veelekke h\u00e4ire vaigistamise aeg"
+        "name": "Veelekke häire vaigistamise aeg"
       },
       "short_warning": {
-        "name": "L\u00fchiajaline CO-hoiatus"
+        "name": "Lühiajaline CO-hoiatus"
       },
       "short_warning_co": {
-        "name": "L\u00fchiajalise CO-hoiatuse tase"
+        "name": "Lühiajalise CO-hoiatuse tase"
       },
       "long_warning": {
         "name": "Pikaajaline CO-hoiatus"
@@ -484,13 +484,13 @@
         "name": "Pikaajalise CO-hoiatuse tase"
       },
       "alarm_occur": {
-        "name": "H\u00e4ire esinemine"
+        "name": "Häire esinemine"
       },
       "alarm_source": {
-        "name": "H\u00e4ire allikas"
+        "name": "Häire allikas"
       },
       "re_alarm": {
-        "name": "Korduv h\u00e4ire"
+        "name": "Korduv häire"
       },
       "time": {
         "name": "Raporti aeg"
@@ -502,48 +502,48 @@
         "name": "Seadme testimise aeg"
       },
       "timezone": {
-        "name": "Seadme ajav\u00f6\u00f6nd"
+        "name": "Seadme ajavöönd"
       },
       "zone_name": {
-        "name": "Seadme ajav\u00f6\u00f6nd"
+        "name": "Seadme ajavöönd"
       },
       "location": {
         "name": "Asukoht"
       },
       "color": {
-        "name": "V\u00e4rv"
+        "name": "Värv"
       },
       "light_event": {
-        "name": "Valgustuse s\u00fcndmus"
+        "name": "Valgustuse sündmus"
       },
       "device_type": {
-        "name": "Seadme t\u00fc\u00fcp"
+        "name": "Seadme tüüp"
       },
       "reported_device_type": {
-        "name": "Teatatud seadme t\u00fc\u00fcp"
+        "name": "Teatatud seadme tüüp"
       },
       "category": {
         "name": "Kategooria"
       },
       "safe_mode": {
-        "name": "Turvare\u017eiim"
+        "name": "Turvarežiim"
       }
     },
     "number": {
       "radon_minimum_threshold": {
-        "name": "Rohelise joone l\u00e4vi"
+        "name": "Rohelise joone lävi"
       },
       "radon_maximum_threshold": {
-        "name": "Punase joone l\u00e4vi"
+        "name": "Punase joone lävi"
       },
       "alarm_volume": {
-        "name": "H\u00e4ire helitugevus"
+        "name": "Häire helitugevus"
       },
       "voice_volume": {
-        "name": "H\u00e4\u00e4le helitugevus"
+        "name": "Hääle helitugevus"
       },
       "chirp_volume": {
-        "name": "L\u00fchikese helisignaali tugevus"
+        "name": "Lühikese helisignaali tugevus"
       },
       "reminder_volume": {
         "name": "Meeldetuletuse helitugevus"
@@ -552,7 +552,7 @@
         "name": "Temperatuuri kalibreerimine"
       },
       "humidity_adjustment": {
-        "name": "Suhtelise \u00f5huniiskuse kalibreerimine"
+        "name": "Suhtelise õhuniiskuse kalibreerimine"
       },
       "warning_period": {
         "name": "Hoiatusperiood"
@@ -564,10 +564,10 @@
         "name": "Temperatuurivahemik Maksimaalne"
       },
       "humidity_min": {
-        "name": "Suhtelise \u00f5huniiskuse vahemik Minimaalne"
+        "name": "Suhtelise õhuniiskuse vahemik Minimaalne"
       },
       "humidity_max": {
-        "name": "Suhtelise \u00f5huniiskuse vahemik Maksimaalne"
+        "name": "Suhtelise õhuniiskuse vahemik Maksimaalne"
       },
       "temperature_comfort_min": {
         "name": "Mugavustemperatuuri miinimum"
@@ -588,25 +588,25 @@
         "name": "Anduri tundlikkus"
       },
       "trigger_brightness": {
-        "name": "P\u00e4\u00e4stiku heledus"
+        "name": "Päästiku heledus"
       },
       "standby_brightness": {
-        "name": "Ootere\u017eiimi heledus"
+        "name": "Ooterežiimi heledus"
       },
       "camera_alarm_volume": {
-        "name": "H\u00e4ire helitugevus"
+        "name": "Häire helitugevus"
       },
       "camera_voice_volume": {
-        "name": "H\u00e4\u00e4le helitugevus"
+        "name": "Hääle helitugevus"
       },
       "camera_live_speaker_volume": {
-        "name": "K\u00f5lari helitugevus"
+        "name": "Kõlari helitugevus"
       },
       "camera_alarm_seconds": {
-        "name": "H\u00e4ire kestus"
+        "name": "Häire kestus"
       },
       "camera_night_threshold": {
-        "name": "\u00d6\u00f6n\u00e4gemise tundlikkus"
+        "name": "Öönägemise tundlikkus"
       },
       "camera_cry_detection_level": {
         "name": "Nutu tuvastamise tundlikkus"
@@ -618,21 +618,21 @@
         "name": "Mehaanilise uksekella kestus"
       },
       "radon_alarm_threshold": {
-        "name": "Radooni hoiatusl\u00e4vi"
+        "name": "Radooni hoiatuslävi"
       }
     },
     "select": {
       "alarm_tone": {
-        "name": "H\u00e4iretoon"
+        "name": "Häiretoon"
       },
       "chirp_tone": {
-        "name": "S\u00e4utsutoon"
+        "name": "Säutsutoon"
       },
       "reminder_tone": {
         "name": "Meeldetuletustoon"
       },
       "alarm_interval": {
-        "name": "H\u00e4irete intervall"
+        "name": "Häirete intervall"
       },
       "reminder_time": {
         "name": "Meeldetuletuse aeg"
@@ -641,10 +641,10 @@
         "name": "Andmete esitamise intervall"
       },
       "temperature_unit": {
-        "name": "Temperatuuri \u00fchik"
+        "name": "Temperatuuri ühik"
       },
       "radon_unit": {
-        "name": "Radooni \u00fcksus"
+        "name": "Radooni üksus"
       },
       "comfort_type": {
         "name": "Kohandage mugavustasemeid"
@@ -659,18 +659,18 @@
         "name": "Valgusstseen"
       },
       "light_app_on_time": {
-        "name": "Rakendus \u00f5igel ajal"
+        "name": "Rakendus õigel ajal"
       },
       "camera_language": {
         "name": "Keel"
       },
       "camera_recording_resolution": {
-        "name": "Salvestuse eraldusv\u00f5ime"
+        "name": "Salvestuse eraldusvõime"
       },
       "camera_motion_sensitivity": {
         "name": "Tuvastamise tundlikkus",
         "state": {
-          "high": "K\u00f5rge",
+          "high": "Kõrge",
           "medium": "Keskmine",
           "low": "Madal",
           "auto": "Automaatne"
@@ -686,10 +686,10 @@
         "name": "Vaikekoodek"
       },
       "camera_motion_tracking_mode": {
-        "name": "Liikumise j\u00e4lgimine"
+        "name": "Liikumise jälgimine"
       },
       "camera_night_vision_mode": {
-        "name": "\u00d6\u00f6n\u00e4gemise re\u017eiim"
+        "name": "Öönägemise režiim"
       },
       "camera_cooldown": {
         "name": "Pilvesalvestuste vaheline paus"
@@ -698,33 +698,33 @@
         "name": "Uksekella helin"
       },
       "camera_auto_power_on_capacity": {
-        "name": "Aku tase automaatseks sissel\u00fclituseks"
+        "name": "Aku tase automaatseks sisselülituseks"
       },
       "radon_alarm_monitor_days": {
-        "name": "Radooni j\u00e4lgimisp\u00e4evad"
+        "name": "Radooni jälgimispäevad"
       }
     },
     "switch": {
       "xcg_night_mode": {
-        "name": "\u00d6\u00f6re\u017eiim"
+        "name": "Öörežiim"
       },
       "led_light": {
-        "name": "LED-m\u00e4rgutuli"
+        "name": "LED-märgutuli"
       },
       "light_power": {
         "name": "Valgus"
       },
       "alarm_enabled": {
-        "name": "H\u00e4ire lubatud"
+        "name": "Häire lubatud"
       },
       "continued_alarm": {
-        "name": "J\u00e4tkuv h\u00e4ire"
+        "name": "Jätkuv häire"
       },
       "mail_notice": {
         "name": "Posti meeldetuletus"
       },
       "chirp_tone_enabled": {
-        "name": "L\u00fchike helisignaal lubatud"
+        "name": "Lühike helisignaal lubatud"
       },
       "reminder_enabled": {
         "name": "Meeldetuletus lubatud"
@@ -739,7 +739,7 @@
         "name": "PIR lubatud"
       },
       "sunshine_enabled": {
-        "name": "\u00dcmbritseva valguse tuvastamine lubatud"
+        "name": "Ümbritseva valguse tuvastamine lubatud"
       },
       "key_sound_enabled": {
         "name": "Klahviheli lubatud"
@@ -757,19 +757,19 @@
         "name": "Salvesta video"
       },
       "camera_night_vision": {
-        "name": "Automaatne \u00f6\u00f6n\u00e4gemine"
+        "name": "Automaatne öönägemine"
       },
       "camera_recording_light": {
         "name": "Oleku-LED"
       },
       "camera_alarm": {
-        "name": "Kaamera h\u00e4ire"
+        "name": "Kaamera häire"
       },
       "camera_mirror_flip": {
-        "name": "P\u00f6\u00f6ra pilti"
+        "name": "Pööra pilti"
       },
       "camera_antiflicker": {
-        "name": "Virvenduse v\u00e4hendamine"
+        "name": "Virvenduse vähendamine"
       },
       "camera_cry_detection": {
         "name": "Nutu tuvastamine"
@@ -778,16 +778,16 @@
         "name": "Salvestuste vaheline paus"
       },
       "camera_device_call": {
-        "name": "Seadme k\u00f5ned"
+        "name": "Seadme kõned"
       },
       "camera_ding_dong": {
         "name": "Mehaaniline uksekell"
       },
       "camera_motion_tracking": {
-        "name": "Liikumise j\u00e4lgimine"
+        "name": "Liikumise jälgimine"
       },
       "camera_voice_volume": {
-        "name": "H\u00e4\u00e4le helitugevus"
+        "name": "Hääle helitugevus"
       },
       "camera_live_audio": {
         "name": "Otseheli"
@@ -796,16 +796,16 @@
         "name": "Salvestuse heli"
       },
       "camera_auto_power_on": {
-        "name": "Automaatne sissel\u00fclitus"
+        "name": "Automaatne sisselülitus"
       },
       "camera_white_light": {
         "name": "Valge valgus"
       },
       "camera_alarm_when_removed": {
-        "name": "H\u00e4ire eemaldamisel"
+        "name": "Häire eemaldamisel"
       },
       "camera_sleep": {
-        "name": "Puhkere\u017eiim"
+        "name": "Puhkerežiim"
       },
       "camera_ai_notification_person": {
         "name": "AI-teavitus: inimene"
@@ -814,13 +814,13 @@
         "name": "AI-teavitus: lemmikloom"
       },
       "camera_ai_notification_vehicle_enter": {
-        "name": "AI-teavitus: s\u00f5iduki saabumine"
+        "name": "AI-teavitus: sõiduki saabumine"
       },
       "camera_ai_notification_vehicle_out": {
-        "name": "AI-teavitus: s\u00f5iduki lahkumine"
+        "name": "AI-teavitus: sõiduki lahkumine"
       },
       "camera_ai_notification_vehicle_held_up": {
-        "name": "AI-teavitus: pargitud s\u00f5iduk"
+        "name": "AI-teavitus: pargitud sõiduk"
       },
       "camera_ai_notification_package_exist": {
         "name": "AI-teavitus: pakk kohal"
@@ -829,7 +829,7 @@
         "name": "AI-teavitus: paki kohaletoimetamine"
       },
       "camera_ai_notification_package_pick_up": {
-        "name": "AI-teavitus: paki \u00e4rav\u00f5tmine"
+        "name": "AI-teavitus: paki äravõtmine"
       },
       "camera_ai_notification_other": {
         "name": "Muud AI-teavitused"
@@ -841,24 +841,24 @@
         "name": "AI-assistent: lemmikloomad"
       },
       "camera_ai_assistant_vehicle": {
-        "name": "AI-assistent: s\u00f5idukid"
+        "name": "AI-assistent: sõidukid"
       },
       "camera_ai_assistant_package": {
         "name": "AI-assistent: pakid"
       },
       "low_temperature_alarm_enabled": {
-        "name": "Madala temperatuuri h\u00e4ire"
+        "name": "Madala temperatuuri häire"
       },
       "radon_alarm_enabled": {
-        "name": "Radooni hoiatusre\u017eiim"
+        "name": "Radooni hoiatusrežiim"
       },
       "motion_walk_test": {
-        "name": "Liikumise k\u00f5nnitest"
+        "name": "Liikumise kõnnitest"
       }
     },
     "alarm_control_panel": {
       "alarm": {
-        "name": "H\u00e4ire"
+        "name": "Häire"
       }
     }
   },
@@ -870,13 +870,13 @@
       "message": "X-Sense'i olem pole enam saadaval"
     },
     "mqtt_not_connected": {
-      "message": "X-Sense'i MQTT pole \u00fchendatud"
+      "message": "X-Sense'i MQTT pole ühendatud"
     },
     "safe_mode_publish_failed": {
-      "message": "X-Sense'i turvare\u017eiimi k\u00e4sku ei saanud avaldada"
+      "message": "X-Sense'i turvarežiimi käsku ei saanud avaldada"
     },
     "force_arm_not_pending": {
-      "message": "X-Sense'i sundvalvestamine pole re\u017eiimis {mode} ootel"
+      "message": "X-Sense'i sundvalvestamine pole režiimis {mode} ootel"
     },
     "cooldown_state_unknown": {
       "message": "Pole teada, kas X-Sense'i salvestuste vaheline paus on lubatud"
@@ -888,16 +888,16 @@
       "message": "X-Sense'i valikut ei saa kirjutada"
     },
     "invalid_radon_threshold": {
-      "message": "X-Sense'i radoonil\u00e4vi pole kehtiv"
+      "message": "X-Sense'i radoonilävi pole kehtiv"
     },
     "range_pair_missing": {
-      "message": "X-Sense'i vahemiku seadest puudub paarisv\u00e4\u00e4rtus"
+      "message": "X-Sense'i vahemiku seadest puudub paarisväärtus"
     },
     "minimum_greater_than_maximum": {
       "message": "X-Sense'i miinimum ei tohi olla maksimumist suurem"
     },
     "light_power_switch_required": {
-      "message": "X-Sense'i {service} vajab valguse toitel\u00fclitit"
+      "message": "X-Sense'i {service} vajab valguse toitelülitit"
     },
     "sbs50_station_required": {
       "message": "X-Sense'i {service} vajab SBS50-jaama"
@@ -906,19 +906,19 @@
       "message": "X-Sense'i {service} ID-d puuduvad"
     },
     "invalid_schedule_time_format": {
-      "message": "X-Sense'i ajakava kellaaeg peab olema kujul HH:MM v\u00f5i HHMM"
+      "message": "X-Sense'i ajakava kellaaeg peab olema kujul HH:MM või HHMM"
     },
     "schedule_time_out_of_range": {
-      "message": "X-Sense'i ajakava kellaaeg on v\u00e4ljaspool lubatud vahemikku"
+      "message": "X-Sense'i ajakava kellaaeg on väljaspool lubatud vahemikku"
     },
     "schedule_weekday_required": {
-      "message": "X-Sense'i ajakava peab sisaldama v\u00e4hemalt \u00fchte n\u00e4dalap\u00e4eva"
+      "message": "X-Sense'i ajakava peab sisaldama vähemalt ühte nädalapäeva"
     },
     "schedule_weekday_range": {
-      "message": "X-Sense'i ajakava n\u00e4dalap\u00e4evad peavad olema 1 kuni 7"
+      "message": "X-Sense'i ajakava nädalapäevad peavad olema 1 kuni 7"
     },
     "ids_required": {
-      "message": "X-Sense'i {field} peab sisaldama v\u00e4hemalt \u00fchte ID-d"
+      "message": "X-Sense'i {field} peab sisaldama vähemalt ühte ID-d"
     },
     "subscription_remove_twice": {
       "message": "Tellimust ei saa kaks korda eemaldada"
@@ -930,37 +930,37 @@
       "message": "Viga MQTT-ga suhtlemisel: {error}"
     },
     "recording_cache_failed": {
-      "message": "{failed} salvestist ei \u00f5nnestunud vahem\u00e4llu salvestada. Alla laaditi {downloaded} salvestist."
+      "message": "{failed} salvestist ei õnnestunud vahemällu salvestada. Alla laaditi {downloaded} salvestist."
     },
     "force_arm_invalid_link": {
       "message": "See X-Sense'i sundvalvestamise link on vigane."
     },
     "force_arm_request_failed": {
-      "message": "X-Sense'i sundvalvestamise taotlus eba\u00f5nnestus."
+      "message": "X-Sense'i sundvalvestamise taotlus ebaõnnestus."
     },
     "settings_cloud_required": {
-      "message": "{device} seadistamine n\u00f5uab \u00fchendatud X-Sense'i pilve MQTT-seanssi."
+      "message": "{device} seadistamine nõuab ühendatud X-Sense'i pilve MQTT-seanssi."
     },
     "settings_pending": {
       "message": "{device} seadistuse muudatus ootab juba kinnitust."
     },
     "settings_disconnected": {
-      "message": "X-Sense'i pilve MQTT-\u00fchendus katkes enne seadistuse salvestamist."
+      "message": "X-Sense'i pilve MQTT-ühendus katkes enne seadistuse salvestamist."
     },
     "broker_rejected": {
-      "message": "SBS50 l\u00fckkas maakleri seadistuse tagasi."
+      "message": "SBS50 lükkas maakleri seadistuse tagasi."
     },
     "broker_unconfirmed": {
-      "message": "SBS50 ei kinnitanud maakleri seadistust v\u00f5i \u00fchendust."
+      "message": "SBS50 ei kinnitanud maakleri seadistust või ühendust."
     },
     "night_schedule_mqtt_required": {
-      "message": "Seotud seadmete \u00f6ised ajakavad n\u00f5uavad X-Sense MQTT-\u00fchendust."
+      "message": "Seotud seadmete öised ajakavad nõuavad X-Sense MQTT-ühendust."
     },
     "night_schedule_pending": {
-      "message": "\u00d6ise ajakava muudatus ootab juba kinnitust."
+      "message": "Öise ajakava muudatus ootab juba kinnitust."
     },
     "night_schedule_unconfirmed": {
-      "message": "Andur ei kinnitanud \u00f6ist ajakava."
+      "message": "Andur ei kinnitanud öist ajakava."
     },
     "setting_unconfirmed": {
       "message": "{device} ei kinnitanud seadistuse muudatust."
@@ -987,13 +987,13 @@
       "message": "Vigane X-Sense'i salvestise identifikaator."
     },
     "media_waiting_sync": {
-      "message": "X-Sense'i salvestis ootab taustal s\u00fcnkroonimist."
+      "message": "X-Sense'i salvestis ootab taustal sünkroonimist."
     },
     "media_playback_url_missing": {
       "message": "X-Sense'i salvestise taasesituse URL pole saadaval."
     },
     "media_cached_unavailable": {
-      "message": "Vahem\u00e4llu salvestatud video pole enam saadaval."
+      "message": "Vahemällu salvestatud video pole enam saadaval."
     },
     "media_direct_url_missing": {
       "message": "X-Sense'i salvestis ei sisaldanud otsest meedia-URL-i."
@@ -1005,13 +1005,13 @@
       "message": "X-Sense'i otsene salvestis polnud HLS-esitusloend."
     },
     "media_cache_failed": {
-      "message": "X-Sense'i salvestist ei saanud meediana vahem\u00e4llu salvestada."
+      "message": "X-Sense'i salvestist ei saanud meediana vahemällu salvestada."
     },
     "media_hls_cache_failed": {
-      "message": "X-Sense'i HLS-salvestist ei saanud meediana vahem\u00e4llu salvestada."
+      "message": "X-Sense'i HLS-salvestist ei saanud meediana vahemällu salvestada."
     },
     "media_hls_cache_empty": {
-      "message": "X-Sense'i HLS-salvestise vahem\u00e4lu ei loonud meediat."
+      "message": "X-Sense'i HLS-salvestise vahemälu ei loonud meediat."
     },
     "media_hls_segment_failed": {
       "message": "X-Sense'i HLS-salvestise algussegmenti ei saanud taasesituseks ette valmistada."
@@ -1020,37 +1020,37 @@
       "message": "Kaamera ei toeta X-Sense WebRTC-d."
     },
     "webrtc_ticket_unavailable": {
-      "message": "X-Sense WebRTC p\u00e4\u00e4set ei \u00f5nnestunud hankida."
+      "message": "X-Sense WebRTC pääset ei õnnestunud hankida."
     },
     "webrtc_ticket_invalid": {
-      "message": "X-Sense WebRTC p\u00e4\u00e4set ei \u00f5nnestunud t\u00f6\u00f6delda."
+      "message": "X-Sense WebRTC pääset ei õnnestunud töödelda."
     },
     "webrtc_ticket_expired": {
-      "message": "X-Sense WebRTC p\u00e4\u00e4se on aegunud."
+      "message": "X-Sense WebRTC pääse on aegunud."
     },
     "webrtc_start_failed": {
-      "message": "X-Sense WebRTC k\u00e4ivitamine eba\u00f5nnestus: {error}"
+      "message": "X-Sense WebRTC käivitamine ebaõnnestus: {error}"
     },
     "force_arm_not_pending_home": {
-      "message": "X-Sense'i sundvalvestamine pole re\u017eiimis Kodus ootel"
+      "message": "X-Sense'i sundvalvestamine pole režiimis Kodus ootel"
     },
     "force_arm_not_pending_away": {
-      "message": "X-Sense'i sundvalvestamine pole re\u017eiimis Eemal ootel"
+      "message": "X-Sense'i sundvalvestamine pole režiimis Eemal ootel"
     },
     "mqtt_subscription_rejected": {
-      "message": "MQTT tellimus l\u00fckati tagasi."
+      "message": "MQTT tellimus lükati tagasi."
     },
     "fire_drill_firmware_required": {
-      "message": "Tulekahju\u00f5ppus n\u00f5uab {station} p\u00fcsivara {version} v\u00f5i uuemat."
+      "message": "Tulekahjuõppus nõuab {station} püsivara {version} või uuemat."
     },
     "broker_firmware_required": {
-      "message": "Kohalik MQTT n\u00f5uab SBS50 p\u00fcsivara {version} v\u00f5i uuemat."
+      "message": "Kohalik MQTT nõuab SBS50 püsivara {version} või uuemat."
     },
     "cloud_command_local_only": {
-      "message": "Tulekahju\u00f5ppus on pilvek\u00e4sk ega ole saadaval ainult kohaliku MQTT re\u017eiimis."
+      "message": "Tulekahjuõppus on pilvekäsk ega ole saadaval ainult kohaliku MQTT režiimis."
     },
     "mute_co_state_unsafe": {
-      "message": "{model} h\u00e4iret ei saa teatatud CO olekus vaigistada."
+      "message": "{model} häiret ei saa teatatud CO olekus vaigistada."
     }
   },
   "selector": {
@@ -1075,7 +1075,7 @@
     "recording_cache_mode": {
       "options": {
         "playback_only": "Ainult taasesitus",
-        "retained": "S\u00e4ilita kohalikud salvestised"
+        "retained": "Säilita kohalikud salvestised"
       }
     },
     "force_arm_mode": {
@@ -1087,125 +1087,125 @@
     "drill_alarm_type": {
       "options": {
         "smoke": "Suits",
-        "co": "Vingugaasi h\u00e4ire\u00f5ppus",
-        "gas": "Gaasi h\u00e4ire\u00f5ppus"
+        "co": "Vingugaasi häireõppus",
+        "gas": "Gaasi häireõppus"
       }
     }
   },
   "services": {
     "start_fire_drill": {
-      "name": "K\u00e4ivita tulekahju\u00f5ppus",
-      "description": "K\u00e4ivita \u00f5ppus \u00fchilduva anduri kaudu. \u00dchendatud alarmid v\u00f5ivad k\u00f5lada; vajalik on pilve\u00fchendus.",
+      "name": "Käivita tulekahjuõppus",
+      "description": "Käivita õppus ühilduva anduri kaudu. Ühendatud alarmid võivad kõlada; vajalik on pilveühendus.",
       "fields": {
         "duration": {
           "name": "Kestus sekundites",
           "description": "Kestus sekundites: 30, 60, 90, 120, 180, 300."
         },
         "alarm_type": {
-          "name": "H\u00e4ire t\u00fc\u00fcp",
+          "name": "Häire tüüp",
           "description": "Suits / CO / Gaas."
         }
       }
     },
     "stop_fire_drill": {
-      "name": "Peata tulekahju\u00f5ppus",
-      "description": "Peata SBS50/SBS0A/Wi-Fi \u00f5ppus, mitte tegelik suitsualarm.",
+      "name": "Peata tulekahjuõppus",
+      "description": "Peata SBS50/SBS0A/Wi-Fi õppus, mitte tegelik suitsualarm.",
       "fields": {
         "alarm_type": {
-          "name": "H\u00e4ire t\u00fc\u00fcp"
+          "name": "Häire tüüp"
         }
       }
     },
     "set_night_schedule": {
-      "name": "\u00d6\u00f6re\u017eiim",
-      "description": "\u00d6\u00f6re\u017eiim: Lubatud olek; Algusaeg (HH:MM v\u00f5i HHMM); L\u00f5puaeg (HH:MM v\u00f5i HHMM); N\u00e4dalap\u00e4evad (1 = p\u00fchap\u00e4ev, 7 = laup\u00e4ev).",
+      "name": "Öörežiim",
+      "description": "Öörežiim: Lubatud olek; Algusaeg (HH:MM või HHMM); Lõpuaeg (HH:MM või HHMM); Nädalapäevad (1 = pühapäev, 7 = laupäev).",
       "fields": {
         "enabled": {
           "name": "Lubatud olek"
         },
         "start_time": {
-          "name": "Algusaeg (HH:MM v\u00f5i HHMM)"
+          "name": "Algusaeg (HH:MM või HHMM)"
         },
         "end_time": {
-          "name": "L\u00f5puaeg (HH:MM v\u00f5i HHMM)"
+          "name": "Lõpuaeg (HH:MM või HHMM)"
         },
         "days": {
-          "name": "N\u00e4dalap\u00e4evad (1 = p\u00fchap\u00e4ev, 7 = laup\u00e4ev)"
+          "name": "Nädalapäevad (1 = pühapäev, 7 = laupäev)"
         }
       }
     },
     "force_arm": {
       "fields": {
         "mode": {
-          "name": "Valvestusre\u017eiim"
+          "name": "Valvestusrežiim"
         }
       },
       "name": "Sundvalvestamine",
-      "description": "Kinnita ootel valvestamistaotlus re\u017eiimis Kodus v\u00f5i Eemal, mida takistavad avatud andurid. Avatud andurid j\u00e4etakse vahele."
+      "description": "Kinnita ootel valvestamistaotlus režiimis Kodus või Eemal, mida takistavad avatud andurid. Avatud andurid jäetakse vahele."
     },
     "force_arm_now": {
       "fields": {
         "mode": {
-          "name": "Valvestusre\u017eiim"
+          "name": "Valvestusrežiim"
         }
       },
       "name": "Sundvalvestamine kohe",
-      "description": "Valvesta kohe re\u017eiimis Kodus v\u00f5i Eemal, j\u00e4ttes avatud andurid vahele ilma kinnitust k\u00fcsimata."
+      "description": "Valvesta kohe režiimis Kodus või Eemal, jättes avatud andurid vahele ilma kinnitust küsimata."
     },
     "trigger_sos": {
-      "name": "K\u00e4ivita SOS-h\u00e4ire",
-      "description": "K\u00e4ivita SBS50 SOS-h\u00e4ire kohe."
+      "name": "Käivita SOS-häire",
+      "description": "Käivita SBS50 SOS-häire kohe."
     },
     "cancel_sos": {
-      "name": "T\u00fchista SOS-h\u00e4ire",
-      "description": "T\u00fchista aktiivne SBS50 SOS-h\u00e4ire."
+      "name": "Tühista SOS-häire",
+      "description": "Tühista aktiivne SBS50 SOS-häire."
     },
     "cancel_alarm": {
-      "name": "T\u00fchista aktiivne h\u00e4ire",
-      "description": "T\u00fchista aktiivne SBS50 andurih\u00e4ire."
+      "name": "Tühista aktiivne häire",
+      "description": "Tühista aktiivne SBS50 andurihäire."
     },
     "set_sos_sound": {
       "fields": {
         "audible": {
-          "name": "Heliga SOS-h\u00e4ire"
+          "name": "Heliga SOS-häire"
         }
       },
-      "name": "M\u00e4\u00e4ra SOS-heli",
-      "description": "Vali, kas SOS kasutab ainult vilkuvaid tulesid v\u00f5i k\u00e4ivitab ka sumisti."
+      "name": "Määra SOS-heli",
+      "description": "Vali, kas SOS kasutab ainult vilkuvaid tulesid või käivitab ka sumisti."
     },
     "refresh_recordings": {
       "fields": {
         "entry_id": {
           "name": "Seadistuskirje ID",
-          "description": "K\u00f5igile X-Sense'i kontodele rakendamiseks j\u00e4ta t\u00fchjaks."
+          "description": "Kõigile X-Sense'i kontodele rakendamiseks jäta tühjaks."
         }
       },
-      "name": "V\u00e4rskenda salvestisi",
-      "description": "V\u00e4rskenda k\u00fclgribal ja meediasirvijas kasutatavat kaamerasalvestiste indeksit."
+      "name": "Värskenda salvestisi",
+      "description": "Värskenda külgribal ja meediasirvijas kasutatavat kaamerasalvestiste indeksit."
     },
     "cache_recordings": {
       "fields": {
         "entry_id": {
           "name": "Seadistuskirje ID",
-          "description": "K\u00f5igile X-Sense'i kontodele rakendamiseks j\u00e4ta t\u00fchjaks."
+          "description": "Kõigile X-Sense'i kontodele rakendamiseks jäta tühjaks."
         }
       },
-      "name": "Salvesta salvestised vahem\u00e4llu",
-      "description": "Laadi kaamerasalvestised alla kohalikuks s\u00e4ilitamiseks. Vajab kohalike salvestiste s\u00e4ilitamise re\u017eiimi."
+      "name": "Salvesta salvestised vahemällu",
+      "description": "Laadi kaamerasalvestised alla kohalikuks säilitamiseks. Vajab kohalike salvestiste säilitamise režiimi."
     },
     "clear_recordings_cache": {
       "fields": {
         "entry_id": {
           "name": "Seadistuskirje ID",
-          "description": "K\u00f5igile X-Sense'i kontodele rakendamiseks j\u00e4ta t\u00fchjaks."
+          "description": "Kõigile X-Sense'i kontodele rakendamiseks jäta tühjaks."
         }
       },
-      "name": "T\u00fchjenda salvestiste vahem\u00e4lu",
-      "description": "Kustuta kohalikud salvestiste indeksid, videod ja pisipildid. Pilve- ja SD-kaardi salvestised j\u00e4\u00e4vad muutmata."
+      "name": "Tühjenda salvestiste vahemälu",
+      "description": "Kustuta kohalikud salvestiste indeksid, videod ja pisipildid. Pilve- ja SD-kaardi salvestised jäävad muutmata."
     },
     "query_light_schedules": {
-      "name": "P\u00e4ri valgustuse ajakavasid",
-      "description": "P\u00e4ri valgustuse ajakavasid. Vali sihtm\u00e4rgiks SBS50 valgustuse toitel\u00fcliti."
+      "name": "Päri valgustuse ajakavasid",
+      "description": "Päri valgustuse ajakavasid. Vali sihtmärgiks SBS50 valgustuse toitelüliti."
     },
     "create_light_schedule": {
       "fields": {
@@ -1213,23 +1213,23 @@
           "name": "Kuvatav nimi"
         },
         "start_time": {
-          "name": "Algusaeg (HH:MM v\u00f5i HHMM)"
+          "name": "Algusaeg (HH:MM või HHMM)"
         },
         "end_time": {
-          "name": "L\u00f5puaeg (HH:MM v\u00f5i HHMM)"
+          "name": "Lõpuaeg (HH:MM või HHMM)"
         },
         "week_days": {
-          "name": "N\u00e4dalap\u00e4evad (1 = p\u00fchap\u00e4ev, 7 = laup\u00e4ev)"
+          "name": "Nädalapäevad (1 = pühapäev, 7 = laupäev)"
         },
         "enabled": {
           "name": "Lubatud olek"
         },
         "time_zone": {
-          "name": "Ajav\u00f6\u00f6nd"
+          "name": "Ajavöönd"
         }
       },
       "name": "Loo valgustuse ajakava",
-      "description": "Loo valgustuse ajakava. Vali sihtm\u00e4rgiks SBS50 valgustuse toitel\u00fcliti."
+      "description": "Loo valgustuse ajakava. Vali sihtmärgiks SBS50 valgustuse toitelüliti."
     },
     "update_light_schedule": {
       "fields": {
@@ -1237,23 +1237,23 @@
           "name": "Ajakava tunnus"
         },
         "start_time": {
-          "name": "Algusaeg (HH:MM v\u00f5i HHMM)"
+          "name": "Algusaeg (HH:MM või HHMM)"
         },
         "end_time": {
-          "name": "L\u00f5puaeg (HH:MM v\u00f5i HHMM)"
+          "name": "Lõpuaeg (HH:MM või HHMM)"
         },
         "week_days": {
-          "name": "N\u00e4dalap\u00e4evad (1 = p\u00fchap\u00e4ev, 7 = laup\u00e4ev)"
+          "name": "Nädalapäevad (1 = pühapäev, 7 = laupäev)"
         },
         "enabled": {
           "name": "Lubatud olek"
         },
         "time_zone": {
-          "name": "Ajav\u00f6\u00f6nd"
+          "name": "Ajavöönd"
         }
       },
       "name": "Uuenda valgustuse ajakava",
-      "description": "Uuenda valgustuse ajakava. Vali sihtm\u00e4rgiks SBS50 valgustuse toitel\u00fcliti."
+      "description": "Uuenda valgustuse ajakava. Vali sihtmärgiks SBS50 valgustuse toitelüliti."
     },
     "rename_light_schedule": {
       "fields": {
@@ -1264,8 +1264,8 @@
           "name": "Kuvatav nimi"
         }
       },
-      "name": "Nimeta valgustuse ajakava \u00fcmber",
-      "description": "Nimeta valgustuse ajakava \u00fcmber. Vali sihtm\u00e4rgiks SBS50 valgustuse toitel\u00fcliti."
+      "name": "Nimeta valgustuse ajakava ümber",
+      "description": "Nimeta valgustuse ajakava ümber. Vali sihtmärgiks SBS50 valgustuse toitelüliti."
     },
     "delete_light_schedule": {
       "fields": {
@@ -1274,7 +1274,7 @@
         }
       },
       "name": "Kustuta valgustuse ajakava",
-      "description": "Kustuta valgustuse ajakava. Vali sihtm\u00e4rgiks SBS50 valgustuse toitel\u00fcliti."
+      "description": "Kustuta valgustuse ajakava. Vali sihtmärgiks SBS50 valgustuse toitelüliti."
     },
     "query_mailbox_schedules": {
       "name": "Posti meeldetuletus (SMA0A): Query mailbox schedules",
@@ -1288,19 +1288,19 @@
           "name": "Kuvatav nimi"
         },
         "start_time": {
-          "name": "Algusaeg (HH:MM v\u00f5i HHMM)"
+          "name": "Algusaeg (HH:MM või HHMM)"
         },
         "end_time": {
-          "name": "L\u00f5puaeg (HH:MM v\u00f5i HHMM)"
+          "name": "Lõpuaeg (HH:MM või HHMM)"
         },
         "week_days": {
-          "name": "N\u00e4dalap\u00e4evad (1 = p\u00fchap\u00e4ev, 7 = laup\u00e4ev)"
+          "name": "Nädalapäevad (1 = pühapäev, 7 = laupäev)"
         },
         "enabled": {
           "name": "Lubatud olek"
         },
         "time_zone": {
-          "name": "Ajav\u00f6\u00f6nd"
+          "name": "Ajavöönd"
         }
       }
     },
@@ -1312,19 +1312,19 @@
           "name": "Ajakava tunnus"
         },
         "start_time": {
-          "name": "Algusaeg (HH:MM v\u00f5i HHMM)"
+          "name": "Algusaeg (HH:MM või HHMM)"
         },
         "end_time": {
-          "name": "L\u00f5puaeg (HH:MM v\u00f5i HHMM)"
+          "name": "Lõpuaeg (HH:MM või HHMM)"
         },
         "week_days": {
-          "name": "N\u00e4dalap\u00e4evad (1 = p\u00fchap\u00e4ev, 7 = laup\u00e4ev)"
+          "name": "Nädalapäevad (1 = pühapäev, 7 = laupäev)"
         },
         "enabled": {
           "name": "Lubatud olek"
         },
         "time_zone": {
-          "name": "Ajav\u00f6\u00f6nd"
+          "name": "Ajavöönd"
         }
       }
     },
@@ -1350,8 +1350,8 @@
       }
     },
     "query_light_groups": {
-      "name": "P\u00e4ri valgustite r\u00fchmi",
-      "description": "P\u00e4ri valgustite r\u00fchmi. Vali sihtm\u00e4rgiks SBS50 valgustuse toitel\u00fcliti."
+      "name": "Päri valgustite rühmi",
+      "description": "Päri valgustite rühmi. Vali sihtmärgiks SBS50 valgustuse toitelüliti."
     },
     "create_light_group": {
       "fields": {
@@ -1359,35 +1359,35 @@
           "name": "Kuvatav nimi"
         }
       },
-      "name": "Loo valgustite r\u00fchm",
-      "description": "Loo valgustite r\u00fchm. Vali sihtm\u00e4rgiks SBS50 valgustuse toitel\u00fcliti."
+      "name": "Loo valgustite rühm",
+      "description": "Loo valgustite rühm. Vali sihtmärgiks SBS50 valgustuse toitelüliti."
     },
     "rename_light_group": {
       "fields": {
         "group_id": {
-          "name": "R\u00fchma tunnus"
+          "name": "Rühma tunnus"
         },
         "name": {
           "name": "Kuvatav nimi"
         }
       },
-      "name": "Nimeta valgustite r\u00fchm \u00fcmber",
-      "description": "Nimeta valgustite r\u00fchm \u00fcmber. Vali sihtm\u00e4rgiks SBS50 valgustuse toitel\u00fcliti."
+      "name": "Nimeta valgustite rühm ümber",
+      "description": "Nimeta valgustite rühm ümber. Vali sihtmärgiks SBS50 valgustuse toitelüliti."
     },
     "update_light_group_timer": {
       "fields": {
         "group_id": {
-          "name": "R\u00fchma tunnus"
+          "name": "Rühma tunnus"
         },
         "timer": {
-          "name": "Taimeri t\u00fc\u00fcp (pirTime v\u00f5i appTime)"
+          "name": "Taimeri tüüp (pirTime või appTime)"
         },
         "value": {
-          "name": "Taimeri v\u00e4\u00e4rtus"
+          "name": "Taimeri väärtus"
         }
       },
-      "name": "Uuenda valgustite r\u00fchma taimerit",
-      "description": "Uuenda valgustite r\u00fchma taimerit. Vali sihtm\u00e4rgiks SBS50 valgustuse toitel\u00fcliti."
+      "name": "Uuenda valgustite rühma taimerit",
+      "description": "Uuenda valgustite rühma taimerit. Vali sihtmärgiks SBS50 valgustuse toitelüliti."
     },
     "bind_light_group": {
       "fields": {
@@ -1398,17 +1398,17 @@
           "name": "Seadmete tunnused"
         }
       },
-      "name": "Seo valgustite r\u00fchm",
-      "description": "Seo valgustite r\u00fchm. Vali sihtm\u00e4rgiks SBS50 valgustuse toitel\u00fcliti."
+      "name": "Seo valgustite rühm",
+      "description": "Seo valgustite rühm. Vali sihtmärgiks SBS50 valgustuse toitelüliti."
     },
     "delete_light_group": {
       "fields": {
         "group_id": {
-          "name": "R\u00fchma tunnus"
+          "name": "Rühma tunnus"
         }
       },
-      "name": "Kustuta valgustite r\u00fchm",
-      "description": "Kustuta valgustite r\u00fchm. Vali sihtm\u00e4rgiks SBS50 valgustuse toitel\u00fcliti."
+      "name": "Kustuta valgustite rühm",
+      "description": "Kustuta valgustite rühm. Vali sihtmärgiks SBS50 valgustuse toitelüliti."
     },
     "remove_light_group_devices": {
       "fields": {
@@ -1416,13 +1416,13 @@
           "name": "Seadmete tunnused"
         }
       },
-      "name": "Eemalda seadmed valgustite r\u00fchmast",
-      "description": "Eemalda seadmed valgustite r\u00fchmast. Vali sihtm\u00e4rgiks SBS50 valgustuse toitel\u00fcliti."
+      "name": "Eemalda seadmed valgustite rühmast",
+      "description": "Eemalda seadmed valgustite rühmast. Vali sihtmärgiks SBS50 valgustuse toitelüliti."
     },
     "set_light_group_power": {
       "fields": {
         "group_id": {
-          "name": "R\u00fchma tunnus"
+          "name": "Rühma tunnus"
         },
         "device_ids": {
           "name": "Seadmete seerianumbrid"
@@ -1431,24 +1431,35 @@
           "name": "Lubatud olek"
         }
       },
-      "name": "M\u00e4\u00e4ra valgustite r\u00fchma toiteolek",
-      "description": "M\u00e4\u00e4ra valgustite r\u00fchma toiteolek. Vali sihtm\u00e4rgiks SBS50 valgustuse toitel\u00fcliti."
+      "name": "Määra valgustite rühma toiteolek",
+      "description": "Määra valgustite rühma toiteolek. Vali sihtmärgiks SBS50 valgustuse toitelüliti."
     }
   },
   "issues": {
     "unprovided_backup_entities": {
-      "title": "Vaadake \u00fcle imporditud X-Sense'i olemid",
-      "description": "Need olemid polnud importimisel saadaval. Nende seaded ja viited s\u00e4ilitati:\n\n{entities}\n\nKontrollige seotud automaatikaid, skripte ja t\u00f6\u00f6laudu. Eemaldage mittevajalikud olemid ise jaotisest Seaded > Seadmed ja teenused > Olemid. Kustutamine ei uuenda viiteid. Midagi ei kustutata automaatselt."
+      "title": "Vaadake üle imporditud X-Sense'i olemid",
+      "description": "Need olemid polnud importimisel saadaval. Nende seaded ja viited säilitati:\n\n{entities}\n\nKontrollige seotud automaatikaid, skripte ja töölaudu. Eemaldage mittevajalikud olemid ise jaotisest Seaded > Seadmed ja teenused > Olemid. Kustutamine ei uuenda viiteid. Midagi ei kustutata automaatselt."
+    },
+    "not_imported_devices": {
+      "title": "Remove X-Sense devices no longer imported",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Remove devices no longer imported",
+            "description": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+          }
+        }
+      }
     }
   },
   "config_panel": {
     "media": {
       "recordings_title": "X-Sense'i salvestised",
-      "no_cached_recordings": "Vahem\u00e4llu salvestatud videoid pole veel leitud",
+      "no_cached_recordings": "Vahemällu salvestatud videoid pole veel leitud",
       "no_clips": "Klippe pole",
       "no_sd_cameras": "SD-kaardile salvestamist toetavaid X-Sense'i kaameraid ei leitud.",
-      "stale_cache": "Kasutatakse aegunud salvestiste vahem\u00e4lu: {error}",
-      "refresh_failed": "X-Sense'i salvestiste v\u00e4rskendamine eba\u00f5nnestus: {error}",
+      "stale_cache": "Kasutatakse aegunud salvestiste vahemälu: {error}",
+      "refresh_failed": "X-Sense'i salvestiste värskendamine ebaõnnestus: {error}",
       "not_configured": "X-Sense kontot pole konfigureeritud.",
       "no_cameras_found_sentence": "Kaameraid ei leitud."
     }

@@ -1,300 +1,300 @@
 {
   "config": {
     "abort": {
-      "already_configured": "Az eszk\u00f6z m\u00e1r konfigur\u00e1lva van",
-      "reauth_successful": "Az \u00fajrahiteles\u00edt\u00e9s sikeres volt",
-      "reconfigure_successful": "Az \u00fajrakonfigur\u00e1l\u00e1s sikeres volt",
-      "unique_id_mismatch": "Jelentkezzen be az ehhez a bejegyz\u00e9shez tartoz\u00f3 X-Sense-fi\u00f3kkal."
+      "already_configured": "Az eszköz már konfigurálva van",
+      "reauth_successful": "Az újrahitelesítés sikeres volt",
+      "reconfigure_successful": "Az újrakonfigurálás sikeres volt",
+      "unique_id_mismatch": "Jelentkezzen be az ehhez a bejegyzéshez tartozó X-Sense-fiókkal."
     },
     "error": {
-      "cannot_connect": "Nem siker\u00fclt csatlakozni",
-      "invalid_auth": "\u00c9rv\u00e9nytelen hiteles\u00edt\u00e9s",
-      "unknown": "V\u00e1ratlan hiba",
-      "house_required": "V\u00e1lasszon legal\u00e1bb egy otthont."
+      "cannot_connect": "Nem sikerült csatlakozni",
+      "invalid_auth": "Érvénytelen hitelesítés",
+      "unknown": "Váratlan hiba",
+      "house_required": "Válasszon legalább egy otthont."
     },
     "step": {
       "reauth_confirm": {
-        "description": "Jelentkezzen be \u00fajra X-Sense-fi\u00f3kj\u00e1val.",
+        "description": "Jelentkezzen be újra X-Sense-fiókjával.",
         "data": {
           "email": "E-mail",
-          "password": "Jelsz\u00f3"
+          "password": "Jelszó"
         }
       },
       "reconfigure": {
-        "description": "Friss\u00edtse az ezen integr\u00e1ci\u00f3 \u00e1ltal haszn\u00e1lt X-Sense-fi\u00f3kot.",
+        "description": "Frissítse az ezen integráció által használt X-Sense-fiókot.",
         "data": {
           "email": "E-mail",
-          "password": "Jelsz\u00f3"
+          "password": "Jelszó"
         }
       },
       "user": {
-        "description": "Jelentkezzen be X-Sense fi\u00f3kj\u00e1val.",
+        "description": "Jelentkezzen be X-Sense fiókjával.",
         "data": {
           "email": "E-mail",
-          "password": "Jelsz\u00f3"
+          "password": "Jelszó"
         }
       },
       "houses": {
         "data": {
           "house_ids": "Otthonok"
         },
-        "description": "V\u00e1lassza ki, mely X-Sense otthonok legyenek el\u00e9rhet\u0151k a Home Assistantben."
+        "description": "Válassza ki, mely X-Sense otthonok legyenek elérhetők a Home Assistantben."
       }
     }
   },
   "options": {
     "step": {
       "init": {
-        "description": "Az alap\u00e9rtelmezett csak lej\u00e1tsz\u00e1s m\u00f3d lej\u00e1tsz\u00e1s k\u00f6zben a Home Assistanton kereszt\u00fcl tov\u00e1bb\u00edtja a felv\u00e9teleket, teljes klipek meg\u0151rz\u00e9se n\u00e9lk\u00fcl. A klipek Home Assistant m\u00e9di\u00e1ban, a be\u00e1ll\u00edtott kor- \u00e9s m\u00e9retkorl\u00e1tok szerint t\u00f6rt\u00e9n\u0151 t\u00e1rol\u00e1s\u00e1hoz v\u00e1lassza a helyi felv\u00e9telek meg\u0151rz\u00e9s\u00e9t. A h\u00e1tt\u00e9rszinkroniz\u00e1l\u00e1s csak meg\u0151rz\u00e9si m\u00f3dban fut.",
+        "description": "Az alapértelmezett csak lejátszás mód lejátszás közben a Home Assistanton keresztül továbbítja a felvételeket, teljes klipek megőrzése nélkül. A klipek Home Assistant médiában, a beállított kor- és méretkorlátok szerint történő tárolásához válassza a helyi felvételek megőrzését. A háttérszinkronizálás csak megőrzési módban fut.",
         "data": {
-          "recording_media_sync_enabled": "Felv\u00e9teli adathordoz\u00f3 szinkroniz\u00e1l\u00e1sa",
-          "recording_media_sync_hours": "H\u00e1tt\u00e9r szinkroniz\u00e1l\u00e1si id\u0151k\u00f6z",
-          "recording_media_storage_path": "R\u00f6gz\u00edt\u00e9si gyors\u00edt\u00f3t\u00e1r mappa",
-          "recording_notification_quality": "\u00c9rtes\u00edt\u00e9s r\u00f6gz\u00edt\u00e9si min\u0151s\u00e9ge",
-          "recording_media_days_order": "Felv\u00e9teli napi rendel\u00e9s",
-          "recording_media_clips_order": "Klip rendel\u00e9s r\u00f6gz\u00edt\u00e9se",
-          "recording_cache_retention_days": "R\u00f6gz\u00edt\u00e9s gyors\u00edt\u00f3t\u00e1r meg\u0151rz\u00e9se",
-          "recording_cache_max_size_mb": "Maxim\u00e1lis r\u00f6gz\u00edt\u00e9si gyors\u00edt\u00f3t\u00e1r m\u00e9rete",
-          "recording_cache_mode": "Felv\u00e9telek t\u00e1rol\u00e1si m\u00f3dja"
+          "recording_media_sync_enabled": "Felvételi adathordozó szinkronizálása",
+          "recording_media_sync_hours": "Háttér szinkronizálási időköz",
+          "recording_media_storage_path": "Rögzítési gyorsítótár mappa",
+          "recording_notification_quality": "Értesítés rögzítési minősége",
+          "recording_media_days_order": "Felvételi napi rendelés",
+          "recording_media_clips_order": "Klip rendelés rögzítése",
+          "recording_cache_retention_days": "Rögzítés gyorsítótár megőrzése",
+          "recording_cache_max_size_mb": "Maximális rögzítési gyorsítótár mérete",
+          "recording_cache_mode": "Felvételek tárolási módja"
         },
         "data_description": {
-          "recording_media_sync_enabled": "A legut\u00f3bbi felv\u00e9telek automatikus gyors\u00edt\u00f3t\u00e1raz\u00e1sa. Ez t\u00e1rhelyet foglal el, \u00e9s gyakrabban \u00e9bresztheti fel a kamer\u00e1kat.",
-          "recording_media_sync_hours": "Milyen gyakran fut a norm\u00e1l h\u00e1tt\u00e9r-felz\u00e1rk\u00f3z\u00e1si szinkroniz\u00e1l\u00e1s. A legut\u00f3bbi felv\u00e9teleket a rendszer n\u00e9h\u00e1ny percenk\u00e9nt ellen\u0151rzi, ha a szinkroniz\u00e1l\u00e1s enged\u00e9lyezve van.",
-          "recording_media_storage_path": "Haszn\u00e1ljon egy mapp\u00e1t a /media alatt. Az \u00faj gyors\u00edt\u00f3t\u00e1razott vide\u00f3k \u00e9s miniat\u0171r\u00f6k itt t\u00e1rol\u00f3dnak.",
-          "recording_notification_quality": "A HD a nagyobb felbont\u00e1s\u00fa felv\u00e9teli URL-eket r\u00e9szes\u00edti el\u0151nyben. Az SD a norm\u00e1l felbont\u00e1st r\u00e9szes\u00edti el\u0151nyben, ha az X-Sense biztos\u00edtja.",
-          "recording_media_days_order": "V\u00e1lassza ki, hogy az \u00fajabb vagy a r\u00e9gebbi napok jelenjenek meg el\u0151sz\u00f6r a felv\u00e9teln\u00e9z\u0151ben.",
-          "recording_media_clips_order": "V\u00e1lassza ki, hogy az \u00fajabb vagy a r\u00e9gebbi klipek jelenjenek meg el\u0151sz\u00f6r minden napon.",
-          "recording_cache_retention_days": "T\u00f6r\u00f6lje a helyi gyors\u00edt\u00f3t\u00e1razott felv\u00e9teleket ennyi nap eltelt\u00e9vel. Az X-Sense felh\u0151 \u00e9s az SD-k\u00e1rtya felv\u00e9telei nem v\u00e1ltoznak.",
-          "recording_cache_max_size_mb": "A helyi gyors\u00edt\u00f3t\u00e1r maxim\u00e1lis m\u00e9rete MB-ban. A korl\u00e1t el\u00e9r\u00e9sekor el\u0151sz\u00f6r a legut\u00f3bb megtekintett felv\u00e9telek t\u00f6rl\u0151dnek.",
-          "recording_cache_mode": "A csak lej\u00e1tsz\u00e1s m\u00f3d ig\u00e9ny szerint tov\u00e1bb\u00edtja a HLS-m\u00e9di\u00e1t a Home Assistanton kereszt\u00fcl, teljes klipek meg\u0151rz\u00e9se n\u00e9lk\u00fcl. A meg\u0151rz\u00e9si m\u00f3d helyi m\u00e1solatokat tart az al\u00e1bbi korl\u00e1tok szerint."
+          "recording_media_sync_enabled": "A legutóbbi felvételek automatikus gyorsítótárazása. Ez tárhelyet foglal el, és gyakrabban ébresztheti fel a kamerákat.",
+          "recording_media_sync_hours": "Milyen gyakran fut a normál háttér-felzárkózási szinkronizálás. A legutóbbi felvételeket a rendszer néhány percenként ellenőrzi, ha a szinkronizálás engedélyezve van.",
+          "recording_media_storage_path": "Használjon egy mappát a /media alatt. Az új gyorsítótárazott videók és miniatűrök itt tárolódnak.",
+          "recording_notification_quality": "A HD a nagyobb felbontású felvételi URL-eket részesíti előnyben. Az SD a normál felbontást részesíti előnyben, ha az X-Sense biztosítja.",
+          "recording_media_days_order": "Válassza ki, hogy az újabb vagy a régebbi napok jelenjenek meg először a felvételnézőben.",
+          "recording_media_clips_order": "Válassza ki, hogy az újabb vagy a régebbi klipek jelenjenek meg először minden napon.",
+          "recording_cache_retention_days": "Törölje a helyi gyorsítótárazott felvételeket ennyi nap elteltével. Az X-Sense felhő és az SD-kártya felvételei nem változnak.",
+          "recording_cache_max_size_mb": "A helyi gyorsítótár maximális mérete MB-ban. A korlát elérésekor először a legutóbb megtekintett felvételek törlődnek.",
+          "recording_cache_mode": "A csak lejátszás mód igény szerint továbbítja a HLS-médiát a Home Assistanton keresztül, teljes klipek megőrzése nélkül. A megőrzési mód helyi másolatokat tart az alábbi korlátok szerint."
         },
         "menu_options": {
-          "backup": "Biztons\u00e1gi ment\u00e9s",
-          "recordings": "Felv\u00e9telek",
+          "backup": "Biztonsági mentés",
+          "recordings": "Felvételek",
           "local_mqtt": "Helyi MQTT (SBS50)",
-          "local_mqtt_device": "Eszk\u00f6zkapcsolat",
+          "local_mqtt_device": "Eszközkapcsolat",
           "homes": "Otthonok"
         }
       },
       "backup": {
-        "title": "X-Sense: Biztons\u00e1gi ment\u00e9s",
-        "description": "[Biztons\u00e1gi ment\u00e9s](/xsense-backup): Be\u00e1ll\u00edt\u00e1sok export\u00e1l\u00e1sa \u00e9s import\u00e1l\u00e1sa.",
+        "title": "X-Sense: Biztonsági mentés",
+        "description": "[Biztonsági mentés](/xsense-backup): Beállítások exportálása és importálása.",
         "data": {
-          "backup_panel_enabled": "Biztons\u00e1gi ment\u00e9s panel megjelen\u00edt\u00e9se"
+          "backup_panel_enabled": "Biztonsági mentés panel megjelenítése"
         }
       },
       "confirm_recording_media_storage_path": {
-        "description": "A r\u00f6gz\u00edt\u00e9si gyors\u00edt\u00f3t\u00e1r mappa `{old_path}`-r\u0151l `{new_path}`-re v\u00e1ltozik. A megl\u00e9v\u0151 gyors\u00edt\u00f3t\u00e1razott vide\u00f3k \u00e9s miniat\u0171r\u00f6k nem ker\u00fclnek \u00e1t automatikusan. El\u0151sz\u00f6r helyezze \u00e1t a megl\u00e9v\u0151 `hls`, `videos` \u00e9s `thumbs` mapp\u00e1kat, ha azt szeretn\u00e9, hogy a r\u00e9gi gyors\u00edt\u00f3t\u00e1razott felv\u00e9telek el\u00e9rhet\u0151k maradjanak."
+        "description": "A rögzítési gyorsítótár mappa `{old_path}`-ről `{new_path}`-re változik. A meglévő gyorsítótárazott videók és miniatűrök nem kerülnek át automatikusan. Először helyezze át a meglévő `hls`, `videos` és `thumbs` mappákat, ha azt szeretné, hogy a régi gyorsítótárazott felvételek elérhetők maradjanak."
       },
       "local_mqtt": {
         "title": "Helyi MQTT (SBS50)",
-        "description": "A csak helyi MQTT m\u00f3d ennek az SBS50-nek a t\u00e1mogatott \u00e9rz\u00e9kel\u0151ire vonatkozik. A kiz\u00e1r\u00f3lag felh\u0151n el\u00e9rhet\u0151 vez\u00e9rl\u00e9seik \u00e9s m\u00e9r\u00e9seik nem lesznek el\u00e9rhet\u0151k; a t\u00f6bbi \u00e1llom\u00e1s \u00e9s kamera megtartja felh\u0151kapcsolat\u00e1t.",
+        "description": "A csak helyi MQTT mód ennek az SBS50-nek a támogatott érzékelőire vonatkozik. A kizárólag felhőn elérhető vezérléseik és méréseik nem lesznek elérhetők; a többi állomás és kamera megtartja felhőkapcsolatát.",
         "data": {
-          "station": "B\u00e1zis\u00e1llom\u00e1s",
-          "change_broker": "Mentett brokerbe\u00e1ll\u00edt\u00e1sok m\u00f3dos\u00edt\u00e1sa",
-          "local_only": "Csak helyi MQTT haszn\u00e1lata ehhez az SBS50-hez"
+          "station": "Bázisállomás",
+          "change_broker": "Mentett brokerbeállítások módosítása",
+          "local_only": "Csak helyi MQTT használata ehhez az SBS50-hez"
         }
       },
       "local_mqtt_path": {
         "title": "Helyi MQTT (SBS50)",
-        "description": "Tartsa meg a be\u00e1ll\u00edt\u00e1sokat, ha az \u00e1llom\u00e1s m\u00e1r a Home Assistant broker\u00e9hez k\u00fcld adatot. Csak sz\u00fcks\u00e9g eset\u00e9n m\u00f3dos\u00edtsa \u0151ket.",
+        "description": "Tartsa meg a beállításokat, ha az állomás már a Home Assistant brokeréhez küld adatot. Csak szükség esetén módosítsa őket.",
         "menu_options": {
-          "local_mqtt_existing": "Kor\u00e1bbi be\u00e1ll\u00edt\u00e1sok haszn\u00e1lata",
-          "local_mqtt_broker": "Mentett brokerbe\u00e1ll\u00edt\u00e1sok m\u00f3dos\u00edt\u00e1sa"
+          "local_mqtt_existing": "Korábbi beállítások használata",
+          "local_mqtt_broker": "Mentett brokerbeállítások módosítása"
         }
       },
       "local_mqtt_broker": {
         "title": "Helyi MQTT (SBS50)",
-        "description": "Az SBS50 sz\u00e1m\u00e1ra el\u00e9rhet\u0151 IPv4-c\u00edmet, portot \u00e9s saj\u00e1t brokerfi\u00f3kj\u00e1t haszn\u00e1lja. Mosquitto eset\u00e9n adja meg a Home Assistant-g\u00e9p LAN-c\u00edm\u00e9t \u00e9s a h\u00e1l\u00f3zati be\u00e1ll\u00edt\u00e1sokban k\u00f6zz\u00e9tett portot.",
+        "description": "Az SBS50 számára elérhető IPv4-címet, portot és saját brokerfiókját használja. Mosquitto esetén adja meg a Home Assistant-gép LAN-címét és a hálózati beállításokban közzétett portot.",
         "data": {
-          "host": "K\u00f6zvet\u00edt\u0151 IPv4-c\u00edme",
-          "port": "K\u00f6zvet\u00edt\u0151 portja",
-          "username": "Felhaszn\u00e1l\u00f3n\u00e9v",
-          "password": "Jelsz\u00f3"
+          "host": "Közvetítő IPv4-címe",
+          "port": "Közvetítő portja",
+          "username": "Felhasználónév",
+          "password": "Jelszó"
         }
       },
       "local_mqtt_done": {
         "title": "Helyi MQTT",
-        "description": "Az SBS50 meger\u0151s\u00edtette a be\u00e1ll\u00edt\u00e1sok ment\u00e9s\u00e9t. Ellen\u0151rizze az MQTT-kiszolg\u00e1l\u00f3val val\u00f3 kapcsolat\u00e1t az X-Sense alkalmaz\u00e1sban."
+        "description": "Az SBS50 megerősítette a beállítások mentését. Ellenőrizze az MQTT-kiszolgálóval való kapcsolatát az X-Sense alkalmazásban."
       },
       "local_mqtt_device": {
-        "title": "V\u00e1lasszon \u00e9rz\u00e9kel\u0151t",
+        "title": "Válasszon érzékelőt",
         "data": {
-          "device": "Eszk\u00f6z"
+          "device": "Eszköz"
         }
       },
       "local_mqtt_transport": {
-        "title": "Eszk\u00f6zkapcsolat",
-        "description": "A csak helyi MQTT m\u00f3d ennek az SBS50-nek a t\u00e1mogatott \u00e9rz\u00e9kel\u0151ire vonatkozik. A kiz\u00e1r\u00f3lag felh\u0151n el\u00e9rhet\u0151 vez\u00e9rl\u00e9seik \u00e9s m\u00e9r\u00e9seik nem lesznek el\u00e9rhet\u0151k; a t\u00f6bbi \u00e1llom\u00e1s \u00e9s kamera megtartja felh\u0151kapcsolat\u00e1t.",
+        "title": "Eszközkapcsolat",
+        "description": "A csak helyi MQTT mód ennek az SBS50-nek a támogatott érzékelőire vonatkozik. A kizárólag felhőn elérhető vezérléseik és méréseik nem lesznek elérhetők; a többi állomás és kamera megtartja felhőkapcsolatát.",
         "data": {
-          "local_only": "Csak helyi MQTT haszn\u00e1lata"
+          "local_only": "Csak helyi MQTT használata"
         }
       },
       "houses": {
         "data": {
           "house_ids": "Otthonok"
         },
-        "description": "V\u00e1lassza ki, mely X-Sense otthonok maradjanak el\u00e9rhet\u0151k a Home Assistantben."
+        "description": "Válassza ki, mely X-Sense otthonok maradjanak elérhetők a Home Assistantben."
       }
     },
     "error": {
-      "local_mqtt_unavailable": "El\u0151sz\u00f6r csatlakoztassa a Home Assistant MQTT-integr\u00e1ci\u00f3j\u00e1t a brokerhez.",
-      "local_mqtt_station_not_connected": "Az SBS50 m\u00e9g nem jelzett kapcsolatot az MQTT-kiszolg\u00e1l\u00f3val. Az \u00e9rz\u00e9kel\u0151i tov\u00e1bbra is a felh\u0151t haszn\u00e1lj\u00e1k. Pr\u00f3b\u00e1lja \u00fajra a csatlakoz\u00e1s ut\u00e1n.",
-      "local_mqtt_invalid_host": "A broker IPv4-c\u00edm\u00e9t adja meg, ne g\u00e9pnevet vagy URL-t.",
-      "invalid_recording_media_path": "Haszn\u00e1ljon egy mapp\u00e1t a /media alatt.",
-      "local_mqtt_failed": "A helyi MQTT be\u00e1ll\u00edt\u00e1sa sikertelen.",
-      "local_mqtt_settings_cloud_required": "A(z) SBS50 be\u00e1ll\u00edt\u00e1saihoz csatlakoztatott X-Sense felh\u0151beli MQTT-munkamenet sz\u00fcks\u00e9ges.",
-      "local_mqtt_settings_pending": "A(z) SBS50 egyik be\u00e1ll\u00edt\u00e1sm\u00f3dos\u00edt\u00e1sa m\u00e1r meger\u0151s\u00edt\u00e9sre v\u00e1r.",
-      "local_mqtt_settings_disconnected": "Az X-Sense felh\u0151 MQTT-kapcsolata megszakadt a be\u00e1ll\u00edt\u00e1sok ment\u00e9se el\u0151tt.",
-      "local_mqtt_broker_rejected": "Az SBS50 elutas\u00edtotta a k\u00f6zvet\u00edt\u0151 be\u00e1ll\u00edt\u00e1sait.",
-      "local_mqtt_broker_unconfirmed": "Az SBS50 nem er\u0151s\u00edtette meg a k\u00f6zvet\u00edt\u0151 be\u00e1ll\u00edt\u00e1sait vagy a kapcsolatot.",
-      "local_mqtt_broker_firmware_required": "A helyi MQTT-hez SBS50 1.7.0 vagy \u00fajabb firmware sz\u00fcks\u00e9ges.",
-      "house_required": "V\u00e1lasszon legal\u00e1bb egy otthont."
+      "local_mqtt_unavailable": "Először csatlakoztassa a Home Assistant MQTT-integrációját a brokerhez.",
+      "local_mqtt_station_not_connected": "Az SBS50 még nem jelzett kapcsolatot az MQTT-kiszolgálóval. Az érzékelői továbbra is a felhőt használják. Próbálja újra a csatlakozás után.",
+      "local_mqtt_invalid_host": "A broker IPv4-címét adja meg, ne gépnevet vagy URL-t.",
+      "invalid_recording_media_path": "Használjon egy mappát a /media alatt.",
+      "local_mqtt_failed": "A helyi MQTT beállítása sikertelen.",
+      "local_mqtt_settings_cloud_required": "A(z) SBS50 beállításaihoz csatlakoztatott X-Sense felhőbeli MQTT-munkamenet szükséges.",
+      "local_mqtt_settings_pending": "A(z) SBS50 egyik beállításmódosítása már megerősítésre vár.",
+      "local_mqtt_settings_disconnected": "Az X-Sense felhő MQTT-kapcsolata megszakadt a beállítások mentése előtt.",
+      "local_mqtt_broker_rejected": "Az SBS50 elutasította a közvetítő beállításait.",
+      "local_mqtt_broker_unconfirmed": "Az SBS50 nem erősítette meg a közvetítő beállításait vagy a kapcsolatot.",
+      "local_mqtt_broker_firmware_required": "A helyi MQTT-hez SBS50 1.7.0 vagy újabb firmware szükséges.",
+      "house_required": "Válasszon legalább egy otthont."
     },
     "abort": {
-      "local_mqtt_existing": "Az \u00e1llom\u00e1s be\u00e1ll\u00edt\u00e1sai nem v\u00e1ltoztak. Az eszk\u00f6z kapcsolat\u00e1n\u00e1l \u00e1ll\u00edthat\u00f3 be a csak helyi MQTT a t\u00e1mogatott \u00e9rz\u00e9kel\u0151kh\u00f6z.",
-      "local_mqtt_unavailable": "El\u0151sz\u00f6r csatlakoztassa a Home Assistant MQTT-integr\u00e1ci\u00f3j\u00e1t a brokerhez.",
-      "local_mqtt_station_not_connected": "Az SBS50 m\u00e9g nem jelzett kapcsolatot az MQTT-kiszolg\u00e1l\u00f3val. Az \u00e9rz\u00e9kel\u0151i tov\u00e1bbra is a felh\u0151t haszn\u00e1lj\u00e1k. Pr\u00f3b\u00e1lja \u00fajra a csatlakoz\u00e1s ut\u00e1n.",
-      "no_options": "Ehhez az X-Sense-fi\u00f3khoz nincsenek konfigur\u00e1lhat\u00f3 be\u00e1ll\u00edt\u00e1sok.",
-      "local_mqtt_configured": "Be\u00e1ll\u00edt\u00e1sok elk\u00fcldve; ellen\u0151rizze a kapcsolatot az X-Sense alkalmaz\u00e1sban.",
-      "cannot_connect": "Nem siker\u00fclt csatlakozni",
-      "invalid_auth": "\u00c9rv\u00e9nytelen hiteles\u00edt\u00e9s"
+      "local_mqtt_existing": "Az állomás beállításai nem változtak. Az eszköz kapcsolatánál állítható be a csak helyi MQTT a támogatott érzékelőkhöz.",
+      "local_mqtt_unavailable": "Először csatlakoztassa a Home Assistant MQTT-integrációját a brokerhez.",
+      "local_mqtt_station_not_connected": "Az SBS50 még nem jelzett kapcsolatot az MQTT-kiszolgálóval. Az érzékelői továbbra is a felhőt használják. Próbálja újra a csatlakozás után.",
+      "no_options": "Ehhez az X-Sense-fiókhoz nincsenek konfigurálható beállítások.",
+      "local_mqtt_configured": "Beállítások elküldve; ellenőrizze a kapcsolatot az X-Sense alkalmazásban.",
+      "cannot_connect": "Nem sikerült csatlakozni",
+      "invalid_auth": "Érvénytelen hitelesítés"
     }
   },
   "entity": {
     "binary_sensor": {
       "fault_status": {
-        "name": "Hib\u00e1s m\u0171k\u00f6d\u00e9s"
+        "name": "Hibás működés"
       },
       "connected": {
         "name": "Csatlakozva"
       },
       "mute_status": {
-        "name": "Eszk\u00f6z eln\u00e9m\u00edtva"
+        "name": "Eszköz elnémítva"
       },
       "activate": {
-        "name": "Aktiv\u00e1lva"
+        "name": "Aktiválva"
       },
       "low_co_warning": {
-        "name": "Alacsony sz\u00e9n-monoxid-koncentr\u00e1ci\u00f3ra figyelmeztet\u00e9s"
+        "name": "Alacsony szén-monoxid-koncentrációra figyelmeztetés"
       },
       "alarm_status": {
-        "name": "Riaszt\u00e1s \u00e1llapota"
+        "name": "Riasztás állapota"
       },
       "door": {
-        "name": "Ajt\u00f3"
+        "name": "Ajtó"
       },
       "mailbox_schedule_active": {
-        "name": "Postafi\u00f3k \u00fctemez\u00e9se akt\u00edv"
+        "name": "Postafiók ütemezése aktív"
       },
       "ac_break": {
-        "name": "H\u00e1l\u00f3zati t\u00e1pell\u00e1t\u00e1s megszakadt"
+        "name": "Hálózati tápellátás megszakadt"
       },
       "battery_end_of_use": {
-        "name": "Elem \u00e9lettartam\u00e1nak v\u00e9ge"
+        "name": "Elem élettartamának vége"
       },
       "is_life_end": {
-        "name": "K\u00e9sz\u00fcl\u00e9k \u00e9lettartam\u00e1nak v\u00e9ge"
+        "name": "Készülék élettartamának vége"
       },
       "armed": {
-        "name": "\u00c9les\u00edtve"
+        "name": "Élesítve"
       },
       "moved": {
-        "name": "Mozg\u00e1s \u00e9szlelve"
+        "name": "Mozgás észlelve"
       },
       "usb_charge": {
-        "name": "USB-t\u00f6lt\u00e9s"
+        "name": "USB-töltés"
       },
       "charging": {
-        "name": "T\u00f6lt\u00e9s"
+        "name": "Töltés"
       },
       "camera_sleeping": {
-        "name": "Alv\u00f3 \u00e1llapot"
+        "name": "Alvó állapot"
       },
       "base_removed": {
-        "name": "Tart\u00f3konzol elt\u00e1vol\u00edtva"
+        "name": "Tartókonzol eltávolítva"
       },
       "activated": {
-        "name": "Aktiv\u00e1lva"
+        "name": "Aktiválva"
       },
       "fire_drill_active": {
-        "name": "Riaszt\u00e1si gyakorlat folyamatban"
+        "name": "Riasztási gyakorlat folyamatban"
       },
       "alarm_active": {
-        "name": "Riaszt\u00e1s akt\u00edv"
+        "name": "Riasztás aktív"
       },
       "initiative_alarm": {
-        "name": "Eszk\u00f6z \u00e1ltal ind\u00edtott riaszt\u00e1s"
+        "name": "Eszköz által indított riasztás"
       },
       "test_active": {
-        "name": "Eszk\u00f6zteszt folyamatban"
+        "name": "Eszközteszt folyamatban"
       },
       "mute": {
-        "name": "Eszk\u00f6z eln\u00e9m\u00edtva"
+        "name": "Eszköz elnémítva"
       },
       "alarm_sound_enabled": {
-        "name": "Riaszt\u00e1si hang"
+        "name": "Riasztási hang"
       },
       "app_tip_enabled": {
-        "name": "Alkalmaz\u00e1s\u00e9rtes\u00edt\u00e9sek"
+        "name": "Alkalmazásértesítések"
       },
       "schedule_tip_enabled": {
-        "name": "\u00dctemez\u00e9si \u00e9rtes\u00edt\u00e9sek"
+        "name": "Ütemezési értesítések"
       },
       "water_alarm_status": {
-        "name": "V\u00edzsziv\u00e1rg\u00e1si riaszt\u00e1s"
+        "name": "Vízszivárgási riasztás"
       },
       "water_mute_status": {
-        "name": "V\u00edzsziv\u00e1rg\u00e1si riaszt\u00e1s n\u00e9m\u00edtva"
+        "name": "Vízszivárgási riasztás némítva"
       },
       "temperature_alarm_status": {
-        "name": "H\u0151m\u00e9rs\u00e9kleti riaszt\u00e1s"
+        "name": "Hőmérsékleti riasztás"
       },
       "temperature_mute_status": {
-        "name": "H\u0151m\u00e9rs\u00e9kleti riaszt\u00e1s n\u00e9m\u00edtva"
+        "name": "Hőmérsékleti riasztás némítva"
       },
       "timezone_enabled": {
-        "name": "Eszk\u00f6z id\u0151z\u00f3n\u00e1ja enged\u00e9lyezve"
+        "name": "Eszköz időzónája engedélyezve"
       },
       "timezone_valid": {
-        "name": "Eszk\u00f6z id\u0151z\u00f3n\u00e1ja \u00e9rv\u00e9nyes"
+        "name": "Eszköz időzónája érvényes"
       }
     },
     "button": {
       "gas_drill": {
-        "name": "G\u00e1zriaszt\u00e1si gyakorlat"
+        "name": "Gázriasztási gyakorlat"
       },
       "co_drill": {
-        "name": "Sz\u00e9n-monoxid-riaszt\u00e1si gyakorlat"
+        "name": "Szén-monoxid-riasztási gyakorlat"
       },
       "fire_drill": {
-        "name": "Riaszt\u00e1si gyakorlat"
+        "name": "Riasztási gyakorlat"
       },
       "test": {
-        "name": "Eszk\u00f6zteszt"
+        "name": "Eszközteszt"
       },
       "mute": {
-        "name": "N\u00e9m\u00edt\u00e1s"
+        "name": "Némítás"
       },
       "camera_wake": {
-        "name": "Fel\u00e9breszt\u00e9s"
+        "name": "Felébresztés"
       },
       "reset_co_peak": {
-        "name": "CO-cs\u00facs\u00e9rt\u00e9k vissza\u00e1ll\u00edt\u00e1sa"
+        "name": "CO-csúcsérték visszaállítása"
       },
       "trigger_sos": {
-        "name": "SOS-riaszt\u00e1s ind\u00edt\u00e1sa"
+        "name": "SOS-riasztás indítása"
       },
       "cancel_sos": {
-        "name": "SOS-riaszt\u00e1s le\u00e1ll\u00edt\u00e1sa"
+        "name": "SOS-riasztás leállítása"
       }
     },
     "event": {
       "ai_detection": {
-        "name": "AI \u00e9szlel\u00e9s"
+        "name": "AI észlelés"
       },
       "motion": {
-        "name": "Mozg\u00e1s"
+        "name": "Mozgás"
       }
     },
     "sensor": {
@@ -305,25 +305,25 @@
         "name": "VPD"
       },
       "device_status": {
-        "name": "Eszk\u00f6z \u00e1llapota",
+        "name": "Eszköz állapota",
         "state": {
-          "normal": "Norm\u00e1lis",
-          "low_battery": "Alacsony akkumul\u00e1tor",
-          "malfunction": "Hib\u00e1s m\u0171k\u00f6d\u00e9s",
-          "end_of_life": "K\u00e9sz\u00fcl\u00e9k \u00e9lettartam\u00e1nak v\u00e9ge"
+          "normal": "Normális",
+          "low_battery": "Alacsony akkumulátor",
+          "malfunction": "Hibás működés",
+          "end_of_life": "Készülék élettartamának vége"
         }
       },
       "alarm_vol": {
-        "name": "Riaszt\u00e1s hangereje"
+        "name": "Riasztás hangereje"
       },
       "wifi_rssi": {
-        "name": "WIFIPLACETART\u00d3 Jeler\u0151ss\u00e9g"
+        "name": "WIFIPLACETARTÓ Jelerősség"
       },
       "ip_address": {
-        "name": "IP-c\u00edm"
+        "name": "IP-cím"
       },
       "co_reading": {
-        "name": "CO-m\u00e9r\u00e9si \u00e9rt\u00e9k"
+        "name": "CO-mérési érték"
       },
       "co_level": {
         "name": "CO-szint"
@@ -332,48 +332,48 @@
         "name": "Legmagasabb CO-szint"
       },
       "peak_co_level_time": {
-        "name": "Legmagasabb CO-szint id\u0151pontja"
+        "name": "Legmagasabb CO-szint időpontja"
       },
       "mcu_sw_version": {
-        "name": "MCU szoftververzi\u00f3"
+        "name": "MCU szoftververzió"
       },
       "rf_level": {
-        "name": "Jeler\u0151ss\u00e9g",
+        "name": "Jelerősség",
         "state": {
           "no_signal": "Nincs jel",
           "weak": "Gyenge",
-          "moderate": "M\u00e9rs\u00e9kelt",
-          "good": "J\u00f3"
+          "moderate": "Mérsékelt",
+          "good": "Jó"
         }
       },
       "sw_version": {
-        "name": "Szoftver verzi\u00f3"
+        "name": "Szoftver verzió"
       },
       "voice_vol": {
-        "name": "Hanger\u0151"
+        "name": "Hangerő"
       },
       "wifi_ssid": {
         "name": "SSID"
       },
       "wifi_sw": {
-        "name": "Wi-Fi modul firmware verzi\u00f3ja"
+        "name": "Wi-Fi modul firmware verziója"
       },
       "last_self_test": {
-        "name": "Eszk\u00f6zteszt eredm\u00e9nye",
+        "name": "Eszközteszt eredménye",
         "state": {
-          "not_run": "M\u00e9g nem t\u00f6rt\u00e9nt meg",
+          "not_run": "Még nem történt meg",
           "success": "Siker",
           "failed": "Sikertelen"
         }
       },
       "last_self_test_time": {
-        "name": "Eszk\u00f6z tesztel\u00e9si ideje"
+        "name": "Eszköz tesztelési ideje"
       },
       "radon": {
         "name": "Radonszint"
       },
       "radon_long_term_day": {
-        "name": "Hossz\u00fa t\u00e1v\u00fa radonnapok"
+        "name": "Hosszú távú radonnapok"
       },
       "radon_1_day": {
         "name": "1 napos radonszint"
@@ -388,669 +388,669 @@
         "name": "90 napos radonszint"
       },
       "radon_peak": {
-        "name": "Cs\u00facs radon szint"
+        "name": "Csúcs radon szint"
       },
       "radon_peak_time": {
-        "name": "Radon cs\u00facsid\u0151"
+        "name": "Radon csúcsidő"
       },
       "camera_battery": {
-        "name": "T\u00f6lt\u00f6tts\u00e9gi szint"
+        "name": "Töltöttségi szint"
       },
       "wifi_rssi_level": {
-        "name": "WIFIPLACETART\u00d3 Jeler\u0151ss\u00e9g"
+        "name": "WIFIPLACETARTÓ Jelerősség"
       },
       "camera_signal_strength": {
-        "name": "WIFIPLACETART\u00d3 Jeler\u0151ss\u00e9g"
+        "name": "WIFIPLACETARTÓ Jelerősség"
       },
       "camera_status_code": {
-        "name": "Kamera \u00e1llapotk\u00f3dja"
+        "name": "Kamera állapotkódja"
       },
       "camera_firmware_version": {
-        "name": "Firmware-verzi\u00f3"
+        "name": "Firmware-verzió"
       },
       "camera_firmware_status": {
-        "name": "Kamera firmware-\u00e1llapota"
+        "name": "Kamera firmware-állapota"
       },
       "camera_network_name": {
-        "name": "Wi-Fi h\u00e1l\u00f3zat neve (SSID)"
+        "name": "Wi-Fi hálózat neve (SSID)"
       },
       "camera_wifi_channel": {
         "name": "Wi-Fi-csatorna"
       },
       "camera_wired_mac_address": {
-        "name": "MAC-c\u00edm"
+        "name": "MAC-cím"
       },
       "camera_sd_card_status": {
-        "name": "SD-k\u00e1rtya \u00e1llapota"
+        "name": "SD-kártya állapota"
       },
       "camera_sd_card_total": {
-        "name": "SD-k\u00e1rtya teljes kapacit\u00e1sa"
+        "name": "SD-kártya teljes kapacitása"
       },
       "camera_sd_card_used": {
-        "name": "SD-k\u00e1rtya foglalt ter\u00fclete"
+        "name": "SD-kártya foglalt területe"
       },
       "camera_activated_time": {
-        "name": "Kamera aktiv\u00e1l\u00e1s\u00e1nak ideje"
+        "name": "Kamera aktiválásának ideje"
       },
       "camera_offline_time": {
-        "name": "Kamera kapcsolatveszt\u00e9s\u00e9nek ideje"
+        "name": "Kamera kapcsolatvesztésének ideje"
       },
       "camera_thumbnail_time": {
-        "name": "Kamera b\u00e9lyegk\u00e9p\u00e9nek ideje"
+        "name": "Kamera bélyegképének ideje"
       },
       "camera_dormancy_wake_time": {
-        "name": "Kamera fel\u00e9breszt\u00e9s\u00e9nek ideje"
+        "name": "Kamera felébresztésének ideje"
       },
       "camera_dormancy_message": {
-        "name": "Kamera alv\u00f3 \u00e1llapot\u00e1nak \u00fczenete"
+        "name": "Kamera alvó állapotának üzenete"
       },
       "camera_time_zone_area": {
-        "name": "Eszk\u00f6z id\u0151z\u00f3n\u00e1ja"
+        "name": "Eszköz időzónája"
       },
       "smoke_edition": {
-        "name": "F\u00fcst\u00e9rz\u00e9kel\u0151 modellv\u00e1ltozata"
+        "name": "Füstérzékelő modellváltozata"
       },
       "standard": {
-        "name": "CO-riaszt\u00f3 szabv\u00e1nya"
+        "name": "CO-riasztó szabványa"
       },
       "check_type": {
-        "name": "Ellen\u0151rz\u00e9s t\u00edpusa"
+        "name": "Ellenőrzés típusa"
       },
       "pir_interval": {
-        "name": "PIR-id\u0151k\u00f6z"
+        "name": "PIR-időköz"
       },
       "pir_sensitivity": {
-        "name": "Szenzor \u00e9rz\u00e9kenys\u00e9ge"
+        "name": "Szenzor érzékenysége"
       },
       "silence_time": {
-        "name": "N\u00e9m\u00edt\u00e1s id\u0151pontja"
+        "name": "Némítás időpontja"
       },
       "temperature_mute_time": {
-        "name": "H\u0151m\u00e9rs\u00e9kleti riaszt\u00e1s n\u00e9m\u00edt\u00e1s\u00e1nak ideje"
+        "name": "Hőmérsékleti riasztás némításának ideje"
       },
       "water_mute_time": {
-        "name": "V\u00edzsziv\u00e1rg\u00e1si riaszt\u00e1s n\u00e9m\u00edt\u00e1s\u00e1nak ideje"
+        "name": "Vízszivárgási riasztás némításának ideje"
       },
       "short_warning": {
-        "name": "R\u00f6vid t\u00e1v\u00fa CO-figyelmeztet\u00e9s"
+        "name": "Rövid távú CO-figyelmeztetés"
       },
       "short_warning_co": {
-        "name": "R\u00f6vid t\u00e1v\u00fa CO-figyelmeztet\u00e9si szint"
+        "name": "Rövid távú CO-figyelmeztetési szint"
       },
       "long_warning": {
-        "name": "Hossz\u00fa t\u00e1v\u00fa CO-figyelmeztet\u00e9s"
+        "name": "Hosszú távú CO-figyelmeztetés"
       },
       "long_warning_co": {
-        "name": "Hossz\u00fa t\u00e1v\u00fa CO-figyelmeztet\u00e9si szint"
+        "name": "Hosszú távú CO-figyelmeztetési szint"
       },
       "alarm_occur": {
-        "name": "Riaszt\u00e1s el\u0151fordul\u00e1sa"
+        "name": "Riasztás előfordulása"
       },
       "alarm_source": {
-        "name": "Riaszt\u00e1s forr\u00e1sa"
+        "name": "Riasztás forrása"
       },
       "re_alarm": {
-        "name": "Ism\u00e9telt riaszt\u00e1s"
+        "name": "Ismételt riasztás"
       },
       "time": {
-        "name": "Jelent\u00e9s id\u0151pontja"
+        "name": "Jelentés időpontja"
       },
       "utc_time": {
-        "name": "UTC-id\u0151"
+        "name": "UTC-idő"
       },
       "test_time": {
-        "name": "Eszk\u00f6z tesztel\u00e9si ideje"
+        "name": "Eszköz tesztelési ideje"
       },
       "timezone": {
-        "name": "Eszk\u00f6z id\u0151z\u00f3n\u00e1ja"
+        "name": "Eszköz időzónája"
       },
       "zone_name": {
-        "name": "Eszk\u00f6z id\u0151z\u00f3n\u00e1ja"
+        "name": "Eszköz időzónája"
       },
       "location": {
         "name": "Hely"
       },
       "color": {
-        "name": "Sz\u00edn"
+        "name": "Szín"
       },
       "light_event": {
-        "name": "Vil\u00e1g\u00edt\u00e1si esem\u00e9ny"
+        "name": "Világítási esemény"
       },
       "device_type": {
-        "name": "Eszk\u00f6z t\u00edpusa"
+        "name": "Eszköz típusa"
       },
       "reported_device_type": {
-        "name": "Jelentett eszk\u00f6zt\u00edpus"
+        "name": "Jelentett eszköztípus"
       },
       "category": {
-        "name": "Kateg\u00f3ria"
+        "name": "Kategória"
       },
       "safe_mode": {
-        "name": "Biztons\u00e1gi m\u00f3d"
+        "name": "Biztonsági mód"
       }
     },
     "number": {
       "radon_minimum_threshold": {
-        "name": "Z\u00f6ld vonal k\u00fcsz\u00f6b"
+        "name": "Zöld vonal küszöb"
       },
       "radon_maximum_threshold": {
-        "name": "Piros vonal k\u00fcsz\u00f6b"
+        "name": "Piros vonal küszöb"
       },
       "alarm_volume": {
-        "name": "Riaszt\u00e1s hangereje"
+        "name": "Riasztás hangereje"
       },
       "voice_volume": {
-        "name": "Hanger\u0151"
+        "name": "Hangerő"
       },
       "chirp_volume": {
-        "name": "R\u00f6vid jelz\u0151hang hangereje"
+        "name": "Rövid jelzőhang hangereje"
       },
       "reminder_volume": {
-        "name": "Eml\u00e9keztet\u0151 k\u00f6tet"
+        "name": "Emlékeztető kötet"
       },
       "temperature_adjustment": {
-        "name": "H\u0151m\u00e9rs\u00e9klet kalibr\u00e1l\u00e1sa"
+        "name": "Hőmérséklet kalibrálása"
       },
       "humidity_adjustment": {
-        "name": "Relat\u00edv p\u00e1ratartalom kalibr\u00e1l\u00e1sa"
+        "name": "Relatív páratartalom kalibrálása"
       },
       "warning_period": {
-        "name": "Figyelmeztet\u00e9si id\u0151szak"
+        "name": "Figyelmeztetési időszak"
       },
       "temperature_min": {
-        "name": "Minim\u00e1lis h\u0151m\u00e9rs\u00e9kleti tartom\u00e1ny"
+        "name": "Minimális hőmérsékleti tartomány"
       },
       "temperature_max": {
-        "name": "H\u0151m\u00e9rs\u00e9klet tartom\u00e1ny Maximum"
+        "name": "Hőmérséklet tartomány Maximum"
       },
       "humidity_min": {
-        "name": "Relat\u00edv p\u00e1ratartalom tartom\u00e1ny minimum"
+        "name": "Relatív páratartalom tartomány minimum"
       },
       "humidity_max": {
-        "name": "Relat\u00edv p\u00e1ratartalom tartom\u00e1ny Maximum"
+        "name": "Relatív páratartalom tartomány Maximum"
       },
       "temperature_comfort_min": {
-        "name": "Minim\u00e1lis komforth\u0151m\u00e9rs\u00e9klet"
+        "name": "Minimális komforthőmérséklet"
       },
       "temperature_comfort_max": {
-        "name": "Komfort h\u0151m\u00e9rs\u00e9klet Maximum"
+        "name": "Komfort hőmérséklet Maximum"
       },
       "humidity_comfort_min": {
-        "name": "Komfort p\u00e1ratartalom minimum"
+        "name": "Komfort páratartalom minimum"
       },
       "humidity_comfort_max": {
-        "name": "Komfort P\u00e1ratartalom Maximum"
+        "name": "Komfort Páratartalom Maximum"
       },
       "detection_sensitivity": {
-        "name": "\u00c9rz\u00e9kel\u00e9si \u00e9rz\u00e9kenys\u00e9g"
+        "name": "Érzékelési érzékenység"
       },
       "driveway_sensitivity": {
-        "name": "Szenzor \u00e9rz\u00e9kenys\u00e9ge"
+        "name": "Szenzor érzékenysége"
       },
       "trigger_brightness": {
-        "name": "Aktiv\u00e1l\u00e1skori f\u00e9nyer\u0151"
+        "name": "Aktiváláskori fényerő"
       },
       "standby_brightness": {
-        "name": "K\u00e9szenl\u00e9ti f\u00e9nyer\u0151"
+        "name": "Készenléti fényerő"
       },
       "camera_alarm_volume": {
-        "name": "Riaszt\u00e1s hangereje"
+        "name": "Riasztás hangereje"
       },
       "camera_voice_volume": {
-        "name": "Hanger\u0151"
+        "name": "Hangerő"
       },
       "camera_live_speaker_volume": {
-        "name": "Hangsz\u00f3r\u00f3 hangereje"
+        "name": "Hangszóró hangereje"
       },
       "camera_alarm_seconds": {
-        "name": "Riaszt\u00e1s id\u0151tartama"
+        "name": "Riasztás időtartama"
       },
       "camera_night_threshold": {
-        "name": "\u00c9jjell\u00e1t\u00e1s \u00e9rz\u00e9kenys\u00e9ge"
+        "name": "Éjjellátás érzékenysége"
       },
       "camera_cry_detection_level": {
-        "name": "S\u00edr\u00e1s\u00e9rz\u00e9kel\u00e9s \u00e9rz\u00e9kenys\u00e9ge"
+        "name": "Sírásérzékelés érzékenysége"
       },
       "camera_cooldown": {
-        "name": "Felv\u00e9telek k\u00f6z\u00f6tti sz\u00fcnet"
+        "name": "Felvételek közötti szünet"
       },
       "camera_mechanical_ding_dong_duration": {
-        "name": "Mechanikus cseng\u0151 id\u0151tartama"
+        "name": "Mechanikus csengő időtartama"
       },
       "radon_alarm_threshold": {
-        "name": "Radonfigyelmeztet\u00e9si k\u00fcsz\u00f6b"
+        "name": "Radonfigyelmeztetési küszöb"
       }
     },
     "select": {
       "alarm_tone": {
-        "name": "Riaszt\u00e1si hang"
+        "name": "Riasztási hang"
       },
       "chirp_tone": {
-        "name": "Csipog\u00f3 hang"
+        "name": "Csipogó hang"
       },
       "reminder_tone": {
-        "name": "Eml\u00e9keztet\u0151 hang"
+        "name": "Emlékeztető hang"
       },
       "alarm_interval": {
-        "name": "Riaszt\u00e1si id\u0151k\u00f6z"
+        "name": "Riasztási időköz"
       },
       "reminder_time": {
-        "name": "Eml\u00e9keztet\u0151 id\u0151"
+        "name": "Emlékeztető idő"
       },
       "mailbox_report_interval": {
-        "name": "Adatjelent\u00e9si intervallum"
+        "name": "Adatjelentési intervallum"
       },
       "temperature_unit": {
-        "name": "H\u0151m\u00e9rs\u00e9klet m\u00e9rt\u00e9kegys\u00e9ge"
+        "name": "Hőmérséklet mértékegysége"
       },
       "radon_unit": {
-        "name": "Radon egys\u00e9g"
+        "name": "Radon egység"
       },
       "comfort_type": {
-        "name": "Testreszabhatja a k\u00e9nyelmi szinteket"
+        "name": "Testreszabhatja a kényelmi szinteket"
       },
       "led_brightness": {
-        "name": "LED f\u00e9nyer\u0151"
+        "name": "LED fényerő"
       },
       "light_motion_on_time": {
-        "name": "Automatikus vil\u00e1g\u00edt\u00e1s id\u0151tartama"
+        "name": "Automatikus világítás időtartama"
       },
       "light_scene": {
-        "name": "F\u00e9ny jelenet"
+        "name": "Fény jelenet"
       },
       "light_app_on_time": {
-        "name": "Alkalmaz\u00e1sb\u00f3l bekapcsol\u00e1s id\u0151tartama"
+        "name": "Alkalmazásból bekapcsolás időtartama"
       },
       "camera_language": {
         "name": "Nyelv"
       },
       "camera_recording_resolution": {
-        "name": "Felv\u00e9teli felbont\u00e1s"
+        "name": "Felvételi felbontás"
       },
       "camera_motion_sensitivity": {
-        "name": "\u00c9rz\u00e9kel\u00e9si \u00e9rz\u00e9kenys\u00e9g",
+        "name": "Érzékelési érzékenység",
         "state": {
           "high": "Magas",
-          "medium": "K\u00f6zepes",
+          "medium": "Közepes",
           "low": "Alacsony",
           "auto": "Automatikus"
         }
       },
       "camera_video_seconds": {
-        "name": "Vide\u00f3 id\u0151tartama"
+        "name": "Videó időtartama"
       },
       "camera_antiflicker_rate": {
-        "name": "Villog\u00e1si frekvencia"
+        "name": "Villogási frekvencia"
       },
       "camera_default_codec": {
-        "name": "Alap\u00e9rtelmezett kodek"
+        "name": "Alapértelmezett kodek"
       },
       "camera_motion_tracking_mode": {
-        "name": "Mozg\u00e1sk\u00f6vet\u00e9s"
+        "name": "Mozgáskövetés"
       },
       "camera_night_vision_mode": {
-        "name": "\u00c9jjell\u00e1t\u00e1si m\u00f3d"
+        "name": "Éjjellátási mód"
       },
       "camera_cooldown": {
-        "name": "Felh\u0151felv\u00e9telek k\u00f6z\u00f6tti sz\u00fcnet"
+        "name": "Felhőfelvételek közötti szünet"
       },
       "camera_doorbell_ring_key": {
-        "name": "Ajt\u00f3cseng\u0151 hangja"
+        "name": "Ajtócsengő hangja"
       },
       "camera_auto_power_on_capacity": {
-        "name": "Automatikus bekapcsol\u00e1s t\u00f6lt\u00f6tts\u00e9gi szintje"
+        "name": "Automatikus bekapcsolás töltöttségi szintje"
       },
       "radon_alarm_monitor_days": {
-        "name": "Radonmegfigyel\u00e9si napok"
+        "name": "Radonmegfigyelési napok"
       }
     },
     "switch": {
       "xcg_night_mode": {
-        "name": "\u00c9jszakai m\u00f3d"
+        "name": "Éjszakai mód"
       },
       "led_light": {
-        "name": "LED-jelz\u0151"
+        "name": "LED-jelző"
       },
       "light_power": {
-        "name": "Vil\u00e1g\u00edt\u00e1s"
+        "name": "Világítás"
       },
       "alarm_enabled": {
-        "name": "Riaszt\u00e1s enged\u00e9lyezve"
+        "name": "Riasztás engedélyezve"
       },
       "continued_alarm": {
-        "name": "Folyamatos riaszt\u00e1s"
+        "name": "Folyamatos riasztás"
       },
       "mail_notice": {
-        "name": "E-mailes eml\u00e9keztet\u0151"
+        "name": "E-mailes emlékeztető"
       },
       "chirp_tone_enabled": {
-        "name": "R\u00f6vid jelz\u0151hang enged\u00e9lyezve"
+        "name": "Rövid jelzőhang engedélyezve"
       },
       "reminder_enabled": {
-        "name": "Eml\u00e9keztet\u0151 enged\u00e9lyezve"
+        "name": "Emlékeztető engedélyezve"
       },
       "reminder_tone_enabled": {
-        "name": "Eml\u00e9keztet\u0151 hangja enged\u00e9lyezve"
+        "name": "Emlékeztető hangja engedélyezve"
       },
       "await_enabled": {
-        "name": "K\u00e9szenl\u00e9ti vil\u00e1g\u00edt\u00e1s enged\u00e9lyezve"
+        "name": "Készenléti világítás engedélyezve"
       },
       "pir_enabled": {
-        "name": "PIR enged\u00e9lyezve"
+        "name": "PIR engedélyezve"
       },
       "sunshine_enabled": {
-        "name": "K\u00f6rnyezeti f\u00e9ny \u00e9rz\u00e9kel\u00e9se enged\u00e9lyezve"
+        "name": "Környezeti fény érzékelése engedélyezve"
       },
       "key_sound_enabled": {
-        "name": "Gombhang enged\u00e9lyezve"
+        "name": "Gombhang engedélyezve"
       },
       "warning_enabled": {
-        "name": "Figyelmeztet\u00e9s enged\u00e9lyezve"
+        "name": "Figyelmeztetés engedélyezve"
       },
       "camera_motion_detection": {
-        "name": "Mozg\u00e1s\u00e9rz\u00e9kel\u00e9s"
+        "name": "Mozgásérzékelés"
       },
       "camera_person_detection": {
-        "name": "Szem\u00e9ly\u00e9rz\u00e9kel\u00e9s"
+        "name": "Személyérzékelés"
       },
       "camera_video_recording": {
-        "name": "Vide\u00f3 r\u00f6gz\u00edt\u00e9se"
+        "name": "Videó rögzítése"
       },
       "camera_night_vision": {
-        "name": "Automatikus \u00e9jjell\u00e1t\u00e1s"
+        "name": "Automatikus éjjellátás"
       },
       "camera_recording_light": {
-        "name": "\u00c1llapotjelz\u0151 LED"
+        "name": "Állapotjelző LED"
       },
       "camera_alarm": {
-        "name": "Kamerariaszt\u00e1s"
+        "name": "Kamerariasztás"
       },
       "camera_mirror_flip": {
-        "name": "K\u00e9p elforgat\u00e1sa"
+        "name": "Kép elforgatása"
       },
       "camera_antiflicker": {
-        "name": "Villog\u00e1scs\u00f6kkent\u00e9s"
+        "name": "Villogáscsökkentés"
       },
       "camera_cry_detection": {
-        "name": "S\u00edr\u00e1s\u00e9rz\u00e9kel\u00e9s"
+        "name": "Sírásérzékelés"
       },
       "camera_cooldown": {
-        "name": "Felv\u00e9telek k\u00f6z\u00f6tti sz\u00fcnet"
+        "name": "Felvételek közötti szünet"
       },
       "camera_device_call": {
-        "name": "Eszk\u00f6zh\u00edv\u00e1s"
+        "name": "Eszközhívás"
       },
       "camera_ding_dong": {
-        "name": "Mechanikus cseng\u0151"
+        "name": "Mechanikus csengő"
       },
       "camera_motion_tracking": {
-        "name": "Mozg\u00e1sk\u00f6vet\u00e9s"
+        "name": "Mozgáskövetés"
       },
       "camera_voice_volume": {
-        "name": "Besz\u00e9d hangereje"
+        "name": "Beszéd hangereje"
       },
       "camera_live_audio": {
-        "name": "\u00c9l\u0151 hang"
+        "name": "Élő hang"
       },
       "camera_recording_audio": {
-        "name": "Felv\u00e9tel hangja"
+        "name": "Felvétel hangja"
       },
       "camera_auto_power_on": {
-        "name": "Automatikus bekapcsol\u00e1s"
+        "name": "Automatikus bekapcsolás"
       },
       "camera_white_light": {
-        "name": "Feh\u00e9r f\u00e9ny"
+        "name": "Fehér fény"
       },
       "camera_alarm_when_removed": {
-        "name": "Riaszt\u00e1s elt\u00e1vol\u00edt\u00e1skor"
+        "name": "Riasztás eltávolításkor"
       },
       "camera_sleep": {
-        "name": "Alv\u00f3 m\u00f3d"
+        "name": "Alvó mód"
       },
       "camera_ai_notification_person": {
-        "name": "AI-\u00e9rtes\u00edt\u00e9s: szem\u00e9ly"
+        "name": "AI-értesítés: személy"
       },
       "camera_ai_notification_pet": {
-        "name": "AI-\u00e9rtes\u00edt\u00e9s: h\u00e1zi\u00e1llat"
+        "name": "AI-értesítés: háziállat"
       },
       "camera_ai_notification_vehicle_enter": {
-        "name": "AI-\u00e9rtes\u00edt\u00e9s: j\u00e1rm\u0171 \u00e9rkez\u00e9se"
+        "name": "AI-értesítés: jármű érkezése"
       },
       "camera_ai_notification_vehicle_out": {
-        "name": "AI-\u00e9rtes\u00edt\u00e9s: j\u00e1rm\u0171 t\u00e1voz\u00e1sa"
+        "name": "AI-értesítés: jármű távozása"
       },
       "camera_ai_notification_vehicle_held_up": {
-        "name": "AI-\u00e9rtes\u00edt\u00e9s: parkol\u00f3 j\u00e1rm\u0171"
+        "name": "AI-értesítés: parkoló jármű"
       },
       "camera_ai_notification_package_exist": {
-        "name": "AI-\u00e9rtes\u00edt\u00e9s: csomag jelen van"
+        "name": "AI-értesítés: csomag jelen van"
       },
       "camera_ai_notification_package_drop_off": {
-        "name": "AI-\u00e9rtes\u00edt\u00e9s: csomag k\u00e9zbes\u00edtve"
+        "name": "AI-értesítés: csomag kézbesítve"
       },
       "camera_ai_notification_package_pick_up": {
-        "name": "AI-\u00e9rtes\u00edt\u00e9s: csomag elv\u00edve"
+        "name": "AI-értesítés: csomag elvíve"
       },
       "camera_ai_notification_other": {
-        "name": "AI-\u00e9rtes\u00edt\u00e9s: egy\u00e9b"
+        "name": "AI-értesítés: egyéb"
       },
       "camera_ai_assistant_person": {
-        "name": "AI-asszisztens: szem\u00e9ly"
+        "name": "AI-asszisztens: személy"
       },
       "camera_ai_assistant_pet": {
-        "name": "AI-asszisztens: h\u00e1zi\u00e1llat"
+        "name": "AI-asszisztens: háziállat"
       },
       "camera_ai_assistant_vehicle": {
-        "name": "AI-asszisztens: j\u00e1rm\u0171"
+        "name": "AI-asszisztens: jármű"
       },
       "camera_ai_assistant_package": {
         "name": "AI-asszisztens: csomag"
       },
       "low_temperature_alarm_enabled": {
-        "name": "Alacsony h\u0151m\u00e9rs\u00e9kleti riaszt\u00e1s"
+        "name": "Alacsony hőmérsékleti riasztás"
       },
       "radon_alarm_enabled": {
-        "name": "Radonfigyelmeztet\u00e9si m\u00f3d"
+        "name": "Radonfigyelmeztetési mód"
       },
       "motion_walk_test": {
-        "name": "Mozg\u00e1s\u00e9rz\u00e9kel\u0151 s\u00e9tatesztje"
+        "name": "Mozgásérzékelő sétatesztje"
       }
     },
     "alarm_control_panel": {
       "alarm": {
-        "name": "Riaszt\u00f3"
+        "name": "Riasztó"
       }
     }
   },
   "exceptions": {
     "station_unavailable": {
-      "message": "Az X-Sense \u00e1llom\u00e1s m\u00e1r nem \u00e9rhet\u0151 el"
+      "message": "Az X-Sense állomás már nem érhető el"
     },
     "entity_unavailable": {
-      "message": "Az X-Sense entit\u00e1s m\u00e1r nem \u00e9rhet\u0151 el"
+      "message": "Az X-Sense entitás már nem érhető el"
     },
     "mqtt_not_connected": {
       "message": "Az X-Sense MQTT nincs csatlakoztatva"
     },
     "safe_mode_publish_failed": {
-      "message": "Nem siker\u00fclt k\u00f6zz\u00e9tenni az X-Sense biztons\u00e1gi m\u00f3d parancs\u00e1t"
+      "message": "Nem sikerült közzétenni az X-Sense biztonsági mód parancsát"
     },
     "force_arm_not_pending": {
-      "message": "Nincs f\u00fcgg\u0151ben k\u00e9nyszer\u00edtett X-Sense-\u00e9les\u00edt\u00e9s a(z) {mode} m\u00f3dhoz"
+      "message": "Nincs függőben kényszerített X-Sense-élesítés a(z) {mode} módhoz"
     },
     "cooldown_state_unknown": {
-      "message": "Az X-Sense felv\u00e9telek k\u00f6z\u00f6tti sz\u00fcnet enged\u00e9lyez\u00e9si \u00e1llapota ismeretlen"
+      "message": "Az X-Sense felvételek közötti szünet engedélyezési állapota ismeretlen"
     },
     "unsupported_option": {
-      "message": "A(z) {option} nem t\u00e1mogatott X-Sense-be\u00e1ll\u00edt\u00e1s"
+      "message": "A(z) {option} nem támogatott X-Sense-beállítás"
     },
     "select_not_writable": {
-      "message": "Az X-Sense-v\u00e1laszt\u00f3 \u00e9rt\u00e9ke nem \u00edrhat\u00f3"
+      "message": "Az X-Sense-választó értéke nem írható"
     },
     "invalid_radon_threshold": {
-      "message": "Az X-Sense radonk\u00fcsz\u00f6be \u00e9rv\u00e9nytelen"
+      "message": "Az X-Sense radonküszöbe érvénytelen"
     },
     "range_pair_missing": {
-      "message": "Az X-Sense tartom\u00e1nybe\u00e1ll\u00edt\u00e1s\u00e1nak hi\u00e1nyzik a p\u00e1r\u00e9rt\u00e9ke"
+      "message": "Az X-Sense tartománybeállításának hiányzik a párértéke"
     },
     "minimum_greater_than_maximum": {
-      "message": "Az X-Sense minimuma nem lehet nagyobb a maximumn\u00e1l"
+      "message": "Az X-Sense minimuma nem lehet nagyobb a maximumnál"
     },
     "light_power_switch_required": {
-      "message": "Az X-Sense {service} vil\u00e1g\u00edt\u00e1skapcsol\u00f3t ig\u00e9nyel"
+      "message": "Az X-Sense {service} világításkapcsolót igényel"
     },
     "sbs50_station_required": {
-      "message": "Az X-Sense {service} SBS50 \u00e1llom\u00e1st ig\u00e9nyel"
+      "message": "Az X-Sense {service} SBS50 állomást igényel"
     },
     "ids_missing": {
-      "message": "Hi\u00e1nyoznak az X-Sense {service} azonos\u00edt\u00f3i"
+      "message": "Hiányoznak az X-Sense {service} azonosítói"
     },
     "invalid_schedule_time_format": {
-      "message": "Az X-Sense \u00fctemez\u00e9si id\u0151 form\u00e1tuma HH:MM vagy HHMM kell legyen"
+      "message": "Az X-Sense ütemezési idő formátuma HH:MM vagy HHMM kell legyen"
     },
     "schedule_time_out_of_range": {
-      "message": "Az X-Sense \u00fctemez\u00e9si id\u0151 tartom\u00e1nyon k\u00edv\u00fcl van"
+      "message": "Az X-Sense ütemezési idő tartományon kívül van"
     },
     "schedule_weekday_required": {
-      "message": "Az X-Sense \u00fctemez\u00e9snek legal\u00e1bb egy napot tartalmaznia kell"
+      "message": "Az X-Sense ütemezésnek legalább egy napot tartalmaznia kell"
     },
     "schedule_weekday_range": {
-      "message": "Az X-Sense \u00fctemez\u00e9s napjainak 1 \u00e9s 7 k\u00f6z\u00e9 kell esni\u00fck"
+      "message": "Az X-Sense ütemezés napjainak 1 és 7 közé kell esniük"
     },
     "ids_required": {
-      "message": "Az X-Sense {field} legal\u00e1bb egy ID-t kell tartalmazzon"
+      "message": "Az X-Sense {field} legalább egy ID-t kell tartalmazzon"
     },
     "subscription_remove_twice": {
-      "message": "A feliratkoz\u00e1s nem t\u00e1vol\u00edthat\u00f3 el k\u00e9tszer"
+      "message": "A feliratkozás nem távolítható el kétszer"
     },
     "mqtt_topic_not_string": {
-      "message": "A t\u00e9m\u00e1nak karakterl\u00e1ncnak kell lennie"
+      "message": "A témának karakterláncnak kell lennie"
     },
     "mqtt_error": {
-      "message": "Hiba az MQTT-kommunik\u00e1ci\u00f3ban: {error}"
+      "message": "Hiba az MQTT-kommunikációban: {error}"
     },
     "recording_cache_failed": {
-      "message": "{failed} felv\u00e9telt nem siker\u00fclt gyors\u00edt\u00f3t\u00e1razni. {downloaded} felv\u00e9tel let\u00f6ltve."
+      "message": "{failed} felvételt nem sikerült gyorsítótárazni. {downloaded} felvétel letöltve."
     },
     "force_arm_invalid_link": {
-      "message": "Ez az X-Sense k\u00e9nyszer\u00edtett \u00e9les\u00edt\u00e9si hivatkoz\u00e1s \u00e9rv\u00e9nytelen."
+      "message": "Ez az X-Sense kényszerített élesítési hivatkozás érvénytelen."
     },
     "force_arm_request_failed": {
-      "message": "Az X-Sense k\u00e9nyszer\u00edtett \u00e9les\u00edt\u00e9si k\u00e9relme sikertelen."
+      "message": "Az X-Sense kényszerített élesítési kérelme sikertelen."
     },
     "settings_cloud_required": {
-      "message": "A(z) {device} be\u00e1ll\u00edt\u00e1saihoz csatlakoztatott X-Sense felh\u0151beli MQTT-munkamenet sz\u00fcks\u00e9ges."
+      "message": "A(z) {device} beállításaihoz csatlakoztatott X-Sense felhőbeli MQTT-munkamenet szükséges."
     },
     "settings_pending": {
-      "message": "A(z) {device} egyik be\u00e1ll\u00edt\u00e1sm\u00f3dos\u00edt\u00e1sa m\u00e1r meger\u0151s\u00edt\u00e9sre v\u00e1r."
+      "message": "A(z) {device} egyik beállításmódosítása már megerősítésre vár."
     },
     "settings_disconnected": {
-      "message": "Az X-Sense felh\u0151 MQTT-kapcsolata megszakadt a be\u00e1ll\u00edt\u00e1sok ment\u00e9se el\u0151tt."
+      "message": "Az X-Sense felhő MQTT-kapcsolata megszakadt a beállítások mentése előtt."
     },
     "broker_rejected": {
-      "message": "Az SBS50 elutas\u00edtotta a k\u00f6zvet\u00edt\u0151 be\u00e1ll\u00edt\u00e1sait."
+      "message": "Az SBS50 elutasította a közvetítő beállításait."
     },
     "broker_unconfirmed": {
-      "message": "Az SBS50 nem er\u0151s\u00edtette meg a k\u00f6zvet\u00edt\u0151 be\u00e1ll\u00edt\u00e1sait vagy a kapcsolatot."
+      "message": "Az SBS50 nem erősítette meg a közvetítő beállításait vagy a kapcsolatot."
     },
     "night_schedule_mqtt_required": {
-      "message": "A p\u00e1ros\u00edtott eszk\u00f6z\u00f6k \u00e9jszakai \u00fctemez\u00e9s\u00e9hez X-Sense MQTT sz\u00fcks\u00e9ges."
+      "message": "A párosított eszközök éjszakai ütemezéséhez X-Sense MQTT szükséges."
     },
     "night_schedule_pending": {
-      "message": "Egy \u00e9jszakai \u00fctemez\u00e9s m\u00f3dos\u00edt\u00e1sa m\u00e1r meger\u0151s\u00edt\u00e9sre v\u00e1r."
+      "message": "Egy éjszakai ütemezés módosítása már megerősítésre vár."
     },
     "night_schedule_unconfirmed": {
-      "message": "Az \u00e9rz\u00e9kel\u0151 nem er\u0151s\u00edtette meg az \u00e9jszakai \u00fctemez\u00e9st."
+      "message": "Az érzékelő nem erősítette meg az éjszakai ütemezést."
     },
     "setting_unconfirmed": {
-      "message": "A(z) {device} nem er\u0151s\u00edtette meg a be\u00e1ll\u00edt\u00e1s m\u00f3dos\u00edt\u00e1s\u00e1t."
+      "message": "A(z) {device} nem erősítette meg a beállítás módosítását."
     },
     "invalid_sbs0a_setting": {
-      "message": "\u00c9rv\u00e9nytelen SBS0A-be\u00e1ll\u00edt\u00e1s."
+      "message": "Érvénytelen SBS0A-beállítás."
     },
     "local_control_unavailable": {
-      "message": "A megfelel\u0151 helyi MQTT-vez\u00e9rl\u0151 nem \u00e9rhet\u0151 el."
+      "message": "A megfelelő helyi MQTT-vezérlő nem érhető el."
     },
     "media_no_camera": {
-      "message": "Az X-Sense felv\u00e9telek t\u00e1mogatott kamera n\u00e9lk\u00fcl nem \u00e9rhet\u0151k el."
+      "message": "Az X-Sense felvételek támogatott kamera nélkül nem érhetők el."
     },
     "media_unknown_camera": {
       "message": "Ismeretlen X-Sense kamera."
     },
     "media_unknown_recording": {
-      "message": "Ismeretlen X-Sense felv\u00e9tel."
+      "message": "Ismeretlen X-Sense felvétel."
     },
     "media_unknown_identifier": {
-      "message": "Ismeretlen X-Sense felv\u00e9teli m\u00e9diaazonos\u00edt\u00f3."
+      "message": "Ismeretlen X-Sense felvételi médiaazonosító."
     },
     "media_invalid_identifier": {
-      "message": "\u00c9rv\u00e9nytelen X-Sense felv\u00e9telazonos\u00edt\u00f3."
+      "message": "Érvénytelen X-Sense felvételazonosító."
     },
     "media_waiting_sync": {
-      "message": "Az X-Sense felv\u00e9tel h\u00e1tt\u00e9rszinkroniz\u00e1l\u00e1sra v\u00e1r."
+      "message": "Az X-Sense felvétel háttérszinkronizálásra vár."
     },
     "media_playback_url_missing": {
-      "message": "Az X-Sense felv\u00e9tel lej\u00e1tsz\u00e1si URL-je nem \u00e9rhet\u0151 el."
+      "message": "Az X-Sense felvétel lejátszási URL-je nem érhető el."
     },
     "media_cached_unavailable": {
-      "message": "A gyors\u00edt\u00f3t\u00e1razott felv\u00e9tel m\u00e1r nem \u00e9rhet\u0151 el."
+      "message": "A gyorsítótárazott felvétel már nem érhető el."
     },
     "media_direct_url_missing": {
-      "message": "Az X-Sense felv\u00e9tel nem tartalmazott k\u00f6zvetlen m\u00e9dia-URL-t."
+      "message": "Az X-Sense felvétel nem tartalmazott közvetlen média-URL-t."
     },
     "media_not_playable": {
-      "message": "Az X-Sense felv\u00e9tel nem volt b\u00f6ng\u00e9sz\u0151ben lej\u00e1tszhat\u00f3 m\u00e9dia."
+      "message": "Az X-Sense felvétel nem volt böngészőben lejátszható média."
     },
     "media_not_hls": {
-      "message": "A k\u00f6zvetlen X-Sense felv\u00e9tel nem HLS lej\u00e1tsz\u00e1si lista volt."
+      "message": "A közvetlen X-Sense felvétel nem HLS lejátszási lista volt."
     },
     "media_cache_failed": {
-      "message": "Az X-Sense felv\u00e9telt nem siker\u00fclt m\u00e9diak\u00e9nt gyors\u00edt\u00f3t\u00e1razni."
+      "message": "Az X-Sense felvételt nem sikerült médiaként gyorsítótárazni."
     },
     "media_hls_cache_failed": {
-      "message": "Az X-Sense HLS felv\u00e9telt nem siker\u00fclt m\u00e9diak\u00e9nt gyors\u00edt\u00f3t\u00e1razni."
+      "message": "Az X-Sense HLS felvételt nem sikerült médiaként gyorsítótárazni."
     },
     "media_hls_cache_empty": {
-      "message": "Az X-Sense HLS felv\u00e9tel gyors\u00edt\u00f3t\u00e1ra nem hozott l\u00e9tre m\u00e9di\u00e1t."
+      "message": "Az X-Sense HLS felvétel gyorsítótára nem hozott létre médiát."
     },
     "media_hls_segment_failed": {
-      "message": "Az X-Sense HLS felv\u00e9tel kezd\u0151 szegmens\u00e9t nem siker\u00fclt el\u0151k\u00e9sz\u00edteni a lej\u00e1tsz\u00e1shoz."
+      "message": "Az X-Sense HLS felvétel kezdő szegmensét nem sikerült előkészíteni a lejátszáshoz."
     },
     "webrtc_unsupported": {
-      "message": "A kamera nem t\u00e1mogatja az X-Sense WebRTC-t."
+      "message": "A kamera nem támogatja az X-Sense WebRTC-t."
     },
     "webrtc_ticket_unavailable": {
-      "message": "Nem siker\u00fclt lek\u00e9rni az X-Sense WebRTC-jegyet."
+      "message": "Nem sikerült lekérni az X-Sense WebRTC-jegyet."
     },
     "webrtc_ticket_invalid": {
-      "message": "Nem siker\u00fclt feldolgozni az X-Sense WebRTC-jegyet."
+      "message": "Nem sikerült feldolgozni az X-Sense WebRTC-jegyet."
     },
     "webrtc_ticket_expired": {
-      "message": "Az X-Sense WebRTC-jegy lej\u00e1rt."
+      "message": "Az X-Sense WebRTC-jegy lejárt."
     },
     "webrtc_start_failed": {
-      "message": "Az X-Sense WebRTC ind\u00edt\u00e1sa sikertelen: {error}"
+      "message": "Az X-Sense WebRTC indítása sikertelen: {error}"
     },
     "force_arm_not_pending_home": {
-      "message": "Nincs f\u00fcgg\u0151ben k\u00e9nyszer\u00edtett X-Sense-\u00e9les\u00edt\u00e9s a(z) Otthon m\u00f3dhoz"
+      "message": "Nincs függőben kényszerített X-Sense-élesítés a(z) Otthon módhoz"
     },
     "force_arm_not_pending_away": {
-      "message": "Nincs f\u00fcgg\u0151ben k\u00e9nyszer\u00edtett X-Sense-\u00e9les\u00edt\u00e9s a(z) T\u00e1vol m\u00f3dhoz"
+      "message": "Nincs függőben kényszerített X-Sense-élesítés a(z) Távol módhoz"
     },
     "mqtt_subscription_rejected": {
-      "message": "Az MQTT-feliratkoz\u00e1s elutas\u00edtva."
+      "message": "Az MQTT-feliratkozás elutasítva."
     },
     "fire_drill_firmware_required": {
-      "message": "A t\u0171zriad\u00f3gyakorlathoz {station} {version} vagy \u00fajabb firmware sz\u00fcks\u00e9ges."
+      "message": "A tűzriadógyakorlathoz {station} {version} vagy újabb firmware szükséges."
     },
     "broker_firmware_required": {
-      "message": "A helyi MQTT-hez SBS50 {version} vagy \u00fajabb firmware sz\u00fcks\u00e9ges."
+      "message": "A helyi MQTT-hez SBS50 {version} vagy újabb firmware szükséges."
     },
     "cloud_command_local_only": {
-      "message": "A t\u0171zriad\u00f3gyakorlat felh\u0151parancs, csak helyi MQTT m\u00f3dban nem \u00e9rhet\u0151 el."
+      "message": "A tűzriadógyakorlat felhőparancs, csak helyi MQTT módban nem érhető el."
     },
     "mute_co_state_unsafe": {
-      "message": "A(z) {model} riaszt\u00e1sa a jelentett CO-\u00e1llapot mellett nem n\u00e9m\u00edthat\u00f3 el."
+      "message": "A(z) {model} riasztása a jelentett CO-állapot mellett nem némítható el."
     }
   },
   "selector": {
@@ -1062,395 +1062,406 @@
     },
     "recording_media_days_order": {
       "options": {
-        "ascending": "N\u00f6vekv\u0151",
-        "descending": "Cs\u00f6kken\u0151"
+        "ascending": "Növekvő",
+        "descending": "Csökkenő"
       }
     },
     "recording_media_clips_order": {
       "options": {
-        "ascending": "N\u00f6vekv\u0151",
-        "descending": "Cs\u00f6kken\u0151"
+        "ascending": "Növekvő",
+        "descending": "Csökkenő"
       }
     },
     "recording_cache_mode": {
       "options": {
-        "playback_only": "Csak lej\u00e1tsz\u00e1s",
-        "retained": "Helyi felv\u00e9telek meg\u0151rz\u00e9se"
+        "playback_only": "Csak lejátszás",
+        "retained": "Helyi felvételek megőrzése"
       }
     },
     "force_arm_mode": {
       "options": {
         "home": "Otthon",
-        "away": "T\u00e1vol"
+        "away": "Távol"
       }
     },
     "drill_alarm_type": {
       "options": {
-        "smoke": "F\u00fcst",
-        "co": "Sz\u00e9n-monoxid-riaszt\u00e1si gyakorlat",
-        "gas": "G\u00e1zriaszt\u00e1si gyakorlat"
+        "smoke": "Füst",
+        "co": "Szén-monoxid-riasztási gyakorlat",
+        "gas": "Gázriasztási gyakorlat"
       }
     }
   },
   "services": {
     "start_fire_drill": {
-      "name": "T\u0171zriad\u00f3gyakorlat ind\u00edt\u00e1sa",
-      "description": "Ind\u00edtson gyakorlatot kompatibilis \u00e9rz\u00e9kel\u0151vel. Az \u00f6sszekapcsolt riaszt\u00f3k is megsz\u00f3lalhatnak; felh\u0151kapcsolat sz\u00fcks\u00e9ges.",
+      "name": "Tűzriadógyakorlat indítása",
+      "description": "Indítson gyakorlatot kompatibilis érzékelővel. Az összekapcsolt riasztók is megszólalhatnak; felhőkapcsolat szükséges.",
       "fields": {
         "duration": {
-          "name": "Id\u0151tartam m\u00e1sodpercben",
-          "description": "Id\u0151tartam m\u00e1sodpercben: 30, 60, 90, 120, 180, 300."
+          "name": "Időtartam másodpercben",
+          "description": "Időtartam másodpercben: 30, 60, 90, 120, 180, 300."
         },
         "alarm_type": {
-          "name": "Riaszt\u00e1s t\u00edpusa",
-          "description": "F\u00fcst / CO / G\u00e1z."
+          "name": "Riasztás típusa",
+          "description": "Füst / CO / Gáz."
         }
       }
     },
     "stop_fire_drill": {
-      "name": "T\u0171zriad\u00f3gyakorlat le\u00e1ll\u00edt\u00e1sa",
-      "description": "Az SBS50/SBS0A/Wi-Fi gyakorlat le\u00e1ll\u00edt\u00e1sa, nem val\u00f3di f\u00fcstriaszt\u00e1s n\u00e9m\u00edt\u00e1sa.",
+      "name": "Tűzriadógyakorlat leállítása",
+      "description": "Az SBS50/SBS0A/Wi-Fi gyakorlat leállítása, nem valódi füstriasztás némítása.",
       "fields": {
         "alarm_type": {
-          "name": "Riaszt\u00e1s t\u00edpusa"
+          "name": "Riasztás típusa"
         }
       }
     },
     "set_night_schedule": {
-      "name": "\u00c9jszakai m\u00f3d",
-      "description": "\u00c9jszakai m\u00f3d: Enged\u00e9lyezett \u00e1llapot; Kezd\u00e9si id\u0151 (HH:MM vagy HHMM); Befejez\u00e9si id\u0151 (HH:MM vagy HHMM); A h\u00e9t napjai (1 = vas\u00e1rnap, 7 = szombat).",
+      "name": "Éjszakai mód",
+      "description": "Éjszakai mód: Engedélyezett állapot; Kezdési idő (HH:MM vagy HHMM); Befejezési idő (HH:MM vagy HHMM); A hét napjai (1 = vasárnap, 7 = szombat).",
       "fields": {
         "enabled": {
-          "name": "Enged\u00e9lyezett \u00e1llapot"
+          "name": "Engedélyezett állapot"
         },
         "start_time": {
-          "name": "Kezd\u00e9si id\u0151 (HH:MM vagy HHMM)"
+          "name": "Kezdési idő (HH:MM vagy HHMM)"
         },
         "end_time": {
-          "name": "Befejez\u00e9si id\u0151 (HH:MM vagy HHMM)"
+          "name": "Befejezési idő (HH:MM vagy HHMM)"
         },
         "days": {
-          "name": "A h\u00e9t napjai (1 = vas\u00e1rnap, 7 = szombat)"
+          "name": "A hét napjai (1 = vasárnap, 7 = szombat)"
         }
       }
     },
     "force_arm": {
-      "name": "K\u00e9nyszer\u00edtett \u00e9les\u00edt\u00e9s",
-      "description": "Er\u0151s\u00edtse meg a nyitott \u00e9rz\u00e9kel\u0151k \u00e1ltal blokkolt, f\u00fcgg\u0151ben l\u00e9v\u0151 Otthon vagy T\u00e1vol m\u00f3d\u00fa \u00e9les\u00edt\u00e9si k\u00e9relmet. A nyitott \u00e9rz\u00e9kel\u0151k ki lesznek ker\u00fclve.",
+      "name": "Kényszerített élesítés",
+      "description": "Erősítse meg a nyitott érzékelők által blokkolt, függőben lévő Otthon vagy Távol módú élesítési kérelmet. A nyitott érzékelők ki lesznek kerülve.",
       "fields": {
         "mode": {
-          "name": "\u00c9les\u00edt\u00e9si m\u00f3d"
+          "name": "Élesítési mód"
         }
       }
     },
     "force_arm_now": {
-      "name": "Azonnali k\u00e9nyszer\u00edtett \u00e9les\u00edt\u00e9s",
-      "description": "Azonnali \u00e9les\u00edt\u00e9s Otthon vagy T\u00e1vol m\u00f3dban, a nyitott \u00e9rz\u00e9kel\u0151k megker\u00fcl\u00e9s\u00e9vel, meger\u0151s\u00edt\u00e9s k\u00e9r\u00e9se n\u00e9lk\u00fcl.",
+      "name": "Azonnali kényszerített élesítés",
+      "description": "Azonnali élesítés Otthon vagy Távol módban, a nyitott érzékelők megkerülésével, megerősítés kérése nélkül.",
       "fields": {
         "mode": {
-          "name": "\u00c9les\u00edt\u00e9si m\u00f3d"
+          "name": "Élesítési mód"
         }
       }
     },
     "trigger_sos": {
-      "name": "SOS-riaszt\u00e1s ind\u00edt\u00e1sa",
-      "description": "Az SBS50 SOS-riaszt\u00e1s\u00e1nak azonnali ind\u00edt\u00e1sa."
+      "name": "SOS-riasztás indítása",
+      "description": "Az SBS50 SOS-riasztásának azonnali indítása."
     },
     "cancel_sos": {
-      "name": "SOS-riaszt\u00e1s le\u00e1ll\u00edt\u00e1sa",
-      "description": "Az SBS50 akt\u00edv SOS-riaszt\u00e1s\u00e1nak le\u00e1ll\u00edt\u00e1sa."
+      "name": "SOS-riasztás leállítása",
+      "description": "Az SBS50 aktív SOS-riasztásának leállítása."
     },
     "cancel_alarm": {
-      "name": "Akt\u00edv riaszt\u00e1s le\u00e1ll\u00edt\u00e1sa",
-      "description": "Az SBS50 akt\u00edv \u00e9rz\u00e9kel\u0151riaszt\u00e1s\u00e1nak le\u00e1ll\u00edt\u00e1sa."
+      "name": "Aktív riasztás leállítása",
+      "description": "Az SBS50 aktív érzékelőriasztásának leállítása."
     },
     "set_sos_sound": {
-      "name": "SOS-hang be\u00e1ll\u00edt\u00e1sa",
-      "description": "V\u00e1lassza ki, hogy az SOS csak villog\u00f3 f\u00e9nyeket haszn\u00e1ljon, vagy a hangjelz\u0151 is megsz\u00f3laljon.",
+      "name": "SOS-hang beállítása",
+      "description": "Válassza ki, hogy az SOS csak villogó fényeket használjon, vagy a hangjelző is megszólaljon.",
       "fields": {
         "audible": {
-          "name": "Hangos SOS-riaszt\u00e1s"
+          "name": "Hangos SOS-riasztás"
         }
       }
     },
     "refresh_recordings": {
-      "name": "Felv\u00e9telek friss\u00edt\u00e9se",
-      "description": "Az oldals\u00e1v \u00e9s a m\u00e9diab\u00f6ng\u00e9sz\u0151 \u00e1ltal haszn\u00e1lt kamerafelv\u00e9tel-index friss\u00edt\u00e9se.",
+      "name": "Felvételek frissítése",
+      "description": "Az oldalsáv és a médiaböngésző által használt kamerafelvétel-index frissítése.",
       "fields": {
         "entry_id": {
-          "name": "Konfigur\u00e1ci\u00f3s bejegyz\u00e9s azonos\u00edt\u00f3ja",
-          "description": "Hagyja \u00fcresen az \u00f6sszes X-Sense-fi\u00f3kra val\u00f3 alkalmaz\u00e1shoz."
+          "name": "Konfigurációs bejegyzés azonosítója",
+          "description": "Hagyja üresen az összes X-Sense-fiókra való alkalmazáshoz."
         }
       }
     },
     "cache_recordings": {
-      "name": "Felv\u00e9telek gyors\u00edt\u00f3t\u00e1raz\u00e1sa",
-      "description": "Kamerafelv\u00e9telek let\u00f6lt\u00e9se helyi meg\u0151rz\u00e9shez. A Helyi felv\u00e9telek meg\u0151rz\u00e9se m\u00f3d sz\u00fcks\u00e9ges.",
+      "name": "Felvételek gyorsítótárazása",
+      "description": "Kamerafelvételek letöltése helyi megőrzéshez. A Helyi felvételek megőrzése mód szükséges.",
       "fields": {
         "entry_id": {
-          "name": "Konfigur\u00e1ci\u00f3s bejegyz\u00e9s azonos\u00edt\u00f3ja",
-          "description": "Hagyja \u00fcresen az \u00f6sszes X-Sense-fi\u00f3kra val\u00f3 alkalmaz\u00e1shoz."
+          "name": "Konfigurációs bejegyzés azonosítója",
+          "description": "Hagyja üresen az összes X-Sense-fiókra való alkalmazáshoz."
         }
       }
     },
     "clear_recordings_cache": {
-      "name": "Felv\u00e9telek gyors\u00edt\u00f3t\u00e1r\u00e1nak t\u00f6rl\u00e9se",
-      "description": "A helyi felv\u00e9telindexek, vide\u00f3k \u00e9s b\u00e9lyegk\u00e9pek t\u00f6rl\u00e9se. A felh\u0151ben \u00e9s az SD-k\u00e1rty\u00e1n t\u00e1rolt felv\u00e9telek v\u00e1ltozatlanok maradnak.",
+      "name": "Felvételek gyorsítótárának törlése",
+      "description": "A helyi felvételindexek, videók és bélyegképek törlése. A felhőben és az SD-kártyán tárolt felvételek változatlanok maradnak.",
       "fields": {
         "entry_id": {
-          "name": "Konfigur\u00e1ci\u00f3s bejegyz\u00e9s azonos\u00edt\u00f3ja",
-          "description": "Hagyja \u00fcresen az \u00f6sszes X-Sense-fi\u00f3kra val\u00f3 alkalmaz\u00e1shoz."
+          "name": "Konfigurációs bejegyzés azonosítója",
+          "description": "Hagyja üresen az összes X-Sense-fiókra való alkalmazáshoz."
         }
       }
     },
     "query_light_schedules": {
-      "name": "Vil\u00e1g\u00edt\u00e1si \u00fctemez\u00e9sek lek\u00e9rdez\u00e9se",
-      "description": "Vil\u00e1g\u00edt\u00e1si \u00fctemez\u00e9sek lek\u00e9rdez\u00e9se. C\u00e9lk\u00e9nt v\u00e1lassza az SBS50 vil\u00e1g\u00edt\u00e1skapcsol\u00f3j\u00e1t."
+      "name": "Világítási ütemezések lekérdezése",
+      "description": "Világítási ütemezések lekérdezése. Célként válassza az SBS50 világításkapcsolóját."
     },
     "create_light_schedule": {
-      "name": "Vil\u00e1g\u00edt\u00e1si \u00fctemez\u00e9s l\u00e9trehoz\u00e1sa",
-      "description": "Vil\u00e1g\u00edt\u00e1si \u00fctemez\u00e9s l\u00e9trehoz\u00e1sa. C\u00e9lk\u00e9nt v\u00e1lassza az SBS50 vil\u00e1g\u00edt\u00e1skapcsol\u00f3j\u00e1t.",
+      "name": "Világítási ütemezés létrehozása",
+      "description": "Világítási ütemezés létrehozása. Célként válassza az SBS50 világításkapcsolóját.",
       "fields": {
         "name": {
-          "name": "Megjelen\u00edtett n\u00e9v"
+          "name": "Megjelenített név"
         },
         "start_time": {
-          "name": "Kezd\u00e9si id\u0151 (HH:MM vagy HHMM)"
+          "name": "Kezdési idő (HH:MM vagy HHMM)"
         },
         "end_time": {
-          "name": "Befejez\u00e9si id\u0151 (HH:MM vagy HHMM)"
+          "name": "Befejezési idő (HH:MM vagy HHMM)"
         },
         "week_days": {
-          "name": "A h\u00e9t napjai (1 = vas\u00e1rnap, 7 = szombat)"
+          "name": "A hét napjai (1 = vasárnap, 7 = szombat)"
         },
         "enabled": {
-          "name": "Enged\u00e9lyezett \u00e1llapot"
+          "name": "Engedélyezett állapot"
         },
         "time_zone": {
-          "name": "Id\u0151z\u00f3na"
+          "name": "Időzóna"
         }
       }
     },
     "update_light_schedule": {
-      "name": "Vil\u00e1g\u00edt\u00e1si \u00fctemez\u00e9s friss\u00edt\u00e9se",
-      "description": "Vil\u00e1g\u00edt\u00e1si \u00fctemez\u00e9s friss\u00edt\u00e9se. C\u00e9lk\u00e9nt v\u00e1lassza az SBS50 vil\u00e1g\u00edt\u00e1skapcsol\u00f3j\u00e1t.",
+      "name": "Világítási ütemezés frissítése",
+      "description": "Világítási ütemezés frissítése. Célként válassza az SBS50 világításkapcsolóját.",
       "fields": {
         "schedule_id": {
-          "name": "\u00dctemez\u00e9s azonos\u00edt\u00f3ja"
+          "name": "Ütemezés azonosítója"
         },
         "start_time": {
-          "name": "Kezd\u00e9si id\u0151 (HH:MM vagy HHMM)"
+          "name": "Kezdési idő (HH:MM vagy HHMM)"
         },
         "end_time": {
-          "name": "Befejez\u00e9si id\u0151 (HH:MM vagy HHMM)"
+          "name": "Befejezési idő (HH:MM vagy HHMM)"
         },
         "week_days": {
-          "name": "A h\u00e9t napjai (1 = vas\u00e1rnap, 7 = szombat)"
+          "name": "A hét napjai (1 = vasárnap, 7 = szombat)"
         },
         "enabled": {
-          "name": "Enged\u00e9lyezett \u00e1llapot"
+          "name": "Engedélyezett állapot"
         },
         "time_zone": {
-          "name": "Id\u0151z\u00f3na"
+          "name": "Időzóna"
         }
       }
     },
     "rename_light_schedule": {
-      "name": "Vil\u00e1g\u00edt\u00e1si \u00fctemez\u00e9s \u00e1tnevez\u00e9se",
-      "description": "Vil\u00e1g\u00edt\u00e1si \u00fctemez\u00e9s \u00e1tnevez\u00e9se. C\u00e9lk\u00e9nt v\u00e1lassza az SBS50 vil\u00e1g\u00edt\u00e1skapcsol\u00f3j\u00e1t.",
+      "name": "Világítási ütemezés átnevezése",
+      "description": "Világítási ütemezés átnevezése. Célként válassza az SBS50 világításkapcsolóját.",
       "fields": {
         "schedule_id": {
-          "name": "\u00dctemez\u00e9s azonos\u00edt\u00f3ja"
+          "name": "Ütemezés azonosítója"
         },
         "name": {
-          "name": "Megjelen\u00edtett n\u00e9v"
+          "name": "Megjelenített név"
         }
       }
     },
     "delete_light_schedule": {
-      "name": "Vil\u00e1g\u00edt\u00e1si \u00fctemez\u00e9s t\u00f6rl\u00e9se",
-      "description": "Vil\u00e1g\u00edt\u00e1si \u00fctemez\u00e9s t\u00f6rl\u00e9se. C\u00e9lk\u00e9nt v\u00e1lassza az SBS50 vil\u00e1g\u00edt\u00e1skapcsol\u00f3j\u00e1t.",
+      "name": "Világítási ütemezés törlése",
+      "description": "Világítási ütemezés törlése. Célként válassza az SBS50 világításkapcsolóját.",
       "fields": {
         "schedule_id": {
-          "name": "\u00dctemez\u00e9s azonos\u00edt\u00f3ja"
+          "name": "Ütemezés azonosítója"
         }
       }
     },
     "query_mailbox_schedules": {
-      "name": "E-mailes eml\u00e9keztet\u0151 (SMA0A): Query mailbox schedules",
-      "description": "E-mailes eml\u00e9keztet\u0151 (SMA0A). Query schedules. Target the SMA0A Mail Notice switch."
+      "name": "E-mailes emlékeztető (SMA0A): Query mailbox schedules",
+      "description": "E-mailes emlékeztető (SMA0A). Query schedules. Target the SMA0A Mail Notice switch."
     },
     "create_mailbox_schedule": {
-      "name": "E-mailes eml\u00e9keztet\u0151 (SMA0A): Create mailbox schedule",
-      "description": "E-mailes eml\u00e9keztet\u0151 (SMA0A). Create a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "E-mailes emlékeztető (SMA0A): Create mailbox schedule",
+      "description": "E-mailes emlékeztető (SMA0A). Create a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "name": {
-          "name": "Megjelen\u00edtett n\u00e9v"
+          "name": "Megjelenített név"
         },
         "start_time": {
-          "name": "Kezd\u00e9si id\u0151 (HH:MM vagy HHMM)"
+          "name": "Kezdési idő (HH:MM vagy HHMM)"
         },
         "end_time": {
-          "name": "Befejez\u00e9si id\u0151 (HH:MM vagy HHMM)"
+          "name": "Befejezési idő (HH:MM vagy HHMM)"
         },
         "week_days": {
-          "name": "A h\u00e9t napjai (1 = vas\u00e1rnap, 7 = szombat)"
+          "name": "A hét napjai (1 = vasárnap, 7 = szombat)"
         },
         "enabled": {
-          "name": "Enged\u00e9lyezett \u00e1llapot"
+          "name": "Engedélyezett állapot"
         },
         "time_zone": {
-          "name": "Id\u0151z\u00f3na"
+          "name": "Időzóna"
         }
       }
     },
     "update_mailbox_schedule": {
-      "name": "E-mailes eml\u00e9keztet\u0151 (SMA0A): Update mailbox schedule",
-      "description": "E-mailes eml\u00e9keztet\u0151 (SMA0A). Update a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "E-mailes emlékeztető (SMA0A): Update mailbox schedule",
+      "description": "E-mailes emlékeztető (SMA0A). Update a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "schedule_id": {
-          "name": "\u00dctemez\u00e9s azonos\u00edt\u00f3ja"
+          "name": "Ütemezés azonosítója"
         },
         "start_time": {
-          "name": "Kezd\u00e9si id\u0151 (HH:MM vagy HHMM)"
+          "name": "Kezdési idő (HH:MM vagy HHMM)"
         },
         "end_time": {
-          "name": "Befejez\u00e9si id\u0151 (HH:MM vagy HHMM)"
+          "name": "Befejezési idő (HH:MM vagy HHMM)"
         },
         "week_days": {
-          "name": "A h\u00e9t napjai (1 = vas\u00e1rnap, 7 = szombat)"
+          "name": "A hét napjai (1 = vasárnap, 7 = szombat)"
         },
         "enabled": {
-          "name": "Enged\u00e9lyezett \u00e1llapot"
+          "name": "Engedélyezett állapot"
         },
         "time_zone": {
-          "name": "Id\u0151z\u00f3na"
+          "name": "Időzóna"
         }
       }
     },
     "rename_mailbox_schedule": {
-      "name": "E-mailes eml\u00e9keztet\u0151 (SMA0A): Rename mailbox schedule",
-      "description": "E-mailes eml\u00e9keztet\u0151 (SMA0A). Rename a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "E-mailes emlékeztető (SMA0A): Rename mailbox schedule",
+      "description": "E-mailes emlékeztető (SMA0A). Rename a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "schedule_id": {
-          "name": "\u00dctemez\u00e9s azonos\u00edt\u00f3ja"
+          "name": "Ütemezés azonosítója"
         },
         "name": {
-          "name": "Megjelen\u00edtett n\u00e9v"
+          "name": "Megjelenített név"
         }
       }
     },
     "delete_mailbox_schedule": {
-      "name": "E-mailes eml\u00e9keztet\u0151 (SMA0A): Delete mailbox schedule",
-      "description": "E-mailes eml\u00e9keztet\u0151 (SMA0A). Delete a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "E-mailes emlékeztető (SMA0A): Delete mailbox schedule",
+      "description": "E-mailes emlékeztető (SMA0A). Delete a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "schedule_id": {
-          "name": "\u00dctemez\u00e9s azonos\u00edt\u00f3ja"
+          "name": "Ütemezés azonosítója"
         }
       }
     },
     "query_light_groups": {
-      "name": "Vil\u00e1g\u00edt\u00e1si csoportok lek\u00e9rdez\u00e9se",
-      "description": "Vil\u00e1g\u00edt\u00e1si csoportok lek\u00e9rdez\u00e9se. C\u00e9lk\u00e9nt v\u00e1lassza az SBS50 vil\u00e1g\u00edt\u00e1skapcsol\u00f3j\u00e1t."
+      "name": "Világítási csoportok lekérdezése",
+      "description": "Világítási csoportok lekérdezése. Célként válassza az SBS50 világításkapcsolóját."
     },
     "create_light_group": {
-      "name": "Vil\u00e1g\u00edt\u00e1si csoport l\u00e9trehoz\u00e1sa",
-      "description": "Vil\u00e1g\u00edt\u00e1si csoport l\u00e9trehoz\u00e1sa. C\u00e9lk\u00e9nt v\u00e1lassza az SBS50 vil\u00e1g\u00edt\u00e1skapcsol\u00f3j\u00e1t.",
+      "name": "Világítási csoport létrehozása",
+      "description": "Világítási csoport létrehozása. Célként válassza az SBS50 világításkapcsolóját.",
       "fields": {
         "name": {
-          "name": "Megjelen\u00edtett n\u00e9v"
+          "name": "Megjelenített név"
         }
       }
     },
     "rename_light_group": {
-      "name": "Vil\u00e1g\u00edt\u00e1si csoport \u00e1tnevez\u00e9se",
-      "description": "Vil\u00e1g\u00edt\u00e1si csoport \u00e1tnevez\u00e9se. C\u00e9lk\u00e9nt v\u00e1lassza az SBS50 vil\u00e1g\u00edt\u00e1skapcsol\u00f3j\u00e1t.",
+      "name": "Világítási csoport átnevezése",
+      "description": "Világítási csoport átnevezése. Célként válassza az SBS50 világításkapcsolóját.",
       "fields": {
         "group_id": {
-          "name": "Csoport azonos\u00edt\u00f3ja"
+          "name": "Csoport azonosítója"
         },
         "name": {
-          "name": "Megjelen\u00edtett n\u00e9v"
+          "name": "Megjelenített név"
         }
       }
     },
     "update_light_group_timer": {
-      "name": "Vil\u00e1g\u00edt\u00e1si csoport id\u0151z\u00edt\u0151j\u00e9nek friss\u00edt\u00e9se",
-      "description": "Vil\u00e1g\u00edt\u00e1si csoport id\u0151z\u00edt\u0151j\u00e9nek friss\u00edt\u00e9se. C\u00e9lk\u00e9nt v\u00e1lassza az SBS50 vil\u00e1g\u00edt\u00e1skapcsol\u00f3j\u00e1t.",
+      "name": "Világítási csoport időzítőjének frissítése",
+      "description": "Világítási csoport időzítőjének frissítése. Célként válassza az SBS50 világításkapcsolóját.",
       "fields": {
         "group_id": {
-          "name": "Csoport azonos\u00edt\u00f3ja"
+          "name": "Csoport azonosítója"
         },
         "timer": {
-          "name": "Id\u0151z\u00edt\u0151 t\u00edpusa (pirTime vagy appTime)"
+          "name": "Időzítő típusa (pirTime vagy appTime)"
         },
         "value": {
-          "name": "Id\u0151z\u00edt\u0151 \u00e9rt\u00e9ke"
+          "name": "Időzítő értéke"
         }
       }
     },
     "bind_light_group": {
-      "name": "Vil\u00e1g\u00edt\u00e1si csoport hozz\u00e1rendel\u00e9se",
-      "description": "Vil\u00e1g\u00edt\u00e1si csoport hozz\u00e1rendel\u00e9se. C\u00e9lk\u00e9nt v\u00e1lassza az SBS50 vil\u00e1g\u00edt\u00e1skapcsol\u00f3j\u00e1t.",
+      "name": "Világítási csoport hozzárendelése",
+      "description": "Világítási csoport hozzárendelése. Célként válassza az SBS50 világításkapcsolóját.",
       "fields": {
         "name": {
-          "name": "Megjelen\u00edtett n\u00e9v"
+          "name": "Megjelenített név"
         },
         "device_ids": {
-          "name": "Eszk\u00f6zazonos\u00edt\u00f3k"
+          "name": "Eszközazonosítók"
         }
       }
     },
     "delete_light_group": {
-      "name": "Vil\u00e1g\u00edt\u00e1si csoport t\u00f6rl\u00e9se",
-      "description": "Vil\u00e1g\u00edt\u00e1si csoport t\u00f6rl\u00e9se. C\u00e9lk\u00e9nt v\u00e1lassza az SBS50 vil\u00e1g\u00edt\u00e1skapcsol\u00f3j\u00e1t.",
+      "name": "Világítási csoport törlése",
+      "description": "Világítási csoport törlése. Célként válassza az SBS50 világításkapcsolóját.",
       "fields": {
         "group_id": {
-          "name": "Csoport azonos\u00edt\u00f3ja"
+          "name": "Csoport azonosítója"
         }
       }
     },
     "remove_light_group_devices": {
-      "name": "Eszk\u00f6z\u00f6k elt\u00e1vol\u00edt\u00e1sa a vil\u00e1g\u00edt\u00e1si csoportb\u00f3l",
-      "description": "Eszk\u00f6z\u00f6k elt\u00e1vol\u00edt\u00e1sa a vil\u00e1g\u00edt\u00e1si csoportb\u00f3l. C\u00e9lk\u00e9nt v\u00e1lassza az SBS50 vil\u00e1g\u00edt\u00e1skapcsol\u00f3j\u00e1t.",
+      "name": "Eszközök eltávolítása a világítási csoportból",
+      "description": "Eszközök eltávolítása a világítási csoportból. Célként válassza az SBS50 világításkapcsolóját.",
       "fields": {
         "device_ids": {
-          "name": "Eszk\u00f6zazonos\u00edt\u00f3k"
+          "name": "Eszközazonosítók"
         }
       }
     },
     "set_light_group_power": {
-      "name": "Vil\u00e1g\u00edt\u00e1si csoport be- vagy kikapcsol\u00e1sa",
-      "description": "Vil\u00e1g\u00edt\u00e1si csoport be- vagy kikapcsol\u00e1sa. C\u00e9lk\u00e9nt v\u00e1lassza az SBS50 vil\u00e1g\u00edt\u00e1skapcsol\u00f3j\u00e1t.",
+      "name": "Világítási csoport be- vagy kikapcsolása",
+      "description": "Világítási csoport be- vagy kikapcsolása. Célként válassza az SBS50 világításkapcsolóját.",
       "fields": {
         "group_id": {
-          "name": "Csoport azonos\u00edt\u00f3ja"
+          "name": "Csoport azonosítója"
         },
         "device_ids": {
-          "name": "Eszk\u00f6z\u00f6k sorozatsz\u00e1mai"
+          "name": "Eszközök sorozatszámai"
         },
         "enabled": {
-          "name": "Enged\u00e9lyezett \u00e1llapot"
+          "name": "Engedélyezett állapot"
         }
       }
     }
   },
   "issues": {
     "unprovided_backup_entities": {
-      "title": "Import\u00e1lt X-Sense-entit\u00e1sok ellen\u0151rz\u00e9se",
-      "description": "Ezek az entit\u00e1sok nem voltak el\u00e9rhet\u0151k az import\u00e1l\u00e1skor. Be\u00e1ll\u00edt\u00e1saikat \u00e9s hivatkoz\u00e1saikat meg\u0151rizt\u00fck:\n\n{entities}\n\nEllen\u0151rizze a kapcsol\u00f3d\u00f3 automatiz\u00e1l\u00e1sokat, szkripteket \u00e9s ir\u00e1ny\u00edt\u00f3pultokat. A felesleges entit\u00e1sokat saj\u00e1t maga t\u00e1vol\u00edtsa el a Be\u00e1ll\u00edt\u00e1sok > Eszk\u00f6z\u00f6k \u00e9s szolg\u00e1ltat\u00e1sok > Entit\u00e1sok alatt. A t\u00f6rl\u00e9s nem friss\u00edti a hivatkoz\u00e1sokat. Semmi nem t\u00f6rl\u0151dik automatikusan."
+      "title": "Importált X-Sense-entitások ellenőrzése",
+      "description": "Ezek az entitások nem voltak elérhetők az importáláskor. Beállításaikat és hivatkozásaikat megőriztük:\n\n{entities}\n\nEllenőrizze a kapcsolódó automatizálásokat, szkripteket és irányítópultokat. A felesleges entitásokat saját maga távolítsa el a Beállítások > Eszközök és szolgáltatások > Entitások alatt. A törlés nem frissíti a hivatkozásokat. Semmi nem törlődik automatikusan."
+    },
+    "not_imported_devices": {
+      "title": "Remove X-Sense devices no longer imported",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Remove devices no longer imported",
+            "description": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+          }
+        }
+      }
     }
   },
   "config_panel": {
     "media": {
-      "recordings_title": "X-Sense felv\u00e9telek",
-      "no_cached_recordings": "M\u00e9g nem tal\u00e1lhat\u00f3k gyors\u00edt\u00f3t\u00e1razott felv\u00e9telek",
+      "recordings_title": "X-Sense felvételek",
+      "no_cached_recordings": "Még nem találhatók gyorsítótárazott felvételek",
       "no_clips": "Nincsenek klipek",
-      "no_sd_cameras": "Nem tal\u00e1lhat\u00f3 SD-k\u00e1rty\u00e1s r\u00f6gz\u00edt\u00e9st t\u00e1mogat\u00f3 X-Sense kamera.",
-      "stale_cache": "Elavult felv\u00e9tel-gyors\u00edt\u00f3t\u00e1r haszn\u00e1lata: {error}",
-      "refresh_failed": "Nem siker\u00fclt friss\u00edteni az X-Sense felv\u00e9teleket: {error}",
-      "not_configured": "Nincs X-Sense fi\u00f3k konfigur\u00e1lva.",
-      "no_cameras_found_sentence": "Nem tal\u00e1lhat\u00f3 kamera."
+      "no_sd_cameras": "Nem található SD-kártyás rögzítést támogató X-Sense kamera.",
+      "stale_cache": "Elavult felvétel-gyorsítótár használata: {error}",
+      "refresh_failed": "Nem sikerült frissíteni az X-Sense felvételeket: {error}",
+      "not_configured": "Nincs X-Sense fiók konfigurálva.",
+      "no_cameras_found_sentence": "Nem található kamera."
     }
   }
 }
