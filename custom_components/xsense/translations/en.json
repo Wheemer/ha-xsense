@@ -511,12 +511,11 @@
     },
     "not_imported_devices": {
       "title": "Remove X-Sense devices no longer imported",
-      "description": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nOpen this repair and choose fix to remove them from Home Assistant.",
       "fix_flow": {
         "step": {
           "confirm": {
             "title": "Remove devices no longer imported",
-            "description": "This permanently deletes {count} X-Sense device(s) and their entities from Home Assistant:\n\n{devices}\n\nAutomations, scripts, and dashboards that reference them are not updated automatically."
+            "description": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
           }
         }
       }
