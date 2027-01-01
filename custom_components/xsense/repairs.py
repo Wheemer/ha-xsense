@@ -120,6 +120,139 @@ def async_track_unprovided_entities(hass, entry):
     update()
 
 
+
+ABSENT_IMPORT_DEVICES_REPAIR_PREFIX = "absent_import_devices_"
+
+
+def _device_display_name(device) -> str:
+    for value in (getattr(device, "name_by_user", None), getattr(device, "name", None)):
+        if value:
+            return str(value)
+    return device.id
+
+
+async def _async_list_removable_devices(hass, entry, coordinator):
+    """Return registry devices absent from the current cloud inventory."""
+    from homeassistant.helpers import device_registry as dr
+
+    from .runtime import get_entry_coordinator
+
+    if get_entry_coordinator(hass, entry.entry_id) is not coordinator:
+        return []
+    if not coordinator.last_update_success or not coordinator.data:
+        return []
+
+    from . import async_remove_config_entry_device
+
+    device_registry = dr.async_get(hass)
+    removable = []
+    for device in dr.async_entries_for_config_entry(device_registry, entry.entry_id):
+        if await async_remove_config_entry_device(hass, entry, device):
+            removable.append(
+                {"device_id": device.id, "name": _device_display_name(device)}
+            )
+    return removable
+
+
+async def async_sync_absent_import_device_repair(hass, entry, coordinator) -> None:
+    """Surface a fixable repair when deselected homes left registry devices behind."""
+    from homeassistant.helpers import issue_registry as ir
+
+    from .house_selection import enabled_house_ids_for_entry
+
+    issue_id = f"{ABSENT_IMPORT_DEVICES_REPAIR_PREFIX}{entry.entry_id}"
+    if enabled_house_ids_for_entry(entry) is None:
+        ir.async_delete_issue(hass, DOMAIN, issue_id)
+        return
+
+    devices = await _async_list_removable_devices(hass, entry, coordinator)
+    if not devices:
+        ir.async_delete_issue(hass, DOMAIN, issue_id)
+        return
+
+    device_lines = "\n".join(f"- {item['name']}" for item in devices)
+    ir.async_create_issue(
+        hass,
+        DOMAIN,
+        issue_id,
+        config_entry_id=entry.entry_id,
+        is_fixable=True,
+        is_persistent=False,
+        severity=ir.IssueSeverity.WARNING,
+        translation_key="not_imported_devices",
+        translation_placeholders={
+            "count": str(len(devices)),
+            "devices": device_lines,
+        },
+        data={"entry_id": entry.entry_id, "devices": json.dumps(devices)},
+    )
+
+
+async def _async_remove_registry_device(hass, entry, device_id: str) -> None:
+    from homeassistant.helpers import device_registry as dr
+    from homeassistant.helpers import entity_registry as er
+
+    device_registry = dr.async_get(hass)
+    entity_registry = er.async_get(hass)
+    device = device_registry.async_get(device_id)
+    if device is None:
+        return
+    for entity_entry in entity_registry.async_entries_for_device(device.id):
+        if entity_entry.config_entry_id == entry.entry_id:
+            entity_registry.async_remove(entity_entry.entity_id)
+    device_registry.async_remove_device(device.id)
+
+
+def _not_imported_devices_repair_flow():
+    import probatio
+    from homeassistant.components.repairs import RepairsFlow, RepairsFlowResult
+
+    class _Flow(RepairsFlow):
+        async def async_step_init(
+            self, user_input: dict[str, str] | None = None
+        ) -> RepairsFlowResult:
+            return await self.async_step_confirm()
+
+        async def async_step_confirm(
+            self, user_input: dict[str, str] | None = None
+        ) -> RepairsFlowResult:
+            flow_data = self.data or {}
+            if user_input is not None:
+                entry = self.hass.config_entries.async_get_entry(flow_data["entry_id"])
+                if entry is None:
+                    return self.async_abort(reason="entry_gone")
+                for record in json.loads(flow_data["devices"]):
+                    await _async_remove_registry_device(
+                        self.hass, entry, record["device_id"]
+                    )
+                coordinator = getattr(entry, "runtime_data", None)
+                if coordinator is not None:
+                    await async_sync_absent_import_device_repair(
+                        self.hass, entry, coordinator
+                    )
+                return self.async_create_entry(data={})
+
+            devices = json.loads(flow_data["devices"])
+            device_lines = "\n".join(f"- {item['name']}" for item in devices)
+            return self.async_show_form(
+                step_id="confirm",
+                data_schema=probatio.Schema({}),
+                description_placeholders={
+                    "count": str(len(devices)),
+                    "devices": device_lines,
+                },
+            )
+
+    return _Flow
+
+
+async def async_create_fix_flow(hass, issue_id, data):
+    """Create a fix flow for one X-Sense repair issue."""
+    if not issue_id.startswith(ABSENT_IMPORT_DEVICES_REPAIR_PREFIX):
+        raise ValueError(f"unknown repair {issue_id}")
+    return _not_imported_devices_repair_flow()()
+
+
 CAMERA_BLUEPRINT_VERSION = 10
 CAMERA_BLUEPRINT_REMOTE_URL = (
     "https://raw.githubusercontent.com/Wheemer/ha-xsense/main/"
