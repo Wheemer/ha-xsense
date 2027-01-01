@@ -1,78 +1,78 @@
 {
   "config": {
     "abort": {
-      "already_configured": "Urz\u0105dzenie jest ju\u017c skonfigurowane",
-      "reauth_successful": "Ponowne uwierzytelnienie powiod\u0142o si\u0119",
-      "reconfigure_successful": "Ponowna konfiguracja przebieg\u0142a pomy\u015blnie",
-      "unique_id_mismatch": "Zaloguj si\u0119 na to samo konto X-Sense, kt\u00f3rego u\u017cyto w tym wpisie."
+      "already_configured": "Urządzenie jest już skonfigurowane",
+      "reauth_successful": "Ponowne uwierzytelnienie powiodło się",
+      "reconfigure_successful": "Ponowna konfiguracja przebiegła pomyślnie",
+      "unique_id_mismatch": "Zaloguj się na to samo konto X-Sense, którego użyto w tym wpisie."
     },
     "error": {
-      "cannot_connect": "Nie uda\u0142o si\u0119 po\u0142\u0105czy\u0107",
-      "invalid_auth": "Nieprawid\u0142owe uwierzytelnienie",
-      "unknown": "Nieoczekiwany b\u0142\u0105d",
+      "cannot_connect": "Nie udało się połączyć",
+      "invalid_auth": "Nieprawidłowe uwierzytelnienie",
+      "unknown": "Nieoczekiwany błąd",
       "house_required": "Wybierz co najmniej jeden dom."
     },
     "step": {
       "reauth_confirm": {
-        "description": "Zaloguj si\u0119 ponownie na swoje konto X-Sense.",
+        "description": "Zaloguj się ponownie na swoje konto X-Sense.",
         "data": {
           "email": "POSIADACZ MIEJSCA E-MAIL",
-          "password": "Has\u0142o"
+          "password": "Hasło"
         }
       },
       "reconfigure": {
-        "description": "Zaktualizuj konto X-Sense u\u017cywane przez t\u0119 integracj\u0119.",
+        "description": "Zaktualizuj konto X-Sense używane przez tę integrację.",
         "data": {
           "email": "POSIADACZ MIEJSCA E-MAIL",
-          "password": "Has\u0142o"
+          "password": "Hasło"
         }
       },
       "user": {
-        "description": "Zaloguj si\u0119 na swoje konto X-Sense.",
+        "description": "Zaloguj się na swoje konto X-Sense.",
         "data": {
           "email": "POSIADACZ MIEJSCA E-MAIL",
-          "password": "Has\u0142o"
+          "password": "Hasło"
         }
       },
       "houses": {
         "data": {
           "house_ids": "Domy"
         },
-        "description": "Wybierz, kt\u00f3re domy X-Sense maj\u0105 by\u0107 dost\u0119pne w Home Assistant."
+        "description": "Wybierz, które domy X-Sense mają być dostępne w Home Assistant."
       }
     }
   },
   "options": {
     "step": {
       "init": {
-        "description": "Domy\u015blny tryb tylko odtwarzanie przekazuje nagrania przez Home Assistant podczas odtwarzania bez zachowywania pe\u0142nych klip\u00f3w. Wybierz zachowywanie nagra\u0144 lokalnych, aby przechowywa\u0107 klipy w multimediach Home Assistant zgodnie z ustawionymi limitami wieku i rozmiaru. Synchronizacja w tle dzia\u0142a tylko w trybie zachowywania.",
+        "description": "Domyślny tryb tylko odtwarzanie przekazuje nagrania przez Home Assistant podczas odtwarzania bez zachowywania pełnych klipów. Wybierz zachowywanie nagrań lokalnych, aby przechowywać klipy w multimediach Home Assistant zgodnie z ustawionymi limitami wieku i rozmiaru. Synchronizacja w tle działa tylko w trybie zachowywania.",
         "data": {
-          "recording_media_sync_enabled": "Synchronizacja no\u015bnik\u00f3w nagra\u0144",
-          "recording_media_sync_hours": "Interwa\u0142 synchronizacji w tle",
-          "recording_media_storage_path": "Folder pami\u0119ci podr\u0119cznej nagra\u0144",
-          "recording_notification_quality": "Jako\u015b\u0107 nagrywania powiadomie\u0144",
-          "recording_media_days_order": "Kolejno\u015b\u0107 dnia nagrania",
-          "recording_media_clips_order": "Kolejno\u015b\u0107 nagrywania klip\u00f3w",
-          "recording_cache_retention_days": "Zachowywanie pami\u0119ci podr\u0119cznej nagra\u0144",
-          "recording_cache_max_size_mb": "Maksymalny rozmiar pami\u0119ci podr\u0119cznej nagra\u0144",
-          "recording_cache_mode": "Tryb przechowywania nagra\u0144"
+          "recording_media_sync_enabled": "Synchronizacja nośników nagrań",
+          "recording_media_sync_hours": "Interwał synchronizacji w tle",
+          "recording_media_storage_path": "Folder pamięci podręcznej nagrań",
+          "recording_notification_quality": "Jakość nagrywania powiadomień",
+          "recording_media_days_order": "Kolejność dnia nagrania",
+          "recording_media_clips_order": "Kolejność nagrywania klipów",
+          "recording_cache_retention_days": "Zachowywanie pamięci podręcznej nagrań",
+          "recording_cache_max_size_mb": "Maksymalny rozmiar pamięci podręcznej nagrań",
+          "recording_cache_mode": "Tryb przechowywania nagrań"
         },
         "data_description": {
-          "recording_media_sync_enabled": "Automatycznie buforuj ostatnie nagrania. Zajmuje to miejsce w pami\u0119ci i mo\u017ce cz\u0119\u015bciej budzi\u0107 kamery.",
-          "recording_media_sync_hours": "Jak cz\u0119sto powinna uruchamia\u0107 si\u0119 normalna synchronizacja w tle. Gdy w\u0142\u0105czona jest synchronizacja, najnowsze nagrania s\u0105 sprawdzane co kilka minut.",
-          "recording_media_storage_path": "U\u017cyj folderu w obszarze /media. Tutaj przechowywane s\u0105 nowe filmy i miniatury zapisane w pami\u0119ci podr\u0119cznej.",
-          "recording_notification_quality": "HD preferuje adresy URL nagra\u0144 o wy\u017cszej rozdzielczo\u015bci. SD preferuje standardow\u0105 rozdzielczo\u015b\u0107, gdy X-Sense j\u0105 udost\u0119pnia.",
-          "recording_media_days_order": "Wybierz, czy w przegl\u0105darce nagra\u0144 maj\u0105 si\u0119 najpierw pojawia\u0107 nowsze, czy starsze dni.",
-          "recording_media_clips_order": "Wybierz, czy ka\u017cdego dnia jako pierwsze maj\u0105 pojawia\u0107 si\u0119 nowsze czy starsze klipy.",
-          "recording_cache_retention_days": "Usu\u0144 nagrania z lokalnej pami\u0119ci podr\u0119cznej po tylu dniach. Nagrania w chmurze X-Sense i na karcie SD nie ulegaj\u0105 zmianie.",
-          "recording_cache_max_size_mb": "Maksymalny rozmiar lokalnej pami\u0119ci podr\u0119cznej w MB. Po osi\u0105gni\u0119ciu limitu w pierwszej kolejno\u015bci usuwane s\u0105 nagrania ostatnio ogl\u0105dane.",
-          "recording_cache_mode": "Tryb tylko odtwarzanie przekazuje multimedia HLS przez Home Assistant na \u017c\u0105danie bez zachowywania pe\u0142nych klip\u00f3w. Tryb zachowywania przechowuje lokalne kopie zgodnie z poni\u017cszymi limitami."
+          "recording_media_sync_enabled": "Automatycznie buforuj ostatnie nagrania. Zajmuje to miejsce w pamięci i może częściej budzić kamery.",
+          "recording_media_sync_hours": "Jak często powinna uruchamiać się normalna synchronizacja w tle. Gdy włączona jest synchronizacja, najnowsze nagrania są sprawdzane co kilka minut.",
+          "recording_media_storage_path": "Użyj folderu w obszarze /media. Tutaj przechowywane są nowe filmy i miniatury zapisane w pamięci podręcznej.",
+          "recording_notification_quality": "HD preferuje adresy URL nagrań o wyższej rozdzielczości. SD preferuje standardową rozdzielczość, gdy X-Sense ją udostępnia.",
+          "recording_media_days_order": "Wybierz, czy w przeglądarce nagrań mają się najpierw pojawiać nowsze, czy starsze dni.",
+          "recording_media_clips_order": "Wybierz, czy każdego dnia jako pierwsze mają pojawiać się nowsze czy starsze klipy.",
+          "recording_cache_retention_days": "Usuń nagrania z lokalnej pamięci podręcznej po tylu dniach. Nagrania w chmurze X-Sense i na karcie SD nie ulegają zmianie.",
+          "recording_cache_max_size_mb": "Maksymalny rozmiar lokalnej pamięci podręcznej w MB. Po osiągnięciu limitu w pierwszej kolejności usuwane są nagrania ostatnio oglądane.",
+          "recording_cache_mode": "Tryb tylko odtwarzanie przekazuje multimedia HLS przez Home Assistant na żądanie bez zachowywania pełnych klipów. Tryb zachowywania przechowuje lokalne kopie zgodnie z poniższymi limitami."
         },
         "menu_options": {
           "backup": "Kopia zapasowa",
           "recordings": "Nagrania",
           "local_mqtt": "Lokalny MQTT (SBS50)",
-          "local_mqtt_device": "Po\u0142\u0105czenie urz\u0105dzenia",
+          "local_mqtt_device": "Połączenie urządzenia",
           "homes": "Domy"
         }
       },
@@ -80,85 +80,85 @@
         "title": "X-Sense: Kopia zapasowa",
         "description": "[Kopia zapasowa](/xsense-backup): Eksportuj i importuj ustawienia.",
         "data": {
-          "backup_panel_enabled": "Poka\u017c panel kopii zapasowych"
+          "backup_panel_enabled": "Pokaż panel kopii zapasowych"
         }
       },
       "confirm_recording_media_storage_path": {
-        "description": "Folder pami\u0119ci podr\u0119cznej nagra\u0144 zmieni si\u0119 z `{old_path}` na `{new_path}`. Istniej\u0105ce filmy i miniatury zapisane w pami\u0119ci podr\u0119cznej nie s\u0105 przenoszone automatycznie. Je\u015bli chcesz, aby stare nagrania w pami\u0119ci podr\u0119cznej pozosta\u0142y dost\u0119pne, przenie\u015b najpierw istniej\u0105ce foldery `hls`, `videos` i `thumbs`."
+        "description": "Folder pamięci podręcznej nagrań zmieni się z `{old_path}` na `{new_path}`. Istniejące filmy i miniatury zapisane w pamięci podręcznej nie są przenoszone automatycznie. Jeśli chcesz, aby stare nagrania w pamięci podręcznej pozostały dostępne, przenieś najpierw istniejące foldery `hls`, `videos` i `thumbs`."
       },
       "local_mqtt": {
         "title": "Lokalny MQTT (SBS50)",
-        "description": "Tryb tylko lokalnego MQTT dotyczy obs\u0142ugiwanych czujnik\u00f3w tej SBS50. Ich sterowanie i odczyty dost\u0119pne wy\u0142\u0105cznie w chmurze nie b\u0119d\u0105 dost\u0119pne; inne stacje i kamery zachowaj\u0105 po\u0142\u0105czenie z chmur\u0105.",
+        "description": "Tryb tylko lokalnego MQTT dotyczy obsługiwanych czujników tej SBS50. Ich sterowanie i odczyty dostępne wyłącznie w chmurze nie będą dostępne; inne stacje i kamery zachowają połączenie z chmurą.",
         "data": {
           "station": "Stacja bazowa",
-          "change_broker": "Zmie\u0144 zapisane ustawienia brokera",
-          "local_only": "U\u017cywaj tylko lokalnego MQTT dla tej SBS50"
+          "change_broker": "Zmień zapisane ustawienia brokera",
+          "local_only": "Używaj tylko lokalnego MQTT dla tej SBS50"
         }
       },
       "local_mqtt_path": {
         "title": "Lokalny MQTT (SBS50)",
-        "description": "Pozostaw ustawienia, je\u015bli stacja publikuje ju\u017c dane do brokera Home Assistant. Zmieniaj je tylko w razie potrzeby.",
+        "description": "Pozostaw ustawienia, jeśli stacja publikuje już dane do brokera Home Assistant. Zmieniaj je tylko w razie potrzeby.",
         "menu_options": {
-          "local_mqtt_existing": "U\u017cyj dotychczasowych ustawie\u0144",
-          "local_mqtt_broker": "Zmie\u0144 zapisane ustawienia brokera"
+          "local_mqtt_existing": "Użyj dotychczasowych ustawień",
+          "local_mqtt_broker": "Zmień zapisane ustawienia brokera"
         }
       },
       "local_mqtt_broker": {
         "title": "Lokalny MQTT (SBS50)",
-        "description": "U\u017cyj adresu IPv4 i portu dost\u0119pnych dla SBS50 oraz jej konta brokera. W przypadku Mosquitto u\u017cyj adresu LAN hosta Home Assistant i portu udost\u0119pnionego w ustawieniach sieci.",
+        "description": "Użyj adresu IPv4 i portu dostępnych dla SBS50 oraz jej konta brokera. W przypadku Mosquitto użyj adresu LAN hosta Home Assistant i portu udostępnionego w ustawieniach sieci.",
         "data": {
           "host": "Adres IPv4 brokera",
           "port": "Port brokera",
-          "username": "Nazwa u\u017cytkownika",
-          "password": "Has\u0142o"
+          "username": "Nazwa użytkownika",
+          "password": "Hasło"
         }
       },
       "local_mqtt_done": {
         "title": "Lokalny MQTT",
-        "description": "SBS50 potwierdzi\u0142a zapisanie ustawie\u0144. Sprawd\u017a jej po\u0142\u0105czenie z brokerem MQTT w aplikacji X-Sense."
+        "description": "SBS50 potwierdziła zapisanie ustawień. Sprawdź jej połączenie z brokerem MQTT w aplikacji X-Sense."
       },
       "local_mqtt_device": {
         "title": "Wybierz czujnik",
         "data": {
-          "device": "Urz\u0105dzenie"
+          "device": "Urządzenie"
         }
       },
       "local_mqtt_transport": {
-        "title": "Po\u0142\u0105czenie urz\u0105dzenia",
-        "description": "Tryb tylko lokalnego MQTT dotyczy obs\u0142ugiwanych czujnik\u00f3w tej SBS50. Ich sterowanie i odczyty dost\u0119pne wy\u0142\u0105cznie w chmurze nie b\u0119d\u0105 dost\u0119pne; inne stacje i kamery zachowaj\u0105 po\u0142\u0105czenie z chmur\u0105.",
+        "title": "Połączenie urządzenia",
+        "description": "Tryb tylko lokalnego MQTT dotyczy obsługiwanych czujników tej SBS50. Ich sterowanie i odczyty dostępne wyłącznie w chmurze nie będą dostępne; inne stacje i kamery zachowają połączenie z chmurą.",
         "data": {
-          "local_only": "U\u017cywaj tylko lokalnego MQTT"
+          "local_only": "Używaj tylko lokalnego MQTT"
         }
       },
       "houses": {
         "data": {
           "house_ids": "Domy"
         },
-        "description": "Wybierz, kt\u00f3re domy X-Sense maj\u0105 pozosta\u0107 dost\u0119pne w Home Assistant."
+        "description": "Wybierz, które domy X-Sense mają pozostać dostępne w Home Assistant."
       }
     },
     "error": {
-      "local_mqtt_unavailable": "Najpierw po\u0142\u0105cz integracj\u0119 MQTT Home Assistant z brokerem.",
-      "local_mqtt_station_not_connected": "SBS50 nie zg\u0142osi\u0142a jeszcze po\u0142\u0105czenia z brokerem MQTT. Jej czujniki nadal korzystaj\u0105 z chmury. Spr\u00f3buj ponownie po nawi\u0105zaniu po\u0142\u0105czenia.",
-      "local_mqtt_invalid_host": "Wpisz adres IPv4 brokera, nie nazw\u0119 hosta ani adres URL.",
-      "invalid_recording_media_path": "U\u017cyj folderu w obszarze /media.",
-      "local_mqtt_failed": "Nie mo\u017cna skonfigurowa\u0107 lokalnego MQTT.",
-      "local_mqtt_settings_cloud_required": "Ustawienia SBS50 wymagaj\u0105 po\u0142\u0105czonej sesji MQTT w chmurze X-Sense.",
-      "local_mqtt_settings_pending": "Zmiana ustawie\u0144 SBS50 ju\u017c oczekuje na potwierdzenie.",
-      "local_mqtt_settings_disconnected": "Po\u0142\u0105czenie MQTT z chmur\u0105 X-Sense zosta\u0142o przerwane przed zapisaniem ustawie\u0144.",
-      "local_mqtt_broker_rejected": "SBS50 odrzuci\u0142a konfiguracj\u0119 brokera.",
-      "local_mqtt_broker_unconfirmed": "SBS50 nie potwierdzi\u0142a ustawie\u0144 brokera lub po\u0142\u0105czenia.",
+      "local_mqtt_unavailable": "Najpierw połącz integrację MQTT Home Assistant z brokerem.",
+      "local_mqtt_station_not_connected": "SBS50 nie zgłosiła jeszcze połączenia z brokerem MQTT. Jej czujniki nadal korzystają z chmury. Spróbuj ponownie po nawiązaniu połączenia.",
+      "local_mqtt_invalid_host": "Wpisz adres IPv4 brokera, nie nazwę hosta ani adres URL.",
+      "invalid_recording_media_path": "Użyj folderu w obszarze /media.",
+      "local_mqtt_failed": "Nie można skonfigurować lokalnego MQTT.",
+      "local_mqtt_settings_cloud_required": "Ustawienia SBS50 wymagają połączonej sesji MQTT w chmurze X-Sense.",
+      "local_mqtt_settings_pending": "Zmiana ustawień SBS50 już oczekuje na potwierdzenie.",
+      "local_mqtt_settings_disconnected": "Połączenie MQTT z chmurą X-Sense zostało przerwane przed zapisaniem ustawień.",
+      "local_mqtt_broker_rejected": "SBS50 odrzuciła konfigurację brokera.",
+      "local_mqtt_broker_unconfirmed": "SBS50 nie potwierdziła ustawień brokera lub połączenia.",
       "local_mqtt_broker_firmware_required": "Lokalne MQTT wymaga firmware SBS50 w wersji 1.7.0 lub nowszej.",
       "house_required": "Wybierz co najmniej jeden dom."
     },
     "abort": {
-      "local_mqtt_existing": "Ustawienia stacji nie zosta\u0142y zmienione. W ustawieniach po\u0142\u0105czenia urz\u0105dzenia mo\u017cna wybra\u0107 tylko lokalne MQTT dla obs\u0142ugiwanych czujnik\u00f3w.",
-      "local_mqtt_unavailable": "Najpierw po\u0142\u0105cz integracj\u0119 MQTT Home Assistant z brokerem.",
-      "local_mqtt_station_not_connected": "SBS50 nie zg\u0142osi\u0142a jeszcze po\u0142\u0105czenia z brokerem MQTT. Jej czujniki nadal korzystaj\u0105 z chmury. Spr\u00f3buj ponownie po nawi\u0105zaniu po\u0142\u0105czenia.",
-      "no_options": "Nie ma \u017cadnych konfigurowalnych opcji dla tego konta X-Sense.",
-      "local_mqtt_configured": "Ustawienia wys\u0142ane; sprawd\u017a po\u0142\u0105czenie w aplikacji X-Sense.",
-      "cannot_connect": "Nie uda\u0142o si\u0119 po\u0142\u0105czy\u0107",
-      "invalid_auth": "Nieprawid\u0142owe uwierzytelnienie"
+      "local_mqtt_existing": "Ustawienia stacji nie zostały zmienione. W ustawieniach połączenia urządzenia można wybrać tylko lokalne MQTT dla obsługiwanych czujników.",
+      "local_mqtt_unavailable": "Najpierw połącz integrację MQTT Home Assistant z brokerem.",
+      "local_mqtt_station_not_connected": "SBS50 nie zgłosiła jeszcze połączenia z brokerem MQTT. Jej czujniki nadal korzystają z chmury. Spróbuj ponownie po nawiązaniu połączenia.",
+      "no_options": "Nie ma żadnych konfigurowalnych opcji dla tego konta X-Sense.",
+      "local_mqtt_configured": "Ustawienia wysłane; sprawdź połączenie w aplikacji X-Sense.",
+      "cannot_connect": "Nie udało się połączyć",
+      "invalid_auth": "Nieprawidłowe uwierzytelnienie"
     }
   },
   "entity": {
@@ -167,16 +167,16 @@
         "name": "Awaria"
       },
       "connected": {
-        "name": "Po\u0142\u0105czono"
+        "name": "Połączono"
       },
       "mute_status": {
-        "name": "Urz\u0105dzenie wyciszone"
+        "name": "Urządzenie wyciszone"
       },
       "activate": {
         "name": "Aktywowano"
       },
       "low_co_warning": {
-        "name": "Ostrze\u017cenie o niskim st\u0119\u017ceniu tlenku w\u0119gla"
+        "name": "Ostrzeżenie o niskim stężeniu tlenku węgla"
       },
       "alarm_status": {
         "name": "Stan alarmu"
@@ -188,7 +188,7 @@
         "name": "Harmonogram skrzynki pocztowej aktywny"
       },
       "ac_break": {
-        "name": "Od\u0142\u0105czone zasilanie sieciowe"
+        "name": "Odłączone zasilanie sieciowe"
       },
       "battery_end_of_use": {
         "name": "Koniec okresu eksploatacji baterii"
@@ -203,37 +203,37 @@
         "name": "Wykryto ruch"
       },
       "usb_charge": {
-        "name": "\u0141adowanie przez USB"
+        "name": "Ładowanie przez USB"
       },
       "charging": {
-        "name": "\u0141adowanie"
+        "name": "Ładowanie"
       },
       "camera_sleeping": {
-        "name": "U\u015bpienie"
+        "name": "Uśpienie"
       },
       "base_removed": {
-        "name": "Zdj\u0119ty uchwyt monta\u017cowy"
+        "name": "Zdjęty uchwyt montażowy"
       },
       "activated": {
         "name": "Aktywowano"
       },
       "fire_drill_active": {
-        "name": "\u0106wiczenie alarmowe w toku"
+        "name": "Ćwiczenie alarmowe w toku"
       },
       "alarm_active": {
         "name": "Aktywny alarm"
       },
       "initiative_alarm": {
-        "name": "Alarm inicjuj\u0105cy"
+        "name": "Alarm inicjujący"
       },
       "test_active": {
-        "name": "Test urz\u0105dzenia w toku"
+        "name": "Test urządzenia w toku"
       },
       "mute": {
-        "name": "Urz\u0105dzenie wyciszone"
+        "name": "Urządzenie wyciszone"
       },
       "alarm_sound_enabled": {
-        "name": "D\u017awi\u0119k alarmu"
+        "name": "Dźwięk alarmu"
       },
       "app_tip_enabled": {
         "name": "Powiadomienia aplikacji"
@@ -254,36 +254,36 @@
         "name": "Alarm temperatury wyciszony"
       },
       "timezone_enabled": {
-        "name": "Strefa czasowa urz\u0105dzenia w\u0142\u0105czona"
+        "name": "Strefa czasowa urządzenia włączona"
       },
       "timezone_valid": {
-        "name": "Prawid\u0142owa strefa czasowa urz\u0105dzenia"
+        "name": "Prawidłowa strefa czasowa urządzenia"
       }
     },
     "button": {
       "gas_drill": {
-        "name": "\u0106wiczenie alarmu gazowego"
+        "name": "Ćwiczenie alarmu gazowego"
       },
       "co_drill": {
-        "name": "\u0106wiczenie alarmu tlenku w\u0119gla"
+        "name": "Ćwiczenie alarmu tlenku węgla"
       },
       "fire_drill": {
-        "name": "\u0106wiczenie alarmowe"
+        "name": "Ćwiczenie alarmowe"
       },
       "test": {
-        "name": "Test urz\u0105dzenia"
+        "name": "Test urządzenia"
       },
       "mute": {
         "name": "Wycisz"
       },
       "camera_wake": {
-        "name": "Wybud\u017a"
+        "name": "Wybudź"
       },
       "reset_co_peak": {
-        "name": "Zresetuj szczytow\u0105 warto\u015b\u0107 CO"
+        "name": "Zresetuj szczytową wartość CO"
       },
       "trigger_sos": {
-        "name": "Wywo\u0142aj alarm SOS"
+        "name": "Wywołaj alarm SOS"
       },
       "cancel_sos": {
         "name": "Anuluj alarm SOS"
@@ -305,7 +305,7 @@
         "name": "VPD"
       },
       "device_status": {
-        "name": "Stan urz\u0105dzenia",
+        "name": "Stan urządzenia",
         "state": {
           "normal": "Normalne",
           "low_battery": "Niski poziom baterii",
@@ -314,10 +314,10 @@
         }
       },
       "alarm_vol": {
-        "name": "G\u0142o\u015bno\u015b\u0107 alarmu"
+        "name": "Głośność alarmu"
       },
       "wifi_rssi": {
-        "name": "Si\u0142a sygna\u0142u Wi-Fi"
+        "name": "Siła sygnału Wi-Fi"
       },
       "ip_address": {
         "name": "Adres IP"
@@ -329,19 +329,19 @@
         "name": "Poziom CO"
       },
       "peak_co_level": {
-        "name": "Najwy\u017cszy poziom CO"
+        "name": "Najwyższy poziom CO"
       },
       "peak_co_level_time": {
-        "name": "Czas najwy\u017cszego poziomu CO"
+        "name": "Czas najwyższego poziomu CO"
       },
       "mcu_sw_version": {
         "name": "Wersja oprogramowania MCU"
       },
       "rf_level": {
-        "name": "Si\u0142a sygna\u0142u",
+        "name": "Siła sygnału",
         "state": {
-          "no_signal": "Brak sygna\u0142u",
-          "weak": "S\u0142aby",
+          "no_signal": "Brak sygnału",
+          "weak": "Słaby",
           "moderate": "Umiarkowane",
           "good": "Dobrze"
         }
@@ -350,30 +350,30 @@
         "name": "Wersja oprogramowania"
       },
       "voice_vol": {
-        "name": "G\u0142o\u015bno\u015b\u0107 g\u0142osu"
+        "name": "Głośność głosu"
       },
       "wifi_ssid": {
         "name": "UCHWYT MIEJSCA SSID"
       },
       "wifi_sw": {
-        "name": "Wersja oprogramowania modu\u0142u Wi-Fi"
+        "name": "Wersja oprogramowania modułu Wi-Fi"
       },
       "last_self_test": {
-        "name": "Wynik testu urz\u0105dzenia",
+        "name": "Wynik testu urządzenia",
         "state": {
           "not_run": "Nie wykonano",
           "success": "Sukces",
-          "failed": "Nie uda\u0142o si\u0119"
+          "failed": "Nie udało się"
         }
       },
       "last_self_test_time": {
-        "name": "Czas testu urz\u0105dzenia"
+        "name": "Czas testu urządzenia"
       },
       "radon": {
         "name": "Poziom radonu"
       },
       "radon_long_term_day": {
-        "name": "Dni d\u0142ugoterminowego radonu"
+        "name": "Dni długoterminowego radonu"
       },
       "radon_1_day": {
         "name": "1-dniowy poziom radonu"
@@ -397,25 +397,25 @@
         "name": "Poziom baterii"
       },
       "wifi_rssi_level": {
-        "name": "Si\u0142a sygna\u0142u Wi-Fi"
+        "name": "Siła sygnału Wi-Fi"
       },
       "camera_signal_strength": {
-        "name": "Si\u0142a sygna\u0142u Wi-Fi"
+        "name": "Siła sygnału Wi-Fi"
       },
       "camera_status_code": {
         "name": "Kod stanu kamery"
       },
       "camera_firmware_version": {
-        "name": "Wersja oprogramowania sprz\u0119towego"
+        "name": "Wersja oprogramowania sprzętowego"
       },
       "camera_firmware_status": {
-        "name": "Stan oprogramowania sprz\u0119towego kamery"
+        "name": "Stan oprogramowania sprzętowego kamery"
       },
       "camera_network_name": {
         "name": "Nazwa sieci Wi-Fi (SSID)"
       },
       "camera_wifi_channel": {
-        "name": "Kana\u0142 Wi-Fi"
+        "name": "Kanał Wi-Fi"
       },
       "camera_wired_mac_address": {
         "name": "Adres MAC"
@@ -424,28 +424,28 @@
         "name": "Stan karty SD"
       },
       "camera_sd_card_total": {
-        "name": "Ca\u0142kowita pojemno\u015b\u0107 karty SD"
+        "name": "Całkowita pojemność karty SD"
       },
       "camera_sd_card_used": {
-        "name": "Zaj\u0119te miejsce na karcie SD"
+        "name": "Zajęte miejsce na karcie SD"
       },
       "camera_activated_time": {
         "name": "Czas aktywacji kamery"
       },
       "camera_offline_time": {
-        "name": "Czas od\u0142\u0105czenia kamery"
+        "name": "Czas odłączenia kamery"
       },
       "camera_thumbnail_time": {
         "name": "Czas miniatury kamery"
       },
       "camera_dormancy_wake_time": {
-        "name": "Czas wybudzenia kamery z u\u015bpienia"
+        "name": "Czas wybudzenia kamery z uśpienia"
       },
       "camera_dormancy_message": {
-        "name": "Komunikat u\u015bpienia kamery"
+        "name": "Komunikat uśpienia kamery"
       },
       "camera_time_zone_area": {
-        "name": "Strefa czasowa urz\u0105dzenia"
+        "name": "Strefa czasowa urządzenia"
       },
       "smoke_edition": {
         "name": "Wariant czujnika dymu"
@@ -457,10 +457,10 @@
         "name": "Typ kontroli"
       },
       "pir_interval": {
-        "name": "Interwa\u0142 PIR"
+        "name": "Interwał PIR"
       },
       "pir_sensitivity": {
-        "name": "Czu\u0142o\u015b\u0107 czujnika"
+        "name": "Czułość czujnika"
       },
       "silence_time": {
         "name": "Czas wyciszenia"
@@ -472,22 +472,22 @@
         "name": "Czas wyciszenia alarmu wycieku wody"
       },
       "short_warning": {
-        "name": "Kr\u00f3tkoterminowe ostrze\u017cenie o CO"
+        "name": "Krótkoterminowe ostrzeżenie o CO"
       },
       "short_warning_co": {
-        "name": "Poziom kr\u00f3tkoterminowego ostrze\u017cenia o CO"
+        "name": "Poziom krótkoterminowego ostrzeżenia o CO"
       },
       "long_warning": {
-        "name": "D\u0142ugoterminowe ostrze\u017cenie o CO"
+        "name": "Długoterminowe ostrzeżenie o CO"
       },
       "long_warning_co": {
-        "name": "Poziom d\u0142ugoterminowego ostrze\u017cenia o CO"
+        "name": "Poziom długoterminowego ostrzeżenia o CO"
       },
       "alarm_occur": {
-        "name": "Wyst\u0105pienie alarmu"
+        "name": "Wystąpienie alarmu"
       },
       "alarm_source": {
-        "name": "\u0179r\u00f3d\u0142o alarmu"
+        "name": "Źródło alarmu"
       },
       "re_alarm": {
         "name": "Ponowny alarm"
@@ -499,13 +499,13 @@
         "name": "Czas UTC"
       },
       "test_time": {
-        "name": "Czas testu urz\u0105dzenia"
+        "name": "Czas testu urządzenia"
       },
       "timezone": {
-        "name": "Strefa czasowa urz\u0105dzenia"
+        "name": "Strefa czasowa urządzenia"
       },
       "zone_name": {
-        "name": "Strefa czasowa urz\u0105dzenia"
+        "name": "Strefa czasowa urządzenia"
       },
       "location": {
         "name": "Lokalizacja"
@@ -514,13 +514,13 @@
         "name": "Kolor"
       },
       "light_event": {
-        "name": "Zdarzenie o\u015bwietlenia"
+        "name": "Zdarzenie oświetlenia"
       },
       "device_type": {
-        "name": "Typ urz\u0105dzenia"
+        "name": "Typ urządzenia"
       },
       "reported_device_type": {
-        "name": "Zg\u0142oszony typ urz\u0105dzenia"
+        "name": "Zgłoszony typ urządzenia"
       },
       "category": {
         "name": "Kategoria"
@@ -531,28 +531,28 @@
     },
     "number": {
       "radon_minimum_threshold": {
-        "name": "Pr\u00f3g zielonej linii"
+        "name": "Próg zielonej linii"
       },
       "radon_maximum_threshold": {
-        "name": "Pr\u00f3g czerwonej linii"
+        "name": "Próg czerwonej linii"
       },
       "alarm_volume": {
-        "name": "G\u0142o\u015bno\u015b\u0107 alarmu"
+        "name": "Głośność alarmu"
       },
       "voice_volume": {
-        "name": "G\u0142o\u015bno\u015b\u0107 g\u0142osu"
+        "name": "Głośność głosu"
       },
       "chirp_volume": {
-        "name": "G\u0142o\u015bno\u015b\u0107 \u0107wierkania"
+        "name": "Głośność ćwierkania"
       },
       "reminder_volume": {
-        "name": "G\u0142o\u015bno\u015b\u0107 przypomnienia"
+        "name": "Głośność przypomnienia"
       },
       "temperature_adjustment": {
         "name": "Kalibracja temperatury"
       },
       "humidity_adjustment": {
-        "name": "Kalibracja wilgotno\u015bci wzgl\u0119dnej"
+        "name": "Kalibracja wilgotności względnej"
       },
       "warning_period": {
         "name": "Okres ostrzegawczy"
@@ -564,10 +564,10 @@
         "name": "Maksymalny zakres temperatur"
       },
       "humidity_min": {
-        "name": "Minimalny zakres wilgotno\u015bci wzgl\u0119dnej"
+        "name": "Minimalny zakres wilgotności względnej"
       },
       "humidity_max": {
-        "name": "Maksymalny zakres wilgotno\u015bci wzgl\u0119dnej"
+        "name": "Maksymalny zakres wilgotności względnej"
       },
       "temperature_comfort_min": {
         "name": "Minimalna temperatura komfortu"
@@ -576,69 +576,69 @@
         "name": "Maksymalna temperatura komfortu"
       },
       "humidity_comfort_min": {
-        "name": "Minimalna wilgotno\u015b\u0107 komfortu"
+        "name": "Minimalna wilgotność komfortu"
       },
       "humidity_comfort_max": {
-        "name": "Komfortowa wilgotno\u015b\u0107 maksymalna"
+        "name": "Komfortowa wilgotność maksymalna"
       },
       "detection_sensitivity": {
-        "name": "Czu\u0142o\u015b\u0107 wykrywania"
+        "name": "Czułość wykrywania"
       },
       "driveway_sensitivity": {
-        "name": "Czu\u0142o\u015b\u0107 czujnika"
+        "name": "Czułość czujnika"
       },
       "trigger_brightness": {
-        "name": "Wyzwalaj jasno\u015b\u0107"
+        "name": "Wyzwalaj jasność"
       },
       "standby_brightness": {
-        "name": "Jasno\u015b\u0107 w trybie gotowo\u015bci"
+        "name": "Jasność w trybie gotowości"
       },
       "camera_alarm_volume": {
-        "name": "G\u0142o\u015bno\u015b\u0107 alarmu"
+        "name": "Głośność alarmu"
       },
       "camera_voice_volume": {
-        "name": "G\u0142o\u015bno\u015b\u0107 g\u0142osu"
+        "name": "Głośność głosu"
       },
       "camera_live_speaker_volume": {
-        "name": "G\u0142o\u015bno\u015b\u0107 g\u0142o\u015bnika"
+        "name": "Głośność głośnika"
       },
       "camera_alarm_seconds": {
         "name": "Czas trwania alarmu"
       },
       "camera_night_threshold": {
-        "name": "Czu\u0142o\u015b\u0107 widzenia nocnego"
+        "name": "Czułość widzenia nocnego"
       },
       "camera_cry_detection_level": {
-        "name": "Czu\u0142o\u015b\u0107 wykrywania p\u0142aczu"
+        "name": "Czułość wykrywania płaczu"
       },
       "camera_cooldown": {
-        "name": "Przerwa mi\u0119dzy nagraniami"
+        "name": "Przerwa między nagraniami"
       },
       "camera_mechanical_ding_dong_duration": {
-        "name": "Czas dzia\u0142ania dzwonka mechanicznego"
+        "name": "Czas działania dzwonka mechanicznego"
       },
       "radon_alarm_threshold": {
-        "name": "Pr\u00f3g ostrzegania o radonie"
+        "name": "Próg ostrzegania o radonie"
       }
     },
     "select": {
       "alarm_tone": {
-        "name": "D\u017awi\u0119k alarmu"
+        "name": "Dźwięk alarmu"
       },
       "chirp_tone": {
-        "name": "Ton \u0107wierkaj\u0105cy"
+        "name": "Ton ćwierkający"
       },
       "reminder_tone": {
         "name": "Ton przypomnienia"
       },
       "alarm_interval": {
-        "name": "Interwa\u0142 alarmu"
+        "name": "Interwał alarmu"
       },
       "reminder_time": {
         "name": "Czas przypomnienia"
       },
       "mailbox_report_interval": {
-        "name": "Interwa\u0142 raportowania danych"
+        "name": "Interwał raportowania danych"
       },
       "temperature_unit": {
         "name": "Jednostka temperatury"
@@ -650,28 +650,28 @@
         "name": "Dostosuj poziomy komfortu"
       },
       "led_brightness": {
-        "name": "Jasno\u015b\u0107 diody LED"
+        "name": "Jasność diody LED"
       },
       "light_motion_on_time": {
-        "name": "Automatyczny czas \u015bwiecenia"
+        "name": "Automatyczny czas świecenia"
       },
       "light_scene": {
-        "name": "Scena \u015awiat\u0142a"
+        "name": "Scena Światła"
       },
       "light_app_on_time": {
         "name": "Aplikacja na czas"
       },
       "camera_language": {
-        "name": "J\u0119zyk"
+        "name": "Język"
       },
       "camera_recording_resolution": {
-        "name": "Rozdzielczo\u015b\u0107 nagrywania"
+        "name": "Rozdzielczość nagrywania"
       },
       "camera_motion_sensitivity": {
-        "name": "Czu\u0142o\u015b\u0107 wykrywania",
+        "name": "Czułość wykrywania",
         "state": {
           "high": "Wysoka",
-          "medium": "\u015arednia",
+          "medium": "Średnia",
           "low": "Niska",
           "auto": "Automatyczna"
         }
@@ -680,25 +680,25 @@
         "name": "Czas trwania filmu"
       },
       "camera_antiflicker_rate": {
-        "name": "Cz\u0119stotliwo\u015b\u0107 migotania"
+        "name": "Częstotliwość migotania"
       },
       "camera_default_codec": {
-        "name": "Domy\u015blny kodek"
+        "name": "Domyślny kodek"
       },
       "camera_motion_tracking_mode": {
-        "name": "\u015aledzenie ruchu"
+        "name": "Śledzenie ruchu"
       },
       "camera_night_vision_mode": {
         "name": "Tryb widzenia nocnego"
       },
       "camera_cooldown": {
-        "name": "Przerwa mi\u0119dzy nagraniami w chmurze"
+        "name": "Przerwa między nagraniami w chmurze"
       },
       "camera_doorbell_ring_key": {
-        "name": "D\u017awi\u0119k dzwonka"
+        "name": "Dźwięk dzwonka"
       },
       "camera_auto_power_on_capacity": {
-        "name": "Poziom baterii do automatycznego w\u0142\u0105czenia"
+        "name": "Poziom baterii do automatycznego włączenia"
       },
       "radon_alarm_monitor_days": {
         "name": "Dni monitorowania radonu"
@@ -709,49 +709,49 @@
         "name": "Tryb nocny"
       },
       "led_light": {
-        "name": "Wska\u017anik LED"
+        "name": "Wskaźnik LED"
       },
       "light_power": {
-        "name": "\u015awiat\u0142o"
+        "name": "Światło"
       },
       "alarm_enabled": {
-        "name": "Alarm w\u0142\u0105czony"
+        "name": "Alarm włączony"
       },
       "continued_alarm": {
-        "name": "Alarm ci\u0105g\u0142y"
+        "name": "Alarm ciągły"
       },
       "mail_notice": {
         "name": "Przypomnienie o poczcie"
       },
       "chirp_tone_enabled": {
-        "name": "Sygna\u0142 d\u017awi\u0119kowy w\u0142\u0105czony"
+        "name": "Sygnał dźwiękowy włączony"
       },
       "reminder_enabled": {
-        "name": "Przypomnienie w\u0142\u0105czone"
+        "name": "Przypomnienie włączone"
       },
       "reminder_tone_enabled": {
-        "name": "D\u017awi\u0119k przypomnienia w\u0142\u0105czony"
+        "name": "Dźwięk przypomnienia włączony"
       },
       "await_enabled": {
-        "name": "\u015awiat\u0142o czuwania w\u0142\u0105czone"
+        "name": "Światło czuwania włączone"
       },
       "pir_enabled": {
-        "name": "PIR w\u0142\u0105czony"
+        "name": "PIR włączony"
       },
       "sunshine_enabled": {
-        "name": "Wykrywanie \u015bwiat\u0142a otoczenia w\u0142\u0105czone"
+        "name": "Wykrywanie światła otoczenia włączone"
       },
       "key_sound_enabled": {
-        "name": "D\u017awi\u0119k klawiszy w\u0142\u0105czony"
+        "name": "Dźwięk klawiszy włączony"
       },
       "warning_enabled": {
-        "name": "Ostrze\u017cenie w\u0142\u0105czone"
+        "name": "Ostrzeżenie włączone"
       },
       "camera_motion_detection": {
         "name": "Wykrywanie ruchu"
       },
       "camera_person_detection": {
-        "name": "Wykrywanie os\u00f3b"
+        "name": "Wykrywanie osób"
       },
       "camera_video_recording": {
         "name": "Nagrywanie wideo"
@@ -766,52 +766,52 @@
         "name": "Alarm kamery"
       },
       "camera_mirror_flip": {
-        "name": "Obr\u00f3t obrazu"
+        "name": "Obrót obrazu"
       },
       "camera_antiflicker": {
         "name": "Redukcja migotania"
       },
       "camera_cry_detection": {
-        "name": "Wykrywanie p\u0142aczu"
+        "name": "Wykrywanie płaczu"
       },
       "camera_cooldown": {
-        "name": "Przerwa mi\u0119dzy nagraniami"
+        "name": "Przerwa między nagraniami"
       },
       "camera_device_call": {
-        "name": "Po\u0142\u0105czenie z urz\u0105dzeniem"
+        "name": "Połączenie z urządzeniem"
       },
       "camera_ding_dong": {
         "name": "Dzwonek mechaniczny"
       },
       "camera_motion_tracking": {
-        "name": "\u015aledzenie ruchu"
+        "name": "Śledzenie ruchu"
       },
       "camera_voice_volume": {
-        "name": "G\u0142o\u015bno\u015b\u0107 g\u0142osu"
+        "name": "Głośność głosu"
       },
       "camera_live_audio": {
-        "name": "D\u017awi\u0119k na \u017cywo"
+        "name": "Dźwięk na żywo"
       },
       "camera_recording_audio": {
-        "name": "Nagrywanie d\u017awi\u0119ku"
+        "name": "Nagrywanie dźwięku"
       },
       "camera_auto_power_on": {
-        "name": "Automatyczne w\u0142\u0105czanie"
+        "name": "Automatyczne włączanie"
       },
       "camera_white_light": {
-        "name": "Bia\u0142e \u015bwiat\u0142o"
+        "name": "Białe światło"
       },
       "camera_alarm_when_removed": {
-        "name": "Alarm po zdj\u0119ciu"
+        "name": "Alarm po zdjęciu"
       },
       "camera_sleep": {
-        "name": "Tryb u\u015bpienia"
+        "name": "Tryb uśpienia"
       },
       "camera_ai_notification_person": {
         "name": "Powiadomienie AI: osoba"
       },
       "camera_ai_notification_pet": {
-        "name": "Powiadomienie AI: zwierz\u0119 domowe"
+        "name": "Powiadomienie AI: zwierzę domowe"
       },
       "camera_ai_notification_vehicle_enter": {
         "name": "Powiadomienie AI: wjazd pojazdu"
@@ -820,7 +820,7 @@
         "name": "Powiadomienie AI: wyjazd pojazdu"
       },
       "camera_ai_notification_vehicle_held_up": {
-        "name": "Powiadomienie AI: post\u00f3j pojazdu"
+        "name": "Powiadomienie AI: postój pojazdu"
       },
       "camera_ai_notification_package_exist": {
         "name": "Powiadomienie AI: obecna paczka"
@@ -838,7 +838,7 @@
         "name": "Asystent AI: osoba"
       },
       "camera_ai_assistant_pet": {
-        "name": "Asystent AI: zwierz\u0119 domowe"
+        "name": "Asystent AI: zwierzę domowe"
       },
       "camera_ai_assistant_vehicle": {
         "name": "Asystent AI: pojazd"
@@ -853,7 +853,7 @@
         "name": "Tryb ostrzegania o radonie"
       },
       "motion_walk_test": {
-        "name": "Test ruchu przez przej\u015bcie"
+        "name": "Test ruchu przez przejście"
       }
     },
     "alarm_control_panel": {
@@ -864,115 +864,115 @@
   },
   "exceptions": {
     "station_unavailable": {
-      "message": "Stacja X-Sense nie jest ju\u017c dost\u0119pna"
+      "message": "Stacja X-Sense nie jest już dostępna"
     },
     "entity_unavailable": {
-      "message": "Encja X-Sense nie jest ju\u017c dost\u0119pna"
+      "message": "Encja X-Sense nie jest już dostępna"
     },
     "mqtt_not_connected": {
-      "message": "Brak po\u0142\u0105czenia X-Sense z MQTT"
+      "message": "Brak połączenia X-Sense z MQTT"
     },
     "safe_mode_publish_failed": {
-      "message": "Nie uda\u0142o si\u0119 opublikowa\u0107 polecenia trybu ochrony X-Sense"
+      "message": "Nie udało się opublikować polecenia trybu ochrony X-Sense"
     },
     "force_arm_not_pending": {
       "message": "Wymuszone uzbrojenie X-Sense nie oczekuje dla trybu {mode}"
     },
     "cooldown_state_unknown": {
-      "message": "Stan w\u0142\u0105czenia przerwy mi\u0119dzy nagraniami X-Sense jest nieznany"
+      "message": "Stan włączenia przerwy między nagraniami X-Sense jest nieznany"
     },
     "unsupported_option": {
-      "message": "{option} nie jest obs\u0142ugiwan\u0105 opcj\u0105 X-Sense"
+      "message": "{option} nie jest obsługiwaną opcją X-Sense"
     },
     "select_not_writable": {
-      "message": "Nie mo\u017cna zapisa\u0107 warto\u015bci wyboru X-Sense"
+      "message": "Nie można zapisać wartości wyboru X-Sense"
     },
     "invalid_radon_threshold": {
-      "message": "Pr\u00f3g radonu X-Sense jest nieprawid\u0142owy"
+      "message": "Próg radonu X-Sense jest nieprawidłowy"
     },
     "range_pair_missing": {
-      "message": "W ustawieniu zakresu X-Sense brakuje powi\u0105zanej warto\u015bci"
+      "message": "W ustawieniu zakresu X-Sense brakuje powiązanej wartości"
     },
     "minimum_greater_than_maximum": {
-      "message": "Minimum X-Sense nie mo\u017ce by\u0107 wi\u0119ksze od maksimum"
+      "message": "Minimum X-Sense nie może być większe od maksimum"
     },
     "light_power_switch_required": {
-      "message": "X-Sense {service} wymaga prze\u0142\u0105cznika zasilania \u015bwiat\u0142a"
+      "message": "X-Sense {service} wymaga przełącznika zasilania światła"
     },
     "sbs50_station_required": {
       "message": "X-Sense {service} wymaga stacji SBS50"
     },
     "ids_missing": {
-      "message": "Brak identyfikator\u00f3w X-Sense {service}"
+      "message": "Brak identyfikatorów X-Sense {service}"
     },
     "invalid_schedule_time_format": {
-      "message": "Czas harmonogramu X-Sense musi mie\u0107 format HH:MM lub HHMM"
+      "message": "Czas harmonogramu X-Sense musi mieć format HH:MM lub HHMM"
     },
     "schedule_time_out_of_range": {
       "message": "Czas harmonogramu X-Sense jest poza zakresem"
     },
     "schedule_weekday_required": {
-      "message": "Harmonogram X-Sense musi zawiera\u0107 co najmniej jeden dzie\u0144 tygodnia"
+      "message": "Harmonogram X-Sense musi zawierać co najmniej jeden dzień tygodnia"
     },
     "schedule_weekday_range": {
-      "message": "Dni tygodnia harmonogramu X-Sense musz\u0105 mie\u0107 warto\u015bci od 1 do 7"
+      "message": "Dni tygodnia harmonogramu X-Sense muszą mieć wartości od 1 do 7"
     },
     "ids_required": {
-      "message": "X-Sense {field} musi zawiera\u0107 co najmniej jeden identyfikator"
+      "message": "X-Sense {field} musi zawierać co najmniej jeden identyfikator"
     },
     "subscription_remove_twice": {
-      "message": "Nie mo\u017cna dwukrotnie usun\u0105\u0107 subskrypcji"
+      "message": "Nie można dwukrotnie usunąć subskrypcji"
     },
     "mqtt_topic_not_string": {
-      "message": "Temat musi by\u0107 ci\u0105giem znak\u00f3w"
+      "message": "Temat musi być ciągiem znaków"
     },
     "mqtt_error": {
-      "message": "B\u0142\u0105d komunikacji z MQTT: {error}"
+      "message": "Błąd komunikacji z MQTT: {error}"
     },
     "recording_cache_failed": {
-      "message": "Nie uda\u0142o si\u0119 zapisa\u0107 {failed} nagra\u0144 w pami\u0119ci podr\u0119cznej. Pobrano {downloaded} nagra\u0144."
+      "message": "Nie udało się zapisać {failed} nagrań w pamięci podręcznej. Pobrano {downloaded} nagrań."
     },
     "force_arm_invalid_link": {
-      "message": "Ten link do wymuszonego uzbrojenia X-Sense jest nieprawid\u0142owy."
+      "message": "Ten link do wymuszonego uzbrojenia X-Sense jest nieprawidłowy."
     },
     "force_arm_request_failed": {
-      "message": "\u017b\u0105danie wymuszonego uzbrojenia X-Sense nie powiod\u0142o si\u0119."
+      "message": "Żądanie wymuszonego uzbrojenia X-Sense nie powiodło się."
     },
     "settings_cloud_required": {
-      "message": "Ustawienia {device} wymagaj\u0105 po\u0142\u0105czonej sesji MQTT w chmurze X-Sense."
+      "message": "Ustawienia {device} wymagają połączonej sesji MQTT w chmurze X-Sense."
     },
     "settings_pending": {
-      "message": "Zmiana ustawie\u0144 {device} ju\u017c oczekuje na potwierdzenie."
+      "message": "Zmiana ustawień {device} już oczekuje na potwierdzenie."
     },
     "settings_disconnected": {
-      "message": "Po\u0142\u0105czenie MQTT z chmur\u0105 X-Sense zosta\u0142o przerwane przed zapisaniem ustawie\u0144."
+      "message": "Połączenie MQTT z chmurą X-Sense zostało przerwane przed zapisaniem ustawień."
     },
     "broker_rejected": {
-      "message": "SBS50 odrzuci\u0142a konfiguracj\u0119 brokera."
+      "message": "SBS50 odrzuciła konfigurację brokera."
     },
     "broker_unconfirmed": {
-      "message": "SBS50 nie potwierdzi\u0142a ustawie\u0144 brokera lub po\u0142\u0105czenia."
+      "message": "SBS50 nie potwierdziła ustawień brokera lub połączenia."
     },
     "night_schedule_mqtt_required": {
-      "message": "Harmonogramy nocne sparowanych urz\u0105dze\u0144 wymagaj\u0105 X-Sense MQTT."
+      "message": "Harmonogramy nocne sparowanych urządzeń wymagają X-Sense MQTT."
     },
     "night_schedule_pending": {
-      "message": "Zmiana harmonogramu nocnego ju\u017c oczekuje na potwierdzenie."
+      "message": "Zmiana harmonogramu nocnego już oczekuje na potwierdzenie."
     },
     "night_schedule_unconfirmed": {
-      "message": "Czujnik nie potwierdzi\u0142 harmonogramu nocnego."
+      "message": "Czujnik nie potwierdził harmonogramu nocnego."
     },
     "setting_unconfirmed": {
-      "message": "{device} nie potwierdzi\u0142o zmiany ustawienia."
+      "message": "{device} nie potwierdziło zmiany ustawienia."
     },
     "invalid_sbs0a_setting": {
-      "message": "Nieprawid\u0142owe ustawienie SBS0A."
+      "message": "Nieprawidłowe ustawienie SBS0A."
     },
     "local_control_unavailable": {
-      "message": "Odpowiednie lokalne sterowanie MQTT jest niedost\u0119pne."
+      "message": "Odpowiednie lokalne sterowanie MQTT jest niedostępne."
     },
     "media_no_camera": {
-      "message": "Nagrania X-Sense s\u0105 niedost\u0119pne bez obs\u0142ugiwanej kamery."
+      "message": "Nagrania X-Sense są niedostępne bez obsługiwanej kamery."
     },
     "media_unknown_camera": {
       "message": "Nieznana kamera X-Sense."
@@ -981,55 +981,55 @@
       "message": "Nieznane nagranie X-Sense."
     },
     "media_unknown_identifier": {
-      "message": "Nieznany identyfikator multimedi\u00f3w nagra\u0144 X-Sense."
+      "message": "Nieznany identyfikator multimediów nagrań X-Sense."
     },
     "media_invalid_identifier": {
-      "message": "Nieprawid\u0142owy identyfikator nagrania X-Sense."
+      "message": "Nieprawidłowy identyfikator nagrania X-Sense."
     },
     "media_waiting_sync": {
-      "message": "Nagranie X-Sense oczekuje na synchronizacj\u0119 w tle."
+      "message": "Nagranie X-Sense oczekuje na synchronizację w tle."
     },
     "media_playback_url_missing": {
-      "message": "Adres URL odtwarzania nagrania X-Sense jest niedost\u0119pny."
+      "message": "Adres URL odtwarzania nagrania X-Sense jest niedostępny."
     },
     "media_cached_unavailable": {
-      "message": "Nagranie w pami\u0119ci podr\u0119cznej nie jest ju\u017c dost\u0119pne."
+      "message": "Nagranie w pamięci podręcznej nie jest już dostępne."
     },
     "media_direct_url_missing": {
-      "message": "Nagranie X-Sense nie zawiera\u0142o bezpo\u015bredniego adresu URL multimedi\u00f3w."
+      "message": "Nagranie X-Sense nie zawierało bezpośredniego adresu URL multimediów."
     },
     "media_not_playable": {
-      "message": "Nagranie X-Sense nie by\u0142o materia\u0142em mo\u017cliwym do odtworzenia w przegl\u0105darce."
+      "message": "Nagranie X-Sense nie było materiałem możliwym do odtworzenia w przeglądarce."
     },
     "media_not_hls": {
-      "message": "Bezpo\u015brednie nagranie X-Sense nie by\u0142o list\u0105 odtwarzania HLS."
+      "message": "Bezpośrednie nagranie X-Sense nie było listą odtwarzania HLS."
     },
     "media_cache_failed": {
-      "message": "Nie uda\u0142o si\u0119 zapisa\u0107 nagrania X-Sense w pami\u0119ci podr\u0119cznej jako multimedi\u00f3w."
+      "message": "Nie udało się zapisać nagrania X-Sense w pamięci podręcznej jako multimediów."
     },
     "media_hls_cache_failed": {
-      "message": "Nie uda\u0142o si\u0119 zapisa\u0107 nagrania HLS X-Sense w pami\u0119ci podr\u0119cznej jako multimedi\u00f3w."
+      "message": "Nie udało się zapisać nagrania HLS X-Sense w pamięci podręcznej jako multimediów."
     },
     "media_hls_cache_empty": {
-      "message": "Pami\u0119\u0107 podr\u0119czna nagrania HLS X-Sense nie utworzy\u0142a multimedi\u00f3w."
+      "message": "Pamięć podręczna nagrania HLS X-Sense nie utworzyła multimediów."
     },
     "media_hls_segment_failed": {
-      "message": "Nie uda\u0142o si\u0119 przygotowa\u0107 pocz\u0105tkowego segmentu nagrania HLS X-Sense do odtwarzania."
+      "message": "Nie udało się przygotować początkowego segmentu nagrania HLS X-Sense do odtwarzania."
     },
     "webrtc_unsupported": {
-      "message": "Kamera nie obs\u0142uguje X-Sense WebRTC."
+      "message": "Kamera nie obsługuje X-Sense WebRTC."
     },
     "webrtc_ticket_unavailable": {
-      "message": "Nie uda\u0142o si\u0119 uzyska\u0107 biletu X-Sense WebRTC."
+      "message": "Nie udało się uzyskać biletu X-Sense WebRTC."
     },
     "webrtc_ticket_invalid": {
-      "message": "Nie uda\u0142o si\u0119 przetworzy\u0107 biletu X-Sense WebRTC."
+      "message": "Nie udało się przetworzyć biletu X-Sense WebRTC."
     },
     "webrtc_ticket_expired": {
-      "message": "Bilet X-Sense WebRTC wygas\u0142."
+      "message": "Bilet X-Sense WebRTC wygasł."
     },
     "webrtc_start_failed": {
-      "message": "Nie uda\u0142o si\u0119 uruchomi\u0107 X-Sense WebRTC: {error}"
+      "message": "Nie udało się uruchomić X-Sense WebRTC: {error}"
     },
     "force_arm_not_pending_home": {
       "message": "Wymuszone uzbrojenie X-Sense nie oczekuje dla trybu W domu"
@@ -1038,19 +1038,19 @@
       "message": "Wymuszone uzbrojenie X-Sense nie oczekuje dla trybu Poza domem"
     },
     "mqtt_subscription_rejected": {
-      "message": "Subskrypcja MQTT zosta\u0142a odrzucona."
+      "message": "Subskrypcja MQTT została odrzucona."
     },
     "fire_drill_firmware_required": {
-      "message": "\u0106wiczenie alarmu po\u017carowego wymaga firmware {station} w wersji {version} lub nowszej."
+      "message": "Ćwiczenie alarmu pożarowego wymaga firmware {station} w wersji {version} lub nowszej."
     },
     "broker_firmware_required": {
       "message": "Lokalne MQTT wymaga firmware SBS50 w wersji {version} lub nowszej."
     },
     "cloud_command_local_only": {
-      "message": "\u0106wiczenie alarmu po\u017carowego jest poleceniem chmurowym, niedost\u0119pnym w trybie tylko lokalnego MQTT."
+      "message": "Ćwiczenie alarmu pożarowego jest poleceniem chmurowym, niedostępnym w trybie tylko lokalnego MQTT."
     },
     "mute_co_state_unsafe": {
-      "message": "Alarmu {model} nie mo\u017cna wyciszy\u0107 przy zg\u0142oszonym stanie CO."
+      "message": "Alarmu {model} nie można wyciszyć przy zgłoszonym stanie CO."
     }
   },
   "selector": {
@@ -1062,14 +1062,14 @@
     },
     "recording_media_days_order": {
       "options": {
-        "ascending": "Rosn\u0105co",
-        "descending": "Malej\u0105co"
+        "ascending": "Rosnąco",
+        "descending": "Malejąco"
       }
     },
     "recording_media_clips_order": {
       "options": {
-        "ascending": "Rosn\u0105co",
-        "descending": "Malej\u0105co"
+        "ascending": "Rosnąco",
+        "descending": "Malejąco"
       }
     },
     "recording_cache_mode": {
@@ -1087,15 +1087,15 @@
     "drill_alarm_type": {
       "options": {
         "smoke": "Dym",
-        "co": "\u0106wiczenie alarmu tlenku w\u0119gla",
-        "gas": "\u0106wiczenie alarmu gazowego"
+        "co": "Ćwiczenie alarmu tlenku węgla",
+        "gas": "Ćwiczenie alarmu gazowego"
       }
     }
   },
   "services": {
     "start_fire_drill": {
-      "name": "Uruchom pr\u00f3bny alarm po\u017carowy",
-      "description": "Uruchamia \u0107wiczenie przez zgodny czujnik. Po\u0142\u0105czone alarmy mog\u0105 si\u0119 w\u0142\u0105czy\u0107; wymagany jest dost\u0119p do chmury.",
+      "name": "Uruchom próbny alarm pożarowy",
+      "description": "Uruchamia ćwiczenie przez zgodny czujnik. Połączone alarmy mogą się włączyć; wymagany jest dostęp do chmury.",
       "fields": {
         "duration": {
           "name": "Czas trwania w sekundach",
@@ -1108,8 +1108,8 @@
       }
     },
     "stop_fire_drill": {
-      "name": "Zatrzymaj pr\u00f3bny alarm po\u017carowy",
-      "description": "Zatrzymaj \u0107wiczenie SBS50/SBS0A/Wi-Fi, nie wyciszaj prawdziwego alarmu dymowego.",
+      "name": "Zatrzymaj próbny alarm pożarowy",
+      "description": "Zatrzymaj ćwiczenie SBS50/SBS0A/Wi-Fi, nie wyciszaj prawdziwego alarmu dymowego.",
       "fields": {
         "alarm_type": {
           "name": "Typ alarmu"
@@ -1118,16 +1118,16 @@
     },
     "set_night_schedule": {
       "name": "Tryb nocny",
-      "description": "Tryb nocny: Stan w\u0142\u0105czenia; Czas rozpocz\u0119cia (HH:MM lub HHMM); Czas zako\u0144czenia (HH:MM lub HHMM); Dni tygodnia (1 = niedziela, 7 = sobota).",
+      "description": "Tryb nocny: Stan włączenia; Czas rozpoczęcia (HH:MM lub HHMM); Czas zakończenia (HH:MM lub HHMM); Dni tygodnia (1 = niedziela, 7 = sobota).",
       "fields": {
         "enabled": {
-          "name": "Stan w\u0142\u0105czenia"
+          "name": "Stan włączenia"
         },
         "start_time": {
-          "name": "Czas rozpocz\u0119cia (HH:MM lub HHMM)"
+          "name": "Czas rozpoczęcia (HH:MM lub HHMM)"
         },
         "end_time": {
-          "name": "Czas zako\u0144czenia (HH:MM lub HHMM)"
+          "name": "Czas zakończenia (HH:MM lub HHMM)"
         },
         "days": {
           "name": "Dni tygodnia (1 = niedziela, 7 = sobota)"
@@ -1140,8 +1140,8 @@
           "name": "Tryb uzbrojenia"
         }
       },
-      "name": "Wymu\u015b uzbrojenie",
-      "description": "Potwierd\u017a oczekuj\u0105ce \u017c\u0105danie uzbrojenia w trybie W domu lub Poza domem zablokowane przez otwarte czujniki. Otwarte czujniki zostan\u0105 pomini\u0119te."
+      "name": "Wymuś uzbrojenie",
+      "description": "Potwierdź oczekujące żądanie uzbrojenia w trybie W domu lub Poza domem zablokowane przez otwarte czujniki. Otwarte czujniki zostaną pominięte."
     },
     "force_arm_now": {
       "fields": {
@@ -1149,87 +1149,87 @@
           "name": "Tryb uzbrojenia"
         }
       },
-      "name": "Wymu\u015b uzbrojenie teraz",
-      "description": "Uzbr\u00f3j natychmiast w trybie W domu lub Poza domem, pomijaj\u0105c otwarte czujniki bez pytania o potwierdzenie."
+      "name": "Wymuś uzbrojenie teraz",
+      "description": "Uzbrój natychmiast w trybie W domu lub Poza domem, pomijając otwarte czujniki bez pytania o potwierdzenie."
     },
     "trigger_sos": {
-      "name": "Wywo\u0142aj alarm SOS",
-      "description": "Natychmiast wywo\u0142aj alarm SOS urz\u0105dzenia SBS50."
+      "name": "Wywołaj alarm SOS",
+      "description": "Natychmiast wywołaj alarm SOS urządzenia SBS50."
     },
     "cancel_sos": {
       "name": "Anuluj alarm SOS",
-      "description": "Anuluj aktywny alarm SOS urz\u0105dzenia SBS50."
+      "description": "Anuluj aktywny alarm SOS urządzenia SBS50."
     },
     "cancel_alarm": {
       "name": "Anuluj aktywny alarm",
-      "description": "Anuluj aktywny alarm czujnika urz\u0105dzenia SBS50."
+      "description": "Anuluj aktywny alarm czujnika urządzenia SBS50."
     },
     "set_sos_sound": {
       "fields": {
         "audible": {
-          "name": "D\u017awi\u0119kowy alarm SOS"
+          "name": "Dźwiękowy alarm SOS"
         }
       },
-      "name": "Ustaw d\u017awi\u0119k SOS",
-      "description": "Wybierz, czy SOS ma u\u017cywa\u0107 tylko migaj\u0105cych \u015bwiate\u0142, czy r\u00f3wnie\u017c sygna\u0142u d\u017awi\u0119kowego."
+      "name": "Ustaw dźwięk SOS",
+      "description": "Wybierz, czy SOS ma używać tylko migających świateł, czy również sygnału dźwiękowego."
     },
     "refresh_recordings": {
       "fields": {
         "entry_id": {
           "name": "Identyfikator wpisu konfiguracji",
-          "description": "Pozostaw puste, aby zastosowa\u0107 do wszystkich kont X-Sense."
+          "description": "Pozostaw puste, aby zastosować do wszystkich kont X-Sense."
         }
       },
-      "name": "Od\u015bwie\u017c nagrania",
-      "description": "Od\u015bwie\u017c indeks nagra\u0144 z kamer u\u017cywany przez panel boczny i przegl\u0105dark\u0119 multimedi\u00f3w."
+      "name": "Odśwież nagrania",
+      "description": "Odśwież indeks nagrań z kamer używany przez panel boczny i przeglądarkę multimediów."
     },
     "cache_recordings": {
       "fields": {
         "entry_id": {
           "name": "Identyfikator wpisu konfiguracji",
-          "description": "Pozostaw puste, aby zastosowa\u0107 do wszystkich kont X-Sense."
+          "description": "Pozostaw puste, aby zastosować do wszystkich kont X-Sense."
         }
       },
-      "name": "Zapisz nagrania w pami\u0119ci podr\u0119cznej",
+      "name": "Zapisz nagrania w pamięci podręcznej",
       "description": "Pobierz nagrania z kamer do przechowywania lokalnego. Wymaga trybu Zachowuj nagrania lokalne."
     },
     "clear_recordings_cache": {
       "fields": {
         "entry_id": {
           "name": "Identyfikator wpisu konfiguracji",
-          "description": "Pozostaw puste, aby zastosowa\u0107 do wszystkich kont X-Sense."
+          "description": "Pozostaw puste, aby zastosować do wszystkich kont X-Sense."
         }
       },
-      "name": "Wyczy\u015b\u0107 pami\u0119\u0107 podr\u0119czn\u0105 nagra\u0144",
-      "description": "Usu\u0144 lokalne indeksy nagra\u0144, filmy i miniatury. Nagrania w chmurze i na karcie SD pozostan\u0105 bez zmian."
+      "name": "Wyczyść pamięć podręczną nagrań",
+      "description": "Usuń lokalne indeksy nagrań, filmy i miniatury. Nagrania w chmurze i na karcie SD pozostaną bez zmian."
     },
     "query_light_schedules": {
-      "name": "Pobierz harmonogramy o\u015bwietlenia",
-      "description": "Pobierz harmonogramy o\u015bwietlenia. Jako cel wybierz prze\u0142\u0105cznik zasilania o\u015bwietlenia SBS50."
+      "name": "Pobierz harmonogramy oświetlenia",
+      "description": "Pobierz harmonogramy oświetlenia. Jako cel wybierz przełącznik zasilania oświetlenia SBS50."
     },
     "create_light_schedule": {
       "fields": {
         "name": {
-          "name": "Nazwa wy\u015bwietlana"
+          "name": "Nazwa wyświetlana"
         },
         "start_time": {
-          "name": "Czas rozpocz\u0119cia (HH:MM lub HHMM)"
+          "name": "Czas rozpoczęcia (HH:MM lub HHMM)"
         },
         "end_time": {
-          "name": "Czas zako\u0144czenia (HH:MM lub HHMM)"
+          "name": "Czas zakończenia (HH:MM lub HHMM)"
         },
         "week_days": {
           "name": "Dni tygodnia (1 = niedziela, 7 = sobota)"
         },
         "enabled": {
-          "name": "Stan w\u0142\u0105czenia"
+          "name": "Stan włączenia"
         },
         "time_zone": {
           "name": "Strefa czasowa"
         }
       },
-      "name": "Utw\u00f3rz harmonogram o\u015bwietlenia",
-      "description": "Utw\u00f3rz harmonogram o\u015bwietlenia. Jako cel wybierz prze\u0142\u0105cznik zasilania o\u015bwietlenia SBS50."
+      "name": "Utwórz harmonogram oświetlenia",
+      "description": "Utwórz harmonogram oświetlenia. Jako cel wybierz przełącznik zasilania oświetlenia SBS50."
     },
     "update_light_schedule": {
       "fields": {
@@ -1237,23 +1237,23 @@
           "name": "Identyfikator harmonogramu"
         },
         "start_time": {
-          "name": "Czas rozpocz\u0119cia (HH:MM lub HHMM)"
+          "name": "Czas rozpoczęcia (HH:MM lub HHMM)"
         },
         "end_time": {
-          "name": "Czas zako\u0144czenia (HH:MM lub HHMM)"
+          "name": "Czas zakończenia (HH:MM lub HHMM)"
         },
         "week_days": {
           "name": "Dni tygodnia (1 = niedziela, 7 = sobota)"
         },
         "enabled": {
-          "name": "Stan w\u0142\u0105czenia"
+          "name": "Stan włączenia"
         },
         "time_zone": {
           "name": "Strefa czasowa"
         }
       },
-      "name": "Zaktualizuj harmonogram o\u015bwietlenia",
-      "description": "Zaktualizuj harmonogram o\u015bwietlenia. Jako cel wybierz prze\u0142\u0105cznik zasilania o\u015bwietlenia SBS50."
+      "name": "Zaktualizuj harmonogram oświetlenia",
+      "description": "Zaktualizuj harmonogram oświetlenia. Jako cel wybierz przełącznik zasilania oświetlenia SBS50."
     },
     "rename_light_schedule": {
       "fields": {
@@ -1261,11 +1261,11 @@
           "name": "Identyfikator harmonogramu"
         },
         "name": {
-          "name": "Nazwa wy\u015bwietlana"
+          "name": "Nazwa wyświetlana"
         }
       },
-      "name": "Zmie\u0144 nazw\u0119 harmonogramu o\u015bwietlenia",
-      "description": "Zmie\u0144 nazw\u0119 harmonogramu o\u015bwietlenia. Jako cel wybierz prze\u0142\u0105cznik zasilania o\u015bwietlenia SBS50."
+      "name": "Zmień nazwę harmonogramu oświetlenia",
+      "description": "Zmień nazwę harmonogramu oświetlenia. Jako cel wybierz przełącznik zasilania oświetlenia SBS50."
     },
     "delete_light_schedule": {
       "fields": {
@@ -1273,8 +1273,8 @@
           "name": "Identyfikator harmonogramu"
         }
       },
-      "name": "Usu\u0144 harmonogram o\u015bwietlenia",
-      "description": "Usu\u0144 harmonogram o\u015bwietlenia. Jako cel wybierz prze\u0142\u0105cznik zasilania o\u015bwietlenia SBS50."
+      "name": "Usuń harmonogram oświetlenia",
+      "description": "Usuń harmonogram oświetlenia. Jako cel wybierz przełącznik zasilania oświetlenia SBS50."
     },
     "query_mailbox_schedules": {
       "name": "Przypomnienie o poczcie (SMA0A): Query mailbox schedules",
@@ -1285,19 +1285,19 @@
       "description": "Przypomnienie o poczcie (SMA0A). Create a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "name": {
-          "name": "Nazwa wy\u015bwietlana"
+          "name": "Nazwa wyświetlana"
         },
         "start_time": {
-          "name": "Czas rozpocz\u0119cia (HH:MM lub HHMM)"
+          "name": "Czas rozpoczęcia (HH:MM lub HHMM)"
         },
         "end_time": {
-          "name": "Czas zako\u0144czenia (HH:MM lub HHMM)"
+          "name": "Czas zakończenia (HH:MM lub HHMM)"
         },
         "week_days": {
           "name": "Dni tygodnia (1 = niedziela, 7 = sobota)"
         },
         "enabled": {
-          "name": "Stan w\u0142\u0105czenia"
+          "name": "Stan włączenia"
         },
         "time_zone": {
           "name": "Strefa czasowa"
@@ -1312,16 +1312,16 @@
           "name": "Identyfikator harmonogramu"
         },
         "start_time": {
-          "name": "Czas rozpocz\u0119cia (HH:MM lub HHMM)"
+          "name": "Czas rozpoczęcia (HH:MM lub HHMM)"
         },
         "end_time": {
-          "name": "Czas zako\u0144czenia (HH:MM lub HHMM)"
+          "name": "Czas zakończenia (HH:MM lub HHMM)"
         },
         "week_days": {
           "name": "Dni tygodnia (1 = niedziela, 7 = sobota)"
         },
         "enabled": {
-          "name": "Stan w\u0142\u0105czenia"
+          "name": "Stan włączenia"
         },
         "time_zone": {
           "name": "Strefa czasowa"
@@ -1336,7 +1336,7 @@
           "name": "Identyfikator harmonogramu"
         },
         "name": {
-          "name": "Nazwa wy\u015bwietlana"
+          "name": "Nazwa wyświetlana"
         }
       }
     },
@@ -1350,17 +1350,17 @@
       }
     },
     "query_light_groups": {
-      "name": "Pobierz grupy o\u015bwietlenia",
-      "description": "Pobierz grupy o\u015bwietlenia. Jako cel wybierz prze\u0142\u0105cznik zasilania o\u015bwietlenia SBS50."
+      "name": "Pobierz grupy oświetlenia",
+      "description": "Pobierz grupy oświetlenia. Jako cel wybierz przełącznik zasilania oświetlenia SBS50."
     },
     "create_light_group": {
       "fields": {
         "name": {
-          "name": "Nazwa wy\u015bwietlana"
+          "name": "Nazwa wyświetlana"
         }
       },
-      "name": "Utw\u00f3rz grup\u0119 o\u015bwietlenia",
-      "description": "Utw\u00f3rz grup\u0119 o\u015bwietlenia. Jako cel wybierz prze\u0142\u0105cznik zasilania o\u015bwietlenia SBS50."
+      "name": "Utwórz grupę oświetlenia",
+      "description": "Utwórz grupę oświetlenia. Jako cel wybierz przełącznik zasilania oświetlenia SBS50."
     },
     "rename_light_group": {
       "fields": {
@@ -1368,11 +1368,11 @@
           "name": "Identyfikator grupy"
         },
         "name": {
-          "name": "Nazwa wy\u015bwietlana"
+          "name": "Nazwa wyświetlana"
         }
       },
-      "name": "Zmie\u0144 nazw\u0119 grupy o\u015bwietlenia",
-      "description": "Zmie\u0144 nazw\u0119 grupy o\u015bwietlenia. Jako cel wybierz prze\u0142\u0105cznik zasilania o\u015bwietlenia SBS50."
+      "name": "Zmień nazwę grupy oświetlenia",
+      "description": "Zmień nazwę grupy oświetlenia. Jako cel wybierz przełącznik zasilania oświetlenia SBS50."
     },
     "update_light_group_timer": {
       "fields": {
@@ -1383,23 +1383,23 @@
           "name": "Typ minutnika (pirTime lub appTime)"
         },
         "value": {
-          "name": "Warto\u015b\u0107 minutnika"
+          "name": "Wartość minutnika"
         }
       },
-      "name": "Zaktualizuj minutnik grupy o\u015bwietlenia",
-      "description": "Zaktualizuj minutnik grupy o\u015bwietlenia. Jako cel wybierz prze\u0142\u0105cznik zasilania o\u015bwietlenia SBS50."
+      "name": "Zaktualizuj minutnik grupy oświetlenia",
+      "description": "Zaktualizuj minutnik grupy oświetlenia. Jako cel wybierz przełącznik zasilania oświetlenia SBS50."
     },
     "bind_light_group": {
       "fields": {
         "name": {
-          "name": "Nazwa wy\u015bwietlana"
+          "name": "Nazwa wyświetlana"
         },
         "device_ids": {
-          "name": "Identyfikatory urz\u0105dze\u0144"
+          "name": "Identyfikatory urządzeń"
         }
       },
-      "name": "Powi\u0105\u017c grup\u0119 o\u015bwietlenia",
-      "description": "Powi\u0105\u017c grup\u0119 o\u015bwietlenia. Jako cel wybierz prze\u0142\u0105cznik zasilania o\u015bwietlenia SBS50."
+      "name": "Powiąż grupę oświetlenia",
+      "description": "Powiąż grupę oświetlenia. Jako cel wybierz przełącznik zasilania oświetlenia SBS50."
     },
     "delete_light_group": {
       "fields": {
@@ -1407,17 +1407,17 @@
           "name": "Identyfikator grupy"
         }
       },
-      "name": "Usu\u0144 grup\u0119 o\u015bwietlenia",
-      "description": "Usu\u0144 grup\u0119 o\u015bwietlenia. Jako cel wybierz prze\u0142\u0105cznik zasilania o\u015bwietlenia SBS50."
+      "name": "Usuń grupę oświetlenia",
+      "description": "Usuń grupę oświetlenia. Jako cel wybierz przełącznik zasilania oświetlenia SBS50."
     },
     "remove_light_group_devices": {
       "fields": {
         "device_ids": {
-          "name": "Identyfikatory urz\u0105dze\u0144"
+          "name": "Identyfikatory urządzeń"
         }
       },
-      "name": "Usu\u0144 urz\u0105dzenia z grupy o\u015bwietlenia",
-      "description": "Usu\u0144 urz\u0105dzenia z grupy o\u015bwietlenia. Jako cel wybierz prze\u0142\u0105cznik zasilania o\u015bwietlenia SBS50."
+      "name": "Usuń urządzenia z grupy oświetlenia",
+      "description": "Usuń urządzenia z grupy oświetlenia. Jako cel wybierz przełącznik zasilania oświetlenia SBS50."
     },
     "set_light_group_power": {
       "fields": {
@@ -1425,30 +1425,41 @@
           "name": "Identyfikator grupy"
         },
         "device_ids": {
-          "name": "Numery seryjne urz\u0105dze\u0144"
+          "name": "Numery seryjne urządzeń"
         },
         "enabled": {
-          "name": "Stan w\u0142\u0105czenia"
+          "name": "Stan włączenia"
         }
       },
-      "name": "W\u0142\u0105cz lub wy\u0142\u0105cz grup\u0119 o\u015bwietlenia",
-      "description": "W\u0142\u0105cz lub wy\u0142\u0105cz grup\u0119 o\u015bwietlenia. Jako cel wybierz prze\u0142\u0105cznik zasilania o\u015bwietlenia SBS50."
+      "name": "Włącz lub wyłącz grupę oświetlenia",
+      "description": "Włącz lub wyłącz grupę oświetlenia. Jako cel wybierz przełącznik zasilania oświetlenia SBS50."
     }
   },
   "issues": {
     "unprovided_backup_entities": {
-      "title": "Sprawd\u017a zaimportowane encje X-Sense",
-      "description": "Te encje nie by\u0142y dost\u0119pne podczas importowania. Ich ustawienia i odwo\u0142ania zosta\u0142y zachowane:\n\n{entities}\n\nSprawd\u017a powi\u0105zane automatyzacje, skrypty i pulpity. Niepotrzebne encje usu\u0144 samodzielnie w Ustawienia > Urz\u0105dzenia i us\u0142ugi > Encje. Usuni\u0119cie nie aktualizuje odwo\u0142a\u0144. Nic nie jest usuwane automatycznie."
+      "title": "Sprawdź zaimportowane encje X-Sense",
+      "description": "Te encje nie były dostępne podczas importowania. Ich ustawienia i odwołania zostały zachowane:\n\n{entities}\n\nSprawdź powiązane automatyzacje, skrypty i pulpity. Niepotrzebne encje usuń samodzielnie w Ustawienia > Urządzenia i usługi > Encje. Usunięcie nie aktualizuje odwołań. Nic nie jest usuwane automatycznie."
+    },
+    "not_imported_devices": {
+      "title": "Remove X-Sense devices no longer imported",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Remove devices no longer imported",
+            "description": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+          }
+        }
+      }
     }
   },
   "config_panel": {
     "media": {
       "recordings_title": "Nagrania X-Sense",
-      "no_cached_recordings": "Nie znaleziono jeszcze nagra\u0144 w pami\u0119ci podr\u0119cznej",
-      "no_clips": "Brak klip\u00f3w",
-      "no_sd_cameras": "Nie znaleziono kamer X-Sense obs\u0142uguj\u0105cych nagrywanie na karcie SD.",
-      "stale_cache": "U\u017cywana jest nieaktualna pami\u0119\u0107 podr\u0119czna nagra\u0144: {error}",
-      "refresh_failed": "Nie uda\u0142o si\u0119 od\u015bwie\u017cy\u0107 nagra\u0144 X-Sense: {error}",
+      "no_cached_recordings": "Nie znaleziono jeszcze nagrań w pamięci podręcznej",
+      "no_clips": "Brak klipów",
+      "no_sd_cameras": "Nie znaleziono kamer X-Sense obsługujących nagrywanie na karcie SD.",
+      "stale_cache": "Używana jest nieaktualna pamięć podręczna nagrań: {error}",
+      "refresh_failed": "Nie udało się odświeżyć nagrań X-Sense: {error}",
       "not_configured": "Nie skonfigurowano konta X-Sense.",
       "no_cameras_found_sentence": "Nie znaleziono kamer."
     }

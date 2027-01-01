@@ -1,230 +1,230 @@
 {
   "config": {
     "abort": {
-      "already_configured": "Cihaz zaten yap\u0131land\u0131r\u0131lm\u0131\u015f",
-      "reauth_successful": "Yeniden kimlik do\u011frulama ba\u015far\u0131l\u0131 oldu",
-      "reconfigure_successful": "Yeniden yap\u0131land\u0131rma ba\u015far\u0131l\u0131 oldu",
-      "unique_id_mismatch": "Bu girdide kullan\u0131lan X-Sense hesab\u0131yla oturum a\u00e7\u0131n."
+      "already_configured": "Cihaz zaten yapılandırılmış",
+      "reauth_successful": "Yeniden kimlik doğrulama başarılı oldu",
+      "reconfigure_successful": "Yeniden yapılandırma başarılı oldu",
+      "unique_id_mismatch": "Bu girdide kullanılan X-Sense hesabıyla oturum açın."
     },
     "error": {
-      "cannot_connect": "Ba\u011flant\u0131 ba\u015far\u0131s\u0131z oldu",
-      "invalid_auth": "Ge\u00e7ersiz kimlik do\u011frulama",
+      "cannot_connect": "Bağlantı başarısız oldu",
+      "invalid_auth": "Geçersiz kimlik doğrulama",
       "unknown": "Beklenmeyen hata",
-      "house_required": "En az bir ev se\u00e7in."
+      "house_required": "En az bir ev seçin."
     },
     "step": {
       "reauth_confirm": {
-        "description": "X-Sense hesab\u0131n\u0131zla tekrar oturum a\u00e7\u0131n.",
+        "description": "X-Sense hesabınızla tekrar oturum açın.",
         "data": {
           "email": "E-POSTAYER TUTUCU",
-          "password": "\u015eifre"
+          "password": "Şifre"
         }
       },
       "reconfigure": {
-        "description": "Bu entegrasyon taraf\u0131ndan kullan\u0131lan X-Sense hesab\u0131n\u0131 g\u00fcncelleyin.",
+        "description": "Bu entegrasyon tarafından kullanılan X-Sense hesabını güncelleyin.",
         "data": {
           "email": "E-POSTAYER TUTUCU",
-          "password": "\u015eifre"
+          "password": "Şifre"
         }
       },
       "user": {
-        "description": "X-Sense hesab\u0131n\u0131zla oturum a\u00e7\u0131n.",
+        "description": "X-Sense hesabınızla oturum açın.",
         "data": {
           "email": "E-POSTAYER TUTUCU",
-          "password": "\u015eifre"
+          "password": "Şifre"
         }
       },
       "houses": {
         "data": {
           "house_ids": "Evler"
         },
-        "description": "Home Assistant'ta hangi X-Sense evlerinin kullan\u0131labilir olaca\u011f\u0131n\u0131 se\u00e7in."
+        "description": "Home Assistant'ta hangi X-Sense evlerinin kullanılabilir olacağını seçin."
       }
     }
   },
   "options": {
     "step": {
       "init": {
-        "description": "Varsay\u0131lan olan yaln\u0131zca oynatma modu, tam klipleri saklamadan kay\u0131tlar\u0131 oynat\u0131l\u0131rken Home Assistant \u00fczerinden aktar\u0131r. Klipleri belirlenen ya\u015f ve boyut s\u0131n\u0131rlar\u0131yla Home Assistant medyas\u0131nda tutmak i\u00e7in yerel kay\u0131tlar\u0131 sakla se\u00e7ene\u011fini se\u00e7in. Arka plan e\u015fitlemesi yaln\u0131zca saklama modunda \u00e7al\u0131\u015f\u0131r.",
+        "description": "Varsayılan olan yalnızca oynatma modu, tam klipleri saklamadan kayıtları oynatılırken Home Assistant üzerinden aktarır. Klipleri belirlenen yaş ve boyut sınırlarıyla Home Assistant medyasında tutmak için yerel kayıtları sakla seçeneğini seçin. Arka plan eşitlemesi yalnızca saklama modunda çalışır.",
         "data": {
           "recording_media_sync_enabled": "Medya senkronizasyonu kaydediliyor",
-          "recording_media_sync_hours": "Arka planda senkronizasyon aral\u0131\u011f\u0131",
-          "recording_media_storage_path": "\u00d6nbellek klas\u00f6r\u00fc kaydediliyor",
-          "recording_notification_quality": "Bildirim kay\u0131t kalitesi",
-          "recording_media_days_order": "Kay\u0131t g\u00fcn\u00fc s\u0131ras\u0131",
-          "recording_media_clips_order": "Klip s\u0131ras\u0131 kaydediliyor",
-          "recording_cache_retention_days": "\u00d6nbellek saklamay\u0131 kaydetme",
-          "recording_cache_max_size_mb": "Maksimum kay\u0131t \u00f6nbellek boyutu",
-          "recording_cache_mode": "Kay\u0131t depolama modu"
+          "recording_media_sync_hours": "Arka planda senkronizasyon aralığı",
+          "recording_media_storage_path": "Önbellek klasörü kaydediliyor",
+          "recording_notification_quality": "Bildirim kayıt kalitesi",
+          "recording_media_days_order": "Kayıt günü sırası",
+          "recording_media_clips_order": "Klip sırası kaydediliyor",
+          "recording_cache_retention_days": "Önbellek saklamayı kaydetme",
+          "recording_cache_max_size_mb": "Maksimum kayıt önbellek boyutu",
+          "recording_cache_mode": "Kayıt depolama modu"
         },
         "data_description": {
-          "recording_media_sync_enabled": "Son kay\u0131tlar\u0131 otomatik olarak \u00f6nbelle\u011fe al\u0131n. Bu, depolama alan\u0131n\u0131 kullan\u0131r ve kameralar\u0131 daha s\u0131k uyand\u0131rabilir.",
-          "recording_media_sync_hours": "Normal arka plan yakalama senkronizasyonunun ne s\u0131kl\u0131kta \u00e7al\u0131\u015fmas\u0131 gerekti\u011fi. Senkronizasyon etkinle\u015ftirildi\u011finde son kay\u0131tlar birka\u00e7 dakikada bir kontrol edilir.",
-          "recording_media_storage_path": "/media alt\u0131nda bir klas\u00f6r kullan\u0131n. \u00d6nbelle\u011fe al\u0131nan yeni videolar ve k\u00fc\u00e7\u00fck resimler burada saklan\u0131r.",
-          "recording_notification_quality": "HD, daha y\u00fcksek \u00e7\u00f6z\u00fcn\u00fcrl\u00fckl\u00fc kay\u0131t URL'lerini tercih eder. SD, X-Sense sa\u011flad\u0131\u011f\u0131nda standart \u00e7\u00f6z\u00fcn\u00fcrl\u00fckl\u00fc URL'leri tercih eder.",
-          "recording_media_days_order": "Kay\u0131t g\u00f6r\u00fcnt\u00fcleyicide ilk olarak daha yeni g\u00fcnlerin mi yoksa daha eski g\u00fcnlerin mi g\u00f6r\u00fcnt\u00fclenece\u011fini se\u00e7in.",
-          "recording_media_clips_order": "Her g\u00fcn i\u00e7inde daha yeni veya daha eski kliplerin ilk \u00f6nce g\u00f6r\u00fcn\u00fcp g\u00f6r\u00fcnmeyece\u011fini se\u00e7in.",
-          "recording_cache_retention_days": "Bu kadar g\u00fcn ge\u00e7tikten sonra yerel \u00f6nbelle\u011fe al\u0131nm\u0131\u015f kay\u0131tlar\u0131 silin. X-Sense bulut ve SD kart kay\u0131tlar\u0131 de\u011fi\u015ftirilmez.",
-          "recording_cache_max_size_mb": "MB cinsinden maksimum yerel \u00f6nbellek boyutu. S\u0131n\u0131ra ula\u015f\u0131ld\u0131\u011f\u0131nda, en son g\u00f6r\u00fcnt\u00fclenen kay\u0131tlar ilk \u00f6nce kald\u0131r\u0131l\u0131r.",
-          "recording_cache_mode": "Yaln\u0131zca oynatma modu, tam klipleri saklamadan HLS medyas\u0131n\u0131 istek \u00fczerine Home Assistant \u00fczerinden aktar\u0131r. Saklama modu a\u015fa\u011f\u0131daki s\u0131n\u0131rlara g\u00f6re yerel kopyalar\u0131 tutar."
+          "recording_media_sync_enabled": "Son kayıtları otomatik olarak önbelleğe alın. Bu, depolama alanını kullanır ve kameraları daha sık uyandırabilir.",
+          "recording_media_sync_hours": "Normal arka plan yakalama senkronizasyonunun ne sıklıkta çalışması gerektiği. Senkronizasyon etkinleştirildiğinde son kayıtlar birkaç dakikada bir kontrol edilir.",
+          "recording_media_storage_path": "/media altında bir klasör kullanın. Önbelleğe alınan yeni videolar ve küçük resimler burada saklanır.",
+          "recording_notification_quality": "HD, daha yüksek çözünürlüklü kayıt URL'lerini tercih eder. SD, X-Sense sağladığında standart çözünürlüklü URL'leri tercih eder.",
+          "recording_media_days_order": "Kayıt görüntüleyicide ilk olarak daha yeni günlerin mi yoksa daha eski günlerin mi görüntüleneceğini seçin.",
+          "recording_media_clips_order": "Her gün içinde daha yeni veya daha eski kliplerin ilk önce görünüp görünmeyeceğini seçin.",
+          "recording_cache_retention_days": "Bu kadar gün geçtikten sonra yerel önbelleğe alınmış kayıtları silin. X-Sense bulut ve SD kart kayıtları değiştirilmez.",
+          "recording_cache_max_size_mb": "MB cinsinden maksimum yerel önbellek boyutu. Sınıra ulaşıldığında, en son görüntülenen kayıtlar ilk önce kaldırılır.",
+          "recording_cache_mode": "Yalnızca oynatma modu, tam klipleri saklamadan HLS medyasını istek üzerine Home Assistant üzerinden aktarır. Saklama modu aşağıdaki sınırlara göre yerel kopyaları tutar."
         },
         "menu_options": {
           "backup": "Yedekleme",
-          "recordings": "Kay\u0131tlar",
+          "recordings": "Kayıtlar",
           "local_mqtt": "Yerel MQTT (SBS50)",
-          "local_mqtt_device": "Cihaz ba\u011flant\u0131s\u0131",
+          "local_mqtt_device": "Cihaz bağlantısı",
           "homes": "Evler"
         }
       },
       "backup": {
         "title": "X-Sense: Yedekleme",
-        "description": "[Yedekleme](/xsense-backup): Ayarlar\u0131 d\u0131\u015fa ve i\u00e7e aktar\u0131n.",
+        "description": "[Yedekleme](/xsense-backup): Ayarları dışa ve içe aktarın.",
         "data": {
-          "backup_panel_enabled": "Yedekleme panelini g\u00f6ster"
+          "backup_panel_enabled": "Yedekleme panelini göster"
         }
       },
       "confirm_recording_media_storage_path": {
-        "description": "Kay\u0131t \u00f6nbelle\u011fi klas\u00f6r\u00fc `{old_path}` yerine `{new_path}` olarak de\u011fi\u015fecektir. \u00d6nbelle\u011fe al\u0131nm\u0131\u015f mevcut videolar ve k\u00fc\u00e7\u00fck resimler otomatik olarak ta\u015f\u0131nmaz. \u00d6nbelle\u011fe al\u0131nm\u0131\u015f eski kay\u0131tlar\u0131n kullan\u0131labilir kalmas\u0131n\u0131 istiyorsan\u0131z \u00f6nce mevcut `hls`, `videos` ve `thumbs` klas\u00f6rlerini ta\u015f\u0131y\u0131n."
+        "description": "Kayıt önbelleği klasörü `{old_path}` yerine `{new_path}` olarak değişecektir. Önbelleğe alınmış mevcut videolar ve küçük resimler otomatik olarak taşınmaz. Önbelleğe alınmış eski kayıtların kullanılabilir kalmasını istiyorsanız önce mevcut `hls`, `videos` ve `thumbs` klasörlerini taşıyın."
       },
       "local_mqtt": {
         "title": "Yerel MQTT (SBS50)",
-        "description": "Yaln\u0131zca yerel MQTT modu bu SBS50'nin desteklenen dedekt\u00f6rleri i\u00e7in ge\u00e7erlidir. Bu dedekt\u00f6rlerin yaln\u0131zca bulutta sunulan kontrolleri ve \u00f6l\u00e7\u00fcmleri kullan\u0131lamaz; di\u011fer istasyonlar ve kameralar bulut ba\u011flant\u0131lar\u0131n\u0131 korur.",
+        "description": "Yalnızca yerel MQTT modu bu SBS50'nin desteklenen dedektörleri için geçerlidir. Bu dedektörlerin yalnızca bulutta sunulan kontrolleri ve ölçümleri kullanılamaz; diğer istasyonlar ve kameralar bulut bağlantılarını korur.",
         "data": {
           "station": "Baz istasyonu",
-          "change_broker": "Kay\u0131tl\u0131 arac\u0131 ayarlar\u0131n\u0131 de\u011fi\u015ftir",
-          "local_only": "Bu SBS50 i\u00e7in yaln\u0131zca yerel MQTT kullan"
+          "change_broker": "Kayıtlı aracı ayarlarını değiştir",
+          "local_only": "Bu SBS50 için yalnızca yerel MQTT kullan"
         }
       },
       "local_mqtt_path": {
         "title": "Yerel MQTT (SBS50)",
-        "description": "\u0130stasyon Home Assistant arac\u0131s\u0131na zaten veri g\u00f6nderiyorsa ayarlar\u0131 koruyun. Yaln\u0131zca gerekti\u011finde de\u011fi\u015ftirin.",
+        "description": "İstasyon Home Assistant aracısına zaten veri gönderiyorsa ayarları koruyun. Yalnızca gerektiğinde değiştirin.",
         "menu_options": {
-          "local_mqtt_existing": "Mevcut ayarlar\u0131 kullan",
-          "local_mqtt_broker": "Kay\u0131tl\u0131 arac\u0131 ayarlar\u0131n\u0131 de\u011fi\u015ftir"
+          "local_mqtt_existing": "Mevcut ayarları kullan",
+          "local_mqtt_broker": "Kayıtlı aracı ayarlarını değiştir"
         }
       },
       "local_mqtt_broker": {
         "title": "Yerel MQTT (SBS50)",
-        "description": "SBS50'nin eri\u015febildi\u011fi IPv4 adresini, ba\u011flant\u0131 noktas\u0131n\u0131 ve arac\u0131 hesab\u0131n\u0131 kullan\u0131n. Mosquitto i\u00e7in Home Assistant sunucusunun LAN adresini ve a\u011f ayarlar\u0131nda a\u00e7\u0131lan ba\u011flant\u0131 noktas\u0131n\u0131 kullan\u0131n.",
+        "description": "SBS50'nin erişebildiği IPv4 adresini, bağlantı noktasını ve aracı hesabını kullanın. Mosquitto için Home Assistant sunucusunun LAN adresini ve ağ ayarlarında açılan bağlantı noktasını kullanın.",
         "data": {
-          "host": "Arac\u0131n\u0131n IPv4 adresi",
-          "port": "Arac\u0131 ba\u011flant\u0131 noktas\u0131",
-          "username": "Kullan\u0131c\u0131 ad\u0131",
+          "host": "Aracının IPv4 adresi",
+          "port": "Aracı bağlantı noktası",
+          "username": "Kullanıcı adı",
           "password": "Parola"
         }
       },
       "local_mqtt_done": {
         "title": "Yerel MQTT",
-        "description": "SBS50 ayarlar\u0131n kaydedildi\u011fini do\u011frulad\u0131. X-Sense uygulamas\u0131nda MQTT arac\u0131s\u0131na ba\u011flant\u0131s\u0131n\u0131 kontrol edin."
+        "description": "SBS50 ayarların kaydedildiğini doğruladı. X-Sense uygulamasında MQTT aracısına bağlantısını kontrol edin."
       },
       "local_mqtt_device": {
-        "title": "Bir dedekt\u00f6r se\u00e7in",
+        "title": "Bir dedektör seçin",
         "data": {
           "device": "Cihaz"
         }
       },
       "local_mqtt_transport": {
-        "title": "Cihaz ba\u011flant\u0131s\u0131",
-        "description": "Yaln\u0131zca yerel MQTT modu bu SBS50'nin desteklenen dedekt\u00f6rleri i\u00e7in ge\u00e7erlidir. Bu dedekt\u00f6rlerin yaln\u0131zca bulutta sunulan kontrolleri ve \u00f6l\u00e7\u00fcmleri kullan\u0131lamaz; di\u011fer istasyonlar ve kameralar bulut ba\u011flant\u0131lar\u0131n\u0131 korur.",
+        "title": "Cihaz bağlantısı",
+        "description": "Yalnızca yerel MQTT modu bu SBS50'nin desteklenen dedektörleri için geçerlidir. Bu dedektörlerin yalnızca bulutta sunulan kontrolleri ve ölçümleri kullanılamaz; diğer istasyonlar ve kameralar bulut bağlantılarını korur.",
         "data": {
-          "local_only": "Yaln\u0131zca yerel MQTT kullan"
+          "local_only": "Yalnızca yerel MQTT kullan"
         }
       },
       "houses": {
         "data": {
           "house_ids": "Evler"
         },
-        "description": "Home Assistant'ta hangi X-Sense evlerinin kullan\u0131labilir kalaca\u011f\u0131n\u0131 se\u00e7in."
+        "description": "Home Assistant'ta hangi X-Sense evlerinin kullanılabilir kalacağını seçin."
       }
     },
     "error": {
-      "local_mqtt_unavailable": "\u00d6nce Home Assistant MQTT entegrasyonunu arac\u0131ya ba\u011flay\u0131n.",
-      "local_mqtt_station_not_connected": "SBS50 hen\u00fcz MQTT arac\u0131s\u0131na ba\u011flant\u0131 bildirmedi. Dedekt\u00f6rleri bulutu kullanmaya devam ediyor. Ba\u011fland\u0131ktan sonra yeniden deneyin.",
-      "local_mqtt_invalid_host": "Ana makine ad\u0131 veya URL de\u011fil, arac\u0131n\u0131n IPv4 adresini girin.",
-      "invalid_recording_media_path": "/media alt\u0131nda bir klas\u00f6r kullan\u0131n.",
-      "local_mqtt_failed": "Yerel MQTT yap\u0131land\u0131r\u0131lamad\u0131.",
-      "local_mqtt_settings_cloud_required": "SBS50 ayarlar\u0131, ba\u011fl\u0131 bir X-Sense bulut MQTT oturumu gerektirir.",
-      "local_mqtt_settings_pending": "Bir SBS50 ayar de\u011fi\u015fikli\u011fi zaten onay bekliyor.",
-      "local_mqtt_settings_disconnected": "Ayarlar kaydedilmeden \u00f6nce X-Sense bulut MQTT ba\u011flant\u0131s\u0131 kesildi.",
-      "local_mqtt_broker_rejected": "SBS50, arac\u0131 yap\u0131land\u0131rmas\u0131n\u0131 reddetti.",
-      "local_mqtt_broker_unconfirmed": "SBS50, arac\u0131 ayarlar\u0131n\u0131 veya ba\u011flant\u0131y\u0131 onaylamad\u0131.",
-      "local_mqtt_broker_firmware_required": "Yerel MQTT, SBS50 1.7.0 veya daha yeni \u00fcr\u00fcn yaz\u0131l\u0131m\u0131 gerektirir.",
-      "house_required": "En az bir ev se\u00e7in."
+      "local_mqtt_unavailable": "Önce Home Assistant MQTT entegrasyonunu aracıya bağlayın.",
+      "local_mqtt_station_not_connected": "SBS50 henüz MQTT aracısına bağlantı bildirmedi. Dedektörleri bulutu kullanmaya devam ediyor. Bağlandıktan sonra yeniden deneyin.",
+      "local_mqtt_invalid_host": "Ana makine adı veya URL değil, aracının IPv4 adresini girin.",
+      "invalid_recording_media_path": "/media altında bir klasör kullanın.",
+      "local_mqtt_failed": "Yerel MQTT yapılandırılamadı.",
+      "local_mqtt_settings_cloud_required": "SBS50 ayarları, bağlı bir X-Sense bulut MQTT oturumu gerektirir.",
+      "local_mqtt_settings_pending": "Bir SBS50 ayar değişikliği zaten onay bekliyor.",
+      "local_mqtt_settings_disconnected": "Ayarlar kaydedilmeden önce X-Sense bulut MQTT bağlantısı kesildi.",
+      "local_mqtt_broker_rejected": "SBS50, aracı yapılandırmasını reddetti.",
+      "local_mqtt_broker_unconfirmed": "SBS50, aracı ayarlarını veya bağlantıyı onaylamadı.",
+      "local_mqtt_broker_firmware_required": "Yerel MQTT, SBS50 1.7.0 veya daha yeni ürün yazılımı gerektirir.",
+      "house_required": "En az bir ev seçin."
     },
     "abort": {
-      "local_mqtt_existing": "\u0130stasyon ayarlar\u0131 de\u011fi\u015ftirilmedi. Desteklenen dedekt\u00f6rlerde yaln\u0131zca yerel MQTT kullanmak i\u00e7in cihaz ba\u011flant\u0131s\u0131 ayar\u0131n\u0131 se\u00e7in.",
-      "local_mqtt_unavailable": "\u00d6nce Home Assistant MQTT entegrasyonunu arac\u0131ya ba\u011flay\u0131n.",
-      "local_mqtt_station_not_connected": "SBS50 hen\u00fcz MQTT arac\u0131s\u0131na ba\u011flant\u0131 bildirmedi. Dedekt\u00f6rleri bulutu kullanmaya devam ediyor. Ba\u011fland\u0131ktan sonra yeniden deneyin.",
-      "no_options": "Bu X-Sense hesab\u0131 i\u00e7in yap\u0131land\u0131r\u0131labilir se\u00e7enek yok.",
-      "local_mqtt_configured": "Ayarlar g\u00f6nderildi; ba\u011flant\u0131y\u0131 X-Sense uygulamas\u0131nda kontrol edin.",
-      "cannot_connect": "Ba\u011flant\u0131 ba\u015far\u0131s\u0131z oldu",
-      "invalid_auth": "Ge\u00e7ersiz kimlik do\u011frulama"
+      "local_mqtt_existing": "İstasyon ayarları değiştirilmedi. Desteklenen dedektörlerde yalnızca yerel MQTT kullanmak için cihaz bağlantısı ayarını seçin.",
+      "local_mqtt_unavailable": "Önce Home Assistant MQTT entegrasyonunu aracıya bağlayın.",
+      "local_mqtt_station_not_connected": "SBS50 henüz MQTT aracısına bağlantı bildirmedi. Dedektörleri bulutu kullanmaya devam ediyor. Bağlandıktan sonra yeniden deneyin.",
+      "no_options": "Bu X-Sense hesabı için yapılandırılabilir seçenek yok.",
+      "local_mqtt_configured": "Ayarlar gönderildi; bağlantıyı X-Sense uygulamasında kontrol edin.",
+      "cannot_connect": "Bağlantı başarısız oldu",
+      "invalid_auth": "Geçersiz kimlik doğrulama"
     }
   },
   "entity": {
     "binary_sensor": {
       "fault_status": {
-        "name": "Ar\u0131za"
+        "name": "Arıza"
       },
       "connected": {
-        "name": "Ba\u011fl\u0131"
+        "name": "Bağlı"
       },
       "mute_status": {
         "name": "Cihaz Susturuldu"
       },
       "activate": {
-        "name": "Etkinle\u015ftirildi"
+        "name": "Etkinleştirildi"
       },
       "low_co_warning": {
-        "name": "D\u00fc\u015f\u00fck karbonmonoksit konsantrasyonu uyar\u0131s\u0131"
+        "name": "Düşük karbonmonoksit konsantrasyonu uyarısı"
       },
       "alarm_status": {
         "name": "Alarm Durumu"
       },
       "door": {
-        "name": "Kap\u0131"
+        "name": "Kapı"
       },
       "mailbox_schedule_active": {
-        "name": "Posta Kutusu Program\u0131 Etkin"
+        "name": "Posta Kutusu Programı Etkin"
       },
       "ac_break": {
-        "name": "\u015eebeke g\u00fcc\u00fc ba\u011flant\u0131s\u0131 kesildi"
+        "name": "Şebeke gücü bağlantısı kesildi"
       },
       "battery_end_of_use": {
-        "name": "Pil kullan\u0131m \u00f6mr\u00fc sona erdi"
+        "name": "Pil kullanım ömrü sona erdi"
       },
       "is_life_end": {
-        "name": "Kullan\u0131m \u00d6mr\u00fc Sonu"
+        "name": "Kullanım Ömrü Sonu"
       },
       "armed": {
         "name": "Kurulu"
       },
       "moved": {
-        "name": "Hareket alg\u0131land\u0131"
+        "name": "Hareket algılandı"
       },
       "usb_charge": {
-        "name": "USB ile \u015farj"
+        "name": "USB ile şarj"
       },
       "charging": {
-        "name": "\u015earj oluyor"
+        "name": "Şarj oluyor"
       },
       "camera_sleeping": {
         "name": "Uykuda"
       },
       "base_removed": {
-        "name": "Montaj braketi \u00e7\u0131kar\u0131ld\u0131"
+        "name": "Montaj braketi çıkarıldı"
       },
       "activated": {
-        "name": "Etkinle\u015ftirildi"
+        "name": "Etkinleştirildi"
       },
       "fire_drill_active": {
-        "name": "Alarm tatbikat\u0131 etkin"
+        "name": "Alarm tatbikatı etkin"
       },
       "alarm_active": {
         "name": "Alarm etkin"
       },
       "initiative_alarm": {
-        "name": "Ba\u015flat\u0131c\u0131 alarm"
+        "name": "Başlatıcı alarm"
       },
       "test_active": {
         "name": "Cihaz testi etkin"
@@ -242,33 +242,33 @@
         "name": "Program bildirimleri"
       },
       "water_alarm_status": {
-        "name": "Su s\u0131z\u0131nt\u0131s\u0131 alarm\u0131"
+        "name": "Su sızıntısı alarmı"
       },
       "water_mute_status": {
-        "name": "Su s\u0131z\u0131nt\u0131s\u0131 alarm\u0131 susturuldu"
+        "name": "Su sızıntısı alarmı susturuldu"
       },
       "temperature_alarm_status": {
-        "name": "S\u0131cakl\u0131k alarm\u0131"
+        "name": "Sıcaklık alarmı"
       },
       "temperature_mute_status": {
-        "name": "S\u0131cakl\u0131k alarm\u0131 susturuldu"
+        "name": "Sıcaklık alarmı susturuldu"
       },
       "timezone_enabled": {
         "name": "Cihaz saat dilimi etkin"
       },
       "timezone_valid": {
-        "name": "Cihaz saat dilimi ge\u00e7erli"
+        "name": "Cihaz saat dilimi geçerli"
       }
     },
     "button": {
       "gas_drill": {
-        "name": "Gaz alarm\u0131 tatbikat\u0131"
+        "name": "Gaz alarmı tatbikatı"
       },
       "co_drill": {
-        "name": "Karbonmonoksit alarm\u0131 tatbikat\u0131"
+        "name": "Karbonmonoksit alarmı tatbikatı"
       },
       "fire_drill": {
-        "name": "Alarm tatbikat\u0131"
+        "name": "Alarm tatbikatı"
       },
       "test": {
         "name": "Cihaz Testi"
@@ -277,16 +277,16 @@
         "name": "Sesi kapat"
       },
       "camera_wake": {
-        "name": "Uyand\u0131r"
+        "name": "Uyandır"
       },
       "reset_co_peak": {
-        "name": "CO tepe de\u011ferini s\u0131f\u0131rla"
+        "name": "CO tepe değerini sıfırla"
       },
       "trigger_sos": {
-        "name": "SOS alarm\u0131n\u0131 tetikle"
+        "name": "SOS alarmını tetikle"
       },
       "cancel_sos": {
-        "name": "SOS alarm\u0131n\u0131 iptal et"
+        "name": "SOS alarmını iptal et"
       }
     },
     "event": {
@@ -299,7 +299,7 @@
     },
     "sensor": {
       "dew_point": {
-        "name": "\u00c7iy noktas\u0131"
+        "name": "Çiy noktası"
       },
       "vapor_pressure_deficit": {
         "name": "VPD"
@@ -308,46 +308,46 @@
         "name": "Cihaz Durumu",
         "state": {
           "normal": "Normal",
-          "low_battery": "D\u00fc\u015f\u00fck Pil",
-          "malfunction": "Ar\u0131za",
-          "end_of_life": "Kullan\u0131m \u00d6mr\u00fc Sonu"
+          "low_battery": "Düşük Pil",
+          "malfunction": "Arıza",
+          "end_of_life": "Kullanım Ömrü Sonu"
         }
       },
       "alarm_vol": {
         "name": "Alarm Sesi"
       },
       "wifi_rssi": {
-        "name": "Wi-Fi Sinyal G\u00fcc\u00fc"
+        "name": "Wi-Fi Sinyal Gücü"
       },
       "ip_address": {
         "name": "IP Adresi"
       },
       "co_reading": {
-        "name": "CO \u00f6l\u00e7\u00fcm\u00fc"
+        "name": "CO ölçümü"
       },
       "co_level": {
         "name": "CO seviyesi"
       },
       "peak_co_level": {
-        "name": "En y\u00fcksek CO seviyesi"
+        "name": "En yüksek CO seviyesi"
       },
       "peak_co_level_time": {
-        "name": "En y\u00fcksek CO seviyesinin zaman\u0131"
+        "name": "En yüksek CO seviyesinin zamanı"
       },
       "mcu_sw_version": {
-        "name": "MCU Yaz\u0131l\u0131m S\u00fcr\u00fcm\u00fc"
+        "name": "MCU Yazılım Sürümü"
       },
       "rf_level": {
-        "name": "Sinyal G\u00fcc\u00fc",
+        "name": "Sinyal Gücü",
         "state": {
           "no_signal": "Sinyal Yok",
-          "weak": "Zay\u0131f",
+          "weak": "Zayıf",
           "moderate": "Orta",
           "good": "iyi"
         }
       },
       "sw_version": {
-        "name": "Yaz\u0131l\u0131m S\u00fcr\u00fcm\u00fc"
+        "name": "Yazılım Sürümü"
       },
       "voice_vol": {
         "name": "Ses Seviyesi"
@@ -356,66 +356,66 @@
         "name": "SSIDYER TUTUCU"
       },
       "wifi_sw": {
-        "name": "Wi-Fi Mod\u00fcl\u00fc Firmware S\u00fcr\u00fcm\u00fc"
+        "name": "Wi-Fi Modülü Firmware Sürümü"
       },
       "last_self_test": {
         "name": "Cihaz Test Sonucu",
         "state": {
-          "not_run": "Yap\u0131lmad\u0131",
-          "success": "Ba\u015far\u0131",
-          "failed": "Ba\u015far\u0131s\u0131z"
+          "not_run": "Yapılmadı",
+          "success": "Başarı",
+          "failed": "Başarısız"
         }
       },
       "last_self_test_time": {
-        "name": "Cihaz Test S\u00fcresi"
+        "name": "Cihaz Test Süresi"
       },
       "radon": {
         "name": "Radon seviyesi"
       },
       "radon_long_term_day": {
-        "name": "Uzun vadeli radon g\u00fcnleri"
+        "name": "Uzun vadeli radon günleri"
       },
       "radon_1_day": {
-        "name": "1 g\u00fcnl\u00fck radon seviyesi"
+        "name": "1 günlük radon seviyesi"
       },
       "radon_7_day": {
-        "name": "7 g\u00fcnl\u00fck radon seviyesi"
+        "name": "7 günlük radon seviyesi"
       },
       "radon_30_day": {
-        "name": "30 g\u00fcnl\u00fck radon seviyesi"
+        "name": "30 günlük radon seviyesi"
       },
       "radon_90_day": {
-        "name": "90 g\u00fcnl\u00fck radon seviyesi"
+        "name": "90 günlük radon seviyesi"
       },
       "radon_peak": {
         "name": "Tepe Radon Seviyesi"
       },
       "radon_peak_time": {
-        "name": "Radon Zirve Seviyesi S\u00fcresi"
+        "name": "Radon Zirve Seviyesi Süresi"
       },
       "camera_battery": {
         "name": "Pil seviyesi"
       },
       "wifi_rssi_level": {
-        "name": "Wi-Fi Sinyal G\u00fcc\u00fc"
+        "name": "Wi-Fi Sinyal Gücü"
       },
       "camera_signal_strength": {
-        "name": "Wi-Fi Sinyal G\u00fcc\u00fc"
+        "name": "Wi-Fi Sinyal Gücü"
       },
       "camera_status_code": {
         "name": "Kamera durum kodu"
       },
       "camera_firmware_version": {
-        "name": "Donan\u0131m yaz\u0131l\u0131m\u0131 s\u00fcr\u00fcm\u00fc"
+        "name": "Donanım yazılımı sürümü"
       },
       "camera_firmware_status": {
-        "name": "Kamera donan\u0131m yaz\u0131l\u0131m\u0131 durumu"
+        "name": "Kamera donanım yazılımı durumu"
       },
       "camera_network_name": {
-        "name": "Wi-Fi ad\u0131 (SSID)"
+        "name": "Wi-Fi adı (SSID)"
       },
       "camera_wifi_channel": {
-        "name": "Wi-Fi kanal\u0131"
+        "name": "Wi-Fi kanalı"
       },
       "camera_wired_mac_address": {
         "name": "MAC adresi"
@@ -427,79 +427,79 @@
         "name": "SD kart toplam kapasitesi"
       },
       "camera_sd_card_used": {
-        "name": "SD kart kullan\u0131lan alan\u0131"
+        "name": "SD kart kullanılan alanı"
       },
       "camera_activated_time": {
-        "name": "Kamera etkinle\u015ftirme zaman\u0131"
+        "name": "Kamera etkinleştirme zamanı"
       },
       "camera_offline_time": {
-        "name": "Kameran\u0131n \u00e7evrimd\u0131\u015f\u0131 olma zaman\u0131"
+        "name": "Kameranın çevrimdışı olma zamanı"
       },
       "camera_thumbnail_time": {
-        "name": "Kamera k\u00fc\u00e7\u00fck resim zaman\u0131"
+        "name": "Kamera küçük resim zamanı"
       },
       "camera_dormancy_wake_time": {
-        "name": "Kameran\u0131n uykudan uyanma zaman\u0131"
+        "name": "Kameranın uykudan uyanma zamanı"
       },
       "camera_dormancy_message": {
-        "name": "Kamera uyku mesaj\u0131"
+        "name": "Kamera uyku mesajı"
       },
       "camera_time_zone_area": {
         "name": "Cihaz saat dilimi"
       },
       "smoke_edition": {
-        "name": "Duman dedekt\u00f6r\u00fc varyant\u0131"
+        "name": "Duman dedektörü varyantı"
       },
       "standard": {
-        "name": "CO alarm standard\u0131"
+        "name": "CO alarm standardı"
       },
       "check_type": {
-        "name": "Kontrol t\u00fcr\u00fc"
+        "name": "Kontrol türü"
       },
       "pir_interval": {
-        "name": "PIR aral\u0131\u011f\u0131"
+        "name": "PIR aralığı"
       },
       "pir_sensitivity": {
-        "name": "Sens\u00f6r Hassasiyeti"
+        "name": "Sensör Hassasiyeti"
       },
       "silence_time": {
-        "name": "Susturma s\u00fcresi"
+        "name": "Susturma süresi"
       },
       "temperature_mute_time": {
-        "name": "S\u0131cakl\u0131k alarm\u0131 susturma s\u00fcresi"
+        "name": "Sıcaklık alarmı susturma süresi"
       },
       "water_mute_time": {
-        "name": "Su s\u0131z\u0131nt\u0131s\u0131 alarm\u0131 susturma s\u00fcresi"
+        "name": "Su sızıntısı alarmı susturma süresi"
       },
       "short_warning": {
-        "name": "K\u0131sa s\u00fcreli CO uyar\u0131s\u0131"
+        "name": "Kısa süreli CO uyarısı"
       },
       "short_warning_co": {
-        "name": "K\u0131sa s\u00fcreli CO uyar\u0131 seviyesi"
+        "name": "Kısa süreli CO uyarı seviyesi"
       },
       "long_warning": {
-        "name": "Uzun s\u00fcreli CO uyar\u0131s\u0131"
+        "name": "Uzun süreli CO uyarısı"
       },
       "long_warning_co": {
-        "name": "Uzun s\u00fcreli CO uyar\u0131 seviyesi"
+        "name": "Uzun süreli CO uyarı seviyesi"
       },
       "alarm_occur": {
-        "name": "Alarm olu\u015fumu"
+        "name": "Alarm oluşumu"
       },
       "alarm_source": {
-        "name": "Alarm kayna\u011f\u0131"
+        "name": "Alarm kaynağı"
       },
       "re_alarm": {
         "name": "Tekrarlanan alarm"
       },
       "time": {
-        "name": "Rapor zaman\u0131"
+        "name": "Rapor zamanı"
       },
       "utc_time": {
-        "name": "UTC zaman\u0131"
+        "name": "UTC zamanı"
       },
       "test_time": {
-        "name": "Cihaz Test S\u00fcresi"
+        "name": "Cihaz Test Süresi"
       },
       "timezone": {
         "name": "Cihaz saat dilimi"
@@ -514,27 +514,27 @@
         "name": "Renk"
       },
       "light_event": {
-        "name": "Ayd\u0131nlatma olay\u0131"
+        "name": "Aydınlatma olayı"
       },
       "device_type": {
-        "name": "Cihaz t\u00fcr\u00fc"
+        "name": "Cihaz türü"
       },
       "reported_device_type": {
-        "name": "Bildirilen cihaz t\u00fcr\u00fc"
+        "name": "Bildirilen cihaz türü"
       },
       "category": {
         "name": "Kategori"
       },
       "safe_mode": {
-        "name": "G\u00fcvenlik modu"
+        "name": "Güvenlik modu"
       }
     },
     "number": {
       "radon_minimum_threshold": {
-        "name": "Ye\u015fil Hat E\u015fi\u011fi"
+        "name": "Yeşil Hat Eşiği"
       },
       "radon_maximum_threshold": {
-        "name": "K\u0131rm\u0131z\u0131 \u00c7izgi E\u015fi\u011fi"
+        "name": "Kırmızı Çizgi Eşiği"
       },
       "alarm_volume": {
         "name": "Alarm Sesi"
@@ -543,37 +543,37 @@
         "name": "Ses Seviyesi"
       },
       "chirp_volume": {
-        "name": "C\u0131v\u0131lt\u0131 Sesi"
+        "name": "Cıvıltı Sesi"
       },
       "reminder_volume": {
-        "name": "Hat\u0131rlatma Sesi"
+        "name": "Hatırlatma Sesi"
       },
       "temperature_adjustment": {
-        "name": "S\u0131cakl\u0131k Kalibrasyonu"
+        "name": "Sıcaklık Kalibrasyonu"
       },
       "humidity_adjustment": {
-        "name": "Ba\u011f\u0131l Nem Kalibrasyonu"
+        "name": "Bağıl Nem Kalibrasyonu"
       },
       "warning_period": {
-        "name": "Uyar\u0131 S\u00fcresi"
+        "name": "Uyarı Süresi"
       },
       "temperature_min": {
-        "name": "S\u0131cakl\u0131k Aral\u0131\u011f\u0131 Minimum"
+        "name": "Sıcaklık Aralığı Minimum"
       },
       "temperature_max": {
-        "name": "S\u0131cakl\u0131k Aral\u0131\u011f\u0131 Maksimum"
+        "name": "Sıcaklık Aralığı Maksimum"
       },
       "humidity_min": {
-        "name": "Ba\u011f\u0131l Nem Aral\u0131\u011f\u0131 Minimum"
+        "name": "Bağıl Nem Aralığı Minimum"
       },
       "humidity_max": {
-        "name": "Ba\u011f\u0131l Nem Aral\u0131\u011f\u0131 Maksimum"
+        "name": "Bağıl Nem Aralığı Maksimum"
       },
       "temperature_comfort_min": {
-        "name": "Konfor S\u0131cakl\u0131\u011f\u0131 Minimum"
+        "name": "Konfor Sıcaklığı Minimum"
       },
       "temperature_comfort_max": {
-        "name": "Konfor S\u0131cakl\u0131\u011f\u0131 Maksimum"
+        "name": "Konfor Sıcaklığı Maksimum"
       },
       "humidity_comfort_min": {
         "name": "Konfor Nem Minimum"
@@ -582,16 +582,16 @@
         "name": "Konfor Nem Maksimum"
       },
       "detection_sensitivity": {
-        "name": "Alg\u0131lama Hassasiyeti"
+        "name": "Algılama Hassasiyeti"
       },
       "driveway_sensitivity": {
-        "name": "Sens\u00f6r Hassasiyeti"
+        "name": "Sensör Hassasiyeti"
       },
       "trigger_brightness": {
-        "name": "Tetik Parlakl\u0131\u011f\u0131"
+        "name": "Tetik Parlaklığı"
       },
       "standby_brightness": {
-        "name": "Bekleme Parlakl\u0131\u011f\u0131"
+        "name": "Bekleme Parlaklığı"
       },
       "camera_alarm_volume": {
         "name": "Alarm Sesi"
@@ -600,25 +600,25 @@
         "name": "Ses Seviyesi"
       },
       "camera_live_speaker_volume": {
-        "name": "Hoparl\u00f6r ses d\u00fczeyi"
+        "name": "Hoparlör ses düzeyi"
       },
       "camera_alarm_seconds": {
-        "name": "Alarm s\u00fcresi"
+        "name": "Alarm süresi"
       },
       "camera_night_threshold": {
-        "name": "Gece g\u00f6r\u00fc\u015f\u00fc hassasiyeti"
+        "name": "Gece görüşü hassasiyeti"
       },
       "camera_cry_detection_level": {
-        "name": "A\u011flama alg\u0131lama hassasiyeti"
+        "name": "Ağlama algılama hassasiyeti"
       },
       "camera_cooldown": {
-        "name": "Kay\u0131tlar aras\u0131 bekleme"
+        "name": "Kayıtlar arası bekleme"
       },
       "camera_mechanical_ding_dong_duration": {
-        "name": "Mekanik zil s\u00fcresi"
+        "name": "Mekanik zil süresi"
       },
       "radon_alarm_threshold": {
-        "name": "Radon uyar\u0131 e\u015fi\u011fi"
+        "name": "Radon uyarı eşiği"
       }
     },
     "select": {
@@ -626,82 +626,82 @@
         "name": "Alarm Tonu"
       },
       "chirp_tone": {
-        "name": "C\u0131v\u0131lt\u0131 Tonu"
+        "name": "Cıvıltı Tonu"
       },
       "reminder_tone": {
-        "name": "Hat\u0131rlatma Tonu"
+        "name": "Hatırlatma Tonu"
       },
       "alarm_interval": {
-        "name": "Alarm Aral\u0131\u011f\u0131"
+        "name": "Alarm Aralığı"
       },
       "reminder_time": {
-        "name": "Hat\u0131rlatma Zaman\u0131"
+        "name": "Hatırlatma Zamanı"
       },
       "mailbox_report_interval": {
-        "name": "Veri Raporlama Aral\u0131\u011f\u0131"
+        "name": "Veri Raporlama Aralığı"
       },
       "temperature_unit": {
-        "name": "S\u0131cakl\u0131k Birimi"
+        "name": "Sıcaklık Birimi"
       },
       "radon_unit": {
-        "name": "Radon \u00dcnitesi"
+        "name": "Radon Ünitesi"
       },
       "comfort_type": {
-        "name": "Konfor D\u00fczeylerini \u00d6zelle\u015ftirin"
+        "name": "Konfor Düzeylerini Özelleştirin"
       },
       "led_brightness": {
-        "name": "LED Parlakl\u0131\u011f\u0131"
+        "name": "LED Parlaklığı"
       },
       "light_motion_on_time": {
-        "name": "Otomatik I\u015f\u0131k S\u00fcresi"
+        "name": "Otomatik Işık Süresi"
       },
       "light_scene": {
-        "name": "I\u015f\u0131k Sahnesi"
+        "name": "Işık Sahnesi"
       },
       "light_app_on_time": {
-        "name": "Uygulaman\u0131n Zaman\u0131nda A\u00e7\u0131lmas\u0131"
+        "name": "Uygulamanın Zamanında Açılması"
       },
       "camera_language": {
         "name": "Dil"
       },
       "camera_recording_resolution": {
-        "name": "Kay\u0131t \u00e7\u00f6z\u00fcn\u00fcrl\u00fc\u011f\u00fc"
+        "name": "Kayıt çözünürlüğü"
       },
       "camera_motion_sensitivity": {
-        "name": "Alg\u0131lama Hassasiyeti",
+        "name": "Algılama Hassasiyeti",
         "state": {
-          "high": "Y\u00fcksek",
+          "high": "Yüksek",
           "medium": "Orta",
-          "low": "D\u00fc\u015f\u00fck",
+          "low": "Düşük",
           "auto": "Otomatik"
         }
       },
       "camera_video_seconds": {
-        "name": "Video s\u00fcresi"
+        "name": "Video süresi"
       },
       "camera_antiflicker_rate": {
-        "name": "Titreme frekans\u0131"
+        "name": "Titreme frekansı"
       },
       "camera_default_codec": {
-        "name": "Varsay\u0131lan kodek"
+        "name": "Varsayılan kodek"
       },
       "camera_motion_tracking_mode": {
         "name": "Hareket takibi"
       },
       "camera_night_vision_mode": {
-        "name": "Gece g\u00f6r\u00fc\u015f\u00fc modu"
+        "name": "Gece görüşü modu"
       },
       "camera_cooldown": {
-        "name": "Bulut kay\u0131tlar\u0131 aras\u0131 bekleme s\u00fcresi"
+        "name": "Bulut kayıtları arası bekleme süresi"
       },
       "camera_doorbell_ring_key": {
-        "name": "Kap\u0131 zili tonu"
+        "name": "Kapı zili tonu"
       },
       "camera_auto_power_on_capacity": {
-        "name": "Otomatik a\u00e7\u0131lma pil seviyesi"
+        "name": "Otomatik açılma pil seviyesi"
       },
       "radon_alarm_monitor_days": {
-        "name": "Radon izleme g\u00fcnleri"
+        "name": "Radon izleme günleri"
       }
     },
     "switch": {
@@ -709,76 +709,76 @@
         "name": "Gece modu"
       },
       "led_light": {
-        "name": "LED g\u00f6stergesi"
+        "name": "LED göstergesi"
       },
       "light_power": {
-        "name": "I\u015f\u0131k"
+        "name": "Işık"
       },
       "alarm_enabled": {
-        "name": "Alarm etkinle\u015ftirildi"
+        "name": "Alarm etkinleştirildi"
       },
       "continued_alarm": {
         "name": "Kesintisiz alarm"
       },
       "mail_notice": {
-        "name": "Posta hat\u0131rlat\u0131c\u0131s\u0131"
+        "name": "Posta hatırlatıcısı"
       },
       "chirp_tone_enabled": {
         "name": "Bip sesi etkin"
       },
       "reminder_enabled": {
-        "name": "Hat\u0131rlat\u0131c\u0131 etkin"
+        "name": "Hatırlatıcı etkin"
       },
       "reminder_tone_enabled": {
-        "name": "Hat\u0131rlat\u0131c\u0131 sesi etkin"
+        "name": "Hatırlatıcı sesi etkin"
       },
       "await_enabled": {
-        "name": "Bekleme \u0131\u015f\u0131\u011f\u0131 etkin"
+        "name": "Bekleme ışığı etkin"
       },
       "pir_enabled": {
         "name": "PIR etkin"
       },
       "sunshine_enabled": {
-        "name": "Ortam \u0131\u015f\u0131\u011f\u0131 alg\u0131lama etkin"
+        "name": "Ortam ışığı algılama etkin"
       },
       "key_sound_enabled": {
-        "name": "Tu\u015f sesi etkin"
+        "name": "Tuş sesi etkin"
       },
       "warning_enabled": {
-        "name": "Uyar\u0131 etkin"
+        "name": "Uyarı etkin"
       },
       "camera_motion_detection": {
-        "name": "Hareket alg\u0131lama"
+        "name": "Hareket algılama"
       },
       "camera_person_detection": {
-        "name": "Ki\u015fi alg\u0131lama"
+        "name": "Kişi algılama"
       },
       "camera_video_recording": {
-        "name": "Video kayd\u0131"
+        "name": "Video kaydı"
       },
       "camera_night_vision": {
-        "name": "Otomatik gece g\u00f6r\u00fc\u015f\u00fc"
+        "name": "Otomatik gece görüşü"
       },
       "camera_recording_light": {
         "name": "Durum LED'i"
       },
       "camera_alarm": {
-        "name": "Kamera alarm\u0131"
+        "name": "Kamera alarmı"
       },
       "camera_mirror_flip": {
-        "name": "G\u00f6r\u00fcnt\u00fcy\u00fc d\u00f6nd\u00fcr"
+        "name": "Görüntüyü döndür"
       },
       "camera_antiflicker": {
-        "name": "Titreme \u00f6nleme"
+        "name": "Titreme önleme"
       },
       "camera_cry_detection": {
-        "name": "A\u011flama alg\u0131lama"
+        "name": "Ağlama algılama"
       },
       "camera_cooldown": {
-        "name": "Kay\u0131tlar aras\u0131 bekleme"
+        "name": "Kayıtlar arası bekleme"
       },
       "camera_device_call": {
-        "name": "Cihaz aramas\u0131"
+        "name": "Cihaz araması"
       },
       "camera_ding_dong": {
         "name": "Mekanik zil"
@@ -787,73 +787,73 @@
         "name": "Hareket takibi"
       },
       "camera_voice_volume": {
-        "name": "Konu\u015fma ses d\u00fczeyi"
+        "name": "Konuşma ses düzeyi"
       },
       "camera_live_audio": {
-        "name": "Canl\u0131 ses"
+        "name": "Canlı ses"
       },
       "camera_recording_audio": {
-        "name": "Ses kayd\u0131"
+        "name": "Ses kaydı"
       },
       "camera_auto_power_on": {
-        "name": "Otomatik a\u00e7\u0131lma"
+        "name": "Otomatik açılma"
       },
       "camera_white_light": {
-        "name": "Beyaz \u0131\u015f\u0131k"
+        "name": "Beyaz ışık"
       },
       "camera_alarm_when_removed": {
-        "name": "\u00c7\u0131kar\u0131ld\u0131\u011f\u0131nda alarm"
+        "name": "Çıkarıldığında alarm"
       },
       "camera_sleep": {
         "name": "Uyku modu"
       },
       "camera_ai_notification_person": {
-        "name": "Yapay zek\u00e2 bildirimi: ki\u015fi"
+        "name": "Yapay zekâ bildirimi: kişi"
       },
       "camera_ai_notification_pet": {
-        "name": "Yapay zek\u00e2 bildirimi: evcil hayvan"
+        "name": "Yapay zekâ bildirimi: evcil hayvan"
       },
       "camera_ai_notification_vehicle_enter": {
-        "name": "Yapay zek\u00e2 bildirimi: ara\u00e7 giri\u015fi"
+        "name": "Yapay zekâ bildirimi: araç girişi"
       },
       "camera_ai_notification_vehicle_out": {
-        "name": "Yapay zek\u00e2 bildirimi: ara\u00e7 \u00e7\u0131k\u0131\u015f\u0131"
+        "name": "Yapay zekâ bildirimi: araç çıkışı"
       },
       "camera_ai_notification_vehicle_held_up": {
-        "name": "Yapay zek\u00e2 bildirimi: park edilmi\u015f ara\u00e7"
+        "name": "Yapay zekâ bildirimi: park edilmiş araç"
       },
       "camera_ai_notification_package_exist": {
-        "name": "Yapay zek\u00e2 bildirimi: paket mevcut"
+        "name": "Yapay zekâ bildirimi: paket mevcut"
       },
       "camera_ai_notification_package_drop_off": {
-        "name": "Yapay zek\u00e2 bildirimi: paket b\u0131rak\u0131ld\u0131"
+        "name": "Yapay zekâ bildirimi: paket bırakıldı"
       },
       "camera_ai_notification_package_pick_up": {
-        "name": "Yapay zek\u00e2 bildirimi: paket al\u0131nd\u0131"
+        "name": "Yapay zekâ bildirimi: paket alındı"
       },
       "camera_ai_notification_other": {
-        "name": "Yapay zek\u00e2 bildirimi: di\u011fer"
+        "name": "Yapay zekâ bildirimi: diğer"
       },
       "camera_ai_assistant_person": {
-        "name": "Yapay zek\u00e2 asistan\u0131: ki\u015fi"
+        "name": "Yapay zekâ asistanı: kişi"
       },
       "camera_ai_assistant_pet": {
-        "name": "Yapay zek\u00e2 asistan\u0131: evcil hayvan"
+        "name": "Yapay zekâ asistanı: evcil hayvan"
       },
       "camera_ai_assistant_vehicle": {
-        "name": "Yapay zek\u00e2 asistan\u0131: ara\u00e7"
+        "name": "Yapay zekâ asistanı: araç"
       },
       "camera_ai_assistant_package": {
-        "name": "Yapay zek\u00e2 asistan\u0131: paket"
+        "name": "Yapay zekâ asistanı: paket"
       },
       "low_temperature_alarm_enabled": {
-        "name": "D\u00fc\u015f\u00fck s\u0131cakl\u0131k alarm\u0131"
+        "name": "Düşük sıcaklık alarmı"
       },
       "radon_alarm_enabled": {
-        "name": "Radon uyar\u0131 modu"
+        "name": "Radon uyarı modu"
       },
       "motion_walk_test": {
-        "name": "Y\u00fcr\u00fcyerek hareket testi"
+        "name": "Yürüyerek hareket testi"
       }
     },
     "alarm_control_panel": {
@@ -864,40 +864,40 @@
   },
   "exceptions": {
     "station_unavailable": {
-      "message": "X-Sense istasyonu art\u0131k kullan\u0131lam\u0131yor"
+      "message": "X-Sense istasyonu artık kullanılamıyor"
     },
     "entity_unavailable": {
-      "message": "X-Sense varl\u0131\u011f\u0131 art\u0131k kullan\u0131lam\u0131yor"
+      "message": "X-Sense varlığı artık kullanılamıyor"
     },
     "mqtt_not_connected": {
-      "message": "X-Sense MQTT ba\u011flant\u0131s\u0131 yok"
+      "message": "X-Sense MQTT bağlantısı yok"
     },
     "safe_mode_publish_failed": {
-      "message": "X-Sense g\u00fcvenlik modu komutu yay\u0131mlanamad\u0131"
+      "message": "X-Sense güvenlik modu komutu yayımlanamadı"
     },
     "force_arm_not_pending": {
-      "message": "{mode} modu i\u00e7in bekleyen X-Sense zorla kurma i\u015flemi yok"
+      "message": "{mode} modu için bekleyen X-Sense zorla kurma işlemi yok"
     },
     "cooldown_state_unknown": {
-      "message": "X-Sense kay\u0131tlar aras\u0131 bekleme s\u00fcresinin etkinlik durumu bilinmiyor"
+      "message": "X-Sense kayıtlar arası bekleme süresinin etkinlik durumu bilinmiyor"
     },
     "unsupported_option": {
-      "message": "{option}, desteklenen bir X-Sense se\u00e7ene\u011fi de\u011fil"
+      "message": "{option}, desteklenen bir X-Sense seçeneği değil"
     },
     "select_not_writable": {
-      "message": "X-Sense se\u00e7imi yaz\u0131lam\u0131yor"
+      "message": "X-Sense seçimi yazılamıyor"
     },
     "invalid_radon_threshold": {
-      "message": "X-Sense radon e\u015fi\u011fi ge\u00e7ersiz"
+      "message": "X-Sense radon eşiği geçersiz"
     },
     "range_pair_missing": {
-      "message": "X-Sense aral\u0131k ayar\u0131nda e\u015flenmi\u015f de\u011fer eksik"
+      "message": "X-Sense aralık ayarında eşlenmiş değer eksik"
     },
     "minimum_greater_than_maximum": {
-      "message": "X-Sense minimum de\u011feri maksimumdan b\u00fcy\u00fck olamaz"
+      "message": "X-Sense minimum değeri maksimumdan büyük olamaz"
     },
     "light_power_switch_required": {
-      "message": "X-Sense {service}, bir \u0131\u015f\u0131k g\u00fc\u00e7 anahtar\u0131 gerektirir"
+      "message": "X-Sense {service}, bir ışık güç anahtarı gerektirir"
     },
     "sbs50_station_required": {
       "message": "X-Sense {service}, bir SBS50 istasyonu gerektirir"
@@ -906,151 +906,151 @@
       "message": "X-Sense {service} kimlikleri eksik"
     },
     "invalid_schedule_time_format": {
-      "message": "X-Sense program saati HH:MM veya HHMM bi\u00e7iminde olmal\u0131d\u0131r"
+      "message": "X-Sense program saati HH:MM veya HHMM biçiminde olmalıdır"
     },
     "schedule_time_out_of_range": {
-      "message": "X-Sense program saati aral\u0131k d\u0131\u015f\u0131nda"
+      "message": "X-Sense program saati aralık dışında"
     },
     "schedule_weekday_required": {
-      "message": "X-Sense program\u0131 en az bir haftan\u0131n g\u00fcn\u00fcn\u00fc i\u00e7ermelidir"
+      "message": "X-Sense programı en az bir haftanın gününü içermelidir"
     },
     "schedule_weekday_range": {
-      "message": "X-Sense program\u0131n\u0131n haftan\u0131n g\u00fcnleri 1 ile 7 aras\u0131nda olmal\u0131d\u0131r"
+      "message": "X-Sense programının haftanın günleri 1 ile 7 arasında olmalıdır"
     },
     "ids_required": {
-      "message": "X-Sense {field} en az bir kimlik i\u00e7ermelidir"
+      "message": "X-Sense {field} en az bir kimlik içermelidir"
     },
     "subscription_remove_twice": {
-      "message": "Abonelik iki kez kald\u0131r\u0131lamaz"
+      "message": "Abonelik iki kez kaldırılamaz"
     },
     "mqtt_topic_not_string": {
-      "message": "Konu bir dize olmal\u0131d\u0131r"
+      "message": "Konu bir dize olmalıdır"
     },
     "mqtt_error": {
-      "message": "MQTT ile ileti\u015fim hatas\u0131: {error}"
+      "message": "MQTT ile iletişim hatası: {error}"
     },
     "recording_cache_failed": {
-      "message": "{failed} kay\u0131t \u00f6nbelle\u011fe al\u0131namad\u0131. {downloaded} kay\u0131t indirildi."
+      "message": "{failed} kayıt önbelleğe alınamadı. {downloaded} kayıt indirildi."
     },
     "force_arm_invalid_link": {
-      "message": "Bu X-Sense zorla kurma ba\u011flant\u0131s\u0131 ge\u00e7ersiz."
+      "message": "Bu X-Sense zorla kurma bağlantısı geçersiz."
     },
     "force_arm_request_failed": {
-      "message": "X-Sense zorla kurma iste\u011fi ba\u015far\u0131s\u0131z oldu."
+      "message": "X-Sense zorla kurma isteği başarısız oldu."
     },
     "settings_cloud_required": {
-      "message": "{device} ayarlar\u0131, ba\u011fl\u0131 bir X-Sense bulut MQTT oturumu gerektirir."
+      "message": "{device} ayarları, bağlı bir X-Sense bulut MQTT oturumu gerektirir."
     },
     "settings_pending": {
-      "message": "Bir {device} ayar de\u011fi\u015fikli\u011fi zaten onay bekliyor."
+      "message": "Bir {device} ayar değişikliği zaten onay bekliyor."
     },
     "settings_disconnected": {
-      "message": "Ayarlar kaydedilmeden \u00f6nce X-Sense bulut MQTT ba\u011flant\u0131s\u0131 kesildi."
+      "message": "Ayarlar kaydedilmeden önce X-Sense bulut MQTT bağlantısı kesildi."
     },
     "broker_rejected": {
-      "message": "SBS50, arac\u0131 yap\u0131land\u0131rmas\u0131n\u0131 reddetti."
+      "message": "SBS50, aracı yapılandırmasını reddetti."
     },
     "broker_unconfirmed": {
-      "message": "SBS50, arac\u0131 ayarlar\u0131n\u0131 veya ba\u011flant\u0131y\u0131 onaylamad\u0131."
+      "message": "SBS50, aracı ayarlarını veya bağlantıyı onaylamadı."
     },
     "night_schedule_mqtt_required": {
-      "message": "E\u015fle\u015ftirilmi\u015f cihazlar\u0131n gece programlar\u0131 X-Sense MQTT gerektirir."
+      "message": "Eşleştirilmiş cihazların gece programları X-Sense MQTT gerektirir."
     },
     "night_schedule_pending": {
-      "message": "Bir gece program\u0131 de\u011fi\u015fikli\u011fi zaten onay bekliyor."
+      "message": "Bir gece programı değişikliği zaten onay bekliyor."
     },
     "night_schedule_unconfirmed": {
-      "message": "Dedekt\u00f6r gece program\u0131n\u0131 onaylamad\u0131."
+      "message": "Dedektör gece programını onaylamadı."
     },
     "setting_unconfirmed": {
-      "message": "{device} ayar de\u011fi\u015fikli\u011fini onaylamad\u0131."
+      "message": "{device} ayar değişikliğini onaylamadı."
     },
     "invalid_sbs0a_setting": {
-      "message": "Ge\u00e7ersiz SBS0A ayar\u0131."
+      "message": "Geçersiz SBS0A ayarı."
     },
     "local_control_unavailable": {
-      "message": "\u0130lgili yerel MQTT kontrol\u00fc kullan\u0131lam\u0131yor."
+      "message": "İlgili yerel MQTT kontrolü kullanılamıyor."
     },
     "media_no_camera": {
-      "message": "X-Sense kay\u0131tlar\u0131 desteklenen bir kamera olmadan kullan\u0131lamaz."
+      "message": "X-Sense kayıtları desteklenen bir kamera olmadan kullanılamaz."
     },
     "media_unknown_camera": {
-      "message": "Bilinmeyen X-Sense kameras\u0131."
+      "message": "Bilinmeyen X-Sense kamerası."
     },
     "media_unknown_recording": {
-      "message": "Bilinmeyen X-Sense kayd\u0131."
+      "message": "Bilinmeyen X-Sense kaydı."
     },
     "media_unknown_identifier": {
-      "message": "Bilinmeyen X-Sense kay\u0131t medya tan\u0131mlay\u0131c\u0131s\u0131."
+      "message": "Bilinmeyen X-Sense kayıt medya tanımlayıcısı."
     },
     "media_invalid_identifier": {
-      "message": "Ge\u00e7ersiz X-Sense kay\u0131t tan\u0131mlay\u0131c\u0131s\u0131."
+      "message": "Geçersiz X-Sense kayıt tanımlayıcısı."
     },
     "media_waiting_sync": {
-      "message": "X-Sense kayd\u0131 arka plan e\u015fitlemesini bekliyor."
+      "message": "X-Sense kaydı arka plan eşitlemesini bekliyor."
     },
     "media_playback_url_missing": {
-      "message": "X-Sense kayd\u0131n\u0131n oynatma URL\u2019si kullan\u0131lam\u0131yor."
+      "message": "X-Sense kaydının oynatma URL’si kullanılamıyor."
     },
     "media_cached_unavailable": {
-      "message": "\u00d6nbelle\u011fe al\u0131nm\u0131\u015f kay\u0131t art\u0131k kullan\u0131lam\u0131yor."
+      "message": "Önbelleğe alınmış kayıt artık kullanılamıyor."
     },
     "media_direct_url_missing": {
-      "message": "X-Sense kayd\u0131 do\u011frudan medya URL\u2019si i\u00e7ermiyordu."
+      "message": "X-Sense kaydı doğrudan medya URL’si içermiyordu."
     },
     "media_not_playable": {
-      "message": "X-Sense kayd\u0131 taray\u0131c\u0131da oynat\u0131labilir medya de\u011fildi."
+      "message": "X-Sense kaydı tarayıcıda oynatılabilir medya değildi."
     },
     "media_not_hls": {
-      "message": "X-Sense do\u011frudan kayd\u0131 bir HLS oynatma listesi de\u011fildi."
+      "message": "X-Sense doğrudan kaydı bir HLS oynatma listesi değildi."
     },
     "media_cache_failed": {
-      "message": "X-Sense kayd\u0131 medya olarak \u00f6nbelle\u011fe al\u0131namad\u0131."
+      "message": "X-Sense kaydı medya olarak önbelleğe alınamadı."
     },
     "media_hls_cache_failed": {
-      "message": "X-Sense HLS kayd\u0131 medya olarak \u00f6nbelle\u011fe al\u0131namad\u0131."
+      "message": "X-Sense HLS kaydı medya olarak önbelleğe alınamadı."
     },
     "media_hls_cache_empty": {
-      "message": "X-Sense HLS kay\u0131t \u00f6nbelle\u011fi medya olu\u015fturmad\u0131."
+      "message": "X-Sense HLS kayıt önbelleği medya oluşturmadı."
     },
     "media_hls_segment_failed": {
-      "message": "X-Sense HLS kayd\u0131n\u0131n ba\u015flang\u0131\u00e7 b\u00f6l\u00fcm\u00fc oynatma i\u00e7in haz\u0131rlanamad\u0131."
+      "message": "X-Sense HLS kaydının başlangıç bölümü oynatma için hazırlanamadı."
     },
     "webrtc_unsupported": {
-      "message": "Kamera X-Sense WebRTC\u2019yi desteklemiyor."
+      "message": "Kamera X-Sense WebRTC’yi desteklemiyor."
     },
     "webrtc_ticket_unavailable": {
-      "message": "X-Sense WebRTC bileti al\u0131namad\u0131."
+      "message": "X-Sense WebRTC bileti alınamadı."
     },
     "webrtc_ticket_invalid": {
-      "message": "X-Sense WebRTC bileti ayr\u0131\u015ft\u0131r\u0131lamad\u0131."
+      "message": "X-Sense WebRTC bileti ayrıştırılamadı."
     },
     "webrtc_ticket_expired": {
-      "message": "X-Sense WebRTC biletinin s\u00fcresi doldu."
+      "message": "X-Sense WebRTC biletinin süresi doldu."
     },
     "webrtc_start_failed": {
-      "message": "X-Sense WebRTC ba\u015flat\u0131lamad\u0131: {error}"
+      "message": "X-Sense WebRTC başlatılamadı: {error}"
     },
     "force_arm_not_pending_home": {
-      "message": "Evde modu i\u00e7in bekleyen X-Sense zorla kurma i\u015flemi yok"
+      "message": "Evde modu için bekleyen X-Sense zorla kurma işlemi yok"
     },
     "force_arm_not_pending_away": {
-      "message": "D\u0131\u015far\u0131da modu i\u00e7in bekleyen X-Sense zorla kurma i\u015flemi yok"
+      "message": "Dışarıda modu için bekleyen X-Sense zorla kurma işlemi yok"
     },
     "mqtt_subscription_rejected": {
-      "message": "MQTT aboneli\u011fi reddedildi."
+      "message": "MQTT aboneliği reddedildi."
     },
     "fire_drill_firmware_required": {
-      "message": "Yang\u0131n alarm\u0131 tatbikat\u0131 {station} {version} veya daha yeni \u00fcr\u00fcn yaz\u0131l\u0131m\u0131 gerektirir."
+      "message": "Yangın alarmı tatbikatı {station} {version} veya daha yeni ürün yazılımı gerektirir."
     },
     "broker_firmware_required": {
-      "message": "Yerel MQTT, SBS50 {version} veya daha yeni \u00fcr\u00fcn yaz\u0131l\u0131m\u0131 gerektirir."
+      "message": "Yerel MQTT, SBS50 {version} veya daha yeni ürün yazılımı gerektirir."
     },
     "cloud_command_local_only": {
-      "message": "Yang\u0131n alarm\u0131 tatbikat\u0131 bir bulut komutudur ve yaln\u0131zca yerel MQTT modunda kullan\u0131lamaz."
+      "message": "Yangın alarmı tatbikatı bir bulut komutudur ve yalnızca yerel MQTT modunda kullanılamaz."
     },
     "mute_co_state_unsafe": {
-      "message": "Bildirilen CO durumunda {model} alarm\u0131 susturulamaz."
+      "message": "Bildirilen CO durumunda {model} alarmı susturulamaz."
     }
   },
   "selector": {
@@ -1074,63 +1074,63 @@
     },
     "recording_cache_mode": {
       "options": {
-        "playback_only": "Yaln\u0131zca oynatma",
-        "retained": "Yerel kay\u0131tlar\u0131 sakla"
+        "playback_only": "Yalnızca oynatma",
+        "retained": "Yerel kayıtları sakla"
       }
     },
     "force_arm_mode": {
       "options": {
         "home": "Evde",
-        "away": "D\u0131\u015far\u0131da"
+        "away": "Dışarıda"
       }
     },
     "drill_alarm_type": {
       "options": {
         "smoke": "Duman",
-        "co": "Karbonmonoksit alarm\u0131 tatbikat\u0131",
-        "gas": "Gaz alarm\u0131 tatbikat\u0131"
+        "co": "Karbonmonoksit alarmı tatbikatı",
+        "gas": "Gaz alarmı tatbikatı"
       }
     }
   },
   "services": {
     "start_fire_drill": {
-      "name": "Yang\u0131n tatbikat\u0131n\u0131 ba\u015flat",
-      "description": "Uyumlu bir dedekt\u00f6r \u00fczerinden tatbikat ba\u015flat\u0131r. Ba\u011fl\u0131 alarmlar \u00e7alabilir; bulut eri\u015fimi gereklidir.",
+      "name": "Yangın tatbikatını başlat",
+      "description": "Uyumlu bir dedektör üzerinden tatbikat başlatır. Bağlı alarmlar çalabilir; bulut erişimi gereklidir.",
       "fields": {
         "duration": {
-          "name": "Saniye cinsinden s\u00fcre",
-          "description": "Saniye cinsinden s\u00fcre: 30, 60, 90, 120, 180, 300."
+          "name": "Saniye cinsinden süre",
+          "description": "Saniye cinsinden süre: 30, 60, 90, 120, 180, 300."
         },
         "alarm_type": {
-          "name": "Alarm t\u00fcr\u00fc",
+          "name": "Alarm türü",
           "description": "Duman / CO / Gaz."
         }
       }
     },
     "stop_fire_drill": {
-      "name": "Yang\u0131n tatbikat\u0131n\u0131 durdur",
-      "description": "SBS50/SBS0A/Wi-Fi tatbikat\u0131n\u0131 durdurur; ger\u00e7ek duman alarm\u0131n\u0131 susturmaz.",
+      "name": "Yangın tatbikatını durdur",
+      "description": "SBS50/SBS0A/Wi-Fi tatbikatını durdurur; gerçek duman alarmını susturmaz.",
       "fields": {
         "alarm_type": {
-          "name": "Alarm t\u00fcr\u00fc"
+          "name": "Alarm türü"
         }
       }
     },
     "set_night_schedule": {
       "name": "Gece modu",
-      "description": "Gece modu: Etkinlik durumu; Ba\u015flang\u0131\u00e7 saati (HH:MM veya HHMM); Biti\u015f saati (HH:MM veya HHMM); Haftan\u0131n g\u00fcnleri (1 = Pazar, 7 = Cumartesi).",
+      "description": "Gece modu: Etkinlik durumu; Başlangıç saati (HH:MM veya HHMM); Bitiş saati (HH:MM veya HHMM); Haftanın günleri (1 = Pazar, 7 = Cumartesi).",
       "fields": {
         "enabled": {
           "name": "Etkinlik durumu"
         },
         "start_time": {
-          "name": "Ba\u015flang\u0131\u00e7 saati (HH:MM veya HHMM)"
+          "name": "Başlangıç saati (HH:MM veya HHMM)"
         },
         "end_time": {
-          "name": "Biti\u015f saati (HH:MM veya HHMM)"
+          "name": "Bitiş saati (HH:MM veya HHMM)"
         },
         "days": {
-          "name": "Haftan\u0131n g\u00fcnleri (1 = Pazar, 7 = Cumartesi)"
+          "name": "Haftanın günleri (1 = Pazar, 7 = Cumartesi)"
         }
       }
     },
@@ -1141,7 +1141,7 @@
         }
       },
       "name": "Zorla kur",
-      "description": "A\u00e7\u0131k sens\u00f6rler taraf\u0131ndan engellenen, bekleyen Evde veya D\u0131\u015far\u0131da modunda kurma iste\u011fini onaylay\u0131n. A\u00e7\u0131k sens\u00f6rler atlan\u0131r."
+      "description": "Açık sensörler tarafından engellenen, bekleyen Evde veya Dışarıda modunda kurma isteğini onaylayın. Açık sensörler atlanır."
     },
     "force_arm_now": {
       "fields": {
@@ -1149,77 +1149,77 @@
           "name": "Kurma modu"
         }
       },
-      "name": "\u015eimdi zorla kur",
-      "description": "Onay istemeden a\u00e7\u0131k sens\u00f6rleri atlayarak Evde veya D\u0131\u015far\u0131da modunda hemen kurun."
+      "name": "Şimdi zorla kur",
+      "description": "Onay istemeden açık sensörleri atlayarak Evde veya Dışarıda modunda hemen kurun."
     },
     "trigger_sos": {
-      "name": "SOS alarm\u0131n\u0131 tetikle",
-      "description": "SBS50 SOS alarm\u0131n\u0131 hemen tetikleyin."
+      "name": "SOS alarmını tetikle",
+      "description": "SBS50 SOS alarmını hemen tetikleyin."
     },
     "cancel_sos": {
-      "name": "SOS alarm\u0131n\u0131 iptal et",
-      "description": "Etkin bir SBS50 SOS alarm\u0131n\u0131 iptal edin."
+      "name": "SOS alarmını iptal et",
+      "description": "Etkin bir SBS50 SOS alarmını iptal edin."
     },
     "cancel_alarm": {
-      "name": "Etkin alarm\u0131 iptal et",
-      "description": "Etkin bir SBS50 sens\u00f6r alarm\u0131n\u0131 iptal edin."
+      "name": "Etkin alarmı iptal et",
+      "description": "Etkin bir SBS50 sensör alarmını iptal edin."
     },
     "set_sos_sound": {
       "fields": {
         "audible": {
-          "name": "Sesli SOS alarm\u0131"
+          "name": "Sesli SOS alarmı"
         }
       },
       "name": "SOS sesini ayarla",
-      "description": "SOS i\u00e7in yaln\u0131zca yan\u0131p s\u00f6nen \u0131\u015f\u0131klar\u0131n m\u0131 kullan\u0131laca\u011f\u0131n\u0131 yoksa sesli uyar\u0131n\u0131n da m\u0131 \u00e7alaca\u011f\u0131n\u0131 se\u00e7in."
+      "description": "SOS için yalnızca yanıp sönen ışıkların mı kullanılacağını yoksa sesli uyarının da mı çalacağını seçin."
     },
     "refresh_recordings": {
       "fields": {
         "entry_id": {
-          "name": "Yap\u0131land\u0131rma girdisi kimli\u011fi",
-          "description": "T\u00fcm X-Sense hesaplar\u0131na uygulamak i\u00e7in bo\u015f b\u0131rak\u0131n."
+          "name": "Yapılandırma girdisi kimliği",
+          "description": "Tüm X-Sense hesaplarına uygulamak için boş bırakın."
         }
       },
-      "name": "Kay\u0131tlar\u0131 yenile",
-      "description": "Kenar \u00e7ubu\u011fu ve Medya Taray\u0131c\u0131s\u0131 taraf\u0131ndan kullan\u0131lan kamera kay\u0131t dizinini yenileyin."
+      "name": "Kayıtları yenile",
+      "description": "Kenar çubuğu ve Medya Tarayıcısı tarafından kullanılan kamera kayıt dizinini yenileyin."
     },
     "cache_recordings": {
       "fields": {
         "entry_id": {
-          "name": "Yap\u0131land\u0131rma girdisi kimli\u011fi",
-          "description": "T\u00fcm X-Sense hesaplar\u0131na uygulamak i\u00e7in bo\u015f b\u0131rak\u0131n."
+          "name": "Yapılandırma girdisi kimliği",
+          "description": "Tüm X-Sense hesaplarına uygulamak için boş bırakın."
         }
       },
-      "name": "Kay\u0131tlar\u0131 \u00f6nbelle\u011fe al",
-      "description": "Yerel olarak saklamak i\u00e7in kamera kay\u0131tlar\u0131n\u0131 indirin. Yerel kay\u0131tlar\u0131 sakla modu gereklidir."
+      "name": "Kayıtları önbelleğe al",
+      "description": "Yerel olarak saklamak için kamera kayıtlarını indirin. Yerel kayıtları sakla modu gereklidir."
     },
     "clear_recordings_cache": {
       "fields": {
         "entry_id": {
-          "name": "Yap\u0131land\u0131rma girdisi kimli\u011fi",
-          "description": "T\u00fcm X-Sense hesaplar\u0131na uygulamak i\u00e7in bo\u015f b\u0131rak\u0131n."
+          "name": "Yapılandırma girdisi kimliği",
+          "description": "Tüm X-Sense hesaplarına uygulamak için boş bırakın."
         }
       },
-      "name": "Kay\u0131t \u00f6nbelle\u011fini temizle",
-      "description": "Yerel kay\u0131t dizinlerini, videolar\u0131 ve k\u00fc\u00e7\u00fck resimleri silin. Bulut ve SD kay\u0131tlar\u0131 de\u011fi\u015fmez."
+      "name": "Kayıt önbelleğini temizle",
+      "description": "Yerel kayıt dizinlerini, videoları ve küçük resimleri silin. Bulut ve SD kayıtları değişmez."
     },
     "query_light_schedules": {
-      "name": "I\u015f\u0131k zamanlamalar\u0131n\u0131 sorgula",
-      "description": "I\u015f\u0131k zamanlamalar\u0131n\u0131 sorgulay\u0131n. Hedef olarak SBS50 \u0131\u015f\u0131k g\u00fc\u00e7 anahtar\u0131n\u0131 se\u00e7in."
+      "name": "Işık zamanlamalarını sorgula",
+      "description": "Işık zamanlamalarını sorgulayın. Hedef olarak SBS50 ışık güç anahtarını seçin."
     },
     "create_light_schedule": {
       "fields": {
         "name": {
-          "name": "G\u00f6r\u00fcnen ad"
+          "name": "Görünen ad"
         },
         "start_time": {
-          "name": "Ba\u015flang\u0131\u00e7 saati (HH:MM veya HHMM)"
+          "name": "Başlangıç saati (HH:MM veya HHMM)"
         },
         "end_time": {
-          "name": "Biti\u015f saati (HH:MM veya HHMM)"
+          "name": "Bitiş saati (HH:MM veya HHMM)"
         },
         "week_days": {
-          "name": "Haftan\u0131n g\u00fcnleri (1 = Pazar, 7 = Cumartesi)"
+          "name": "Haftanın günleri (1 = Pazar, 7 = Cumartesi)"
         },
         "enabled": {
           "name": "Etkinlik durumu"
@@ -1228,22 +1228,22 @@
           "name": "Saat dilimi"
         }
       },
-      "name": "I\u015f\u0131k zamanlamas\u0131 olu\u015ftur",
-      "description": "I\u015f\u0131k zamanlamas\u0131 olu\u015fturun. Hedef olarak SBS50 \u0131\u015f\u0131k g\u00fc\u00e7 anahtar\u0131n\u0131 se\u00e7in."
+      "name": "Işık zamanlaması oluştur",
+      "description": "Işık zamanlaması oluşturun. Hedef olarak SBS50 ışık güç anahtarını seçin."
     },
     "update_light_schedule": {
       "fields": {
         "schedule_id": {
-          "name": "Zamanlama kimli\u011fi"
+          "name": "Zamanlama kimliği"
         },
         "start_time": {
-          "name": "Ba\u015flang\u0131\u00e7 saati (HH:MM veya HHMM)"
+          "name": "Başlangıç saati (HH:MM veya HHMM)"
         },
         "end_time": {
-          "name": "Biti\u015f saati (HH:MM veya HHMM)"
+          "name": "Bitiş saati (HH:MM veya HHMM)"
         },
         "week_days": {
-          "name": "Haftan\u0131n g\u00fcnleri (1 = Pazar, 7 = Cumartesi)"
+          "name": "Haftanın günleri (1 = Pazar, 7 = Cumartesi)"
         },
         "enabled": {
           "name": "Etkinlik durumu"
@@ -1252,49 +1252,49 @@
           "name": "Saat dilimi"
         }
       },
-      "name": "I\u015f\u0131k zamanlamas\u0131n\u0131 g\u00fcncelle",
-      "description": "I\u015f\u0131k zamanlamas\u0131n\u0131 g\u00fcncelleyin. Hedef olarak SBS50 \u0131\u015f\u0131k g\u00fc\u00e7 anahtar\u0131n\u0131 se\u00e7in."
+      "name": "Işık zamanlamasını güncelle",
+      "description": "Işık zamanlamasını güncelleyin. Hedef olarak SBS50 ışık güç anahtarını seçin."
     },
     "rename_light_schedule": {
       "fields": {
         "schedule_id": {
-          "name": "Zamanlama kimli\u011fi"
+          "name": "Zamanlama kimliği"
         },
         "name": {
-          "name": "G\u00f6r\u00fcnen ad"
+          "name": "Görünen ad"
         }
       },
-      "name": "I\u015f\u0131k zamanlamas\u0131n\u0131 yeniden adland\u0131r",
-      "description": "I\u015f\u0131k zamanlamas\u0131n\u0131 yeniden adland\u0131r\u0131n. Hedef olarak SBS50 \u0131\u015f\u0131k g\u00fc\u00e7 anahtar\u0131n\u0131 se\u00e7in."
+      "name": "Işık zamanlamasını yeniden adlandır",
+      "description": "Işık zamanlamasını yeniden adlandırın. Hedef olarak SBS50 ışık güç anahtarını seçin."
     },
     "delete_light_schedule": {
       "fields": {
         "schedule_id": {
-          "name": "Zamanlama kimli\u011fi"
+          "name": "Zamanlama kimliği"
         }
       },
-      "name": "I\u015f\u0131k zamanlamas\u0131n\u0131 sil",
-      "description": "I\u015f\u0131k zamanlamas\u0131n\u0131 silin. Hedef olarak SBS50 \u0131\u015f\u0131k g\u00fc\u00e7 anahtar\u0131n\u0131 se\u00e7in."
+      "name": "Işık zamanlamasını sil",
+      "description": "Işık zamanlamasını silin. Hedef olarak SBS50 ışık güç anahtarını seçin."
     },
     "query_mailbox_schedules": {
-      "name": "Posta hat\u0131rlat\u0131c\u0131s\u0131 (SMA0A): Query mailbox schedules",
-      "description": "Posta hat\u0131rlat\u0131c\u0131s\u0131 (SMA0A). Query schedules. Target the SMA0A Mail Notice switch."
+      "name": "Posta hatırlatıcısı (SMA0A): Query mailbox schedules",
+      "description": "Posta hatırlatıcısı (SMA0A). Query schedules. Target the SMA0A Mail Notice switch."
     },
     "create_mailbox_schedule": {
-      "name": "Posta hat\u0131rlat\u0131c\u0131s\u0131 (SMA0A): Create mailbox schedule",
-      "description": "Posta hat\u0131rlat\u0131c\u0131s\u0131 (SMA0A). Create a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "Posta hatırlatıcısı (SMA0A): Create mailbox schedule",
+      "description": "Posta hatırlatıcısı (SMA0A). Create a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "name": {
-          "name": "G\u00f6r\u00fcnen ad"
+          "name": "Görünen ad"
         },
         "start_time": {
-          "name": "Ba\u015flang\u0131\u00e7 saati (HH:MM veya HHMM)"
+          "name": "Başlangıç saati (HH:MM veya HHMM)"
         },
         "end_time": {
-          "name": "Biti\u015f saati (HH:MM veya HHMM)"
+          "name": "Bitiş saati (HH:MM veya HHMM)"
         },
         "week_days": {
-          "name": "Haftan\u0131n g\u00fcnleri (1 = Pazar, 7 = Cumartesi)"
+          "name": "Haftanın günleri (1 = Pazar, 7 = Cumartesi)"
         },
         "enabled": {
           "name": "Etkinlik durumu"
@@ -1305,20 +1305,20 @@
       }
     },
     "update_mailbox_schedule": {
-      "name": "Posta hat\u0131rlat\u0131c\u0131s\u0131 (SMA0A): Update mailbox schedule",
-      "description": "Posta hat\u0131rlat\u0131c\u0131s\u0131 (SMA0A). Update a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "Posta hatırlatıcısı (SMA0A): Update mailbox schedule",
+      "description": "Posta hatırlatıcısı (SMA0A). Update a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "schedule_id": {
-          "name": "Zamanlama kimli\u011fi"
+          "name": "Zamanlama kimliği"
         },
         "start_time": {
-          "name": "Ba\u015flang\u0131\u00e7 saati (HH:MM veya HHMM)"
+          "name": "Başlangıç saati (HH:MM veya HHMM)"
         },
         "end_time": {
-          "name": "Biti\u015f saati (HH:MM veya HHMM)"
+          "name": "Bitiş saati (HH:MM veya HHMM)"
         },
         "week_days": {
-          "name": "Haftan\u0131n g\u00fcnleri (1 = Pazar, 7 = Cumartesi)"
+          "name": "Haftanın günleri (1 = Pazar, 7 = Cumartesi)"
         },
         "enabled": {
           "name": "Etkinlik durumu"
@@ -1329,86 +1329,86 @@
       }
     },
     "rename_mailbox_schedule": {
-      "name": "Posta hat\u0131rlat\u0131c\u0131s\u0131 (SMA0A): Rename mailbox schedule",
-      "description": "Posta hat\u0131rlat\u0131c\u0131s\u0131 (SMA0A). Rename a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "Posta hatırlatıcısı (SMA0A): Rename mailbox schedule",
+      "description": "Posta hatırlatıcısı (SMA0A). Rename a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "schedule_id": {
-          "name": "Zamanlama kimli\u011fi"
+          "name": "Zamanlama kimliği"
         },
         "name": {
-          "name": "G\u00f6r\u00fcnen ad"
+          "name": "Görünen ad"
         }
       }
     },
     "delete_mailbox_schedule": {
-      "name": "Posta hat\u0131rlat\u0131c\u0131s\u0131 (SMA0A): Delete mailbox schedule",
-      "description": "Posta hat\u0131rlat\u0131c\u0131s\u0131 (SMA0A). Delete a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "Posta hatırlatıcısı (SMA0A): Delete mailbox schedule",
+      "description": "Posta hatırlatıcısı (SMA0A). Delete a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "schedule_id": {
-          "name": "Zamanlama kimli\u011fi"
+          "name": "Zamanlama kimliği"
         }
       }
     },
     "query_light_groups": {
-      "name": "I\u015f\u0131k gruplar\u0131n\u0131 sorgula",
-      "description": "I\u015f\u0131k gruplar\u0131n\u0131 sorgulay\u0131n. Hedef olarak SBS50 \u0131\u015f\u0131k g\u00fc\u00e7 anahtar\u0131n\u0131 se\u00e7in."
+      "name": "Işık gruplarını sorgula",
+      "description": "Işık gruplarını sorgulayın. Hedef olarak SBS50 ışık güç anahtarını seçin."
     },
     "create_light_group": {
       "fields": {
         "name": {
-          "name": "G\u00f6r\u00fcnen ad"
+          "name": "Görünen ad"
         }
       },
-      "name": "I\u015f\u0131k grubu olu\u015ftur",
-      "description": "I\u015f\u0131k grubu olu\u015fturun. Hedef olarak SBS50 \u0131\u015f\u0131k g\u00fc\u00e7 anahtar\u0131n\u0131 se\u00e7in."
+      "name": "Işık grubu oluştur",
+      "description": "Işık grubu oluşturun. Hedef olarak SBS50 ışık güç anahtarını seçin."
     },
     "rename_light_group": {
       "fields": {
         "group_id": {
-          "name": "Grup kimli\u011fi"
+          "name": "Grup kimliği"
         },
         "name": {
-          "name": "G\u00f6r\u00fcnen ad"
+          "name": "Görünen ad"
         }
       },
-      "name": "I\u015f\u0131k grubunu yeniden adland\u0131r",
-      "description": "I\u015f\u0131k grubunu yeniden adland\u0131r\u0131n. Hedef olarak SBS50 \u0131\u015f\u0131k g\u00fc\u00e7 anahtar\u0131n\u0131 se\u00e7in."
+      "name": "Işık grubunu yeniden adlandır",
+      "description": "Işık grubunu yeniden adlandırın. Hedef olarak SBS50 ışık güç anahtarını seçin."
     },
     "update_light_group_timer": {
       "fields": {
         "group_id": {
-          "name": "Grup kimli\u011fi"
+          "name": "Grup kimliği"
         },
         "timer": {
-          "name": "Zamanlay\u0131c\u0131 t\u00fcr\u00fc (pirTime veya appTime)"
+          "name": "Zamanlayıcı türü (pirTime veya appTime)"
         },
         "value": {
-          "name": "Zamanlay\u0131c\u0131 de\u011feri"
+          "name": "Zamanlayıcı değeri"
         }
       },
-      "name": "I\u015f\u0131k grubu zamanlay\u0131c\u0131s\u0131n\u0131 g\u00fcncelle",
-      "description": "I\u015f\u0131k grubu zamanlay\u0131c\u0131s\u0131n\u0131 g\u00fcncelleyin. Hedef olarak SBS50 \u0131\u015f\u0131k g\u00fc\u00e7 anahtar\u0131n\u0131 se\u00e7in."
+      "name": "Işık grubu zamanlayıcısını güncelle",
+      "description": "Işık grubu zamanlayıcısını güncelleyin. Hedef olarak SBS50 ışık güç anahtarını seçin."
     },
     "bind_light_group": {
       "fields": {
         "name": {
-          "name": "G\u00f6r\u00fcnen ad"
+          "name": "Görünen ad"
         },
         "device_ids": {
           "name": "Cihaz kimlikleri"
         }
       },
-      "name": "I\u015f\u0131k grubunu ba\u011fla",
-      "description": "I\u015f\u0131k grubunu ba\u011flay\u0131n. Hedef olarak SBS50 \u0131\u015f\u0131k g\u00fc\u00e7 anahtar\u0131n\u0131 se\u00e7in."
+      "name": "Işık grubunu bağla",
+      "description": "Işık grubunu bağlayın. Hedef olarak SBS50 ışık güç anahtarını seçin."
     },
     "delete_light_group": {
       "fields": {
         "group_id": {
-          "name": "Grup kimli\u011fi"
+          "name": "Grup kimliği"
         }
       },
-      "name": "I\u015f\u0131k grubunu sil",
-      "description": "I\u015f\u0131k grubunu silin. Hedef olarak SBS50 \u0131\u015f\u0131k g\u00fc\u00e7 anahtar\u0131n\u0131 se\u00e7in."
+      "name": "Işık grubunu sil",
+      "description": "Işık grubunu silin. Hedef olarak SBS50 ışık güç anahtarını seçin."
     },
     "remove_light_group_devices": {
       "fields": {
@@ -1416,41 +1416,52 @@
           "name": "Cihaz kimlikleri"
         }
       },
-      "name": "I\u015f\u0131k grubu cihazlar\u0131n\u0131 kald\u0131r",
-      "description": "I\u015f\u0131k grubu cihazlar\u0131n\u0131 kald\u0131r\u0131n. Hedef olarak SBS50 \u0131\u015f\u0131k g\u00fc\u00e7 anahtar\u0131n\u0131 se\u00e7in."
+      "name": "Işık grubu cihazlarını kaldır",
+      "description": "Işık grubu cihazlarını kaldırın. Hedef olarak SBS50 ışık güç anahtarını seçin."
     },
     "set_light_group_power": {
       "fields": {
         "group_id": {
-          "name": "Grup kimli\u011fi"
+          "name": "Grup kimliği"
         },
         "device_ids": {
-          "name": "Cihaz seri numaralar\u0131"
+          "name": "Cihaz seri numaraları"
         },
         "enabled": {
           "name": "Etkinlik durumu"
         }
       },
-      "name": "I\u015f\u0131k grubu g\u00fcc\u00fcn\u00fc ayarla",
-      "description": "I\u015f\u0131k grubu g\u00fcc\u00fcn\u00fc ayarlay\u0131n. Hedef olarak SBS50 \u0131\u015f\u0131k g\u00fc\u00e7 anahtar\u0131n\u0131 se\u00e7in."
+      "name": "Işık grubu gücünü ayarla",
+      "description": "Işık grubu gücünü ayarlayın. Hedef olarak SBS50 ışık güç anahtarını seçin."
     }
   },
   "issues": {
     "unprovided_backup_entities": {
-      "title": "\u0130\u00e7e aktar\u0131lan X-Sense varl\u0131klar\u0131n\u0131 inceleyin",
-      "description": "Bu varl\u0131klar i\u00e7e aktarma s\u0131ras\u0131nda kullan\u0131lam\u0131yordu. Ayarlar\u0131 ve ba\u015fvurular\u0131 korundu:\n\n{entities}\n\n\u0130lgili otomasyonlar\u0131, betikleri ve panolar\u0131 inceleyin. Gereksiz varl\u0131klar\u0131 Ayarlar > Cihazlar ve hizmetler > Varl\u0131klar b\u00f6l\u00fcm\u00fcnden kendiniz kald\u0131r\u0131n. Silme i\u015flemi ba\u015fvurular\u0131 g\u00fcncellemez. Hi\u00e7bir \u015fey otomatik olarak silinmez."
+      "title": "İçe aktarılan X-Sense varlıklarını inceleyin",
+      "description": "Bu varlıklar içe aktarma sırasında kullanılamıyordu. Ayarları ve başvuruları korundu:\n\n{entities}\n\nİlgili otomasyonları, betikleri ve panoları inceleyin. Gereksiz varlıkları Ayarlar > Cihazlar ve hizmetler > Varlıklar bölümünden kendiniz kaldırın. Silme işlemi başvuruları güncellemez. Hiçbir şey otomatik olarak silinmez."
+    },
+    "not_imported_devices": {
+      "title": "Remove X-Sense devices no longer imported",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Remove devices no longer imported",
+            "description": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+          }
+        }
+      }
     }
   },
   "config_panel": {
     "media": {
-      "recordings_title": "X-Sense Kay\u0131tlar\u0131",
-      "no_cached_recordings": "Hen\u00fcz \u00f6nbelle\u011fe al\u0131nm\u0131\u015f kay\u0131t bulunamad\u0131",
+      "recordings_title": "X-Sense Kayıtları",
+      "no_cached_recordings": "Henüz önbelleğe alınmış kayıt bulunamadı",
       "no_clips": "Klip yok",
-      "no_sd_cameras": "SD kart kayd\u0131n\u0131 destekleyen X-Sense kameras\u0131 bulunamad\u0131.",
-      "stale_cache": "G\u00fcncel olmayan kay\u0131t \u00f6nbelle\u011fi kullan\u0131l\u0131yor: {error}",
-      "refresh_failed": "X-Sense kay\u0131tlar\u0131 yenilenemedi: {error}",
-      "not_configured": "Hi\u00e7bir X-Sense hesab\u0131 yap\u0131land\u0131r\u0131lmad\u0131.",
-      "no_cameras_found_sentence": "Kamera bulunamad\u0131."
+      "no_sd_cameras": "SD kart kaydını destekleyen X-Sense kamerası bulunamadı.",
+      "stale_cache": "Güncel olmayan kayıt önbelleği kullanılıyor: {error}",
+      "refresh_failed": "X-Sense kayıtları yenilenemedi: {error}",
+      "not_configured": "Hiçbir X-Sense hesabı yapılandırılmadı.",
+      "no_cameras_found_sentence": "Kamera bulunamadı."
     }
   }
 }

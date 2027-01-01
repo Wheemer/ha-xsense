@@ -1,7 +1,7 @@
 {
   "config": {
     "abort": {
-      "already_configured": "Il dispositivo \u00e8 gi\u00e0 configurato",
+      "already_configured": "Il dispositivo è già configurato",
       "reauth_successful": "La riautenticazione ha avuto successo",
       "reconfigure_successful": "La riconfigurazione ha avuto successo",
       "unique_id_mismatch": "Accedi con lo stesso account X-Sense associato a questa voce."
@@ -45,28 +45,28 @@
   "options": {
     "step": {
       "init": {
-        "description": "Solo riproduzione \u00e8 la modalit\u00e0 predefinita e inoltra le registrazioni tramite Home Assistant durante la riproduzione senza conservare i clip completi. Scegli di conservare le registrazioni locali per archiviare i clip nei media di Home Assistant usando i limiti di et\u00e0 e dimensione configurati. La sincronizzazione in background funziona solo in modalit\u00e0 conservazione.",
+        "description": "Solo riproduzione è la modalità predefinita e inoltra le registrazioni tramite Home Assistant durante la riproduzione senza conservare i clip completi. Scegli di conservare le registrazioni locali per archiviare i clip nei media di Home Assistant usando i limiti di età e dimensione configurati. La sincronizzazione in background funziona solo in modalità conservazione.",
         "data": {
           "recording_media_sync_enabled": "Sincronizzazione del supporto di registrazione",
           "recording_media_sync_hours": "Intervallo di sincronizzazione in background",
           "recording_media_storage_path": "Cartella della cache di registrazione",
-          "recording_notification_quality": "Qualit\u00e0 della registrazione delle notifiche",
+          "recording_notification_quality": "Qualità della registrazione delle notifiche",
           "recording_media_days_order": "Ordine del giorno di registrazione",
           "recording_media_clips_order": "Ordine delle clip di registrazione",
           "recording_cache_retention_days": "Conservazione della cache di registrazione",
           "recording_cache_max_size_mb": "Dimensione massima della cache di registrazione",
-          "recording_cache_mode": "Modalit\u00e0 di archiviazione delle registrazioni"
+          "recording_cache_mode": "Modalità di archiviazione delle registrazioni"
         },
         "data_description": {
-          "recording_media_sync_enabled": "Memorizza automaticamente nella cache le registrazioni recenti. Ci\u00f2 utilizza lo spazio di archiviazione e potrebbe riattivare le telecamere pi\u00f9 spesso.",
-          "recording_media_sync_hours": "La frequenza con cui deve essere eseguita la normale sincronizzazione di recupero in background. Le registrazioni recenti vengono controllate ogni paio di minuti quando la sincronizzazione \u00e8 abilitata.",
+          "recording_media_sync_enabled": "Memorizza automaticamente nella cache le registrazioni recenti. Ciò utilizza lo spazio di archiviazione e potrebbe riattivare le telecamere più spesso.",
+          "recording_media_sync_hours": "La frequenza con cui deve essere eseguita la normale sincronizzazione di recupero in background. Le registrazioni recenti vengono controllate ogni paio di minuti quando la sincronizzazione è abilitata.",
           "recording_media_storage_path": "Utilizza una cartella in /media. I nuovi video e le miniature memorizzati nella cache vengono archiviati qui.",
-          "recording_notification_quality": "HD preferisce gli URL delle registrazioni a risoluzione pi\u00f9 alta. SD preferisce gli URL a risoluzione standard quando X-Sense li fornisce.",
-          "recording_media_days_order": "Scegli se i giorni pi\u00f9 nuovi o quelli pi\u00f9 vecchi verranno visualizzati per primi nel visualizzatore delle registrazioni.",
-          "recording_media_clips_order": "Scegli se le clip pi\u00f9 nuove o quelle pi\u00f9 vecchie verranno visualizzate per prime ogni giorno.",
+          "recording_notification_quality": "HD preferisce gli URL delle registrazioni a risoluzione più alta. SD preferisce gli URL a risoluzione standard quando X-Sense li fornisce.",
+          "recording_media_days_order": "Scegli se i giorni più nuovi o quelli più vecchi verranno visualizzati per primi nel visualizzatore delle registrazioni.",
+          "recording_media_clips_order": "Scegli se le clip più nuove o quelle più vecchie verranno visualizzate per prime ogni giorno.",
           "recording_cache_retention_days": "Elimina le registrazioni memorizzate nella cache locale dopo questo numero di giorni. Le registrazioni su cloud X-Sense e su scheda SD non vengono modificate.",
           "recording_cache_max_size_mb": "Dimensione massima della cache locale in MB. Quando viene raggiunto il limite, le registrazioni visualizzate meno di recente vengono rimosse per prime.",
-          "recording_cache_mode": "Solo riproduzione inoltra i contenuti HLS tramite Home Assistant su richiesta senza conservare i clip completi. La modalit\u00e0 conservazione mantiene copie locali usando i limiti indicati sotto."
+          "recording_cache_mode": "Solo riproduzione inoltra i contenuti HLS tramite Home Assistant su richiesta senza conservare i clip completi. La modalità conservazione mantiene copie locali usando i limiti indicati sotto."
         },
         "menu_options": {
           "backup": "Copia di sicurezza",
@@ -84,11 +84,11 @@
         }
       },
       "confirm_recording_media_storage_path": {
-        "description": "La cartella della cache di registrazione cambier\u00e0 da `{old_path}` a `{new_path}`. I video e le miniature esistenti memorizzati nella cache non vengono spostati automaticamente. Se desideri che le vecchie registrazioni memorizzate nella cache rimangano disponibili, sposta prima le cartelle `hls`, `videos` e `thumbs` esistenti."
+        "description": "La cartella della cache di registrazione cambierà da `{old_path}` a `{new_path}`. I video e le miniature esistenti memorizzati nella cache non vengono spostati automaticamente. Se desideri che le vecchie registrazioni memorizzate nella cache rimangano disponibili, sposta prima le cartelle `hls`, `videos` e `thumbs` esistenti."
       },
       "local_mqtt": {
         "title": "MQTT locale (SBS50)",
-        "description": "La modalit\u00e0 solo MQTT locale riguarda i rilevatori supportati di questa SBS50. I controlli e le letture disponibili solo tramite cloud non saranno disponibili; le altre stazioni e videocamere manterranno la connessione al cloud.",
+        "description": "La modalità solo MQTT locale riguarda i rilevatori supportati di questa SBS50. I controlli e le letture disponibili solo tramite cloud non saranno disponibili; le altre stazioni e videocamere manterranno la connessione al cloud.",
         "data": {
           "station": "Stazione base",
           "change_broker": "Modifica le impostazioni salvate del broker",
@@ -97,7 +97,7 @@
       },
       "local_mqtt_path": {
         "title": "MQTT locale (SBS50)",
-        "description": "Mantieni le impostazioni se la stazione pubblica gi\u00e0 sul broker di Home Assistant. Modificale solo se necessario.",
+        "description": "Mantieni le impostazioni se la stazione pubblica già sul broker di Home Assistant. Modificale solo se necessario.",
         "menu_options": {
           "local_mqtt_existing": "Usa le impostazioni esistenti",
           "local_mqtt_broker": "Modifica le impostazioni salvate del broker"
@@ -105,7 +105,7 @@
       },
       "local_mqtt_broker": {
         "title": "MQTT locale (SBS50)",
-        "description": "Usa l\u2019indirizzo IPv4 e la porta raggiungibili dall\u2019SBS50 e il suo account. Per Mosquitto, usa l\u2019indirizzo LAN dell\u2019host Home Assistant e la porta esposta nelle impostazioni di rete.",
+        "description": "Usa l’indirizzo IPv4 e la porta raggiungibili dall’SBS50 e il suo account. Per Mosquitto, usa l’indirizzo LAN dell’host Home Assistant e la porta esposta nelle impostazioni di rete.",
         "data": {
           "host": "Indirizzo IPv4 del broker",
           "port": "Porta del broker",
@@ -125,7 +125,7 @@
       },
       "local_mqtt_transport": {
         "title": "Connessione del dispositivo",
-        "description": "La modalit\u00e0 solo MQTT locale riguarda i rilevatori supportati di questa SBS50. I controlli e le letture disponibili solo tramite cloud non saranno disponibili; le altre stazioni e videocamere manterranno la connessione al cloud.",
+        "description": "La modalità solo MQTT locale riguarda i rilevatori supportati di questa SBS50. I controlli e le letture disponibili solo tramite cloud non saranno disponibili; le altre stazioni e videocamere manterranno la connessione al cloud.",
         "data": {
           "local_only": "Usa solo MQTT locale"
         }
@@ -138,14 +138,14 @@
       }
     },
     "error": {
-      "local_mqtt_unavailable": "Collega prima l\u2019integrazione MQTT di Home Assistant al broker.",
+      "local_mqtt_unavailable": "Collega prima l’integrazione MQTT di Home Assistant al broker.",
       "local_mqtt_station_not_connected": "La SBS50 non ha ancora segnalato una connessione al broker MQTT. I suoi rilevatori continuano a usare il cloud. Riprova dopo la connessione.",
-      "local_mqtt_invalid_host": "Inserisci l\u2019indirizzo IPv4 del broker, non un nome host o un URL.",
+      "local_mqtt_invalid_host": "Inserisci l’indirizzo IPv4 del broker, non un nome host o un URL.",
       "invalid_recording_media_path": "Utilizza una cartella in /media.",
       "local_mqtt_failed": "Impossibile configurare MQTT locale.",
       "local_mqtt_settings_cloud_required": "Le impostazioni di SBS50 richiedono una sessione MQTT connessa al cloud X-Sense.",
-      "local_mqtt_settings_pending": "Una modifica delle impostazioni di SBS50 \u00e8 gi\u00e0 in attesa.",
-      "local_mqtt_settings_disconnected": "La connessione MQTT al cloud X-Sense si \u00e8 interrotta prima del salvataggio delle impostazioni.",
+      "local_mqtt_settings_pending": "Una modifica delle impostazioni di SBS50 è già in attesa.",
+      "local_mqtt_settings_disconnected": "La connessione MQTT al cloud X-Sense si è interrotta prima del salvataggio delle impostazioni.",
       "local_mqtt_broker_rejected": "SBS50 ha rifiutato la configurazione del broker.",
       "local_mqtt_broker_unconfirmed": "SBS50 non ha confermato le impostazioni del broker o la connessione.",
       "local_mqtt_broker_firmware_required": "MQTT locale richiede il firmware SBS50 1.7.0 o successivo.",
@@ -153,10 +153,10 @@
     },
     "abort": {
       "local_mqtt_existing": "Le impostazioni della stazione sono rimaste invariate. Nella connessione del dispositivo puoi scegliere solo MQTT locale per i rilevatori compatibili.",
-      "local_mqtt_unavailable": "Collega prima l\u2019integrazione MQTT di Home Assistant al broker.",
+      "local_mqtt_unavailable": "Collega prima l’integrazione MQTT di Home Assistant al broker.",
       "local_mqtt_station_not_connected": "La SBS50 non ha ancora segnalato una connessione al broker MQTT. I suoi rilevatori continuano a usare il cloud. Riprova dopo la connessione.",
       "no_options": "Non sono presenti opzioni configurabili per questo account X-Sense.",
-      "local_mqtt_configured": "Impostazioni inviate; verifica la connessione nell\u2019app X-Sense.",
+      "local_mqtt_configured": "Impostazioni inviate; verifica la connessione nell’app X-Sense.",
       "cannot_connect": "Impossibile connettersi",
       "invalid_auth": "Autenticazione non valida"
     }
@@ -424,7 +424,7 @@
         "name": "Stato scheda SD"
       },
       "camera_sd_card_total": {
-        "name": "Capacit\u00e0 totale scheda SD"
+        "name": "Capacità totale scheda SD"
       },
       "camera_sd_card_used": {
         "name": "Spazio usato scheda SD"
@@ -460,7 +460,7 @@
         "name": "Intervallo PIR"
       },
       "pir_sensitivity": {
-        "name": "Sensibilit\u00e0 del sensore"
+        "name": "Sensibilità del sensore"
       },
       "silence_time": {
         "name": "Ora di silenziamento"
@@ -526,7 +526,7 @@
         "name": "Categoria"
       },
       "safe_mode": {
-        "name": "Modalit\u00e0 di sicurezza"
+        "name": "Modalità di sicurezza"
       }
     },
     "number": {
@@ -552,7 +552,7 @@
         "name": "Calibrazione della temperatura"
       },
       "humidity_adjustment": {
-        "name": "Calibrazione dell'umidit\u00e0 relativa"
+        "name": "Calibrazione dell'umidità relativa"
       },
       "warning_period": {
         "name": "Periodo di avvertimento"
@@ -564,10 +564,10 @@
         "name": "Intervallo di temperatura massimo"
       },
       "humidity_min": {
-        "name": "Intervallo di umidit\u00e0 relativa minimo"
+        "name": "Intervallo di umidità relativa minimo"
       },
       "humidity_max": {
-        "name": "Intervallo di umidit\u00e0 relativa massimo"
+        "name": "Intervallo di umidità relativa massimo"
       },
       "temperature_comfort_min": {
         "name": "Temperatura di comfort minima"
@@ -576,22 +576,22 @@
         "name": "Temperatura di comfort massima"
       },
       "humidity_comfort_min": {
-        "name": "Comfort Umidit\u00e0 Minima"
+        "name": "Comfort Umidità Minima"
       },
       "humidity_comfort_max": {
-        "name": "Comfort Umidit\u00e0 Massima"
+        "name": "Comfort Umidità Massima"
       },
       "detection_sensitivity": {
-        "name": "Sensibilit\u00e0 di rilevamento"
+        "name": "Sensibilità di rilevamento"
       },
       "driveway_sensitivity": {
-        "name": "Sensibilit\u00e0 del sensore"
+        "name": "Sensibilità del sensore"
       },
       "trigger_brightness": {
-        "name": "Attiva la luminosit\u00e0"
+        "name": "Attiva la luminosità"
       },
       "standby_brightness": {
-        "name": "Luminosit\u00e0 in standby"
+        "name": "Luminosità in standby"
       },
       "camera_alarm_volume": {
         "name": "Volume dell'allarme"
@@ -606,10 +606,10 @@
         "name": "Durata allarme"
       },
       "camera_night_threshold": {
-        "name": "Sensibilit\u00e0 visione notturna"
+        "name": "Sensibilità visione notturna"
       },
       "camera_cry_detection_level": {
-        "name": "Sensibilit\u00e0 rilevamento pianto"
+        "name": "Sensibilità rilevamento pianto"
       },
       "camera_cooldown": {
         "name": "Intervallo tra registrazioni"
@@ -641,16 +641,16 @@
         "name": "Intervallo di segnalazione dei dati"
       },
       "temperature_unit": {
-        "name": "Unit\u00e0 di temperatura"
+        "name": "Unità di temperatura"
       },
       "radon_unit": {
-        "name": "Unit\u00e0 Radon"
+        "name": "Unità Radon"
       },
       "comfort_type": {
         "name": "Personalizza i livelli di comfort"
       },
       "led_brightness": {
-        "name": "Luminosit\u00e0 del LED"
+        "name": "Luminosità del LED"
       },
       "light_motion_on_time": {
         "name": "Durata della luce automatica"
@@ -668,7 +668,7 @@
         "name": "Risoluzione registrazione"
       },
       "camera_motion_sensitivity": {
-        "name": "Sensibilit\u00e0 di rilevamento",
+        "name": "Sensibilità di rilevamento",
         "state": {
           "high": "Alta",
           "medium": "Media",
@@ -689,7 +689,7 @@
         "name": "Tracciamento movimento"
       },
       "camera_night_vision_mode": {
-        "name": "Modalit\u00e0 visione notturna"
+        "name": "Modalità visione notturna"
       },
       "camera_cooldown": {
         "name": "Intervallo tra registrazioni cloud"
@@ -706,7 +706,7 @@
     },
     "switch": {
       "xcg_night_mode": {
-        "name": "Modalit\u00e0 notturna"
+        "name": "Modalità notturna"
       },
       "led_light": {
         "name": "Indicatore LED"
@@ -805,7 +805,7 @@
         "name": "Allarme in caso di rimozione"
       },
       "camera_sleep": {
-        "name": "Modalit\u00e0 sospensione"
+        "name": "Modalità sospensione"
       },
       "camera_ai_notification_person": {
         "name": "Notifica AI: persona"
@@ -850,7 +850,7 @@
         "name": "Allarme bassa temperatura"
       },
       "radon_alarm_enabled": {
-        "name": "Modalit\u00e0 avviso radon"
+        "name": "Modalità avviso radon"
       },
       "motion_walk_test": {
         "name": "Test di movimento camminando"
@@ -864,37 +864,37 @@
   },
   "exceptions": {
     "station_unavailable": {
-      "message": "La stazione X-Sense non \u00e8 pi\u00f9 disponibile"
+      "message": "La stazione X-Sense non è più disponibile"
     },
     "entity_unavailable": {
-      "message": "L'entit\u00e0 X-Sense non \u00e8 pi\u00f9 disponibile"
+      "message": "L'entità X-Sense non è più disponibile"
     },
     "mqtt_not_connected": {
-      "message": "X-Sense MQTT non \u00e8 connesso"
+      "message": "X-Sense MQTT non è connesso"
     },
     "safe_mode_publish_failed": {
-      "message": "Impossibile pubblicare il comando della modalit\u00e0 di sicurezza X-Sense"
+      "message": "Impossibile pubblicare il comando della modalità di sicurezza X-Sense"
     },
     "force_arm_not_pending": {
-      "message": "Non \u00e8 in attesa alcun inserimento forzato X-Sense per la modalit\u00e0 {mode}"
+      "message": "Non è in attesa alcun inserimento forzato X-Sense per la modalità {mode}"
     },
     "cooldown_state_unknown": {
-      "message": "Lo stato di attivazione dell'intervallo tra registrazioni X-Sense \u00e8 sconosciuto"
+      "message": "Lo stato di attivazione dell'intervallo tra registrazioni X-Sense è sconosciuto"
     },
     "unsupported_option": {
-      "message": "{option} non \u00e8 un'opzione X-Sense supportata"
+      "message": "{option} non è un'opzione X-Sense supportata"
     },
     "select_not_writable": {
       "message": "Impossibile modificare la selezione X-Sense"
     },
     "invalid_radon_threshold": {
-      "message": "La soglia radon X-Sense non \u00e8 valida"
+      "message": "La soglia radon X-Sense non è valida"
     },
     "range_pair_missing": {
       "message": "Manca il valore abbinato nell'impostazione dell'intervallo X-Sense"
     },
     "minimum_greater_than_maximum": {
-      "message": "Il minimo X-Sense non pu\u00f2 essere maggiore del massimo"
+      "message": "Il minimo X-Sense non può essere maggiore del massimo"
     },
     "light_power_switch_required": {
       "message": "X-Sense {service} richiede un interruttore di alimentazione della luce"
@@ -909,7 +909,7 @@
       "message": "L'orario della programmazione X-Sense deve essere in formato HH:MM o HHMM"
     },
     "schedule_time_out_of_range": {
-      "message": "L'orario della programmazione X-Sense \u00e8 fuori intervallo"
+      "message": "L'orario della programmazione X-Sense è fuori intervallo"
     },
     "schedule_weekday_required": {
       "message": "La programmazione X-Sense deve includere almeno un giorno della settimana"
@@ -933,19 +933,19 @@
       "message": "Impossibile memorizzare nella cache {failed} registrazioni. Sono state scaricate {downloaded} registrazioni."
     },
     "force_arm_invalid_link": {
-      "message": "Questo collegamento per l'inserimento forzato X-Sense non \u00e8 valido."
+      "message": "Questo collegamento per l'inserimento forzato X-Sense non è valido."
     },
     "force_arm_request_failed": {
-      "message": "La richiesta di inserimento forzato X-Sense non \u00e8 riuscita."
+      "message": "La richiesta di inserimento forzato X-Sense non è riuscita."
     },
     "settings_cloud_required": {
       "message": "Le impostazioni di {device} richiedono una sessione MQTT connessa al cloud X-Sense."
     },
     "settings_pending": {
-      "message": "Una modifica delle impostazioni di {device} \u00e8 gi\u00e0 in attesa."
+      "message": "Una modifica delle impostazioni di {device} è già in attesa."
     },
     "settings_disconnected": {
-      "message": "La connessione MQTT al cloud X-Sense si \u00e8 interrotta prima del salvataggio delle impostazioni."
+      "message": "La connessione MQTT al cloud X-Sense si è interrotta prima del salvataggio delle impostazioni."
     },
     "broker_rejected": {
       "message": "SBS50 ha rifiutato la configurazione del broker."
@@ -957,19 +957,19 @@
       "message": "Le programmazioni notturne dei dispositivi associati richiedono X-Sense MQTT."
     },
     "night_schedule_pending": {
-      "message": "Una modifica della programmazione notturna \u00e8 gi\u00e0 in attesa."
+      "message": "Una modifica della programmazione notturna è già in attesa."
     },
     "night_schedule_unconfirmed": {
       "message": "Il rilevatore non ha confermato la programmazione notturna."
     },
     "setting_unconfirmed": {
-      "message": "{device} non ha confermato la modifica dell\u2019impostazione."
+      "message": "{device} non ha confermato la modifica dell’impostazione."
     },
     "invalid_sbs0a_setting": {
       "message": "Impostazione SBS0A non valida."
     },
     "local_control_unavailable": {
-      "message": "Il controllo MQTT locale corrispondente non \u00e8 disponibile."
+      "message": "Il controllo MQTT locale corrispondente non è disponibile."
     },
     "media_no_camera": {
       "message": "Le registrazioni X-Sense non sono disponibili senza una videocamera supportata."
@@ -987,13 +987,13 @@
       "message": "Identificativo della registrazione X-Sense non valido."
     },
     "media_waiting_sync": {
-      "message": "La registrazione X-Sense \u00e8 in attesa della sincronizzazione in background."
+      "message": "La registrazione X-Sense è in attesa della sincronizzazione in background."
     },
     "media_playback_url_missing": {
-      "message": "L\u2019URL di riproduzione della registrazione X-Sense non \u00e8 disponibile."
+      "message": "L’URL di riproduzione della registrazione X-Sense non è disponibile."
     },
     "media_cached_unavailable": {
-      "message": "La registrazione in cache non \u00e8 pi\u00f9 disponibile."
+      "message": "La registrazione in cache non è più disponibile."
     },
     "media_direct_url_missing": {
       "message": "La registrazione X-Sense non includeva un URL multimediale diretto."
@@ -1026,31 +1026,31 @@
       "message": "Impossibile interpretare il ticket X-Sense WebRTC."
     },
     "webrtc_ticket_expired": {
-      "message": "Il ticket X-Sense WebRTC \u00e8 scaduto."
+      "message": "Il ticket X-Sense WebRTC è scaduto."
     },
     "webrtc_start_failed": {
       "message": "Avvio di X-Sense WebRTC non riuscito: {error}"
     },
     "force_arm_not_pending_home": {
-      "message": "Non \u00e8 in attesa alcun inserimento forzato X-Sense per la modalit\u00e0 In casa"
+      "message": "Non è in attesa alcun inserimento forzato X-Sense per la modalità In casa"
     },
     "force_arm_not_pending_away": {
-      "message": "Non \u00e8 in attesa alcun inserimento forzato X-Sense per la modalit\u00e0 Fuori casa"
+      "message": "Non è in attesa alcun inserimento forzato X-Sense per la modalità Fuori casa"
     },
     "mqtt_subscription_rejected": {
       "message": "Sottoscrizione MQTT rifiutata."
     },
     "fire_drill_firmware_required": {
-      "message": "L\u2019esercitazione antincendio richiede il firmware {station} {version} o successivo."
+      "message": "L’esercitazione antincendio richiede il firmware {station} {version} o successivo."
     },
     "broker_firmware_required": {
       "message": "MQTT locale richiede il firmware SBS50 {version} o successivo."
     },
     "cloud_command_local_only": {
-      "message": "L\u2019esercitazione antincendio \u00e8 un comando cloud, non disponibile in modalit\u00e0 solo MQTT locale."
+      "message": "L’esercitazione antincendio è un comando cloud, non disponibile in modalità solo MQTT locale."
     },
     "mute_co_state_unsafe": {
-      "message": "L\u2019allarme di {model} non pu\u00f2 essere silenziato con lo stato CO segnalato."
+      "message": "L’allarme di {model} non può essere silenziato con lo stato CO segnalato."
     }
   },
   "selector": {
@@ -1095,7 +1095,7 @@
   "services": {
     "start_fire_drill": {
       "name": "Avvia esercitazione antincendio",
-      "description": "Avvia un\u2019esercitazione tramite un rilevatore compatibile. Possono suonare gli allarmi collegati; \u00e8 necessario l\u2019accesso al cloud.",
+      "description": "Avvia un’esercitazione tramite un rilevatore compatibile. Possono suonare gli allarmi collegati; è necessario l’accesso al cloud.",
       "fields": {
         "duration": {
           "name": "Durata in secondi",
@@ -1109,7 +1109,7 @@
     },
     "stop_fire_drill": {
       "name": "Ferma esercitazione antincendio",
-      "description": "Ferma l\u2019esercitazione SBS50/SBS0A/Wi-Fi, senza silenziare un vero allarme fumo.",
+      "description": "Ferma l’esercitazione SBS50/SBS0A/Wi-Fi, senza silenziare un vero allarme fumo.",
       "fields": {
         "alarm_type": {
           "name": "Tipo di allarme"
@@ -1117,8 +1117,8 @@
       }
     },
     "set_night_schedule": {
-      "name": "Modalit\u00e0 notturna",
-      "description": "Modalit\u00e0 notturna: Stato di abilitazione; Ora di inizio (HH:MM o HHMM); Ora di fine (HH:MM o HHMM); Giorni della settimana (1 = domenica, 7 = sabato).",
+      "name": "Modalità notturna",
+      "description": "Modalità notturna: Stato di abilitazione; Ora di inizio (HH:MM o HHMM); Ora di fine (HH:MM o HHMM); Giorni della settimana (1 = domenica, 7 = sabato).",
       "fields": {
         "enabled": {
           "name": "Stato di abilitazione"
@@ -1136,19 +1136,19 @@
     },
     "force_arm": {
       "name": "Inserimento forzato",
-      "description": "Conferma una richiesta di inserimento in modalit\u00e0 In casa o Fuori casa in attesa, bloccata da sensori aperti. I sensori aperti vengono esclusi.",
+      "description": "Conferma una richiesta di inserimento in modalità In casa o Fuori casa in attesa, bloccata da sensori aperti. I sensori aperti vengono esclusi.",
       "fields": {
         "mode": {
-          "name": "Modalit\u00e0 di inserimento"
+          "name": "Modalità di inserimento"
         }
       }
     },
     "force_arm_now": {
       "name": "Inserimento forzato immediato",
-      "description": "Inserisce immediatamente l'allarme in modalit\u00e0 In casa o Fuori casa, escludendo i sensori aperti senza richiedere conferma.",
+      "description": "Inserisce immediatamente l'allarme in modalità In casa o Fuori casa, escludendo i sensori aperti senza richiedere conferma.",
       "fields": {
         "mode": {
-          "name": "Modalit\u00e0 di inserimento"
+          "name": "Modalità di inserimento"
         }
       }
     },
@@ -1185,7 +1185,7 @@
     },
     "cache_recordings": {
       "name": "Memorizza registrazioni nella cache",
-      "description": "Scarica le registrazioni della telecamera per conservarle localmente. Richiede la modalit\u00e0 Conserva le registrazioni locali.",
+      "description": "Scarica le registrazioni della telecamera per conservarle localmente. Richiede la modalità Conserva le registrazioni locali.",
       "fields": {
         "entry_id": {
           "name": "ID della voce di configurazione",
@@ -1437,8 +1437,19 @@
   },
   "issues": {
     "unprovided_backup_entities": {
-      "title": "Controlla le entit\u00e0 X-Sense importate",
-      "description": "Queste entit\u00e0 non erano disponibili durante l\u2019importazione. Le impostazioni e i riferimenti sono stati conservati:\n\n{entities}\n\nControlla automazioni, script e dashboard collegati. Rimuovi manualmente le entit\u00e0 non necessarie da Impostazioni > Dispositivi e servizi > Entit\u00e0. L\u2019eliminazione non aggiorna i riferimenti. Nulla viene eliminato automaticamente."
+      "title": "Controlla le entità X-Sense importate",
+      "description": "Queste entità non erano disponibili durante l’importazione. Le impostazioni e i riferimenti sono stati conservati:\n\n{entities}\n\nControlla automazioni, script e dashboard collegati. Rimuovi manualmente le entità non necessarie da Impostazioni > Dispositivi e servizi > Entità. L’eliminazione non aggiorna i riferimenti. Nulla viene eliminato automaticamente."
+    },
+    "not_imported_devices": {
+      "title": "Remove X-Sense devices no longer imported",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Remove devices no longer imported",
+            "description": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+          }
+        }
+      }
     }
   },
   "config_panel": {

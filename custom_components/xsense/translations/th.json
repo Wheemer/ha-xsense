@@ -1,1056 +1,1056 @@
 {
   "config": {
     "abort": {
-      "already_configured": "\u0e2d\u0e38\u0e1b\u0e01\u0e23\u0e13\u0e4c\u0e44\u0e14\u0e49\u0e23\u0e31\u0e1a\u0e01\u0e32\u0e23\u0e01\u0e33\u0e2b\u0e19\u0e14\u0e04\u0e48\u0e32\u0e41\u0e25\u0e49\u0e27",
-      "reauth_successful": "\u0e01\u0e32\u0e23\u0e15\u0e23\u0e27\u0e08\u0e2a\u0e2d\u0e1a\u0e2a\u0e34\u0e17\u0e18\u0e34\u0e4c\u0e0b\u0e49\u0e33\u0e2a\u0e33\u0e40\u0e23\u0e47\u0e08\u0e41\u0e25\u0e49\u0e27",
-      "reconfigure_successful": "\u0e01\u0e32\u0e23\u0e01\u0e33\u0e2b\u0e19\u0e14\u0e04\u0e48\u0e32\u0e43\u0e2b\u0e21\u0e48\u0e2a\u0e33\u0e40\u0e23\u0e47\u0e08\u0e41\u0e25\u0e49\u0e27",
-      "unique_id_mismatch": "\u0e25\u0e07\u0e0a\u0e37\u0e48\u0e2d\u0e40\u0e02\u0e49\u0e32\u0e43\u0e0a\u0e49\u0e14\u0e49\u0e27\u0e22\u0e1a\u0e31\u0e0d\u0e0a\u0e35 X-Sense \u0e40\u0e14\u0e35\u0e22\u0e27\u0e01\u0e31\u0e1a\u0e17\u0e35\u0e48\u0e43\u0e0a\u0e49\u0e43\u0e19\u0e23\u0e32\u0e22\u0e01\u0e32\u0e23\u0e19\u0e35\u0e49"
+      "already_configured": "อุปกรณ์ได้รับการกำหนดค่าแล้ว",
+      "reauth_successful": "การตรวจสอบสิทธิ์ซ้ำสำเร็จแล้ว",
+      "reconfigure_successful": "การกำหนดค่าใหม่สำเร็จแล้ว",
+      "unique_id_mismatch": "ลงชื่อเข้าใช้ด้วยบัญชี X-Sense เดียวกับที่ใช้ในรายการนี้"
     },
     "error": {
-      "cannot_connect": "\u0e44\u0e21\u0e48\u0e2a\u0e32\u0e21\u0e32\u0e23\u0e16\u0e40\u0e0a\u0e37\u0e48\u0e2d\u0e21\u0e15\u0e48\u0e2d\u0e44\u0e14\u0e49",
-      "invalid_auth": "\u0e01\u0e32\u0e23\u0e23\u0e31\u0e1a\u0e23\u0e2d\u0e07\u0e04\u0e27\u0e32\u0e21\u0e16\u0e39\u0e01\u0e15\u0e49\u0e2d\u0e07\u0e44\u0e21\u0e48\u0e16\u0e39\u0e01\u0e15\u0e49\u0e2d\u0e07",
-      "unknown": "\u0e02\u0e49\u0e2d\u0e1c\u0e34\u0e14\u0e1e\u0e25\u0e32\u0e14\u0e17\u0e35\u0e48\u0e44\u0e21\u0e48\u0e04\u0e32\u0e14\u0e04\u0e34\u0e14",
-      "house_required": "\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e19\u0e49\u0e2d\u0e22\u0e2b\u0e19\u0e36\u0e48\u0e07\u0e1a\u0e49\u0e32\u0e19"
+      "cannot_connect": "ไม่สามารถเชื่อมต่อได้",
+      "invalid_auth": "การรับรองความถูกต้องไม่ถูกต้อง",
+      "unknown": "ข้อผิดพลาดที่ไม่คาดคิด",
+      "house_required": "เลือกอย่างน้อยหนึ่งบ้าน"
     },
     "step": {
       "reauth_confirm": {
-        "description": "\u0e25\u0e07\u0e0a\u0e37\u0e48\u0e2d\u0e40\u0e02\u0e49\u0e32\u0e43\u0e0a\u0e49\u0e2d\u0e35\u0e01\u0e04\u0e23\u0e31\u0e49\u0e07\u0e14\u0e49\u0e27\u0e22\u0e1a\u0e31\u0e0d\u0e0a\u0e35 X-Sense \u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13",
+        "description": "ลงชื่อเข้าใช้อีกครั้งด้วยบัญชี X-Sense ของคุณ",
         "data": {
           "email": "E-mail",
-          "password": "\u0e23\u0e2b\u0e31\u0e2a\u0e1c\u0e48\u0e32\u0e19"
+          "password": "รหัสผ่าน"
         }
       },
       "reconfigure": {
-        "description": "\u0e2d\u0e31\u0e1b\u0e40\u0e14\u0e15\u0e1a\u0e31\u0e0d\u0e0a\u0e35 X-Sense \u0e17\u0e35\u0e48\u0e43\u0e0a\u0e49\u0e42\u0e14\u0e22\u0e01\u0e32\u0e23\u0e23\u0e27\u0e21\u0e23\u0e30\u0e1a\u0e1a\u0e19\u0e35\u0e49",
+        "description": "อัปเดตบัญชี X-Sense ที่ใช้โดยการรวมระบบนี้",
         "data": {
           "email": "E-mail",
-          "password": "\u0e23\u0e2b\u0e31\u0e2a\u0e1c\u0e48\u0e32\u0e19"
+          "password": "รหัสผ่าน"
         }
       },
       "user": {
-        "description": "\u0e25\u0e07\u0e0a\u0e37\u0e48\u0e2d\u0e40\u0e02\u0e49\u0e32\u0e43\u0e0a\u0e49\u0e14\u0e49\u0e27\u0e22\u0e1a\u0e31\u0e0d\u0e0a\u0e35 X-Sense \u0e02\u0e2d\u0e07\u0e04\u0e38\u0e13",
+        "description": "ลงชื่อเข้าใช้ด้วยบัญชี X-Sense ของคุณ",
         "data": {
           "email": "E-mail",
-          "password": "\u0e23\u0e2b\u0e31\u0e2a\u0e1c\u0e48\u0e32\u0e19"
+          "password": "รหัสผ่าน"
         }
       },
       "houses": {
         "data": {
-          "house_ids": "\u0e1a\u0e49\u0e32\u0e19"
+          "house_ids": "บ้าน"
         },
-        "description": "\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e1a\u0e49\u0e32\u0e19 X-Sense \u0e17\u0e35\u0e48\u0e08\u0e30\u0e43\u0e2b\u0e49\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19\u0e44\u0e14\u0e49\u0e43\u0e19 Home Assistant"
+        "description": "เลือกบ้าน X-Sense ที่จะให้ใช้งานได้ใน Home Assistant"
       }
     }
   },
   "options": {
     "step": {
       "init": {
-        "description": "\u0e04\u0e48\u0e32\u0e40\u0e23\u0e34\u0e48\u0e21\u0e15\u0e49\u0e19\u0e04\u0e37\u0e2d\u0e40\u0e25\u0e48\u0e19\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e40\u0e14\u0e35\u0e22\u0e27 \u0e42\u0e14\u0e22\u0e2a\u0e48\u0e07\u0e01\u0e32\u0e23\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e1c\u0e48\u0e32\u0e19 Home Assistant \u0e23\u0e30\u0e2b\u0e27\u0e48\u0e32\u0e07\u0e40\u0e25\u0e48\u0e19\u0e42\u0e14\u0e22\u0e44\u0e21\u0e48\u0e40\u0e01\u0e47\u0e1a\u0e04\u0e25\u0e34\u0e1b\u0e09\u0e1a\u0e31\u0e1a\u0e40\u0e15\u0e47\u0e21 \u0e40\u0e25\u0e37\u0e2d\u0e01\u0e40\u0e01\u0e47\u0e1a\u0e01\u0e32\u0e23\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e43\u0e19\u0e40\u0e04\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e04\u0e25\u0e34\u0e1b\u0e44\u0e27\u0e49\u0e43\u0e19\u0e2a\u0e37\u0e48\u0e2d\u0e02\u0e2d\u0e07 Home Assistant \u0e15\u0e32\u0e21\u0e02\u0e35\u0e14\u0e08\u0e33\u0e01\u0e31\u0e14\u0e2d\u0e32\u0e22\u0e38\u0e41\u0e25\u0e30\u0e02\u0e19\u0e32\u0e14\u0e17\u0e35\u0e48\u0e15\u0e31\u0e49\u0e07\u0e44\u0e27\u0e49 \u0e01\u0e32\u0e23\u0e0b\u0e34\u0e07\u0e04\u0e4c\u0e40\u0e1a\u0e37\u0e49\u0e2d\u0e07\u0e2b\u0e25\u0e31\u0e07\u0e17\u0e33\u0e07\u0e32\u0e19\u0e40\u0e09\u0e1e\u0e32\u0e30\u0e43\u0e19\u0e42\u0e2b\u0e21\u0e14\u0e40\u0e01\u0e47\u0e1a\u0e23\u0e31\u0e01\u0e29\u0e32",
+        "description": "ค่าเริ่มต้นคือเล่นอย่างเดียว โดยส่งการบันทึกผ่าน Home Assistant ระหว่างเล่นโดยไม่เก็บคลิปฉบับเต็ม เลือกเก็บการบันทึกในเครื่องเพื่อบันทึกคลิปไว้ในสื่อของ Home Assistant ตามขีดจำกัดอายุและขนาดที่ตั้งไว้ การซิงค์เบื้องหลังทำงานเฉพาะในโหมดเก็บรักษา",
         "data": {
-          "recording_media_sync_enabled": "\u0e0b\u0e34\u0e07\u0e04\u0e4c\u0e2a\u0e37\u0e48\u0e2d\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01",
-          "recording_media_sync_hours": "\u0e0a\u0e48\u0e27\u0e07\u0e40\u0e27\u0e25\u0e32\u0e01\u0e32\u0e23\u0e0b\u0e34\u0e07\u0e04\u0e4c\u0e1e\u0e37\u0e49\u0e19\u0e2b\u0e25\u0e31\u0e07",
-          "recording_media_storage_path": "\u0e42\u0e1f\u0e25\u0e40\u0e14\u0e2d\u0e23\u0e4c\u0e41\u0e04\u0e0a\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01",
-          "recording_notification_quality": "\u0e04\u0e38\u0e13\u0e20\u0e32\u0e1e\u0e01\u0e32\u0e23\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e01\u0e32\u0e23\u0e41\u0e08\u0e49\u0e07\u0e40\u0e15\u0e37\u0e2d\u0e19",
-          "recording_media_days_order": "\u0e25\u0e33\u0e14\u0e31\u0e1a\u0e27\u0e31\u0e19\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01",
-          "recording_media_clips_order": "\u0e25\u0e33\u0e14\u0e31\u0e1a\u0e01\u0e32\u0e23\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e04\u0e25\u0e34\u0e1b",
-          "recording_cache_retention_days": "\u0e01\u0e32\u0e23\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e01\u0e32\u0e23\u0e40\u0e01\u0e47\u0e1a\u0e23\u0e31\u0e01\u0e29\u0e32\u0e41\u0e04\u0e0a",
-          "recording_cache_max_size_mb": "\u0e02\u0e19\u0e32\u0e14\u0e41\u0e04\u0e0a\u0e01\u0e32\u0e23\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e2a\u0e39\u0e07\u0e2a\u0e38\u0e14",
-          "recording_cache_mode": "\u0e42\u0e2b\u0e21\u0e14\u0e08\u0e31\u0e14\u0e40\u0e01\u0e47\u0e1a\u0e01\u0e32\u0e23\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01"
+          "recording_media_sync_enabled": "ซิงค์สื่อบันทึก",
+          "recording_media_sync_hours": "ช่วงเวลาการซิงค์พื้นหลัง",
+          "recording_media_storage_path": "โฟลเดอร์แคชบันทึก",
+          "recording_notification_quality": "คุณภาพการบันทึกการแจ้งเตือน",
+          "recording_media_days_order": "ลำดับวันบันทึก",
+          "recording_media_clips_order": "ลำดับการบันทึกคลิป",
+          "recording_cache_retention_days": "การบันทึกการเก็บรักษาแคช",
+          "recording_cache_max_size_mb": "ขนาดแคชการบันทึกสูงสุด",
+          "recording_cache_mode": "โหมดจัดเก็บการบันทึก"
         },
         "data_description": {
-          "recording_media_sync_enabled": "\u0e41\u0e04\u0e0a\u0e01\u0e32\u0e23\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e25\u0e48\u0e32\u0e2a\u0e38\u0e14\u0e42\u0e14\u0e22\u0e2d\u0e31\u0e15\u0e42\u0e19\u0e21\u0e31\u0e15\u0e34 \u0e01\u0e32\u0e23\u0e14\u0e33\u0e40\u0e19\u0e34\u0e19\u0e01\u0e32\u0e23\u0e19\u0e35\u0e49\u0e43\u0e0a\u0e49\u0e1e\u0e37\u0e49\u0e19\u0e17\u0e35\u0e48\u0e40\u0e01\u0e47\u0e1a\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e41\u0e25\u0e30\u0e2d\u0e32\u0e08\u0e1b\u0e25\u0e38\u0e01\u0e01\u0e25\u0e49\u0e2d\u0e07\u0e44\u0e14\u0e49\u0e1a\u0e48\u0e2d\u0e22\u0e02\u0e36\u0e49\u0e19",
-          "recording_media_sync_hours": "\u0e04\u0e27\u0e23\u0e23\u0e31\u0e19\u0e01\u0e32\u0e23\u0e0b\u0e34\u0e07\u0e04\u0e4c\u0e40\u0e1a\u0e37\u0e49\u0e2d\u0e07\u0e2b\u0e25\u0e31\u0e07\u0e15\u0e32\u0e21\u0e1b\u0e01\u0e15\u0e34\u0e1a\u0e48\u0e2d\u0e22\u0e40\u0e1e\u0e35\u0e22\u0e07\u0e43\u0e14 \u0e01\u0e32\u0e23\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e25\u0e48\u0e32\u0e2a\u0e38\u0e14\u0e08\u0e30\u0e16\u0e39\u0e01\u0e15\u0e23\u0e27\u0e08\u0e2a\u0e2d\u0e1a\u0e17\u0e38\u0e01\u0e46 \u0e2a\u0e2d\u0e07\u0e2a\u0e32\u0e21\u0e19\u0e32\u0e17\u0e35\u0e40\u0e21\u0e37\u0e48\u0e2d\u0e40\u0e1b\u0e34\u0e14\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19\u0e01\u0e32\u0e23\u0e0b\u0e34\u0e07\u0e04\u0e4c",
-          "recording_media_storage_path": "\u0e43\u0e0a\u0e49\u0e42\u0e1f\u0e25\u0e40\u0e14\u0e2d\u0e23\u0e4c\u0e20\u0e32\u0e22\u0e43\u0e15\u0e49 /media \u0e27\u0e34\u0e14\u0e35\u0e42\u0e2d\u0e41\u0e25\u0e30\u0e20\u0e32\u0e1e\u0e02\u0e19\u0e32\u0e14\u0e22\u0e48\u0e2d\u0e17\u0e35\u0e48\u0e40\u0e01\u0e47\u0e1a\u0e44\u0e27\u0e49\u0e43\u0e2b\u0e21\u0e48\u0e08\u0e30\u0e16\u0e39\u0e01\u0e40\u0e01\u0e47\u0e1a\u0e44\u0e27\u0e49\u0e17\u0e35\u0e48\u0e19\u0e35\u0e48",
-          "recording_notification_quality": "HD \u0e40\u0e25\u0e37\u0e2d\u0e01 URL \u0e01\u0e32\u0e23\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e17\u0e35\u0e48\u0e21\u0e35\u0e04\u0e27\u0e32\u0e21\u0e25\u0e30\u0e40\u0e2d\u0e35\u0e22\u0e14\u0e2a\u0e39\u0e07\u0e01\u0e27\u0e48\u0e32 \u0e2a\u0e48\u0e27\u0e19 SD \u0e40\u0e25\u0e37\u0e2d\u0e01\u0e04\u0e27\u0e32\u0e21\u0e25\u0e30\u0e40\u0e2d\u0e35\u0e22\u0e14\u0e21\u0e32\u0e15\u0e23\u0e10\u0e32\u0e19\u0e40\u0e21\u0e37\u0e48\u0e2d X-Sense \u0e21\u0e35\u0e43\u0e2b\u0e49",
-          "recording_media_days_order": "\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e27\u0e48\u0e32\u0e27\u0e31\u0e19\u0e17\u0e35\u0e48\u0e43\u0e2b\u0e21\u0e48\u0e01\u0e27\u0e48\u0e32\u0e2b\u0e23\u0e37\u0e2d\u0e40\u0e01\u0e48\u0e32\u0e01\u0e27\u0e48\u0e32\u0e08\u0e30\u0e1b\u0e23\u0e32\u0e01\u0e0f\u0e40\u0e1b\u0e47\u0e19\u0e2d\u0e31\u0e19\u0e14\u0e31\u0e1a\u0e41\u0e23\u0e01\u0e43\u0e19\u0e42\u0e1b\u0e23\u0e41\u0e01\u0e23\u0e21\u0e14\u0e39\u0e01\u0e32\u0e23\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01",
-          "recording_media_clips_order": "\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e27\u0e48\u0e32\u0e04\u0e25\u0e34\u0e1b\u0e43\u0e2b\u0e21\u0e48\u0e2b\u0e23\u0e37\u0e2d\u0e40\u0e01\u0e48\u0e32\u0e01\u0e27\u0e48\u0e32\u0e08\u0e30\u0e1b\u0e23\u0e32\u0e01\u0e0f\u0e01\u0e48\u0e2d\u0e19\u0e43\u0e19\u0e41\u0e15\u0e48\u0e25\u0e30\u0e27\u0e31\u0e19",
-          "recording_cache_retention_days": "\u0e25\u0e1a\u0e01\u0e32\u0e23\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e41\u0e04\u0e0a\u0e43\u0e19\u0e40\u0e04\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e2b\u0e25\u0e31\u0e07\u0e08\u0e32\u0e01\u0e1c\u0e48\u0e32\u0e19\u0e44\u0e1b\u0e2b\u0e25\u0e32\u0e22\u0e27\u0e31\u0e19 \u0e01\u0e32\u0e23\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e1a\u0e19\u0e04\u0e25\u0e32\u0e27\u0e14\u0e4c X-Sense \u0e41\u0e25\u0e30\u0e01\u0e32\u0e23\u0e4c\u0e14 SD \u0e08\u0e30\u0e44\u0e21\u0e48\u0e40\u0e1b\u0e25\u0e35\u0e48\u0e22\u0e19\u0e41\u0e1b\u0e25\u0e07",
-          "recording_cache_max_size_mb": "\u0e02\u0e19\u0e32\u0e14\u0e41\u0e04\u0e0a\u0e43\u0e19\u0e40\u0e04\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e2a\u0e39\u0e07\u0e2a\u0e38\u0e14\u0e40\u0e1b\u0e47\u0e19 MB \u0e40\u0e21\u0e37\u0e48\u0e2d\u0e16\u0e36\u0e07\u0e02\u0e35\u0e14\u0e08\u0e33\u0e01\u0e31\u0e14 \u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e17\u0e35\u0e48\u0e14\u0e39\u0e19\u0e49\u0e2d\u0e22\u0e17\u0e35\u0e48\u0e2a\u0e38\u0e14\u0e08\u0e30\u0e16\u0e39\u0e01\u0e25\u0e1a\u0e2d\u0e2d\u0e01\u0e01\u0e48\u0e2d\u0e19",
-          "recording_cache_mode": "\u0e42\u0e2b\u0e21\u0e14\u0e40\u0e25\u0e48\u0e19\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e40\u0e14\u0e35\u0e22\u0e27\u0e2a\u0e48\u0e07\u0e2a\u0e37\u0e48\u0e2d HLS \u0e1c\u0e48\u0e32\u0e19 Home Assistant \u0e40\u0e21\u0e37\u0e48\u0e2d\u0e15\u0e49\u0e2d\u0e07\u0e01\u0e32\u0e23\u0e42\u0e14\u0e22\u0e44\u0e21\u0e48\u0e40\u0e01\u0e47\u0e1a\u0e04\u0e25\u0e34\u0e1b\u0e09\u0e1a\u0e31\u0e1a\u0e40\u0e15\u0e47\u0e21 \u0e42\u0e2b\u0e21\u0e14\u0e40\u0e01\u0e47\u0e1a\u0e23\u0e31\u0e01\u0e29\u0e32\u0e08\u0e30\u0e40\u0e01\u0e47\u0e1a\u0e2a\u0e33\u0e40\u0e19\u0e32\u0e43\u0e19\u0e40\u0e04\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e15\u0e32\u0e21\u0e02\u0e35\u0e14\u0e08\u0e33\u0e01\u0e31\u0e14\u0e14\u0e49\u0e32\u0e19\u0e25\u0e48\u0e32\u0e07"
+          "recording_media_sync_enabled": "แคชการบันทึกล่าสุดโดยอัตโนมัติ การดำเนินการนี้ใช้พื้นที่เก็บข้อมูลและอาจปลุกกล้องได้บ่อยขึ้น",
+          "recording_media_sync_hours": "ควรรันการซิงค์เบื้องหลังตามปกติบ่อยเพียงใด การบันทึกล่าสุดจะถูกตรวจสอบทุกๆ สองสามนาทีเมื่อเปิดใช้งานการซิงค์",
+          "recording_media_storage_path": "ใช้โฟลเดอร์ภายใต้ /media วิดีโอและภาพขนาดย่อที่เก็บไว้ใหม่จะถูกเก็บไว้ที่นี่",
+          "recording_notification_quality": "HD เลือก URL การบันทึกที่มีความละเอียดสูงกว่า ส่วน SD เลือกความละเอียดมาตรฐานเมื่อ X-Sense มีให้",
+          "recording_media_days_order": "เลือกว่าวันที่ใหม่กว่าหรือเก่ากว่าจะปรากฏเป็นอันดับแรกในโปรแกรมดูการบันทึก",
+          "recording_media_clips_order": "เลือกว่าคลิปใหม่หรือเก่ากว่าจะปรากฏก่อนในแต่ละวัน",
+          "recording_cache_retention_days": "ลบการบันทึกแคชในเครื่องหลังจากผ่านไปหลายวัน การบันทึกบนคลาวด์ X-Sense และการ์ด SD จะไม่เปลี่ยนแปลง",
+          "recording_cache_max_size_mb": "ขนาดแคชในเครื่องสูงสุดเป็น MB เมื่อถึงขีดจำกัด บันทึกที่ดูน้อยที่สุดจะถูกลบออกก่อน",
+          "recording_cache_mode": "โหมดเล่นอย่างเดียวส่งสื่อ HLS ผ่าน Home Assistant เมื่อต้องการโดยไม่เก็บคลิปฉบับเต็ม โหมดเก็บรักษาจะเก็บสำเนาในเครื่องตามขีดจำกัดด้านล่าง"
         },
         "menu_options": {
-          "backup": "\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e2a\u0e33\u0e23\u0e2d\u0e07",
-          "recordings": "\u0e01\u0e32\u0e23\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01",
-          "local_mqtt": "MQTT \u0e20\u0e32\u0e22\u0e43\u0e19\u0e40\u0e04\u0e23\u0e37\u0e2d\u0e02\u0e48\u0e32\u0e22 (SBS50)",
-          "local_mqtt_device": "\u0e01\u0e32\u0e23\u0e40\u0e0a\u0e37\u0e48\u0e2d\u0e21\u0e15\u0e48\u0e2d\u0e2d\u0e38\u0e1b\u0e01\u0e23\u0e13\u0e4c",
-          "homes": "\u0e1a\u0e49\u0e32\u0e19"
+          "backup": "ข้อมูลสำรอง",
+          "recordings": "การบันทึก",
+          "local_mqtt": "MQTT ภายในเครือข่าย (SBS50)",
+          "local_mqtt_device": "การเชื่อมต่ออุปกรณ์",
+          "homes": "บ้าน"
         }
       },
       "backup": {
-        "title": "X-Sense: \u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e2a\u0e33\u0e23\u0e2d\u0e07",
-        "description": "[\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e2a\u0e33\u0e23\u0e2d\u0e07](/xsense-backup): \u0e2a\u0e48\u0e07\u0e2d\u0e2d\u0e01\u0e41\u0e25\u0e30\u0e19\u0e33\u0e40\u0e02\u0e49\u0e32\u0e01\u0e32\u0e23\u0e15\u0e31\u0e49\u0e07\u0e04\u0e48\u0e32",
+        "title": "X-Sense: ข้อมูลสำรอง",
+        "description": "[ข้อมูลสำรอง](/xsense-backup): ส่งออกและนำเข้าการตั้งค่า",
         "data": {
-          "backup_panel_enabled": "\u0e41\u0e2a\u0e14\u0e07\u0e41\u0e1c\u0e07\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e2a\u0e33\u0e23\u0e2d\u0e07"
+          "backup_panel_enabled": "แสดงแผงข้อมูลสำรอง"
         }
       },
       "confirm_recording_media_storage_path": {
-        "description": "\u0e42\u0e1f\u0e25\u0e40\u0e14\u0e2d\u0e23\u0e4c\u0e41\u0e04\u0e0a\u0e01\u0e32\u0e23\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e08\u0e30\u0e40\u0e1b\u0e25\u0e35\u0e48\u0e22\u0e19\u0e08\u0e32\u0e01 `{old_path}` \u0e40\u0e1b\u0e47\u0e19 `{new_path}` \u0e27\u0e34\u0e14\u0e35\u0e42\u0e2d\u0e41\u0e25\u0e30\u0e20\u0e32\u0e1e\u0e02\u0e19\u0e32\u0e14\u0e22\u0e48\u0e2d\u0e17\u0e35\u0e48\u0e41\u0e04\u0e0a\u0e44\u0e27\u0e49\u0e08\u0e30\u0e44\u0e21\u0e48\u0e16\u0e39\u0e01\u0e22\u0e49\u0e32\u0e22\u0e42\u0e14\u0e22\u0e2d\u0e31\u0e15\u0e42\u0e19\u0e21\u0e31\u0e15\u0e34 \u0e22\u0e49\u0e32\u0e22\u0e42\u0e1f\u0e25\u0e40\u0e14\u0e2d\u0e23\u0e4c `hls`, `videos` \u0e41\u0e25\u0e30 `thumbs` \u0e17\u0e35\u0e48\u0e21\u0e35\u0e2d\u0e22\u0e39\u0e48\u0e01\u0e48\u0e2d\u0e19 \u0e2b\u0e32\u0e01\u0e04\u0e38\u0e13\u0e15\u0e49\u0e2d\u0e07\u0e01\u0e32\u0e23\u0e43\u0e2b\u0e49\u0e01\u0e32\u0e23\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e41\u0e04\u0e0a\u0e40\u0e01\u0e48\u0e32\u0e22\u0e31\u0e07\u0e04\u0e07\u0e2d\u0e22\u0e39\u0e48"
+        "description": "โฟลเดอร์แคชการบันทึกจะเปลี่ยนจาก `{old_path}` เป็น `{new_path}` วิดีโอและภาพขนาดย่อที่แคชไว้จะไม่ถูกย้ายโดยอัตโนมัติ ย้ายโฟลเดอร์ `hls`, `videos` และ `thumbs` ที่มีอยู่ก่อน หากคุณต้องการให้การบันทึกแคชเก่ายังคงอยู่"
       },
       "local_mqtt": {
-        "title": "MQTT \u0e20\u0e32\u0e22\u0e43\u0e19\u0e40\u0e04\u0e23\u0e37\u0e2d\u0e02\u0e48\u0e32\u0e22 (SBS50)",
-        "description": "\u0e42\u0e2b\u0e21\u0e14\u0e43\u0e0a\u0e49\u0e40\u0e09\u0e1e\u0e32\u0e30 MQTT \u0e20\u0e32\u0e22\u0e43\u0e19\u0e40\u0e04\u0e23\u0e37\u0e2d\u0e02\u0e48\u0e32\u0e22\u0e21\u0e35\u0e1c\u0e25\u0e01\u0e31\u0e1a\u0e40\u0e04\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e15\u0e23\u0e27\u0e08\u0e08\u0e31\u0e1a\u0e17\u0e35\u0e48\u0e23\u0e2d\u0e07\u0e23\u0e31\u0e1a\u0e1a\u0e19 SBS50 \u0e19\u0e35\u0e49 \u0e01\u0e32\u0e23\u0e04\u0e27\u0e1a\u0e04\u0e38\u0e21\u0e41\u0e25\u0e30\u0e04\u0e48\u0e32\u0e17\u0e35\u0e48\u0e2d\u0e48\u0e32\u0e19\u0e44\u0e14\u0e49\u0e0b\u0e36\u0e48\u0e07\u0e43\u0e0a\u0e49\u0e44\u0e14\u0e49\u0e1c\u0e48\u0e32\u0e19\u0e04\u0e25\u0e32\u0e27\u0e14\u0e4c\u0e40\u0e17\u0e48\u0e32\u0e19\u0e31\u0e49\u0e19\u0e08\u0e30\u0e44\u0e21\u0e48\u0e1e\u0e23\u0e49\u0e2d\u0e21\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19\u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a\u0e40\u0e04\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e15\u0e23\u0e27\u0e08\u0e08\u0e31\u0e1a\u0e40\u0e2b\u0e25\u0e48\u0e32\u0e19\u0e35\u0e49 \u0e2a\u0e16\u0e32\u0e19\u0e35\u0e2d\u0e37\u0e48\u0e19\u0e41\u0e25\u0e30\u0e01\u0e25\u0e49\u0e2d\u0e07\u0e22\u0e31\u0e07\u0e04\u0e07\u0e40\u0e0a\u0e37\u0e48\u0e2d\u0e21\u0e15\u0e48\u0e2d\u0e01\u0e31\u0e1a\u0e04\u0e25\u0e32\u0e27\u0e14\u0e4c",
+        "title": "MQTT ภายในเครือข่าย (SBS50)",
+        "description": "โหมดใช้เฉพาะ MQTT ภายในเครือข่ายมีผลกับเครื่องตรวจจับที่รองรับบน SBS50 นี้ การควบคุมและค่าที่อ่านได้ซึ่งใช้ได้ผ่านคลาวด์เท่านั้นจะไม่พร้อมใช้งานสำหรับเครื่องตรวจจับเหล่านี้ สถานีอื่นและกล้องยังคงเชื่อมต่อกับคลาวด์",
         "data": {
-          "station": "\u0e2a\u0e16\u0e32\u0e19\u0e35\u0e10\u0e32\u0e19",
-          "change_broker": "\u0e40\u0e1b\u0e25\u0e35\u0e48\u0e22\u0e19\u0e01\u0e32\u0e23\u0e15\u0e31\u0e49\u0e07\u0e04\u0e48\u0e32\u0e42\u0e1a\u0e23\u0e01\u0e40\u0e01\u0e2d\u0e23\u0e4c\u0e17\u0e35\u0e48\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e44\u0e27\u0e49",
-          "local_only": "\u0e43\u0e0a\u0e49\u0e40\u0e09\u0e1e\u0e32\u0e30 MQTT \u0e20\u0e32\u0e22\u0e43\u0e19\u0e40\u0e04\u0e23\u0e37\u0e2d\u0e02\u0e48\u0e32\u0e22\u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a SBS50 \u0e19\u0e35\u0e49"
+          "station": "สถานีฐาน",
+          "change_broker": "เปลี่ยนการตั้งค่าโบรกเกอร์ที่บันทึกไว้",
+          "local_only": "ใช้เฉพาะ MQTT ภายในเครือข่ายสำหรับ SBS50 นี้"
         }
       },
       "local_mqtt_path": {
-        "title": "MQTT \u0e20\u0e32\u0e22\u0e43\u0e19\u0e40\u0e04\u0e23\u0e37\u0e2d\u0e02\u0e48\u0e32\u0e22 (SBS50)",
-        "description": "\u0e2b\u0e32\u0e01\u0e2a\u0e16\u0e32\u0e19\u0e35\u0e2a\u0e48\u0e07\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e44\u0e1b\u0e22\u0e31\u0e07\u0e42\u0e1a\u0e23\u0e01\u0e40\u0e01\u0e2d\u0e23\u0e4c\u0e02\u0e2d\u0e07 Home Assistant \u0e2d\u0e22\u0e39\u0e48\u0e41\u0e25\u0e49\u0e27 \u0e43\u0e2b\u0e49\u0e43\u0e0a\u0e49\u0e01\u0e32\u0e23\u0e15\u0e31\u0e49\u0e07\u0e04\u0e48\u0e32\u0e40\u0e14\u0e34\u0e21\u0e41\u0e25\u0e30\u0e40\u0e1b\u0e25\u0e35\u0e48\u0e22\u0e19\u0e40\u0e21\u0e37\u0e48\u0e2d\u0e08\u0e33\u0e40\u0e1b\u0e47\u0e19\u0e40\u0e17\u0e48\u0e32\u0e19\u0e31\u0e49\u0e19",
+        "title": "MQTT ภายในเครือข่าย (SBS50)",
+        "description": "หากสถานีส่งข้อมูลไปยังโบรกเกอร์ของ Home Assistant อยู่แล้ว ให้ใช้การตั้งค่าเดิมและเปลี่ยนเมื่อจำเป็นเท่านั้น",
         "menu_options": {
-          "local_mqtt_existing": "\u0e43\u0e0a\u0e49\u0e01\u0e32\u0e23\u0e15\u0e31\u0e49\u0e07\u0e04\u0e48\u0e32\u0e40\u0e14\u0e34\u0e21",
-          "local_mqtt_broker": "\u0e40\u0e1b\u0e25\u0e35\u0e48\u0e22\u0e19\u0e01\u0e32\u0e23\u0e15\u0e31\u0e49\u0e07\u0e04\u0e48\u0e32\u0e42\u0e1a\u0e23\u0e01\u0e40\u0e01\u0e2d\u0e23\u0e4c\u0e17\u0e35\u0e48\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e44\u0e27\u0e49"
+          "local_mqtt_existing": "ใช้การตั้งค่าเดิม",
+          "local_mqtt_broker": "เปลี่ยนการตั้งค่าโบรกเกอร์ที่บันทึกไว้"
         }
       },
       "local_mqtt_broker": {
-        "title": "MQTT \u0e20\u0e32\u0e22\u0e43\u0e19\u0e40\u0e04\u0e23\u0e37\u0e2d\u0e02\u0e48\u0e32\u0e22 (SBS50)",
-        "description": "\u0e43\u0e0a\u0e49\u0e17\u0e35\u0e48\u0e2d\u0e22\u0e39\u0e48 IPv4 \u0e41\u0e25\u0e30\u0e1e\u0e2d\u0e23\u0e4c\u0e15\u0e17\u0e35\u0e48 SBS50 \u0e40\u0e02\u0e49\u0e32\u0e16\u0e36\u0e07\u0e44\u0e14\u0e49 \u0e1e\u0e23\u0e49\u0e2d\u0e21\u0e1a\u0e31\u0e0d\u0e0a\u0e35\u0e42\u0e1a\u0e23\u0e01\u0e40\u0e01\u0e2d\u0e23\u0e4c\u0e02\u0e2d\u0e07\u0e2a\u0e16\u0e32\u0e19\u0e35 \u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a Mosquitto \u0e43\u0e2b\u0e49\u0e43\u0e0a\u0e49\u0e17\u0e35\u0e48\u0e2d\u0e22\u0e39\u0e48 LAN \u0e02\u0e2d\u0e07\u0e42\u0e2e\u0e2a\u0e15\u0e4c Home Assistant \u0e41\u0e25\u0e30\u0e1e\u0e2d\u0e23\u0e4c\u0e15\u0e17\u0e35\u0e48\u0e40\u0e1b\u0e34\u0e14\u0e43\u0e19\u0e01\u0e32\u0e23\u0e15\u0e31\u0e49\u0e07\u0e04\u0e48\u0e32\u0e40\u0e04\u0e23\u0e37\u0e2d\u0e02\u0e48\u0e32\u0e22",
+        "title": "MQTT ภายในเครือข่าย (SBS50)",
+        "description": "ใช้ที่อยู่ IPv4 และพอร์ตที่ SBS50 เข้าถึงได้ พร้อมบัญชีโบรกเกอร์ของสถานี สำหรับ Mosquitto ให้ใช้ที่อยู่ LAN ของโฮสต์ Home Assistant และพอร์ตที่เปิดในการตั้งค่าเครือข่าย",
         "data": {
-          "host": "\u0e17\u0e35\u0e48\u0e2d\u0e22\u0e39\u0e48 IPv4 \u0e02\u0e2d\u0e07\u0e42\u0e1a\u0e23\u0e01\u0e40\u0e01\u0e2d\u0e23\u0e4c",
-          "port": "\u0e1e\u0e2d\u0e23\u0e4c\u0e15\u0e42\u0e1a\u0e23\u0e01\u0e40\u0e01\u0e2d\u0e23\u0e4c",
-          "username": "\u0e0a\u0e37\u0e48\u0e2d\u0e1c\u0e39\u0e49\u0e43\u0e0a\u0e49",
-          "password": "\u0e23\u0e2b\u0e31\u0e2a\u0e1c\u0e48\u0e32\u0e19"
+          "host": "ที่อยู่ IPv4 ของโบรกเกอร์",
+          "port": "พอร์ตโบรกเกอร์",
+          "username": "ชื่อผู้ใช้",
+          "password": "รหัสผ่าน"
         }
       },
       "local_mqtt_done": {
-        "title": "MQTT \u0e20\u0e32\u0e22\u0e43\u0e19\u0e40\u0e04\u0e23\u0e37\u0e2d\u0e02\u0e48\u0e32\u0e22",
-        "description": "SBS50 \u0e22\u0e37\u0e19\u0e22\u0e31\u0e19\u0e27\u0e48\u0e32\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e01\u0e32\u0e23\u0e15\u0e31\u0e49\u0e07\u0e04\u0e48\u0e32\u0e41\u0e25\u0e49\u0e27 \u0e15\u0e23\u0e27\u0e08\u0e2a\u0e2d\u0e1a\u0e01\u0e32\u0e23\u0e40\u0e0a\u0e37\u0e48\u0e2d\u0e21\u0e15\u0e48\u0e2d\u0e01\u0e31\u0e1a\u0e42\u0e1a\u0e23\u0e01\u0e40\u0e01\u0e2d\u0e23\u0e4c MQTT \u0e43\u0e19\u0e41\u0e2d\u0e1b X-Sense"
+        "title": "MQTT ภายในเครือข่าย",
+        "description": "SBS50 ยืนยันว่าบันทึกการตั้งค่าแล้ว ตรวจสอบการเชื่อมต่อกับโบรกเกอร์ MQTT ในแอป X-Sense"
       },
       "local_mqtt_device": {
-        "title": "\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e40\u0e04\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e15\u0e23\u0e27\u0e08\u0e08\u0e31\u0e1a",
+        "title": "เลือกเครื่องตรวจจับ",
         "data": {
-          "device": "\u0e2d\u0e38\u0e1b\u0e01\u0e23\u0e13\u0e4c"
+          "device": "อุปกรณ์"
         }
       },
       "local_mqtt_transport": {
-        "title": "\u0e01\u0e32\u0e23\u0e40\u0e0a\u0e37\u0e48\u0e2d\u0e21\u0e15\u0e48\u0e2d\u0e2d\u0e38\u0e1b\u0e01\u0e23\u0e13\u0e4c",
-        "description": "\u0e42\u0e2b\u0e21\u0e14\u0e43\u0e0a\u0e49\u0e40\u0e09\u0e1e\u0e32\u0e30 MQTT \u0e20\u0e32\u0e22\u0e43\u0e19\u0e40\u0e04\u0e23\u0e37\u0e2d\u0e02\u0e48\u0e32\u0e22\u0e21\u0e35\u0e1c\u0e25\u0e01\u0e31\u0e1a\u0e40\u0e04\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e15\u0e23\u0e27\u0e08\u0e08\u0e31\u0e1a\u0e17\u0e35\u0e48\u0e23\u0e2d\u0e07\u0e23\u0e31\u0e1a\u0e1a\u0e19 SBS50 \u0e19\u0e35\u0e49 \u0e01\u0e32\u0e23\u0e04\u0e27\u0e1a\u0e04\u0e38\u0e21\u0e41\u0e25\u0e30\u0e04\u0e48\u0e32\u0e17\u0e35\u0e48\u0e2d\u0e48\u0e32\u0e19\u0e44\u0e14\u0e49\u0e0b\u0e36\u0e48\u0e07\u0e43\u0e0a\u0e49\u0e44\u0e14\u0e49\u0e1c\u0e48\u0e32\u0e19\u0e04\u0e25\u0e32\u0e27\u0e14\u0e4c\u0e40\u0e17\u0e48\u0e32\u0e19\u0e31\u0e49\u0e19\u0e08\u0e30\u0e44\u0e21\u0e48\u0e1e\u0e23\u0e49\u0e2d\u0e21\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19\u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a\u0e40\u0e04\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e15\u0e23\u0e27\u0e08\u0e08\u0e31\u0e1a\u0e40\u0e2b\u0e25\u0e48\u0e32\u0e19\u0e35\u0e49 \u0e2a\u0e16\u0e32\u0e19\u0e35\u0e2d\u0e37\u0e48\u0e19\u0e41\u0e25\u0e30\u0e01\u0e25\u0e49\u0e2d\u0e07\u0e22\u0e31\u0e07\u0e04\u0e07\u0e40\u0e0a\u0e37\u0e48\u0e2d\u0e21\u0e15\u0e48\u0e2d\u0e01\u0e31\u0e1a\u0e04\u0e25\u0e32\u0e27\u0e14\u0e4c",
+        "title": "การเชื่อมต่ออุปกรณ์",
+        "description": "โหมดใช้เฉพาะ MQTT ภายในเครือข่ายมีผลกับเครื่องตรวจจับที่รองรับบน SBS50 นี้ การควบคุมและค่าที่อ่านได้ซึ่งใช้ได้ผ่านคลาวด์เท่านั้นจะไม่พร้อมใช้งานสำหรับเครื่องตรวจจับเหล่านี้ สถานีอื่นและกล้องยังคงเชื่อมต่อกับคลาวด์",
         "data": {
-          "local_only": "\u0e43\u0e0a\u0e49\u0e40\u0e09\u0e1e\u0e32\u0e30 MQTT \u0e43\u0e19\u0e40\u0e04\u0e23\u0e37\u0e2d\u0e02\u0e48\u0e32\u0e22\u0e17\u0e49\u0e2d\u0e07\u0e16\u0e34\u0e48\u0e19"
+          "local_only": "ใช้เฉพาะ MQTT ในเครือข่ายท้องถิ่น"
         }
       },
       "houses": {
         "data": {
-          "house_ids": "\u0e1a\u0e49\u0e32\u0e19"
+          "house_ids": "บ้าน"
         },
-        "description": "\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e1a\u0e49\u0e32\u0e19 X-Sense \u0e17\u0e35\u0e48\u0e08\u0e30\u0e04\u0e07\u0e43\u0e2b\u0e49\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19\u0e44\u0e14\u0e49\u0e43\u0e19 Home Assistant"
+        "description": "เลือกบ้าน X-Sense ที่จะคงให้ใช้งานได้ใน Home Assistant"
       }
     },
     "error": {
-      "local_mqtt_unavailable": "\u0e40\u0e0a\u0e37\u0e48\u0e2d\u0e21\u0e15\u0e48\u0e2d\u0e01\u0e32\u0e23\u0e1c\u0e2a\u0e32\u0e19\u0e23\u0e27\u0e21 MQTT \u0e02\u0e2d\u0e07 Home Assistant \u0e01\u0e31\u0e1a\u0e42\u0e1a\u0e23\u0e01\u0e40\u0e01\u0e2d\u0e23\u0e4c\u0e01\u0e48\u0e2d\u0e19",
-      "local_mqtt_station_not_connected": "SBS50 \u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e44\u0e14\u0e49\u0e23\u0e32\u0e22\u0e07\u0e32\u0e19\u0e01\u0e32\u0e23\u0e40\u0e0a\u0e37\u0e48\u0e2d\u0e21\u0e15\u0e48\u0e2d\u0e01\u0e31\u0e1a\u0e42\u0e1a\u0e23\u0e01\u0e40\u0e01\u0e2d\u0e23\u0e4c MQTT \u0e40\u0e04\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e15\u0e23\u0e27\u0e08\u0e08\u0e31\u0e1a\u0e17\u0e35\u0e48\u0e40\u0e0a\u0e37\u0e48\u0e2d\u0e21\u0e15\u0e48\u0e2d\u0e22\u0e31\u0e07\u0e43\u0e0a\u0e49\u0e04\u0e25\u0e32\u0e27\u0e14\u0e4c\u0e2d\u0e22\u0e39\u0e48 \u0e42\u0e1b\u0e23\u0e14\u0e25\u0e2d\u0e07\u0e2d\u0e35\u0e01\u0e04\u0e23\u0e31\u0e49\u0e07\u0e2b\u0e25\u0e31\u0e07\u0e08\u0e32\u0e01\u0e40\u0e0a\u0e37\u0e48\u0e2d\u0e21\u0e15\u0e48\u0e2d\u0e41\u0e25\u0e49\u0e27",
-      "local_mqtt_invalid_host": "\u0e1b\u0e49\u0e2d\u0e19\u0e17\u0e35\u0e48\u0e2d\u0e22\u0e39\u0e48 IPv4 \u0e02\u0e2d\u0e07\u0e42\u0e1a\u0e23\u0e01\u0e40\u0e01\u0e2d\u0e23\u0e4c \u0e44\u0e21\u0e48\u0e43\u0e0a\u0e48\u0e0a\u0e37\u0e48\u0e2d\u0e42\u0e2e\u0e2a\u0e15\u0e4c\u0e2b\u0e23\u0e37\u0e2d URL",
-      "invalid_recording_media_path": "\u0e43\u0e0a\u0e49\u0e42\u0e1f\u0e25\u0e40\u0e14\u0e2d\u0e23\u0e4c\u0e20\u0e32\u0e22\u0e43\u0e15\u0e49 /media",
-      "local_mqtt_failed": "\u0e44\u0e21\u0e48\u0e2a\u0e32\u0e21\u0e32\u0e23\u0e16\u0e15\u0e31\u0e49\u0e07\u0e04\u0e48\u0e32 MQTT \u0e20\u0e32\u0e22\u0e43\u0e19\u0e40\u0e04\u0e23\u0e37\u0e2d\u0e02\u0e48\u0e32\u0e22\u0e44\u0e14\u0e49",
-      "local_mqtt_settings_cloud_required": "\u0e01\u0e32\u0e23\u0e15\u0e31\u0e49\u0e07\u0e04\u0e48\u0e32 SBS50 \u0e15\u0e49\u0e2d\u0e07\u0e43\u0e0a\u0e49\u0e40\u0e0b\u0e2a\u0e0a\u0e31\u0e19 MQTT \u0e17\u0e35\u0e48\u0e40\u0e0a\u0e37\u0e48\u0e2d\u0e21\u0e15\u0e48\u0e2d\u0e01\u0e31\u0e1a\u0e04\u0e25\u0e32\u0e27\u0e14\u0e4c X-Sense",
-      "local_mqtt_settings_pending": "\u0e21\u0e35\u0e01\u0e32\u0e23\u0e40\u0e1b\u0e25\u0e35\u0e48\u0e22\u0e19\u0e01\u0e32\u0e23\u0e15\u0e31\u0e49\u0e07\u0e04\u0e48\u0e32 SBS50 \u0e17\u0e35\u0e48\u0e23\u0e2d\u0e01\u0e32\u0e23\u0e22\u0e37\u0e19\u0e22\u0e31\u0e19\u0e2d\u0e22\u0e39\u0e48\u0e41\u0e25\u0e49\u0e27",
-      "local_mqtt_settings_disconnected": "MQTT \u0e02\u0e2d\u0e07\u0e04\u0e25\u0e32\u0e27\u0e14\u0e4c X-Sense \u0e16\u0e39\u0e01\u0e15\u0e31\u0e14\u0e01\u0e32\u0e23\u0e40\u0e0a\u0e37\u0e48\u0e2d\u0e21\u0e15\u0e48\u0e2d\u0e01\u0e48\u0e2d\u0e19\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e01\u0e32\u0e23\u0e15\u0e31\u0e49\u0e07\u0e04\u0e48\u0e32",
-      "local_mqtt_broker_rejected": "SBS50 \u0e1b\u0e0f\u0e34\u0e40\u0e2a\u0e18\u0e01\u0e32\u0e23\u0e01\u0e33\u0e2b\u0e19\u0e14\u0e04\u0e48\u0e32\u0e42\u0e1a\u0e23\u0e01\u0e40\u0e01\u0e2d\u0e23\u0e4c",
-      "local_mqtt_broker_unconfirmed": "SBS50 \u0e44\u0e21\u0e48\u0e44\u0e14\u0e49\u0e22\u0e37\u0e19\u0e22\u0e31\u0e19\u0e01\u0e32\u0e23\u0e15\u0e31\u0e49\u0e07\u0e04\u0e48\u0e32\u0e42\u0e1a\u0e23\u0e01\u0e40\u0e01\u0e2d\u0e23\u0e4c\u0e2b\u0e23\u0e37\u0e2d\u0e01\u0e32\u0e23\u0e40\u0e0a\u0e37\u0e48\u0e2d\u0e21\u0e15\u0e48\u0e2d",
-      "local_mqtt_broker_firmware_required": "MQTT \u0e20\u0e32\u0e22\u0e43\u0e19\u0e15\u0e49\u0e2d\u0e07\u0e43\u0e0a\u0e49\u0e40\u0e1f\u0e34\u0e23\u0e4c\u0e21\u0e41\u0e27\u0e23\u0e4c SBS50 1.7.0 \u0e2b\u0e23\u0e37\u0e2d\u0e43\u0e2b\u0e21\u0e48\u0e01\u0e27\u0e48\u0e32",
-      "house_required": "\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e19\u0e49\u0e2d\u0e22\u0e2b\u0e19\u0e36\u0e48\u0e07\u0e1a\u0e49\u0e32\u0e19"
+      "local_mqtt_unavailable": "เชื่อมต่อการผสานรวม MQTT ของ Home Assistant กับโบรกเกอร์ก่อน",
+      "local_mqtt_station_not_connected": "SBS50 ยังไม่ได้รายงานการเชื่อมต่อกับโบรกเกอร์ MQTT เครื่องตรวจจับที่เชื่อมต่อยังใช้คลาวด์อยู่ โปรดลองอีกครั้งหลังจากเชื่อมต่อแล้ว",
+      "local_mqtt_invalid_host": "ป้อนที่อยู่ IPv4 ของโบรกเกอร์ ไม่ใช่ชื่อโฮสต์หรือ URL",
+      "invalid_recording_media_path": "ใช้โฟลเดอร์ภายใต้ /media",
+      "local_mqtt_failed": "ไม่สามารถตั้งค่า MQTT ภายในเครือข่ายได้",
+      "local_mqtt_settings_cloud_required": "การตั้งค่า SBS50 ต้องใช้เซสชัน MQTT ที่เชื่อมต่อกับคลาวด์ X-Sense",
+      "local_mqtt_settings_pending": "มีการเปลี่ยนการตั้งค่า SBS50 ที่รอการยืนยันอยู่แล้ว",
+      "local_mqtt_settings_disconnected": "MQTT ของคลาวด์ X-Sense ถูกตัดการเชื่อมต่อก่อนบันทึกการตั้งค่า",
+      "local_mqtt_broker_rejected": "SBS50 ปฏิเสธการกำหนดค่าโบรกเกอร์",
+      "local_mqtt_broker_unconfirmed": "SBS50 ไม่ได้ยืนยันการตั้งค่าโบรกเกอร์หรือการเชื่อมต่อ",
+      "local_mqtt_broker_firmware_required": "MQTT ภายในต้องใช้เฟิร์มแวร์ SBS50 1.7.0 หรือใหม่กว่า",
+      "house_required": "เลือกอย่างน้อยหนึ่งบ้าน"
     },
     "abort": {
-      "local_mqtt_existing": "\u0e44\u0e21\u0e48\u0e44\u0e14\u0e49\u0e40\u0e1b\u0e25\u0e35\u0e48\u0e22\u0e19\u0e01\u0e32\u0e23\u0e15\u0e31\u0e49\u0e07\u0e04\u0e48\u0e32\u0e02\u0e2d\u0e07\u0e2a\u0e16\u0e32\u0e19\u0e35 \u0e40\u0e25\u0e37\u0e2d\u0e01\u0e01\u0e32\u0e23\u0e40\u0e0a\u0e37\u0e48\u0e2d\u0e21\u0e15\u0e48\u0e2d\u0e2d\u0e38\u0e1b\u0e01\u0e23\u0e13\u0e4c\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e43\u0e0a\u0e49\u0e40\u0e09\u0e1e\u0e32\u0e30 MQTT \u0e43\u0e19\u0e40\u0e04\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e01\u0e31\u0e1a\u0e40\u0e04\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e15\u0e23\u0e27\u0e08\u0e08\u0e31\u0e1a\u0e17\u0e35\u0e48\u0e23\u0e2d\u0e07\u0e23\u0e31\u0e1a",
-      "local_mqtt_unavailable": "\u0e40\u0e0a\u0e37\u0e48\u0e2d\u0e21\u0e15\u0e48\u0e2d\u0e01\u0e32\u0e23\u0e1c\u0e2a\u0e32\u0e19\u0e23\u0e27\u0e21 MQTT \u0e02\u0e2d\u0e07 Home Assistant \u0e01\u0e31\u0e1a\u0e42\u0e1a\u0e23\u0e01\u0e40\u0e01\u0e2d\u0e23\u0e4c\u0e01\u0e48\u0e2d\u0e19",
-      "local_mqtt_station_not_connected": "SBS50 \u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e44\u0e14\u0e49\u0e23\u0e32\u0e22\u0e07\u0e32\u0e19\u0e01\u0e32\u0e23\u0e40\u0e0a\u0e37\u0e48\u0e2d\u0e21\u0e15\u0e48\u0e2d\u0e01\u0e31\u0e1a\u0e42\u0e1a\u0e23\u0e01\u0e40\u0e01\u0e2d\u0e23\u0e4c MQTT \u0e40\u0e04\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e15\u0e23\u0e27\u0e08\u0e08\u0e31\u0e1a\u0e17\u0e35\u0e48\u0e40\u0e0a\u0e37\u0e48\u0e2d\u0e21\u0e15\u0e48\u0e2d\u0e22\u0e31\u0e07\u0e43\u0e0a\u0e49\u0e04\u0e25\u0e32\u0e27\u0e14\u0e4c\u0e2d\u0e22\u0e39\u0e48 \u0e42\u0e1b\u0e23\u0e14\u0e25\u0e2d\u0e07\u0e2d\u0e35\u0e01\u0e04\u0e23\u0e31\u0e49\u0e07\u0e2b\u0e25\u0e31\u0e07\u0e08\u0e32\u0e01\u0e40\u0e0a\u0e37\u0e48\u0e2d\u0e21\u0e15\u0e48\u0e2d\u0e41\u0e25\u0e49\u0e27",
-      "no_options": "\u0e44\u0e21\u0e48\u0e21\u0e35\u0e15\u0e31\u0e27\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e17\u0e35\u0e48\u0e01\u0e33\u0e2b\u0e19\u0e14\u0e04\u0e48\u0e32\u0e44\u0e14\u0e49\u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a\u0e1a\u0e31\u0e0d\u0e0a\u0e35 X-Sense \u0e19\u0e35\u0e49",
-      "local_mqtt_configured": "\u0e2a\u0e48\u0e07\u0e01\u0e32\u0e23\u0e15\u0e31\u0e49\u0e07\u0e04\u0e48\u0e32\u0e41\u0e25\u0e49\u0e27 \u0e42\u0e1b\u0e23\u0e14\u0e15\u0e23\u0e27\u0e08\u0e2a\u0e2d\u0e1a\u0e01\u0e32\u0e23\u0e40\u0e0a\u0e37\u0e48\u0e2d\u0e21\u0e15\u0e48\u0e2d\u0e43\u0e19\u0e41\u0e2d\u0e1b X-Sense",
-      "cannot_connect": "\u0e44\u0e21\u0e48\u0e2a\u0e32\u0e21\u0e32\u0e23\u0e16\u0e40\u0e0a\u0e37\u0e48\u0e2d\u0e21\u0e15\u0e48\u0e2d\u0e44\u0e14\u0e49",
-      "invalid_auth": "\u0e01\u0e32\u0e23\u0e23\u0e31\u0e1a\u0e23\u0e2d\u0e07\u0e04\u0e27\u0e32\u0e21\u0e16\u0e39\u0e01\u0e15\u0e49\u0e2d\u0e07\u0e44\u0e21\u0e48\u0e16\u0e39\u0e01\u0e15\u0e49\u0e2d\u0e07"
+      "local_mqtt_existing": "ไม่ได้เปลี่ยนการตั้งค่าของสถานี เลือกการเชื่อมต่ออุปกรณ์เพื่อใช้เฉพาะ MQTT ในเครื่องกับเครื่องตรวจจับที่รองรับ",
+      "local_mqtt_unavailable": "เชื่อมต่อการผสานรวม MQTT ของ Home Assistant กับโบรกเกอร์ก่อน",
+      "local_mqtt_station_not_connected": "SBS50 ยังไม่ได้รายงานการเชื่อมต่อกับโบรกเกอร์ MQTT เครื่องตรวจจับที่เชื่อมต่อยังใช้คลาวด์อยู่ โปรดลองอีกครั้งหลังจากเชื่อมต่อแล้ว",
+      "no_options": "ไม่มีตัวเลือกที่กำหนดค่าได้สำหรับบัญชี X-Sense นี้",
+      "local_mqtt_configured": "ส่งการตั้งค่าแล้ว โปรดตรวจสอบการเชื่อมต่อในแอป X-Sense",
+      "cannot_connect": "ไม่สามารถเชื่อมต่อได้",
+      "invalid_auth": "การรับรองความถูกต้องไม่ถูกต้อง"
     }
   },
   "entity": {
     "binary_sensor": {
       "fault_status": {
-        "name": "\u0e04\u0e27\u0e32\u0e21\u0e1c\u0e34\u0e14\u0e1b\u0e01\u0e15\u0e34"
+        "name": "ความผิดปกติ"
       },
       "connected": {
-        "name": "\u0e40\u0e0a\u0e37\u0e48\u0e2d\u0e21\u0e15\u0e48\u0e2d\u0e41\u0e25\u0e49\u0e27"
+        "name": "เชื่อมต่อแล้ว"
       },
       "mute_status": {
-        "name": "\u0e2d\u0e38\u0e1b\u0e01\u0e23\u0e13\u0e4c\u0e1b\u0e34\u0e14\u0e40\u0e2a\u0e35\u0e22\u0e07"
+        "name": "อุปกรณ์ปิดเสียง"
       },
       "activate": {
-        "name": "\u0e40\u0e1b\u0e34\u0e14\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19\u0e41\u0e25\u0e49\u0e27"
+        "name": "เปิดใช้งานแล้ว"
       },
       "low_co_warning": {
-        "name": "\u0e04\u0e33\u0e40\u0e15\u0e37\u0e2d\u0e19\u0e04\u0e32\u0e23\u0e4c\u0e1a\u0e2d\u0e19\u0e21\u0e2d\u0e19\u0e2d\u0e01\u0e44\u0e0b\u0e14\u0e4c\u0e04\u0e27\u0e32\u0e21\u0e40\u0e02\u0e49\u0e21\u0e02\u0e49\u0e19\u0e15\u0e48\u0e33"
+        "name": "คำเตือนคาร์บอนมอนอกไซด์ความเข้มข้นต่ำ"
       },
       "alarm_status": {
-        "name": "\u0e2a\u0e16\u0e32\u0e19\u0e30\u0e01\u0e32\u0e23\u0e40\u0e15\u0e37\u0e2d\u0e19"
+        "name": "สถานะการเตือน"
       },
       "door": {
-        "name": "\u0e1b\u0e23\u0e30\u0e15\u0e39"
+        "name": "ประตู"
       },
       "mailbox_schedule_active": {
-        "name": "\u0e15\u0e32\u0e23\u0e32\u0e07\u0e01\u0e25\u0e48\u0e2d\u0e07\u0e08\u0e14\u0e2b\u0e21\u0e32\u0e22\u0e17\u0e35\u0e48\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19\u0e2d\u0e22\u0e39\u0e48"
+        "name": "ตารางกล่องจดหมายที่ใช้งานอยู่"
       },
       "ac_break": {
-        "name": "\u0e15\u0e31\u0e14\u0e01\u0e32\u0e23\u0e40\u0e0a\u0e37\u0e48\u0e2d\u0e21\u0e15\u0e48\u0e2d\u0e44\u0e1f\u0e1f\u0e49\u0e32\u0e01\u0e23\u0e30\u0e41\u0e2a\u0e2a\u0e25\u0e31\u0e1a"
+        "name": "ตัดการเชื่อมต่อไฟฟ้ากระแสสลับ"
       },
       "battery_end_of_use": {
-        "name": "\u0e41\u0e1a\u0e15\u0e40\u0e15\u0e2d\u0e23\u0e35\u0e48\u0e2b\u0e21\u0e14\u0e2d\u0e32\u0e22\u0e38\u0e01\u0e32\u0e23\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19"
+        "name": "แบตเตอรี่หมดอายุการใช้งาน"
       },
       "is_life_end": {
-        "name": "\u0e2b\u0e21\u0e14\u0e2d\u0e32\u0e22\u0e38\u0e01\u0e32\u0e23\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19"
+        "name": "หมดอายุการใช้งาน"
       },
       "armed": {
-        "name": "\u0e40\u0e1b\u0e34\u0e14\u0e23\u0e30\u0e1a\u0e1a\u0e1b\u0e49\u0e2d\u0e07\u0e01\u0e31\u0e19\u0e41\u0e25\u0e49\u0e27"
+        "name": "เปิดระบบป้องกันแล้ว"
       },
       "moved": {
-        "name": "\u0e15\u0e23\u0e27\u0e08\u0e1e\u0e1a\u0e01\u0e32\u0e23\u0e40\u0e04\u0e25\u0e37\u0e48\u0e2d\u0e19\u0e44\u0e2b\u0e27"
+        "name": "ตรวจพบการเคลื่อนไหว"
       },
       "usb_charge": {
-        "name": "\u0e01\u0e33\u0e25\u0e31\u0e07\u0e0a\u0e32\u0e23\u0e4c\u0e08\u0e1c\u0e48\u0e32\u0e19 USB"
+        "name": "กำลังชาร์จผ่าน USB"
       },
       "charging": {
-        "name": "\u0e01\u0e33\u0e25\u0e31\u0e07\u0e0a\u0e32\u0e23\u0e4c\u0e08"
+        "name": "กำลังชาร์จ"
       },
       "camera_sleeping": {
-        "name": "\u0e2d\u0e22\u0e39\u0e48\u0e43\u0e19\u0e42\u0e2b\u0e21\u0e14\u0e1e\u0e31\u0e01"
+        "name": "อยู่ในโหมดพัก"
       },
       "base_removed": {
-        "name": "\u0e16\u0e2d\u0e14\u0e02\u0e32\u0e22\u0e36\u0e14\u0e41\u0e25\u0e49\u0e27"
+        "name": "ถอดขายึดแล้ว"
       },
       "activated": {
-        "name": "\u0e40\u0e1b\u0e34\u0e14\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19\u0e41\u0e25\u0e49\u0e27"
+        "name": "เปิดใช้งานแล้ว"
       },
       "fire_drill_active": {
-        "name": "\u0e01\u0e33\u0e25\u0e31\u0e07\u0e1d\u0e36\u0e01\u0e0b\u0e49\u0e2d\u0e21\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e40\u0e15\u0e37\u0e2d\u0e19"
+        "name": "กำลังฝึกซ้อมสัญญาณเตือน"
       },
       "alarm_active": {
-        "name": "\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e40\u0e15\u0e37\u0e2d\u0e19\u0e17\u0e33\u0e07\u0e32\u0e19"
+        "name": "สัญญาณเตือนทำงาน"
       },
       "initiative_alarm": {
-        "name": "\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e40\u0e15\u0e37\u0e2d\u0e19\u0e15\u0e49\u0e19\u0e17\u0e32\u0e07"
+        "name": "สัญญาณเตือนต้นทาง"
       },
       "test_active": {
-        "name": "\u0e01\u0e33\u0e25\u0e31\u0e07\u0e17\u0e14\u0e2a\u0e2d\u0e1a\u0e2d\u0e38\u0e1b\u0e01\u0e23\u0e13\u0e4c"
+        "name": "กำลังทดสอบอุปกรณ์"
       },
       "mute": {
-        "name": "\u0e2d\u0e38\u0e1b\u0e01\u0e23\u0e13\u0e4c\u0e1b\u0e34\u0e14\u0e40\u0e2a\u0e35\u0e22\u0e07"
+        "name": "อุปกรณ์ปิดเสียง"
       },
       "alarm_sound_enabled": {
-        "name": "\u0e40\u0e2a\u0e35\u0e22\u0e07\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e40\u0e15\u0e37\u0e2d\u0e19"
+        "name": "เสียงสัญญาณเตือน"
       },
       "app_tip_enabled": {
-        "name": "\u0e01\u0e32\u0e23\u0e41\u0e08\u0e49\u0e07\u0e40\u0e15\u0e37\u0e2d\u0e19\u0e02\u0e2d\u0e07\u0e41\u0e2d\u0e1b"
+        "name": "การแจ้งเตือนของแอป"
       },
       "schedule_tip_enabled": {
-        "name": "\u0e01\u0e32\u0e23\u0e41\u0e08\u0e49\u0e07\u0e40\u0e15\u0e37\u0e2d\u0e19\u0e15\u0e32\u0e21\u0e01\u0e33\u0e2b\u0e19\u0e14\u0e40\u0e27\u0e25\u0e32"
+        "name": "การแจ้งเตือนตามกำหนดเวลา"
       },
       "water_alarm_status": {
-        "name": "\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e40\u0e15\u0e37\u0e2d\u0e19\u0e19\u0e49\u0e33\u0e23\u0e31\u0e48\u0e27"
+        "name": "สัญญาณเตือนน้ำรั่ว"
       },
       "water_mute_status": {
-        "name": "\u0e1b\u0e34\u0e14\u0e40\u0e2a\u0e35\u0e22\u0e07\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e40\u0e15\u0e37\u0e2d\u0e19\u0e19\u0e49\u0e33\u0e23\u0e31\u0e48\u0e27\u0e41\u0e25\u0e49\u0e27"
+        "name": "ปิดเสียงสัญญาณเตือนน้ำรั่วแล้ว"
       },
       "temperature_alarm_status": {
-        "name": "\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e40\u0e15\u0e37\u0e2d\u0e19\u0e2d\u0e38\u0e13\u0e2b\u0e20\u0e39\u0e21\u0e34"
+        "name": "สัญญาณเตือนอุณหภูมิ"
       },
       "temperature_mute_status": {
-        "name": "\u0e1b\u0e34\u0e14\u0e40\u0e2a\u0e35\u0e22\u0e07\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e40\u0e15\u0e37\u0e2d\u0e19\u0e2d\u0e38\u0e13\u0e2b\u0e20\u0e39\u0e21\u0e34\u0e41\u0e25\u0e49\u0e27"
+        "name": "ปิดเสียงสัญญาณเตือนอุณหภูมิแล้ว"
       },
       "timezone_enabled": {
-        "name": "\u0e40\u0e1b\u0e34\u0e14\u0e43\u0e0a\u0e49\u0e40\u0e02\u0e15\u0e40\u0e27\u0e25\u0e32\u0e02\u0e2d\u0e07\u0e2d\u0e38\u0e1b\u0e01\u0e23\u0e13\u0e4c"
+        "name": "เปิดใช้เขตเวลาของอุปกรณ์"
       },
       "timezone_valid": {
-        "name": "\u0e40\u0e02\u0e15\u0e40\u0e27\u0e25\u0e32\u0e02\u0e2d\u0e07\u0e2d\u0e38\u0e1b\u0e01\u0e23\u0e13\u0e4c\u0e16\u0e39\u0e01\u0e15\u0e49\u0e2d\u0e07"
+        "name": "เขตเวลาของอุปกรณ์ถูกต้อง"
       }
     },
     "button": {
       "gas_drill": {
-        "name": "\u0e01\u0e32\u0e23\u0e0b\u0e49\u0e2d\u0e21\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e40\u0e15\u0e37\u0e2d\u0e19\u0e01\u0e4a\u0e32\u0e0b"
+        "name": "การซ้อมสัญญาณเตือนก๊าซ"
       },
       "co_drill": {
-        "name": "\u0e01\u0e32\u0e23\u0e0b\u0e49\u0e2d\u0e21\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e40\u0e15\u0e37\u0e2d\u0e19\u0e04\u0e32\u0e23\u0e4c\u0e1a\u0e2d\u0e19\u0e21\u0e2d\u0e19\u0e2d\u0e01\u0e44\u0e0b\u0e14\u0e4c"
+        "name": "การซ้อมสัญญาณเตือนคาร์บอนมอนอกไซด์"
       },
       "fire_drill": {
-        "name": "\u0e01\u0e32\u0e23\u0e1d\u0e36\u0e01\u0e0b\u0e49\u0e2d\u0e21\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e40\u0e15\u0e37\u0e2d\u0e19"
+        "name": "การฝึกซ้อมสัญญาณเตือน"
       },
       "test": {
-        "name": "\u0e01\u0e32\u0e23\u0e17\u0e14\u0e2a\u0e2d\u0e1a\u0e2d\u0e38\u0e1b\u0e01\u0e23\u0e13\u0e4c"
+        "name": "การทดสอบอุปกรณ์"
       },
       "mute": {
-        "name": "\u0e1b\u0e34\u0e14\u0e40\u0e2a\u0e35\u0e22\u0e07"
+        "name": "ปิดเสียง"
       },
       "camera_wake": {
-        "name": "\u0e1b\u0e25\u0e38\u0e01"
+        "name": "ปลุก"
       },
       "reset_co_peak": {
-        "name": "\u0e23\u0e35\u0e40\u0e0b\u0e47\u0e15\u0e04\u0e48\u0e32\u0e2a\u0e39\u0e07\u0e2a\u0e38\u0e14\u0e02\u0e2d\u0e07\u0e04\u0e32\u0e23\u0e4c\u0e1a\u0e2d\u0e19\u0e21\u0e2d\u0e19\u0e2d\u0e01\u0e44\u0e0b\u0e14\u0e4c"
+        "name": "รีเซ็ตค่าสูงสุดของคาร์บอนมอนอกไซด์"
       },
       "trigger_sos": {
-        "name": "\u0e40\u0e23\u0e35\u0e22\u0e01\u0e43\u0e0a\u0e49\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e40\u0e15\u0e37\u0e2d\u0e19 SOS"
+        "name": "เรียกใช้สัญญาณเตือน SOS"
       },
       "cancel_sos": {
-        "name": "\u0e22\u0e01\u0e40\u0e25\u0e34\u0e01\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e40\u0e15\u0e37\u0e2d\u0e19 SOS"
+        "name": "ยกเลิกสัญญาณเตือน SOS"
       }
     },
     "event": {
       "ai_detection": {
-        "name": "\u0e01\u0e32\u0e23\u0e15\u0e23\u0e27\u0e08\u0e08\u0e31\u0e1a AI"
+        "name": "การตรวจจับ AI"
       },
       "motion": {
-        "name": "\u0e01\u0e32\u0e23\u0e40\u0e04\u0e25\u0e37\u0e48\u0e2d\u0e19\u0e44\u0e2b\u0e27"
+        "name": "การเคลื่อนไหว"
       }
     },
     "sensor": {
       "dew_point": {
-        "name": "\u0e08\u0e38\u0e14\u0e19\u0e49\u0e33\u0e04\u0e49\u0e32\u0e07"
+        "name": "จุดน้ำค้าง"
       },
       "vapor_pressure_deficit": {
         "name": "VPD"
       },
       "device_status": {
-        "name": "\u0e2a\u0e16\u0e32\u0e19\u0e30\u0e2d\u0e38\u0e1b\u0e01\u0e23\u0e13\u0e4c",
+        "name": "สถานะอุปกรณ์",
         "state": {
-          "normal": "\u0e1b\u0e01\u0e15\u0e34",
-          "low_battery": "\u0e41\u0e1a\u0e15\u0e40\u0e15\u0e2d\u0e23\u0e35\u0e48\u0e15\u0e48\u0e33",
-          "malfunction": "\u0e04\u0e27\u0e32\u0e21\u0e1c\u0e34\u0e14\u0e1b\u0e01\u0e15\u0e34",
-          "end_of_life": "\u0e2b\u0e21\u0e14\u0e2d\u0e32\u0e22\u0e38\u0e01\u0e32\u0e23\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19"
+          "normal": "ปกติ",
+          "low_battery": "แบตเตอรี่ต่ำ",
+          "malfunction": "ความผิดปกติ",
+          "end_of_life": "หมดอายุการใช้งาน"
         }
       },
       "alarm_vol": {
-        "name": "\u0e23\u0e30\u0e14\u0e31\u0e1a\u0e40\u0e2a\u0e35\u0e22\u0e07\u0e1b\u0e25\u0e38\u0e01"
+        "name": "ระดับเสียงปลุก"
       },
       "wifi_rssi": {
-        "name": "\u0e04\u0e27\u0e32\u0e21\u0e41\u0e23\u0e07\u0e02\u0e2d\u0e07\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13 Wi-Fi"
+        "name": "ความแรงของสัญญาณ Wi-Fi"
       },
       "ip_address": {
-        "name": "\u0e17\u0e35\u0e48\u0e2d\u0e22\u0e39\u0e48 IP"
+        "name": "ที่อยู่ IP"
       },
       "co_reading": {
-        "name": "\u0e04\u0e48\u0e32\u0e17\u0e35\u0e48\u0e27\u0e31\u0e14\u0e44\u0e14\u0e49\u0e02\u0e2d\u0e07 CO"
+        "name": "ค่าที่วัดได้ของ CO"
       },
       "co_level": {
-        "name": "\u0e23\u0e30\u0e14\u0e31\u0e1a CO"
+        "name": "ระดับ CO"
       },
       "peak_co_level": {
-        "name": "\u0e23\u0e30\u0e14\u0e31\u0e1a CO \u0e2a\u0e39\u0e07\u0e2a\u0e38\u0e14"
+        "name": "ระดับ CO สูงสุด"
       },
       "peak_co_level_time": {
-        "name": "\u0e40\u0e27\u0e25\u0e32\u0e17\u0e35\u0e48\u0e23\u0e30\u0e14\u0e31\u0e1a CO \u0e2a\u0e39\u0e07\u0e2a\u0e38\u0e14"
+        "name": "เวลาที่ระดับ CO สูงสุด"
       },
       "mcu_sw_version": {
-        "name": "\u0e40\u0e27\u0e2d\u0e23\u0e4c\u0e0a\u0e31\u0e19\u0e0b\u0e2d\u0e1f\u0e15\u0e4c\u0e41\u0e27\u0e23\u0e4c MCU"
+        "name": "เวอร์ชันซอฟต์แวร์ MCU"
       },
       "rf_level": {
-        "name": "\u0e04\u0e27\u0e32\u0e21\u0e41\u0e23\u0e07\u0e02\u0e2d\u0e07\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13",
+        "name": "ความแรงของสัญญาณ",
         "state": {
-          "no_signal": "\u0e44\u0e21\u0e48\u0e21\u0e35\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13",
-          "weak": "\u0e2d\u0e48\u0e2d\u0e19",
-          "moderate": "\u0e1b\u0e32\u0e19\u0e01\u0e25\u0e32\u0e07",
-          "good": "\u0e14\u0e35"
+          "no_signal": "ไม่มีสัญญาณ",
+          "weak": "อ่อน",
+          "moderate": "ปานกลาง",
+          "good": "ดี"
         }
       },
       "sw_version": {
-        "name": "\u0e40\u0e27\u0e2d\u0e23\u0e4c\u0e0a\u0e31\u0e19\u0e0b\u0e2d\u0e1f\u0e15\u0e4c\u0e41\u0e27\u0e23\u0e4c"
+        "name": "เวอร์ชันซอฟต์แวร์"
       },
       "voice_vol": {
-        "name": "\u0e23\u0e30\u0e14\u0e31\u0e1a\u0e40\u0e2a\u0e35\u0e22\u0e07"
+        "name": "ระดับเสียง"
       },
       "wifi_ssid": {
         "name": "SSID"
       },
       "wifi_sw": {
-        "name": "\u0e40\u0e27\u0e2d\u0e23\u0e4c\u0e0a\u0e31\u0e19\u0e40\u0e1f\u0e34\u0e23\u0e4c\u0e21\u0e41\u0e27\u0e23\u0e4c\u0e42\u0e21\u0e14\u0e39\u0e25 Wi-Fi"
+        "name": "เวอร์ชันเฟิร์มแวร์โมดูล Wi-Fi"
       },
       "last_self_test": {
-        "name": "\u0e1c\u0e25\u0e01\u0e32\u0e23\u0e17\u0e14\u0e2a\u0e2d\u0e1a\u0e2d\u0e38\u0e1b\u0e01\u0e23\u0e13\u0e4c",
+        "name": "ผลการทดสอบอุปกรณ์",
         "state": {
-          "not_run": "\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e44\u0e14\u0e49\u0e17\u0e14\u0e2a\u0e2d\u0e1a",
-          "success": "\u0e04\u0e27\u0e32\u0e21\u0e2a\u0e33\u0e40\u0e23\u0e47\u0e08",
-          "failed": "\u0e25\u0e49\u0e21\u0e40\u0e2b\u0e25\u0e27"
+          "not_run": "ยังไม่ได้ทดสอบ",
+          "success": "ความสำเร็จ",
+          "failed": "ล้มเหลว"
         }
       },
       "last_self_test_time": {
-        "name": "\u0e40\u0e27\u0e25\u0e32\u0e17\u0e14\u0e2a\u0e2d\u0e1a\u0e2d\u0e38\u0e1b\u0e01\u0e23\u0e13\u0e4c"
+        "name": "เวลาทดสอบอุปกรณ์"
       },
       "radon": {
-        "name": "\u0e40\u0e23\u0e14\u0e2d\u0e19"
+        "name": "เรดอน"
       },
       "radon_long_term_day": {
-        "name": "\u0e08\u0e33\u0e19\u0e27\u0e19\u0e27\u0e31\u0e19\u0e40\u0e23\u0e14\u0e2d\u0e19\u0e23\u0e30\u0e22\u0e30\u0e22\u0e32\u0e27"
+        "name": "จำนวนวันเรดอนระยะยาว"
       },
       "radon_1_day": {
-        "name": "\u0e23\u0e30\u0e14\u0e31\u0e1a\u0e40\u0e23\u0e14\u0e2d\u0e19 1 \u0e27\u0e31\u0e19"
+        "name": "ระดับเรดอน 1 วัน"
       },
       "radon_7_day": {
-        "name": "\u0e23\u0e30\u0e14\u0e31\u0e1a\u0e40\u0e23\u0e14\u0e2d\u0e19 7 \u0e27\u0e31\u0e19"
+        "name": "ระดับเรดอน 7 วัน"
       },
       "radon_30_day": {
-        "name": "\u0e23\u0e30\u0e14\u0e31\u0e1a\u0e40\u0e23\u0e14\u0e2d\u0e19 30 \u0e27\u0e31\u0e19"
+        "name": "ระดับเรดอน 30 วัน"
       },
       "radon_90_day": {
-        "name": "\u0e23\u0e30\u0e14\u0e31\u0e1a\u0e40\u0e23\u0e14\u0e2d\u0e19 90 \u0e27\u0e31\u0e19"
+        "name": "ระดับเรดอน 90 วัน"
       },
       "radon_peak": {
-        "name": "\u0e23\u0e30\u0e14\u0e31\u0e1a\u0e40\u0e23\u0e14\u0e2d\u0e19\u0e2a\u0e39\u0e07\u0e2a\u0e38\u0e14"
+        "name": "ระดับเรดอนสูงสุด"
       },
       "radon_peak_time": {
-        "name": "\u0e40\u0e27\u0e25\u0e32\u0e23\u0e30\u0e14\u0e31\u0e1a\u0e1e\u0e35\u0e04\u0e40\u0e23\u0e14\u0e2d\u0e19"
+        "name": "เวลาระดับพีคเรดอน"
       },
       "camera_battery": {
-        "name": "\u0e23\u0e30\u0e14\u0e31\u0e1a\u0e41\u0e1a\u0e15\u0e40\u0e15\u0e2d\u0e23\u0e35\u0e48"
+        "name": "ระดับแบตเตอรี่"
       },
       "wifi_rssi_level": {
-        "name": "\u0e04\u0e27\u0e32\u0e21\u0e41\u0e23\u0e07\u0e02\u0e2d\u0e07\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13 Wi-Fi"
+        "name": "ความแรงของสัญญาณ Wi-Fi"
       },
       "camera_signal_strength": {
-        "name": "\u0e04\u0e27\u0e32\u0e21\u0e41\u0e23\u0e07\u0e02\u0e2d\u0e07\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13 Wi-Fi"
+        "name": "ความแรงของสัญญาณ Wi-Fi"
       },
       "camera_status_code": {
-        "name": "\u0e23\u0e2b\u0e31\u0e2a\u0e2a\u0e16\u0e32\u0e19\u0e30\u0e01\u0e25\u0e49\u0e2d\u0e07"
+        "name": "รหัสสถานะกล้อง"
       },
       "camera_firmware_version": {
-        "name": "\u0e40\u0e27\u0e2d\u0e23\u0e4c\u0e0a\u0e31\u0e19\u0e40\u0e1f\u0e34\u0e23\u0e4c\u0e21\u0e41\u0e27\u0e23\u0e4c"
+        "name": "เวอร์ชันเฟิร์มแวร์"
       },
       "camera_firmware_status": {
-        "name": "\u0e2a\u0e16\u0e32\u0e19\u0e30\u0e40\u0e1f\u0e34\u0e23\u0e4c\u0e21\u0e41\u0e27\u0e23\u0e4c\u0e01\u0e25\u0e49\u0e2d\u0e07"
+        "name": "สถานะเฟิร์มแวร์กล้อง"
       },
       "camera_network_name": {
-        "name": "\u0e0a\u0e37\u0e48\u0e2d\u0e40\u0e04\u0e23\u0e37\u0e2d\u0e02\u0e48\u0e32\u0e22 Wi-Fi (SSID)"
+        "name": "ชื่อเครือข่าย Wi-Fi (SSID)"
       },
       "camera_wifi_channel": {
-        "name": "\u0e0a\u0e48\u0e2d\u0e07\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13 Wi-Fi"
+        "name": "ช่องสัญญาณ Wi-Fi"
       },
       "camera_wired_mac_address": {
-        "name": "\u0e17\u0e35\u0e48\u0e2d\u0e22\u0e39\u0e48 MAC"
+        "name": "ที่อยู่ MAC"
       },
       "camera_sd_card_status": {
-        "name": "\u0e2a\u0e16\u0e32\u0e19\u0e30\u0e01\u0e32\u0e23\u0e4c\u0e14 SD"
+        "name": "สถานะการ์ด SD"
       },
       "camera_sd_card_total": {
-        "name": "\u0e04\u0e27\u0e32\u0e21\u0e08\u0e38\u0e23\u0e27\u0e21\u0e02\u0e2d\u0e07\u0e01\u0e32\u0e23\u0e4c\u0e14 SD"
+        "name": "ความจุรวมของการ์ด SD"
       },
       "camera_sd_card_used": {
-        "name": "\u0e1e\u0e37\u0e49\u0e19\u0e17\u0e35\u0e48\u0e17\u0e35\u0e48\u0e43\u0e0a\u0e49\u0e43\u0e19\u0e01\u0e32\u0e23\u0e4c\u0e14 SD"
+        "name": "พื้นที่ที่ใช้ในการ์ด SD"
       },
       "camera_activated_time": {
-        "name": "\u0e40\u0e27\u0e25\u0e32\u0e40\u0e1b\u0e34\u0e14\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19\u0e01\u0e25\u0e49\u0e2d\u0e07"
+        "name": "เวลาเปิดใช้งานกล้อง"
       },
       "camera_offline_time": {
-        "name": "\u0e40\u0e27\u0e25\u0e32\u0e17\u0e35\u0e48\u0e01\u0e25\u0e49\u0e2d\u0e07\u0e2d\u0e2d\u0e1f\u0e44\u0e25\u0e19\u0e4c"
+        "name": "เวลาที่กล้องออฟไลน์"
       },
       "camera_thumbnail_time": {
-        "name": "\u0e40\u0e27\u0e25\u0e32\u0e02\u0e2d\u0e07\u0e20\u0e32\u0e1e\u0e02\u0e19\u0e32\u0e14\u0e22\u0e48\u0e2d\u0e01\u0e25\u0e49\u0e2d\u0e07"
+        "name": "เวลาของภาพขนาดย่อกล้อง"
       },
       "camera_dormancy_wake_time": {
-        "name": "\u0e40\u0e27\u0e25\u0e32\u0e1b\u0e25\u0e38\u0e01\u0e01\u0e25\u0e49\u0e2d\u0e07\u0e08\u0e32\u0e01\u0e42\u0e2b\u0e21\u0e14\u0e1e\u0e31\u0e01"
+        "name": "เวลาปลุกกล้องจากโหมดพัก"
       },
       "camera_dormancy_message": {
-        "name": "\u0e02\u0e49\u0e2d\u0e04\u0e27\u0e32\u0e21\u0e42\u0e2b\u0e21\u0e14\u0e1e\u0e31\u0e01\u0e02\u0e2d\u0e07\u0e01\u0e25\u0e49\u0e2d\u0e07"
+        "name": "ข้อความโหมดพักของกล้อง"
       },
       "camera_time_zone_area": {
-        "name": "\u0e40\u0e02\u0e15\u0e40\u0e27\u0e25\u0e32\u0e02\u0e2d\u0e07\u0e2d\u0e38\u0e1b\u0e01\u0e23\u0e13\u0e4c"
+        "name": "เขตเวลาของอุปกรณ์"
       },
       "smoke_edition": {
-        "name": "\u0e23\u0e38\u0e48\u0e19\u0e22\u0e48\u0e2d\u0e22\u0e02\u0e2d\u0e07\u0e40\u0e04\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e15\u0e23\u0e27\u0e08\u0e08\u0e31\u0e1a\u0e04\u0e27\u0e31\u0e19"
+        "name": "รุ่นย่อยของเครื่องตรวจจับควัน"
       },
       "standard": {
-        "name": "\u0e21\u0e32\u0e15\u0e23\u0e10\u0e32\u0e19\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e40\u0e15\u0e37\u0e2d\u0e19 CO"
+        "name": "มาตรฐานสัญญาณเตือน CO"
       },
       "check_type": {
-        "name": "\u0e1b\u0e23\u0e30\u0e40\u0e20\u0e17\u0e01\u0e32\u0e23\u0e15\u0e23\u0e27\u0e08\u0e2a\u0e2d\u0e1a"
+        "name": "ประเภทการตรวจสอบ"
       },
       "pir_interval": {
-        "name": "\u0e0a\u0e48\u0e27\u0e07\u0e40\u0e27\u0e25\u0e32 PIR"
+        "name": "ช่วงเวลา PIR"
       },
       "pir_sensitivity": {
-        "name": "\u0e04\u0e27\u0e32\u0e21\u0e44\u0e27\u0e02\u0e2d\u0e07\u0e40\u0e0b\u0e47\u0e19\u0e40\u0e0b\u0e2d\u0e23\u0e4c"
+        "name": "ความไวของเซ็นเซอร์"
       },
       "silence_time": {
-        "name": "\u0e23\u0e30\u0e22\u0e30\u0e40\u0e27\u0e25\u0e32\u0e1b\u0e34\u0e14\u0e40\u0e2a\u0e35\u0e22\u0e07"
+        "name": "ระยะเวลาปิดเสียง"
       },
       "temperature_mute_time": {
-        "name": "\u0e23\u0e30\u0e22\u0e30\u0e40\u0e27\u0e25\u0e32\u0e1b\u0e34\u0e14\u0e40\u0e2a\u0e35\u0e22\u0e07\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e40\u0e15\u0e37\u0e2d\u0e19\u0e2d\u0e38\u0e13\u0e2b\u0e20\u0e39\u0e21\u0e34"
+        "name": "ระยะเวลาปิดเสียงสัญญาณเตือนอุณหภูมิ"
       },
       "water_mute_time": {
-        "name": "\u0e23\u0e30\u0e22\u0e30\u0e40\u0e27\u0e25\u0e32\u0e1b\u0e34\u0e14\u0e40\u0e2a\u0e35\u0e22\u0e07\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e40\u0e15\u0e37\u0e2d\u0e19\u0e19\u0e49\u0e33\u0e23\u0e31\u0e48\u0e27"
+        "name": "ระยะเวลาปิดเสียงสัญญาณเตือนน้ำรั่ว"
       },
       "short_warning": {
-        "name": "\u0e04\u0e33\u0e40\u0e15\u0e37\u0e2d\u0e19 CO \u0e23\u0e30\u0e22\u0e30\u0e2a\u0e31\u0e49\u0e19"
+        "name": "คำเตือน CO ระยะสั้น"
       },
       "short_warning_co": {
-        "name": "\u0e23\u0e30\u0e14\u0e31\u0e1a\u0e04\u0e33\u0e40\u0e15\u0e37\u0e2d\u0e19 CO \u0e23\u0e30\u0e22\u0e30\u0e2a\u0e31\u0e49\u0e19"
+        "name": "ระดับคำเตือน CO ระยะสั้น"
       },
       "long_warning": {
-        "name": "\u0e04\u0e33\u0e40\u0e15\u0e37\u0e2d\u0e19 CO \u0e23\u0e30\u0e22\u0e30\u0e22\u0e32\u0e27"
+        "name": "คำเตือน CO ระยะยาว"
       },
       "long_warning_co": {
-        "name": "\u0e23\u0e30\u0e14\u0e31\u0e1a\u0e04\u0e33\u0e40\u0e15\u0e37\u0e2d\u0e19 CO \u0e23\u0e30\u0e22\u0e30\u0e22\u0e32\u0e27"
+        "name": "ระดับคำเตือน CO ระยะยาว"
       },
       "alarm_occur": {
-        "name": "\u0e01\u0e32\u0e23\u0e40\u0e01\u0e34\u0e14\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e40\u0e15\u0e37\u0e2d\u0e19"
+        "name": "การเกิดสัญญาณเตือน"
       },
       "alarm_source": {
-        "name": "\u0e41\u0e2b\u0e25\u0e48\u0e07\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e40\u0e15\u0e37\u0e2d\u0e19"
+        "name": "แหล่งสัญญาณเตือน"
       },
       "re_alarm": {
-        "name": "\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e40\u0e15\u0e37\u0e2d\u0e19\u0e0b\u0e49\u0e33"
+        "name": "สัญญาณเตือนซ้ำ"
       },
       "time": {
-        "name": "\u0e40\u0e27\u0e25\u0e32\u0e23\u0e32\u0e22\u0e07\u0e32\u0e19"
+        "name": "เวลารายงาน"
       },
       "utc_time": {
-        "name": "\u0e40\u0e27\u0e25\u0e32 UTC"
+        "name": "เวลา UTC"
       },
       "test_time": {
-        "name": "\u0e40\u0e27\u0e25\u0e32\u0e17\u0e14\u0e2a\u0e2d\u0e1a\u0e2d\u0e38\u0e1b\u0e01\u0e23\u0e13\u0e4c"
+        "name": "เวลาทดสอบอุปกรณ์"
       },
       "timezone": {
-        "name": "\u0e40\u0e02\u0e15\u0e40\u0e27\u0e25\u0e32\u0e02\u0e2d\u0e07\u0e2d\u0e38\u0e1b\u0e01\u0e23\u0e13\u0e4c"
+        "name": "เขตเวลาของอุปกรณ์"
       },
       "zone_name": {
-        "name": "\u0e40\u0e02\u0e15\u0e40\u0e27\u0e25\u0e32\u0e02\u0e2d\u0e07\u0e2d\u0e38\u0e1b\u0e01\u0e23\u0e13\u0e4c"
+        "name": "เขตเวลาของอุปกรณ์"
       },
       "location": {
-        "name": "\u0e15\u0e33\u0e41\u0e2b\u0e19\u0e48\u0e07"
+        "name": "ตำแหน่ง"
       },
       "color": {
-        "name": "\u0e2a\u0e35"
+        "name": "สี"
       },
       "light_event": {
-        "name": "\u0e40\u0e2b\u0e15\u0e38\u0e01\u0e32\u0e23\u0e13\u0e4c\u0e41\u0e2a\u0e07\u0e44\u0e1f"
+        "name": "เหตุการณ์แสงไฟ"
       },
       "device_type": {
-        "name": "\u0e1b\u0e23\u0e30\u0e40\u0e20\u0e17\u0e2d\u0e38\u0e1b\u0e01\u0e23\u0e13\u0e4c"
+        "name": "ประเภทอุปกรณ์"
       },
       "reported_device_type": {
-        "name": "\u0e1b\u0e23\u0e30\u0e40\u0e20\u0e17\u0e2d\u0e38\u0e1b\u0e01\u0e23\u0e13\u0e4c\u0e17\u0e35\u0e48\u0e23\u0e32\u0e22\u0e07\u0e32\u0e19"
+        "name": "ประเภทอุปกรณ์ที่รายงาน"
       },
       "category": {
-        "name": "\u0e2b\u0e21\u0e27\u0e14\u0e2b\u0e21\u0e39\u0e48"
+        "name": "หมวดหมู่"
       },
       "safe_mode": {
-        "name": "\u0e42\u0e2b\u0e21\u0e14\u0e04\u0e27\u0e32\u0e21\u0e1b\u0e25\u0e2d\u0e14\u0e20\u0e31\u0e22"
+        "name": "โหมดความปลอดภัย"
       }
     },
     "number": {
       "radon_minimum_threshold": {
-        "name": "\u0e40\u0e01\u0e13\u0e11\u0e4c\u0e40\u0e2a\u0e49\u0e19\u0e2a\u0e35\u0e40\u0e02\u0e35\u0e22\u0e27"
+        "name": "เกณฑ์เส้นสีเขียว"
       },
       "radon_maximum_threshold": {
-        "name": "\u0e40\u0e01\u0e13\u0e11\u0e4c\u0e40\u0e2a\u0e49\u0e19\u0e2a\u0e35\u0e41\u0e14\u0e07"
+        "name": "เกณฑ์เส้นสีแดง"
       },
       "alarm_volume": {
-        "name": "\u0e23\u0e30\u0e14\u0e31\u0e1a\u0e40\u0e2a\u0e35\u0e22\u0e07\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e40\u0e15\u0e37\u0e2d\u0e19"
+        "name": "ระดับเสียงสัญญาณเตือน"
       },
       "voice_volume": {
-        "name": "\u0e23\u0e30\u0e14\u0e31\u0e1a\u0e40\u0e2a\u0e35\u0e22\u0e07"
+        "name": "ระดับเสียง"
       },
       "chirp_volume": {
-        "name": "\u0e23\u0e30\u0e14\u0e31\u0e1a\u0e40\u0e2a\u0e35\u0e22\u0e07\u0e1a\u0e35\u0e4a\u0e1a"
+        "name": "ระดับเสียงบี๊บ"
       },
       "reminder_volume": {
-        "name": "\u0e1b\u0e23\u0e34\u0e21\u0e32\u0e13\u0e01\u0e32\u0e23\u0e41\u0e08\u0e49\u0e07\u0e40\u0e15\u0e37\u0e2d\u0e19"
+        "name": "ปริมาณการแจ้งเตือน"
       },
       "temperature_adjustment": {
-        "name": "\u0e01\u0e32\u0e23\u0e1b\u0e23\u0e31\u0e1a\u0e40\u0e17\u0e35\u0e22\u0e1a\u0e2d\u0e38\u0e13\u0e2b\u0e20\u0e39\u0e21\u0e34"
+        "name": "การปรับเทียบอุณหภูมิ"
       },
       "humidity_adjustment": {
-        "name": "\u0e01\u0e32\u0e23\u0e2a\u0e2d\u0e1a\u0e40\u0e17\u0e35\u0e22\u0e1a\u0e04\u0e27\u0e32\u0e21\u0e0a\u0e37\u0e49\u0e19\u0e2a\u0e31\u0e21\u0e1e\u0e31\u0e17\u0e18\u0e4c"
+        "name": "การสอบเทียบความชื้นสัมพัทธ์"
       },
       "warning_period": {
-        "name": "\u0e23\u0e30\u0e22\u0e30\u0e40\u0e27\u0e25\u0e32\u0e01\u0e32\u0e23\u0e40\u0e15\u0e37\u0e2d\u0e19"
+        "name": "ระยะเวลาการเตือน"
       },
       "temperature_min": {
-        "name": "\u0e0a\u0e48\u0e27\u0e07\u0e2d\u0e38\u0e13\u0e2b\u0e20\u0e39\u0e21\u0e34\u0e15\u0e48\u0e33\u0e2a\u0e38\u0e14"
+        "name": "ช่วงอุณหภูมิต่ำสุด"
       },
       "temperature_max": {
-        "name": "\u0e0a\u0e48\u0e27\u0e07\u0e2d\u0e38\u0e13\u0e2b\u0e20\u0e39\u0e21\u0e34\u0e2a\u0e39\u0e07\u0e2a\u0e38\u0e14"
+        "name": "ช่วงอุณหภูมิสูงสุด"
       },
       "humidity_min": {
-        "name": "\u0e0a\u0e48\u0e27\u0e07\u0e04\u0e27\u0e32\u0e21\u0e0a\u0e37\u0e49\u0e19\u0e2a\u0e31\u0e21\u0e1e\u0e31\u0e17\u0e18\u0e4c\u0e02\u0e31\u0e49\u0e19\u0e15\u0e48\u0e33"
+        "name": "ช่วงความชื้นสัมพัทธ์ขั้นต่ำ"
       },
       "humidity_max": {
-        "name": "\u0e0a\u0e48\u0e27\u0e07\u0e04\u0e27\u0e32\u0e21\u0e0a\u0e37\u0e49\u0e19\u0e2a\u0e31\u0e21\u0e1e\u0e31\u0e17\u0e18\u0e4c\u0e2a\u0e39\u0e07\u0e2a\u0e38\u0e14"
+        "name": "ช่วงความชื้นสัมพัทธ์สูงสุด"
       },
       "temperature_comfort_min": {
-        "name": "\u0e2d\u0e38\u0e13\u0e2b\u0e20\u0e39\u0e21\u0e34\u0e04\u0e27\u0e32\u0e21\u0e2a\u0e30\u0e14\u0e27\u0e01\u0e2a\u0e1a\u0e32\u0e22\u0e02\u0e31\u0e49\u0e19\u0e15\u0e48\u0e33"
+        "name": "อุณหภูมิความสะดวกสบายขั้นต่ำ"
       },
       "temperature_comfort_max": {
-        "name": "\u0e2d\u0e38\u0e13\u0e2b\u0e20\u0e39\u0e21\u0e34\u0e04\u0e27\u0e32\u0e21\u0e2a\u0e30\u0e14\u0e27\u0e01\u0e2a\u0e1a\u0e32\u0e22\u0e2a\u0e39\u0e07\u0e2a\u0e38\u0e14"
+        "name": "อุณหภูมิความสะดวกสบายสูงสุด"
       },
       "humidity_comfort_min": {
-        "name": "\u0e04\u0e27\u0e32\u0e21\u0e0a\u0e37\u0e49\u0e19\u0e2a\u0e31\u0e21\u0e1e\u0e31\u0e17\u0e18\u0e4c\u0e02\u0e31\u0e49\u0e19\u0e15\u0e48\u0e33"
+        "name": "ความชื้นสัมพัทธ์ขั้นต่ำ"
       },
       "humidity_comfort_max": {
-        "name": "\u0e04\u0e27\u0e32\u0e21\u0e0a\u0e37\u0e49\u0e19\u0e2a\u0e31\u0e21\u0e1e\u0e31\u0e17\u0e18\u0e4c\u0e2a\u0e39\u0e07\u0e2a\u0e38\u0e14"
+        "name": "ความชื้นสัมพัทธ์สูงสุด"
       },
       "detection_sensitivity": {
-        "name": "\u0e04\u0e27\u0e32\u0e21\u0e44\u0e27\u0e43\u0e19\u0e01\u0e32\u0e23\u0e15\u0e23\u0e27\u0e08\u0e08\u0e31\u0e1a"
+        "name": "ความไวในการตรวจจับ"
       },
       "driveway_sensitivity": {
-        "name": "\u0e04\u0e27\u0e32\u0e21\u0e44\u0e27\u0e02\u0e2d\u0e07\u0e40\u0e0b\u0e47\u0e19\u0e40\u0e0b\u0e2d\u0e23\u0e4c"
+        "name": "ความไวของเซ็นเซอร์"
       },
       "trigger_brightness": {
-        "name": "\u0e17\u0e23\u0e34\u0e01\u0e40\u0e01\u0e2d\u0e23\u0e4c\u0e04\u0e27\u0e32\u0e21\u0e2a\u0e27\u0e48\u0e32\u0e07"
+        "name": "ทริกเกอร์ความสว่าง"
       },
       "standby_brightness": {
-        "name": "\u0e04\u0e27\u0e32\u0e21\u0e2a\u0e27\u0e48\u0e32\u0e07\u0e02\u0e13\u0e30\u0e2a\u0e41\u0e15\u0e19\u0e14\u0e4c\u0e1a\u0e32\u0e22"
+        "name": "ความสว่างขณะสแตนด์บาย"
       },
       "camera_alarm_volume": {
-        "name": "\u0e23\u0e30\u0e14\u0e31\u0e1a\u0e40\u0e2a\u0e35\u0e22\u0e07\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e40\u0e15\u0e37\u0e2d\u0e19"
+        "name": "ระดับเสียงสัญญาณเตือน"
       },
       "camera_voice_volume": {
-        "name": "\u0e23\u0e30\u0e14\u0e31\u0e1a\u0e40\u0e2a\u0e35\u0e22\u0e07"
+        "name": "ระดับเสียง"
       },
       "camera_live_speaker_volume": {
-        "name": "\u0e23\u0e30\u0e14\u0e31\u0e1a\u0e40\u0e2a\u0e35\u0e22\u0e07\u0e25\u0e33\u0e42\u0e1e\u0e07"
+        "name": "ระดับเสียงลำโพง"
       },
       "camera_alarm_seconds": {
-        "name": "\u0e23\u0e30\u0e22\u0e30\u0e40\u0e27\u0e25\u0e32\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e40\u0e15\u0e37\u0e2d\u0e19"
+        "name": "ระยะเวลาสัญญาณเตือน"
       },
       "camera_night_threshold": {
-        "name": "\u0e04\u0e27\u0e32\u0e21\u0e44\u0e27\u0e02\u0e2d\u0e07\u0e01\u0e32\u0e23\u0e21\u0e2d\u0e07\u0e40\u0e2b\u0e47\u0e19\u0e01\u0e25\u0e32\u0e07\u0e04\u0e37\u0e19"
+        "name": "ความไวของการมองเห็นกลางคืน"
       },
       "camera_cry_detection_level": {
-        "name": "\u0e04\u0e27\u0e32\u0e21\u0e44\u0e27\u0e02\u0e2d\u0e07\u0e01\u0e32\u0e23\u0e15\u0e23\u0e27\u0e08\u0e08\u0e31\u0e1a\u0e40\u0e2a\u0e35\u0e22\u0e07\u0e23\u0e49\u0e2d\u0e07\u0e44\u0e2b\u0e49"
+        "name": "ความไวของการตรวจจับเสียงร้องไห้"
       },
       "camera_cooldown": {
-        "name": "\u0e0a\u0e48\u0e27\u0e07\u0e1e\u0e31\u0e01\u0e23\u0e30\u0e2b\u0e27\u0e48\u0e32\u0e07\u0e01\u0e32\u0e23\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e27\u0e34\u0e14\u0e35\u0e42\u0e2d"
+        "name": "ช่วงพักระหว่างการบันทึกวิดีโอ"
       },
       "camera_mechanical_ding_dong_duration": {
-        "name": "\u0e23\u0e30\u0e22\u0e30\u0e40\u0e27\u0e25\u0e32\u0e01\u0e23\u0e34\u0e48\u0e07\u0e41\u0e1a\u0e1a\u0e01\u0e25\u0e44\u0e01"
+        "name": "ระยะเวลากริ่งแบบกลไก"
       },
       "radon_alarm_threshold": {
-        "name": "\u0e40\u0e01\u0e13\u0e11\u0e4c\u0e40\u0e15\u0e37\u0e2d\u0e19\u0e40\u0e23\u0e14\u0e2d\u0e19"
+        "name": "เกณฑ์เตือนเรดอน"
       }
     },
     "select": {
       "alarm_tone": {
-        "name": "\u0e40\u0e2a\u0e35\u0e22\u0e07\u0e1b\u0e25\u0e38\u0e01"
+        "name": "เสียงปลุก"
       },
       "chirp_tone": {
-        "name": "\u0e40\u0e08\u0e35\u0e4a\u0e22\u0e1a\u0e42\u0e17\u0e19"
+        "name": "เจี๊ยบโทน"
       },
       "reminder_tone": {
-        "name": "\u0e40\u0e2a\u0e35\u0e22\u0e07\u0e40\u0e15\u0e37\u0e2d\u0e19"
+        "name": "เสียงเตือน"
       },
       "alarm_interval": {
-        "name": "\u0e0a\u0e48\u0e27\u0e07\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e40\u0e15\u0e37\u0e2d\u0e19"
+        "name": "ช่วงสัญญาณเตือน"
       },
       "reminder_time": {
-        "name": "\u0e40\u0e27\u0e25\u0e32\u0e40\u0e15\u0e37\u0e2d\u0e19\u0e04\u0e27\u0e32\u0e21\u0e08\u0e33"
+        "name": "เวลาเตือนความจำ"
       },
       "mailbox_report_interval": {
-        "name": "\u0e0a\u0e48\u0e27\u0e07\u0e40\u0e27\u0e25\u0e32\u0e01\u0e32\u0e23\u0e23\u0e32\u0e22\u0e07\u0e32\u0e19\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25"
+        "name": "ช่วงเวลาการรายงานข้อมูล"
       },
       "temperature_unit": {
-        "name": "\u0e2b\u0e19\u0e48\u0e27\u0e22\u0e2d\u0e38\u0e13\u0e2b\u0e20\u0e39\u0e21\u0e34"
+        "name": "หน่วยอุณหภูมิ"
       },
       "radon_unit": {
-        "name": "\u0e2b\u0e19\u0e48\u0e27\u0e22\u0e40\u0e23\u0e14\u0e2d\u0e19"
+        "name": "หน่วยเรดอน"
       },
       "comfort_type": {
-        "name": "\u0e1b\u0e23\u0e31\u0e1a\u0e41\u0e15\u0e48\u0e07\u0e23\u0e30\u0e14\u0e31\u0e1a\u0e04\u0e27\u0e32\u0e21\u0e2a\u0e1a\u0e32\u0e22"
+        "name": "ปรับแต่งระดับความสบาย"
       },
       "led_brightness": {
-        "name": "\u0e04\u0e27\u0e32\u0e21\u0e2a\u0e27\u0e48\u0e32\u0e07 LED"
+        "name": "ความสว่าง LED"
       },
       "light_motion_on_time": {
-        "name": "\u0e23\u0e30\u0e22\u0e30\u0e40\u0e27\u0e25\u0e32\u0e41\u0e2a\u0e07\u0e2d\u0e31\u0e15\u0e42\u0e19\u0e21\u0e31\u0e15\u0e34"
+        "name": "ระยะเวลาแสงอัตโนมัติ"
       },
       "light_scene": {
-        "name": "\u0e09\u0e32\u0e01\u0e41\u0e2a\u0e07\u0e44\u0e1f"
+        "name": "ฉากแสงไฟ"
       },
       "light_app_on_time": {
-        "name": "\u0e41\u0e2d\u0e1e\u0e15\u0e23\u0e07\u0e40\u0e27\u0e25\u0e32"
+        "name": "แอพตรงเวลา"
       },
       "camera_language": {
-        "name": "\u0e20\u0e32\u0e29\u0e32"
+        "name": "ภาษา"
       },
       "camera_recording_resolution": {
-        "name": "\u0e04\u0e27\u0e32\u0e21\u0e25\u0e30\u0e40\u0e2d\u0e35\u0e22\u0e14\u0e01\u0e32\u0e23\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01"
+        "name": "ความละเอียดการบันทึก"
       },
       "camera_motion_sensitivity": {
-        "name": "\u0e04\u0e27\u0e32\u0e21\u0e44\u0e27\u0e43\u0e19\u0e01\u0e32\u0e23\u0e15\u0e23\u0e27\u0e08\u0e08\u0e31\u0e1a",
+        "name": "ความไวในการตรวจจับ",
         "state": {
-          "high": "\u0e2a\u0e39\u0e07",
-          "medium": "\u0e1b\u0e32\u0e19\u0e01\u0e25\u0e32\u0e07",
-          "low": "\u0e15\u0e48\u0e33",
-          "auto": "\u0e2d\u0e31\u0e15\u0e42\u0e19\u0e21\u0e31\u0e15\u0e34"
+          "high": "สูง",
+          "medium": "ปานกลาง",
+          "low": "ต่ำ",
+          "auto": "อัตโนมัติ"
         }
       },
       "camera_video_seconds": {
-        "name": "\u0e04\u0e27\u0e32\u0e21\u0e22\u0e32\u0e27\u0e27\u0e34\u0e14\u0e35\u0e42\u0e2d"
+        "name": "ความยาววิดีโอ"
       },
       "camera_antiflicker_rate": {
-        "name": "\u0e04\u0e27\u0e32\u0e21\u0e16\u0e35\u0e48\u0e01\u0e32\u0e23\u0e01\u0e30\u0e1e\u0e23\u0e34\u0e1a"
+        "name": "ความถี่การกะพริบ"
       },
       "camera_default_codec": {
-        "name": "\u0e15\u0e31\u0e27\u0e41\u0e1b\u0e25\u0e07\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e40\u0e23\u0e34\u0e48\u0e21\u0e15\u0e49\u0e19"
+        "name": "ตัวแปลงสัญญาณเริ่มต้น"
       },
       "camera_motion_tracking_mode": {
-        "name": "\u0e01\u0e32\u0e23\u0e15\u0e34\u0e14\u0e15\u0e32\u0e21\u0e01\u0e32\u0e23\u0e40\u0e04\u0e25\u0e37\u0e48\u0e2d\u0e19\u0e44\u0e2b\u0e27"
+        "name": "การติดตามการเคลื่อนไหว"
       },
       "camera_night_vision_mode": {
-        "name": "\u0e42\u0e2b\u0e21\u0e14\u0e01\u0e32\u0e23\u0e21\u0e2d\u0e07\u0e40\u0e2b\u0e47\u0e19\u0e01\u0e25\u0e32\u0e07\u0e04\u0e37\u0e19"
+        "name": "โหมดการมองเห็นกลางคืน"
       },
       "camera_cooldown": {
-        "name": "\u0e0a\u0e48\u0e27\u0e07\u0e1e\u0e31\u0e01\u0e23\u0e30\u0e2b\u0e27\u0e48\u0e32\u0e07\u0e01\u0e32\u0e23\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e27\u0e34\u0e14\u0e35\u0e42\u0e2d\u0e1a\u0e19\u0e04\u0e25\u0e32\u0e27\u0e14\u0e4c"
+        "name": "ช่วงพักระหว่างการบันทึกวิดีโอบนคลาวด์"
       },
       "camera_doorbell_ring_key": {
-        "name": "\u0e40\u0e2a\u0e35\u0e22\u0e07\u0e01\u0e23\u0e34\u0e48\u0e07\u0e1b\u0e23\u0e30\u0e15\u0e39"
+        "name": "เสียงกริ่งประตู"
       },
       "camera_auto_power_on_capacity": {
-        "name": "\u0e23\u0e30\u0e14\u0e31\u0e1a\u0e41\u0e1a\u0e15\u0e40\u0e15\u0e2d\u0e23\u0e35\u0e48\u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a\u0e40\u0e1b\u0e34\u0e14\u0e40\u0e04\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e2d\u0e31\u0e15\u0e42\u0e19\u0e21\u0e31\u0e15\u0e34"
+        "name": "ระดับแบตเตอรี่สำหรับเปิดเครื่องอัตโนมัติ"
       },
       "radon_alarm_monitor_days": {
-        "name": "\u0e08\u0e33\u0e19\u0e27\u0e19\u0e27\u0e31\u0e19\u0e15\u0e23\u0e27\u0e08\u0e27\u0e31\u0e14\u0e40\u0e23\u0e14\u0e2d\u0e19"
+        "name": "จำนวนวันตรวจวัดเรดอน"
       }
     },
     "switch": {
       "xcg_night_mode": {
-        "name": "\u0e42\u0e2b\u0e21\u0e14\u0e01\u0e25\u0e32\u0e07\u0e04\u0e37\u0e19"
+        "name": "โหมดกลางคืน"
       },
       "led_light": {
-        "name": "\u0e44\u0e1f\u0e41\u0e2a\u0e14\u0e07\u0e2a\u0e16\u0e32\u0e19\u0e30 LED"
+        "name": "ไฟแสดงสถานะ LED"
       },
       "light_power": {
-        "name": "\u0e41\u0e2a\u0e07\u0e44\u0e1f"
+        "name": "แสงไฟ"
       },
       "alarm_enabled": {
-        "name": "\u0e40\u0e1b\u0e34\u0e14\u0e43\u0e0a\u0e49\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e40\u0e15\u0e37\u0e2d\u0e19"
+        "name": "เปิดใช้สัญญาณเตือน"
       },
       "continued_alarm": {
-        "name": "\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e40\u0e15\u0e37\u0e2d\u0e19\u0e15\u0e48\u0e2d\u0e40\u0e19\u0e37\u0e48\u0e2d\u0e07"
+        "name": "สัญญาณเตือนต่อเนื่อง"
       },
       "mail_notice": {
-        "name": "\u0e01\u0e32\u0e23\u0e41\u0e08\u0e49\u0e07\u0e40\u0e15\u0e37\u0e2d\u0e19\u0e08\u0e14\u0e2b\u0e21\u0e32\u0e22"
+        "name": "การแจ้งเตือนจดหมาย"
       },
       "chirp_tone_enabled": {
-        "name": "\u0e40\u0e1b\u0e34\u0e14\u0e43\u0e0a\u0e49\u0e40\u0e2a\u0e35\u0e22\u0e07\u0e1a\u0e35\u0e4a\u0e1a"
+        "name": "เปิดใช้เสียงบี๊บ"
       },
       "reminder_enabled": {
-        "name": "\u0e40\u0e1b\u0e34\u0e14\u0e43\u0e0a\u0e49\u0e01\u0e32\u0e23\u0e40\u0e15\u0e37\u0e2d\u0e19\u0e04\u0e27\u0e32\u0e21\u0e08\u0e33"
+        "name": "เปิดใช้การเตือนความจำ"
       },
       "reminder_tone_enabled": {
-        "name": "\u0e40\u0e1b\u0e34\u0e14\u0e43\u0e0a\u0e49\u0e40\u0e2a\u0e35\u0e22\u0e07\u0e40\u0e15\u0e37\u0e2d\u0e19\u0e04\u0e27\u0e32\u0e21\u0e08\u0e33"
+        "name": "เปิดใช้เสียงเตือนความจำ"
       },
       "await_enabled": {
-        "name": "\u0e40\u0e1b\u0e34\u0e14\u0e43\u0e0a\u0e49\u0e44\u0e1f\u0e2a\u0e41\u0e15\u0e19\u0e14\u0e4c\u0e1a\u0e32\u0e22"
+        "name": "เปิดใช้ไฟสแตนด์บาย"
       },
       "pir_enabled": {
-        "name": "\u0e40\u0e1b\u0e34\u0e14\u0e43\u0e0a\u0e49 PIR"
+        "name": "เปิดใช้ PIR"
       },
       "sunshine_enabled": {
-        "name": "\u0e40\u0e1b\u0e34\u0e14\u0e43\u0e0a\u0e49\u0e01\u0e32\u0e23\u0e15\u0e23\u0e27\u0e08\u0e08\u0e31\u0e1a\u0e41\u0e2a\u0e07\u0e42\u0e14\u0e22\u0e23\u0e2d\u0e1a"
+        "name": "เปิดใช้การตรวจจับแสงโดยรอบ"
       },
       "key_sound_enabled": {
-        "name": "\u0e40\u0e1b\u0e34\u0e14\u0e43\u0e0a\u0e49\u0e40\u0e2a\u0e35\u0e22\u0e07\u0e1b\u0e38\u0e48\u0e21"
+        "name": "เปิดใช้เสียงปุ่ม"
       },
       "warning_enabled": {
-        "name": "\u0e40\u0e1b\u0e34\u0e14\u0e43\u0e0a\u0e49\u0e04\u0e33\u0e40\u0e15\u0e37\u0e2d\u0e19"
+        "name": "เปิดใช้คำเตือน"
       },
       "camera_motion_detection": {
-        "name": "\u0e01\u0e32\u0e23\u0e15\u0e23\u0e27\u0e08\u0e08\u0e31\u0e1a\u0e01\u0e32\u0e23\u0e40\u0e04\u0e25\u0e37\u0e48\u0e2d\u0e19\u0e44\u0e2b\u0e27"
+        "name": "การตรวจจับการเคลื่อนไหว"
       },
       "camera_person_detection": {
-        "name": "\u0e01\u0e32\u0e23\u0e15\u0e23\u0e27\u0e08\u0e08\u0e31\u0e1a\u0e1a\u0e38\u0e04\u0e04\u0e25"
+        "name": "การตรวจจับบุคคล"
       },
       "camera_video_recording": {
-        "name": "\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e27\u0e34\u0e14\u0e35\u0e42\u0e2d"
+        "name": "บันทึกวิดีโอ"
       },
       "camera_night_vision": {
-        "name": "\u0e01\u0e32\u0e23\u0e21\u0e2d\u0e07\u0e40\u0e2b\u0e47\u0e19\u0e01\u0e25\u0e32\u0e07\u0e04\u0e37\u0e19\u0e2d\u0e31\u0e15\u0e42\u0e19\u0e21\u0e31\u0e15\u0e34"
+        "name": "การมองเห็นกลางคืนอัตโนมัติ"
       },
       "camera_recording_light": {
-        "name": "\u0e44\u0e1f LED \u0e41\u0e2a\u0e14\u0e07\u0e2a\u0e16\u0e32\u0e19\u0e30"
+        "name": "ไฟ LED แสดงสถานะ"
       },
       "camera_alarm": {
-        "name": "\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e40\u0e15\u0e37\u0e2d\u0e19\u0e01\u0e25\u0e49\u0e2d\u0e07"
+        "name": "สัญญาณเตือนกล้อง"
       },
       "camera_mirror_flip": {
-        "name": "\u0e2b\u0e21\u0e38\u0e19\u0e20\u0e32\u0e1e"
+        "name": "หมุนภาพ"
       },
       "camera_antiflicker": {
-        "name": "\u0e25\u0e14\u0e01\u0e32\u0e23\u0e01\u0e30\u0e1e\u0e23\u0e34\u0e1a"
+        "name": "ลดการกะพริบ"
       },
       "camera_cry_detection": {
-        "name": "\u0e01\u0e32\u0e23\u0e15\u0e23\u0e27\u0e08\u0e08\u0e31\u0e1a\u0e40\u0e2a\u0e35\u0e22\u0e07\u0e23\u0e49\u0e2d\u0e07\u0e44\u0e2b\u0e49"
+        "name": "การตรวจจับเสียงร้องไห้"
       },
       "camera_cooldown": {
-        "name": "\u0e0a\u0e48\u0e27\u0e07\u0e1e\u0e31\u0e01\u0e23\u0e30\u0e2b\u0e27\u0e48\u0e32\u0e07\u0e01\u0e32\u0e23\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e27\u0e34\u0e14\u0e35\u0e42\u0e2d"
+        "name": "ช่วงพักระหว่างการบันทึกวิดีโอ"
       },
       "camera_device_call": {
-        "name": "\u0e01\u0e32\u0e23\u0e42\u0e17\u0e23\u0e02\u0e2d\u0e07\u0e2d\u0e38\u0e1b\u0e01\u0e23\u0e13\u0e4c"
+        "name": "การโทรของอุปกรณ์"
       },
       "camera_ding_dong": {
-        "name": "\u0e01\u0e23\u0e34\u0e48\u0e07\u0e41\u0e1a\u0e1a\u0e01\u0e25\u0e44\u0e01"
+        "name": "กริ่งแบบกลไก"
       },
       "camera_motion_tracking": {
-        "name": "\u0e01\u0e32\u0e23\u0e15\u0e34\u0e14\u0e15\u0e32\u0e21\u0e01\u0e32\u0e23\u0e40\u0e04\u0e25\u0e37\u0e48\u0e2d\u0e19\u0e44\u0e2b\u0e27"
+        "name": "การติดตามการเคลื่อนไหว"
       },
       "camera_voice_volume": {
-        "name": "\u0e23\u0e30\u0e14\u0e31\u0e1a\u0e40\u0e2a\u0e35\u0e22\u0e07\u0e1e\u0e39\u0e14"
+        "name": "ระดับเสียงพูด"
       },
       "camera_live_audio": {
-        "name": "\u0e40\u0e2a\u0e35\u0e22\u0e07\u0e2a\u0e14"
+        "name": "เสียงสด"
       },
       "camera_recording_audio": {
-        "name": "\u0e01\u0e32\u0e23\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e40\u0e2a\u0e35\u0e22\u0e07"
+        "name": "การบันทึกเสียง"
       },
       "camera_auto_power_on": {
-        "name": "\u0e40\u0e1b\u0e34\u0e14\u0e40\u0e04\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e2d\u0e31\u0e15\u0e42\u0e19\u0e21\u0e31\u0e15\u0e34"
+        "name": "เปิดเครื่องอัตโนมัติ"
       },
       "camera_white_light": {
-        "name": "\u0e41\u0e2a\u0e07\u0e2a\u0e35\u0e02\u0e32\u0e27"
+        "name": "แสงสีขาว"
       },
       "camera_alarm_when_removed": {
-        "name": "\u0e40\u0e15\u0e37\u0e2d\u0e19\u0e40\u0e21\u0e37\u0e48\u0e2d\u0e16\u0e2d\u0e14\u0e2d\u0e2d\u0e01"
+        "name": "เตือนเมื่อถอดออก"
       },
       "camera_sleep": {
-        "name": "\u0e42\u0e2b\u0e21\u0e14\u0e1e\u0e31\u0e01"
+        "name": "โหมดพัก"
       },
       "camera_ai_notification_person": {
-        "name": "\u0e01\u0e32\u0e23\u0e41\u0e08\u0e49\u0e07\u0e40\u0e15\u0e37\u0e2d\u0e19 AI: \u0e1a\u0e38\u0e04\u0e04\u0e25"
+        "name": "การแจ้งเตือน AI: บุคคล"
       },
       "camera_ai_notification_pet": {
-        "name": "\u0e01\u0e32\u0e23\u0e41\u0e08\u0e49\u0e07\u0e40\u0e15\u0e37\u0e2d\u0e19 AI: \u0e2a\u0e31\u0e15\u0e27\u0e4c\u0e40\u0e25\u0e35\u0e49\u0e22\u0e07"
+        "name": "การแจ้งเตือน AI: สัตว์เลี้ยง"
       },
       "camera_ai_notification_vehicle_enter": {
-        "name": "\u0e01\u0e32\u0e23\u0e41\u0e08\u0e49\u0e07\u0e40\u0e15\u0e37\u0e2d\u0e19 AI: \u0e22\u0e32\u0e19\u0e1e\u0e32\u0e2b\u0e19\u0e30\u0e40\u0e02\u0e49\u0e32"
+        "name": "การแจ้งเตือน AI: ยานพาหนะเข้า"
       },
       "camera_ai_notification_vehicle_out": {
-        "name": "\u0e01\u0e32\u0e23\u0e41\u0e08\u0e49\u0e07\u0e40\u0e15\u0e37\u0e2d\u0e19 AI: \u0e22\u0e32\u0e19\u0e1e\u0e32\u0e2b\u0e19\u0e30\u0e2d\u0e2d\u0e01"
+        "name": "การแจ้งเตือน AI: ยานพาหนะออก"
       },
       "camera_ai_notification_vehicle_held_up": {
-        "name": "\u0e01\u0e32\u0e23\u0e41\u0e08\u0e49\u0e07\u0e40\u0e15\u0e37\u0e2d\u0e19 AI: \u0e22\u0e32\u0e19\u0e1e\u0e32\u0e2b\u0e19\u0e30\u0e08\u0e2d\u0e14\u0e2d\u0e22\u0e39\u0e48"
+        "name": "การแจ้งเตือน AI: ยานพาหนะจอดอยู่"
       },
       "camera_ai_notification_package_exist": {
-        "name": "\u0e01\u0e32\u0e23\u0e41\u0e08\u0e49\u0e07\u0e40\u0e15\u0e37\u0e2d\u0e19 AI: \u0e21\u0e35\u0e1e\u0e31\u0e2a\u0e14\u0e38"
+        "name": "การแจ้งเตือน AI: มีพัสดุ"
       },
       "camera_ai_notification_package_drop_off": {
-        "name": "\u0e01\u0e32\u0e23\u0e41\u0e08\u0e49\u0e07\u0e40\u0e15\u0e37\u0e2d\u0e19 AI: \u0e2a\u0e48\u0e07\u0e1e\u0e31\u0e2a\u0e14\u0e38"
+        "name": "การแจ้งเตือน AI: ส่งพัสดุ"
       },
       "camera_ai_notification_package_pick_up": {
-        "name": "\u0e01\u0e32\u0e23\u0e41\u0e08\u0e49\u0e07\u0e40\u0e15\u0e37\u0e2d\u0e19 AI: \u0e23\u0e31\u0e1a\u0e1e\u0e31\u0e2a\u0e14\u0e38"
+        "name": "การแจ้งเตือน AI: รับพัสดุ"
       },
       "camera_ai_notification_other": {
-        "name": "\u0e01\u0e32\u0e23\u0e41\u0e08\u0e49\u0e07\u0e40\u0e15\u0e37\u0e2d\u0e19 AI: \u0e2d\u0e37\u0e48\u0e19 \u0e46"
+        "name": "การแจ้งเตือน AI: อื่น ๆ"
       },
       "camera_ai_assistant_person": {
-        "name": "\u0e1c\u0e39\u0e49\u0e0a\u0e48\u0e27\u0e22 AI: \u0e1a\u0e38\u0e04\u0e04\u0e25"
+        "name": "ผู้ช่วย AI: บุคคล"
       },
       "camera_ai_assistant_pet": {
-        "name": "\u0e1c\u0e39\u0e49\u0e0a\u0e48\u0e27\u0e22 AI: \u0e2a\u0e31\u0e15\u0e27\u0e4c\u0e40\u0e25\u0e35\u0e49\u0e22\u0e07"
+        "name": "ผู้ช่วย AI: สัตว์เลี้ยง"
       },
       "camera_ai_assistant_vehicle": {
-        "name": "\u0e1c\u0e39\u0e49\u0e0a\u0e48\u0e27\u0e22 AI: \u0e22\u0e32\u0e19\u0e1e\u0e32\u0e2b\u0e19\u0e30"
+        "name": "ผู้ช่วย AI: ยานพาหนะ"
       },
       "camera_ai_assistant_package": {
-        "name": "\u0e1c\u0e39\u0e49\u0e0a\u0e48\u0e27\u0e22 AI: \u0e1e\u0e31\u0e2a\u0e14\u0e38"
+        "name": "ผู้ช่วย AI: พัสดุ"
       },
       "low_temperature_alarm_enabled": {
-        "name": "\u0e01\u0e32\u0e23\u0e41\u0e08\u0e49\u0e07\u0e40\u0e15\u0e37\u0e2d\u0e19\u0e2d\u0e38\u0e13\u0e2b\u0e20\u0e39\u0e21\u0e34\u0e15\u0e48\u0e33"
+        "name": "การแจ้งเตือนอุณหภูมิต่ำ"
       },
       "radon_alarm_enabled": {
-        "name": "\u0e42\u0e2b\u0e21\u0e14\u0e40\u0e15\u0e37\u0e2d\u0e19\u0e40\u0e23\u0e14\u0e2d\u0e19"
+        "name": "โหมดเตือนเรดอน"
       },
       "motion_walk_test": {
-        "name": "\u0e17\u0e14\u0e2a\u0e2d\u0e1a\u0e01\u0e32\u0e23\u0e15\u0e23\u0e27\u0e08\u0e08\u0e31\u0e1a\u0e01\u0e32\u0e23\u0e40\u0e04\u0e25\u0e37\u0e48\u0e2d\u0e19\u0e44\u0e2b\u0e27\u0e14\u0e49\u0e27\u0e22\u0e01\u0e32\u0e23\u0e40\u0e14\u0e34\u0e19"
+        "name": "ทดสอบการตรวจจับการเคลื่อนไหวด้วยการเดิน"
       }
     },
     "alarm_control_panel": {
       "alarm": {
-        "name": "\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e40\u0e15\u0e37\u0e2d\u0e19"
+        "name": "สัญญาณเตือน"
       }
     }
   },
   "exceptions": {
     "station_unavailable": {
-      "message": "\u0e2a\u0e16\u0e32\u0e19\u0e35 X-Sense \u0e44\u0e21\u0e48\u0e1e\u0e23\u0e49\u0e2d\u0e21\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19\u0e2d\u0e35\u0e01\u0e15\u0e48\u0e2d\u0e44\u0e1b"
+      "message": "สถานี X-Sense ไม่พร้อมใช้งานอีกต่อไป"
     },
     "entity_unavailable": {
-      "message": "\u0e40\u0e2d\u0e19\u0e17\u0e34\u0e15\u0e35 X-Sense \u0e44\u0e21\u0e48\u0e1e\u0e23\u0e49\u0e2d\u0e21\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19\u0e2d\u0e35\u0e01\u0e15\u0e48\u0e2d\u0e44\u0e1b"
+      "message": "เอนทิตี X-Sense ไม่พร้อมใช้งานอีกต่อไป"
     },
     "mqtt_not_connected": {
-      "message": "X-Sense \u0e44\u0e21\u0e48\u0e44\u0e14\u0e49\u0e40\u0e0a\u0e37\u0e48\u0e2d\u0e21\u0e15\u0e48\u0e2d\u0e01\u0e31\u0e1a MQTT"
+      "message": "X-Sense ไม่ได้เชื่อมต่อกับ MQTT"
     },
     "safe_mode_publish_failed": {
-      "message": "\u0e44\u0e21\u0e48\u0e2a\u0e32\u0e21\u0e32\u0e23\u0e16\u0e40\u0e1c\u0e22\u0e41\u0e1e\u0e23\u0e48\u0e04\u0e33\u0e2a\u0e31\u0e48\u0e07\u0e42\u0e2b\u0e21\u0e14\u0e04\u0e27\u0e32\u0e21\u0e1b\u0e25\u0e2d\u0e14\u0e20\u0e31\u0e22 X-Sense"
+      "message": "ไม่สามารถเผยแพร่คำสั่งโหมดความปลอดภัย X-Sense"
     },
     "force_arm_not_pending": {
-      "message": "\u0e44\u0e21\u0e48\u0e21\u0e35\u0e01\u0e32\u0e23\u0e1a\u0e31\u0e07\u0e04\u0e31\u0e1a\u0e40\u0e1b\u0e34\u0e14\u0e23\u0e30\u0e1a\u0e1a\u0e1b\u0e49\u0e2d\u0e07\u0e01\u0e31\u0e19 X-Sense \u0e17\u0e35\u0e48\u0e23\u0e2d\u0e14\u0e33\u0e40\u0e19\u0e34\u0e19\u0e01\u0e32\u0e23\u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a\u0e42\u0e2b\u0e21\u0e14 {mode}"
+      "message": "ไม่มีการบังคับเปิดระบบป้องกัน X-Sense ที่รอดำเนินการสำหรับโหมด {mode}"
     },
     "cooldown_state_unknown": {
-      "message": "\u0e44\u0e21\u0e48\u0e17\u0e23\u0e32\u0e1a\u0e2a\u0e16\u0e32\u0e19\u0e30\u0e01\u0e32\u0e23\u0e40\u0e1b\u0e34\u0e14\u0e43\u0e0a\u0e49\u0e0a\u0e48\u0e27\u0e07\u0e1e\u0e31\u0e01\u0e23\u0e30\u0e2b\u0e27\u0e48\u0e32\u0e07\u0e01\u0e32\u0e23\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e27\u0e34\u0e14\u0e35\u0e42\u0e2d X-Sense"
+      "message": "ไม่ทราบสถานะการเปิดใช้ช่วงพักระหว่างการบันทึกวิดีโอ X-Sense"
     },
     "unsupported_option": {
-      "message": "{option} \u0e44\u0e21\u0e48\u0e43\u0e0a\u0e48\u0e15\u0e31\u0e27\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e17\u0e35\u0e48 X-Sense \u0e23\u0e2d\u0e07\u0e23\u0e31\u0e1a"
+      "message": "{option} ไม่ใช่ตัวเลือกที่ X-Sense รองรับ"
     },
     "select_not_writable": {
-      "message": "\u0e44\u0e21\u0e48\u0e2a\u0e32\u0e21\u0e32\u0e23\u0e16\u0e40\u0e02\u0e35\u0e22\u0e19\u0e04\u0e48\u0e32\u0e01\u0e32\u0e23\u0e40\u0e25\u0e37\u0e2d\u0e01 X-Sense"
+      "message": "ไม่สามารถเขียนค่าการเลือก X-Sense"
     },
     "invalid_radon_threshold": {
-      "message": "\u0e04\u0e48\u0e32\u0e40\u0e01\u0e13\u0e11\u0e4c\u0e40\u0e23\u0e14\u0e2d\u0e19 X-Sense \u0e44\u0e21\u0e48\u0e16\u0e39\u0e01\u0e15\u0e49\u0e2d\u0e07"
+      "message": "ค่าเกณฑ์เรดอน X-Sense ไม่ถูกต้อง"
     },
     "range_pair_missing": {
-      "message": "\u0e01\u0e32\u0e23\u0e15\u0e31\u0e49\u0e07\u0e04\u0e48\u0e32\u0e0a\u0e48\u0e27\u0e07 X-Sense \u0e02\u0e32\u0e14\u0e04\u0e48\u0e32\u0e04\u0e39\u0e48\u0e01\u0e31\u0e19"
+      "message": "การตั้งค่าช่วง X-Sense ขาดค่าคู่กัน"
     },
     "minimum_greater_than_maximum": {
-      "message": "\u0e04\u0e48\u0e32\u0e15\u0e48\u0e33\u0e2a\u0e38\u0e14 X-Sense \u0e15\u0e49\u0e2d\u0e07\u0e44\u0e21\u0e48\u0e21\u0e32\u0e01\u0e01\u0e27\u0e48\u0e32\u0e04\u0e48\u0e32\u0e2a\u0e39\u0e07\u0e2a\u0e38\u0e14"
+      "message": "ค่าต่ำสุด X-Sense ต้องไม่มากกว่าค่าสูงสุด"
     },
     "light_power_switch_required": {
-      "message": "X-Sense {service} \u0e15\u0e49\u0e2d\u0e07\u0e43\u0e0a\u0e49\u0e2a\u0e27\u0e34\u0e15\u0e0a\u0e4c\u0e08\u0e48\u0e32\u0e22\u0e44\u0e1f\u0e41\u0e2a\u0e07\u0e2a\u0e27\u0e48\u0e32\u0e07"
+      "message": "X-Sense {service} ต้องใช้สวิตช์จ่ายไฟแสงสว่าง"
     },
     "sbs50_station_required": {
-      "message": "X-Sense {service} \u0e15\u0e49\u0e2d\u0e07\u0e43\u0e0a\u0e49\u0e2a\u0e16\u0e32\u0e19\u0e35 SBS50"
+      "message": "X-Sense {service} ต้องใช้สถานี SBS50"
     },
     "ids_missing": {
-      "message": "\u0e44\u0e21\u0e48\u0e21\u0e35\u0e23\u0e2b\u0e31\u0e2a X-Sense {service}"
+      "message": "ไม่มีรหัส X-Sense {service}"
     },
     "invalid_schedule_time_format": {
-      "message": "\u0e40\u0e27\u0e25\u0e32\u0e01\u0e33\u0e2b\u0e19\u0e14\u0e01\u0e32\u0e23 X-Sense \u0e15\u0e49\u0e2d\u0e07\u0e2d\u0e22\u0e39\u0e48\u0e43\u0e19\u0e23\u0e39\u0e1b\u0e41\u0e1a\u0e1a HH:MM \u0e2b\u0e23\u0e37\u0e2d HHMM"
+      "message": "เวลากำหนดการ X-Sense ต้องอยู่ในรูปแบบ HH:MM หรือ HHMM"
     },
     "schedule_time_out_of_range": {
-      "message": "\u0e40\u0e27\u0e25\u0e32\u0e01\u0e33\u0e2b\u0e19\u0e14\u0e01\u0e32\u0e23 X-Sense \u0e2d\u0e22\u0e39\u0e48\u0e19\u0e2d\u0e01\u0e0a\u0e48\u0e27\u0e07"
+      "message": "เวลากำหนดการ X-Sense อยู่นอกช่วง"
     },
     "schedule_weekday_required": {
-      "message": "\u0e01\u0e33\u0e2b\u0e19\u0e14\u0e01\u0e32\u0e23 X-Sense \u0e15\u0e49\u0e2d\u0e07\u0e21\u0e35\u0e27\u0e31\u0e19\u0e43\u0e19\u0e2a\u0e31\u0e1b\u0e14\u0e32\u0e2b\u0e4c\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e19\u0e49\u0e2d\u0e22\u0e2b\u0e19\u0e36\u0e48\u0e07\u0e27\u0e31\u0e19"
+      "message": "กำหนดการ X-Sense ต้องมีวันในสัปดาห์อย่างน้อยหนึ่งวัน"
     },
     "schedule_weekday_range": {
-      "message": "\u0e27\u0e31\u0e19\u0e43\u0e19\u0e2a\u0e31\u0e1b\u0e14\u0e32\u0e2b\u0e4c\u0e02\u0e2d\u0e07\u0e01\u0e33\u0e2b\u0e19\u0e14\u0e01\u0e32\u0e23 X-Sense \u0e15\u0e49\u0e2d\u0e07\u0e40\u0e1b\u0e47\u0e19 1 \u0e16\u0e36\u0e07 7"
+      "message": "วันในสัปดาห์ของกำหนดการ X-Sense ต้องเป็น 1 ถึง 7"
     },
     "ids_required": {
-      "message": "X-Sense {field} \u0e15\u0e49\u0e2d\u0e07\u0e21\u0e35\u0e23\u0e2b\u0e31\u0e2a\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e19\u0e49\u0e2d\u0e22\u0e2b\u0e19\u0e36\u0e48\u0e07\u0e23\u0e32\u0e22\u0e01\u0e32\u0e23"
+      "message": "X-Sense {field} ต้องมีรหัสอย่างน้อยหนึ่งรายการ"
     },
     "subscription_remove_twice": {
-      "message": "\u0e44\u0e21\u0e48\u0e2a\u0e32\u0e21\u0e32\u0e23\u0e16\u0e25\u0e1a\u0e01\u0e32\u0e23\u0e2a\u0e21\u0e31\u0e04\u0e23\u0e23\u0e31\u0e1a\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e2a\u0e2d\u0e07\u0e04\u0e23\u0e31\u0e49\u0e07"
+      "message": "ไม่สามารถลบการสมัครรับข้อมูลสองครั้ง"
     },
     "mqtt_topic_not_string": {
-      "message": "\u0e2b\u0e31\u0e27\u0e02\u0e49\u0e2d\u0e15\u0e49\u0e2d\u0e07\u0e40\u0e1b\u0e47\u0e19\u0e2a\u0e15\u0e23\u0e34\u0e07"
+      "message": "หัวข้อต้องเป็นสตริง"
     },
     "mqtt_error": {
-      "message": "\u0e02\u0e49\u0e2d\u0e1c\u0e34\u0e14\u0e1e\u0e25\u0e32\u0e14\u0e43\u0e19\u0e01\u0e32\u0e23\u0e2a\u0e37\u0e48\u0e2d\u0e2a\u0e32\u0e23\u0e01\u0e31\u0e1a MQTT: {error}"
+      "message": "ข้อผิดพลาดในการสื่อสารกับ MQTT: {error}"
     },
     "recording_cache_failed": {
-      "message": "\u0e44\u0e21\u0e48\u0e2a\u0e32\u0e21\u0e32\u0e23\u0e16\u0e41\u0e04\u0e0a\u0e01\u0e32\u0e23\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01 {failed} \u0e23\u0e32\u0e22\u0e01\u0e32\u0e23 \u0e14\u0e32\u0e27\u0e19\u0e4c\u0e42\u0e2b\u0e25\u0e14\u0e01\u0e32\u0e23\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e41\u0e25\u0e49\u0e27 {downloaded} \u0e23\u0e32\u0e22\u0e01\u0e32\u0e23"
+      "message": "ไม่สามารถแคชการบันทึก {failed} รายการ ดาวน์โหลดการบันทึกแล้ว {downloaded} รายการ"
     },
     "force_arm_invalid_link": {
-      "message": "\u0e25\u0e34\u0e07\u0e01\u0e4c\u0e1a\u0e31\u0e07\u0e04\u0e31\u0e1a\u0e40\u0e1b\u0e34\u0e14\u0e23\u0e30\u0e1a\u0e1a\u0e1b\u0e49\u0e2d\u0e07\u0e01\u0e31\u0e19 X-Sense \u0e19\u0e35\u0e49\u0e44\u0e21\u0e48\u0e16\u0e39\u0e01\u0e15\u0e49\u0e2d\u0e07"
+      "message": "ลิงก์บังคับเปิดระบบป้องกัน X-Sense นี้ไม่ถูกต้อง"
     },
     "force_arm_request_failed": {
-      "message": "\u0e04\u0e33\u0e02\u0e2d\u0e1a\u0e31\u0e07\u0e04\u0e31\u0e1a\u0e40\u0e1b\u0e34\u0e14\u0e23\u0e30\u0e1a\u0e1a\u0e1b\u0e49\u0e2d\u0e07\u0e01\u0e31\u0e19 X-Sense \u0e25\u0e49\u0e21\u0e40\u0e2b\u0e25\u0e27"
+      "message": "คำขอบังคับเปิดระบบป้องกัน X-Sense ล้มเหลว"
     },
     "settings_cloud_required": {
-      "message": "\u0e01\u0e32\u0e23\u0e15\u0e31\u0e49\u0e07\u0e04\u0e48\u0e32 {device} \u0e15\u0e49\u0e2d\u0e07\u0e43\u0e0a\u0e49\u0e40\u0e0b\u0e2a\u0e0a\u0e31\u0e19 MQTT \u0e17\u0e35\u0e48\u0e40\u0e0a\u0e37\u0e48\u0e2d\u0e21\u0e15\u0e48\u0e2d\u0e01\u0e31\u0e1a\u0e04\u0e25\u0e32\u0e27\u0e14\u0e4c X-Sense"
+      "message": "การตั้งค่า {device} ต้องใช้เซสชัน MQTT ที่เชื่อมต่อกับคลาวด์ X-Sense"
     },
     "settings_pending": {
-      "message": "\u0e21\u0e35\u0e01\u0e32\u0e23\u0e40\u0e1b\u0e25\u0e35\u0e48\u0e22\u0e19\u0e01\u0e32\u0e23\u0e15\u0e31\u0e49\u0e07\u0e04\u0e48\u0e32 {device} \u0e17\u0e35\u0e48\u0e23\u0e2d\u0e01\u0e32\u0e23\u0e22\u0e37\u0e19\u0e22\u0e31\u0e19\u0e2d\u0e22\u0e39\u0e48\u0e41\u0e25\u0e49\u0e27"
+      "message": "มีการเปลี่ยนการตั้งค่า {device} ที่รอการยืนยันอยู่แล้ว"
     },
     "settings_disconnected": {
-      "message": "MQTT \u0e02\u0e2d\u0e07\u0e04\u0e25\u0e32\u0e27\u0e14\u0e4c X-Sense \u0e16\u0e39\u0e01\u0e15\u0e31\u0e14\u0e01\u0e32\u0e23\u0e40\u0e0a\u0e37\u0e48\u0e2d\u0e21\u0e15\u0e48\u0e2d\u0e01\u0e48\u0e2d\u0e19\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e01\u0e32\u0e23\u0e15\u0e31\u0e49\u0e07\u0e04\u0e48\u0e32"
+      "message": "MQTT ของคลาวด์ X-Sense ถูกตัดการเชื่อมต่อก่อนบันทึกการตั้งค่า"
     },
     "broker_rejected": {
-      "message": "SBS50 \u0e1b\u0e0f\u0e34\u0e40\u0e2a\u0e18\u0e01\u0e32\u0e23\u0e01\u0e33\u0e2b\u0e19\u0e14\u0e04\u0e48\u0e32\u0e42\u0e1a\u0e23\u0e01\u0e40\u0e01\u0e2d\u0e23\u0e4c"
+      "message": "SBS50 ปฏิเสธการกำหนดค่าโบรกเกอร์"
     },
     "broker_unconfirmed": {
-      "message": "SBS50 \u0e44\u0e21\u0e48\u0e44\u0e14\u0e49\u0e22\u0e37\u0e19\u0e22\u0e31\u0e19\u0e01\u0e32\u0e23\u0e15\u0e31\u0e49\u0e07\u0e04\u0e48\u0e32\u0e42\u0e1a\u0e23\u0e01\u0e40\u0e01\u0e2d\u0e23\u0e4c\u0e2b\u0e23\u0e37\u0e2d\u0e01\u0e32\u0e23\u0e40\u0e0a\u0e37\u0e48\u0e2d\u0e21\u0e15\u0e48\u0e2d"
+      "message": "SBS50 ไม่ได้ยืนยันการตั้งค่าโบรกเกอร์หรือการเชื่อมต่อ"
     },
     "night_schedule_mqtt_required": {
-      "message": "\u0e15\u0e32\u0e23\u0e32\u0e07\u0e40\u0e27\u0e25\u0e32\u0e01\u0e25\u0e32\u0e07\u0e04\u0e37\u0e19\u0e02\u0e2d\u0e07\u0e2d\u0e38\u0e1b\u0e01\u0e23\u0e13\u0e4c\u0e17\u0e35\u0e48\u0e08\u0e31\u0e1a\u0e04\u0e39\u0e48\u0e15\u0e49\u0e2d\u0e07\u0e43\u0e0a\u0e49 X-Sense MQTT"
+      "message": "ตารางเวลากลางคืนของอุปกรณ์ที่จับคู่ต้องใช้ X-Sense MQTT"
     },
     "night_schedule_pending": {
-      "message": "\u0e21\u0e35\u0e01\u0e32\u0e23\u0e40\u0e1b\u0e25\u0e35\u0e48\u0e22\u0e19\u0e15\u0e32\u0e23\u0e32\u0e07\u0e40\u0e27\u0e25\u0e32\u0e01\u0e25\u0e32\u0e07\u0e04\u0e37\u0e19\u0e17\u0e35\u0e48\u0e23\u0e2d\u0e01\u0e32\u0e23\u0e22\u0e37\u0e19\u0e22\u0e31\u0e19\u0e2d\u0e22\u0e39\u0e48\u0e41\u0e25\u0e49\u0e27"
+      "message": "มีการเปลี่ยนตารางเวลากลางคืนที่รอการยืนยันอยู่แล้ว"
     },
     "night_schedule_unconfirmed": {
-      "message": "\u0e40\u0e04\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e15\u0e23\u0e27\u0e08\u0e08\u0e31\u0e1a\u0e44\u0e21\u0e48\u0e44\u0e14\u0e49\u0e22\u0e37\u0e19\u0e22\u0e31\u0e19\u0e15\u0e32\u0e23\u0e32\u0e07\u0e40\u0e27\u0e25\u0e32\u0e01\u0e25\u0e32\u0e07\u0e04\u0e37\u0e19"
+      "message": "เครื่องตรวจจับไม่ได้ยืนยันตารางเวลากลางคืน"
     },
     "setting_unconfirmed": {
-      "message": "{device} \u0e44\u0e21\u0e48\u0e44\u0e14\u0e49\u0e22\u0e37\u0e19\u0e22\u0e31\u0e19\u0e01\u0e32\u0e23\u0e40\u0e1b\u0e25\u0e35\u0e48\u0e22\u0e19\u0e01\u0e32\u0e23\u0e15\u0e31\u0e49\u0e07\u0e04\u0e48\u0e32"
+      "message": "{device} ไม่ได้ยืนยันการเปลี่ยนการตั้งค่า"
     },
     "invalid_sbs0a_setting": {
-      "message": "\u0e01\u0e32\u0e23\u0e15\u0e31\u0e49\u0e07\u0e04\u0e48\u0e32 SBS0A \u0e44\u0e21\u0e48\u0e16\u0e39\u0e01\u0e15\u0e49\u0e2d\u0e07"
+      "message": "การตั้งค่า SBS0A ไม่ถูกต้อง"
     },
     "local_control_unavailable": {
-      "message": "\u0e01\u0e32\u0e23\u0e04\u0e27\u0e1a\u0e04\u0e38\u0e21 MQTT \u0e20\u0e32\u0e22\u0e43\u0e19\u0e17\u0e35\u0e48\u0e15\u0e23\u0e07\u0e01\u0e31\u0e19\u0e44\u0e21\u0e48\u0e1e\u0e23\u0e49\u0e2d\u0e21\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19"
+      "message": "การควบคุม MQTT ภายในที่ตรงกันไม่พร้อมใช้งาน"
     },
     "media_no_camera": {
-      "message": "\u0e27\u0e34\u0e14\u0e35\u0e42\u0e2d\u0e17\u0e35\u0e48\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e02\u0e2d\u0e07 X-Sense \u0e44\u0e21\u0e48\u0e1e\u0e23\u0e49\u0e2d\u0e21\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19\u0e2b\u0e32\u0e01\u0e44\u0e21\u0e48\u0e21\u0e35\u0e01\u0e25\u0e49\u0e2d\u0e07\u0e17\u0e35\u0e48\u0e23\u0e2d\u0e07\u0e23\u0e31\u0e1a"
+      "message": "วิดีโอที่บันทึกของ X-Sense ไม่พร้อมใช้งานหากไม่มีกล้องที่รองรับ"
     },
     "media_unknown_camera": {
-      "message": "\u0e44\u0e21\u0e48\u0e23\u0e39\u0e49\u0e08\u0e31\u0e01\u0e01\u0e25\u0e49\u0e2d\u0e07 X-Sense"
+      "message": "ไม่รู้จักกล้อง X-Sense"
     },
     "media_unknown_recording": {
-      "message": "\u0e44\u0e21\u0e48\u0e23\u0e39\u0e49\u0e08\u0e31\u0e01\u0e27\u0e34\u0e14\u0e35\u0e42\u0e2d\u0e17\u0e35\u0e48\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e02\u0e2d\u0e07 X-Sense"
+      "message": "ไม่รู้จักวิดีโอที่บันทึกของ X-Sense"
     },
     "media_unknown_identifier": {
-      "message": "\u0e44\u0e21\u0e48\u0e23\u0e39\u0e49\u0e08\u0e31\u0e01\u0e15\u0e31\u0e27\u0e23\u0e30\u0e1a\u0e38\u0e2a\u0e37\u0e48\u0e2d\u0e27\u0e34\u0e14\u0e35\u0e42\u0e2d\u0e17\u0e35\u0e48\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e02\u0e2d\u0e07 X-Sense"
+      "message": "ไม่รู้จักตัวระบุสื่อวิดีโอที่บันทึกของ X-Sense"
     },
     "media_invalid_identifier": {
-      "message": "\u0e15\u0e31\u0e27\u0e23\u0e30\u0e1a\u0e38\u0e27\u0e34\u0e14\u0e35\u0e42\u0e2d\u0e17\u0e35\u0e48\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e02\u0e2d\u0e07 X-Sense \u0e44\u0e21\u0e48\u0e16\u0e39\u0e01\u0e15\u0e49\u0e2d\u0e07"
+      "message": "ตัวระบุวิดีโอที่บันทึกของ X-Sense ไม่ถูกต้อง"
     },
     "media_waiting_sync": {
-      "message": "\u0e27\u0e34\u0e14\u0e35\u0e42\u0e2d\u0e17\u0e35\u0e48\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e02\u0e2d\u0e07 X-Sense \u0e01\u0e33\u0e25\u0e31\u0e07\u0e23\u0e2d\u0e01\u0e32\u0e23\u0e0b\u0e34\u0e07\u0e04\u0e4c\u0e40\u0e1a\u0e37\u0e49\u0e2d\u0e07\u0e2b\u0e25\u0e31\u0e07"
+      "message": "วิดีโอที่บันทึกของ X-Sense กำลังรอการซิงค์เบื้องหลัง"
     },
     "media_playback_url_missing": {
-      "message": "URL \u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a\u0e40\u0e25\u0e48\u0e19\u0e27\u0e34\u0e14\u0e35\u0e42\u0e2d\u0e17\u0e35\u0e48\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e02\u0e2d\u0e07 X-Sense \u0e44\u0e21\u0e48\u0e1e\u0e23\u0e49\u0e2d\u0e21\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19"
+      "message": "URL สำหรับเล่นวิดีโอที่บันทึกของ X-Sense ไม่พร้อมใช้งาน"
     },
     "media_cached_unavailable": {
-      "message": "\u0e27\u0e34\u0e14\u0e35\u0e42\u0e2d\u0e17\u0e35\u0e48\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e44\u0e27\u0e49\u0e43\u0e19\u0e41\u0e04\u0e0a\u0e44\u0e21\u0e48\u0e1e\u0e23\u0e49\u0e2d\u0e21\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19\u0e41\u0e25\u0e49\u0e27"
+      "message": "วิดีโอที่บันทึกไว้ในแคชไม่พร้อมใช้งานแล้ว"
     },
     "media_direct_url_missing": {
-      "message": "\u0e27\u0e34\u0e14\u0e35\u0e42\u0e2d\u0e17\u0e35\u0e48\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e02\u0e2d\u0e07 X-Sense \u0e44\u0e21\u0e48\u0e21\u0e35 URL \u0e2a\u0e37\u0e48\u0e2d\u0e42\u0e14\u0e22\u0e15\u0e23\u0e07"
+      "message": "วิดีโอที่บันทึกของ X-Sense ไม่มี URL สื่อโดยตรง"
     },
     "media_not_playable": {
-      "message": "\u0e27\u0e34\u0e14\u0e35\u0e42\u0e2d\u0e17\u0e35\u0e48\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e02\u0e2d\u0e07 X-Sense \u0e44\u0e21\u0e48\u0e43\u0e0a\u0e48\u0e2a\u0e37\u0e48\u0e2d\u0e17\u0e35\u0e48\u0e40\u0e25\u0e48\u0e19\u0e43\u0e19\u0e40\u0e1a\u0e23\u0e32\u0e27\u0e4c\u0e40\u0e0b\u0e2d\u0e23\u0e4c\u0e44\u0e14\u0e49"
+      "message": "วิดีโอที่บันทึกของ X-Sense ไม่ใช่สื่อที่เล่นในเบราว์เซอร์ได้"
     },
     "media_not_hls": {
-      "message": "\u0e27\u0e34\u0e14\u0e35\u0e42\u0e2d\u0e17\u0e35\u0e48\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e42\u0e14\u0e22\u0e15\u0e23\u0e07\u0e02\u0e2d\u0e07 X-Sense \u0e44\u0e21\u0e48\u0e43\u0e0a\u0e48\u0e40\u0e1e\u0e25\u0e22\u0e4c\u0e25\u0e34\u0e2a\u0e15\u0e4c HLS"
+      "message": "วิดีโอที่บันทึกโดยตรงของ X-Sense ไม่ใช่เพลย์ลิสต์ HLS"
     },
     "media_cache_failed": {
-      "message": "\u0e44\u0e21\u0e48\u0e2a\u0e32\u0e21\u0e32\u0e23\u0e16\u0e41\u0e04\u0e0a\u0e27\u0e34\u0e14\u0e35\u0e42\u0e2d\u0e17\u0e35\u0e48\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e02\u0e2d\u0e07 X-Sense \u0e40\u0e1b\u0e47\u0e19\u0e2a\u0e37\u0e48\u0e2d\u0e44\u0e14\u0e49"
+      "message": "ไม่สามารถแคชวิดีโอที่บันทึกของ X-Sense เป็นสื่อได้"
     },
     "media_hls_cache_failed": {
-      "message": "\u0e44\u0e21\u0e48\u0e2a\u0e32\u0e21\u0e32\u0e23\u0e16\u0e41\u0e04\u0e0a\u0e27\u0e34\u0e14\u0e35\u0e42\u0e2d HLS \u0e17\u0e35\u0e48\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e02\u0e2d\u0e07 X-Sense \u0e40\u0e1b\u0e47\u0e19\u0e2a\u0e37\u0e48\u0e2d\u0e44\u0e14\u0e49"
+      "message": "ไม่สามารถแคชวิดีโอ HLS ที่บันทึกของ X-Sense เป็นสื่อได้"
     },
     "media_hls_cache_empty": {
-      "message": "\u0e41\u0e04\u0e0a\u0e27\u0e34\u0e14\u0e35\u0e42\u0e2d HLS \u0e17\u0e35\u0e48\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e02\u0e2d\u0e07 X-Sense \u0e44\u0e21\u0e48\u0e44\u0e14\u0e49\u0e2a\u0e23\u0e49\u0e32\u0e07\u0e2a\u0e37\u0e48\u0e2d"
+      "message": "แคชวิดีโอ HLS ที่บันทึกของ X-Sense ไม่ได้สร้างสื่อ"
     },
     "media_hls_segment_failed": {
-      "message": "\u0e44\u0e21\u0e48\u0e2a\u0e32\u0e21\u0e32\u0e23\u0e16\u0e40\u0e15\u0e23\u0e35\u0e22\u0e21\u0e2a\u0e48\u0e27\u0e19\u0e40\u0e23\u0e34\u0e48\u0e21\u0e15\u0e49\u0e19\u0e02\u0e2d\u0e07\u0e27\u0e34\u0e14\u0e35\u0e42\u0e2d HLS \u0e17\u0e35\u0e48\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e02\u0e2d\u0e07 X-Sense \u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a\u0e40\u0e25\u0e48\u0e19\u0e44\u0e14\u0e49"
+      "message": "ไม่สามารถเตรียมส่วนเริ่มต้นของวิดีโอ HLS ที่บันทึกของ X-Sense สำหรับเล่นได้"
     },
     "webrtc_unsupported": {
-      "message": "\u0e01\u0e25\u0e49\u0e2d\u0e07\u0e44\u0e21\u0e48\u0e23\u0e2d\u0e07\u0e23\u0e31\u0e1a X-Sense WebRTC"
+      "message": "กล้องไม่รองรับ X-Sense WebRTC"
     },
     "webrtc_ticket_unavailable": {
-      "message": "\u0e44\u0e21\u0e48\u0e2a\u0e32\u0e21\u0e32\u0e23\u0e16\u0e23\u0e31\u0e1a\u0e15\u0e31\u0e4b\u0e27 X-Sense WebRTC"
+      "message": "ไม่สามารถรับตั๋ว X-Sense WebRTC"
     },
     "webrtc_ticket_invalid": {
-      "message": "\u0e44\u0e21\u0e48\u0e2a\u0e32\u0e21\u0e32\u0e23\u0e16\u0e41\u0e22\u0e01\u0e27\u0e34\u0e40\u0e04\u0e23\u0e32\u0e30\u0e2b\u0e4c\u0e15\u0e31\u0e4b\u0e27 X-Sense WebRTC"
+      "message": "ไม่สามารถแยกวิเคราะห์ตั๋ว X-Sense WebRTC"
     },
     "webrtc_ticket_expired": {
-      "message": "\u0e15\u0e31\u0e4b\u0e27 X-Sense WebRTC \u0e2b\u0e21\u0e14\u0e2d\u0e32\u0e22\u0e38"
+      "message": "ตั๋ว X-Sense WebRTC หมดอายุ"
     },
     "webrtc_start_failed": {
-      "message": "\u0e40\u0e23\u0e34\u0e48\u0e21 X-Sense WebRTC \u0e44\u0e21\u0e48\u0e2a\u0e33\u0e40\u0e23\u0e47\u0e08: {error}"
+      "message": "เริ่ม X-Sense WebRTC ไม่สำเร็จ: {error}"
     },
     "force_arm_not_pending_home": {
-      "message": "\u0e44\u0e21\u0e48\u0e21\u0e35\u0e01\u0e32\u0e23\u0e1a\u0e31\u0e07\u0e04\u0e31\u0e1a\u0e40\u0e1b\u0e34\u0e14\u0e23\u0e30\u0e1a\u0e1a\u0e1b\u0e49\u0e2d\u0e07\u0e01\u0e31\u0e19 X-Sense \u0e17\u0e35\u0e48\u0e23\u0e2d\u0e14\u0e33\u0e40\u0e19\u0e34\u0e19\u0e01\u0e32\u0e23\u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a\u0e42\u0e2b\u0e21\u0e14 \u0e2d\u0e22\u0e39\u0e48\u0e1a\u0e49\u0e32\u0e19"
+      "message": "ไม่มีการบังคับเปิดระบบป้องกัน X-Sense ที่รอดำเนินการสำหรับโหมด อยู่บ้าน"
     },
     "force_arm_not_pending_away": {
-      "message": "\u0e44\u0e21\u0e48\u0e21\u0e35\u0e01\u0e32\u0e23\u0e1a\u0e31\u0e07\u0e04\u0e31\u0e1a\u0e40\u0e1b\u0e34\u0e14\u0e23\u0e30\u0e1a\u0e1a\u0e1b\u0e49\u0e2d\u0e07\u0e01\u0e31\u0e19 X-Sense \u0e17\u0e35\u0e48\u0e23\u0e2d\u0e14\u0e33\u0e40\u0e19\u0e34\u0e19\u0e01\u0e32\u0e23\u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a\u0e42\u0e2b\u0e21\u0e14 \u0e44\u0e21\u0e48\u0e2d\u0e22\u0e39\u0e48\u0e1a\u0e49\u0e32\u0e19"
+      "message": "ไม่มีการบังคับเปิดระบบป้องกัน X-Sense ที่รอดำเนินการสำหรับโหมด ไม่อยู่บ้าน"
     },
     "mqtt_subscription_rejected": {
-      "message": "\u0e01\u0e32\u0e23\u0e2a\u0e21\u0e31\u0e04\u0e23\u0e23\u0e31\u0e1a\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25 MQTT \u0e16\u0e39\u0e01\u0e1b\u0e0f\u0e34\u0e40\u0e2a\u0e18"
+      "message": "การสมัครรับข้อมูล MQTT ถูกปฏิเสธ"
     },
     "fire_drill_firmware_required": {
-      "message": "\u0e01\u0e32\u0e23\u0e0b\u0e49\u0e2d\u0e21\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e40\u0e15\u0e37\u0e2d\u0e19\u0e44\u0e1f\u0e44\u0e2b\u0e21\u0e49\u0e15\u0e49\u0e2d\u0e07\u0e43\u0e0a\u0e49\u0e40\u0e1f\u0e34\u0e23\u0e4c\u0e21\u0e41\u0e27\u0e23\u0e4c {station} {version} \u0e2b\u0e23\u0e37\u0e2d\u0e43\u0e2b\u0e21\u0e48\u0e01\u0e27\u0e48\u0e32"
+      "message": "การซ้อมสัญญาณเตือนไฟไหม้ต้องใช้เฟิร์มแวร์ {station} {version} หรือใหม่กว่า"
     },
     "broker_firmware_required": {
-      "message": "MQTT \u0e20\u0e32\u0e22\u0e43\u0e19\u0e15\u0e49\u0e2d\u0e07\u0e43\u0e0a\u0e49\u0e40\u0e1f\u0e34\u0e23\u0e4c\u0e21\u0e41\u0e27\u0e23\u0e4c SBS50 {version} \u0e2b\u0e23\u0e37\u0e2d\u0e43\u0e2b\u0e21\u0e48\u0e01\u0e27\u0e48\u0e32"
+      "message": "MQTT ภายในต้องใช้เฟิร์มแวร์ SBS50 {version} หรือใหม่กว่า"
     },
     "cloud_command_local_only": {
-      "message": "\u0e01\u0e32\u0e23\u0e0b\u0e49\u0e2d\u0e21\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e40\u0e15\u0e37\u0e2d\u0e19\u0e44\u0e1f\u0e44\u0e2b\u0e21\u0e49\u0e40\u0e1b\u0e47\u0e19\u0e04\u0e33\u0e2a\u0e31\u0e48\u0e07\u0e04\u0e25\u0e32\u0e27\u0e14\u0e4c\u0e41\u0e25\u0e30\u0e44\u0e21\u0e48\u0e1e\u0e23\u0e49\u0e2d\u0e21\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19\u0e43\u0e19\u0e42\u0e2b\u0e21\u0e14 MQTT \u0e20\u0e32\u0e22\u0e43\u0e19\u0e40\u0e17\u0e48\u0e32\u0e19\u0e31\u0e49\u0e19"
+      "message": "การซ้อมสัญญาณเตือนไฟไหม้เป็นคำสั่งคลาวด์และไม่พร้อมใช้งานในโหมด MQTT ภายในเท่านั้น"
     },
     "mute_co_state_unsafe": {
-      "message": "\u0e44\u0e21\u0e48\u0e2a\u0e32\u0e21\u0e32\u0e23\u0e16\u0e1b\u0e34\u0e14\u0e40\u0e2a\u0e35\u0e22\u0e07\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e40\u0e15\u0e37\u0e2d\u0e19\u0e02\u0e2d\u0e07 {model} \u0e43\u0e19\u0e2a\u0e16\u0e32\u0e19\u0e30 CO \u0e17\u0e35\u0e48\u0e23\u0e32\u0e22\u0e07\u0e32\u0e19"
+      "message": "ไม่สามารถปิดเสียงสัญญาณเตือนของ {model} ในสถานะ CO ที่รายงาน"
     }
   },
   "selector": {
@@ -1062,395 +1062,406 @@
     },
     "recording_media_days_order": {
       "options": {
-        "ascending": "\u0e08\u0e32\u0e01\u0e19\u0e49\u0e2d\u0e22\u0e44\u0e1b\u0e21\u0e32\u0e01",
-        "descending": "\u0e08\u0e32\u0e01\u0e21\u0e32\u0e01\u0e44\u0e1b\u0e19\u0e49\u0e2d\u0e22"
+        "ascending": "จากน้อยไปมาก",
+        "descending": "จากมากไปน้อย"
       }
     },
     "recording_media_clips_order": {
       "options": {
-        "ascending": "\u0e08\u0e32\u0e01\u0e19\u0e49\u0e2d\u0e22\u0e44\u0e1b\u0e21\u0e32\u0e01",
-        "descending": "\u0e08\u0e32\u0e01\u0e21\u0e32\u0e01\u0e44\u0e1b\u0e19\u0e49\u0e2d\u0e22"
+        "ascending": "จากน้อยไปมาก",
+        "descending": "จากมากไปน้อย"
       }
     },
     "recording_cache_mode": {
       "options": {
-        "playback_only": "\u0e40\u0e25\u0e48\u0e19\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e40\u0e14\u0e35\u0e22\u0e27",
-        "retained": "\u0e40\u0e01\u0e47\u0e1a\u0e01\u0e32\u0e23\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e43\u0e19\u0e40\u0e04\u0e23\u0e37\u0e48\u0e2d\u0e07"
+        "playback_only": "เล่นอย่างเดียว",
+        "retained": "เก็บการบันทึกในเครื่อง"
       }
     },
     "force_arm_mode": {
       "options": {
-        "home": "\u0e2d\u0e22\u0e39\u0e48\u0e1a\u0e49\u0e32\u0e19",
-        "away": "\u0e44\u0e21\u0e48\u0e2d\u0e22\u0e39\u0e48\u0e1a\u0e49\u0e32\u0e19"
+        "home": "อยู่บ้าน",
+        "away": "ไม่อยู่บ้าน"
       }
     },
     "drill_alarm_type": {
       "options": {
-        "smoke": "\u0e04\u0e27\u0e31\u0e19",
-        "co": "\u0e01\u0e32\u0e23\u0e0b\u0e49\u0e2d\u0e21\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e40\u0e15\u0e37\u0e2d\u0e19\u0e04\u0e32\u0e23\u0e4c\u0e1a\u0e2d\u0e19\u0e21\u0e2d\u0e19\u0e2d\u0e01\u0e44\u0e0b\u0e14\u0e4c",
-        "gas": "\u0e01\u0e32\u0e23\u0e0b\u0e49\u0e2d\u0e21\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e40\u0e15\u0e37\u0e2d\u0e19\u0e01\u0e4a\u0e32\u0e0b"
+        "smoke": "ควัน",
+        "co": "การซ้อมสัญญาณเตือนคาร์บอนมอนอกไซด์",
+        "gas": "การซ้อมสัญญาณเตือนก๊าซ"
       }
     }
   },
   "services": {
     "start_fire_drill": {
-      "name": "\u0e40\u0e23\u0e34\u0e48\u0e21\u0e01\u0e32\u0e23\u0e0b\u0e49\u0e2d\u0e21\u0e2d\u0e31\u0e04\u0e04\u0e35\u0e20\u0e31\u0e22",
-      "description": "\u0e40\u0e23\u0e34\u0e48\u0e21\u0e01\u0e32\u0e23\u0e0b\u0e49\u0e2d\u0e21\u0e1c\u0e48\u0e32\u0e19\u0e40\u0e04\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e15\u0e23\u0e27\u0e08\u0e08\u0e31\u0e1a\u0e17\u0e35\u0e48\u0e23\u0e2d\u0e07\u0e23\u0e31\u0e1a \u0e40\u0e04\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e40\u0e15\u0e37\u0e2d\u0e19\u0e17\u0e35\u0e48\u0e40\u0e0a\u0e37\u0e48\u0e2d\u0e21\u0e42\u0e22\u0e07\u0e2d\u0e32\u0e08\u0e2a\u0e48\u0e07\u0e40\u0e2a\u0e35\u0e22\u0e07 \u0e41\u0e25\u0e30\u0e08\u0e33\u0e40\u0e1b\u0e47\u0e19\u0e15\u0e49\u0e2d\u0e07\u0e40\u0e0a\u0e37\u0e48\u0e2d\u0e21\u0e15\u0e48\u0e2d\u0e04\u0e25\u0e32\u0e27\u0e14\u0e4c",
+      "name": "เริ่มการซ้อมอัคคีภัย",
+      "description": "เริ่มการซ้อมผ่านเครื่องตรวจจับที่รองรับ เครื่องเตือนที่เชื่อมโยงอาจส่งเสียง และจำเป็นต้องเชื่อมต่อคลาวด์",
       "fields": {
         "duration": {
-          "name": "\u0e23\u0e30\u0e22\u0e30\u0e40\u0e27\u0e25\u0e32\u0e40\u0e1b\u0e47\u0e19\u0e27\u0e34\u0e19\u0e32\u0e17\u0e35",
-          "description": "\u0e23\u0e30\u0e22\u0e30\u0e40\u0e27\u0e25\u0e32\u0e40\u0e1b\u0e47\u0e19\u0e27\u0e34\u0e19\u0e32\u0e17\u0e35: 30, 60, 90, 120, 180, 300."
+          "name": "ระยะเวลาเป็นวินาที",
+          "description": "ระยะเวลาเป็นวินาที: 30, 60, 90, 120, 180, 300."
         },
         "alarm_type": {
-          "name": "\u0e1b\u0e23\u0e30\u0e40\u0e20\u0e17\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e40\u0e15\u0e37\u0e2d\u0e19",
-          "description": "\u0e04\u0e27\u0e31\u0e19 / CO / \u0e01\u0e4a\u0e32\u0e0b."
+          "name": "ประเภทสัญญาณเตือน",
+          "description": "ควัน / CO / ก๊าซ."
         }
       }
     },
     "stop_fire_drill": {
-      "name": "\u0e2b\u0e22\u0e38\u0e14\u0e01\u0e32\u0e23\u0e0b\u0e49\u0e2d\u0e21\u0e2d\u0e31\u0e04\u0e04\u0e35\u0e20\u0e31\u0e22",
-      "description": "\u0e2b\u0e22\u0e38\u0e14\u0e01\u0e32\u0e23\u0e0b\u0e49\u0e2d\u0e21 SBS50/SBS0A/Wi-Fi \u0e44\u0e21\u0e48\u0e43\u0e0a\u0e48\u0e1b\u0e34\u0e14\u0e40\u0e2a\u0e35\u0e22\u0e07\u0e40\u0e15\u0e37\u0e2d\u0e19\u0e04\u0e27\u0e31\u0e19\u0e08\u0e23\u0e34\u0e07",
+      "name": "หยุดการซ้อมอัคคีภัย",
+      "description": "หยุดการซ้อม SBS50/SBS0A/Wi-Fi ไม่ใช่ปิดเสียงเตือนควันจริง",
       "fields": {
         "alarm_type": {
-          "name": "\u0e1b\u0e23\u0e30\u0e40\u0e20\u0e17\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e40\u0e15\u0e37\u0e2d\u0e19"
+          "name": "ประเภทสัญญาณเตือน"
         }
       }
     },
     "set_night_schedule": {
-      "name": "\u0e42\u0e2b\u0e21\u0e14\u0e01\u0e25\u0e32\u0e07\u0e04\u0e37\u0e19",
-      "description": "\u0e42\u0e2b\u0e21\u0e14\u0e01\u0e25\u0e32\u0e07\u0e04\u0e37\u0e19: \u0e2a\u0e16\u0e32\u0e19\u0e30\u0e01\u0e32\u0e23\u0e40\u0e1b\u0e34\u0e14\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19; \u0e40\u0e27\u0e25\u0e32\u0e40\u0e23\u0e34\u0e48\u0e21\u0e15\u0e49\u0e19 (HH:MM \u0e2b\u0e23\u0e37\u0e2d HHMM); \u0e40\u0e27\u0e25\u0e32\u0e2a\u0e34\u0e49\u0e19\u0e2a\u0e38\u0e14 (HH:MM \u0e2b\u0e23\u0e37\u0e2d HHMM); \u0e27\u0e31\u0e19\u0e43\u0e19\u0e2a\u0e31\u0e1b\u0e14\u0e32\u0e2b\u0e4c (1 = \u0e27\u0e31\u0e19\u0e2d\u0e32\u0e17\u0e34\u0e15\u0e22\u0e4c, 7 = \u0e27\u0e31\u0e19\u0e40\u0e2a\u0e32\u0e23\u0e4c).",
+      "name": "โหมดกลางคืน",
+      "description": "โหมดกลางคืน: สถานะการเปิดใช้งาน; เวลาเริ่มต้น (HH:MM หรือ HHMM); เวลาสิ้นสุด (HH:MM หรือ HHMM); วันในสัปดาห์ (1 = วันอาทิตย์, 7 = วันเสาร์).",
       "fields": {
         "enabled": {
-          "name": "\u0e2a\u0e16\u0e32\u0e19\u0e30\u0e01\u0e32\u0e23\u0e40\u0e1b\u0e34\u0e14\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19"
+          "name": "สถานะการเปิดใช้งาน"
         },
         "start_time": {
-          "name": "\u0e40\u0e27\u0e25\u0e32\u0e40\u0e23\u0e34\u0e48\u0e21\u0e15\u0e49\u0e19 (HH:MM \u0e2b\u0e23\u0e37\u0e2d HHMM)"
+          "name": "เวลาเริ่มต้น (HH:MM หรือ HHMM)"
         },
         "end_time": {
-          "name": "\u0e40\u0e27\u0e25\u0e32\u0e2a\u0e34\u0e49\u0e19\u0e2a\u0e38\u0e14 (HH:MM \u0e2b\u0e23\u0e37\u0e2d HHMM)"
+          "name": "เวลาสิ้นสุด (HH:MM หรือ HHMM)"
         },
         "days": {
-          "name": "\u0e27\u0e31\u0e19\u0e43\u0e19\u0e2a\u0e31\u0e1b\u0e14\u0e32\u0e2b\u0e4c (1 = \u0e27\u0e31\u0e19\u0e2d\u0e32\u0e17\u0e34\u0e15\u0e22\u0e4c, 7 = \u0e27\u0e31\u0e19\u0e40\u0e2a\u0e32\u0e23\u0e4c)"
+          "name": "วันในสัปดาห์ (1 = วันอาทิตย์, 7 = วันเสาร์)"
         }
       }
     },
     "force_arm": {
       "fields": {
         "mode": {
-          "name": "\u0e42\u0e2b\u0e21\u0e14\u0e40\u0e1b\u0e34\u0e14\u0e23\u0e30\u0e1a\u0e1a\u0e1b\u0e49\u0e2d\u0e07\u0e01\u0e31\u0e19"
+          "name": "โหมดเปิดระบบป้องกัน"
         }
       },
-      "name": "\u0e1a\u0e31\u0e07\u0e04\u0e31\u0e1a\u0e40\u0e1b\u0e34\u0e14\u0e23\u0e30\u0e1a\u0e1a\u0e1b\u0e49\u0e2d\u0e07\u0e01\u0e31\u0e19",
-      "description": "\u0e22\u0e37\u0e19\u0e22\u0e31\u0e19\u0e04\u0e33\u0e02\u0e2d\u0e40\u0e1b\u0e34\u0e14\u0e23\u0e30\u0e1a\u0e1a\u0e1b\u0e49\u0e2d\u0e07\u0e01\u0e31\u0e19\u0e43\u0e19\u0e42\u0e2b\u0e21\u0e14\u0e2d\u0e22\u0e39\u0e48\u0e1a\u0e49\u0e32\u0e19\u0e2b\u0e23\u0e37\u0e2d\u0e44\u0e21\u0e48\u0e2d\u0e22\u0e39\u0e48\u0e1a\u0e49\u0e32\u0e19\u0e17\u0e35\u0e48\u0e23\u0e2d\u0e14\u0e33\u0e40\u0e19\u0e34\u0e19\u0e01\u0e32\u0e23\u0e40\u0e19\u0e37\u0e48\u0e2d\u0e07\u0e08\u0e32\u0e01\u0e40\u0e0b\u0e47\u0e19\u0e40\u0e0b\u0e2d\u0e23\u0e4c\u0e15\u0e23\u0e27\u0e08\u0e1e\u0e1a\u0e01\u0e32\u0e23\u0e40\u0e1b\u0e34\u0e14 \u0e42\u0e14\u0e22\u0e08\u0e30\u0e02\u0e49\u0e32\u0e21\u0e40\u0e0b\u0e47\u0e19\u0e40\u0e0b\u0e2d\u0e23\u0e4c\u0e17\u0e35\u0e48\u0e15\u0e23\u0e27\u0e08\u0e1e\u0e1a\u0e01\u0e32\u0e23\u0e40\u0e1b\u0e34\u0e14"
+      "name": "บังคับเปิดระบบป้องกัน",
+      "description": "ยืนยันคำขอเปิดระบบป้องกันในโหมดอยู่บ้านหรือไม่อยู่บ้านที่รอดำเนินการเนื่องจากเซ็นเซอร์ตรวจพบการเปิด โดยจะข้ามเซ็นเซอร์ที่ตรวจพบการเปิด"
     },
     "force_arm_now": {
       "fields": {
         "mode": {
-          "name": "\u0e42\u0e2b\u0e21\u0e14\u0e40\u0e1b\u0e34\u0e14\u0e23\u0e30\u0e1a\u0e1a\u0e1b\u0e49\u0e2d\u0e07\u0e01\u0e31\u0e19"
+          "name": "โหมดเปิดระบบป้องกัน"
         }
       },
-      "name": "\u0e1a\u0e31\u0e07\u0e04\u0e31\u0e1a\u0e40\u0e1b\u0e34\u0e14\u0e23\u0e30\u0e1a\u0e1a\u0e1b\u0e49\u0e2d\u0e07\u0e01\u0e31\u0e19\u0e17\u0e31\u0e19\u0e17\u0e35",
-      "description": "\u0e40\u0e1b\u0e34\u0e14\u0e23\u0e30\u0e1a\u0e1a\u0e1b\u0e49\u0e2d\u0e07\u0e01\u0e31\u0e19\u0e43\u0e19\u0e42\u0e2b\u0e21\u0e14\u0e2d\u0e22\u0e39\u0e48\u0e1a\u0e49\u0e32\u0e19\u0e2b\u0e23\u0e37\u0e2d\u0e44\u0e21\u0e48\u0e2d\u0e22\u0e39\u0e48\u0e1a\u0e49\u0e32\u0e19\u0e17\u0e31\u0e19\u0e17\u0e35 \u0e42\u0e14\u0e22\u0e02\u0e49\u0e32\u0e21\u0e40\u0e0b\u0e47\u0e19\u0e40\u0e0b\u0e2d\u0e23\u0e4c\u0e17\u0e35\u0e48\u0e15\u0e23\u0e27\u0e08\u0e1e\u0e1a\u0e01\u0e32\u0e23\u0e40\u0e1b\u0e34\u0e14\u0e42\u0e14\u0e22\u0e44\u0e21\u0e48\u0e02\u0e2d\u0e01\u0e32\u0e23\u0e22\u0e37\u0e19\u0e22\u0e31\u0e19"
+      "name": "บังคับเปิดระบบป้องกันทันที",
+      "description": "เปิดระบบป้องกันในโหมดอยู่บ้านหรือไม่อยู่บ้านทันที โดยข้ามเซ็นเซอร์ที่ตรวจพบการเปิดโดยไม่ขอการยืนยัน"
     },
     "trigger_sos": {
-      "name": "\u0e40\u0e23\u0e35\u0e22\u0e01\u0e43\u0e0a\u0e49\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e40\u0e15\u0e37\u0e2d\u0e19 SOS",
-      "description": "\u0e40\u0e23\u0e35\u0e22\u0e01\u0e43\u0e0a\u0e49\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e40\u0e15\u0e37\u0e2d\u0e19 SOS \u0e02\u0e2d\u0e07 SBS50 \u0e17\u0e31\u0e19\u0e17\u0e35"
+      "name": "เรียกใช้สัญญาณเตือน SOS",
+      "description": "เรียกใช้สัญญาณเตือน SOS ของ SBS50 ทันที"
     },
     "cancel_sos": {
-      "name": "\u0e22\u0e01\u0e40\u0e25\u0e34\u0e01\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e40\u0e15\u0e37\u0e2d\u0e19 SOS",
-      "description": "\u0e22\u0e01\u0e40\u0e25\u0e34\u0e01\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e40\u0e15\u0e37\u0e2d\u0e19 SOS \u0e02\u0e2d\u0e07 SBS50 \u0e17\u0e35\u0e48\u0e01\u0e33\u0e25\u0e31\u0e07\u0e17\u0e33\u0e07\u0e32\u0e19"
+      "name": "ยกเลิกสัญญาณเตือน SOS",
+      "description": "ยกเลิกสัญญาณเตือน SOS ของ SBS50 ที่กำลังทำงาน"
     },
     "cancel_alarm": {
-      "name": "\u0e22\u0e01\u0e40\u0e25\u0e34\u0e01\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e40\u0e15\u0e37\u0e2d\u0e19\u0e17\u0e35\u0e48\u0e01\u0e33\u0e25\u0e31\u0e07\u0e17\u0e33\u0e07\u0e32\u0e19",
-      "description": "\u0e22\u0e01\u0e40\u0e25\u0e34\u0e01\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e40\u0e15\u0e37\u0e2d\u0e19\u0e08\u0e32\u0e01\u0e40\u0e0b\u0e47\u0e19\u0e40\u0e0b\u0e2d\u0e23\u0e4c\u0e02\u0e2d\u0e07 SBS50 \u0e17\u0e35\u0e48\u0e01\u0e33\u0e25\u0e31\u0e07\u0e17\u0e33\u0e07\u0e32\u0e19"
+      "name": "ยกเลิกสัญญาณเตือนที่กำลังทำงาน",
+      "description": "ยกเลิกสัญญาณเตือนจากเซ็นเซอร์ของ SBS50 ที่กำลังทำงาน"
     },
     "set_sos_sound": {
       "fields": {
         "audible": {
-          "name": "\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e40\u0e15\u0e37\u0e2d\u0e19 SOS \u0e41\u0e1a\u0e1a\u0e21\u0e35\u0e40\u0e2a\u0e35\u0e22\u0e07"
+          "name": "สัญญาณเตือน SOS แบบมีเสียง"
         }
       },
-      "name": "\u0e15\u0e31\u0e49\u0e07\u0e04\u0e48\u0e32\u0e40\u0e2a\u0e35\u0e22\u0e07 SOS",
-      "description": "\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e27\u0e48\u0e32\u0e08\u0e30\u0e43\u0e2b\u0e49 SOS \u0e43\u0e0a\u0e49\u0e40\u0e09\u0e1e\u0e32\u0e30\u0e44\u0e1f\u0e01\u0e30\u0e1e\u0e23\u0e34\u0e1a\u0e2b\u0e23\u0e37\u0e2d\u0e2a\u0e48\u0e07\u0e40\u0e2a\u0e35\u0e22\u0e07\u0e40\u0e15\u0e37\u0e2d\u0e19\u0e14\u0e49\u0e27\u0e22"
+      "name": "ตั้งค่าเสียง SOS",
+      "description": "เลือกว่าจะให้ SOS ใช้เฉพาะไฟกะพริบหรือส่งเสียงเตือนด้วย"
     },
     "refresh_recordings": {
       "fields": {
         "entry_id": {
-          "name": "ID \u0e23\u0e32\u0e22\u0e01\u0e32\u0e23\u0e01\u0e33\u0e2b\u0e19\u0e14\u0e04\u0e48\u0e32",
-          "description": "\u0e40\u0e27\u0e49\u0e19\u0e27\u0e48\u0e32\u0e07\u0e44\u0e27\u0e49\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e43\u0e0a\u0e49\u0e01\u0e31\u0e1a\u0e1a\u0e31\u0e0d\u0e0a\u0e35 X-Sense \u0e17\u0e31\u0e49\u0e07\u0e2b\u0e21\u0e14"
+          "name": "ID รายการกำหนดค่า",
+          "description": "เว้นว่างไว้เพื่อใช้กับบัญชี X-Sense ทั้งหมด"
         }
       },
-      "name": "\u0e23\u0e35\u0e40\u0e1f\u0e23\u0e0a\u0e01\u0e32\u0e23\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01",
-      "description": "\u0e23\u0e35\u0e40\u0e1f\u0e23\u0e0a\u0e14\u0e31\u0e0a\u0e19\u0e35\u0e01\u0e32\u0e23\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e02\u0e2d\u0e07\u0e01\u0e25\u0e49\u0e2d\u0e07\u0e17\u0e35\u0e48\u0e43\u0e0a\u0e49\u0e43\u0e19\u0e41\u0e16\u0e1a\u0e14\u0e49\u0e32\u0e19\u0e02\u0e49\u0e32\u0e07\u0e41\u0e25\u0e30\u0e40\u0e1a\u0e23\u0e32\u0e27\u0e4c\u0e40\u0e0b\u0e2d\u0e23\u0e4c\u0e2a\u0e37\u0e48\u0e2d"
+      "name": "รีเฟรชการบันทึก",
+      "description": "รีเฟรชดัชนีการบันทึกของกล้องที่ใช้ในแถบด้านข้างและเบราว์เซอร์สื่อ"
     },
     "cache_recordings": {
       "fields": {
         "entry_id": {
-          "name": "ID \u0e23\u0e32\u0e22\u0e01\u0e32\u0e23\u0e01\u0e33\u0e2b\u0e19\u0e14\u0e04\u0e48\u0e32",
-          "description": "\u0e40\u0e27\u0e49\u0e19\u0e27\u0e48\u0e32\u0e07\u0e44\u0e27\u0e49\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e43\u0e0a\u0e49\u0e01\u0e31\u0e1a\u0e1a\u0e31\u0e0d\u0e0a\u0e35 X-Sense \u0e17\u0e31\u0e49\u0e07\u0e2b\u0e21\u0e14"
+          "name": "ID รายการกำหนดค่า",
+          "description": "เว้นว่างไว้เพื่อใช้กับบัญชี X-Sense ทั้งหมด"
         }
       },
-      "name": "\u0e41\u0e04\u0e0a\u0e01\u0e32\u0e23\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01",
-      "description": "\u0e14\u0e32\u0e27\u0e19\u0e4c\u0e42\u0e2b\u0e25\u0e14\u0e01\u0e32\u0e23\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e02\u0e2d\u0e07\u0e01\u0e25\u0e49\u0e2d\u0e07\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e40\u0e01\u0e47\u0e1a\u0e44\u0e27\u0e49\u0e43\u0e19\u0e40\u0e04\u0e23\u0e37\u0e48\u0e2d\u0e07 \u0e15\u0e49\u0e2d\u0e07\u0e43\u0e0a\u0e49\u0e42\u0e2b\u0e21\u0e14\u0e40\u0e01\u0e47\u0e1a\u0e01\u0e32\u0e23\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e43\u0e19\u0e40\u0e04\u0e23\u0e37\u0e48\u0e2d\u0e07"
+      "name": "แคชการบันทึก",
+      "description": "ดาวน์โหลดการบันทึกของกล้องเพื่อเก็บไว้ในเครื่อง ต้องใช้โหมดเก็บการบันทึกในเครื่อง"
     },
     "clear_recordings_cache": {
       "fields": {
         "entry_id": {
-          "name": "ID \u0e23\u0e32\u0e22\u0e01\u0e32\u0e23\u0e01\u0e33\u0e2b\u0e19\u0e14\u0e04\u0e48\u0e32",
-          "description": "\u0e40\u0e27\u0e49\u0e19\u0e27\u0e48\u0e32\u0e07\u0e44\u0e27\u0e49\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e43\u0e0a\u0e49\u0e01\u0e31\u0e1a\u0e1a\u0e31\u0e0d\u0e0a\u0e35 X-Sense \u0e17\u0e31\u0e49\u0e07\u0e2b\u0e21\u0e14"
+          "name": "ID รายการกำหนดค่า",
+          "description": "เว้นว่างไว้เพื่อใช้กับบัญชี X-Sense ทั้งหมด"
         }
       },
-      "name": "\u0e25\u0e49\u0e32\u0e07\u0e41\u0e04\u0e0a\u0e01\u0e32\u0e23\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01",
-      "description": "\u0e25\u0e1a\u0e14\u0e31\u0e0a\u0e19\u0e35\u0e01\u0e32\u0e23\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01 \u0e27\u0e34\u0e14\u0e35\u0e42\u0e2d \u0e41\u0e25\u0e30\u0e20\u0e32\u0e1e\u0e02\u0e19\u0e32\u0e14\u0e22\u0e48\u0e2d\u0e43\u0e19\u0e40\u0e04\u0e23\u0e37\u0e48\u0e2d\u0e07 \u0e42\u0e14\u0e22\u0e44\u0e21\u0e48\u0e40\u0e1b\u0e25\u0e35\u0e48\u0e22\u0e19\u0e41\u0e1b\u0e25\u0e07\u0e01\u0e32\u0e23\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e1a\u0e19\u0e04\u0e25\u0e32\u0e27\u0e14\u0e4c\u0e41\u0e25\u0e30\u0e01\u0e32\u0e23\u0e4c\u0e14 SD"
+      "name": "ล้างแคชการบันทึก",
+      "description": "ลบดัชนีการบันทึก วิดีโอ และภาพขนาดย่อในเครื่อง โดยไม่เปลี่ยนแปลงการบันทึกบนคลาวด์และการ์ด SD"
     },
     "query_light_schedules": {
-      "name": "\u0e40\u0e23\u0e35\u0e22\u0e01\u0e14\u0e39\u0e15\u0e32\u0e23\u0e32\u0e07\u0e40\u0e27\u0e25\u0e32\u0e44\u0e1f",
-      "description": "\u0e40\u0e23\u0e35\u0e22\u0e01\u0e14\u0e39\u0e15\u0e32\u0e23\u0e32\u0e07\u0e40\u0e27\u0e25\u0e32\u0e44\u0e1f \u0e42\u0e14\u0e22\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e2a\u0e27\u0e34\u0e15\u0e0a\u0e4c\u0e40\u0e1b\u0e34\u0e14\u0e1b\u0e34\u0e14\u0e44\u0e1f\u0e02\u0e2d\u0e07 SBS50 \u0e40\u0e1b\u0e47\u0e19\u0e40\u0e1b\u0e49\u0e32\u0e2b\u0e21\u0e32\u0e22"
+      "name": "เรียกดูตารางเวลาไฟ",
+      "description": "เรียกดูตารางเวลาไฟ โดยเลือกสวิตช์เปิดปิดไฟของ SBS50 เป็นเป้าหมาย"
     },
     "create_light_schedule": {
       "fields": {
         "name": {
-          "name": "\u0e0a\u0e37\u0e48\u0e2d\u0e17\u0e35\u0e48\u0e41\u0e2a\u0e14\u0e07"
+          "name": "ชื่อที่แสดง"
         },
         "start_time": {
-          "name": "\u0e40\u0e27\u0e25\u0e32\u0e40\u0e23\u0e34\u0e48\u0e21\u0e15\u0e49\u0e19 (HH:MM \u0e2b\u0e23\u0e37\u0e2d HHMM)"
+          "name": "เวลาเริ่มต้น (HH:MM หรือ HHMM)"
         },
         "end_time": {
-          "name": "\u0e40\u0e27\u0e25\u0e32\u0e2a\u0e34\u0e49\u0e19\u0e2a\u0e38\u0e14 (HH:MM \u0e2b\u0e23\u0e37\u0e2d HHMM)"
+          "name": "เวลาสิ้นสุด (HH:MM หรือ HHMM)"
         },
         "week_days": {
-          "name": "\u0e27\u0e31\u0e19\u0e43\u0e19\u0e2a\u0e31\u0e1b\u0e14\u0e32\u0e2b\u0e4c (1 = \u0e27\u0e31\u0e19\u0e2d\u0e32\u0e17\u0e34\u0e15\u0e22\u0e4c, 7 = \u0e27\u0e31\u0e19\u0e40\u0e2a\u0e32\u0e23\u0e4c)"
+          "name": "วันในสัปดาห์ (1 = วันอาทิตย์, 7 = วันเสาร์)"
         },
         "enabled": {
-          "name": "\u0e2a\u0e16\u0e32\u0e19\u0e30\u0e01\u0e32\u0e23\u0e40\u0e1b\u0e34\u0e14\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19"
+          "name": "สถานะการเปิดใช้งาน"
         },
         "time_zone": {
-          "name": "\u0e40\u0e02\u0e15\u0e40\u0e27\u0e25\u0e32"
+          "name": "เขตเวลา"
         }
       },
-      "name": "\u0e2a\u0e23\u0e49\u0e32\u0e07\u0e15\u0e32\u0e23\u0e32\u0e07\u0e40\u0e27\u0e25\u0e32\u0e44\u0e1f",
-      "description": "\u0e2a\u0e23\u0e49\u0e32\u0e07\u0e15\u0e32\u0e23\u0e32\u0e07\u0e40\u0e27\u0e25\u0e32\u0e44\u0e1f \u0e42\u0e14\u0e22\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e2a\u0e27\u0e34\u0e15\u0e0a\u0e4c\u0e40\u0e1b\u0e34\u0e14\u0e1b\u0e34\u0e14\u0e44\u0e1f\u0e02\u0e2d\u0e07 SBS50 \u0e40\u0e1b\u0e47\u0e19\u0e40\u0e1b\u0e49\u0e32\u0e2b\u0e21\u0e32\u0e22"
+      "name": "สร้างตารางเวลาไฟ",
+      "description": "สร้างตารางเวลาไฟ โดยเลือกสวิตช์เปิดปิดไฟของ SBS50 เป็นเป้าหมาย"
     },
     "update_light_schedule": {
       "fields": {
         "schedule_id": {
-          "name": "\u0e15\u0e31\u0e27\u0e23\u0e30\u0e1a\u0e38\u0e15\u0e32\u0e23\u0e32\u0e07\u0e40\u0e27\u0e25\u0e32"
+          "name": "ตัวระบุตารางเวลา"
         },
         "start_time": {
-          "name": "\u0e40\u0e27\u0e25\u0e32\u0e40\u0e23\u0e34\u0e48\u0e21\u0e15\u0e49\u0e19 (HH:MM \u0e2b\u0e23\u0e37\u0e2d HHMM)"
+          "name": "เวลาเริ่มต้น (HH:MM หรือ HHMM)"
         },
         "end_time": {
-          "name": "\u0e40\u0e27\u0e25\u0e32\u0e2a\u0e34\u0e49\u0e19\u0e2a\u0e38\u0e14 (HH:MM \u0e2b\u0e23\u0e37\u0e2d HHMM)"
+          "name": "เวลาสิ้นสุด (HH:MM หรือ HHMM)"
         },
         "week_days": {
-          "name": "\u0e27\u0e31\u0e19\u0e43\u0e19\u0e2a\u0e31\u0e1b\u0e14\u0e32\u0e2b\u0e4c (1 = \u0e27\u0e31\u0e19\u0e2d\u0e32\u0e17\u0e34\u0e15\u0e22\u0e4c, 7 = \u0e27\u0e31\u0e19\u0e40\u0e2a\u0e32\u0e23\u0e4c)"
+          "name": "วันในสัปดาห์ (1 = วันอาทิตย์, 7 = วันเสาร์)"
         },
         "enabled": {
-          "name": "\u0e2a\u0e16\u0e32\u0e19\u0e30\u0e01\u0e32\u0e23\u0e40\u0e1b\u0e34\u0e14\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19"
+          "name": "สถานะการเปิดใช้งาน"
         },
         "time_zone": {
-          "name": "\u0e40\u0e02\u0e15\u0e40\u0e27\u0e25\u0e32"
+          "name": "เขตเวลา"
         }
       },
-      "name": "\u0e2d\u0e31\u0e1b\u0e40\u0e14\u0e15\u0e15\u0e32\u0e23\u0e32\u0e07\u0e40\u0e27\u0e25\u0e32\u0e44\u0e1f",
-      "description": "\u0e2d\u0e31\u0e1b\u0e40\u0e14\u0e15\u0e15\u0e32\u0e23\u0e32\u0e07\u0e40\u0e27\u0e25\u0e32\u0e44\u0e1f \u0e42\u0e14\u0e22\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e2a\u0e27\u0e34\u0e15\u0e0a\u0e4c\u0e40\u0e1b\u0e34\u0e14\u0e1b\u0e34\u0e14\u0e44\u0e1f\u0e02\u0e2d\u0e07 SBS50 \u0e40\u0e1b\u0e47\u0e19\u0e40\u0e1b\u0e49\u0e32\u0e2b\u0e21\u0e32\u0e22"
+      "name": "อัปเดตตารางเวลาไฟ",
+      "description": "อัปเดตตารางเวลาไฟ โดยเลือกสวิตช์เปิดปิดไฟของ SBS50 เป็นเป้าหมาย"
     },
     "rename_light_schedule": {
       "fields": {
         "schedule_id": {
-          "name": "\u0e15\u0e31\u0e27\u0e23\u0e30\u0e1a\u0e38\u0e15\u0e32\u0e23\u0e32\u0e07\u0e40\u0e27\u0e25\u0e32"
+          "name": "ตัวระบุตารางเวลา"
         },
         "name": {
-          "name": "\u0e0a\u0e37\u0e48\u0e2d\u0e17\u0e35\u0e48\u0e41\u0e2a\u0e14\u0e07"
+          "name": "ชื่อที่แสดง"
         }
       },
-      "name": "\u0e40\u0e1b\u0e25\u0e35\u0e48\u0e22\u0e19\u0e0a\u0e37\u0e48\u0e2d\u0e15\u0e32\u0e23\u0e32\u0e07\u0e40\u0e27\u0e25\u0e32\u0e44\u0e1f",
-      "description": "\u0e40\u0e1b\u0e25\u0e35\u0e48\u0e22\u0e19\u0e0a\u0e37\u0e48\u0e2d\u0e15\u0e32\u0e23\u0e32\u0e07\u0e40\u0e27\u0e25\u0e32\u0e44\u0e1f \u0e42\u0e14\u0e22\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e2a\u0e27\u0e34\u0e15\u0e0a\u0e4c\u0e40\u0e1b\u0e34\u0e14\u0e1b\u0e34\u0e14\u0e44\u0e1f\u0e02\u0e2d\u0e07 SBS50 \u0e40\u0e1b\u0e47\u0e19\u0e40\u0e1b\u0e49\u0e32\u0e2b\u0e21\u0e32\u0e22"
+      "name": "เปลี่ยนชื่อตารางเวลาไฟ",
+      "description": "เปลี่ยนชื่อตารางเวลาไฟ โดยเลือกสวิตช์เปิดปิดไฟของ SBS50 เป็นเป้าหมาย"
     },
     "delete_light_schedule": {
       "fields": {
         "schedule_id": {
-          "name": "\u0e15\u0e31\u0e27\u0e23\u0e30\u0e1a\u0e38\u0e15\u0e32\u0e23\u0e32\u0e07\u0e40\u0e27\u0e25\u0e32"
+          "name": "ตัวระบุตารางเวลา"
         }
       },
-      "name": "\u0e25\u0e1a\u0e15\u0e32\u0e23\u0e32\u0e07\u0e40\u0e27\u0e25\u0e32\u0e44\u0e1f",
-      "description": "\u0e25\u0e1a\u0e15\u0e32\u0e23\u0e32\u0e07\u0e40\u0e27\u0e25\u0e32\u0e44\u0e1f \u0e42\u0e14\u0e22\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e2a\u0e27\u0e34\u0e15\u0e0a\u0e4c\u0e40\u0e1b\u0e34\u0e14\u0e1b\u0e34\u0e14\u0e44\u0e1f\u0e02\u0e2d\u0e07 SBS50 \u0e40\u0e1b\u0e47\u0e19\u0e40\u0e1b\u0e49\u0e32\u0e2b\u0e21\u0e32\u0e22"
+      "name": "ลบตารางเวลาไฟ",
+      "description": "ลบตารางเวลาไฟ โดยเลือกสวิตช์เปิดปิดไฟของ SBS50 เป็นเป้าหมาย"
     },
     "query_mailbox_schedules": {
-      "name": "\u0e01\u0e32\u0e23\u0e41\u0e08\u0e49\u0e07\u0e40\u0e15\u0e37\u0e2d\u0e19\u0e08\u0e14\u0e2b\u0e21\u0e32\u0e22 (SMA0A): Query mailbox schedules",
-      "description": "\u0e01\u0e32\u0e23\u0e41\u0e08\u0e49\u0e07\u0e40\u0e15\u0e37\u0e2d\u0e19\u0e08\u0e14\u0e2b\u0e21\u0e32\u0e22 (SMA0A). Query schedules. Target the SMA0A Mail Notice switch."
+      "name": "การแจ้งเตือนจดหมาย (SMA0A): Query mailbox schedules",
+      "description": "การแจ้งเตือนจดหมาย (SMA0A). Query schedules. Target the SMA0A Mail Notice switch."
     },
     "create_mailbox_schedule": {
-      "name": "\u0e01\u0e32\u0e23\u0e41\u0e08\u0e49\u0e07\u0e40\u0e15\u0e37\u0e2d\u0e19\u0e08\u0e14\u0e2b\u0e21\u0e32\u0e22 (SMA0A): Create mailbox schedule",
-      "description": "\u0e01\u0e32\u0e23\u0e41\u0e08\u0e49\u0e07\u0e40\u0e15\u0e37\u0e2d\u0e19\u0e08\u0e14\u0e2b\u0e21\u0e32\u0e22 (SMA0A). Create a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "การแจ้งเตือนจดหมาย (SMA0A): Create mailbox schedule",
+      "description": "การแจ้งเตือนจดหมาย (SMA0A). Create a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "name": {
-          "name": "\u0e0a\u0e37\u0e48\u0e2d\u0e17\u0e35\u0e48\u0e41\u0e2a\u0e14\u0e07"
+          "name": "ชื่อที่แสดง"
         },
         "start_time": {
-          "name": "\u0e40\u0e27\u0e25\u0e32\u0e40\u0e23\u0e34\u0e48\u0e21\u0e15\u0e49\u0e19 (HH:MM \u0e2b\u0e23\u0e37\u0e2d HHMM)"
+          "name": "เวลาเริ่มต้น (HH:MM หรือ HHMM)"
         },
         "end_time": {
-          "name": "\u0e40\u0e27\u0e25\u0e32\u0e2a\u0e34\u0e49\u0e19\u0e2a\u0e38\u0e14 (HH:MM \u0e2b\u0e23\u0e37\u0e2d HHMM)"
+          "name": "เวลาสิ้นสุด (HH:MM หรือ HHMM)"
         },
         "week_days": {
-          "name": "\u0e27\u0e31\u0e19\u0e43\u0e19\u0e2a\u0e31\u0e1b\u0e14\u0e32\u0e2b\u0e4c (1 = \u0e27\u0e31\u0e19\u0e2d\u0e32\u0e17\u0e34\u0e15\u0e22\u0e4c, 7 = \u0e27\u0e31\u0e19\u0e40\u0e2a\u0e32\u0e23\u0e4c)"
+          "name": "วันในสัปดาห์ (1 = วันอาทิตย์, 7 = วันเสาร์)"
         },
         "enabled": {
-          "name": "\u0e2a\u0e16\u0e32\u0e19\u0e30\u0e01\u0e32\u0e23\u0e40\u0e1b\u0e34\u0e14\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19"
+          "name": "สถานะการเปิดใช้งาน"
         },
         "time_zone": {
-          "name": "\u0e40\u0e02\u0e15\u0e40\u0e27\u0e25\u0e32"
+          "name": "เขตเวลา"
         }
       }
     },
     "update_mailbox_schedule": {
-      "name": "\u0e01\u0e32\u0e23\u0e41\u0e08\u0e49\u0e07\u0e40\u0e15\u0e37\u0e2d\u0e19\u0e08\u0e14\u0e2b\u0e21\u0e32\u0e22 (SMA0A): Update mailbox schedule",
-      "description": "\u0e01\u0e32\u0e23\u0e41\u0e08\u0e49\u0e07\u0e40\u0e15\u0e37\u0e2d\u0e19\u0e08\u0e14\u0e2b\u0e21\u0e32\u0e22 (SMA0A). Update a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "การแจ้งเตือนจดหมาย (SMA0A): Update mailbox schedule",
+      "description": "การแจ้งเตือนจดหมาย (SMA0A). Update a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "schedule_id": {
-          "name": "\u0e15\u0e31\u0e27\u0e23\u0e30\u0e1a\u0e38\u0e15\u0e32\u0e23\u0e32\u0e07\u0e40\u0e27\u0e25\u0e32"
+          "name": "ตัวระบุตารางเวลา"
         },
         "start_time": {
-          "name": "\u0e40\u0e27\u0e25\u0e32\u0e40\u0e23\u0e34\u0e48\u0e21\u0e15\u0e49\u0e19 (HH:MM \u0e2b\u0e23\u0e37\u0e2d HHMM)"
+          "name": "เวลาเริ่มต้น (HH:MM หรือ HHMM)"
         },
         "end_time": {
-          "name": "\u0e40\u0e27\u0e25\u0e32\u0e2a\u0e34\u0e49\u0e19\u0e2a\u0e38\u0e14 (HH:MM \u0e2b\u0e23\u0e37\u0e2d HHMM)"
+          "name": "เวลาสิ้นสุด (HH:MM หรือ HHMM)"
         },
         "week_days": {
-          "name": "\u0e27\u0e31\u0e19\u0e43\u0e19\u0e2a\u0e31\u0e1b\u0e14\u0e32\u0e2b\u0e4c (1 = \u0e27\u0e31\u0e19\u0e2d\u0e32\u0e17\u0e34\u0e15\u0e22\u0e4c, 7 = \u0e27\u0e31\u0e19\u0e40\u0e2a\u0e32\u0e23\u0e4c)"
+          "name": "วันในสัปดาห์ (1 = วันอาทิตย์, 7 = วันเสาร์)"
         },
         "enabled": {
-          "name": "\u0e2a\u0e16\u0e32\u0e19\u0e30\u0e01\u0e32\u0e23\u0e40\u0e1b\u0e34\u0e14\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19"
+          "name": "สถานะการเปิดใช้งาน"
         },
         "time_zone": {
-          "name": "\u0e40\u0e02\u0e15\u0e40\u0e27\u0e25\u0e32"
+          "name": "เขตเวลา"
         }
       }
     },
     "rename_mailbox_schedule": {
-      "name": "\u0e01\u0e32\u0e23\u0e41\u0e08\u0e49\u0e07\u0e40\u0e15\u0e37\u0e2d\u0e19\u0e08\u0e14\u0e2b\u0e21\u0e32\u0e22 (SMA0A): Rename mailbox schedule",
-      "description": "\u0e01\u0e32\u0e23\u0e41\u0e08\u0e49\u0e07\u0e40\u0e15\u0e37\u0e2d\u0e19\u0e08\u0e14\u0e2b\u0e21\u0e32\u0e22 (SMA0A). Rename a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "การแจ้งเตือนจดหมาย (SMA0A): Rename mailbox schedule",
+      "description": "การแจ้งเตือนจดหมาย (SMA0A). Rename a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "schedule_id": {
-          "name": "\u0e15\u0e31\u0e27\u0e23\u0e30\u0e1a\u0e38\u0e15\u0e32\u0e23\u0e32\u0e07\u0e40\u0e27\u0e25\u0e32"
+          "name": "ตัวระบุตารางเวลา"
         },
         "name": {
-          "name": "\u0e0a\u0e37\u0e48\u0e2d\u0e17\u0e35\u0e48\u0e41\u0e2a\u0e14\u0e07"
+          "name": "ชื่อที่แสดง"
         }
       }
     },
     "delete_mailbox_schedule": {
-      "name": "\u0e01\u0e32\u0e23\u0e41\u0e08\u0e49\u0e07\u0e40\u0e15\u0e37\u0e2d\u0e19\u0e08\u0e14\u0e2b\u0e21\u0e32\u0e22 (SMA0A): Delete mailbox schedule",
-      "description": "\u0e01\u0e32\u0e23\u0e41\u0e08\u0e49\u0e07\u0e40\u0e15\u0e37\u0e2d\u0e19\u0e08\u0e14\u0e2b\u0e21\u0e32\u0e22 (SMA0A). Delete a schedule. Target the SMA0A Mail Notice switch.",
+      "name": "การแจ้งเตือนจดหมาย (SMA0A): Delete mailbox schedule",
+      "description": "การแจ้งเตือนจดหมาย (SMA0A). Delete a schedule. Target the SMA0A Mail Notice switch.",
       "fields": {
         "schedule_id": {
-          "name": "\u0e15\u0e31\u0e27\u0e23\u0e30\u0e1a\u0e38\u0e15\u0e32\u0e23\u0e32\u0e07\u0e40\u0e27\u0e25\u0e32"
+          "name": "ตัวระบุตารางเวลา"
         }
       }
     },
     "query_light_groups": {
-      "name": "\u0e40\u0e23\u0e35\u0e22\u0e01\u0e14\u0e39\u0e01\u0e25\u0e38\u0e48\u0e21\u0e44\u0e1f",
-      "description": "\u0e40\u0e23\u0e35\u0e22\u0e01\u0e14\u0e39\u0e01\u0e25\u0e38\u0e48\u0e21\u0e44\u0e1f \u0e42\u0e14\u0e22\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e2a\u0e27\u0e34\u0e15\u0e0a\u0e4c\u0e40\u0e1b\u0e34\u0e14\u0e1b\u0e34\u0e14\u0e44\u0e1f\u0e02\u0e2d\u0e07 SBS50 \u0e40\u0e1b\u0e47\u0e19\u0e40\u0e1b\u0e49\u0e32\u0e2b\u0e21\u0e32\u0e22"
+      "name": "เรียกดูกลุ่มไฟ",
+      "description": "เรียกดูกลุ่มไฟ โดยเลือกสวิตช์เปิดปิดไฟของ SBS50 เป็นเป้าหมาย"
     },
     "create_light_group": {
       "fields": {
         "name": {
-          "name": "\u0e0a\u0e37\u0e48\u0e2d\u0e17\u0e35\u0e48\u0e41\u0e2a\u0e14\u0e07"
+          "name": "ชื่อที่แสดง"
         }
       },
-      "name": "\u0e2a\u0e23\u0e49\u0e32\u0e07\u0e01\u0e25\u0e38\u0e48\u0e21\u0e44\u0e1f",
-      "description": "\u0e2a\u0e23\u0e49\u0e32\u0e07\u0e01\u0e25\u0e38\u0e48\u0e21\u0e44\u0e1f \u0e42\u0e14\u0e22\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e2a\u0e27\u0e34\u0e15\u0e0a\u0e4c\u0e40\u0e1b\u0e34\u0e14\u0e1b\u0e34\u0e14\u0e44\u0e1f\u0e02\u0e2d\u0e07 SBS50 \u0e40\u0e1b\u0e47\u0e19\u0e40\u0e1b\u0e49\u0e32\u0e2b\u0e21\u0e32\u0e22"
+      "name": "สร้างกลุ่มไฟ",
+      "description": "สร้างกลุ่มไฟ โดยเลือกสวิตช์เปิดปิดไฟของ SBS50 เป็นเป้าหมาย"
     },
     "rename_light_group": {
       "fields": {
         "group_id": {
-          "name": "\u0e15\u0e31\u0e27\u0e23\u0e30\u0e1a\u0e38\u0e01\u0e25\u0e38\u0e48\u0e21"
+          "name": "ตัวระบุกลุ่ม"
         },
         "name": {
-          "name": "\u0e0a\u0e37\u0e48\u0e2d\u0e17\u0e35\u0e48\u0e41\u0e2a\u0e14\u0e07"
+          "name": "ชื่อที่แสดง"
         }
       },
-      "name": "\u0e40\u0e1b\u0e25\u0e35\u0e48\u0e22\u0e19\u0e0a\u0e37\u0e48\u0e2d\u0e01\u0e25\u0e38\u0e48\u0e21\u0e44\u0e1f",
-      "description": "\u0e40\u0e1b\u0e25\u0e35\u0e48\u0e22\u0e19\u0e0a\u0e37\u0e48\u0e2d\u0e01\u0e25\u0e38\u0e48\u0e21\u0e44\u0e1f \u0e42\u0e14\u0e22\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e2a\u0e27\u0e34\u0e15\u0e0a\u0e4c\u0e40\u0e1b\u0e34\u0e14\u0e1b\u0e34\u0e14\u0e44\u0e1f\u0e02\u0e2d\u0e07 SBS50 \u0e40\u0e1b\u0e47\u0e19\u0e40\u0e1b\u0e49\u0e32\u0e2b\u0e21\u0e32\u0e22"
+      "name": "เปลี่ยนชื่อกลุ่มไฟ",
+      "description": "เปลี่ยนชื่อกลุ่มไฟ โดยเลือกสวิตช์เปิดปิดไฟของ SBS50 เป็นเป้าหมาย"
     },
     "update_light_group_timer": {
       "fields": {
         "group_id": {
-          "name": "\u0e15\u0e31\u0e27\u0e23\u0e30\u0e1a\u0e38\u0e01\u0e25\u0e38\u0e48\u0e21"
+          "name": "ตัวระบุกลุ่ม"
         },
         "timer": {
-          "name": "\u0e1b\u0e23\u0e30\u0e40\u0e20\u0e17\u0e15\u0e31\u0e27\u0e15\u0e31\u0e49\u0e07\u0e40\u0e27\u0e25\u0e32 (pirTime \u0e2b\u0e23\u0e37\u0e2d appTime)"
+          "name": "ประเภทตัวตั้งเวลา (pirTime หรือ appTime)"
         },
         "value": {
-          "name": "\u0e04\u0e48\u0e32\u0e15\u0e31\u0e27\u0e15\u0e31\u0e49\u0e07\u0e40\u0e27\u0e25\u0e32"
+          "name": "ค่าตัวตั้งเวลา"
         }
       },
-      "name": "\u0e2d\u0e31\u0e1b\u0e40\u0e14\u0e15\u0e15\u0e31\u0e27\u0e15\u0e31\u0e49\u0e07\u0e40\u0e27\u0e25\u0e32\u0e02\u0e2d\u0e07\u0e01\u0e25\u0e38\u0e48\u0e21\u0e44\u0e1f",
-      "description": "\u0e2d\u0e31\u0e1b\u0e40\u0e14\u0e15\u0e15\u0e31\u0e27\u0e15\u0e31\u0e49\u0e07\u0e40\u0e27\u0e25\u0e32\u0e02\u0e2d\u0e07\u0e01\u0e25\u0e38\u0e48\u0e21\u0e44\u0e1f \u0e42\u0e14\u0e22\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e2a\u0e27\u0e34\u0e15\u0e0a\u0e4c\u0e40\u0e1b\u0e34\u0e14\u0e1b\u0e34\u0e14\u0e44\u0e1f\u0e02\u0e2d\u0e07 SBS50 \u0e40\u0e1b\u0e47\u0e19\u0e40\u0e1b\u0e49\u0e32\u0e2b\u0e21\u0e32\u0e22"
+      "name": "อัปเดตตัวตั้งเวลาของกลุ่มไฟ",
+      "description": "อัปเดตตัวตั้งเวลาของกลุ่มไฟ โดยเลือกสวิตช์เปิดปิดไฟของ SBS50 เป็นเป้าหมาย"
     },
     "bind_light_group": {
       "fields": {
         "name": {
-          "name": "\u0e0a\u0e37\u0e48\u0e2d\u0e17\u0e35\u0e48\u0e41\u0e2a\u0e14\u0e07"
+          "name": "ชื่อที่แสดง"
         },
         "device_ids": {
-          "name": "\u0e15\u0e31\u0e27\u0e23\u0e30\u0e1a\u0e38\u0e2d\u0e38\u0e1b\u0e01\u0e23\u0e13\u0e4c"
+          "name": "ตัวระบุอุปกรณ์"
         }
       },
-      "name": "\u0e1c\u0e39\u0e01\u0e01\u0e25\u0e38\u0e48\u0e21\u0e44\u0e1f",
-      "description": "\u0e1c\u0e39\u0e01\u0e01\u0e25\u0e38\u0e48\u0e21\u0e44\u0e1f \u0e42\u0e14\u0e22\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e2a\u0e27\u0e34\u0e15\u0e0a\u0e4c\u0e40\u0e1b\u0e34\u0e14\u0e1b\u0e34\u0e14\u0e44\u0e1f\u0e02\u0e2d\u0e07 SBS50 \u0e40\u0e1b\u0e47\u0e19\u0e40\u0e1b\u0e49\u0e32\u0e2b\u0e21\u0e32\u0e22"
+      "name": "ผูกกลุ่มไฟ",
+      "description": "ผูกกลุ่มไฟ โดยเลือกสวิตช์เปิดปิดไฟของ SBS50 เป็นเป้าหมาย"
     },
     "delete_light_group": {
       "fields": {
         "group_id": {
-          "name": "\u0e15\u0e31\u0e27\u0e23\u0e30\u0e1a\u0e38\u0e01\u0e25\u0e38\u0e48\u0e21"
+          "name": "ตัวระบุกลุ่ม"
         }
       },
-      "name": "\u0e25\u0e1a\u0e01\u0e25\u0e38\u0e48\u0e21\u0e44\u0e1f",
-      "description": "\u0e25\u0e1a\u0e01\u0e25\u0e38\u0e48\u0e21\u0e44\u0e1f \u0e42\u0e14\u0e22\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e2a\u0e27\u0e34\u0e15\u0e0a\u0e4c\u0e40\u0e1b\u0e34\u0e14\u0e1b\u0e34\u0e14\u0e44\u0e1f\u0e02\u0e2d\u0e07 SBS50 \u0e40\u0e1b\u0e47\u0e19\u0e40\u0e1b\u0e49\u0e32\u0e2b\u0e21\u0e32\u0e22"
+      "name": "ลบกลุ่มไฟ",
+      "description": "ลบกลุ่มไฟ โดยเลือกสวิตช์เปิดปิดไฟของ SBS50 เป็นเป้าหมาย"
     },
     "remove_light_group_devices": {
       "fields": {
         "device_ids": {
-          "name": "\u0e15\u0e31\u0e27\u0e23\u0e30\u0e1a\u0e38\u0e2d\u0e38\u0e1b\u0e01\u0e23\u0e13\u0e4c"
+          "name": "ตัวระบุอุปกรณ์"
         }
       },
-      "name": "\u0e19\u0e33\u0e2d\u0e38\u0e1b\u0e01\u0e23\u0e13\u0e4c\u0e2d\u0e2d\u0e01\u0e08\u0e32\u0e01\u0e01\u0e25\u0e38\u0e48\u0e21\u0e44\u0e1f",
-      "description": "\u0e19\u0e33\u0e2d\u0e38\u0e1b\u0e01\u0e23\u0e13\u0e4c\u0e2d\u0e2d\u0e01\u0e08\u0e32\u0e01\u0e01\u0e25\u0e38\u0e48\u0e21\u0e44\u0e1f \u0e42\u0e14\u0e22\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e2a\u0e27\u0e34\u0e15\u0e0a\u0e4c\u0e40\u0e1b\u0e34\u0e14\u0e1b\u0e34\u0e14\u0e44\u0e1f\u0e02\u0e2d\u0e07 SBS50 \u0e40\u0e1b\u0e47\u0e19\u0e40\u0e1b\u0e49\u0e32\u0e2b\u0e21\u0e32\u0e22"
+      "name": "นำอุปกรณ์ออกจากกลุ่มไฟ",
+      "description": "นำอุปกรณ์ออกจากกลุ่มไฟ โดยเลือกสวิตช์เปิดปิดไฟของ SBS50 เป็นเป้าหมาย"
     },
     "set_light_group_power": {
       "fields": {
         "group_id": {
-          "name": "\u0e15\u0e31\u0e27\u0e23\u0e30\u0e1a\u0e38\u0e01\u0e25\u0e38\u0e48\u0e21"
+          "name": "ตัวระบุกลุ่ม"
         },
         "device_ids": {
-          "name": "\u0e2b\u0e21\u0e32\u0e22\u0e40\u0e25\u0e02\u0e0b\u0e35\u0e40\u0e23\u0e35\u0e22\u0e25\u0e02\u0e2d\u0e07\u0e2d\u0e38\u0e1b\u0e01\u0e23\u0e13\u0e4c"
+          "name": "หมายเลขซีเรียลของอุปกรณ์"
         },
         "enabled": {
-          "name": "\u0e2a\u0e16\u0e32\u0e19\u0e30\u0e01\u0e32\u0e23\u0e40\u0e1b\u0e34\u0e14\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19"
+          "name": "สถานะการเปิดใช้งาน"
         }
       },
-      "name": "\u0e15\u0e31\u0e49\u0e07\u0e04\u0e48\u0e32\u0e01\u0e32\u0e23\u0e40\u0e1b\u0e34\u0e14\u0e1b\u0e34\u0e14\u0e01\u0e25\u0e38\u0e48\u0e21\u0e44\u0e1f",
-      "description": "\u0e15\u0e31\u0e49\u0e07\u0e04\u0e48\u0e32\u0e01\u0e32\u0e23\u0e40\u0e1b\u0e34\u0e14\u0e1b\u0e34\u0e14\u0e01\u0e25\u0e38\u0e48\u0e21\u0e44\u0e1f \u0e42\u0e14\u0e22\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e2a\u0e27\u0e34\u0e15\u0e0a\u0e4c\u0e40\u0e1b\u0e34\u0e14\u0e1b\u0e34\u0e14\u0e44\u0e1f\u0e02\u0e2d\u0e07 SBS50 \u0e40\u0e1b\u0e47\u0e19\u0e40\u0e1b\u0e49\u0e32\u0e2b\u0e21\u0e32\u0e22"
+      "name": "ตั้งค่าการเปิดปิดกลุ่มไฟ",
+      "description": "ตั้งค่าการเปิดปิดกลุ่มไฟ โดยเลือกสวิตช์เปิดปิดไฟของ SBS50 เป็นเป้าหมาย"
     }
   },
   "issues": {
     "unprovided_backup_entities": {
-      "title": "\u0e15\u0e23\u0e27\u0e08\u0e2a\u0e2d\u0e1a\u0e40\u0e2d\u0e19\u0e17\u0e34\u0e15\u0e35 X-Sense \u0e17\u0e35\u0e48\u0e19\u0e33\u0e40\u0e02\u0e49\u0e32",
-      "description": "\u0e40\u0e2d\u0e19\u0e17\u0e34\u0e15\u0e35\u0e40\u0e2b\u0e25\u0e48\u0e32\u0e19\u0e35\u0e49\u0e44\u0e21\u0e48\u0e1e\u0e23\u0e49\u0e2d\u0e21\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19\u0e02\u0e13\u0e30\u0e19\u0e33\u0e40\u0e02\u0e49\u0e32 \u0e42\u0e14\u0e22\u0e40\u0e01\u0e47\u0e1a\u0e01\u0e32\u0e23\u0e15\u0e31\u0e49\u0e07\u0e04\u0e48\u0e32\u0e41\u0e25\u0e30\u0e01\u0e32\u0e23\u0e2d\u0e49\u0e32\u0e07\u0e2d\u0e34\u0e07\u0e44\u0e27\u0e49\u0e41\u0e25\u0e49\u0e27:\n\n{entities}\n\n\u0e15\u0e23\u0e27\u0e08\u0e2a\u0e2d\u0e1a\u0e23\u0e30\u0e1a\u0e1a\u0e2d\u0e31\u0e15\u0e42\u0e19\u0e21\u0e31\u0e15\u0e34 \u0e2a\u0e04\u0e23\u0e34\u0e1b\u0e15\u0e4c \u0e41\u0e25\u0e30\u0e41\u0e14\u0e0a\u0e1a\u0e2d\u0e23\u0e4c\u0e14\u0e17\u0e35\u0e48\u0e40\u0e01\u0e35\u0e48\u0e22\u0e27\u0e02\u0e49\u0e2d\u0e07 \u0e2b\u0e32\u0e01\u0e44\u0e21\u0e48\u0e15\u0e49\u0e2d\u0e07\u0e01\u0e32\u0e23\u0e41\u0e25\u0e49\u0e27 \u0e43\u0e2b\u0e49\u0e25\u0e1a\u0e40\u0e2d\u0e07\u0e43\u0e19 \u0e01\u0e32\u0e23\u0e15\u0e31\u0e49\u0e07\u0e04\u0e48\u0e32 > \u0e2d\u0e38\u0e1b\u0e01\u0e23\u0e13\u0e4c\u0e41\u0e25\u0e30\u0e1a\u0e23\u0e34\u0e01\u0e32\u0e23 > \u0e40\u0e2d\u0e19\u0e17\u0e34\u0e15\u0e35 \u0e01\u0e32\u0e23\u0e25\u0e1a\u0e08\u0e30\u0e44\u0e21\u0e48\u0e2d\u0e31\u0e1b\u0e40\u0e14\u0e15\u0e01\u0e32\u0e23\u0e2d\u0e49\u0e32\u0e07\u0e2d\u0e34\u0e07 \u0e44\u0e21\u0e48\u0e21\u0e35\u0e01\u0e32\u0e23\u0e25\u0e1a\u0e2a\u0e34\u0e48\u0e07\u0e43\u0e14\u0e42\u0e14\u0e22\u0e2d\u0e31\u0e15\u0e42\u0e19\u0e21\u0e31\u0e15\u0e34"
+      "title": "ตรวจสอบเอนทิตี X-Sense ที่นำเข้า",
+      "description": "เอนทิตีเหล่านี้ไม่พร้อมใช้งานขณะนำเข้า โดยเก็บการตั้งค่าและการอ้างอิงไว้แล้ว:\n\n{entities}\n\nตรวจสอบระบบอัตโนมัติ สคริปต์ และแดชบอร์ดที่เกี่ยวข้อง หากไม่ต้องการแล้ว ให้ลบเองใน การตั้งค่า > อุปกรณ์และบริการ > เอนทิตี การลบจะไม่อัปเดตการอ้างอิง ไม่มีการลบสิ่งใดโดยอัตโนมัติ"
+    },
+    "not_imported_devices": {
+      "title": "Remove X-Sense devices no longer imported",
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "title": "Remove devices no longer imported",
+            "description": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+          }
+        }
+      }
     }
   },
   "config_panel": {
     "media": {
-      "recordings_title": "\u0e27\u0e34\u0e14\u0e35\u0e42\u0e2d\u0e17\u0e35\u0e48\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e02\u0e2d\u0e07 X-Sense",
-      "no_cached_recordings": "\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e1e\u0e1a\u0e27\u0e34\u0e14\u0e35\u0e42\u0e2d\u0e17\u0e35\u0e48\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e44\u0e27\u0e49\u0e43\u0e19\u0e41\u0e04\u0e0a",
-      "no_clips": "\u0e44\u0e21\u0e48\u0e21\u0e35\u0e04\u0e25\u0e34\u0e1b",
-      "no_sd_cameras": "\u0e44\u0e21\u0e48\u0e1e\u0e1a\u0e01\u0e25\u0e49\u0e2d\u0e07 X-Sense \u0e17\u0e35\u0e48\u0e23\u0e2d\u0e07\u0e23\u0e31\u0e1a\u0e01\u0e32\u0e23\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e25\u0e07\u0e01\u0e32\u0e23\u0e4c\u0e14 SD",
-      "stale_cache": "\u0e01\u0e33\u0e25\u0e31\u0e07\u0e43\u0e0a\u0e49\u0e41\u0e04\u0e0a\u0e27\u0e34\u0e14\u0e35\u0e42\u0e2d\u0e17\u0e35\u0e48\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e0b\u0e36\u0e48\u0e07\u0e25\u0e49\u0e32\u0e2a\u0e21\u0e31\u0e22: {error}",
-      "refresh_failed": "\u0e44\u0e21\u0e48\u0e2a\u0e32\u0e21\u0e32\u0e23\u0e16\u0e23\u0e35\u0e40\u0e1f\u0e23\u0e0a\u0e27\u0e34\u0e14\u0e35\u0e42\u0e2d\u0e17\u0e35\u0e48\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e02\u0e2d\u0e07 X-Sense: {error}",
-      "not_configured": "\u0e44\u0e21\u0e48\u0e21\u0e35\u0e01\u0e32\u0e23\u0e01\u0e33\u0e2b\u0e19\u0e14\u0e04\u0e48\u0e32\u0e1a\u0e31\u0e0d\u0e0a\u0e35 X-Sense",
-      "no_cameras_found_sentence": "\u0e44\u0e21\u0e48\u0e1e\u0e1a\u0e01\u0e25\u0e49\u0e2d\u0e07"
+      "recordings_title": "วิดีโอที่บันทึกของ X-Sense",
+      "no_cached_recordings": "ยังไม่พบวิดีโอที่บันทึกไว้ในแคช",
+      "no_clips": "ไม่มีคลิป",
+      "no_sd_cameras": "ไม่พบกล้อง X-Sense ที่รองรับการบันทึกลงการ์ด SD",
+      "stale_cache": "กำลังใช้แคชวิดีโอที่บันทึกซึ่งล้าสมัย: {error}",
+      "refresh_failed": "ไม่สามารถรีเฟรชวิดีโอที่บันทึกของ X-Sense: {error}",
+      "not_configured": "ไม่มีการกำหนดค่าบัญชี X-Sense",
+      "no_cameras_found_sentence": "ไม่พบกล้อง"
     }
   }
 }

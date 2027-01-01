@@ -7,6 +7,18 @@
     "entity.sensor.device_status.state.normal": {
       "reason": "Native word has the same spelling as English",
       "text": "Normal"
+    },
+    "issues.not_imported_devices.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove X-Sense devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
     }
   },
   "de": {
@@ -17,6 +29,18 @@
     "entity.sensor.device_status.state.normal": {
       "reason": "Native word has the same spelling as English",
       "text": "Normal"
+    },
+    "issues.not_imported_devices.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove X-Sense devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
     }
   },
   "es": {
@@ -27,24 +51,72 @@
     "entity.sensor.device_status.state.normal": {
       "reason": "Native word has the same spelling as English",
       "text": "Normal"
+    },
+    "issues.not_imported_devices.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove X-Sense devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
     }
   },
   "hr": {
     "entity.alarm_control_panel.alarm.name": {
       "reason": "Alarm is also the native noun in this locale",
       "text": "Alarm"
+    },
+    "issues.not_imported_devices.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove X-Sense devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
     }
   },
   "id": {
     "entity.alarm_control_panel.alarm.name": {
       "reason": "Alarm is also the native noun in this locale",
       "text": "Alarm"
+    },
+    "issues.not_imported_devices.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove X-Sense devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
     }
   },
   "nl": {
     "entity.alarm_control_panel.alarm.name": {
       "reason": "Alarm is also the native noun in this locale",
       "text": "Alarm"
+    },
+    "issues.not_imported_devices.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove X-Sense devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
     }
   },
   "no": {
@@ -55,30 +127,90 @@
     "entity.sensor.device_status.state.normal": {
       "reason": "Normal is native Norwegian for the normal state",
       "text": "Normal"
+    },
+    "issues.not_imported_devices.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove X-Sense devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
     }
   },
   "pl": {
     "entity.alarm_control_panel.alarm.name": {
       "reason": "Native word has the same spelling as English",
       "text": "Alarm"
+    },
+    "issues.not_imported_devices.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove X-Sense devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
     }
   },
   "ro": {
     "entity.sensor.device_status.state.normal": {
       "reason": "Native word has the same spelling as English",
       "text": "Normal"
+    },
+    "issues.not_imported_devices.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove X-Sense devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
     }
   },
   "sl": {
     "entity.alarm_control_panel.alarm.name": {
       "reason": "Native word has the same spelling as English",
       "text": "Alarm"
+    },
+    "issues.not_imported_devices.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove X-Sense devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
     }
   },
   "sv": {
     "entity.sensor.device_status.state.normal": {
       "reason": "Native word has the same spelling as English",
       "text": "Normal"
+    },
+    "issues.not_imported_devices.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove X-Sense devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
     }
   },
   "tr": {
@@ -89,6 +221,368 @@
     "entity.sensor.device_status.state.normal": {
       "reason": "Native word has the same spelling as English",
       "text": "Normal"
+    },
+    "issues.not_imported_devices.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove X-Sense devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    }
+  },
+  "ar": {
+    "issues.not_imported_devices.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove X-Sense devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    }
+  },
+  "as": {
+    "issues.not_imported_devices.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove X-Sense devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    }
+  },
+  "cs": {
+    "issues.not_imported_devices.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove X-Sense devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    }
+  },
+  "el": {
+    "issues.not_imported_devices.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove X-Sense devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    }
+  },
+  "et": {
+    "issues.not_imported_devices.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove X-Sense devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    }
+  },
+  "fa": {
+    "issues.not_imported_devices.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove X-Sense devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    }
+  },
+  "fi": {
+    "issues.not_imported_devices.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove X-Sense devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    }
+  },
+  "fr": {
+    "issues.not_imported_devices.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove X-Sense devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    }
+  },
+  "he": {
+    "issues.not_imported_devices.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove X-Sense devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    }
+  },
+  "hi": {
+    "issues.not_imported_devices.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove X-Sense devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    }
+  },
+  "hu": {
+    "issues.not_imported_devices.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove X-Sense devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    }
+  },
+  "it": {
+    "issues.not_imported_devices.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove X-Sense devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    }
+  },
+  "ja": {
+    "issues.not_imported_devices.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove X-Sense devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    }
+  },
+  "ko": {
+    "issues.not_imported_devices.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove X-Sense devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    }
+  },
+  "lt": {
+    "issues.not_imported_devices.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove X-Sense devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    }
+  },
+  "lv": {
+    "issues.not_imported_devices.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove X-Sense devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    }
+  },
+  "pt-BR": {
+    "issues.not_imported_devices.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove X-Sense devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    }
+  },
+  "pt": {
+    "issues.not_imported_devices.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove X-Sense devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    }
+  },
+  "ru": {
+    "issues.not_imported_devices.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove X-Sense devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    }
+  },
+  "sk": {
+    "issues.not_imported_devices.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove X-Sense devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    }
+  },
+  "th": {
+    "issues.not_imported_devices.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove X-Sense devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    }
+  },
+  "uk": {
+    "issues.not_imported_devices.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove X-Sense devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    }
+  },
+  "vi": {
+    "issues.not_imported_devices.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove X-Sense devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    }
+  },
+  "zh-CN": {
+    "issues.not_imported_devices.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove X-Sense devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    }
+  },
+  "zh-TW": {
+    "issues.not_imported_devices.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove X-Sense devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "Remove devices no longer imported"
+    },
+    "issues.not_imported_devices.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
+      "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
     }
   }
 }
