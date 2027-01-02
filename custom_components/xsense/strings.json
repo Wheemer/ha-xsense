@@ -522,7 +522,6 @@
     },
     "stale_camera_blueprint": {
       "title": "Update the X-Sense camera notification blueprint",
-      "description": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit.",
       "fix_flow": {
         "step": {
           "confirm": {
