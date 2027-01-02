@@ -10,7 +10,10 @@
       "cannot_connect": "Pripojenie zlyhalo",
       "invalid_auth": "Neplatné overenie",
       "unknown": "Neočakávaná chyba",
-      "house_required": "Vyberte aspoň jednu domácnosť."
+      "house_required": "Vyberte aspoň jednu domácnosť.",
+      "houses_missing": "A home previously selected for this entry no longer exists in this X-Sense account. Update the entry's homes, then sign in again.",
+      "mfa_not_supported": "This X-Sense account requires an additional sign-in challenge (such as MFA or a new password) that this integration cannot complete. Complete sign-in in the X-Sense app first, or use an account without additional verification.",
+      "password_unsupported_format": "The X-Sense app does not accept passwords with leading or trailing spaces or longer than 50 characters. Enter the password exactly as the X-Sense app accepts it."
     },
     "step": {
       "reauth_confirm": {
@@ -295,6 +298,9 @@
       },
       "motion": {
         "name": "Pohyb"
+      },
+      "mailbox_alarm": {
+        "name": "Mailbox Alarm"
       }
     },
     "sensor": {
@@ -623,13 +629,28 @@
     },
     "select": {
       "alarm_tone": {
-        "name": "Tón budíka"
+        "name": "Tón budíka",
+        "state": {
+          "1": "Tone 1",
+          "2": "Tone 2",
+          "3": "Tone 3"
+        }
       },
       "chirp_tone": {
-        "name": "Cvrlikací tón"
+        "name": "Cvrlikací tón",
+        "state": {
+          "1": "Tone 1",
+          "2": "Tone 2",
+          "3": "Tone 3"
+        }
       },
       "reminder_tone": {
-        "name": "Tón pripomenutia"
+        "name": "Tón pripomenutia",
+        "state": {
+          "1": "Tone 1",
+          "2": "Tone 2",
+          "3": "Tone 3"
+        }
       },
       "alarm_interval": {
         "name": "Interval alarmu"
@@ -641,13 +662,25 @@
         "name": "Interval hlásenia údajov"
       },
       "temperature_unit": {
-        "name": "Jednotka teploty"
+        "name": "Jednotka teploty",
+        "state": {
+          "1": "Celsius",
+          "2": "Fahrenheit"
+        }
       },
       "radon_unit": {
-        "name": "Radónová jednotka"
+        "name": "Radónová jednotka",
+        "state": {
+          "1": "pCi/L",
+          "2": "Bq/m³"
+        }
       },
       "comfort_type": {
-        "name": "Prispôsobte si úrovne pohodlia"
+        "name": "Prispôsobte si úrovne pohodlia",
+        "state": {
+          "0": "Default",
+          "1": "Custom"
+        }
       },
       "led_brightness": {
         "name": "Jas LED"
@@ -656,7 +689,12 @@
         "name": "Automatické trvanie svetla"
       },
       "light_scene": {
-        "name": "Svetelná scéna"
+        "name": "Svetelná scéna",
+        "state": {
+          "1": "Motion Activated",
+          "2": "Dusk-to-Dawn",
+          "3": "Dusk-to-Dawn with Motion Alert"
+        }
       },
       "light_app_on_time": {
         "name": "Aplikácia včas"
@@ -686,10 +724,18 @@
         "name": "Predvolený kodek"
       },
       "camera_motion_tracking_mode": {
-        "name": "Sledovanie pohybu"
+        "name": "Sledovanie pohybu",
+        "state": {
+          "0": "Motion Tracking",
+          "1": "Human Tracking"
+        }
       },
       "camera_night_vision_mode": {
-        "name": "Režim nočného videnia"
+        "name": "Režim nočného videnia",
+        "state": {
+          "0": "Infrared mode",
+          "1": "White light mode"
+        }
       },
       "camera_cooldown": {
         "name": "Prestávka medzi nahrávkami v cloude"

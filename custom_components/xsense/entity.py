@@ -1,4 +1,16 @@
-"""Generic XSense Entity Class."""
+"""Generic XSense Entity Class.
+
+Architecture note (platform iteration): sensor/binary_sensor/button and
+switch/select/number each iterate stations then devices, but their
+de-duplication semantics differ on purpose. switch/select/number (and
+camera) keep a ``seen_entity_ids`` set so a record that appears both as a
+station and as a device is only added once; sensor/binary_sensor/button go
+through ``setup_dynamic_entities`` whose ``should_add`` callback already
+de-duplicates by stable unique ID (and a station-backed camera/child may
+legitimately appear in both collections with different entity keys).
+Collapsing these loops into one helper would change which collection wins
+for such dual-listed records, so the loops stay separate; see Batch 3 notes.
+"""
 
 from __future__ import annotations
 
@@ -242,6 +254,16 @@ def _software_version(value: object) -> str | None:
     return version.removeprefix("v")
 
 
+def _model_id(entity) -> str | None:
+    """Return the manufacturer model id carried by an entity record, if any."""
+    data = getattr(entity, "data", None) or {}
+    for key in ("modelId", "model_id", "modelNo", "cameraModel"):
+        if value := _device_info_str(data.get(key)):
+            return value
+    # The X-Sense type string (e.g. SBS50) is the manufacturer's model id.
+    return _device_info_str(getattr(entity, "type", None))
+
+
 def _parent_device_info(
     coordinator: XSenseDataUpdateCoordinator,
     station_id: str,
@@ -353,10 +375,43 @@ class XSenseEntity(CoordinatorEntity):
         }
         if sw_version := _software_version(entity.data.get("sw")):
             self._device_info_fields["sw_version"] = sw_version
+        if serial := _entity_serial(entity):
+            self._device_info_fields["serial_number"] = serial
+        if model_id := _model_id(entity):
+            self._device_info_fields["model_id"] = model_id
+
+    def _dynamic_device_info_fields(self) -> dict:
+        """Build device info from the current record when one is resolvable.
+
+        App renames and firmware updates must propagate without recreating
+        the entity, so prefer ``_current_entity()`` and fall back to the
+        fields captured at construction (e.g. in unit tests whose
+        coordinator has no data mapping).
+        """
+        try:
+            current = self._current_entity()
+        except Exception:  # noqa: BLE001 - device_info must never break setup.
+            current = None
+        if current is None:
+            return dict(self._device_info_fields)
+        fields = dict(self._device_info_fields)
+        if name := _device_info_str(getattr(current, "name", None)):
+            fields["name"] = name
+        if model := _device_info_str(getattr(current, "type", None)):
+            fields["model"] = model
+        data = getattr(current, "data", None) or {}
+        if sw_version := _software_version(data.get("sw")):
+            fields["sw_version"] = sw_version
+        if serial := _entity_serial(current):
+            fields["serial_number"] = serial
+        if model_id := _model_id(current):
+            fields["model_id"] = model_id
+        return fields
 
     @property
     def device_info(self) -> DeviceInfo:
         """Return device metadata with a late-bound registered parent link."""
+        fields = self._dynamic_device_info_fields()
         if self._parent_device_stable_id:
             parent_info = _parent_device_info(
                 self.coordinator,
@@ -365,9 +420,9 @@ class XSenseEntity(CoordinatorEntity):
             if parent_info is not None:
                 parent_field, parent_value = parent_info
                 return DeviceInfo(
-                    **self._device_info_fields, **{parent_field: parent_value}
+                    **fields, **{parent_field: parent_value}
                 )
-        return DeviceInfo(**self._device_info_fields)
+        return DeviceInfo(**fields)
 
     def _current_entity(self) -> Entity | None:
         """Return the current coordinator entity for this Home Assistant entity."""

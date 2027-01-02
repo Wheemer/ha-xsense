@@ -721,10 +721,13 @@ def test_alarm_control_panel_requires_reported_online_station():
 
     assert panel.available
 
+    # Batch 3: child-consistent availability - an unknown (None) online
+    # state does not make the panel stricter than its hub children; only
+    # an explicitly reported offline state makes it unavailable.
     station.online = None
-    assert not panel.available
+    assert panel.available
 
-    station.online = False
+    station._set_online(False)
     assert not panel.available
 
 

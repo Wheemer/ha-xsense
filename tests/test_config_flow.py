@@ -746,3 +746,181 @@ def test_options_flow_saves_without_warning_when_storage_path_unchanged():
 
     assert result["type"] == "create_entry"
     assert result["data"] == user_input
+
+
+# --- Batch 2: options house caching, single reload, reauth house check ---
+
+from custom_components.xsense import config_flow as _cf_module
+from custom_components.xsense.config_flow import XSenseConfigFlow
+from custom_components.xsense.const import CONF_HOUSE_IDS as _CONF_HOUSE_IDS
+
+
+def _houses_entry():
+    return SimpleNamespace(
+        entry_id="entry-houses",
+        data={"house_ids": ["1", "2"]},
+        options={},
+    )
+
+
+def test_options_fetch_houses_caches_cloud_result(monkeypatch):
+    flow = XSenseOptionsFlow(_houses_entry())
+    logins = []
+
+    class FakeSession:
+        def __init__(self, _session):
+            self.access_token = "token"
+
+        async def get_houses(self):
+            return [
+                {"houseId": "1", "houseName": "Home A"},
+                {"houseId": "2", "houseName": "Home B"},
+            ]
+
+    async def fake_init_and_login(session, _email, _password):
+        logins.append(True)
+
+    monkeypatch.setattr(_cf_module, "AsyncXSense", FakeSession)
+    monkeypatch.setattr(_cf_module, "_async_init_and_login", fake_init_and_login)
+    monkeypatch.setattr(
+        _cf_module, "async_get_clientsession", lambda _hass: object()
+    )
+    flow.hass = SimpleNamespace()
+    flow._entry = SimpleNamespace(
+        entry_id="entry-houses",
+        data={"email": "user@example.com", "password": "secret"},
+        options={},
+    )
+
+    first = asyncio.run(flow._async_fetch_houses_for_entry())
+    second = asyncio.run(flow._async_fetch_houses_for_entry())
+
+    assert first == second == [
+        {"house_id": "1", "house_name": "Home A"},
+        {"house_id": "2", "house_name": "Home B"},
+    ]
+    assert len(logins) == 1, "one flow must perform one login+fetch"
+
+
+def test_options_houses_submit_does_not_schedule_reload_directly(monkeypatch):
+    flow = XSenseOptionsFlow(_houses_entry())
+
+    async def fake_fetch(self):
+        return [
+            {"house_id": "1", "house_name": "Home A"},
+            {"house_id": "2", "house_name": "Home B"},
+        ]
+
+    monkeypatch.setattr(
+        XSenseOptionsFlow, "_async_fetch_houses_for_entry", fake_fetch
+    )
+    reloads, updates = [], []
+    entry = flow._entry
+    flow.hass = SimpleNamespace(
+        config_entries=SimpleNamespace(
+            async_update_entry=lambda _e, **k: updates.append(k),
+            async_schedule_reload=lambda eid: reloads.append(eid),
+            async_get_entry=lambda _eid: entry,
+        )
+    )
+
+    result = asyncio.run(flow.async_step_houses({_CONF_HOUSE_IDS: ["2"]}))
+
+    assert result["type"] == "create_entry"
+    assert updates and updates[0]["data"][_CONF_HOUSE_IDS] == ["2"]
+    # Reload is left to the entry update listener (_async_options_updated).
+    assert reloads == []
+
+
+def _reauth_flow(monkeypatch, *, houses, entry_data):
+    flow = XSenseConfigFlow()
+    entry = SimpleNamespace(
+        entry_id="entry-reauth",
+        unique_id="user@example.com",
+        data=entry_data,
+        options={},
+    )
+    flow._get_reauth_entry = lambda: entry
+    flow._get_reconfigure_entry = lambda: entry
+
+    async def fake_list(_hass, _email, _password):
+        return {"title": "XSense Account user"}, houses
+
+    monkeypatch.setattr(_cf_module, "async_list_account_houses", fake_list)
+    flow.hass = SimpleNamespace()
+    updates = []
+
+    async def fake_set_unique_id(unique_id):
+        flow._unique_id = unique_id
+
+    flow.async_set_unique_id = fake_set_unique_id
+    flow.async_update_and_abort = lambda _entry, **kwargs: updates.append(kwargs) or {
+        "type": "abort",
+        "reason": "reauth_successful",
+    }
+    return flow, updates
+
+
+def test_reauth_fails_with_houses_missing_when_selected_home_vanished(monkeypatch):
+    flow, updates = _reauth_flow(
+        monkeypatch,
+        houses=[{"house_id": "1", "house_name": "Home A"}],
+        entry_data={
+            "email": "user@example.com",
+            _CONF_HOUSE_IDS: ["1", "gone-house"],
+        },
+    )
+
+    result = asyncio.run(
+        flow.async_step_reauth_confirm(
+            {"email": "user@example.com", "password": "secret"}
+        )
+    )
+
+    assert result["type"] == "form"
+    assert result["errors"] == {"base": "houses_missing"}
+    assert updates == []
+
+
+def test_reconfigure_fails_with_houses_missing_when_selected_home_vanished(monkeypatch):
+    flow, updates = _reauth_flow(
+        monkeypatch,
+        houses=[{"house_id": "1", "house_name": "Home A"}],
+        entry_data={
+            "email": "user@example.com",
+            _CONF_HOUSE_IDS: ["gone-house"],
+        },
+    )
+
+    result = asyncio.run(
+        flow.async_step_reconfigure(
+            {"email": "user@example.com", "password": "secret"}
+        )
+    )
+
+    assert result["type"] == "form"
+    assert result["errors"] == {"base": "houses_missing"}
+    assert updates == []
+
+
+def test_reauth_succeeds_when_selected_homes_still_exist(monkeypatch):
+    flow, updates = _reauth_flow(
+        monkeypatch,
+        houses=[
+            {"house_id": "1", "house_name": "Home A"},
+            {"house_id": "2", "house_name": "Home B"},
+        ],
+        entry_data={
+            "email": "user@example.com",
+            _CONF_HOUSE_IDS: ["1", "2"],
+        },
+    )
+
+    result = asyncio.run(
+        flow.async_step_reauth_confirm(
+            {"email": "user@example.com", "password": "secret"}
+        )
+    )
+
+    assert result["type"] == "abort"
+    assert len(updates) == 1

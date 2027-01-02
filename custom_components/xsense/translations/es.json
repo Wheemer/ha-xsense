@@ -353,7 +353,10 @@
       "cannot_connect": "No se pudo conectar",
       "invalid_auth": "Autenticación no válida",
       "unknown": "error inesperado",
-      "house_required": "Seleccione al menos un hogar."
+      "house_required": "Seleccione al menos un hogar.",
+      "houses_missing": "A home previously selected for this entry no longer exists in this X-Sense account. Update the entry's homes, then sign in again.",
+      "mfa_not_supported": "This X-Sense account requires an additional sign-in challenge (such as MFA or a new password) that this integration cannot complete. Complete sign-in in the X-Sense app first, or use an account without additional verification.",
+      "password_unsupported_format": "The X-Sense app does not accept passwords with leading or trailing spaces or longer than 50 characters. Enter the password exactly as the X-Sense app accepts it."
     },
     "step": {
       "reauth_confirm": {
@@ -638,6 +641,9 @@
       },
       "motion": {
         "name": "Movimiento"
+      },
+      "mailbox_alarm": {
+        "name": "Mailbox Alarm"
       }
     },
     "sensor": {
@@ -966,13 +972,28 @@
     },
     "select": {
       "alarm_tone": {
-        "name": "Tono de alarma"
+        "name": "Tono de alarma",
+        "state": {
+          "1": "Tone 1",
+          "2": "Tone 2",
+          "3": "Tone 3"
+        }
       },
       "chirp_tone": {
-        "name": "Tono de chirrido"
+        "name": "Tono de chirrido",
+        "state": {
+          "1": "Tone 1",
+          "2": "Tone 2",
+          "3": "Tone 3"
+        }
       },
       "reminder_tone": {
-        "name": "Tono de recordatorio"
+        "name": "Tono de recordatorio",
+        "state": {
+          "1": "Tone 1",
+          "2": "Tone 2",
+          "3": "Tone 3"
+        }
       },
       "alarm_interval": {
         "name": "Intervalo de alarma"
@@ -984,13 +1005,25 @@
         "name": "Intervalo de presentación de datos"
       },
       "temperature_unit": {
-        "name": "Unidad de temperatura"
+        "name": "Unidad de temperatura",
+        "state": {
+          "1": "Celsius",
+          "2": "Fahrenheit"
+        }
       },
       "radon_unit": {
-        "name": "Unidad de radón"
+        "name": "Unidad de radón",
+        "state": {
+          "1": "pCi/L",
+          "2": "Bq/m³"
+        }
       },
       "comfort_type": {
-        "name": "Personaliza los niveles de comodidad"
+        "name": "Personaliza los niveles de comodidad",
+        "state": {
+          "0": "Default",
+          "1": "Custom"
+        }
       },
       "led_brightness": {
         "name": "Brillo del LED"
@@ -999,7 +1032,12 @@
         "name": "Duración de la luz automática"
       },
       "light_scene": {
-        "name": "Escena de luz"
+        "name": "Escena de luz",
+        "state": {
+          "1": "Motion Activated",
+          "2": "Dusk-to-Dawn",
+          "3": "Dusk-to-Dawn with Motion Alert"
+        }
       },
       "light_app_on_time": {
         "name": "Aplicación a tiempo"
@@ -1029,10 +1067,18 @@
         "name": "Códec predeterminado"
       },
       "camera_motion_tracking_mode": {
-        "name": "Seguimiento de movimiento"
+        "name": "Seguimiento de movimiento",
+        "state": {
+          "0": "Motion Tracking",
+          "1": "Human Tracking"
+        }
       },
       "camera_night_vision_mode": {
-        "name": "Modo de visión nocturna"
+        "name": "Modo de visión nocturna",
+        "state": {
+          "0": "Infrared mode",
+          "1": "White light mode"
+        }
       },
       "camera_cooldown": {
         "name": "Intervalo entre grabaciones en la nube"

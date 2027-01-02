@@ -173,9 +173,11 @@ def test_runtime_requirements_match_manifest():
 
 def test_manifest_declares_compatible_aws_and_mqtt_runtime_requirements():
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    assert {"boto3>=1.43.117", "botocore>=1.43.117", "paho-mqtt>=2.1.0"} <= set(
-        manifest["requirements"]
-    )
+    assert {
+        "boto3>=1.43.117,<2",
+        "botocore>=1.43.117,<2",
+        "paho-mqtt>=2.1.0,<3",
+    } <= set(manifest["requirements"])
 
 
 def test_legacy_pion_adapter_binaries_are_not_packaged():

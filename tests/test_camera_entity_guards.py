@@ -5373,7 +5373,7 @@ def test_playback_only_cache_schedules_cleanup(monkeypatch):
 
     media_source.async_schedule_temporary_recording_cleanup(hass, clip)
 
-    assert calls[0][0] == 1800
+    assert calls[0][0] == 600
     asyncio.run(calls[0][1]())
     assert deleted == [clip]
     assert "_recording_temporary_cleanup_unsubs" not in hass.data[media_source.DOMAIN]
@@ -6271,6 +6271,7 @@ async def test_camera_image_uses_adapter_and_keeps_last_good_image():
     camera_entity.entity_id = "camera-test"
     camera_entity.sn = "SSC0ATEST"
     camera_entity.name = "Camera"
+    camera_entity.online = True
     images = iter((b"jpeg-image", None))
 
     async def get_camera_thumbnail(current):
@@ -6310,6 +6311,7 @@ async def test_camera_image_prefers_derived_event_frame_over_cloud_thumbnail():
     camera_entity.entity_id = "camera-test"
     camera_entity.sn = "SSC0ATEST"
     camera_entity.name = "Camera"
+    camera_entity.online = True
 
     async def unexpected_thumbnail(current):
         raise AssertionError("cloud thumbnail must remain a fallback")
@@ -6389,6 +6391,7 @@ async def test_camera_image_waits_for_current_event_frame_before_thumbnail():
     camera_entity.entity_id = "camera-test"
     camera_entity.sn = "SSC0ATEST"
     camera_entity.name = "Camera"
+    camera_entity.online = True
     order = []
 
     async def prepare_snapshot(current):

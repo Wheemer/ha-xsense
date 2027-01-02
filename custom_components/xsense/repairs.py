@@ -186,7 +186,24 @@ async def async_sync_absent_import_device_repair(hass, entry, coordinator) -> No
     )
 
 
-async def _async_remove_registry_device(hass, entry, device_id: str) -> None:
+def _device_shared_with_other_entries(hass, entry, device) -> bool:
+    """Return whether a device is still used outside this config entry."""
+    from homeassistant.helpers import entity_registry as er
+
+    config_entries = getattr(device, "config_entries", None)
+    if config_entries and any(
+        config_entry_id != entry.entry_id for config_entry_id in config_entries
+    ):
+        return True
+    entity_registry = er.async_get(hass)
+    return any(
+        entity_entry.config_entry_id not in (None, entry.entry_id)
+        for entity_entry in entity_registry.async_entries_for_device(device.id)
+    )
+
+
+async def _async_remove_registry_device(hass, entry, device_id: str) -> bool:
+    """Remove one device for this entry; return False when it must be kept."""
     from homeassistant.helpers import device_registry as dr
     from homeassistant.helpers import entity_registry as er
 
@@ -194,11 +211,14 @@ async def _async_remove_registry_device(hass, entry, device_id: str) -> None:
     entity_registry = er.async_get(hass)
     device = device_registry.async_get(device_id)
     if device is None:
-        return
+        return False
+    if _device_shared_with_other_entries(hass, entry, device):
+        return False
     for entity_entry in entity_registry.async_entries_for_device(device.id):
         if entity_entry.config_entry_id == entry.entry_id:
             entity_registry.async_remove(entity_entry.entity_id)
     device_registry.async_remove_device(device.id)
+    return True
 
 
 def _not_imported_devices_repair_flow():
@@ -219,16 +239,48 @@ def _not_imported_devices_repair_flow():
                 entry = self.hass.config_entries.async_get_entry(flow_data["entry_id"])
                 if entry is None:
                     return self.async_abort(reason="entry_gone")
-                for record in json.loads(flow_data["devices"]):
-                    await _async_remove_registry_device(
-                        self.hass, entry, record["device_id"]
-                    )
+                stored = json.loads(flow_data["devices"])
+                # Revalidate at confirm time: the issue may be stale. A
+                # device that reappeared in the current inventory, or is no
+                # longer removable for any other reason, must not be deleted
+                # just because it was removable when the issue was created.
                 coordinator = getattr(entry, "runtime_data", None)
+                currently_removable: set[str] | None = None
+                if coordinator is not None:
+                    currently_removable = {
+                        item["device_id"]
+                        for item in await _async_list_removable_devices(
+                            self.hass, entry, coordinator
+                        )
+                    }
+                removed: list[str] = []
+                skipped: list[str] = []
+                for record in stored:
+                    device_id = record["device_id"]
+                    if currently_removable is not None and device_id not in currently_removable:
+                        skipped.append(device_id)
+                        continue
+                    if await _async_remove_registry_device(
+                        self.hass, entry, device_id
+                    ):
+                        removed.append(device_id)
+                    else:
+                        skipped.append(device_id)
+                if skipped:
+                    LOGGER.warning(
+                        "X-Sense repair skipped %s device(s) that are no longer "
+                        "removable for entry %s: %s",
+                        len(skipped),
+                        entry.entry_id,
+                        skipped,
+                    )
                 if coordinator is not None:
                     await async_sync_absent_import_device_repair(
                         self.hass, entry, coordinator
                     )
-                return self.async_create_entry(data={})
+                return self.async_create_entry(
+                    data={"removed_device_ids": removed, "skipped_device_ids": skipped}
+                )
 
             devices = json.loads(flow_data["devices"])
             device_lines = "\n".join(f"- {item['name']}" for item in devices)
@@ -255,7 +307,7 @@ async def async_create_fix_flow(hass, issue_id, data):
     return _not_imported_devices_repair_flow()()
 
 
-CAMERA_BLUEPRINT_VERSION = 10
+CAMERA_BLUEPRINT_VERSION = 11
 STALE_CAMERA_BLUEPRINT_ISSUE_ID = "stale_camera_blueprint"
 _BLUEPRINT_VERSION_RE = re.compile(r"^\s*xsense_blueprint_version:\s*(\d+)\s*$", re.MULTILINE)
 _CAMERA_BLUEPRINT_MARKERS = (

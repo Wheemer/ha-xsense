@@ -34,7 +34,7 @@ def check_force_arm_panel(context, root):
         }""", {"language": path.stem, "localized": localized})
         for width in (1440, 768, 390, 320):
             page.set_viewport_size({"width": width, "height": 900})
-            for state in ("pending", "submitted", "invalid", "failed"):
+            for state in ("confirm", "pending", "submitted", "invalid", "failed"):
                 result = page.evaluate("""({state}) => {
                   const panel=window.forcePanel;
                   panel._status=state;
@@ -52,7 +52,8 @@ def check_force_arm_panel(context, root):
                       return r.left < -1 || r.right > innerWidth+1 || node.scrollWidth>node.clientWidth+1;
                     }).map(node=>node.tagName),
                     documentWidth:document.documentElement.scrollWidth,
-                    back:!!panel.querySelector('button'),
+                    back:!!panel.querySelector('#force-arm-back'),
+                    confirm:!!panel.querySelector('#force-arm-confirm'),
                   };
                 }""", {"state": state})
                 label = (path.stem, width, state, result)
@@ -63,6 +64,9 @@ def check_force_arm_panel(context, root):
                 if result["expected"] is not None:
                     assert result["message"] == result["expected"], label
                 assert result["back"] == (state in ("invalid", "failed")), label
+                # The service is only reachable from the explicit confirmation
+                # button, which is rendered solely in the confirm state.
+                assert result["confirm"] == (state == "confirm"), label
                 assert not result["overflow"] and result["documentWidth"] <= width, label
                 cases += 1
     page.close()

@@ -17,7 +17,7 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 
 from .runtime import get_entry_coordinator
-from .const import DOMAIN, LOGGER
+from .const import LOGGER
 from .coordinator import XSenseDataUpdateCoordinator
 from .entity import (
     XSenseEntity,
@@ -238,41 +238,9 @@ def data_bool(key: str) -> Callable[[Entity], bool | None]:
     return lambda entity: boolean_state(entity.data.get(key))
 
 
-def optional_data_bool(key: str) -> Callable[[Entity], bool | None]:
-    """Return a value function for optional X-Sense boolean data."""
-    return lambda entity: boolean_state(entity.data.get(key))
-
-
 def _camel_suffix(value: str) -> str:
     """Return PascalCase for snake-style APK object names."""
     return "".join(part.capitalize() for part in value.split("_") if part)
-
-
-def _ai_notification_name(event_type: str) -> str:
-    """Return a readable switch name for an AI notification category."""
-    labels = {
-        "person": "Person",
-        "pet": "Pet",
-        "vehicle_enter": "Vehicle Enter",
-        "vehicle_out": "Vehicle Out",
-        "vehicle_held_up": "Vehicle Held Up",
-        "package_exist": "Package Present",
-        "package_drop_off": "Package Drop-Off",
-        "package_pick_up": "Package Pick-Up",
-        "other": "Other",
-    }
-    return f"AI Notification {labels[event_type]}"
-
-
-def _ai_assistant_name(event_object: str) -> str:
-    """Return a readable switch name for an AI assistant object."""
-    labels = {
-        "person": "Person",
-        "pet": "Pet",
-        "vehicle": "Vehicle",
-        "package": "Package",
-    }
-    return f"AI Assistant {labels[event_object]}"
 
 
 @dataclass(kw_only=True, frozen=True)
@@ -304,7 +272,7 @@ SWITCHES: tuple[XSenseSwitchEntityDescription, ...] = (
         translation_key="low_temperature_alarm_enabled",
         icon="mdi:thermometer-alert",
         exists_fn=lambda entity: supports_low_temperature_alarm(entity) and "lowTempAlarmEnabled" in entity.data,
-        value_fn=optional_data_bool("lowTempAlarmEnabled"),
+        value_fn=data_bool("lowTempAlarmEnabled"),
     ),
     XSenseSwitchEntityDescription(
         key="radon_alarm_enabled",
@@ -312,7 +280,7 @@ SWITCHES: tuple[XSenseSwitchEntityDescription, ...] = (
         translation_key="radon_alarm_enabled",
         icon="mdi:radioactive",
         exists_fn=lambda entity: entity.type == "XR0A-iR" and "radonAlarmEnabled" in entity.data,
-        value_fn=optional_data_bool("radonAlarmEnabled"),
+        value_fn=data_bool("radonAlarmEnabled"),
     ),
     XSenseSwitchEntityDescription(
         key="led_light",
@@ -320,7 +288,7 @@ SWITCHES: tuple[XSenseSwitchEntityDescription, ...] = (
         translation_key="led_light",
         icon="mdi:led-on",
         exists_fn=has_led_light,
-        value_fn=optional_data_bool("ledLight"),
+        value_fn=data_bool("ledLight"),
     ),
     XSenseSwitchEntityDescription(
         key="sbs0a_status_light",
@@ -677,7 +645,7 @@ SWITCHES: tuple[XSenseSwitchEntityDescription, ...] = (
             translation_key=f"camera_ai_notification_{event_type}",
             icon="mdi:bell-badge",
             exists_fn=has_camera_ai_notification(event_type),
-            value_fn=optional_data_bool(f"aiNotification{_camel_suffix(event_type)}"),
+            value_fn=data_bool(f"aiNotification{_camel_suffix(event_type)}"),
         )
         for event_type in CAMERA_AI_NOTIFICATION_TYPES
     ),
@@ -689,7 +657,7 @@ SWITCHES: tuple[XSenseSwitchEntityDescription, ...] = (
             translation_key=f"camera_ai_assistant_{event_object}",
             icon="mdi:brain",
             exists_fn=has_camera_ai_assistant(event_object),
-            value_fn=optional_data_bool(f"aiAssistant{_camel_suffix(event_object)}"),
+            value_fn=data_bool(f"aiAssistant{_camel_suffix(event_object)}"),
         )
         for event_object in CAMERA_AI_ASSISTANT_TYPES
     ),

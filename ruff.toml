@@ -1,2 +1,2 @@
 [lint.per-file-ignores]
-"tests/**/*.py" = ["RUF012"]
+"tests/**/*.py" = ["RUF012", "E402", "E731"]

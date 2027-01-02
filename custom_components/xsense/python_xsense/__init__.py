@@ -13,7 +13,6 @@ from .device import Device
 from .house import House
 from .mqtt_helper import MQTTHelper
 from .station import Station
-from .xsense import XSense
 
 __version__ = "0.1.0"
 
@@ -23,7 +22,6 @@ __all__ = [
     "House",
     "MQTTHelper",
     "Station",
-    "XSense",
     "__version__",
     "camera_addx_serial",
     "camera_for_identifier",

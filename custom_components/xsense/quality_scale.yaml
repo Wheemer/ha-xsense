@@ -29,6 +29,8 @@ rules:
   log-when-unavailable: done
   parallel-updates: done
   reauthentication-flow: done
+  # Measured 2027-01-02 with pytest-cov over the standard-mode suite:
+  # 83% of custom_components/xsense (18,229 statements). No fail-under gate.
   test-coverage: done
 
   # Gold
@@ -46,7 +48,7 @@ rules:
   dynamic-devices: done
   entity-category: done
   entity-device-class: done
-  entity-disabled-by-default: done
+  entity-disabled-by-default: todo
   entity-translations: done
   exception-translations: done
   icon-translations: todo
@@ -56,5 +58,8 @@ rules:
 
   # Platinum
   async-dependency: done
-  inject-websession: done
+  # The vendored client still creates its own aiohttp sessions (including a
+  # dedicated IPv4 session in async_xsense) instead of using Home
+  # Assistant's shared session, so this is not claimed yet.
+  inject-websession: todo
   strict-typing: todo

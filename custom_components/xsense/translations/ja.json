@@ -10,7 +10,10 @@
       "cannot_connect": "接続に失敗しました",
       "invalid_auth": "無効な認証",
       "unknown": "予期しないエラー",
-      "house_required": "少なくとも1つのホームを選択してください。"
+      "house_required": "少なくとも1つのホームを選択してください。",
+      "houses_missing": "A home previously selected for this entry no longer exists in this X-Sense account. Update the entry's homes, then sign in again.",
+      "mfa_not_supported": "This X-Sense account requires an additional sign-in challenge (such as MFA or a new password) that this integration cannot complete. Complete sign-in in the X-Sense app first, or use an account without additional verification.",
+      "password_unsupported_format": "The X-Sense app does not accept passwords with leading or trailing spaces or longer than 50 characters. Enter the password exactly as the X-Sense app accepts it."
     },
     "step": {
       "reauth_confirm": {
@@ -295,6 +298,9 @@
       },
       "motion": {
         "name": "モーション"
+      },
+      "mailbox_alarm": {
+        "name": "Mailbox Alarm"
       }
     },
     "sensor": {
@@ -623,13 +629,28 @@
     },
     "select": {
       "alarm_tone": {
-        "name": "アラーム音"
+        "name": "アラーム音",
+        "state": {
+          "1": "Tone 1",
+          "2": "Tone 2",
+          "3": "Tone 3"
+        }
       },
       "chirp_tone": {
-        "name": "チャープトーン"
+        "name": "チャープトーン",
+        "state": {
+          "1": "Tone 1",
+          "2": "Tone 2",
+          "3": "Tone 3"
+        }
       },
       "reminder_tone": {
-        "name": "リマインダートーン"
+        "name": "リマインダートーン",
+        "state": {
+          "1": "Tone 1",
+          "2": "Tone 2",
+          "3": "Tone 3"
+        }
       },
       "alarm_interval": {
         "name": "アラーム間隔"
@@ -641,13 +662,25 @@
         "name": "データレポート間隔"
       },
       "temperature_unit": {
-        "name": "温度単位"
+        "name": "温度単位",
+        "state": {
+          "1": "Celsius",
+          "2": "Fahrenheit"
+        }
       },
       "radon_unit": {
-        "name": "ラドンユニット"
+        "name": "ラドンユニット",
+        "state": {
+          "1": "pCi/L",
+          "2": "Bq/m³"
+        }
       },
       "comfort_type": {
-        "name": "快適さレベルをカスタマイズする"
+        "name": "快適さレベルをカスタマイズする",
+        "state": {
+          "0": "Default",
+          "1": "Custom"
+        }
       },
       "led_brightness": {
         "name": "LEDの明るさ"
@@ -656,7 +689,12 @@
         "name": "自動点灯時間"
       },
       "light_scene": {
-        "name": "光の情景"
+        "name": "光の情景",
+        "state": {
+          "1": "Motion Activated",
+          "2": "Dusk-to-Dawn",
+          "3": "Dusk-to-Dawn with Motion Alert"
+        }
       },
       "light_app_on_time": {
         "name": "アプリはオンタイムで"
@@ -686,10 +724,18 @@
         "name": "既定のコーデック"
       },
       "camera_motion_tracking_mode": {
-        "name": "動体追跡"
+        "name": "動体追跡",
+        "state": {
+          "0": "Motion Tracking",
+          "1": "Human Tracking"
+        }
       },
       "camera_night_vision_mode": {
-        "name": "暗視モード"
+        "name": "暗視モード",
+        "state": {
+          "0": "Infrared mode",
+          "1": "White light mode"
+        }
       },
       "camera_cooldown": {
         "name": "クラウド録画の待機間隔"

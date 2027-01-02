@@ -23,6 +23,7 @@ from custom_components.xsense.local_transport import (
     local_availability_topic,
     local_device_key,
     local_device_record,
+    local_state_topic,
     restore_local_devices,
 )
 from custom_components.xsense.python_xsense.device import Device
@@ -1094,3 +1095,18 @@ async def _exercise_native_readings_and_controls(hass, entry, port, publisher, r
     assert not mirrors["sensor", "temperature"].available
     await publish(duplicate_topic, "", True)
     await wait_for(lambda: mirrors["sensor", "temperature"].available)
+
+
+@pytest.mark.parametrize("hub_type", ["SBS50", "SBS0A"])
+def test_local_availability_topic_uses_hub_type(hub_type):
+    station = Station(None, category=hub_type, stationSn="1234ABCD")
+    device = Device(
+        station, deviceType="XS0B-MR", deviceSn="00000001", deviceId="cloud-id"
+    )
+    node = f"{hub_type}1234ABCD_00000001"
+    assert local_availability_topic(device) == (
+        f"homeassistant/binary_sensor/{node}/{node}_online/state"
+    )
+    assert local_state_topic(device, "alarm_status") == (
+        f"homeassistant/binary_sensor/{node}/{node}_smokealarm/state"
+    )

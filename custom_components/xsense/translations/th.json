@@ -10,7 +10,10 @@
       "cannot_connect": "ไม่สามารถเชื่อมต่อได้",
       "invalid_auth": "การรับรองความถูกต้องไม่ถูกต้อง",
       "unknown": "ข้อผิดพลาดที่ไม่คาดคิด",
-      "house_required": "เลือกอย่างน้อยหนึ่งบ้าน"
+      "house_required": "เลือกอย่างน้อยหนึ่งบ้าน",
+      "houses_missing": "A home previously selected for this entry no longer exists in this X-Sense account. Update the entry's homes, then sign in again.",
+      "mfa_not_supported": "This X-Sense account requires an additional sign-in challenge (such as MFA or a new password) that this integration cannot complete. Complete sign-in in the X-Sense app first, or use an account without additional verification.",
+      "password_unsupported_format": "The X-Sense app does not accept passwords with leading or trailing spaces or longer than 50 characters. Enter the password exactly as the X-Sense app accepts it."
     },
     "step": {
       "reauth_confirm": {
@@ -295,6 +298,9 @@
       },
       "motion": {
         "name": "การเคลื่อนไหว"
+      },
+      "mailbox_alarm": {
+        "name": "Mailbox Alarm"
       }
     },
     "sensor": {
@@ -623,13 +629,28 @@
     },
     "select": {
       "alarm_tone": {
-        "name": "เสียงปลุก"
+        "name": "เสียงปลุก",
+        "state": {
+          "1": "Tone 1",
+          "2": "Tone 2",
+          "3": "Tone 3"
+        }
       },
       "chirp_tone": {
-        "name": "เจี๊ยบโทน"
+        "name": "เจี๊ยบโทน",
+        "state": {
+          "1": "Tone 1",
+          "2": "Tone 2",
+          "3": "Tone 3"
+        }
       },
       "reminder_tone": {
-        "name": "เสียงเตือน"
+        "name": "เสียงเตือน",
+        "state": {
+          "1": "Tone 1",
+          "2": "Tone 2",
+          "3": "Tone 3"
+        }
       },
       "alarm_interval": {
         "name": "ช่วงสัญญาณเตือน"
@@ -641,13 +662,25 @@
         "name": "ช่วงเวลาการรายงานข้อมูล"
       },
       "temperature_unit": {
-        "name": "หน่วยอุณหภูมิ"
+        "name": "หน่วยอุณหภูมิ",
+        "state": {
+          "1": "Celsius",
+          "2": "Fahrenheit"
+        }
       },
       "radon_unit": {
-        "name": "หน่วยเรดอน"
+        "name": "หน่วยเรดอน",
+        "state": {
+          "1": "pCi/L",
+          "2": "Bq/m³"
+        }
       },
       "comfort_type": {
-        "name": "ปรับแต่งระดับความสบาย"
+        "name": "ปรับแต่งระดับความสบาย",
+        "state": {
+          "0": "Default",
+          "1": "Custom"
+        }
       },
       "led_brightness": {
         "name": "ความสว่าง LED"
@@ -656,7 +689,12 @@
         "name": "ระยะเวลาแสงอัตโนมัติ"
       },
       "light_scene": {
-        "name": "ฉากแสงไฟ"
+        "name": "ฉากแสงไฟ",
+        "state": {
+          "1": "Motion Activated",
+          "2": "Dusk-to-Dawn",
+          "3": "Dusk-to-Dawn with Motion Alert"
+        }
       },
       "light_app_on_time": {
         "name": "แอพตรงเวลา"
@@ -686,10 +724,18 @@
         "name": "ตัวแปลงสัญญาณเริ่มต้น"
       },
       "camera_motion_tracking_mode": {
-        "name": "การติดตามการเคลื่อนไหว"
+        "name": "การติดตามการเคลื่อนไหว",
+        "state": {
+          "0": "Motion Tracking",
+          "1": "Human Tracking"
+        }
       },
       "camera_night_vision_mode": {
-        "name": "โหมดการมองเห็นกลางคืน"
+        "name": "โหมดการมองเห็นกลางคืน",
+        "state": {
+          "0": "Infrared mode",
+          "1": "White light mode"
+        }
       },
       "camera_cooldown": {
         "name": "ช่วงพักระหว่างการบันทึกวิดีโอบนคลาวด์"

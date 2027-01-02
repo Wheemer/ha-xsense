@@ -10,7 +10,10 @@
       "cannot_connect": "Neizdevās izveidot savienojumu",
       "invalid_auth": "Nederīga autentifikācija",
       "unknown": "Negaidīta kļūda",
-      "house_required": "Izvēlieties vismaz vienu māju."
+      "house_required": "Izvēlieties vismaz vienu māju.",
+      "houses_missing": "A home previously selected for this entry no longer exists in this X-Sense account. Update the entry's homes, then sign in again.",
+      "mfa_not_supported": "This X-Sense account requires an additional sign-in challenge (such as MFA or a new password) that this integration cannot complete. Complete sign-in in the X-Sense app first, or use an account without additional verification.",
+      "password_unsupported_format": "The X-Sense app does not accept passwords with leading or trailing spaces or longer than 50 characters. Enter the password exactly as the X-Sense app accepts it."
     },
     "step": {
       "reauth_confirm": {
@@ -295,6 +298,9 @@
       },
       "motion": {
         "name": "Kustība"
+      },
+      "mailbox_alarm": {
+        "name": "Mailbox Alarm"
       }
     },
     "sensor": {
@@ -623,13 +629,28 @@
     },
     "select": {
       "alarm_tone": {
-        "name": "Trauksmes signāls"
+        "name": "Trauksmes signāls",
+        "state": {
+          "1": "Tone 1",
+          "2": "Tone 2",
+          "3": "Tone 3"
+        }
       },
       "chirp_tone": {
-        "name": "Čaušanas tonis"
+        "name": "Čaušanas tonis",
+        "state": {
+          "1": "Tone 1",
+          "2": "Tone 2",
+          "3": "Tone 3"
+        }
       },
       "reminder_tone": {
-        "name": "Atgādinājuma signāls"
+        "name": "Atgādinājuma signāls",
+        "state": {
+          "1": "Tone 1",
+          "2": "Tone 2",
+          "3": "Tone 3"
+        }
       },
       "alarm_interval": {
         "name": "Trauksmes intervāls"
@@ -641,13 +662,25 @@
         "name": "Datu ziņošanas intervāls"
       },
       "temperature_unit": {
-        "name": "Temperatūras mērvienība"
+        "name": "Temperatūras mērvienība",
+        "state": {
+          "1": "Celsius",
+          "2": "Fahrenheit"
+        }
       },
       "radon_unit": {
-        "name": "Radona vienība"
+        "name": "Radona vienība",
+        "state": {
+          "1": "pCi/L",
+          "2": "Bq/m³"
+        }
       },
       "comfort_type": {
-        "name": "Pielāgojiet komforta līmeņus"
+        "name": "Pielāgojiet komforta līmeņus",
+        "state": {
+          "0": "Default",
+          "1": "Custom"
+        }
       },
       "led_brightness": {
         "name": "LED spilgtums"
@@ -656,7 +689,12 @@
         "name": "Automātiskais apgaismojuma ilgums"
       },
       "light_scene": {
-        "name": "Gaismas aina"
+        "name": "Gaismas aina",
+        "state": {
+          "1": "Motion Activated",
+          "2": "Dusk-to-Dawn",
+          "3": "Dusk-to-Dawn with Motion Alert"
+        }
       },
       "light_app_on_time": {
         "name": "Lietotne laicīgi"
@@ -686,10 +724,18 @@
         "name": "Noklusējuma kodeks"
       },
       "camera_motion_tracking_mode": {
-        "name": "Kustības izsekošana"
+        "name": "Kustības izsekošana",
+        "state": {
+          "0": "Motion Tracking",
+          "1": "Human Tracking"
+        }
       },
       "camera_night_vision_mode": {
-        "name": "Nakts redzamības režīms"
+        "name": "Nakts redzamības režīms",
+        "state": {
+          "0": "Infrared mode",
+          "1": "White light mode"
+        }
       },
       "camera_cooldown": {
         "name": "Pauze starp mākoņa ierakstiem"

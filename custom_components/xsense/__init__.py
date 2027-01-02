@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 from contextlib import suppress
 from copy import deepcopy
 from datetime import timedelta
@@ -27,6 +28,7 @@ from .const import (
     NON_ENTITY_DIAGNOSTIC_SENSOR_KEYS,
 )
 from .coordinator import XSenseDataUpdateCoordinator
+from .entity import _entity_unique_id as _alarm_entity_unique_id
 from .event import async_cancel_recording_cache_tasks
 from .frontend import (
     async_register_recordings_panel,
@@ -535,10 +537,60 @@ def _is_obsolete_entity_entry(registry_entry) -> bool:
     )
 
 
+def _registry_entries_for_entry(entity_registry, entry) -> list:
+    """Return registry entries that belong to this config entry only.
+
+    Entries returned by ``async_entries_for_config_entry`` belong to the
+    entry by construction. Entries found by scanning the whole registry are
+    only included when their ``config_entry_id`` matches this entry, so one
+    entry's cleanup can never touch another entry's entities.
+    """
+    entries = []
+    seen_entity_ids = set()
+    for registry_entry in er.async_entries_for_config_entry(
+        entity_registry, entry.entry_id
+    ):
+        if registry_entry.entity_id not in seen_entity_ids:
+            seen_entity_ids.add(registry_entry.entity_id)
+            entries.append(registry_entry)
+    entities = getattr(entity_registry, "entities", None)
+    values = entities.values() if isinstance(entities, dict) else ()
+    for registry_entry in values:
+        if getattr(registry_entry, "config_entry_id", None) != entry.entry_id:
+            continue
+        if registry_entry.entity_id not in seen_entity_ids:
+            seen_entity_ids.add(registry_entry.entity_id)
+            entries.append(registry_entry)
+    return entries
+
+
+def _entity_id_belongs_to_entry(entity_registry, entity_id, entry) -> bool:
+    """Return False only when a registry lookup proves another owner."""
+    async_get = getattr(entity_registry, "async_get", None)
+    if not callable(async_get):
+        return True
+    registry_entry = async_get(entity_id)
+    if registry_entry is None:
+        return True
+    owner = getattr(registry_entry, "config_entry_id", None)
+    return owner is None or owner == entry.entry_id
+
+
 def _remove_obsolete_sensor_entities(
-    hass: HomeAssistant, data, entry: ConfigEntry, *, protected_registry_ids=frozenset()
+    hass: HomeAssistant,
+    data,
+    entry: ConfigEntry,
+    *,
+    protected_registry_ids=frozenset(),
+    include_legacy_cleanup: bool = True,
 ) -> None:
-    """Remove old serial/MAC diagnostic sensors from prior releases."""
+    """Remove old serial/MAC diagnostic sensors from prior releases.
+
+    With ``include_legacy_cleanup=False`` only the ongoing camera AI
+    detection enable/disable reconciliation runs; the destructive removal
+    of obsolete entities is reserved for the one-time config-entry
+    migration (see ``async_migrate_entry``).
+    """
     entity_registry = er.async_get(hass)
     checked_unique_ids = set()
     obsolete_action_unique_ids = _obsolete_action_unique_ids(data)
@@ -553,20 +605,13 @@ def _remove_obsolete_sensor_entities(
         _camera_ai_detection_unique_ids_by_service_state(data)
     )
 
-    seen_entity_ids = set()
-    registry_entries = list(
-        er.async_entries_for_config_entry(entity_registry, entry.entry_id)
-    )
-    registry_entries.extend(getattr(entity_registry, "entities", {}).values())
+    registry_entries = _registry_entries_for_entry(entity_registry, entry)
 
     for registry_entry in registry_entries:
-        if registry_entry.entity_id in seen_entity_ids:
-            continue
-        seen_entity_ids.add(registry_entry.entity_id)
         checked_unique_ids.add(registry_entry.unique_id)
         if getattr(registry_entry, "id", None) in protected_registry_ids:
             continue
-        if _is_obsolete_entity_entry(registry_entry) or (
+        if include_legacy_cleanup and (_is_obsolete_entity_entry(registry_entry) or (
             getattr(registry_entry, "platform", None) == DOMAIN
             and _registry_entry_unique_id(registry_entry)
             in obsolete_unique_ids_by_domain.get(
@@ -577,7 +622,7 @@ def _remove_obsolete_sensor_entities(
             and getattr(registry_entry, "platform", None) == DOMAIN
             and _registry_entry_unique_id(registry_entry)
             in obsolete_action_unique_ids
-        ):
+        )):
             entity_registry.async_remove(registry_entry.entity_id)
         elif (
             _registry_entry_domain(registry_entry) == Platform.EVENT
@@ -603,34 +648,43 @@ def _remove_obsolete_sensor_entities(
                 disabled_by=None,
             )
 
-    for unique_id in _obsolete_sensor_unique_ids(data) - checked_unique_ids:
-        entity_id = entity_registry.async_get_entity_id(
-            Platform.SENSOR, DOMAIN, unique_id
-        )
-        if entity_id is not None:
-            entity_registry.async_remove(entity_id)
+    if include_legacy_cleanup:
+        for unique_id in _obsolete_sensor_unique_ids(data) - checked_unique_ids:
+            entity_id = entity_registry.async_get_entity_id(
+                Platform.SENSOR, DOMAIN, unique_id
+            )
+            if entity_id is not None and _entity_id_belongs_to_entry(
+                entity_registry, entity_id, entry
+            ):
+                entity_registry.async_remove(entity_id)
 
-    for unique_id in obsolete_action_unique_ids - checked_unique_ids:
-        entity_id = entity_registry.async_get_entity_id(
-            Platform.BUTTON, DOMAIN, unique_id
-        )
-        if entity_id is not None:
-            entity_registry.async_remove(entity_id)
+        for unique_id in obsolete_action_unique_ids - checked_unique_ids:
+            entity_id = entity_registry.async_get_entity_id(
+                Platform.BUTTON, DOMAIN, unique_id
+            )
+            if entity_id is not None and _entity_id_belongs_to_entry(
+                entity_registry, entity_id, entry
+            ):
+                entity_registry.async_remove(entity_id)
 
-    for unique_id in (
-        obsolete_unique_ids_by_domain[Platform.BINARY_SENSOR] - checked_unique_ids
-    ):
-        entity_id = entity_registry.async_get_entity_id(
-            Platform.BINARY_SENSOR, DOMAIN, unique_id
-        )
-        if entity_id is not None:
-            entity_registry.async_remove(entity_id)
+        for unique_id in (
+            obsolete_unique_ids_by_domain[Platform.BINARY_SENSOR] - checked_unique_ids
+        ):
+            entity_id = entity_registry.async_get_entity_id(
+                Platform.BINARY_SENSOR, DOMAIN, unique_id
+            )
+            if entity_id is not None and _entity_id_belongs_to_entry(
+                entity_registry, entity_id, entry
+            ):
+                entity_registry.async_remove(entity_id)
 
     for unique_id in disabled_camera_ai_detection_unique_ids - checked_unique_ids:
         entity_id = entity_registry.async_get_entity_id(
             Platform.EVENT, DOMAIN, unique_id
         )
-        if entity_id is not None:
+        if entity_id is not None and _entity_id_belongs_to_entry(
+            entity_registry, entity_id, entry
+        ):
             entity_registry.async_update_entity(
                 entity_id,
                 disabled_by=er.RegistryEntryDisabler.INTEGRATION,
@@ -640,7 +694,9 @@ def _remove_obsolete_sensor_entities(
         entity_id = entity_registry.async_get_entity_id(
             Platform.EVENT, DOMAIN, unique_id
         )
-        if entity_id is not None:
+        if entity_id is not None and _entity_id_belongs_to_entry(
+            entity_registry, entity_id, entry
+        ):
             registry_entry = entity_registry.async_get(entity_id)
             if (
                 registry_entry is not None
@@ -726,16 +782,9 @@ def _migrate_legacy_none_entity_ids(hass: HomeAssistant, entry: ConfigEntry) -> 
     entity_registry = er.async_get(hass)
     device_registry = dr.async_get(hass)
 
-    seen_entity_ids = set()
-    registry_entries = list(
-        er.async_entries_for_config_entry(entity_registry, entry.entry_id)
-    )
-    registry_entries.extend(getattr(entity_registry, "entities", {}).values())
+    registry_entries = _registry_entries_for_entry(entity_registry, entry)
 
     for registry_entry in registry_entries:
-        if registry_entry.entity_id in seen_entity_ids:
-            continue
-        seen_entity_ids.add(registry_entry.entity_id)
         new_entity_id = _legacy_none_entity_target(
             entity_registry, device_registry, registry_entry
         )
@@ -812,10 +861,22 @@ async def _async_run_startup_maintenance(
         return
 
     async_track_unprovided_entities(hass, entry)
-    _remove_obsolete_sensor_entities(
-        hass, coordinator.data, entry, protected_registry_ids=unprovided_registry_ids(hass),
-    )
-    _remove_obsolete_device_metadata(hass, coordinator.data, entry)
+    if getattr(entry, "version", 1) and getattr(entry, "version", 1) >= 2:
+        # Already migrated: the destructive obsolete-entity/device cleanup
+        # ran once in async_migrate_entry and must not run again on every
+        # startup. Only the ongoing (non-destructive) reconciliation runs.
+        _remove_obsolete_sensor_entities(
+            hass,
+            coordinator.data,
+            entry,
+            protected_registry_ids=unprovided_registry_ids(hass),
+            include_legacy_cleanup=False,
+        )
+    else:
+        _remove_obsolete_sensor_entities(
+            hass, coordinator.data, entry, protected_registry_ids=unprovided_registry_ids(hass),
+        )
+        _remove_obsolete_device_metadata(hass, coordinator.data, entry)
     _migrate_legacy_none_entity_ids(hass, entry)
     await async_sync_absent_import_device_repair(hass, entry, coordinator)
     await async_check_stale_camera_blueprints(hass)
@@ -870,6 +931,109 @@ def _schedule_startup_maintenance(
     entry.async_on_unload(_remove_pending_start_listener)
 
 
+def _migrate_alarm_panel_unique_ids(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    """Rename legacy ``{sn}_alarm`` panel unique IDs to the stable format.
+
+    The new unique ID is ``_entity_unique_id(stable_id, "alarm")`` where the
+    stable id is recovered from the panel's device-registry device (its
+    identifiers were ``{(DOMAIN, station.entity_id)}`` and the identity store
+    keeps that id stable). Entries whose device cannot be resolved, or whose
+    new unique ID is already taken, are left untouched and logged (no
+    duplicate is created). Idempotent: new-format IDs do not end in
+    ``_alarm``.
+    """
+    entity_registry = er.async_get(hass)
+    try:
+        device_registry = dr.async_get(hass)
+    except Exception:  # noqa: BLE001 - device lookup is best-effort here.
+        device_registry = None
+    for registry_entry in _registry_entries_for_entry(entity_registry, entry):
+        if _registry_entry_domain(registry_entry) != Platform.ALARM_CONTROL_PANEL:
+            continue
+        if getattr(registry_entry, "platform", None) != DOMAIN:
+            continue
+        unique_id = _registry_entry_unique_id(registry_entry)
+        if not unique_id or not unique_id.endswith("_alarm"):
+            continue
+        stable_id = None
+        device_id = getattr(registry_entry, "device_id", None)
+        if device_registry is not None and device_id:
+            device = device_registry.async_get(device_id)
+            if device is not None:
+                for domain, identifier in getattr(device, "identifiers", set()) or set():
+                    if domain == DOMAIN:
+                        stable_id = identifier
+                        break
+        if not stable_id:
+            LOGGER.warning(
+                "X-Sense alarm panel registry migration skipped for %s: "
+                "no linked device identifier",
+                registry_entry.entity_id,
+            )
+            continue
+        new_unique_id = _alarm_entity_unique_id(str(stable_id), "alarm")
+        if new_unique_id == unique_id:
+            continue
+        existing = entity_registry.async_get_entity_id(
+            Platform.ALARM_CONTROL_PANEL, DOMAIN, new_unique_id
+        )
+        if existing is not None:
+            LOGGER.warning(
+                "X-Sense alarm panel registry migration skipped for %s: "
+                "new unique ID already exists on %s",
+                registry_entry.entity_id,
+                existing,
+            )
+            continue
+        entity_registry.async_update_entity(
+            registry_entry.entity_id, new_unique_id=new_unique_id
+        )
+
+
+async def async_migrate_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
+    """Migrate a config entry to the current version.
+
+    Version 1 -> 2: run the destructive obsolete-entity and device-metadata
+    cleanup exactly once, scoped to this entry. Before this migration the
+    cleanup ran on every startup against every registry entry; entries at
+    version 2 only get the non-destructive reconciliation in startup
+    maintenance. Version 2 -> 3: rename legacy alarm-panel unique IDs.
+    """
+    version = getattr(entry, "version", 1)
+    if version >= 3:
+        return True
+    if version not in (1, 2):
+        return False
+
+    if version == 1:
+        empty_data = {"stations": {}, "devices": {}}
+        protected_registry_ids = frozenset()
+        with suppress(Exception):
+            protected_registry_ids = unprovided_registry_ids(hass)
+        try:
+            _remove_obsolete_sensor_entities(
+                hass,
+                empty_data,
+                entry,
+                protected_registry_ids=protected_registry_ids,
+            )
+            _remove_obsolete_device_metadata(hass, empty_data, entry)
+        except Exception:  # noqa: BLE001 - a failed migration must not be marked done.
+            LOGGER.exception("Could not migrate X-Sense config entry %s", entry.entry_id)
+            return False
+
+    # Version 2 -> 3: rename legacy alarm-panel unique IDs (see
+    # _migrate_alarm_panel_unique_ids). Also runs for 1 -> 3 upgrades.
+    try:
+        _migrate_alarm_panel_unique_ids(hass, entry)
+    except Exception:  # noqa: BLE001 - a failed migration must not be marked done.
+        LOGGER.exception("Could not migrate X-Sense config entry %s", entry.entry_id)
+        return False
+
+    hass.config_entries.async_update_entry(entry, version=3)
+    return True
+
+
 async def async_setup(hass: HomeAssistant, config: dict) -> bool:
     """Set up integration-wide X-Sense resources."""
     from .migration_http import async_register_migration
@@ -892,7 +1056,6 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         return result
     except BaseException:
         try:
-            domain_data = hass.data.get(DOMAIN, {})
             if get_entry_coordinator(hass, entry.entry_id) is coordinator:
                 with suppress(Exception):
                     await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
@@ -1047,30 +1210,70 @@ async def _async_options_updated(hass: HomeAssistant, entry: ConfigEntry) -> Non
     snapshots[entry.entry_id] = current
 
 
+UNLOAD_MQTT_DRAIN_TIMEOUT_SECONDS = 10
+
+
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Unload a config entry."""
     current = get_entry_coordinator(hass, entry.entry_id)
     drain = getattr(current, "async_drain_mqtt_messages", None)
     if drain is not None:
-        await drain()
+        try:
+            async with asyncio.timeout(UNLOAD_MQTT_DRAIN_TIMEOUT_SECONDS):
+                await drain()
+        except TimeoutError:
+            LOGGER.warning(
+                "X-Sense MQTT drain for entry %s did not finish within %ss; "
+                "continuing unload",
+                entry.entry_id,
+                UNLOAD_MQTT_DRAIN_TIMEOUT_SECONDS,
+            )
     unload_ok = await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
 
-    if unload_ok:
-        coordinator: XSenseDataUpdateCoordinator | None = clear_entry_coordinator(
-            hass, entry
+    if not unload_ok:
+        # HA has already run the entry's async_on_unload callbacks, so leaving
+        # the coordinator running would strand a loaded-but-deaf entry. Tear
+        # the runtime down anyway, but still report the failure to HA.
+        LOGGER.warning(
+            "X-Sense platform unload failed for entry %s; "
+            "shutting the coordinator down anyway",
+            entry.entry_id,
         )
-        async_cancel_recording_cache_tasks(hass, entry.entry_id)
-        _cleanup_recordings_entry(hass, entry.entry_id)
-        if coordinator is not None:
-            try:
-                await coordinator.async_shutdown()
-            finally:
-                await async_close_identity_store(coordinator)
-        if not _has_any_camera_entities(hass):
-            _cleanup_recordings_runtime(hass)
-        _prune_domain_data_after_unload(hass)
+        try:
+            await _async_teardown_entry_runtime(hass, entry)
+        except Exception:  # noqa: BLE001 - teardown must not mask the unload failure.
+            LOGGER.exception(
+                "Could not fully shut down X-Sense after failed platform unload "
+                "for entry %s",
+                entry.entry_id,
+            )
+        return False
 
-    return unload_ok
+    await _async_teardown_entry_runtime(hass, entry)
+    return True
+
+
+async def _async_teardown_entry_runtime(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    """Tear down entry runtime after platform unload, success or failure.
+
+    Each step is safe to run when an earlier unload step only partially
+    completed: clearing the coordinator is a no-op when it is already gone,
+    coordinator shutdown joins a single shared shutdown task, and the
+    recordings/domain cleanup helpers tolerate missing state.
+    """
+    coordinator: XSenseDataUpdateCoordinator | None = clear_entry_coordinator(
+        hass, entry
+    )
+    async_cancel_recording_cache_tasks(hass, entry.entry_id)
+    _cleanup_recordings_entry(hass, entry.entry_id)
+    if coordinator is not None:
+        try:
+            await coordinator.async_shutdown()
+        finally:
+            await async_close_identity_store(coordinator)
+    if not _has_any_camera_entities(hass):
+        _cleanup_recordings_runtime(hass)
+    _prune_domain_data_after_unload(hass)
 
 
 async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:

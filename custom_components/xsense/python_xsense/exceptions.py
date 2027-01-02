@@ -19,6 +19,25 @@ class AuthFailed(XSenseError):
     pass
 
 
+class UnsupportedChallenge(AuthFailed):
+    """Cognito requested a sign-in challenge this integration cannot complete.
+
+    Only ``PASSWORD_VERIFIER`` (SRP) is supported. MFA challenges such as
+    ``SMS_MFA``/``SOFTWARE_TOKEN_MFA`` and ``NEW_PASSWORD_REQUIRED`` need the
+    X-Sense app; surface a distinct reason instead of a generic auth failure.
+    """
+
+    reason = "mfa_not_supported"
+
+    def __init__(self, challenge: str | None) -> None:
+        self.challenge = challenge or "unknown"
+        super().__init__(
+            "X-Sense sign-in requires an unsupported challenge: "
+            f"{self.challenge}. Complete sign-in in the X-Sense app; "
+            "additional verification challenges are not supported here."
+        )
+
+
 class APIFailure(XSenseError):
     pass
 

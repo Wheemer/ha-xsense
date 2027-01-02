@@ -15,20 +15,11 @@
       }
     },
     "sensor": {
-      "alarm_vol": {
-        "default": "mdi:volume-high"
-      },
       "ip_address": {
         "default": "mdi:ip-network-outline"
       },
       "rf_level": {
         "default": "mdi:signal"
-      },
-      "sw_version": {
-        "default": "mdi:chip"
-      },
-      "voice_vol": {
-        "default": "mdi:volume-high"
       },
       "wifi_ssid": {
         "default": "mdi:access-point-network"

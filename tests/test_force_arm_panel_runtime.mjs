@@ -18,11 +18,19 @@ function fixture({ language = "en", mode = "Away", resources = {}, wsFailure = f
   let Panel;
   const calls = [];
   const timers = [];
-  const nodes = Object.fromEntries(["h1", "p", "button"].map((key) => [
-    key, { textContent: "", addEventListener() {} },
-  ]));
+  const makeNode = () => ({ textContent: "", listeners: {}, addEventListener(name, fn) { this.listeners[name] = fn; } });
+  const nodes = { h1: makeNode(), p: makeNode(), confirm: makeNode(), back: makeNode() };
   const context = vm.createContext({
-    HTMLElement: class { querySelector(key) { return nodes[key]; } },
+    HTMLElement: class {
+      querySelector(key) {
+        if (key === "h1") return nodes.h1;
+        if (key === "p") return nodes.p;
+        if (key === "#force-arm-confirm") return nodes.confirm;
+        if (key === "#force-arm-back") return nodes.back;
+        if (key === "button") return nodes.back;
+        return null;
+      }
+    },
     customElements: { define(_name, value) { Panel = value; } },
     URLSearchParams,
     window: {
@@ -56,13 +64,21 @@ for (const file of locales) {
     const data = JSON.parse(readFileSync(new URL(file, translations), "utf8"));
     const resources = flatten(data, "component.xsense.");
     const { panel, hass, calls, nodes } = fixture({ language: file.slice(0, -5), resources });
-    assert.equal(calls.length, 1, "command must not wait for translations");
+    // Opening the link must never call the service: an explicit
+    // confirmation click is required first.
+    assert.equal(calls.length, 0, "opening the panel must not call force_arm");
+    assert.equal(panel._status, "confirm");
     await settle();
     assert.equal(nodes.h1.textContent, data.services.force_arm.name);
     assert.ok(nodes.p.textContent.includes(data.services.force_arm.description));
+    assert.ok(nodes.p.textContent.includes("alarm_control_panel.base"), "confirmation shows the entity");
+    assert.ok(nodes.confirm.textContent.includes(data.selector.force_arm_mode.options.away), "confirmation shows the mode");
+    await panel.confirmAction();
+    assert.equal(calls.length, 1);
     assert.equal(panel._status, "submitted");
     assert.ok(!nodes.p.textContent.includes("ui.common.done"));
     panel.hass = hass;
+    await panel.confirmAction();
     assert.equal(calls.length, 1);
     assert.equal(calls[0][0], "xsense");
     assert.equal(calls[0][1], "force_arm");
@@ -77,24 +93,29 @@ for (const failure of ["rejected", "unresolved"]) {
       wsFailure: failure === "rejected",
       wsPending: failure === "unresolved",
     });
-    assert.equal(calls.length, 1);
+    assert.equal(calls.length, 0);
     await settle();
     panel.hass = hass;
     panel.runAction();
+    assert.equal(calls.length, 0, "prepare/runAction must not call the service");
+    await panel.confirmAction();
     assert.equal(calls.length, 1);
     assert.equal(panel._status, "submitted");
   });
 }
 
 test("invalid mode never sends a security command", async () => {
-  const { calls, nodes } = fixture({ mode: "Disarmed" });
+  const { panel, calls, nodes } = fixture({ mode: "Disarmed" });
   await settle();
+  assert.equal(panel._status, "invalid");
+  await panel.confirmAction();
   assert.equal(calls.length, 0);
   assert.ok(nodes.p.textContent.includes("invalid"));
 });
 
 test("service failure preserves the error and is not a successful arm", async () => {
   const { panel, nodes, timers } = fixture({ serviceError: { message: "Permission denied" } });
+  await panel.confirmAction();
   await settle();
   assert.equal(panel._status, "failed");
   assert.equal(nodes.p.textContent, "Permission denied");
@@ -103,7 +124,7 @@ test("service failure preserves the error and is not a successful arm", async ()
 
 test("translated service exceptions substitute placeholders safely", async () => {
   const resources = { "component.xsense.exceptions.force_arm_not_pending.message": "Pas de demande {mode}" };
-  const { nodes } = fixture({
+  const { panel, nodes } = fixture({
     resources,
     serviceError: {
       translation_domain: "xsense",
@@ -111,12 +132,14 @@ test("translated service exceptions substitute placeholders safely", async () =>
       translation_placeholders: { mode: "Away" },
     },
   });
+  await panel.confirmAction();
   await settle();
   assert.equal(nodes.p.textContent, "Pas de demande Away");
 });
 
 test("disconnect clears navigation timer without replaying the command", async () => {
   const { panel, calls } = fixture();
+  await panel.confirmAction();
   await settle();
   panel.disconnectedCallback();
   panel.connectedCallback();

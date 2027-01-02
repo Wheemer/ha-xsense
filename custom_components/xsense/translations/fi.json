@@ -10,7 +10,10 @@
       "cannot_connect": "Yhteyden muodostaminen epäonnistui",
       "invalid_auth": "Virheellinen todennus",
       "unknown": "Odottamaton virhe",
-      "house_required": "Valitse vähintään yksi koti."
+      "house_required": "Valitse vähintään yksi koti.",
+      "houses_missing": "A home previously selected for this entry no longer exists in this X-Sense account. Update the entry's homes, then sign in again.",
+      "mfa_not_supported": "This X-Sense account requires an additional sign-in challenge (such as MFA or a new password) that this integration cannot complete. Complete sign-in in the X-Sense app first, or use an account without additional verification.",
+      "password_unsupported_format": "The X-Sense app does not accept passwords with leading or trailing spaces or longer than 50 characters. Enter the password exactly as the X-Sense app accepts it."
     },
     "step": {
       "reauth_confirm": {
@@ -295,6 +298,9 @@
       },
       "motion": {
         "name": "Liike"
+      },
+      "mailbox_alarm": {
+        "name": "Mailbox Alarm"
       }
     },
     "sensor": {
@@ -623,13 +629,28 @@
     },
     "select": {
       "alarm_tone": {
-        "name": "Hälytysääni"
+        "name": "Hälytysääni",
+        "state": {
+          "1": "Tone 1",
+          "2": "Tone 2",
+          "3": "Tone 3"
+        }
       },
       "chirp_tone": {
-        "name": "Chip Tone"
+        "name": "Chip Tone",
+        "state": {
+          "1": "Tone 1",
+          "2": "Tone 2",
+          "3": "Tone 3"
+        }
       },
       "reminder_tone": {
-        "name": "Muistutusääni"
+        "name": "Muistutusääni",
+        "state": {
+          "1": "Tone 1",
+          "2": "Tone 2",
+          "3": "Tone 3"
+        }
       },
       "alarm_interval": {
         "name": "Hälytysväli"
@@ -641,13 +662,25 @@
         "name": "Tietojen raportointiväli"
       },
       "temperature_unit": {
-        "name": "Lämpötilayksikkö"
+        "name": "Lämpötilayksikkö",
+        "state": {
+          "1": "Celsius",
+          "2": "Fahrenheit"
+        }
       },
       "radon_unit": {
-        "name": "Radon-yksikkö"
+        "name": "Radon-yksikkö",
+        "state": {
+          "1": "pCi/L",
+          "2": "Bq/m³"
+        }
       },
       "comfort_type": {
-        "name": "Mukauta mukavuustasoja"
+        "name": "Mukauta mukavuustasoja",
+        "state": {
+          "0": "Default",
+          "1": "Custom"
+        }
       },
       "led_brightness": {
         "name": "LED kirkkaus"
@@ -656,7 +689,12 @@
         "name": "Automaattinen valon kesto"
       },
       "light_scene": {
-        "name": "Valo kohtaus"
+        "name": "Valo kohtaus",
+        "state": {
+          "1": "Motion Activated",
+          "2": "Dusk-to-Dawn",
+          "3": "Dusk-to-Dawn with Motion Alert"
+        }
       },
       "light_app_on_time": {
         "name": "Sovellus ajoissa"
@@ -686,10 +724,18 @@
         "name": "Oletuskoodek"
       },
       "camera_motion_tracking_mode": {
-        "name": "Liikkeen seuranta"
+        "name": "Liikkeen seuranta",
+        "state": {
+          "0": "Motion Tracking",
+          "1": "Human Tracking"
+        }
       },
       "camera_night_vision_mode": {
-        "name": "Yönäkötila"
+        "name": "Yönäkötila",
+        "state": {
+          "0": "Infrared mode",
+          "1": "White light mode"
+        }
       },
       "camera_cooldown": {
         "name": "Pilvitallennusten välinen viive"

@@ -27,7 +27,18 @@ from .python_xsense.entity_map import _SECOND_GENERATION_HUB_TYPES
 from .runtime import get_entry_coordinator
 from .const import DOMAIN, MANUFACTURER
 from .coordinator import XSenseDataUpdateCoordinator
-from .entity import _device_info_str, coordinator_stations
+from .entity import (
+    _device_info_str,
+    _entity_by_id_or_serial,
+    _entity_is_not_explicitly_offline,
+    _entity_serial,
+    _entity_unique_id,
+    _model_id,
+    _serial_identity,
+    _software_version,
+    _stable_device_id,
+    coordinator_stations,
+)
 from .errors import xsense_error
 from .frontend import (
     FORCE_ARM_FRONTEND_URL_PATH,
@@ -45,6 +56,11 @@ SAFEMODE_TO_STATE: dict[str, AlarmControlPanelState] = {
 }
 FORCE_ARM_NOTIFICATION_ID_PREFIX = "xsense_force_arm_"
 ARM_REQUEST_TIMEOUT_SECONDS = 60
+# The pending bypass prompt is part of the same APK arm request whose
+# unanswered-request timer is 60 seconds (see _async_arm_request_timed_out),
+# so a pending force-arm prompt expires on the same window instead of
+# staying actionable indefinitely.
+FORCE_ARM_PENDING_TIMEOUT_SECONDS = 60
 FORCE_ARM_SERVICE = "force_arm"
 FORCE_ARM_NOW_SERVICE = "force_arm_now"
 TRIGGER_SOS_SERVICE = "trigger_sos"
@@ -77,13 +93,15 @@ async def async_setup_entry(
     def _new_panels():
         xsense = getattr(coordinator, "xsense", None)
         houses = getattr(xsense, "houses", {}) or {}
-        return [
+        panels = [
             XSenseAlarmControlPanel(coordinator, station)
             for house in houses.values()
             for station in house.stations.values()
             if station_supports_alarm_panel(station)
-            and f"{station.sn}_alarm" not in added
         ]
+        # De-duplicate on the constructed panel's own unique ID so the
+        # check always matches what async_add_entities/added recorded.
+        return [panel for panel in panels if panel.unique_id not in added]
 
     async def _async_discover() -> None:
         nonlocal services_registered, frontend_registered
@@ -168,6 +186,38 @@ def pending_force_arm_mode(station) -> str | None:
     return None
 
 
+ALARM_PANEL_KEY = "alarm"
+
+
+def _alarm_panel_unique_id(coordinator, station) -> str:
+    """Return the stable XSenseEntity-style unique ID for an alarm panel."""
+    stable_id = _stable_device_id(
+        coordinator, station, _serial_identity(station)
+    )
+    return _entity_unique_id(str(stable_id), ALARM_PANEL_KEY)
+
+
+def alarm_panel_device_info(coordinator, station) -> DeviceInfo:
+    """Build panel device info through the shared XSenseEntity helpers."""
+    stable_id = _stable_device_id(
+        coordinator, station, _serial_identity(station)
+    )
+    fields: dict = {
+        "identifiers": {(DOMAIN, stable_id)},
+        "name": _device_info_str(getattr(station, "name", None)),
+        "manufacturer": MANUFACTURER,
+        "model": _device_info_str(getattr(station, "type", None)),
+    }
+    data = getattr(station, "data", None) or {}
+    if sw_version := _software_version(data.get("sw")):
+        fields["sw_version"] = sw_version
+    if serial := _entity_serial(station):
+        fields["serial_number"] = serial
+    if model_id := _model_id(station):
+        fields["model_id"] = model_id
+    return DeviceInfo(**fields)
+
+
 class XSenseAlarmControlPanel(
     CoordinatorEntity[XSenseDataUpdateCoordinator],
     AlarmControlPanelEntity,
@@ -194,20 +244,46 @@ class XSenseAlarmControlPanel(
         super().__init__(coordinator)
         self._station_id = station.entity_id
         self._entry_id = getattr(getattr(coordinator, "entry", None), "entry_id", "")
-        self._attr_unique_id = f"{station.sn}_alarm"
-        self._attr_device_info = DeviceInfo(
-            identifiers={(DOMAIN, station.entity_id)},
-            name=_device_info_str(station.name),
-            manufacturer=MANUFACTURER,
-            model=_device_info_str(station.type),
-        )
+        # Shared XSenseEntity identity machinery: stable (persisted) device
+        # id + normalized unique id. Legacy ``{sn}_alarm`` registry entries
+        # are renamed by the config-entry migration (version 3) in __init__.py.
+        self._station_serial = _entity_serial(station)
+        self._station_identity = _serial_identity(station)
+        try:
+            self._attr_unique_id = _alarm_panel_unique_id(coordinator, station)
+            self._attr_device_info = alarm_panel_device_info(coordinator, station)
+        except Exception:  # noqa: BLE001 - bare test coordinators lack identity state.
+            self._attr_unique_id = _entity_unique_id(
+                str(station.entity_id), ALARM_PANEL_KEY
+            )
+            self._attr_device_info = DeviceInfo(
+                identifiers={(DOMAIN, station.entity_id)},
+                name=_device_info_str(station.name),
+                manufacturer=MANUFACTURER,
+                model=_device_info_str(station.type),
+            )
         self._bound_station = station
         self._safemode: str | None = None
         self._active_normal_arm_mode: str | None = None
         self._pending_force_arm_mode: str | None = None
         self._pending_force_arm_data: dict | None = None
         self._cancel_arm_request_timeout = None
+        self._cancel_force_arm_pending_timeout = None
         self._force_arm_translations: dict[str, str] = {}
+
+    @property
+    def device_info(self) -> DeviceInfo:
+        """Return device info built from the current station record."""
+        try:
+            station = self._station
+        except Exception:  # noqa: BLE001 - bare test coordinators have no data.
+            station = None
+        if station is not None:
+            try:
+                return alarm_panel_device_info(self.coordinator, station)
+            except Exception:  # noqa: BLE001 - fall back to construction-time info.
+                pass
+        return self._attr_device_info
 
     @property
     def _station(self):
@@ -215,7 +291,18 @@ class XSenseAlarmControlPanel(
         incoming = getattr(self.coordinator, "_alarm_mode_station", None)
         if incoming is not None and incoming.entity_id == self._station_id:
             return incoming
-        return coordinator_stations(self.coordinator).get(self._station_id)
+        stations = coordinator_stations(self.coordinator)
+        station = _entity_by_id_or_serial(
+            stations,
+            getattr(self, "_lookup_station_id", self._station_id),
+            getattr(self, "_station_serial", None),
+            getattr(self, "_station_identity", None),
+        )
+        if station is not None and station.entity_id != self._station_id:
+            # API id rollover: remember the live lookup key (identity was
+            # already verified by _entity_by_id_or_serial).
+            self._lookup_station_id = station.entity_id
+        return station
 
     @property
     def available(self) -> bool:
@@ -224,7 +311,11 @@ class XSenseAlarmControlPanel(
         if station is None:
             return False
 
-        return station.online is True and super().available
+        # Child-consistent: children of a station are unavailable only when
+        # explicitly reported offline (see _entity_is_not_explicitly_offline
+        # in entity.py); an unknown (None) online state must not make the
+        # panel stricter than its own hub sensors/controls.
+        return _entity_is_not_explicitly_offline(station) and super().available
 
     @property
     def alarm_state(self) -> AlarmControlPanelState | None:
@@ -268,6 +359,7 @@ class XSenseAlarmControlPanel(
             self._pending_force_arm_mode = None
             self._pending_force_arm_data = None
             self._async_cancel_arm_request_timeout()
+            self._async_cancel_force_arm_pending_timeout()
             self._async_clear_force_arm_notification()
             self.async_write_ha_state()
             return
@@ -328,9 +420,11 @@ class XSenseAlarmControlPanel(
             self._pending_force_arm_mode = pending_mode
             if pending_mode is None:
                 self._pending_force_arm_data = None
+                self._async_cancel_force_arm_pending_timeout()
                 self._async_clear_force_arm_notification()
             else:
                 self._async_create_force_arm_notification(station, pending_mode)
+                self._async_start_force_arm_pending_timeout()
 
         safemode = getattr(station, "safe_mode", None)
         if safemode is None:
@@ -418,6 +512,7 @@ class XSenseAlarmControlPanel(
     async def async_will_remove_from_hass(self) -> None:
         """Dismiss entry-owned notifications when the entity unloads."""
         self._async_cancel_arm_request_timeout()
+        self._async_cancel_force_arm_pending_timeout()
         self._async_clear_force_arm_notification()
         await super().async_will_remove_from_hass()
 
@@ -499,6 +594,7 @@ class XSenseAlarmControlPanel(
         """Clear local state for an APK-style mode request."""
         had_pending_prompt = self._pending_force_arm_mode is not None
         self._async_cancel_arm_request_timeout()
+        self._async_cancel_force_arm_pending_timeout()
         self._active_normal_arm_mode = None
         station.set_alarm_data(
             {
@@ -544,6 +640,51 @@ class XSenseAlarmControlPanel(
             ARM_REQUEST_TIMEOUT_SECONDS,
             self._async_arm_request_timed_out,
         )
+
+    @callback
+    def _async_cancel_force_arm_pending_timeout(self) -> None:
+        """Cancel the pending force-arm prompt expiry, if scheduled."""
+        cancel = getattr(self, "_cancel_force_arm_pending_timeout", None)
+        if cancel is not None:
+            cancel()
+            self._cancel_force_arm_pending_timeout = None
+
+    @callback
+    def _async_start_force_arm_pending_timeout(self) -> None:
+        """Expire a pending force-arm prompt after the APK request window."""
+        self._async_cancel_force_arm_pending_timeout()
+        try:
+            self._cancel_force_arm_pending_timeout = async_call_later(
+                self.hass,
+                FORCE_ARM_PENDING_TIMEOUT_SECONDS,
+                self._async_force_arm_pending_timed_out,
+            )
+        except Exception:  # noqa: BLE001 - scheduling expiry must not break coordinator updates.
+            LOGGER.debug(
+                "Could not schedule force-arm prompt expiry", exc_info=True
+            )
+            self._cancel_force_arm_pending_timeout = None
+
+    @callback
+    def _async_force_arm_pending_timed_out(self, _now) -> None:
+        """Clear an expired force-arm prompt and refresh the panel state."""
+        self._cancel_force_arm_pending_timeout = None
+        if self._pending_force_arm_mode is None:
+            return
+        station = self._station
+        LOGGER.debug(
+            "Station %s force-arm prompt expired", getattr(station, "sn", None)
+        )
+        if station is not None:
+            self._async_clear_arm_request(station)
+        else:
+            self._pending_force_arm_mode = None
+            self._pending_force_arm_data = None
+            self._async_clear_force_arm_notification()
+        self.async_write_ha_state()
+        refresh = getattr(self.coordinator, "async_request_refresh", None)
+        if callable(refresh):
+            refresh()
 
     async def _set_safe_mode(self, safe_mode: str, *, force_arm: str) -> None:
         """Request a safeMode change through the APK app-mode shadow."""

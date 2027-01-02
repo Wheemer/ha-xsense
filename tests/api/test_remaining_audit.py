@@ -182,7 +182,10 @@ def test_diagnostic_urls_do_not_leak_query_or_userinfo(key):
     result = diagnostics._diagnostic_data(
         {key: "https://user:secret@host.test/media?sign=secret#token"}
     )
-    assert result[key] == "https://host.test/media"
+    # Batch 4: only the scheme survives; host and path are also dropped.
+    assert result[key] == "https://…"
+    assert "host.test" not in result[key]
+    assert "secret" not in result[key]
 
 
 @pytest.mark.asyncio

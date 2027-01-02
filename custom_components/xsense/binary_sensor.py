@@ -49,9 +49,10 @@ from .python_xsense.entity_map import EntityType, entities
 from .python_xsense.mapping import RF_COMBO_ALARM_MODELS
 from .runtime import get_entry_coordinator
 
-PARALLEL_UPDATES = 0
 from .native_mqtt import NativeMQTTEntity
 from .python_xsense.station import Station
+
+PARALLEL_UPDATES = 0
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -780,6 +781,10 @@ def reported_fault_status(entity: Entity) -> bool | None:
 
 
 SENSORS = (
+    # battery_low / connected below use exists_fn=lambda _: False on purpose:
+    # they are mirror templates for the native-MQTT path (see MQTTSensor /
+    # local MQTT entities, which create the real entities). The cloud
+    # platform must never create them, so exists_fn always returns False.
     XSenseBinarySensorEntityDescription(
         key="battery_low", name="Battery low", device_class=BinarySensorDeviceClass.BATTERY,
         entity_category=EntityCategory.DIAGNOSTIC, exists_fn=lambda _: False, value_fn=lambda _: None,

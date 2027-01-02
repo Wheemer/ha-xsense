@@ -10,7 +10,10 @@
       "cannot_connect": "החיבור נכשל",
       "invalid_auth": "אימות לא חוקי",
       "unknown": "שגיאה לא צפויה",
-      "house_required": "בחרו לפחות בית אחד."
+      "house_required": "בחרו לפחות בית אחד.",
+      "houses_missing": "A home previously selected for this entry no longer exists in this X-Sense account. Update the entry's homes, then sign in again.",
+      "mfa_not_supported": "This X-Sense account requires an additional sign-in challenge (such as MFA or a new password) that this integration cannot complete. Complete sign-in in the X-Sense app first, or use an account without additional verification.",
+      "password_unsupported_format": "The X-Sense app does not accept passwords with leading or trailing spaces or longer than 50 characters. Enter the password exactly as the X-Sense app accepts it."
     },
     "step": {
       "reauth_confirm": {
@@ -295,6 +298,9 @@
       },
       "motion": {
         "name": "תנועה"
+      },
+      "mailbox_alarm": {
+        "name": "Mailbox Alarm"
       }
     },
     "sensor": {
@@ -623,13 +629,28 @@
     },
     "select": {
       "alarm_tone": {
-        "name": "צליל אזעקה"
+        "name": "צליל אזעקה",
+        "state": {
+          "1": "Tone 1",
+          "2": "Tone 2",
+          "3": "Tone 3"
+        }
       },
       "chirp_tone": {
-        "name": "טון ציוץ"
+        "name": "טון ציוץ",
+        "state": {
+          "1": "Tone 1",
+          "2": "Tone 2",
+          "3": "Tone 3"
+        }
       },
       "reminder_tone": {
-        "name": "טון תזכורת"
+        "name": "טון תזכורת",
+        "state": {
+          "1": "Tone 1",
+          "2": "Tone 2",
+          "3": "Tone 3"
+        }
       },
       "alarm_interval": {
         "name": "מרווח אזעקה"
@@ -641,13 +662,25 @@
         "name": "מרווח דיווח נתונים"
       },
       "temperature_unit": {
-        "name": "יחידת טמפרטורה"
+        "name": "יחידת טמפרטורה",
+        "state": {
+          "1": "Celsius",
+          "2": "Fahrenheit"
+        }
       },
       "radon_unit": {
-        "name": "יחידת ראדון"
+        "name": "יחידת ראדון",
+        "state": {
+          "1": "pCi/L",
+          "2": "Bq/m³"
+        }
       },
       "comfort_type": {
-        "name": "התאם אישית את רמות הנוחות"
+        "name": "התאם אישית את רמות הנוחות",
+        "state": {
+          "0": "Default",
+          "1": "Custom"
+        }
       },
       "led_brightness": {
         "name": "בהירות LED"
@@ -656,7 +689,12 @@
         "name": "משך אור אוטומטי"
       },
       "light_scene": {
-        "name": "סצנת אור"
+        "name": "סצנת אור",
+        "state": {
+          "1": "Motion Activated",
+          "2": "Dusk-to-Dawn",
+          "3": "Dusk-to-Dawn with Motion Alert"
+        }
       },
       "light_app_on_time": {
         "name": "אפליקציה בזמן"
@@ -686,10 +724,18 @@
         "name": "מקודד ברירת המחדל"
       },
       "camera_motion_tracking_mode": {
-        "name": "מעקב תנועה"
+        "name": "מעקב תנועה",
+        "state": {
+          "0": "Motion Tracking",
+          "1": "Human Tracking"
+        }
       },
       "camera_night_vision_mode": {
-        "name": "מצב ראיית לילה"
+        "name": "מצב ראיית לילה",
+        "state": {
+          "0": "Infrared mode",
+          "1": "White light mode"
+        }
       },
       "camera_cooldown": {
         "name": "השהיה בין הקלטות בענן"

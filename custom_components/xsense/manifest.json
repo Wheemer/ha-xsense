@@ -24,10 +24,10 @@
   "iot_class": "cloud_push",
   "issue_tracker": "https://github.com/Wheemer/ha-xsense/issues",
   "requirements": [
-    "boto3>=1.43.117",
-    "botocore>=1.43.117",
+    "boto3>=1.43.117,<2",
+    "botocore>=1.43.117,<2",
     "pycognito==2024.5.1",
-    "paho-mqtt>=2.1.0"
+    "paho-mqtt>=2.1.0,<3"
   ],
   "ssdp": [],
   "version": "1.8.0",

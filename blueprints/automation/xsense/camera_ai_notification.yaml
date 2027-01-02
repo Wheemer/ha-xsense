@@ -48,7 +48,7 @@ triggers:
     event_type: xsense_camera_event
 
 variables:
-  xsense_blueprint_version: 10
+  xsense_blueprint_version: 11
   xsense_event_entity: !input ai_detection_event
   xsense_include_recording_link: !input include_recording_link
   xsense_include_snapshot_link: !input include_snapshot_link
@@ -76,7 +76,7 @@ actions:
             type: notify
             device_id: !input notify_device
             title: "{{ xsense_camera_name }}"
-            message: "Motion detected by {{ xsense_camera_name }}. Recording ready."
+            message: "{{ xsense_event_type }} detected by {{ xsense_camera_name }}. Recording ready."
             data:
               url: "{{ xsense_notification_url }}"
               clickAction: "{{ xsense_notification_url }}"
@@ -89,7 +89,7 @@ actions:
             type: notify
             device_id: !input notify_device
             title: "{{ xsense_camera_name }}"
-            message: "Motion detected by {{ xsense_camera_name }}. Recording ready."
+            message: "{{ xsense_event_type }} detected by {{ xsense_camera_name }}. Recording ready."
             data:
               url: "{{ xsense_notification_url }}"
               clickAction: "{{ xsense_notification_url }}"
@@ -101,7 +101,7 @@ actions:
             type: notify
             device_id: !input notify_device
             title: "{{ xsense_camera_name }}"
-            message: "Motion detected by {{ xsense_camera_name }}."
+            message: "{{ xsense_event_type }} detected by {{ xsense_camera_name }}."
             data:
               image: "{{ xsense_snapshot_url }}"
       - conditions:
@@ -112,7 +112,16 @@ actions:
             type: notify
             device_id: !input notify_device
             title: "{{ xsense_camera_name }}"
-            message: "Motion detected by {{ xsense_camera_name }}."
+            message: "{{ xsense_event_type }} detected by {{ xsense_camera_name }}."
+      - conditions:
+          - condition: template
+            value_template: "{{ xsense_include_recording_link }}"
+        sequence:
+          - domain: mobile_app
+            type: notify
+            device_id: !input notify_device
+            title: "{{ xsense_camera_name }}"
+            message: "{{ xsense_event_type }} detected by {{ xsense_camera_name }}. Recording is not ready yet."
 
 mode: queued
 max: 10

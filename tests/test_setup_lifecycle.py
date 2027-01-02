@@ -178,15 +178,32 @@ async def test_remaining_sensor_entry_does_not_keep_camera_runtime(runtime):
 
 
 @pytest.mark.asyncio
-async def test_failed_platform_unload_preserves_entry_and_runtime(runtime):
+async def test_failed_platform_unload_still_shuts_down_coordinator(runtime):
     await xsense.async_setup_entry(runtime.hass, runtime.entry)
     runtime.hass.config_entries.async_unload_platforms.return_value = False
 
     assert not await xsense.async_unload_entry(runtime.hass, runtime.entry)
 
-    assert runtime.registered == {"panel", "services", "source"}
-    assert runtime.entry.runtime_data is runtime.coordinator
-    runtime.coordinator.async_shutdown.assert_not_awaited()
+    # HA already ran the entry's async_on_unload callbacks, so the runtime
+    # must be torn down even though the unload is reported as failed.
+    runtime.coordinator.async_shutdown.assert_awaited_once()
+    assert runtime.entry.runtime_data is None
+    assert runtime.registered == set()
+    assert runtime.hass.data[DOMAIN] == {"_recordings_static_paths_registered": True}
+
+
+@pytest.mark.asyncio
+async def test_failed_unload_teardown_error_still_returns_false_and_closes_identity(runtime):
+    manager = SimpleNamespace(async_close=AsyncMock())
+    runtime.coordinator._xsense_identity_store = manager
+    await xsense.async_setup_entry(runtime.hass, runtime.entry)
+    runtime.hass.config_entries.async_unload_platforms.return_value = False
+    runtime.coordinator.async_shutdown.side_effect = RuntimeError("shutdown failed")
+
+    assert not await xsense.async_unload_entry(runtime.hass, runtime.entry)
+
+    runtime.coordinator.async_shutdown.assert_awaited_once()
+    manager.async_close.assert_awaited_once()
 
 
 @pytest.mark.asyncio
@@ -321,3 +338,21 @@ async def test_shutdown_error_does_not_replace_original_setup_failure(runtime, c
 
     assert raised.value is failure
     assert "Could not shut down X-Sense after failed setup" in caplog.text
+
+
+@pytest.mark.asyncio
+async def test_unload_drain_timeout_does_not_hang_unload(runtime, monkeypatch):
+    await xsense.async_setup_entry(runtime.hass, runtime.entry)
+
+    async def hanging_drain():
+        await asyncio.sleep(60)
+
+    runtime.coordinator.async_drain_mqtt_messages = hanging_drain
+    monkeypatch.setattr(xsense, "UNLOAD_MQTT_DRAIN_TIMEOUT_SECONDS", 0.05)
+
+    result = await asyncio.wait_for(
+        xsense.async_unload_entry(runtime.hass, runtime.entry), timeout=5
+    )
+
+    assert result is True
+    runtime.coordinator.async_shutdown.assert_awaited_once()

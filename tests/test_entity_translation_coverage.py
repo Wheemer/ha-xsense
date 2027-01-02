@@ -8,6 +8,7 @@ from custom_components.xsense import (
     button,
     camera,
     config_flow,
+    event,
     number,
     select,
     sensor,
@@ -21,6 +22,11 @@ INTEGRATION = ROOT / "custom_components/xsense"
 
 ENTITY_DESCRIPTIONS = {
     "binary_sensor": binary_sensor._ALL_SENSORS,
+    "event": (
+        event.AI_DETECTION_DESCRIPTION,
+        event.MOTION_DESCRIPTION,
+        event.MAILBOX_ALARM_DESCRIPTION,
+    ),
     "button": button.BUTTONS,
     "number": number.NUMBERS,
     "select": select.SELECTS,
@@ -110,6 +116,20 @@ def test_entity_descriptions_have_translation_keys_or_core_device_class_names():
                 f"{domain}.{description.key} should not keep hardcoded name"
             )
             assert description.translation_key in strings[domain]
+
+
+def test_event_module_descriptions_are_all_covered():
+    keys = {
+        value.key
+        for value in vars(event).values()
+        if isinstance(value, event.XSenseEventEntityDescription)
+    }
+    assert keys == {d.key for d in ENTITY_DESCRIPTIONS["event"]}
+
+
+def test_camera_description_has_no_translation_key_by_design():
+    assert camera.CAMERA_DESCRIPTION.translation_key is None
+    assert "camera" not in _entity_strings()
 
 
 def test_camera_entity_description_uses_device_name_only():

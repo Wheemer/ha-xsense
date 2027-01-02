@@ -49,6 +49,13 @@ after recreating them.
 Select the account and choose **Export backup**. Keep the downloaded JSON file private.
 It contains device identifiers and relevant automation configurations, which may
 contain personal information. It excludes the X-Sense login password and cloud tokens.
+Automation configurations are exported in full, so an export may also contain
+secrets used by those automations, such as webhook IDs, tokens, or credentials:
+treat the file like a password and do not share it publicly. The `account`
+field is an unsalted SHA-256 hash of the account email address. It is kept so
+an export can be matched to the same account after the integration is
+reinstalled, but it can be reversed by guessing candidate email addresses,
+which is another reason to keep export files private.
 
 The export includes:
 

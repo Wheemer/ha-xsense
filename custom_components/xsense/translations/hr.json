@@ -10,7 +10,10 @@
       "cannot_connect": "Povezivanje nije uspjelo",
       "invalid_auth": "Nevažeća provjera autentičnosti",
       "unknown": "Neočekivana pogreška",
-      "house_required": "Odaberite barem jedan dom."
+      "house_required": "Odaberite barem jedan dom.",
+      "houses_missing": "A home previously selected for this entry no longer exists in this X-Sense account. Update the entry's homes, then sign in again.",
+      "mfa_not_supported": "This X-Sense account requires an additional sign-in challenge (such as MFA or a new password) that this integration cannot complete. Complete sign-in in the X-Sense app first, or use an account without additional verification.",
+      "password_unsupported_format": "The X-Sense app does not accept passwords with leading or trailing spaces or longer than 50 characters. Enter the password exactly as the X-Sense app accepts it."
     },
     "step": {
       "reauth_confirm": {
@@ -295,6 +298,9 @@
       },
       "motion": {
         "name": "Kretanje"
+      },
+      "mailbox_alarm": {
+        "name": "Mailbox Alarm"
       }
     },
     "sensor": {
@@ -623,13 +629,28 @@
     },
     "select": {
       "alarm_tone": {
-        "name": "Ton alarma"
+        "name": "Ton alarma",
+        "state": {
+          "1": "Tone 1",
+          "2": "Tone 2",
+          "3": "Tone 3"
+        }
       },
       "chirp_tone": {
-        "name": "Ton cvrkutanja"
+        "name": "Ton cvrkutanja",
+        "state": {
+          "1": "Tone 1",
+          "2": "Tone 2",
+          "3": "Tone 3"
+        }
       },
       "reminder_tone": {
-        "name": "Ton podsjetnika"
+        "name": "Ton podsjetnika",
+        "state": {
+          "1": "Tone 1",
+          "2": "Tone 2",
+          "3": "Tone 3"
+        }
       },
       "alarm_interval": {
         "name": "Interval alarma"
@@ -641,13 +662,25 @@
         "name": "Interval izvješćivanja podataka"
       },
       "temperature_unit": {
-        "name": "Jedinica za temperaturu"
+        "name": "Jedinica za temperaturu",
+        "state": {
+          "1": "Celsius",
+          "2": "Fahrenheit"
+        }
       },
       "radon_unit": {
-        "name": "Radonska jedinica"
+        "name": "Radonska jedinica",
+        "state": {
+          "1": "pCi/L",
+          "2": "Bq/m³"
+        }
       },
       "comfort_type": {
-        "name": "Prilagodite razine udobnosti"
+        "name": "Prilagodite razine udobnosti",
+        "state": {
+          "0": "Default",
+          "1": "Custom"
+        }
       },
       "led_brightness": {
         "name": "LED svjetlina"
@@ -656,7 +689,12 @@
         "name": "Automatsko trajanje svjetla"
       },
       "light_scene": {
-        "name": "Svjetlosna scena"
+        "name": "Svjetlosna scena",
+        "state": {
+          "1": "Motion Activated",
+          "2": "Dusk-to-Dawn",
+          "3": "Dusk-to-Dawn with Motion Alert"
+        }
       },
       "light_app_on_time": {
         "name": "Aplikacija na vrijeme"
@@ -686,10 +724,18 @@
         "name": "Zadani kodek"
       },
       "camera_motion_tracking_mode": {
-        "name": "Praćenje kretanja"
+        "name": "Praćenje kretanja",
+        "state": {
+          "0": "Motion Tracking",
+          "1": "Human Tracking"
+        }
       },
       "camera_night_vision_mode": {
-        "name": "Način noćnog vida"
+        "name": "Način noćnog vida",
+        "state": {
+          "0": "Infrared mode",
+          "1": "White light mode"
+        }
       },
       "camera_cooldown": {
         "name": "Razmak između snimanja u oblak"

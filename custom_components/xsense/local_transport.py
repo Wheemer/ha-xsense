@@ -272,7 +272,8 @@ def local_availability_topic(device: Any) -> str | None:
     """Use only the detector connectivity topics verified for these models."""
     if local_device_key(device) is None or local_state_mapping(device.type, "alarm_status") is None:
         return None
-    node = f"SBS50{device.station.sn}_{device.sn}"
+    if (node := _sbs50_node(device)) is None:
+        return None
     return f"homeassistant/binary_sensor/{node}/{node}_online/state"
 
 

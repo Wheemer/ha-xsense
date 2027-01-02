@@ -24,7 +24,6 @@ def load_api_module(module_name: str):
 
 
 async_xsense = load_api_module("async_xsense")
-sync_xsense = load_api_module("xsense")
 base = importlib.import_module("custom_components.xsense.python_xsense.base")
 aws_signer = load_api_module("aws_signer")
 entity = load_api_module("entity")
@@ -2784,8 +2783,10 @@ async def test_get_state_raises_for_malformed_non_404_response():
 
     client.get_thing = get_thing
 
-    with pytest.raises(exceptions.APIFailure, match="500/server error"):
+    with pytest.raises(exceptions.APIFailure, match="500") as excinfo:
         await client.get_state(station)
+    # Raw upstream response text must not leak into the raised error.
+    assert "server error" not in str(excinfo.value)
 
 
 class FakeXSenseStation:
@@ -3718,8 +3719,8 @@ class FakePostSession:
         self.calls = []
         self.status = status
 
-    def post(self, url, data=None, json=None, headers=None):
-        self.calls.append({"url": url, "data": data, "json": json, "headers": headers})
+    def post(self, url, data=None, json=None, headers=None, **kwargs):
+        self.calls.append({"url": url, "data": data, "json": json, "headers": headers, **kwargs})
         return FakePostResponse(self.status)
 
 
@@ -3775,12 +3776,14 @@ async def test_do_thing_raises_on_shadow_update_failure():
         {"signed": "yes"},
     )
 
-    with pytest.raises(exceptions.APIFailure, match="403/shadow error"):
+    with pytest.raises(exceptions.APIFailure, match="403") as excinfo:
         await client.do_thing(
             FakeXSenseStation("SBS50"),
             "2nd_selftest_device-sn",
             {"state": {"desired": {"a": 1}}},
         )
+    # The raw upstream body must not leak into the raised error.
+    assert "shadow error" not in str(excinfo.value)
 
 
 class FakeGetResponse:
@@ -3807,8 +3810,8 @@ class FakeGetSession:
         self._responses = list(responses)
         self.calls = []
 
-    def get(self, url, headers=None):
-        self.calls.append({"url": url, "headers": headers})
+    def get(self, url, headers=None, **kwargs):
+        self.calls.append({"url": url, "headers": headers, **kwargs})
         return self._responses.pop(0)
 
 
@@ -4073,7 +4076,7 @@ async def test_house_shadow_retry_clears_stale_clock_skew_after_reload(monkeypat
     client.load_aws = AsyncMock()
     stamps = []
 
-    def get(url, headers):
+    def get(url, headers, **kwargs):
         stamp = headers["X-Amz-Date"]
         stamps.append(stamp)
         if stamp != "20261121T150000Z":
@@ -6157,7 +6160,7 @@ async def test_camera_thumbnail_prefers_full_event_image_to_device_thumbnail():
                 ThumbnailResponse(200, b"thumbnail-jpeg"),
             ]
 
-        def get(self, url):
+        def get(self, url, **kwargs):
             self.urls.append(url)
             return self.responses.pop(0)
 
@@ -6215,7 +6218,7 @@ async def test_camera_thumbnail_reads_apk_push_image_metadata_for_matching_camer
         def __init__(self):
             self.urls = []
 
-        def get(self, url):
+        def get(self, url, **kwargs):
             self.urls.append(url)
             return ThumbnailResponse()
 
@@ -6270,7 +6273,7 @@ async def test_camera_thumbnail_keeps_existing_image_when_push_refresh_fails():
     class ThumbnailSession:
         closed = False
 
-        def get(self, url):
+        def get(self, url, **kwargs):
             assert url == "https://example.invalid/existing.jpg"
             return ThumbnailResponse()
 
@@ -6399,67 +6402,6 @@ async def test_identity_auth_info_uses_apk_101010_request_shape():
     assert client.identity_provider_name == "provider-name"
 
 
-def test_sync_identity_auth_info_matches_async_apk_request_shape():
-    class Response:
-        status_code = 200
-
-        @staticmethod
-        def json():
-            return {
-                "reCode": 200,
-                "reData": {
-                    "identityId": "identity-id",
-                    "identityPoolId": "pool-id",
-                    "idProviderName": "provider-name",
-                },
-            }
-
-    class Session:
-        def __init__(self):
-            self.posts = []
-
-        def post(self, url, **kwargs):
-            self.posts.append((url, kwargs))
-            return Response()
-
-    session = Session()
-    client = sync_xsense.XSense()
-    client.session = session
-    client.access_token = "access-token"
-    client.access_token_expiry = async_xsense.datetime(2099, 1, 1, tzinfo=async_xsense.UTC)
-    client.clientsecret = b"secret"
-    client.username = "user@example.com"
-    client.id_token = "id-token"
-
-    client.get_identity_auth_info()
-
-    body = session.posts[0][1]["json"]
-    assert body["bizCode"] == "101010"
-    assert body["userName"] == "user@example.com"
-    assert body["idToken"] == "id-token"
-    assert client.identity_id == "identity-id"
-    assert client.identity_pool_id == "pool-id"
-    assert client.identity_provider_name == "provider-name"
-
-
-def test_sync_actions_use_apk_utc_timestamps(monkeypatch):
-    class Clock:
-        @staticmethod
-        def now(tz=None):
-            assert tz is UTC
-            return datetime(2026, 11, 1, 5, 30, tzinfo=UTC)
-
-    client = sync_xsense.XSense()
-    client.userid = "user-id"
-    client.do_thing = Mock()
-    monkeypatch.setattr(sync_xsense, "datetime", Clock)
-    station_obj = SimpleNamespace(sn="station-id")
-    entity_obj = SimpleNamespace(sn="device-id", station=station_obj)
-
-    client.set_state(entity_obj, "shadow", "topic", {})
-
-    payload = client.do_thing.call_args.args[2]
-    assert payload["state"]["desired"]["time"] == "20261101053000"
 
 
 def test_async_actions_use_apk_utc_timestamps(monkeypatch):
@@ -6552,7 +6494,7 @@ async def test_unsigned_cognito_login_preserves_cloud_and_camera_authentication(
         def __init__(self):
             self.seen = []
 
-        def post(self, url, *, json, headers):
+        def post(self, url, *, json, headers, **kwargs):
             code = json.get("bizCode")
             self.seen.append(code or "camera-ticket")
             if code == "101001":
@@ -6584,7 +6526,7 @@ async def test_unsigned_cognito_login_preserves_cloud_and_camera_authentication(
                 return CapturePostResponse({"result": 0, "data": {"ticket": "camera-ticket"}})
             return CapturePostResponse({"reCode": 200, "reData": result})
 
-        def get(self, url, *, headers):
+        def get(self, url, *, headers, **kwargs):
             self.seen.append("signed-shadow")
             prefix = "identity" if identity_enabled else "legacy"
             assert headers["Authorization"].startswith(f"AWS4-HMAC-SHA256 Credential={prefix}-key/")

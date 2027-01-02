@@ -28,8 +28,6 @@ from .python_xsense.entity_map import _SECOND_GENERATION_HUB_TYPES
 from .callback_timing import CallbackTiming, StateWriteProbe
 
 
-def _second_generation_hub(station) -> bool:
-    return getattr(station, "type", None) in _SECOND_GENERATION_HUB_TYPES
 from .errors import xsense_error
 from .const import (
     CAMERA_AI_HISTORY_SCAN_INTERVAL,
@@ -105,6 +103,10 @@ from .python_xsense.exceptions import (
 from .python_xsense.mapping import bool_state
 from .python_xsense.station import Station
 
+
+def _second_generation_hub(station) -> bool:
+    return getattr(station, "type", None) in _SECOND_GENERATION_HUB_TYPES
+
 _IGNORED_TOPIC_SUFFIXES = ("/update/accepted", "/update/documents", "/update/rejected")
 _LOCAL_MQTT_SETTINGS_REPORT = "/shadow/name/2nd_haparamup/update"
 _LOCAL_MQTT_LINK_REPORT = "/shadow/name/2nd_halinkup/update"
@@ -137,6 +139,12 @@ _HISTORY_DEDUP_WINDOW = timedelta(days=1)
 _HISTORY_FUTURE_TOLERANCE = timedelta(minutes=5)
 
 
+
+
+def _mqtt_topic_hash(topic: str) -> str:
+    from hashlib import sha256
+
+    return sha256(topic.encode()).hexdigest()[:12]
 
 
 def _mqtt_house_for_mainpage_topic(topic: str, houses: dict | None):
@@ -882,11 +890,10 @@ class XSenseDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         email = self.entry.data[CONF_EMAIL]
         password = self.entry.data[CONF_PASSWORD]
 
-        await self._async_disconnect_mqtt()
-        old_client, self.xsense = self.xsense, None
-        if old_client is not None:
-            await old_client.close()
-
+        # Build and log in the replacement client first. A transient login
+        # failure must not destroy the working session: the old client and
+        # its MQTT clients stay connected until the new login has succeeded,
+        # and only then are they swapped out and retired.
         xsense = AsyncXSense(
             async_get_clientsession(self.hass), language=self.hass.config.language
         )
@@ -912,11 +919,19 @@ class XSenseDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             await xsense.close()
             raise asyncio.CancelledError
 
+        old_client = self.xsense
         self.xsense = xsense
         self._initialized = False
         self._camera_initialized = False
         self._last_camera_update_attempt = None
         self._camera_station_cache = {}
+
+        # The swap has succeeded: now retire the old session's MQTT clients
+        # (their credential helper belongs to the old session) and close the
+        # old client.
+        await self._async_disconnect_mqtt()
+        if old_client is not None:
+            await old_client.close()
 
     async def _async_update_data(self) -> dict[str, Any]:
         async with self._async_operation():
@@ -977,27 +992,6 @@ class XSenseDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
 
         return devices
 
-    async def get_all_devices(self, retry=False):
-        """Retrieve all devices as a dict."""
-        devices = {}
-        try:
-            await self.xsense.load_all()
-            for h in self.xsense.houses.values():
-                for s in h.stations.values():
-                    await self.xsense.get_state(s)
-                    devices.update(s.devices.items())
-        except (SessionExpired, AuthFailed) as ex:
-            if not retry:
-                await self._connect()
-                return await self.get_all_devices(retry=True)
-            raise ConfigEntryAuthFailed(
-                "Could not update, session no longer valid"
-            ) from ex
-        except APIFailure as ex:
-            raise UpdateFailed(f"XSense API Issue: {ex}") from ex
-        else:
-            return devices
-
     def _get_station_by_id(self, identifier: str):
         if not self.xsense:
             return None
@@ -1027,28 +1021,6 @@ class XSenseDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 if s.sn == device_sn or s.get_device_by_sn(device_sn):
                     return s
         return None
-
-    async def get_stations(self, retry=False):
-        """Retrieve all stations."""
-        stations = []
-        try:
-            await self.xsense.load_all()
-            for h in self.xsense.houses.values():
-                for s in h.stations.values():
-                    await self.xsense.get_station_state(s)
-                    await self.xsense.get_state(s)
-                    stations.append(s)
-        except (SessionExpired, AuthFailed) as ex:
-            if not retry:
-                await self._connect()
-                return await self.get_stations(retry=True)
-            raise ConfigEntryAuthFailed(
-                "Could not update, session no longer valid"
-            ) from ex
-        except APIFailure as ex:
-            raise UpdateFailed(f"XSense API Issue: {ex}") from ex
-        else:
-            return stations
 
     async def get_devices(
         self,
@@ -2404,8 +2376,9 @@ class XSenseDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             catch_log_exception(
                 msg_callback,
                 lambda msg: (
-                    f"Exception in {msg_callback.__name__} when handling msg on "
-                    f"'{msg.topic}': '{msg.payload}'"
+                    f"Exception in {msg_callback.__name__} when handling msg "
+                    f"topic_hash={_mqtt_topic_hash(str(getattr(msg, 'topic', '')))} "
+                    f"payload_size={len(getattr(msg, 'payload', b'') or b'')}"
                 ),
             ),
             DEFAULT_SUBSCRIBE_QOS,

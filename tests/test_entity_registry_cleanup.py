@@ -252,7 +252,10 @@ def test_static_identifiers_are_not_exposed_in_device_info():
     assert device_info["identifiers"] == {("xsense", "station_1")}
     assert device_info["model"] == "SBS50"
     assert device_info["sw_version"] == "1.0"
-    assert "serial_number" not in device_info
+    # Batch 3: HA 2026.12 DeviceInfo supports serial_number/model_id and the
+    # entity record carries both, so they are now exposed.
+    assert device_info["serial_number"] == "serial-number"
+    assert device_info["model_id"] == "SBS50"
     assert "connections" not in device_info
 
 
@@ -567,7 +570,7 @@ def test_child_device_info_uses_registry_lookup_when_module_helper_is_missing(
     assert "via_device" not in device_info
 
 
-def test_alarm_panel_device_info_does_not_expose_serial_number():
+def test_alarm_panel_device_info_exposes_serial_number():
     from custom_components.xsense.alarm_control_panel import XSenseAlarmControlPanel
 
     station = SimpleNamespace(
@@ -581,7 +584,9 @@ def test_alarm_panel_device_info_does_not_expose_serial_number():
 
     assert device_info["identifiers"] == {("xsense", "station_1")}
     assert device_info["model"] == "SBS50"
-    assert "serial_number" not in device_info
+    # Batch 3: panel uses the shared device-info construction, which now
+    # includes serial_number/model_id when the record carries them.
+    assert device_info["serial_number"] == "serial-number"
 
 
 def test_alarm_panel_device_info_fields_are_strings():
@@ -1383,24 +1388,44 @@ def test_obsolete_sensor_cleanup_scans_all_xsense_sensor_entries(monkeypatch):
                 platform='xsense',
                 unique_id='orphan-serial-number',
                 entity_id='sensor.orphan_serial_number',
+                config_entry_id='entry-id',
             ),
             'sensor.orphan_ip': SimpleNamespace(
                 domain='sensor',
                 platform='xsense',
                 unique_id='orphan-ip',
                 entity_id='sensor.orphan_ip',
+                config_entry_id='entry-id',
             ),
             'binary_sensor.orphan_led_light': SimpleNamespace(
                 domain='binary_sensor',
                 platform='xsense',
                 unique_id='orphan-led-light',
                 entity_id='binary_sensor.orphan_led_light',
+                config_entry_id='entry-id',
             ),
             'binary_sensor.orphan_connected': SimpleNamespace(
                 domain='binary_sensor',
                 platform='xsense',
                 unique_id='orphan-connected',
                 entity_id='binary_sensor.orphan_connected',
+                config_entry_id='entry-id',
+            ),
+            # Another entry's entities must never be touched by this
+            # entry's cleanup, even with an obsolete suffix.
+            'sensor.other_serial_number': SimpleNamespace(
+                domain='sensor',
+                platform='xsense',
+                unique_id='other-serial-number',
+                entity_id='sensor.other_serial_number',
+                config_entry_id='other-entry',
+            ),
+            'binary_sensor.other_led_light': SimpleNamespace(
+                domain='binary_sensor',
+                platform='xsense',
+                unique_id='other-led-light',
+                entity_id='binary_sensor.other_led_light',
+                config_entry_id='other-entry',
             ),
         }
 
@@ -1728,3 +1753,178 @@ def test_writable_config_values_are_not_exposed_as_read_only_entities():
     )
     assert removed_sensor_keys.issubset(set(OBSOLETE_SENSOR_KEYS))
     assert removed_binary_keys.issubset(set(OBSOLETE_BINARY_SENSOR_KEYS))
+
+
+# --- Batch 2: scoped cleanup, one-time migration, startup gating ---
+
+import asyncio
+from unittest.mock import AsyncMock, Mock
+
+from custom_components import xsense as _xsense_module
+
+
+def _migration_registry(removed):
+    entries = [
+        SimpleNamespace(
+            domain="sensor", platform="xsense",
+            unique_id="mine-serial-number", entity_id="sensor.mine_serial_number",
+            config_entry_id="entry-id",
+        ),
+        SimpleNamespace(
+            domain="sensor", platform="xsense",
+            unique_id="other-serial-number", entity_id="sensor.other_serial_number",
+            config_entry_id="other-entry",
+        ),
+        SimpleNamespace(
+            domain="sensor", platform="xsense",
+            unique_id="mine-battery", entity_id="sensor.mine_battery",
+            config_entry_id="entry-id",
+        ),
+    ]
+
+    class FakeEntityRegistry:
+        entities = {item.entity_id: item for item in entries}
+
+        def async_get(self, entity_id):
+            return self.entities.get(entity_id)
+
+        def async_get_entity_id(self, *_args):
+            return None
+
+        def async_remove(self, entity_id):
+            removed.append(entity_id)
+
+        def async_update_entity(self, entity_id, **kwargs):
+            raise AssertionError("no AI entities in this fixture")
+
+    return FakeEntityRegistry()
+
+
+def _patch_migration_registries(monkeypatch, removed, device_calls):
+    registry = _migration_registry(removed)
+    monkeypatch.setattr(_xsense_module.er, "async_get", lambda _hass: registry)
+    monkeypatch.setattr(
+        _xsense_module.er,
+        "async_entries_for_config_entry",
+        lambda _registry, entry_id: [
+            item for item in registry.entities.values()
+            if item.config_entry_id == entry_id
+        ],
+    )
+    device = SimpleNamespace(
+        id="device-id", serial_number="serial",
+        connections={("mac", "00:11:22:33:44:55")},
+    )
+
+    class FakeDeviceRegistry:
+        def async_get_device_by_identifier(self, *_args, **_kwargs):
+            return None
+
+        def async_update_device(self, device_id, **kwargs):
+            device_calls.append((device_id, kwargs))
+
+    monkeypatch.setattr(_xsense_module.dr, "async_get", lambda _hass: FakeDeviceRegistry())
+    monkeypatch.setattr(
+        _xsense_module.dr,
+        "async_entries_for_config_entry",
+        lambda _registry, entry_id: [device] if entry_id == "entry-id" else [],
+    )
+    return registry
+
+
+def test_migration_v1_runs_scoped_cleanup_once_and_bumps_version(monkeypatch):
+    removed, device_calls, updates = [], [], []
+    _patch_migration_registries(monkeypatch, removed, device_calls)
+    entry = SimpleNamespace(entry_id="entry-id", version=1)
+    hass = SimpleNamespace(
+        config_entries=SimpleNamespace(
+            async_update_entry=lambda _entry, **kwargs: updates.append(kwargs)
+        )
+    )
+
+    assert asyncio.run(_xsense_module.async_migrate_entry(hass, entry)) is True
+
+    # Only this entry's obsolete entity was removed; the other entry's
+    # identical-suffix entity and this entry's current entity survived.
+    assert removed == ["sensor.mine_serial_number"]
+    assert device_calls == [
+        ("device-id", {"new_connections": set(), "serial_number": None})
+    ]
+    assert updates == [{"version": 3}]
+
+    # A version-2 entry only needs the alarm-panel unique-ID rename step.
+    removed.clear()
+    entry2 = SimpleNamespace(entry_id="entry-id", version=2)
+    assert asyncio.run(_xsense_module.async_migrate_entry(hass, entry2)) is True
+    assert removed == []
+    assert updates == [{"version": 3}, {"version": 3}]
+
+    # A second migration at the current version is a no-op.
+    entry3 = SimpleNamespace(entry_id="entry-id", version=3)
+    assert asyncio.run(_xsense_module.async_migrate_entry(hass, entry3)) is True
+    assert updates == [{"version": 3}, {"version": 3}]
+
+
+def test_config_flow_version_is_3():
+    from custom_components.xsense.config_flow import XSenseConfigFlow
+
+    assert XSenseConfigFlow.VERSION == 3
+
+
+def _run_startup_maintenance(monkeypatch, removed, *, version):
+    registry = _migration_registry(removed)
+    monkeypatch.setattr(_xsense_module.er, "async_get", lambda _hass: registry)
+    monkeypatch.setattr(
+        _xsense_module.er,
+        "async_entries_for_config_entry",
+        lambda _registry, entry_id: [
+            item for item in registry.entities.values()
+            if item.config_entry_id == entry_id
+        ],
+    )
+    monkeypatch.setattr(_xsense_module.dr, "async_get", lambda _hass: SimpleNamespace(
+        async_get_device_by_identifier=lambda *_a, **_k: None,
+        async_update_device=Mock(),
+        async_get=lambda _device_id: None,
+    ))
+    monkeypatch.setattr(
+        _xsense_module.dr, "async_entries_for_config_entry", lambda *_a: []
+    )
+    monkeypatch.setattr(_xsense_module, "async_track_unprovided_entities", Mock())
+    monkeypatch.setattr(_xsense_module, "unprovided_registry_ids", lambda _hass: frozenset())
+    monkeypatch.setattr(
+        _xsense_module, "async_sync_absent_import_device_repair", AsyncMock()
+    )
+    monkeypatch.setattr(
+        _xsense_module, "async_check_stale_camera_blueprints", AsyncMock()
+    )
+    entry = SimpleNamespace(entry_id="entry-id", version=version)
+    coordinator = SimpleNamespace(data={"stations": {}, "devices": {}})
+    monkeypatch.setattr(
+        _xsense_module, "get_entry_coordinator", lambda _hass, _eid: coordinator
+    )
+    asyncio.run(
+        _xsense_module._async_run_startup_maintenance(
+            SimpleNamespace(), entry, coordinator
+        )
+    )
+
+
+def test_startup_after_migration_keeps_readded_obsolete_suffix_entity(monkeypatch):
+    removed = []
+    _run_startup_maintenance(monkeypatch, removed, version=2)
+    assert removed == []
+
+
+def test_startup_before_migration_still_runs_full_cleanup(monkeypatch):
+    removed = []
+    device_registry = SimpleNamespace(
+        async_get_device_by_identifier=lambda *_a, **_k: None,
+        async_update_device=Mock(),
+    )
+    monkeypatch.setattr(_xsense_module.dr, "async_get", lambda _hass: device_registry)
+    monkeypatch.setattr(
+        _xsense_module.dr, "async_entries_for_config_entry", lambda *_a: []
+    )
+    _run_startup_maintenance(monkeypatch, removed, version=1)
+    assert removed == ["sensor.mine_serial_number"]

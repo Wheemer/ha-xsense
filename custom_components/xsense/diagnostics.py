@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import UTC, datetime
 from typing import Any
-from urllib.parse import urlsplit, urlunsplit
+from urllib.parse import urlsplit
 
 from homeassistant.components.diagnostics import async_redact_data
 from homeassistant.config_entries import ConfigEntry
@@ -12,7 +12,6 @@ from homeassistant.const import CONF_EMAIL, CONF_PASSWORD
 from homeassistant.core import HomeAssistant
 
 from .runtime import get_entry_coordinator
-from .const import DOMAIN
 from .coordinator import XSenseDataUpdateCoordinator
 from .local_transport import CONF_LOCAL_MQTT_ONLY
 
@@ -23,15 +22,22 @@ TO_REDACT = {
     "adminId",
     "cameraLiveId",
     "deviceId",
+    "house_ids",
+    "ip",
+    "ipAddress",
+    "location",
     "ipcId",
     "ipcSn",
     "networkName",
+    "recording_media_storage_path",
+    "ssid",
     "stationId",
     "thumbImgUrl",
     "title",
     "unique_id",
     "userId",
     "wiredMacAddress",
+    "zoneName",
 }
 
 DIAGNOSTIC_DATA_KEYS = {
@@ -189,9 +195,9 @@ def _diagnostic_data(data: dict[str, Any]) -> dict[str, Any]:
             continue
         try:
             parsed = urlsplit(filtered[key])
-            filtered[key] = urlunsplit(
-                (parsed.scheme, parsed.netloc.rsplit("@", 1)[-1], parsed.path, "", "")
-            )
+            # Keep only the scheme as a troubleshooting hint. The host, path,
+            # and any credentials or signed query data stay out of diagnostics.
+            filtered[key] = f"{parsed.scheme}://…" if parsed.scheme else "**REDACTED**"
         except (TypeError, ValueError, AttributeError):
             filtered[key] = "**REDACTED**"
     return async_redact_data(filtered, TO_REDACT)

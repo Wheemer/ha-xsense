@@ -88,10 +88,10 @@ async def test_periodic_inventory_adds_child_and_preserves_alarm_identity_and_ne
 async def test_failed_inventory_is_atomic_and_retries_on_next_poll(monkeypatch):
     client = api()
     await client.load_all()
-    original = client.houses
     c = coordinator(client)
     now = 1000.0
     monkeypatch.setattr(module, "monotonic", lambda: now)
+    original = client.houses
     client.get_stations = AsyncMock(side_effect=APIFailure("cloud unavailable"))
     await c._async_refresh_inventory_if_due()
     assert client.houses is original
@@ -129,8 +129,6 @@ async def test_removed_station_retires_only_affected_broker():
 async def test_valid_empty_inventory_removes_last_station(empty):
     client = api()
     await client.load_all()
-    original = client.houses
-    parent = original["house"].stations["station"]
     client.get_stations.return_value = empty
     c = coordinator(client)
     c._async_disconnect_mqtt = AsyncMock()

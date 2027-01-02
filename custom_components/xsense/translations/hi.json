@@ -10,7 +10,10 @@
       "cannot_connect": "कनेक्ट करने में विफल",
       "invalid_auth": "अमान्य प्रमाणीकरण",
       "unknown": "अप्रत्याशित त्रुटि",
-      "house_required": "कम से कम एक घर चुनें।"
+      "house_required": "कम से कम एक घर चुनें।",
+      "houses_missing": "A home previously selected for this entry no longer exists in this X-Sense account. Update the entry's homes, then sign in again.",
+      "mfa_not_supported": "This X-Sense account requires an additional sign-in challenge (such as MFA or a new password) that this integration cannot complete. Complete sign-in in the X-Sense app first, or use an account without additional verification.",
+      "password_unsupported_format": "The X-Sense app does not accept passwords with leading or trailing spaces or longer than 50 characters. Enter the password exactly as the X-Sense app accepts it."
     },
     "step": {
       "reauth_confirm": {
@@ -295,6 +298,9 @@
       },
       "motion": {
         "name": "गति"
+      },
+      "mailbox_alarm": {
+        "name": "Mailbox Alarm"
       }
     },
     "sensor": {
@@ -623,13 +629,28 @@
     },
     "select": {
       "alarm_tone": {
-        "name": "अलार्म टोन"
+        "name": "अलार्म टोन",
+        "state": {
+          "1": "Tone 1",
+          "2": "Tone 2",
+          "3": "Tone 3"
+        }
       },
       "chirp_tone": {
-        "name": "चहचहाहट टोन"
+        "name": "चहचहाहट टोन",
+        "state": {
+          "1": "Tone 1",
+          "2": "Tone 2",
+          "3": "Tone 3"
+        }
       },
       "reminder_tone": {
-        "name": "अनुस्मारक टोन"
+        "name": "अनुस्मारक टोन",
+        "state": {
+          "1": "Tone 1",
+          "2": "Tone 2",
+          "3": "Tone 3"
+        }
       },
       "alarm_interval": {
         "name": "अलार्म अंतराल"
@@ -641,13 +662,25 @@
         "name": "डेटा रिपोर्टिंग अंतराल"
       },
       "temperature_unit": {
-        "name": "तापमान इकाई"
+        "name": "तापमान इकाई",
+        "state": {
+          "1": "Celsius",
+          "2": "Fahrenheit"
+        }
       },
       "radon_unit": {
-        "name": "रेडॉन यूनिट"
+        "name": "रेडॉन यूनिट",
+        "state": {
+          "1": "pCi/L",
+          "2": "Bq/m³"
+        }
       },
       "comfort_type": {
-        "name": "आराम के स्तर को अनुकूलित करें"
+        "name": "आराम के स्तर को अनुकूलित करें",
+        "state": {
+          "0": "Default",
+          "1": "Custom"
+        }
       },
       "led_brightness": {
         "name": "एलईडी चमक"
@@ -656,7 +689,12 @@
         "name": "स्वचालित प्रकाश अवधि"
       },
       "light_scene": {
-        "name": "प्रकाश दृश्य"
+        "name": "प्रकाश दृश्य",
+        "state": {
+          "1": "Motion Activated",
+          "2": "Dusk-to-Dawn",
+          "3": "Dusk-to-Dawn with Motion Alert"
+        }
       },
       "light_app_on_time": {
         "name": "ऐप समय पर"
@@ -686,10 +724,18 @@
         "name": "डिफ़ॉल्ट कोडेक"
       },
       "camera_motion_tracking_mode": {
-        "name": "हलचल का अनुसरण"
+        "name": "हलचल का अनुसरण",
+        "state": {
+          "0": "Motion Tracking",
+          "1": "Human Tracking"
+        }
       },
       "camera_night_vision_mode": {
-        "name": "रात्रि दृष्टि मोड"
+        "name": "रात्रि दृष्टि मोड",
+        "state": {
+          "0": "Infrared mode",
+          "1": "White light mode"
+        }
       },
       "camera_cooldown": {
         "name": "क्लाउड रिकॉर्डिंग का प्रतीक्षा अंतराल"

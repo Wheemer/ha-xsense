@@ -10,7 +10,10 @@
       "cannot_connect": "연결하지 못했습니다.",
       "invalid_auth": "잘못된 인증",
       "unknown": "예상치 못한 오류",
-      "house_required": "최소 하나의 집을 선택하세요."
+      "house_required": "최소 하나의 집을 선택하세요.",
+      "houses_missing": "A home previously selected for this entry no longer exists in this X-Sense account. Update the entry's homes, then sign in again.",
+      "mfa_not_supported": "This X-Sense account requires an additional sign-in challenge (such as MFA or a new password) that this integration cannot complete. Complete sign-in in the X-Sense app first, or use an account without additional verification.",
+      "password_unsupported_format": "The X-Sense app does not accept passwords with leading or trailing spaces or longer than 50 characters. Enter the password exactly as the X-Sense app accepts it."
     },
     "step": {
       "reauth_confirm": {
@@ -295,6 +298,9 @@
       },
       "motion": {
         "name": "모션"
+      },
+      "mailbox_alarm": {
+        "name": "Mailbox Alarm"
       }
     },
     "sensor": {
@@ -623,13 +629,28 @@
     },
     "select": {
       "alarm_tone": {
-        "name": "알람음"
+        "name": "알람음",
+        "state": {
+          "1": "Tone 1",
+          "2": "Tone 2",
+          "3": "Tone 3"
+        }
       },
       "chirp_tone": {
-        "name": "처프 톤"
+        "name": "처프 톤",
+        "state": {
+          "1": "Tone 1",
+          "2": "Tone 2",
+          "3": "Tone 3"
+        }
       },
       "reminder_tone": {
-        "name": "알림음"
+        "name": "알림음",
+        "state": {
+          "1": "Tone 1",
+          "2": "Tone 2",
+          "3": "Tone 3"
+        }
       },
       "alarm_interval": {
         "name": "알람 간격"
@@ -641,13 +662,25 @@
         "name": "데이터 보고 간격"
       },
       "temperature_unit": {
-        "name": "온도 단위"
+        "name": "온도 단위",
+        "state": {
+          "1": "Celsius",
+          "2": "Fahrenheit"
+        }
       },
       "radon_unit": {
-        "name": "라돈 단위"
+        "name": "라돈 단위",
+        "state": {
+          "1": "pCi/L",
+          "2": "Bq/m³"
+        }
       },
       "comfort_type": {
-        "name": "편안함 수준 사용자 정의"
+        "name": "편안함 수준 사용자 정의",
+        "state": {
+          "0": "Default",
+          "1": "Custom"
+        }
       },
       "led_brightness": {
         "name": "LED 밝기"
@@ -656,7 +689,12 @@
         "name": "자동 조명 지속 시간"
       },
       "light_scene": {
-        "name": "밝은 장면"
+        "name": "밝은 장면",
+        "state": {
+          "1": "Motion Activated",
+          "2": "Dusk-to-Dawn",
+          "3": "Dusk-to-Dawn with Motion Alert"
+        }
       },
       "light_app_on_time": {
         "name": "앱 온타임"
@@ -686,10 +724,18 @@
         "name": "기본 코덱"
       },
       "camera_motion_tracking_mode": {
-        "name": "움직임 추적"
+        "name": "움직임 추적",
+        "state": {
+          "0": "Motion Tracking",
+          "1": "Human Tracking"
+        }
       },
       "camera_night_vision_mode": {
-        "name": "야간 투시 모드"
+        "name": "야간 투시 모드",
+        "state": {
+          "0": "Infrared mode",
+          "1": "White light mode"
+        }
       },
       "camera_cooldown": {
         "name": "클라우드 녹화 대기 간격"

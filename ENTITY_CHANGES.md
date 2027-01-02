@@ -42,6 +42,37 @@ entities, attributes, and repair flows, or change availability/access.
   or a user with read access to the corresponding camera entity. The
   recordings panel itself remains admin-only.
 
+- **Camera and event entities** now follow device connectivity: an offline
+  camera or event source becomes unavailable instead of staying available
+  with a stale state, and cached camera thumbnails are bounded by age —
+  the thumbnail entity exposes `thumbnail_cached_at` / `thumbnail_age_seconds`
+  attributes so stale images are visible rather than silent.
+- **Alarm panel identity:** the SBS50/SBS0A alarm panel now uses the same
+  stable device identity and normalized unique ID format as other entities.
+  Existing registry entries are migrated automatically on upgrade (config
+  entry migration version 3); no manual re-adding is needed and the legacy
+  `{serial}_alarm` unique ID is renamed for you.
+- **Force-arm safety:** force-arming from the panel now asks for an explicit
+  confirmation, and a pending force-arm prompt expires after 60 seconds
+  instead of staying actionable indefinitely.
+- **SBS0A local availability** now subscribes to the correct SBS0A local
+  MQTT availability topic (previously the SBS50 topic shape was reused), so
+  SBS0A paired devices reflect local broker availability correctly.
+- **Sign-in errors:** passwords are no longer silently stripped or
+  truncated, and accounts that require an additional sign-in challenge
+  (MFA or a forced password change) fail with a specific
+  "additional sign-in challenge" error instead of a generic auth failure.
+- **Lights (SPL51, SSL51, SWL51, and light groups):** X-Sense lights are
+  exposed as a **Light Power** switch plus brightness/mode configuration
+  (Trigger Brightness, Standby Brightness, and the Light Scene select), not
+  as native Home Assistant `light` entities. The X-Sense protocol reports
+  no current-output brightness for these devices: the only brightness
+  values are the motion-trigger and standby levels (10-100%), which are
+  configuration, not the lamp's present brightness. Mapping them onto
+  Home Assistant's `light` brightness (0-255, settable while on) would
+  misreport state, so a native `light` platform is deliberately not
+  provided until the protocol exposes a real brightness state.
+
 ### 1.7.19 (pre-release line)
 
 - Multi-home setup and **Configure → Homes** selection (1.7.19-1, fixed for

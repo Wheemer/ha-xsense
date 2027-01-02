@@ -6,13 +6,13 @@ class XSenseForceArmPanel extends HTMLElement {
       this._language = language;
       this.loadTranslations(language);
     }
-    this.runAction();
+    this.prepareConfirmation();
   }
 
   connectedCallback() {
     this._connected = true;
     this.render();
-    this.runAction();
+    this.prepareConfirmation();
   }
 
   disconnectedCallback() {
@@ -56,26 +56,46 @@ class XSenseForceArmPanel extends HTMLElement {
     return text;
   }
 
-  async runAction() {
-    if (!this._connected || !this._hass || this._started) return;
+  // Parse the link and show an explicit confirmation screen. Opening the
+  // link must never call the force-arm service by itself: the user has to
+  // review the station/entity, the mode and the bypass warning, then click
+  // the confirmation button.
+  prepareConfirmation() {
+    if (!this._connected || !this._hass || this._started || this._prepared) return;
 
     const params = new URLSearchParams(window.location.hash.slice(1));
     const entityId = params.get("entity_id");
     const mode = params.get("mode");
+    this._entityId = entityId;
     this._mode = mode;
+    this._prepared = true;
     if (!entityId || !["Home", "Away"].includes(mode)) {
       this._status = "invalid";
       this.render();
       return;
     }
 
+    this._status = "confirm";
+    this.render();
+  }
+
+  // Backwards-compatible name: preparing the panel no longer runs the
+  // service call; only confirmAction() does, after an explicit click.
+  async runAction() {
+    this.prepareConfirmation();
+  }
+
+  async confirmAction() {
+    if (!this._connected || !this._hass || this._started) return;
+    if (this._status !== "confirm" || !this._entityId || !["Home", "Away"].includes(this._mode)) return;
+
     this._started = true;
     this._status = "pending";
     this.render();
     try {
       await this._hass.callService("xsense", "force_arm", {
-        entity_id: entityId,
-        mode,
+        entity_id: this._entityId,
+        mode: this._mode,
       });
       this._status = "submitted";
       this.render();
@@ -97,10 +117,16 @@ class XSenseForceArmPanel extends HTMLElement {
     this.setAttribute?.("lang", language);
     this.setAttribute?.("dir", /^(ar|fa|he)(-|$)/i.test(language) ? "rtl" : "ltr");
     const failed = ["invalid", "failed"].includes(this._status);
+    const confirming = this._status === "confirm";
     const title = this.text("services.force_arm.name") || "X-Sense";
     let message = this.text("services.force_arm.description");
     if (this._status === "invalid") {
       message = this.text("exceptions.force_arm_invalid_link.message");
+    } else if (confirming || this._status === "pending") {
+      const modeLabel = this._mode
+        ? this.text("selector.force_arm_mode.options." + this._mode.toLowerCase())
+        : "";
+      message += "\n" + (this._entityId || "") + (modeLabel ? " — " + modeLabel : "");
     } else if (this._status === "submitted") {
       // Service acceptance is not confirmation that the station is armed.
       message += " (" + this.text("selector.force_arm_mode.options." + this._mode.toLowerCase()) + ")";
@@ -116,17 +142,26 @@ class XSenseForceArmPanel extends HTMLElement {
         :host { display: block; min-height: 100%; background: var(--primary-background-color); color: var(--primary-text-color); }
         main { max-width: 560px; margin: 0 auto; padding: 48px 24px; text-align: center; overflow-wrap: anywhere; }
         h1 { font-size: 24px; letter-spacing: 0; margin: 0 0 16px; }
-        p { line-height: 1.5; margin: 0; color: ${failed ? "var(--error-color)" : "var(--secondary-text-color)"}; }
+        p { line-height: 1.5; margin: 0; white-space: pre-line; color: ${failed ? "var(--error-color)" : "var(--secondary-text-color)"}; }
         button { margin-top: 24px; border: 0; padding: 12px 20px; background: var(--primary-color); color: var(--text-primary-color); cursor: pointer; }
       </style>
       <main>
         <h1></h1>
         <p></p>
-        ${failed ? '<button type="button"></button>' : ""}
+        ${confirming ? '<button type="button" id="force-arm-confirm"></button>' : ""}
+        ${failed ? '<button type="button" id="force-arm-back"></button>' : ""}
       </main>`;
     this.querySelector("h1").textContent = title;
     this.querySelector("p").textContent = message;
-    const back = this.querySelector("button");
+    const confirm = this.querySelector("#force-arm-confirm");
+    if (confirm) {
+      const modeLabel = this._mode
+        ? this.text("selector.force_arm_mode.options." + this._mode.toLowerCase())
+        : "";
+      confirm.textContent = (this.text("services.force_arm.name") || "Force arm") + (modeLabel ? " " + modeLabel : "");
+      confirm.addEventListener("click", () => this.confirmAction());
+    }
+    const back = this.querySelector("#force-arm-back");
     if (back) {
       back.textContent = this._hass?.localize?.("ui.common.back") || "Back";
       back.addEventListener("click", () => window.history.back());

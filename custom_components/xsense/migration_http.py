@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import hashlib
+import json
 from copy import deepcopy
 from pathlib import Path
 
@@ -203,6 +204,53 @@ async def export_snapshot(hass, entry):
         raise MigrationError("Home Assistant configuration could not be read; check its YAML configuration") from error
 
 
+IMPORT_MAX_BYTES = 8 * 1024 * 1024
+IMPORT_MAX_DEVICES = 1000
+IMPORT_MAX_ENTITIES = 5000
+IMPORT_MAX_AUTOMATIONS = 500
+IMPORT_MAX_STRING = 4096
+IMPORT_MAX_DEPTH = 24
+
+
+def _check_import_depth(value, depth=0):
+    if depth > IMPORT_MAX_DEPTH:
+        raise MigrationError("Backup file is nested too deeply")
+    if isinstance(value, dict):
+        for item in value.values():
+            _check_import_depth(item, depth + 1)
+    elif isinstance(value, list):
+        for item in value:
+            _check_import_depth(item, depth + 1)
+
+
+def _validate_source_schema(source):
+    """Reject malformed backups with a client error before any use."""
+    _check_import_depth(source)
+    if not isinstance(source.get("settings", {}), dict):
+        raise MigrationError("Invalid backup settings")
+    for key, cap in (
+        ("devices", IMPORT_MAX_DEVICES),
+        ("entities", IMPORT_MAX_ENTITIES),
+        ("automations", IMPORT_MAX_AUTOMATIONS),
+        ("yaml_automations", IMPORT_MAX_AUTOMATIONS),
+    ):
+        records = source.get(key, [])
+        if not isinstance(records, list) or len(records) > cap:
+            raise MigrationError(f"Invalid backup {key}")
+        if any(not isinstance(record, dict) for record in records):
+            raise MigrationError(f"Invalid backup {key}")
+    customizations = source.get("yaml_customizations", {})
+    if not isinstance(customizations, dict) or len(customizations) > IMPORT_MAX_ENTITIES:
+        raise MigrationError("Invalid backup customizations")
+    for record in (*source.get("devices", []), *source.get("entities", [])):
+        for field in ("id", "entity_id", "unique_id", "device_id"):
+            value = record.get(field)
+            if value is not None and (
+                not isinstance(value, str) or len(value) > IMPORT_MAX_STRING
+            ):
+                raise MigrationError("Invalid backup record identifier")
+
+
 class MigrationView(HomeAssistantView):
     """Export, preview, and restore account options; registry edits use WS APIs."""
 
@@ -235,12 +283,28 @@ class MigrationView(HomeAssistantView):
     async def post(self, request):
         if EXPORT_ONLY:
             return self.json_message("This version only exports", 403)
-        if request.content_length and request.content_length > 8 * 1024 * 1024:
+        if request.content_length and request.content_length > IMPORT_MAX_BYTES:
             return self.json_message("Migration file too large", 413)
+        body = None
+        content = getattr(request, "content", None)
+        if callable(getattr(content, "iter_chunked", None)):
+            # Chunked uploads have no Content-Length: enforce the same cap
+            # while streaming instead of trusting a declared length.
+            raw = bytearray()
+            async for chunk in content.iter_chunked(64 * 1024):
+                raw.extend(chunk)
+                if len(raw) > IMPORT_MAX_BYTES:
+                    return self.json_message("Migration file too large", 413)
+            try:
+                body = json.loads(bytes(raw))
+            except ValueError:
+                return self.json_message("Choose a valid X-Sense backup file", 400)
         try:
-            body = await request.json()
+            if body is None:
+                body = await request.json()
             if not isinstance(body, dict) or not isinstance(body.get("source"), dict):
                 raise MigrationError("Choose a valid X-Sense backup file")
+            _validate_source_schema(body["source"])
             entry = self._entry(body["entry_id"])
             current = await snapshot(self.hass, entry)
             source = body["source"]

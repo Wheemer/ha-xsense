@@ -48,10 +48,10 @@ def legacy_alarm_snapshot(source, current, stations, occupied_entity_ids, *, sta
     """Plan restoration of known legacy SBS50 registry entries, not live controls."""
     result = {**current, "entities": list(current["entities"])}
     existing = {_entity_key(item) for item in current["entities"]}
-    old_devices = {item["id"]: item for item in source["devices"]}
     restorations = []
     from .entity import _serial_identity
     stable_device_ids = stable_device_ids or {}
+    old_devices = {item["id"]: item for item in source["devices"]}
     for old in source["entities"]:
         identity = _entity_key(old)
         if identity in existing or identity[0] != "alarm_control_panel":
@@ -150,7 +150,6 @@ def unprovided_entity_snapshot(source, current, occupied_entity_ids):
 
     result = {**current, "entities": list(current["entities"])}
     existing = {_entity_key(item) for item in current["entities"]}
-    old_devices = {item["id"]: item for item in source["devices"]}
     restorations = []
     for old in source["entities"]:
         identity = _entity_key(old)

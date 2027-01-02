@@ -1,6 +1,7 @@
 """XsenseMQTT is a MQTT client for the XSense server."""
 
 import asyncio
+import json
 import contextlib
 import logging
 from collections import defaultdict, deque
@@ -51,6 +52,54 @@ MAX_SUBSCRIBES_PER_CALL = 500
 MAX_UNSUBSCRIBES_PER_CALL = 500
 
 MAX_PACKETS_TO_READ = 1
+
+# Bound the inbound queue: a broker flood / retained storm must not grow
+# memory without limit or bury alarm messages behind stale telemetry.
+MAX_MESSAGE_QUEUE = 1000
+_QUEUE_OVERFLOW_LOG_INTERVAL = 60.0
+_PRIORITY_TOPIC_MARKERS = ("alarm", "event", "presence", "safenotice", "safe_notice", "safe-notice")
+
+
+def _topic_class(topic: str) -> str:
+    lowered = topic.lower()
+    for marker in ("alarm", "event", "presence", "shadow", "presence"):
+        if marker in lowered:
+            return marker
+    if "safenotice" in lowered or "safe_notice" in lowered:
+        return "event"
+    return "other"
+
+
+def _topic_hash(topic: str) -> str:
+    from hashlib import sha256
+
+    return sha256(topic.encode()).hexdigest()[:12]
+
+
+def _payload_summary(payload) -> tuple[list[str], int]:
+    """Return (payload keys, size) without ever exposing payload values."""
+    if payload is None:
+        return [], 0
+    raw = payload.encode() if isinstance(payload, str) else bytes(payload) if isinstance(payload, (bytes, bytearray)) else str(payload).encode()
+    keys: list[str] = []
+    try:
+        parsed = json.loads(raw)
+    except Exception:  # noqa: BLE001 - non-JSON payloads only report size.
+        parsed = None
+    if isinstance(parsed, dict):
+        keys = sorted(str(k) for k in parsed)
+    return keys, len(raw)
+
+
+def _is_coalescable_topic(topic: str) -> bool:
+    lowered = topic.lower()
+    return "shadow" in lowered or "/update" in lowered or "documents" in lowered
+
+
+def _is_priority_topic(topic: str) -> bool:
+    lowered = topic.lower()
+    return any(marker in lowered for marker in _PRIORITY_TOPIC_MARKERS)
+
 
 type SocketType = mqtt.WebsocketWrapper | Any
 type PublishPayloadType = str | bytes | int | float | None
@@ -107,6 +156,12 @@ class XSenseMQTT:
         self._max_reader_duration = 0.0
         self._max_dispatch_duration = 0.0
         self._max_message_queue = 0
+        self._queue_overflow_count = 0
+        self._queue_coalesced_count = 0
+        self._last_overflow_log_at: float | None = None
+        # Set on overflow/coalescing so the coordinator can tell consumers
+        # (via callback_diagnostics) that queued data may be stale.
+        self.message_data_stale = False
         self._debug_name = _redact_account_title(config_entry.title)
 
         self.connected = False
@@ -212,6 +267,9 @@ class XSenseMQTT:
             "max_dispatch_seconds": round(self._max_dispatch_duration, 6),
             "queued_messages": len(self._message_queue),
             "max_queued_messages": self._max_message_queue,
+            "queue_overflow_count": self._queue_overflow_count,
+            "queue_coalesced_count": self._queue_coalesced_count,
+            "message_data_stale": int(self.message_data_stale),
         }
 
     # unchanged / removed import
@@ -331,11 +389,14 @@ class XSenseMQTT:
             acknowledged = self._early_publish_mid == msg_info.mid
         finally:
             self._early_publish_mid = None
+        _keys, _size = _payload_summary(payload if isinstance(payload, (str, bytes, bytearray)) else str(payload))
         _LOGGER.debug(
-            "Transmitting%s message on %s: '%s', mid: %s, qos: %s",
+            "Transmitting%s message topic_hash=%s topic_class=%s payload_keys=%s payload_size=%s mid: %s, qos: %s",
             " retained" if retain else "",
-            topic,
-            payload,
+            _topic_hash(topic),
+            _topic_class(topic),
+            _keys,
+            _size,
             msg_info.mid,
             qos,
         )
@@ -585,9 +646,12 @@ class XSenseMQTT:
             call_back_name = msg_callback.args[0].__name__
         else:
             call_back_name = msg_callback.__name__
+        keys, size = _payload_summary(getattr(msg, "payload", None))
+        topic = getattr(msg, "topic", "")
         return (
-            f"Exception in {call_back_name} when handling msg on "
-            f"'{msg.topic}': '{msg.payload}'"  # type: ignore[str-bytes-safe]
+            f"Exception in {call_back_name} when handling msg "
+            f"topic_hash={_topic_hash(str(topic))} topic_class={_topic_class(str(topic))} "
+            f"payload_keys={keys} payload_size={size}"
         )
 
     @callback
@@ -817,11 +881,55 @@ class XSenseMQTT:
         if self.on_data is not None and not self._message_dispatch_stopped and not self._message_stopping_drains:
             # Keep application delivery separate from protocol handling and
             # yield between HA updates, including reentrant message arrivals.
-            self._message_queue.append((self.on_data, topic, msg.payload))
+            self._enqueue_message(topic, msg.payload)
             self._application_message_count += 1
             self._max_message_queue = max(self._max_message_queue, len(self._message_queue))
             if self._message_dispatch_handle is None:
                 self._message_dispatch_handle = self.loop.call_soon(self._async_dispatch_message)
+
+    def _note_queue_overflow(self) -> None:
+        self._queue_overflow_count += 1
+        self.message_data_stale = True
+        now = monotonic()
+        if self._last_overflow_log_at is None or now - self._last_overflow_log_at >= _QUEUE_OVERFLOW_LOG_INTERVAL:
+            self._last_overflow_log_at = now
+            _LOGGER.warning(
+                "X-Sense MQTT inbound queue overflow: dropped/coalesced messages "
+                "overflow_count=%s queue_size=%s max=%s; data may be stale",
+                self._queue_overflow_count,
+                len(self._message_queue),
+                MAX_MESSAGE_QUEUE,
+            )
+
+    def _enqueue_message(self, topic: str, payload) -> None:
+        """Enqueue with bound, shadow coalescing and alarm priority retention."""
+        priority = _is_priority_topic(topic)
+        if not priority and _is_coalescable_topic(topic):
+            # Coalesce superseded queued shadow/update messages for the same
+            # topic: only the newest shadow state matters. Other topics are
+            # distinct events and are never coalesced.
+            for idx, (_cb, queued_topic, _pl) in enumerate(self._message_queue):
+                if queued_topic == topic and not _is_priority_topic(queued_topic):
+                    self._message_queue[idx] = (self.on_data, topic, payload)
+                    self._queue_coalesced_count += 1
+                    self.message_data_stale = True
+                    return
+        if len(self._message_queue) >= MAX_MESSAGE_QUEUE:
+            # Drop the oldest non-priority message; never drop a queued
+            # alarm/event message to make room.
+            drop_idx = next(
+                (i for i, (_cb, qt, _pl) in enumerate(self._message_queue) if not _is_priority_topic(qt)),
+                None,
+            )
+            if drop_idx is None and not priority:
+                self._note_queue_overflow()
+                return
+            if drop_idx is None:
+                # Queue is all priority: drop oldest priority only for a new priority.
+                drop_idx = 0
+            del self._message_queue[drop_idx]
+            self._note_queue_overflow()
+        self._message_queue.append((self.on_data, topic, payload))
 
     async def async_drain_messages(self, *, stop_receiving: bool = False) -> None:
         """Wait for an active handler before draining, without nesting deliveries."""
@@ -870,7 +978,16 @@ class XSenseMQTT:
         self._message_dispatch_handle = None
         if self._message_dispatch_stopped or not self._message_queue:
             return
-        receive, topic, payload = self._message_queue.popleft()
+        # Alarm/event topics are dispatched ahead of queued telemetry.
+        priority_idx = next(
+            (i for i, (_cb, qt, _pl) in enumerate(self._message_queue) if _is_priority_topic(qt)),
+            None,
+        )
+        if priority_idx is not None:
+            receive, topic, payload = self._message_queue[priority_idx]
+            del self._message_queue[priority_idx]
+        else:
+            receive, topic, payload = self._message_queue.popleft()
         idle = self.loop.create_future()
         self._message_dispatch_idle = idle
         started = perf_counter()

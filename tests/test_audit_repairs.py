@@ -830,6 +830,19 @@ async def test_shutdown_joins_all_retirees_when_connect_is_cancelled(monkeypatch
     c.mqtt_servers = {"first": first, "second": second}
     parent = AsyncMock()
     monkeypatch.setattr(module.DataUpdateCoordinator, "async_shutdown", parent)
+    # Reconnect now builds and logs in the replacement client before it
+    # retires the old session's MQTT clients; stub that login so this test
+    # reaches the retirement phase it exercises.
+    c.hass = NS(config=NS(language="en"))
+    monkeypatch.setattr(
+        module,
+        "AsyncXSense",
+        lambda *a, **k: NS(
+            enabled_house_ids=None, cloud_excluded_children={}, close=AsyncMock()
+        ),
+    )
+    monkeypatch.setattr(module, "async_get_clientsession", lambda hass: object())
+    monkeypatch.setattr(module, "_async_init_and_login", AsyncMock())
     connect = asyncio.create_task(c._connect())
     await asyncio.wait_for(started.wait(), 2)
     shutdown = asyncio.create_task(c.async_shutdown())

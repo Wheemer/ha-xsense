@@ -19,7 +19,7 @@ from pycognito import AWSSRP
 from .aws_signer import get_global_time_offset, set_global_time_offset
 from .entity import Entity
 from .entity_map import entities
-from .exceptions import APIFailure, AuthFailed, SessionExpired
+from .exceptions import APIFailure, AuthFailed, SessionExpired, UnsupportedChallenge
 from .house import House
 from .station import Station
 
@@ -221,6 +221,10 @@ class XSenseBase:
         except BotoCoreError as e:
             raise APIFailure(f'Cognito connection failed: {e}') from e
 
+        challenge_name = response.get('ChallengeName')
+        if challenge_name and challenge_name != 'PASSWORD_VERIFIER':
+            raise UnsupportedChallenge(challenge_name)
+
         self.userid = response['ChallengeParameters']['USERNAME']
 
         challenge_response = aws_srp.process_challenge(response["ChallengeParameters"], auth_params)
@@ -239,6 +243,8 @@ class XSenseBase:
                 **challenge_options,
             )
 
+            if 'AuthenticationResult' not in response:
+                raise UnsupportedChallenge(response.get('ChallengeName'))
             auth_result = response['AuthenticationResult']
             # The app clears its Cognito Identity cache whenever its user
             # session is replaced, before using the new ID token.
@@ -446,12 +452,19 @@ class XSenseBase:
 
     def _refresh_request(self):
         url = f'https://cognito-idp.{self.region}.amazonaws.com'
+        auth_parameters = {"REFRESH_TOKEN": self.refresh_token}
+        if self.clientsecret and self.clientid:
+            # Mirror login: SECRET_HASH is the HMAC of the Cognito username
+            # (the server-returned USERNAME from the SRP challenge, falling
+            # back to the login name) plus the client id, keyed by the client
+            # secret. Never send the raw decoded secret itself.
+            identity = self.userid or self.username or ""
+            auth_parameters["SECRET_HASH"] = self.generate_hash(
+                identity + self.clientid
+            )
         data = {
             "AuthFlow": "REFRESH_TOKEN_AUTH",
-            "AuthParameters": {
-                "REFRESH_TOKEN": self.refresh_token,
-                "SECRET_HASH": self.clientsecret.decode()
-            },
+            "AuthParameters": auth_parameters,
             "ClientId": self.clientid,
             "UserContextData": {}
         }

@@ -48,6 +48,38 @@ WIFI_DRILL_MODELS = WIFI_SMOKE_DRILL_MODELS | WIFI_COMBO_DRILL_MODELS | {"XCG0A-
 STATION_DRILL_MODELS = STATION_SMOKE_DRILL_MODELS | STATION_CO_DRILL_MODELS | STATION_COMBO_DRILL_MODELS
 XC0M_HISTORY_REFRESH_TIMEOUT = 10
 
+# Cloud API discipline: aiohttp's default total timeout is five minutes,
+# which lets one stalled request hold a coordinator refresh for minutes.
+# Commands and state reads use a short explicit timeout (matching the
+# coordinator's 30s inventory-refresh discipline); history/media calls go
+# through the same per-call helpers, so each paged request is bounded too.
+API_TIMEOUT = aiohttp.ClientTimeout(total=30, connect=10, sock_connect=10)
+HISTORY_TIMEOUT = aiohttp.ClientTimeout(total=60, connect=10, sock_connect=10)
+SHADOW_TIMEOUT = aiohttp.ClientTimeout(total=30, connect=10, sock_connect=10)
+# JSON API/shadow payloads are small state documents; anything larger is a
+# broken or hostile upstream, not state we can parse.
+MAX_JSON_RESPONSE_BYTES = 2 * 1024 * 1024
+MAX_HISTORY_RESPONSE_BYTES = 8 * 1024 * 1024
+MAX_THUMBNAIL_BYTES = 10 * 1024 * 1024
+
+
+def _check_response_size(response, limit: int, service: str) -> None:
+    """Reject oversized JSON responses before parsing them."""
+    content_length = getattr(response, "content_length", None)
+    if isinstance(content_length, int) and content_length > limit:
+        raise APIFailure(
+            f"{service} response too large: HTTP {getattr(response, 'status', 'unknown')}"
+        )
+
+
+async def _response_json(response, service: str, *, limit: int = MAX_JSON_RESPONSE_BYTES):
+    """Read a JSON response with a size cap, raising APIFailure on excess."""
+    _check_response_size(response, limit, service)
+    try:
+        return await response.json()
+    except (ValueError, aiohttp.ContentTypeError) as error:
+        raise APIFailure(f"Cannot understand {service} response") from error
+
 
 def _station_drill_firmware_supported(station: Station) -> bool:
     firmware = str(station.data.get("sw") or "")
@@ -57,10 +89,7 @@ def _station_drill_firmware_supported(station: Station) -> bool:
 
 
 async def _response_object(response, service: str) -> dict:
-    try:
-        value = await response.json()
-    except (ValueError, aiohttp.ContentTypeError) as error:
-        raise APIFailure(f"Cannot understand {service} response") from error
+    value = await _response_json(response, service)
     if not isinstance(value, dict):
         raise APIFailure(f"Cannot understand {service} response")
     return value
@@ -621,6 +650,7 @@ class AsyncXSense(XSenseBase):
     @asynccontextmanager
     async def _shadow_request(self, method: str, url: str, **kwargs):
         """Open an AWS IoT shadow request with a narrow IPv4 fallback."""
+        kwargs.setdefault("timeout", SHADOW_TIMEOUT)
         async with AsyncExitStack() as stack:
             session = await self._get_session()
             try:
@@ -683,13 +713,11 @@ class AsyncXSense(XSenseBase):
                 "appCode": self.APPCODE,
             },
             headers=headers,
+            timeout=API_TIMEOUT,
         ) as response:
             self._lastres = response
 
-            try:
-                data = await response.json()
-            except (ValueError, aiohttp.ContentTypeError) as ex:
-                raise APIFailure("Cannot understand X-Sense API response") from ex
+            data = await _response_json(response, "X-Sense API")
             if not isinstance(data, dict):
                 raise APIFailure("Cannot understand X-Sense API response")
 
@@ -742,6 +770,7 @@ class AsyncXSense(XSenseBase):
             f"{self.API}/app",
             json=self._signed_body(kwargs, code),
             headers={"Authorization": self.access_token},
+            timeout=HISTORY_TIMEOUT,
         ) as response:
             self._lastres = response
             data = await _response_object(response, "X-Sense AI service")
@@ -1431,6 +1460,7 @@ class AsyncXSense(XSenseBase):
             f"{self.IPC_API}/ipc",
             json=self._signed_body(kwargs, code, ipc=True),
             headers={"Authorization": self.access_token},
+            timeout=API_TIMEOUT,
         ) as response:
             self._lastres = response
             data = await _response_object(response, "X-Sense IPC")
@@ -1496,6 +1526,7 @@ class AsyncXSense(XSenseBase):
                 "Authorization": addx_session["token"],
                 "Content-Type": "application/json",
             },
+            timeout=HISTORY_TIMEOUT,
         ) as response:
             self._lastres = response
             result = await _response_object(response, "X-Sense ADDX")
@@ -1615,6 +1646,21 @@ class AsyncXSense(XSenseBase):
         }
         return result
 
+    async def _shadow_response_object(self, response, service: str) -> dict:
+        """Validate a shadow response before it is parsed as state.
+
+        A 404 keeps the historical return-the-body behaviour because callers
+        check ``_lastres.status`` and skip missing shadow pages; every other
+        error status, an oversized body, or a non-object payload is an
+        APIFailure carrying only the HTTP status.
+        """
+        if response.status >= 400 and response.status != 404:
+            raise APIFailure(f"Unable to retrieve {service} data: HTTP {response.status}")
+        value = await _response_json(response, service)
+        if not isinstance(value, dict):
+            raise APIFailure(f"Cannot understand {service} response")
+        return value
+
     async def get_house(self, house: House, page: str, *, _retry: bool = True):
         if self._aws_token_expiring():
             await self.load_aws()
@@ -1627,7 +1673,7 @@ class AsyncXSense(XSenseBase):
                 self._apply_clock_skew_from_response(response)
                 await self.load_aws()
                 return await self.get_house(house, page, _retry=False)
-            return await response.json()
+            return await self._shadow_response_object(response, "house shadow")
 
     async def get_thing(self, station: Station, page: str, *, _retry: bool = True):
         if self._aws_token_expiring():
@@ -1641,7 +1687,7 @@ class AsyncXSense(XSenseBase):
                 self._apply_clock_skew_from_response(response)
                 await self.load_aws()
                 return await self.get_thing(station, page, _retry=False)
-            return await response.json()
+            return await self._shadow_response_object(response, "thing shadow")
 
     async def do_thing(
         self, station: Station, page: str, data: dict, *, _retry: bool = True
@@ -1666,11 +1712,15 @@ class AsyncXSense(XSenseBase):
                 await self.load_aws()
                 return await self.do_thing(station, page, data, _retry=False)
             if response.status >= 400:
-                text = await response.text()
+                # Never embed the raw upstream body: it can contain account
+                # or device data. Status alone identifies the failure.
                 raise APIFailure(
-                    f"Unable to update thing shadow: {response.status}/{text}"
+                    f"Unable to update thing shadow: HTTP {response.status}"
                 )
-            return await response.json()
+            value = await _response_json(response, "thing shadow")
+            if not isinstance(value, dict):
+                raise APIFailure("Cannot understand thing shadow response")
+            return value
 
     async def login(self, username, password):
         await asyncio.get_running_loop().run_in_executor(
@@ -1681,9 +1731,14 @@ class AsyncXSense(XSenseBase):
     async def refresh(self):
         url, data, headers = self._refresh_request()
         session = await self._get_session()
-        async with session.post(url, json=data, headers=headers) as response:
+        async with session.post(
+            url, json=data, headers=headers, timeout=API_TIMEOUT
+        ) as response:
             self._lastres = response
+            _check_response_size(response, MAX_JSON_RESPONSE_BYTES, "Cognito refresh")
             text = await response.text()
+            if len(text) > MAX_JSON_RESPONSE_BYTES:
+                raise APIFailure("Cognito refresh response too large")
             try:
                 data = json.loads(text)
             except (ValueError, TypeError) as ex:
@@ -2028,11 +2083,18 @@ class AsyncXSense(XSenseBase):
         session = await self._get_session()
         for thumbnail_url in thumbnail_urls:
             try:
-                async with session.get(thumbnail_url) as response:
+                async with session.get(
+                    thumbnail_url, timeout=HISTORY_TIMEOUT
+                ) as response:
                     self._lastres = response
                     if response.status >= 400:
                         continue
+                    content_length = getattr(response, "content_length", None)
+                    if isinstance(content_length, int) and content_length > MAX_THUMBNAIL_BYTES:
+                        continue
                     image = await response.read()
+                    if len(image) > MAX_THUMBNAIL_BYTES:
+                        continue
             except (TimeoutError, aiohttp.ClientError):
                 continue
             if image:
@@ -2586,9 +2648,8 @@ class AsyncXSense(XSenseBase):
                         LOGGER.debug("Optional server alarm settings unavailable")
                 return
 
-            text = await self._lastres.text()
             raise APIFailure(
-                f"Unable to retrieve station data: {self._lastres.status}/{text}"
+                f"Unable to retrieve station data: HTTP {self._lastres.status}"
             )
 
     async def refresh_xcg_night_mode(self, station: Station) -> dict:
@@ -2673,9 +2734,8 @@ class AsyncXSense(XSenseBase):
                 break
 
             else:
-                text = await self._lastres.text()
                 raise APIFailure(
-                    f"Unable to retrieve station data: {self._lastres.status}/{text}"
+                    f"Unable to retrieve station data: HTTP {self._lastres.status}"
                 )
 
         children = tuple(
@@ -3006,7 +3066,7 @@ class AsyncXSense(XSenseBase):
 
         if station.type not in {"SBS50", "SBS0A"}:
             raise XSenseError("Local MQTT provisioning requires SBS50 or SBS0A")
-        from .device_capability import hub_supports_ha_firmware, station_firmware_version_code
+        from .device_capability import station_firmware_version_code
 
         minimum = "1.0.0" if station.type == "SBS0A" else "1.7.0"
         min_code = 100 if station.type == "SBS0A" else 170

@@ -60,8 +60,8 @@ def test_entity_diagnostics_keeps_only_functional_state_data():
     }
     assert "serial_number" not in diagnostics
     assert diagnostics["data"] == {
-        "ip": "192.0.2.10",
-        "ipAddress": "192.0.2.11",
+        "ip": "**REDACTED**",
+        "ipAddress": "**REDACTED**",
         "isLifeEnd": "0",
         "sensorStatus": "0",
         "wifiRSSI": -55,
@@ -142,11 +142,11 @@ def test_entity_diagnostics_retains_metadata_removed_from_entities():
         "category": "XS01-WX",
         "safeMode": "Disarmed",
         "timeZoneEnabled": 0,
-        "zoneName": "Kitchen",
+        "zoneName": "**REDACTED**",
     }
 
 
-def test_entity_diagnostics_keeps_camera_stream_urls_for_troubleshooting():
+def test_entity_diagnostics_reduces_camera_stream_urls_to_scheme_only():
     entity = SimpleNamespace(
         type="XCO1-MR",
         entity_type="DEVICE",
@@ -168,9 +168,9 @@ def test_entity_diagnostics_keeps_camera_stream_urls_for_troubleshooting():
 
     assert diagnostics["communication"]["local_runtime_candidate"] is False
     assert diagnostics["data"] == {
-        "cameraAudioUrl": "https://example.test/audio.m3u8",
+        "cameraAudioUrl": "https://…",
         "cameraLiveProtocol": "webrtc",
-        "cameraLiveUrl": "webrtc://camera",
+        "cameraLiveUrl": "webrtc://…",
         "firmwareStatus": 0,
         "liveAudioToggleOn": 1,
         "supportLiveAudio": None,

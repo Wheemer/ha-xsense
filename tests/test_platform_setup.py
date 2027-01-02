@@ -1400,7 +1400,7 @@ def test_ai_notification_blueprint_exposes_safe_event_variables():
     notification_data = direct_url_action["data"]
 
     assert variables["xsense_event_entity"] == "ai_detection_event"
-    assert variables["xsense_blueprint_version"] == 10
+    assert variables["xsense_blueprint_version"] == 11
     assert variables["xsense_include_recording_link"] == "include_recording_link"
     assert variables["xsense_include_snapshot_link"] == "include_snapshot_link"
     assert "trigger.event.data" in variables["xsense_event_data"]
@@ -1445,7 +1445,7 @@ def test_ai_notification_blueprint_exposes_safe_event_variables():
     assert "data" not in plain_notification_action
     assert len(blueprint["actions"]) == 2
     assert "xsense_event_entity_id" in entity_guard["value_template"]
-    assert len(choose_action["choose"]) == 4
+    assert len(choose_action["choose"]) == 5
     assert "default" not in choose_action
     assert "actions" not in blueprint["blueprint"]["input"]
     assert "keeps mobile push delivery reliable" in blueprint["blueprint"]["description"]
@@ -2117,8 +2117,12 @@ def test_force_arm_panel_calls_authenticated_entity_action():
     )
 
     assert 'callService("xsense", "force_arm"' in source
-    assert "entity_id: entityId" in source
-    assert "mode," in source
+    assert "entity_id: this._entityId" in source
+    assert "mode: this._mode" in source
+    # Opening the panel must not call the service: only the explicit
+    # confirmation action may.
+    assert "confirmAction" in source
+    assert "prepareConfirmation" in source
     assert "/api/xsense/force-arm" not in source
     assert "authSig" not in source
 

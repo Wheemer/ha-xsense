@@ -28,6 +28,8 @@ from .const import (
     DEFAULT_RECORDING_MEDIA_CLIPS_ORDER,
     DEFAULT_RECORDING_MEDIA_DAYS_ORDER,
     DOMAIN,
+    HLS_MAX_RESOURCES_PER_PLAYLIST,
+    HLS_MAX_TOKENS_PER_ENTRY,
     LOGGER,
     RECORDING_PLAYBACK_SESSION_TTL_SECONDS,
 )
@@ -70,6 +72,21 @@ from .recordings_media import (
 )
 
 HLS_SEGMENT_TOKEN_TTL = RECORDING_PLAYBACK_SESSION_TTL_SECONDS
+MEDIA_RESPONSE_HEADERS = {
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff",
+}
+# Only media types a recording, thumbnail, or HLS resource can legitimately
+# be. Anything else an upstream returns (e.g. text/html from a compromised
+# or misbehaving server) is served as opaque bytes, never same-origin HTML.
+ALLOWED_PROXY_CONTENT_TYPES = {
+    "application/vnd.apple.mpegurl",
+    "application/x-mpegurl",
+    "application/mpegurl",
+    "application/mp4",
+    "application/octet-stream",
+}
+ALLOWED_PROXY_CONTENT_PREFIXES = ("video/", "audio/", "image/")
 PROXY_RESOURCE_MAX_BYTES = 64 * 1024 * 1024
 PROXY_RESOURCE_TIMEOUT_SECONDS = 60
 PROXY_RESOURCE_CONCURRENCY = 4
@@ -490,7 +507,7 @@ class XSenseRecordingsPanelPlaybackView(http.HomeAssistantView):
             )
             return web.FileResponse(
                 output_path,
-                headers={"Cache-Control": "private, max-age=3600"},
+                headers=dict(MEDIA_RESPONSE_HEADERS),
             )
         if not url:
             LOGGER.debug(
@@ -615,7 +632,7 @@ class XSenseRecordingsHlsSegmentView(http.HomeAssistantView):
                 {"filename": _log_safe_str(filename, 160)},
             )
             raise web.HTTPNotFound(reason="X-Sense HLS segment is not ready")
-        headers = {"Cache-Control": "private, max-age=3600"}
+        headers = dict(MEDIA_RESPONSE_HEADERS)
         if path.suffix.lower() in {".m3u8", ".m3u"}:
             parent = Path(filename).parent.as_posix()
             segment_base = f"/api/{DOMAIN}/recordings/hls/{token}"
@@ -686,7 +703,10 @@ class XSenseRecordingsPanelThumbnailView(http.HomeAssistantView):
             return web.Response(
                 body=payload,
                 content_type=_normalized_content_type(content_type, final_url),
-                headers={"Cache-Control": "private, max-age=300"},
+                headers={
+                    "Cache-Control": "private, max-age=300",
+                    "X-Content-Type-Options": "nosniff",
+                },
             )
         output_path = _clip_thumbnail_cache_path(clip)
         source = XSenseRecordingsMediaSource(self.hass)
@@ -706,7 +726,7 @@ class XSenseRecordingsPanelThumbnailView(http.HomeAssistantView):
             )
             return web.FileResponse(
                 output_path,
-                headers={"Cache-Control": "private, max-age=3600"},
+                headers=dict(MEDIA_RESPONSE_HEADERS),
             )
         LOGGER.debug(
             "X-Sense recordings panel thumbnail not ready: %s",
@@ -910,6 +930,22 @@ def _resolve_hls_segment_path(root: Path, filename: str) -> Path:
     return path
 
 
+def _enforce_hls_token_cap(tokens: dict, entry_id: str | None) -> None:
+    """Reject new playback tokens beyond the per-entry live-token cap."""
+    now = monotonic()
+    live = sum(
+        1
+        for data in tokens.values()
+        if isinstance(data, dict)
+        and float(data.get("expires", 0)) > now
+        and data.get("entry_id") == entry_id
+    )
+    if live >= HLS_MAX_TOKENS_PER_ENTRY:
+        raise web.HTTPTooManyRequests(
+            reason="Too many active X-Sense recording playback sessions"
+        )
+
+
 def _create_hls_segment_token(
     hass: HomeAssistant, root: Path, entry_id: str | None = None
 ) -> str:
@@ -919,6 +955,7 @@ def _create_hls_segment_token(
     for token, data in list(tokens.items()):
         if float(data.get("expires", 0)) <= now:
             tokens.pop(token, None)
+    _enforce_hls_token_cap(tokens, entry_id)
     token = secrets.token_urlsafe(24)
     tokens[token] = {
         "root": root,
@@ -952,6 +989,7 @@ async def _async_create_hls_proxy_session(
     for stale_token, data in list(tokens.items()):
         if not isinstance(data, dict) or float(data.get("expires", 0)) <= now:
             tokens.pop(stale_token, None)
+    _enforce_hls_token_cap(tokens, str(clip.get("entry_id") or ""))
     token = secrets.token_urlsafe(24)
     proxy: dict[str, Any] = {
         "mode": "proxy",
@@ -1010,6 +1048,8 @@ def _add_hls_proxy_resource(
     existing = lookup.get(lookup_key)
     if isinstance(existing, str) and existing in resources:
         return existing
+    if len(resources) >= HLS_MAX_RESOURCES_PER_PLAYLIST:
+        raise RuntimeError("X-Sense HLS playlist has too many resources")
     resource_number = int(proxy.get("next_resource") or 0)
     proxy["next_resource"] = resource_number + 1
     suffix = Path(urlparse(url).path).suffix.lower()
@@ -1161,7 +1201,10 @@ async def _async_hls_proxy_resource_response(
     return web.Response(
         body=payload,
         content_type=_normalized_content_type(content_type, final_url),
-        headers={"Cache-Control": "private, max-age=300"},
+        headers={
+            "Cache-Control": "private, max-age=300",
+            "X-Content-Type-Options": "nosniff",
+        },
     )
 
 
@@ -1196,12 +1239,16 @@ async def _async_fetch_proxy_resource(
 
 
 def _normalized_content_type(content_type: str, url: str) -> str:
-    """Return a valid response MIME type for an upstream HLS resource."""
+    """Return an allowlisted response MIME type for an upstream resource."""
     normalized = str(content_type or "").split(";", 1)[0].strip().lower()
-    if normalized:
+    if not normalized:
+        guessed, _encoding = mimetypes.guess_type(urlparse(url).path)
+        normalized = (guessed or "").strip().lower()
+    if normalized in ALLOWED_PROXY_CONTENT_TYPES or normalized.startswith(
+        ALLOWED_PROXY_CONTENT_PREFIXES
+    ):
         return normalized
-    guessed, _encoding = mimetypes.guess_type(urlparse(url).path)
-    return guessed or "application/octet-stream"
+    return "application/octet-stream"
 
 
 def _hls_proxy_upstream_url(base_url: str, value: str) -> str:

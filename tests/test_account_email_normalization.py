@@ -75,7 +75,7 @@ async def test_duplicate_account_is_not_created_for_different_casing(tmp_path, m
 @pytest.mark.parametrize("source", ["reauth", "reconfigure"])
 @pytest.mark.parametrize("existing", ["steve@example.com", " Steve@Example.com "])
 async def test_credential_updates_match_existing_case_insensitively(tmp_path, monkeypatch, source, existing):
-    hass, flow, entry, validate, _ = await make_flow(tmp_path, monkeypatch, source, existing)
+    hass, flow, entry, validate, list_houses = await make_flow(tmp_path, monkeypatch, source, existing)
     identity = entry.entry_id
     update = Mock(wraps=hass.config_entries.async_update_entry)
     monkeypatch.setattr(hass.config_entries, "async_update_entry", update)
@@ -87,7 +87,9 @@ async def test_credential_updates_match_existing_case_insensitively(tmp_path, mo
         assert entry.data == {"email": "steve@example.com", "password": "new-fixture"}
         assert entry.options == {"backup_panel_enabled": True}
         assert update.call_count == 1
-        validate.assert_awaited_once_with(hass, "steve@example.com", "new-fixture")
+        # Reauth/reconfigure validate via the house-listing call so the
+        # previously selected homes can be checked in the same login.
+        list_houses.assert_awaited_once_with(hass, "steve@example.com", "new-fixture")
     finally:
         await hass.async_stop(force=True)
 

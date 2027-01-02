@@ -62,6 +62,7 @@ Dieses Repository enthält die Home Assistant-Integration für X-Sense-Geräte. 
 - Supported device actions and controls include test, mute, fire drill, camera wake, LED light, reminders, alarm/PIR toggles, and volume settings when the X-Sense app reports support.
 - SKP0A keypad code submissions are exposed as Home Assistant events for automations.
 - X-Sense timestamp fields are shown as readable Home Assistant date/time sensors.
+- X-Sense lights (SPL51, SSL51, SWL51, light groups) are exposed as a Light Power switch with Trigger/Standby Brightness numbers and a Light Scene select, not as native `light` entities: the protocol reports no current-output brightness (only motion-trigger and standby configuration levels), so a Home Assistant `light` brightness mapping would misreport state. See `ENTITY_CHANGES.md`.
 
 ### Available Languages / Verfügbare Sprachen:
 

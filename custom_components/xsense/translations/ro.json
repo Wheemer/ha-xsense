@@ -10,7 +10,10 @@
       "cannot_connect": "Nu s-a putut conecta",
       "invalid_auth": "Autentificare nevalidă",
       "unknown": "Eroare neașteptată",
-      "house_required": "Selectați cel puțin o locuință."
+      "house_required": "Selectați cel puțin o locuință.",
+      "houses_missing": "A home previously selected for this entry no longer exists in this X-Sense account. Update the entry's homes, then sign in again.",
+      "mfa_not_supported": "This X-Sense account requires an additional sign-in challenge (such as MFA or a new password) that this integration cannot complete. Complete sign-in in the X-Sense app first, or use an account without additional verification.",
+      "password_unsupported_format": "The X-Sense app does not accept passwords with leading or trailing spaces or longer than 50 characters. Enter the password exactly as the X-Sense app accepts it."
     },
     "step": {
       "reauth_confirm": {
@@ -295,6 +298,9 @@
       },
       "motion": {
         "name": "Mișcare"
+      },
+      "mailbox_alarm": {
+        "name": "Mailbox Alarm"
       }
     },
     "sensor": {
@@ -623,13 +629,28 @@
     },
     "select": {
       "alarm_tone": {
-        "name": "Ton de alarmă"
+        "name": "Ton de alarmă",
+        "state": {
+          "1": "Tone 1",
+          "2": "Tone 2",
+          "3": "Tone 3"
+        }
       },
       "chirp_tone": {
-        "name": "Tonul de ciripit"
+        "name": "Tonul de ciripit",
+        "state": {
+          "1": "Tone 1",
+          "2": "Tone 2",
+          "3": "Tone 3"
+        }
       },
       "reminder_tone": {
-        "name": "Ton de memento"
+        "name": "Ton de memento",
+        "state": {
+          "1": "Tone 1",
+          "2": "Tone 2",
+          "3": "Tone 3"
+        }
       },
       "alarm_interval": {
         "name": "Interval de alarmă"
@@ -641,13 +662,25 @@
         "name": "Interval de raportare a datelor"
       },
       "temperature_unit": {
-        "name": "Unitate de temperatură"
+        "name": "Unitate de temperatură",
+        "state": {
+          "1": "Celsius",
+          "2": "Fahrenheit"
+        }
       },
       "radon_unit": {
-        "name": "Unitatea de radon"
+        "name": "Unitatea de radon",
+        "state": {
+          "1": "pCi/L",
+          "2": "Bq/m³"
+        }
       },
       "comfort_type": {
-        "name": "Personalizați nivelurile de confort"
+        "name": "Personalizați nivelurile de confort",
+        "state": {
+          "0": "Default",
+          "1": "Custom"
+        }
       },
       "led_brightness": {
         "name": "Luminozitate LED"
@@ -656,7 +689,12 @@
         "name": "Durata automată a luminii"
       },
       "light_scene": {
-        "name": "Scenă de lumină"
+        "name": "Scenă de lumină",
+        "state": {
+          "1": "Motion Activated",
+          "2": "Dusk-to-Dawn",
+          "3": "Dusk-to-Dawn with Motion Alert"
+        }
       },
       "light_app_on_time": {
         "name": "Aplicația la timp"
@@ -686,10 +724,18 @@
         "name": "Codec implicit"
       },
       "camera_motion_tracking_mode": {
-        "name": "Urmărirea mișcării"
+        "name": "Urmărirea mișcării",
+        "state": {
+          "0": "Motion Tracking",
+          "1": "Human Tracking"
+        }
       },
       "camera_night_vision_mode": {
-        "name": "Mod de vedere nocturnă"
+        "name": "Mod de vedere nocturnă",
+        "state": {
+          "0": "Infrared mode",
+          "1": "White light mode"
+        }
       },
       "camera_cooldown": {
         "name": "Pauză între înregistrări în cloud"

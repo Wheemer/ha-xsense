@@ -19,6 +19,7 @@ from homeassistant.const import (
     PERCENTAGE,
     SIGNAL_STRENGTH_DECIBELS_MILLIWATT,
     EntityCategory,
+    UnitOfRadiationConcentration,
     UnitOfTemperature,
 )
 from homeassistant.core import HomeAssistant, callback
@@ -105,11 +106,6 @@ def rf_level(device: Entity) -> str | None:
 
 def data_value(key: str) -> Callable[[Entity], StateType]:
     """Return a value function for a X-Sense data key."""
-    return lambda entity: entity.data.get(key)
-
-
-def optional_data_value(key: str) -> Callable[[Entity], StateType]:
-    """Return an optional value function for late-reporting X-Sense data."""
     return lambda entity: entity.data.get(key)
 
 
@@ -273,7 +269,7 @@ _ALL_SENSORS: tuple[XSenseSensorEntityDescription, ...] = (
         state_class=SensorStateClass.MEASUREMENT,
         entity_category=EntityCategory.DIAGNOSTIC,
         exists_fn=has_data_or_sbs50("wifiRSSI"),
-        value_fn=optional_data_value("wifiRSSI"),
+        value_fn=data_value("wifiRSSI"),
     ),
     XSenseSensorEntityDescription(
         key="wifi_ssid",
@@ -281,7 +277,7 @@ _ALL_SENSORS: tuple[XSenseSensorEntityDescription, ...] = (
         entity_category=EntityCategory.DIAGNOSTIC,
         icon="mdi:access-point-network",
         exists_fn=has_data_or_sbs50("ssid"),
-        value_fn=optional_data_value("ssid"),
+        value_fn=data_value("ssid"),
     ),
     XSenseSensorEntityDescription(
         key="wifi_sw",
@@ -289,7 +285,7 @@ _ALL_SENSORS: tuple[XSenseSensorEntityDescription, ...] = (
         entity_category=EntityCategory.DIAGNOSTIC,
         icon="mdi:chip",
         exists_fn=lambda device: "wifi_sw" in device.data,
-        value_fn=optional_data_value("wifi_sw"),
+        value_fn=data_value("wifi_sw"),
     ),
     XSenseSensorEntityDescription(
         key="ip",
@@ -297,7 +293,7 @@ _ALL_SENSORS: tuple[XSenseSensorEntityDescription, ...] = (
         entity_category=EntityCategory.DIAGNOSTIC,
         icon="mdi:ip-network-outline",
         exists_fn=has_data_or_sbs50("ip"),
-        value_fn=optional_data_value("ip"),
+        value_fn=data_value("ip"),
     ),
     XSenseSensorEntityDescription(
         key="co",
@@ -305,7 +301,7 @@ _ALL_SENSORS: tuple[XSenseSensorEntityDescription, ...] = (
         native_unit_of_measurement=UNIT_PARTS_PER_MILLION,
         device_class=SensorDeviceClass.CO,
         state_class=SensorStateClass.MEASUREMENT,
-        value_fn=optional_data_value("coPpm"),
+        value_fn=data_value("coPpm"),
         exists_fn=lambda device: "coPpm" in device.data or co_device(device),
     ),
     XSenseSensorEntityDescription(
@@ -323,7 +319,7 @@ _ALL_SENSORS: tuple[XSenseSensorEntityDescription, ...] = (
         entity_category=EntityCategory.DIAGNOSTIC,
         state_class=SensorStateClass.MEASUREMENT,
         icon="mdi:molecule-co",
-        value_fn=optional_data_value("coLevel"),
+        value_fn=data_value("coLevel"),
         exists_fn=lambda device: "coLevel" in device.data or co_device(device),
     ),
     XSenseSensorEntityDescription(
@@ -337,10 +333,11 @@ _ALL_SENSORS: tuple[XSenseSensorEntityDescription, ...] = (
     XSenseSensorEntityDescription(
         key="radon",
         translation_key="radon",
-        native_unit_of_measurement="Bq/m³",
+        device_class=SensorDeviceClass.RADON,
+        native_unit_of_measurement=UnitOfRadiationConcentration.BECQUEREL_PER_CUBIC_METER,
         state_class=SensorStateClass.MEASUREMENT,
         icon="mdi:radioactive",
-        value_fn=optional_data_value("longTermValue"),
+        value_fn=data_value("longTermValue"),
         exists_fn=lambda device: radon_device(device)
         or "longTermValue" in device.data,
     ),
@@ -349,61 +346,66 @@ _ALL_SENSORS: tuple[XSenseSensorEntityDescription, ...] = (
         translation_key="radon_long_term_day",
         entity_category=EntityCategory.DIAGNOSTIC,
         icon="mdi:calendar-range",
-        value_fn=optional_data_value("longTermDay"),
+        value_fn=data_value("longTermDay"),
         exists_fn=lambda device: radon_device(device)
         or "longTermDay" in device.data,
     ),
     XSenseSensorEntityDescription(
         key="radon_1_day",
         translation_key="radon_1_day",
-        native_unit_of_measurement="Bq/m³",
+        device_class=SensorDeviceClass.RADON,
+        native_unit_of_measurement=UnitOfRadiationConcentration.BECQUEREL_PER_CUBIC_METER,
         state_class=SensorStateClass.MEASUREMENT,
         entity_category=EntityCategory.DIAGNOSTIC,
         icon="mdi:radioactive",
-        value_fn=optional_data_value("day1Value"),
+        value_fn=data_value("day1Value"),
         exists_fn=lambda device: radon_device(device)
         or "day1Value" in device.data,
     ),
     XSenseSensorEntityDescription(
         key="radon_7_day",
         translation_key="radon_7_day",
-        native_unit_of_measurement="Bq/m³",
+        device_class=SensorDeviceClass.RADON,
+        native_unit_of_measurement=UnitOfRadiationConcentration.BECQUEREL_PER_CUBIC_METER,
         state_class=SensorStateClass.MEASUREMENT,
         entity_category=EntityCategory.DIAGNOSTIC,
         icon="mdi:radioactive",
-        value_fn=optional_data_value("day7Value"),
+        value_fn=data_value("day7Value"),
         exists_fn=lambda device: radon_device(device)
         or "day7Value" in device.data,
     ),
     XSenseSensorEntityDescription(
         key="radon_30_day",
         translation_key="radon_30_day",
-        native_unit_of_measurement="Bq/m³",
+        device_class=SensorDeviceClass.RADON,
+        native_unit_of_measurement=UnitOfRadiationConcentration.BECQUEREL_PER_CUBIC_METER,
         state_class=SensorStateClass.MEASUREMENT,
         entity_category=EntityCategory.DIAGNOSTIC,
         icon="mdi:radioactive",
-        value_fn=optional_data_value("day30Value"),
+        value_fn=data_value("day30Value"),
         exists_fn=lambda device: radon_device(device)
         or "day30Value" in device.data,
     ),
     XSenseSensorEntityDescription(
         key="radon_90_day",
         translation_key="radon_90_day",
-        native_unit_of_measurement="Bq/m³",
+        device_class=SensorDeviceClass.RADON,
+        native_unit_of_measurement=UnitOfRadiationConcentration.BECQUEREL_PER_CUBIC_METER,
         state_class=SensorStateClass.MEASUREMENT,
         entity_category=EntityCategory.DIAGNOSTIC,
         icon="mdi:radioactive",
-        value_fn=optional_data_value("day90Value"),
+        value_fn=data_value("day90Value"),
         exists_fn=lambda device: radon_device(device)
         or "day90Value" in device.data,
     ),
     XSenseSensorEntityDescription(
         key="radon_peak",
         translation_key="radon_peak",
-        native_unit_of_measurement="Bq/m³",
+        device_class=SensorDeviceClass.RADON,
+        native_unit_of_measurement=UnitOfRadiationConcentration.BECQUEREL_PER_CUBIC_METER,
         state_class=SensorStateClass.MEASUREMENT,
         icon="mdi:radioactive",
-        value_fn=optional_data_value("radonPeak"),
+        value_fn=data_value("radonPeak"),
         exists_fn=lambda device: radon_device(device)
         or "radonPeak" in device.data,
     ),
@@ -421,7 +423,7 @@ _ALL_SENSORS: tuple[XSenseSensorEntityDescription, ...] = (
         native_unit_of_measurement=UnitOfTemperature.CELSIUS,
         device_class=SensorDeviceClass.TEMPERATURE,
         state_class=SensorStateClass.MEASUREMENT,
-        value_fn=optional_data_value("temperature"),
+        value_fn=data_value("temperature"),
         exists_fn=lambda device: "temperature" in device.data,
     ),
     XSenseSensorEntityDescription(
@@ -429,7 +431,7 @@ _ALL_SENSORS: tuple[XSenseSensorEntityDescription, ...] = (
         native_unit_of_measurement=PERCENTAGE,
         device_class=SensorDeviceClass.HUMIDITY,
         state_class=SensorStateClass.MEASUREMENT,
-        value_fn=optional_data_value("humidity"),
+        value_fn=data_value("humidity"),
         exists_fn=lambda device: "humidity" in device.data,
     ),
     XSenseSensorEntityDescription(
@@ -437,13 +439,13 @@ _ALL_SENSORS: tuple[XSenseSensorEntityDescription, ...] = (
         native_unit_of_measurement=UnitOfTemperature.CELSIUS,
         device_class=SensorDeviceClass.TEMPERATURE,
         state_class=SensorStateClass.MEASUREMENT,
-        value_fn=optional_data_value("dew_point"), exists_fn=has_data("dew_point"),
+        value_fn=data_value("dew_point"), exists_fn=has_data("dew_point"),
     ),
     XSenseSensorEntityDescription(
         key="vapor_pressure_deficit", translation_key="vapor_pressure_deficit",
         native_unit_of_measurement="kPa", device_class=SensorDeviceClass.PRESSURE,
         state_class=SensorStateClass.MEASUREMENT,
-        value_fn=optional_data_value("vapor_pressure_deficit"), exists_fn=has_data("vapor_pressure_deficit"),
+        value_fn=data_value("vapor_pressure_deficit"), exists_fn=has_data("vapor_pressure_deficit"),
     ),
     XSenseSensorEntityDescription(
         key="battery",
@@ -760,6 +762,8 @@ _ALL_SENSORS: tuple[XSenseSensorEntityDescription, ...] = (
     XSenseSensorEntityDescription(
         key="last_self_test",
         translation_key="last_self_test",
+        device_class=SensorDeviceClass.ENUM,
+        options=("not_run", "success", "failed"),
         entity_category=EntityCategory.DIAGNOSTIC,
         icon="mdi:check-circle-outline",
         value_fn=self_test_result,
@@ -786,7 +790,7 @@ _ALL_SENSORS: tuple[XSenseSensorEntityDescription, ...] = (
         translation_key="zone_name",
         entity_category=EntityCategory.DIAGNOSTIC,
         icon="mdi:map-clock-outline",
-        value_fn=optional_data_value("zoneName"),
+        value_fn=data_value("zoneName"),
         exists_fn=has_sbs50_management_data,
     ),
     XSenseSensorEntityDescription(
@@ -842,7 +846,7 @@ _ALL_SENSORS: tuple[XSenseSensorEntityDescription, ...] = (
         translation_key="safe_mode",
         entity_category=EntityCategory.DIAGNOSTIC,
         icon="mdi:shield-home",
-        value_fn=optional_data_value("safeMode"),
+        value_fn=data_value("safeMode"),
         exists_fn=has_sbs50_management_data,
     ),
 )

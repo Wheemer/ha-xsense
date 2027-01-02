@@ -1,6 +1,11 @@
 blueprint:
   name: X-Sense Keypad Code
   description: >
+    WARNING: The keypad code is stored in this automation in plain text
+    (in the blueprint input / automation configuration) and the submitted code
+    travels in the xsense_keypad_code event, which is visible in automation
+    traces and to anyone with access to the event bus or automation config.
+    Treat the code as a shared secret with that exposure, not as a private PIN.
     Run actions when an X-Sense SKP0A keypad submits a code through the
     X-Sense safe-notice event path. The keypad sends a code only after a valid
     app-created code is submitted with Home, Away, or Disarmed. Individual key

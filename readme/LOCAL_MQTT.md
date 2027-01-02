@@ -40,6 +40,28 @@ address and the external port shown for `1883/tcp` in the app's Network
 settings (normally `1883`). Do not use the internal `core-mosquitto` hostname
 or Home Assistant's generated MQTT login. The SBS50 uses its own broker login.
 
+## Broker account restrictions
+
+Local MQTT messages are not authenticated per device: any broker account
+that can publish to the base station's topics can spoof detector state.
+Restrict the dedicated base-station account so it can only publish its own
+discovery and state topics, and never reuse a Home Assistant administrator
+or MQTT administrator login for the base station. With Mosquitto-style
+ACLs, grant the hub account write access only to its own node prefix (the
+node is `SBS50<station serial>` or `SBS0A<station serial>`, followed by the
+detector identifier), for example:
+
+```text
+user xsense-sbs50
+topic write homeassistant/binary_sensor/SBS50<station serial>/#
+topic write homeassistant/binary_sensor/SBS0A<station serial>/#
+```
+
+Home Assistant's own broker account only needs to read those topics.
+Prefer a TLS listener (normally port `8883`) when the broker and the base
+station firmware support it; plaintext port `1883` should only be used on a
+trusted LAN or isolated VLAN.
+
 ## Cloud and Device Identity
 
 Initial provisioning requires a working X-Sense cloud session. Broker credentials

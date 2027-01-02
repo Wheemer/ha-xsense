@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import logging
 import sys
+from time import monotonic as _time_monotonic
 from dataclasses import dataclass
 from importlib import import_module
 
@@ -28,12 +29,13 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from webrtc_models import RTCIceCandidateInit
 
 from .runtime import get_entry_coordinator
-from .const import DOMAIN, LOGGER
+from .const import CAMERA_SCAN_INTERVAL, DOMAIN, LOGGER  # noqa: F401  (DOMAIN re-exported for tests/lookup)
 from .errors import async_error_message
 from .coordinator import XSenseDataUpdateCoordinator
 from .entity import (
     DEVICE_ENTITY_WITHOUT_STATION,
     XSenseEntity,
+    _apk_entity_is_available,
     coordinator_devices,
     coordinator_stations,
 )
@@ -159,13 +161,6 @@ def _camera_entity(
     return entity_cls(coordinator, entity, CAMERA_DESCRIPTION, station_id=station_id)
 
 
-def _camera_serial(entity) -> str | None:
-    """Return a normalized camera serial for station/device de-duplication."""
-    serial = camera_addx_serial(entity)
-    normalized = str(serial or "").strip().upper()
-    return normalized or None
-
-
 def _camera_entity_keys(entity: XSenseCameraEntity) -> set[str]:
     """Return stable keys used to avoid duplicate camera entity adds."""
     keys = {str(entity._dev_id).upper()}
@@ -191,6 +186,7 @@ class XSenseCameraEntity(XSenseEntity, Camera):
         Camera.__init__(self)
         self.entity_description = entity_description
         self._last_camera_image: bytes | None = None
+        self._last_camera_image_at: float | None = None
         self._camera_identity = camera_addx_serial(entity)
         super().__init__(coordinator, entity, station_id=station_id)
 
@@ -220,12 +216,41 @@ class XSenseCameraEntity(XSenseEntity, Camera):
         """Return whether the camera has an active live stream session."""
         return False
 
+    @property
+    def available(self) -> bool:
+        """Use the APK online rule (incl. camera status 11/12 exception)."""
+        entity = self._current_entity()
+        if entity is None or not _apk_entity_is_available(entity):
+            return False
+        return XSenseEntity.available.fget(self)  # type: ignore[union-attr]
+
+    @property
+    def extra_state_attributes(self) -> dict:
+        """Expose cached-thumbnail age so stale images are visible, not silent."""
+        attrs: dict = {}
+        if self._last_camera_image_at is not None:
+            from datetime import UTC, datetime
+
+            attrs["thumbnail_cached_at"] = datetime.fromtimestamp(
+                self._last_camera_image_at, tz=UTC
+            ).isoformat()
+            attrs["thumbnail_age_seconds"] = max(
+                0, int(_time_monotonic() - self._last_camera_image_at)
+            )
+        return attrs
+
     async def async_camera_image(
         self, width: int | None = None, height: int | None = None
     ) -> bytes | None:
-        """Return the latest camera thumbnail."""
+        """Return the latest camera thumbnail, bounded by offline/age.
+
+        The bound is CAMERA_SCAN_INTERVAL (1800s): the coordinator only
+        refreshes camera data on that interval, so a cached thumbnail older
+        than one full scan cycle is by definition at least one refresh stale
+        and must not be presented as current.
+        """
         entity = self._current_entity()
-        if entity is None:
+        if entity is None or not _apk_entity_is_available(entity):
             return None
 
         prepare_snapshot = getattr(
@@ -240,6 +265,12 @@ class XSenseCameraEntity(XSenseEntity, Camera):
             image = await self.coordinator.xsense.get_camera_thumbnail(entity)
         if image:
             self._last_camera_image = image
+            self._last_camera_image_at = _time_monotonic()
+            return image
+        if self._last_camera_image is None or self._last_camera_image_at is None:
+            return None
+        if _time_monotonic() - self._last_camera_image_at > CAMERA_SCAN_INTERVAL:
+            return None
         return self._last_camera_image
 
     async def stream_source(self) -> str | None:

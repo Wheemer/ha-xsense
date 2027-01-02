@@ -63,3 +63,13 @@ def test_release_manual_dispatch_takes_an_existing_tag():
     triggers = _triggers(_workflow("release.yaml"))
     tag_input = triggers["workflow_dispatch"]["inputs"]["tag"]
     assert tag_input["required"] is True
+
+
+def test_tests_workflow_has_lint_coverage_and_forward_compat_jobs():
+    jobs = _workflow("tests.yaml")["jobs"]
+    lint_steps = jobs["lint"]["steps"]
+    assert any("ruff check" in step.get("run", "") for step in lint_steps)
+    coverage_steps = jobs["coverage"]["steps"]
+    assert any("--cov=custom_components/xsense" in step.get("run", "") for step in coverage_steps)
+    assert any("--cov-fail-under" in step.get("run", "") for step in coverage_steps) is False
+    assert jobs["forward-compat"]["continue-on-error"] is True

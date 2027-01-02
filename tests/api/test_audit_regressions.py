@@ -22,7 +22,6 @@ from custom_components.xsense.python_xsense.mapping import (
     safe_int,
 )
 from custom_components.xsense.python_xsense.station import Station
-from custom_components.xsense.python_xsense.xsense import XSense
 
 
 class Response:
@@ -180,19 +179,8 @@ def test_house_shadow_uses_discovered_house_and_session_signing_credentials():
     assert "/eu-central-1/iotdata/aws4_request" in signed["authorization"]
 
 
-@pytest.mark.parametrize("status", [403, 429, 500])
-def test_sync_shadow_write_rejects_http_failure(status):
-    response = SimpleNamespace(status_code=status, json=lambda: {"message": "failure"})
-    client = XSense(session=SimpleNamespace(post=lambda *a, **k: response))
-    client._aws_token_expiring = lambda: False
-    client._thing_request = lambda *args: ("https://unused.invalid", {})
-    with pytest.raises(APIFailure):
-        client.do_thing(SimpleNamespace(), "page", {})
-
-
-@pytest.mark.parametrize("client_type", [AsyncXSense, XSense])
-def test_valid_refresh_retains_refresh_token_and_invalidates_old_identity(client_type):
-    client = client_type()
+def test_valid_refresh_retains_refresh_token_and_invalidates_old_identity():
+    client = AsyncXSense()
     client.refresh_token = "original-refresh"
     client.aws_access_key = "old-aws"
     client._accept_refresh_response(
@@ -209,8 +197,6 @@ def test_valid_refresh_retains_refresh_token_and_invalidates_old_identity(client
     assert client.access_token == "new-access"
     assert client.id_token == "new-id"
     assert client.aws_access_key is None
-    if isinstance(client, XSense):
-        client.close()
 
 
 @pytest.mark.parametrize(
@@ -268,14 +254,6 @@ async def test_command_user_id_prefers_apk_account_claim_with_legacy_fallback(
     assert client.do_thing.call_args.args[2]["state"]["desired"]["userId"] == expected
     _, payload = client.build_command_state(entity, "appMode", {})
     assert payload["state"]["desired"]["userId"] == expected
-    sync = XSense()
-    sync.userid, sync.user_id_code = "legacy-user", code
-    sync.do_thing = Mock()
-    try:
-        sync.set_state(entity, "waterSelfTest", "page", {})
-        assert sync.do_thing.call_args.args[2]["state"]["desired"]["userId"] == expected
-    finally:
-        sync.close()
 
 
 @pytest.mark.asyncio
@@ -325,23 +303,6 @@ async def test_nonfinite_radon_threshold_never_reaches_the_cloud(minimum, maximu
             entity, min_radon=minimum, max_radon=maximum
         )
     client.api_call.assert_not_awaited()
-
-
-@pytest.mark.parametrize("payload", [None, [], 7, {"reCode": 200}])
-def test_sync_api_rejects_malformed_envelopes(payload):
-    response = SimpleNamespace(status_code=200, json=lambda: payload)
-    client = XSense(session=SimpleNamespace(post=lambda *a, **k: response))
-    with pytest.raises(APIFailure):
-        client.api_call("unused", unauth=True)
-
-
-def test_sync_api_invalid_json_becomes_api_failure():
-    response = SimpleNamespace(
-        status_code=502, json=Mock(side_effect=ValueError("invalid JSON"))
-    )
-    client = XSense(session=SimpleNamespace(post=lambda *a, **k: response))
-    with pytest.raises(APIFailure):
-        client.api_call("unused", unauth=True)
 
 
 @pytest.mark.asyncio

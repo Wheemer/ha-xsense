@@ -26,6 +26,7 @@ from .runtime import get_entry_coordinator
 from .const import CAMERA_AI_SERVICE_AVAILABLE, DOMAIN, LOGGER
 from .entity import (
     XSenseEntity,
+    _apk_entity_is_available,
     coordinator_devices,
     setup_dynamic_entities,
 )
@@ -135,6 +136,16 @@ async def async_setup_entry(
 
 class XSenseEventEntity(XSenseEntity, EventEntity):
     """Representation of an X-Sense event entity."""
+
+    @property
+    def available(self) -> bool:
+        """Use the APK online rule (incl. camera status 11/12 exception)."""
+        entity = self._current_entity()
+        if entity is None:
+            return False
+        if not _apk_entity_is_available(entity):
+            return False
+        return XSenseEntity.available.fget(self)  # type: ignore[union-attr]
 
     entity_description: XSenseEventEntityDescription
 
@@ -257,6 +268,16 @@ class XSenseEventEntity(XSenseEntity, EventEntity):
 
 class XSenseMotionEventEntity(XSenseEntity, EventEntity):
     """Representation of an X-Sense camera motion history event entity."""
+
+    @property
+    def available(self) -> bool:
+        """Use the APK online rule (incl. camera status 11/12 exception)."""
+        entity = self._current_entity()
+        if entity is None:
+            return False
+        if not _apk_entity_is_available(entity):
+            return False
+        return XSenseEntity.available.fget(self)  # type: ignore[union-attr]
 
     entity_description: XSenseEventEntityDescription
 
@@ -384,6 +405,16 @@ class XSenseMotionEventEntity(XSenseEntity, EventEntity):
 
 class XSenseMailboxAlarmEventEntity(XSenseEntity, EventEntity):
     """Representation of an APK SBS50 mailbox alarm event."""
+
+    @property
+    def available(self) -> bool:
+        """Use the APK online rule (incl. camera status 11/12 exception)."""
+        entity = self._current_entity()
+        if entity is None:
+            return False
+        if not _apk_entity_is_available(entity):
+            return False
+        return XSenseEntity.available.fget(self)  # type: ignore[union-attr]
 
     entity_description: XSenseEventEntityDescription
 

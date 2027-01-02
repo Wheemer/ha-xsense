@@ -10,7 +10,10 @@
       "cannot_connect": "Не удалось подключиться",
       "invalid_auth": "Неверная аутентификация",
       "unknown": "Неожиданная ошибка",
-      "house_required": "Выберите хотя бы один дом."
+      "house_required": "Выберите хотя бы один дом.",
+      "houses_missing": "A home previously selected for this entry no longer exists in this X-Sense account. Update the entry's homes, then sign in again.",
+      "mfa_not_supported": "This X-Sense account requires an additional sign-in challenge (such as MFA or a new password) that this integration cannot complete. Complete sign-in in the X-Sense app first, or use an account without additional verification.",
+      "password_unsupported_format": "The X-Sense app does not accept passwords with leading or trailing spaces or longer than 50 characters. Enter the password exactly as the X-Sense app accepts it."
     },
     "step": {
       "reauth_confirm": {
@@ -295,6 +298,9 @@
       },
       "motion": {
         "name": "Движение"
+      },
+      "mailbox_alarm": {
+        "name": "Mailbox Alarm"
       }
     },
     "sensor": {
@@ -623,13 +629,28 @@
     },
     "select": {
       "alarm_tone": {
-        "name": "Сигнал тревоги"
+        "name": "Сигнал тревоги",
+        "state": {
+          "1": "Tone 1",
+          "2": "Tone 2",
+          "3": "Tone 3"
+        }
       },
       "chirp_tone": {
-        "name": "Чирикающий тон"
+        "name": "Чирикающий тон",
+        "state": {
+          "1": "Tone 1",
+          "2": "Tone 2",
+          "3": "Tone 3"
+        }
       },
       "reminder_tone": {
-        "name": "Звук напоминания"
+        "name": "Звук напоминания",
+        "state": {
+          "1": "Tone 1",
+          "2": "Tone 2",
+          "3": "Tone 3"
+        }
       },
       "alarm_interval": {
         "name": "Интервал тревоги"
@@ -641,13 +662,25 @@
         "name": "Интервал передачи данных"
       },
       "temperature_unit": {
-        "name": "Единица измерения температуры"
+        "name": "Единица измерения температуры",
+        "state": {
+          "1": "Celsius",
+          "2": "Fahrenheit"
+        }
       },
       "radon_unit": {
-        "name": "Радоновая установка"
+        "name": "Радоновая установка",
+        "state": {
+          "1": "pCi/L",
+          "2": "Bq/m³"
+        }
       },
       "comfort_type": {
-        "name": "Настройте уровни комфорта"
+        "name": "Настройте уровни комфорта",
+        "state": {
+          "0": "Default",
+          "1": "Custom"
+        }
       },
       "led_brightness": {
         "name": "Яркость светодиода"
@@ -656,7 +689,12 @@
         "name": "Автоматическая продолжительность освещения"
       },
       "light_scene": {
-        "name": "Световая сцена"
+        "name": "Световая сцена",
+        "state": {
+          "1": "Motion Activated",
+          "2": "Dusk-to-Dawn",
+          "3": "Dusk-to-Dawn with Motion Alert"
+        }
       },
       "light_app_on_time": {
         "name": "Приложение включено вовремя"
@@ -686,10 +724,18 @@
         "name": "Кодек по умолчанию"
       },
       "camera_motion_tracking_mode": {
-        "name": "Отслеживание движения"
+        "name": "Отслеживание движения",
+        "state": {
+          "0": "Motion Tracking",
+          "1": "Human Tracking"
+        }
       },
       "camera_night_vision_mode": {
-        "name": "Режим ночного видения"
+        "name": "Режим ночного видения",
+        "state": {
+          "0": "Infrared mode",
+          "1": "White light mode"
+        }
       },
       "camera_cooldown": {
         "name": "Пауза между облачными видеозаписями"

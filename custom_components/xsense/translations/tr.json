@@ -10,7 +10,10 @@
       "cannot_connect": "Bağlantı başarısız oldu",
       "invalid_auth": "Geçersiz kimlik doğrulama",
       "unknown": "Beklenmeyen hata",
-      "house_required": "En az bir ev seçin."
+      "house_required": "En az bir ev seçin.",
+      "houses_missing": "A home previously selected for this entry no longer exists in this X-Sense account. Update the entry's homes, then sign in again.",
+      "mfa_not_supported": "This X-Sense account requires an additional sign-in challenge (such as MFA or a new password) that this integration cannot complete. Complete sign-in in the X-Sense app first, or use an account without additional verification.",
+      "password_unsupported_format": "The X-Sense app does not accept passwords with leading or trailing spaces or longer than 50 characters. Enter the password exactly as the X-Sense app accepts it."
     },
     "step": {
       "reauth_confirm": {
@@ -295,6 +298,9 @@
       },
       "motion": {
         "name": "Hareket"
+      },
+      "mailbox_alarm": {
+        "name": "Mailbox Alarm"
       }
     },
     "sensor": {
@@ -623,13 +629,28 @@
     },
     "select": {
       "alarm_tone": {
-        "name": "Alarm Tonu"
+        "name": "Alarm Tonu",
+        "state": {
+          "1": "Tone 1",
+          "2": "Tone 2",
+          "3": "Tone 3"
+        }
       },
       "chirp_tone": {
-        "name": "Cıvıltı Tonu"
+        "name": "Cıvıltı Tonu",
+        "state": {
+          "1": "Tone 1",
+          "2": "Tone 2",
+          "3": "Tone 3"
+        }
       },
       "reminder_tone": {
-        "name": "Hatırlatma Tonu"
+        "name": "Hatırlatma Tonu",
+        "state": {
+          "1": "Tone 1",
+          "2": "Tone 2",
+          "3": "Tone 3"
+        }
       },
       "alarm_interval": {
         "name": "Alarm Aralığı"
@@ -641,13 +662,25 @@
         "name": "Veri Raporlama Aralığı"
       },
       "temperature_unit": {
-        "name": "Sıcaklık Birimi"
+        "name": "Sıcaklık Birimi",
+        "state": {
+          "1": "Celsius",
+          "2": "Fahrenheit"
+        }
       },
       "radon_unit": {
-        "name": "Radon Ünitesi"
+        "name": "Radon Ünitesi",
+        "state": {
+          "1": "pCi/L",
+          "2": "Bq/m³"
+        }
       },
       "comfort_type": {
-        "name": "Konfor Düzeylerini Özelleştirin"
+        "name": "Konfor Düzeylerini Özelleştirin",
+        "state": {
+          "0": "Default",
+          "1": "Custom"
+        }
       },
       "led_brightness": {
         "name": "LED Parlaklığı"
@@ -656,7 +689,12 @@
         "name": "Otomatik Işık Süresi"
       },
       "light_scene": {
-        "name": "Işık Sahnesi"
+        "name": "Işık Sahnesi",
+        "state": {
+          "1": "Motion Activated",
+          "2": "Dusk-to-Dawn",
+          "3": "Dusk-to-Dawn with Motion Alert"
+        }
       },
       "light_app_on_time": {
         "name": "Uygulamanın Zamanında Açılması"
@@ -686,10 +724,18 @@
         "name": "Varsayılan kodek"
       },
       "camera_motion_tracking_mode": {
-        "name": "Hareket takibi"
+        "name": "Hareket takibi",
+        "state": {
+          "0": "Motion Tracking",
+          "1": "Human Tracking"
+        }
       },
       "camera_night_vision_mode": {
-        "name": "Gece görüşü modu"
+        "name": "Gece görüşü modu",
+        "state": {
+          "0": "Infrared mode",
+          "1": "White light mode"
+        }
       },
       "camera_cooldown": {
         "name": "Bulut kayıtları arası bekleme süresi"

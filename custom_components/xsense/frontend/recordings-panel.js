@@ -3034,8 +3034,10 @@ class XSenseRecordingsPanel extends HTMLElement {
   }
 
   renderClip(clip) {
+    const start = Number.isFinite(Number(clip.start)) ? Math.trunc(Number(clip.start)) : 0;
+    const end = Number.isFinite(Number(clip.end)) ? Math.trunc(Number(clip.end)) : start;
     return `
-      <div class="clip" role="button" tabindex="0" data-entry-id="${this.escape(clip.entry_id)}" data-serial="${this.escape(clip.serial)}" data-start="${clip.start}" data-end="${clip.end}">
+      <div class="clip" role="button" tabindex="0" data-entry-id="${this.escape(clip.entry_id)}" data-serial="${this.escape(clip.serial)}" data-start="${start}" data-end="${end}">
         <div class="thumb">
           ${clip.signed_thumbnail_url ? `<img src="${this.escape(clip.signed_thumbnail_url)}" loading="lazy" alt="">` : `<div class="missing-thumb">${this.escape(this.t("noThumbnail"))}</div>`}<span class="badge">${this.escape(this.formatDuration(clip.duration))}</span>
         </div>

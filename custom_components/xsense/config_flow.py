@@ -56,7 +56,13 @@ from .local_transport import (
 from .house_selection import normalize_house_ids, parse_house_rows
 from .python_xsense import AsyncXSense
 from .python_xsense.async_xsense import is_camera_entity
-from .python_xsense.exceptions import APIFailure, AuthFailed, XSenseError
+from .python_xsense.base import _normalize_cognito_password
+from .python_xsense.exceptions import (
+    APIFailure,
+    AuthFailed,
+    UnsupportedChallenge,
+    XSenseError,
+)
 from .errors import xsense_error
 
 _LOGGER = logging.getLogger(__name__)
@@ -371,9 +377,18 @@ async def async_list_account_houses(
     hass: HomeAssistant, email: str, password: str
 ) -> tuple[dict[str, Any], list[dict[str, str]]]:
     """Log into X-Sense and return account metadata plus available homes."""
+    if password != _normalize_cognito_password(password):
+        # The X-Sense app trims passwords and caps them at 50 characters
+        # (APK max_psw_length). The client would silently send a different
+        # password than the one stored here, so reject it up front instead.
+        raise UnsupportedPasswordFormat(
+            "Password has leading/trailing whitespace or exceeds 50 characters"
+        )
     session = AsyncXSense(async_get_clientsession(hass))
     try:
         await _async_init_and_login(session, email, password)
+    except UnsupportedChallenge as ex:
+        raise MfaNotSupported(str(ex)) from ex
     except AuthFailed as ex:
         raise InvalidAuth(f"Login failed: {ex!s}") from ex
     except (APIFailure, aiohttp.ClientError, TimeoutError, OSError) as ex:
@@ -419,7 +434,7 @@ def _houses_schema(
 class XSenseConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     """Handle a config flow for X-Sense Home Security."""
 
-    VERSION = 1
+    VERSION = 3
 
     @staticmethod
     def async_get_options_flow(
@@ -443,6 +458,10 @@ class XSenseConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 errors["base"] = "cannot_connect"
             except InvalidAuth:
                 errors["base"] = "invalid_auth"
+            except MfaNotSupported:
+                errors["base"] = "mfa_not_supported"
+            except UnsupportedPasswordFormat:
+                errors["base"] = "password_unsupported_format"
             except Exception:  # pylint: disable=broad-except
                 _LOGGER.exception("Unexpected exception")
                 errors["base"] = "unknown"
@@ -507,6 +526,39 @@ class XSenseConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             errors=errors,
         )
 
+    def _previously_selected_house_ids(self, entry) -> list[str]:
+        """Return the homes this entry was configured to import."""
+        data = getattr(entry, "data", None)
+        selected = normalize_house_ids(
+            data.get(CONF_HOUSE_IDS) if isinstance(data, dict) else None
+        )
+        if not selected:
+            options = getattr(entry, "options", None)
+            selected = normalize_house_ids(
+                options.get(CONF_HOUSE_IDS) if isinstance(options, dict) else None
+            )
+        return selected
+
+    def _missing_selected_houses(self, entry, houses) -> list[str]:
+        """Return previously selected homes that no longer exist."""
+        available = {house["house_id"] for house in houses}
+        return [
+            house_id
+            for house_id in self._previously_selected_house_ids(entry)
+            if house_id not in available
+        ]
+
+    async def _async_validate_credentials_for_entry(self, entry, email, password):
+        """Validate credentials and that the entry's homes still exist.
+
+        Returns an error key instead of raising for the houses-missing case
+        so the caller can surface it as a form error.
+        """
+        _info, houses = await async_list_account_houses(self.hass, email, password)
+        if self._missing_selected_houses(entry, houses):
+            return "houses_missing"
+        return None
+
     async def async_step_reauth(self, user_input=None):
         """Perform reauth upon an API authentication error."""
         return await self.async_step_reauth_confirm()
@@ -522,23 +574,32 @@ class XSenseConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             email = user_input[CONF_EMAIL].strip().lower()
             password = user_input[CONF_PASSWORD]
             try:
-                _ = await validate_input(self.hass, email, password)
+                houses_error = await self._async_validate_credentials_for_entry(
+                    entry, email, password
+                )
             except CannotConnect:
                 errors["base"] = "cannot_connect"
             except InvalidAuth:
                 errors["base"] = "invalid_auth"
+            except MfaNotSupported:
+                errors["base"] = "mfa_not_supported"
+            except UnsupportedPasswordFormat:
+                errors["base"] = "password_unsupported_format"
             except Exception:  # pylint: disable=broad-except
                 _LOGGER.exception("Unexpected exception")
                 errors["base"] = "unknown"
             else:
-                await self.async_set_unique_id(email)
-                if not isinstance(entry.unique_id, str) or entry.unique_id.strip().lower() != email:
-                    self._abort_if_unique_id_mismatch()
-                return self.async_update_and_abort(
-                    entry,
-                    unique_id=email,
-                    data_updates={CONF_EMAIL: email, CONF_PASSWORD: password},
-                )
+                if houses_error is not None:
+                    errors["base"] = houses_error
+                else:
+                    await self.async_set_unique_id(email)
+                    if not isinstance(entry.unique_id, str) or entry.unique_id.strip().lower() != email:
+                        self._abort_if_unique_id_mismatch()
+                    return self.async_update_and_abort(
+                        entry,
+                        unique_id=email,
+                        data_updates={CONF_EMAIL: email, CONF_PASSWORD: password},
+                    )
 
         return self.async_show_form(
             step_id="reauth_confirm",
@@ -557,23 +618,32 @@ class XSenseConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             email = user_input[CONF_EMAIL].strip().lower()
             password = user_input[CONF_PASSWORD]
             try:
-                _ = await validate_input(self.hass, email, password)
+                houses_error = await self._async_validate_credentials_for_entry(
+                    entry, email, password
+                )
             except CannotConnect:
                 errors["base"] = "cannot_connect"
             except InvalidAuth:
                 errors["base"] = "invalid_auth"
+            except MfaNotSupported:
+                errors["base"] = "mfa_not_supported"
+            except UnsupportedPasswordFormat:
+                errors["base"] = "password_unsupported_format"
             except Exception:  # pylint: disable=broad-except
                 _LOGGER.exception("Unexpected exception")
                 errors["base"] = "unknown"
             else:
-                await self.async_set_unique_id(email)
-                if not isinstance(entry.unique_id, str) or entry.unique_id.strip().lower() != email:
-                    self._abort_if_unique_id_mismatch()
-                return self.async_update_and_abort(
-                    entry,
-                    unique_id=email,
-                    data_updates={CONF_EMAIL: email, CONF_PASSWORD: password},
-                )
+                if houses_error is not None:
+                    errors["base"] = houses_error
+                else:
+                    await self.async_set_unique_id(email)
+                    if not isinstance(entry.unique_id, str) or entry.unique_id.strip().lower() != email:
+                        self._abort_if_unique_id_mismatch()
+                    return self.async_update_and_abort(
+                        entry,
+                        unique_id=email,
+                        data_updates={CONF_EMAIL: email, CONF_PASSWORD: password},
+                    )
 
         return self.async_show_form(
             step_id="reconfigure",
@@ -584,6 +654,14 @@ class XSenseConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
 class CannotConnect(HomeAssistantError):
     """Error to indicate we cannot connect."""
+
+
+class MfaNotSupported(HomeAssistantError):
+    """Error to indicate the account needs an unsupported sign-in challenge."""
+
+
+class UnsupportedPasswordFormat(HomeAssistantError):
+    """Error to indicate the password differs from its X-Sense app form."""
 
 
 class InvalidAuth(HomeAssistantError):
@@ -669,6 +747,7 @@ class XSenseOptionsFlow(config_entries.OptionsFlow):
         self._confirmation_old_path: str | None = None
         self._local_mqtt_station: tuple[str, str] | None = None
         self._local_mqtt_link_confirmed = False
+        self._houses_cache: list[dict[str, str]] | None = None
 
     def _current_options(self) -> dict[str, Any]:
         entries = getattr(getattr(self, "hass", None), "config_entries", None)
@@ -718,6 +797,11 @@ class XSenseOptionsFlow(config_entries.OptionsFlow):
 
 
     async def _async_fetch_houses_for_entry(self) -> list[dict[str, str]]:
+        # One login+fetch per flow instance: showing the form, a validation
+        # error re-display, and the submit all reuse the cached house list
+        # instead of repeating a full Cognito SRP login each time.
+        if self._houses_cache is not None:
+            return self._houses_cache
         entry = self._entry
         session = AsyncXSense(async_get_clientsession(self.hass))
         try:
@@ -737,6 +821,7 @@ class XSenseOptionsFlow(config_entries.OptionsFlow):
                 raise CannotConnect from ex
             if not rows:
                 raise CannotConnect
+            self._houses_cache = rows
             return rows
         finally:
             await _async_close_xsense_session(session)
@@ -776,7 +861,9 @@ class XSenseOptionsFlow(config_entries.OptionsFlow):
                 data = dict(self._entry.data)
                 data[CONF_HOUSE_IDS] = selected
                 self.hass.config_entries.async_update_entry(self._entry, data=data)
-                self.hass.config_entries.async_schedule_reload(self._entry_id)
+                # No direct reload here: creating the entry fires the entry
+                # update listener (_async_options_updated), which schedules
+                # the single reload for non-backup-only changes.
                 options = await self._async_current_options()
                 return self.async_create_entry(title="", data=options)
 
