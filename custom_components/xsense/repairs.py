@@ -7,11 +7,9 @@ import os
 import re
 import stat
 import tempfile
-from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .const import DOMAIN, LOGGER
 
@@ -248,20 +246,17 @@ def _not_imported_devices_repair_flow():
 
 async def async_create_fix_flow(hass, issue_id, data):
     """Create a fix flow for one X-Sense repair issue."""
+    if issue_id == STALE_CAMERA_BLUEPRINT_ISSUE_ID:
+        flow = _stale_camera_blueprint_repair_flow()()
+        flow.data = data
+        return flow
     if not issue_id.startswith(ABSENT_IMPORT_DEVICES_REPAIR_PREFIX):
         raise ValueError(f"unknown repair {issue_id}")
     return _not_imported_devices_repair_flow()()
 
 
 CAMERA_BLUEPRINT_VERSION = 10
-CAMERA_BLUEPRINT_REMOTE_URL = (
-    "https://raw.githubusercontent.com/Wheemer/ha-xsense/main/"
-    "blueprints/automation/xsense/camera_ai_notification.yaml"
-)
-CAMERA_BLUEPRINT_REMOTE_CHECK_INTERVAL = timedelta(hours=1)
-CAMERA_BLUEPRINT_REMOTE_TIMEOUT = 10
-_REMOTE_BLUEPRINT_CACHE_KEY = "_camera_blueprint_remote"
-_REMOTE_BLUEPRINT_CHECKED_KEY = "_camera_blueprint_remote_checked"
+STALE_CAMERA_BLUEPRINT_ISSUE_ID = "stale_camera_blueprint"
 _BLUEPRINT_VERSION_RE = re.compile(r"^\s*xsense_blueprint_version:\s*(\d+)\s*$", re.MULTILINE)
 _CAMERA_BLUEPRINT_MARKERS = (
     "X-Sense Camera Event",
@@ -297,81 +292,100 @@ _UNSAFE_EVENT_DATA_GET_MARKERS = (
 
 
 async def async_check_stale_camera_blueprints(hass: HomeAssistant) -> None:
-    """Update imported X-Sense camera blueprints."""
+    """Surface a fixable repair for stale imported camera blueprints.
+
+    Imported blueprints are never fetched from or overwritten by a remote
+    copy: the only replacement is the blueprint bundled with the installed
+    integration, and it is applied only when the user confirms the repair.
+    """
     blueprint_dir = Path(hass.config.path("blueprints", "automation"))
-    replacement = await _async_camera_blueprint_replacement(hass)
-    result = await hass.async_add_executor_job(
-        _update_stale_camera_blueprints,
-        blueprint_dir,
-        replacement,
+    stale_files = await hass.async_add_executor_job(
+        _stale_camera_blueprint_files, blueprint_dir
     )
-    if result["updated"]:
-        LOGGER.debug(
-            "Updated imported X-Sense camera notification blueprints: %s",
-            ", ".join(result["updated"]),
-        )
-        await _async_reload_automations(hass)
-    if result["failed"]:
-        LOGGER.debug(
-            "Could not update imported X-Sense camera notification blueprints: %s",
-            ", ".join(result["failed"]),
-        )
+    if stale_files:
+        _async_create_stale_blueprint_issue(hass, stale_files)
+    else:
+        _async_delete_stale_blueprint_issue(hass)
 
 
-async def _async_camera_blueprint_replacement(hass: HomeAssistant) -> str | None:
-    """Return the newest known camera blueprint text."""
-    remote = await _async_fetch_remote_camera_blueprint(hass)
-    if remote is not None:
-        return remote
-    return None
+def _async_create_stale_blueprint_issue(hass, stale_files: list[str]) -> None:
+    from homeassistant.helpers import issue_registry as ir
+
+    ir.async_create_issue(
+        hass,
+        DOMAIN,
+        STALE_CAMERA_BLUEPRINT_ISSUE_ID,
+        is_fixable=True,
+        is_persistent=False,
+        severity=ir.IssueSeverity.WARNING,
+        translation_key="stale_camera_blueprint",
+        translation_placeholders={
+            "count": str(len(stale_files)),
+            "files": "\n".join(f"- `{name}`" for name in stale_files),
+        },
+        data={"files": json.dumps(stale_files)},
+    )
 
 
-async def _async_fetch_remote_camera_blueprint(hass: HomeAssistant) -> str | None:
-    """Fetch the published camera blueprint when the remote check is due."""
-    hass_data = getattr(hass, "data", None)
-    if hass_data is None:
-        return None
-    domain_data = hass_data.setdefault(DOMAIN, {})
-    now = datetime.now(UTC)
-    checked_at = domain_data.get(_REMOTE_BLUEPRINT_CHECKED_KEY)
-    if isinstance(checked_at, datetime) and (
-        now - checked_at < CAMERA_BLUEPRINT_REMOTE_CHECK_INTERVAL
-    ):
-        return domain_data.get(_REMOTE_BLUEPRINT_CACHE_KEY)
+def _async_delete_stale_blueprint_issue(hass) -> None:
+    from homeassistant.helpers import issue_registry as ir
 
-    domain_data[_REMOTE_BLUEPRINT_CHECKED_KEY] = now
-    session = async_get_clientsession(hass)
-    try:
-        async with session.get(
-            CAMERA_BLUEPRINT_REMOTE_URL,
-            timeout=CAMERA_BLUEPRINT_REMOTE_TIMEOUT,
-        ) as response:
-            if response.status != 200:
-                LOGGER.debug(
-                    "X-Sense camera blueprint remote check skipped: %s",
-                    response.status,
+    ir.async_delete_issue(hass, DOMAIN, STALE_CAMERA_BLUEPRINT_ISSUE_ID)
+
+
+def _stale_camera_blueprint_repair_flow():
+    import probatio
+    from homeassistant.components.repairs import RepairsFlow, RepairsFlowResult
+
+    class _Flow(RepairsFlow):
+        async def async_step_init(
+            self, user_input: dict[str, str] | None = None
+        ) -> RepairsFlowResult:
+            return await self.async_step_confirm()
+
+        async def async_step_confirm(
+            self, user_input: dict[str, str] | None = None
+        ) -> RepairsFlowResult:
+            flow_data = self.data or {}
+            try:
+                stale_files = json.loads(flow_data.get("files") or "[]")
+            except (TypeError, ValueError):
+                stale_files = []
+            if user_input is not None:
+                # Revalidate against the current files and replace only
+                # still-stale blueprints, using the bundled copy.
+                blueprint_dir = Path(
+                    self.hass.config.path("blueprints", "automation")
                 )
-                return domain_data.get(_REMOTE_BLUEPRINT_CACHE_KEY)
-            text = await response.text()
-    except Exception as err:  # noqa: BLE001 - remote update should never break setup.
-        LOGGER.debug("X-Sense camera blueprint remote check failed: %s", err)
-        return domain_data.get(_REMOTE_BLUEPRINT_CACHE_KEY)
+                result = await self.hass.async_add_executor_job(
+                    _update_stale_camera_blueprints, blueprint_dir
+                )
+                if result["updated"]:
+                    LOGGER.debug(
+                        "Updated imported X-Sense camera notification "
+                        "blueprints after repair confirmation: %s",
+                        ", ".join(result["updated"]),
+                    )
+                    await _async_reload_automations(self.hass)
+                if result["failed"]:
+                    LOGGER.debug(
+                        "Could not update imported X-Sense camera "
+                        "notification blueprints: %s",
+                        ", ".join(result["failed"]),
+                    )
+                await async_check_stale_camera_blueprints(self.hass)
+                return self.async_create_entry(data={})
 
-    if not _is_xsense_camera_blueprint(text):
-        LOGGER.debug("X-Sense camera blueprint remote check ignored unexpected content")
-        return domain_data.get(_REMOTE_BLUEPRINT_CACHE_KEY)
+            return self.async_show_form(
+                step_id="confirm",
+                data_schema=probatio.Schema({}),
+                description_placeholders={
+                    "count": str(len(stale_files)),
+                    "files": "\n".join(f"- `{name}`" for name in stale_files),
+                },
+            )
 
-    remote_version = _camera_blueprint_version(text)
-    if remote_version is None:
-        LOGGER.debug("X-Sense camera blueprint remote check ignored missing version")
-        return domain_data.get(_REMOTE_BLUEPRINT_CACHE_KEY)
-
-    domain_data[_REMOTE_BLUEPRINT_CACHE_KEY] = text
-    LOGGER.debug(
-        "X-Sense camera blueprint remote check found version %s",
-        remote_version,
-    )
-    return text
+    return _Flow
 
 
 async def _async_reload_automations(hass: HomeAssistant) -> None:

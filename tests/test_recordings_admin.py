@@ -54,3 +54,66 @@ async def test_media_browser_can_browse_and_resolve_shared_playback(monkeypatch)
         "entry_id": "entry", "serial": "CAM", "start": "1",
     })))
     assert media.url.startswith("/api/xsense/recordings/play/entry/1/2")
+
+
+
+class _Permissions:
+    def __init__(self, allowed):
+        self.allowed = allowed
+        self.calls = []
+
+    def check_entity(self, entity_id, policy):
+        self.calls.append((entity_id, policy))
+        return entity_id in self.allowed
+
+
+def _access_request(*, admin=False, allowed=()):
+    request = _Request(admin=admin)
+    request["hass_user"].permissions = _Permissions(set(allowed))
+    return request
+
+
+_CLIP = {"camera_entity_id": "camera.hall"}
+
+
+def test_recording_access_allows_admin_without_camera_entity():
+    http._require_recording_access(_access_request(admin=True), {})
+
+
+def test_recording_access_allows_user_with_camera_read_access():
+    request = _access_request(allowed={"camera.hall"})
+    http._require_recording_access(request, _CLIP)
+    assert request["hass_user"].permissions.calls == [("camera.hall", "read")]
+
+
+def test_recording_access_denies_user_without_camera_access():
+    with pytest.raises(Unauthorized):
+        http._require_recording_access(_access_request(), _CLIP)
+
+
+def test_recording_access_denies_non_admin_when_camera_entity_unknown():
+    with pytest.raises(Unauthorized):
+        http._require_recording_access(
+            _access_request(allowed={"camera.hall"}), {}
+        )
+
+
+@pytest.mark.asyncio
+async def test_playback_and_thumbnail_views_deny_user_without_camera_access(
+    monkeypatch,
+):
+    hass = SimpleNamespace(data={})
+    monkeypatch.setattr(http, "_recordings_runtime_available", lambda hass: True)
+    monkeypatch.setattr(
+        http.XSenseRecordingsPanelPlaybackView,
+        "_clip",
+        AsyncMock(return_value=dict(_CLIP)),
+    )
+    with pytest.raises(Unauthorized):
+        await http.XSenseRecordingsPanelPlaybackView(hass).get(
+            _access_request(), "entry", "1", "2"
+        )
+    with pytest.raises(Unauthorized):
+        await http.XSenseRecordingsPanelThumbnailView(hass).get(
+            _access_request(), "entry", "1", "2"
+        )

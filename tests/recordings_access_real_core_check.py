@@ -1,4 +1,4 @@
-"""Real Core auth over an internal IP: panel admin-only, media playback shared."""
+"""Real Core auth: panel admin-only, playback needs camera read access."""
 
 import asyncio
 import socket
@@ -39,7 +39,7 @@ async def main():
             "http": {"server_host": "127.0.0.1", "server_port": port}
         })
         playback = http.XSenseRecordingsPanelPlaybackView(hass)
-        clip = {"thumbnail_url": "https://media.example/thumb.jpg"}
+        clip = {"thumbnail_url": "https://media.example/thumb.jpg", "camera_entity_id": "camera.hall"}
         playback._clip = AsyncMock(return_value=clip)
         hass.http.register_view(playback)
         hass.http.register_view(http.XSenseRecordingsHlsSegmentView(hass))

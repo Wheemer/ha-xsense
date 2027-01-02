@@ -19,6 +19,22 @@
     "issues.not_imported_devices.fix_flow.step.confirm.description": {
       "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
       "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    },
+    "issues.stale_camera_blueprint.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update the X-Sense camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
     }
   },
   "de": {
@@ -41,6 +57,22 @@
     "issues.not_imported_devices.fix_flow.step.confirm.description": {
       "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
       "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    },
+    "issues.stale_camera_blueprint.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update the X-Sense camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
     }
   },
   "es": {
@@ -63,6 +95,22 @@
     "issues.not_imported_devices.fix_flow.step.confirm.description": {
       "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
       "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    },
+    "issues.stale_camera_blueprint.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update the X-Sense camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
     }
   },
   "hr": {
@@ -81,6 +129,22 @@
     "issues.not_imported_devices.fix_flow.step.confirm.description": {
       "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
       "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    },
+    "issues.stale_camera_blueprint.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update the X-Sense camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
     }
   },
   "id": {
@@ -99,6 +163,22 @@
     "issues.not_imported_devices.fix_flow.step.confirm.description": {
       "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
       "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    },
+    "issues.stale_camera_blueprint.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update the X-Sense camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
     }
   },
   "nl": {
@@ -117,6 +197,22 @@
     "issues.not_imported_devices.fix_flow.step.confirm.description": {
       "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
       "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    },
+    "issues.stale_camera_blueprint.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update the X-Sense camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
     }
   },
   "no": {
@@ -139,6 +235,22 @@
     "issues.not_imported_devices.fix_flow.step.confirm.description": {
       "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
       "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    },
+    "issues.stale_camera_blueprint.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update the X-Sense camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
     }
   },
   "pl": {
@@ -157,6 +269,22 @@
     "issues.not_imported_devices.fix_flow.step.confirm.description": {
       "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
       "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    },
+    "issues.stale_camera_blueprint.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update the X-Sense camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
     }
   },
   "ro": {
@@ -175,6 +303,22 @@
     "issues.not_imported_devices.fix_flow.step.confirm.description": {
       "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
       "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    },
+    "issues.stale_camera_blueprint.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update the X-Sense camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
     }
   },
   "sl": {
@@ -193,6 +337,22 @@
     "issues.not_imported_devices.fix_flow.step.confirm.description": {
       "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
       "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    },
+    "issues.stale_camera_blueprint.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update the X-Sense camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
     }
   },
   "sv": {
@@ -211,6 +371,22 @@
     "issues.not_imported_devices.fix_flow.step.confirm.description": {
       "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
       "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    },
+    "issues.stale_camera_blueprint.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update the X-Sense camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
     }
   },
   "tr": {
@@ -233,6 +409,22 @@
     "issues.not_imported_devices.fix_flow.step.confirm.description": {
       "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
       "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    },
+    "issues.stale_camera_blueprint.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update the X-Sense camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
     }
   },
   "ar": {
@@ -247,6 +439,22 @@
     "issues.not_imported_devices.fix_flow.step.confirm.description": {
       "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
       "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    },
+    "issues.stale_camera_blueprint.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update the X-Sense camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
     }
   },
   "as": {
@@ -261,6 +469,22 @@
     "issues.not_imported_devices.fix_flow.step.confirm.description": {
       "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
       "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    },
+    "issues.stale_camera_blueprint.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update the X-Sense camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
     }
   },
   "cs": {
@@ -275,6 +499,22 @@
     "issues.not_imported_devices.fix_flow.step.confirm.description": {
       "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
       "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    },
+    "issues.stale_camera_blueprint.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update the X-Sense camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
     }
   },
   "el": {
@@ -289,6 +529,22 @@
     "issues.not_imported_devices.fix_flow.step.confirm.description": {
       "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
       "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    },
+    "issues.stale_camera_blueprint.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update the X-Sense camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
     }
   },
   "et": {
@@ -303,6 +559,22 @@
     "issues.not_imported_devices.fix_flow.step.confirm.description": {
       "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
       "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    },
+    "issues.stale_camera_blueprint.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update the X-Sense camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
     }
   },
   "fa": {
@@ -317,6 +589,22 @@
     "issues.not_imported_devices.fix_flow.step.confirm.description": {
       "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
       "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    },
+    "issues.stale_camera_blueprint.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update the X-Sense camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
     }
   },
   "fi": {
@@ -331,6 +619,22 @@
     "issues.not_imported_devices.fix_flow.step.confirm.description": {
       "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
       "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    },
+    "issues.stale_camera_blueprint.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update the X-Sense camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
     }
   },
   "fr": {
@@ -345,6 +649,22 @@
     "issues.not_imported_devices.fix_flow.step.confirm.description": {
       "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
       "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    },
+    "issues.stale_camera_blueprint.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update the X-Sense camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
     }
   },
   "he": {
@@ -359,6 +679,22 @@
     "issues.not_imported_devices.fix_flow.step.confirm.description": {
       "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
       "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    },
+    "issues.stale_camera_blueprint.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update the X-Sense camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
     }
   },
   "hi": {
@@ -373,6 +709,22 @@
     "issues.not_imported_devices.fix_flow.step.confirm.description": {
       "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
       "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    },
+    "issues.stale_camera_blueprint.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update the X-Sense camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
     }
   },
   "hu": {
@@ -387,6 +739,22 @@
     "issues.not_imported_devices.fix_flow.step.confirm.description": {
       "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
       "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    },
+    "issues.stale_camera_blueprint.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update the X-Sense camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
     }
   },
   "it": {
@@ -401,6 +769,22 @@
     "issues.not_imported_devices.fix_flow.step.confirm.description": {
       "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
       "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    },
+    "issues.stale_camera_blueprint.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update the X-Sense camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
     }
   },
   "ja": {
@@ -415,6 +799,22 @@
     "issues.not_imported_devices.fix_flow.step.confirm.description": {
       "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
       "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    },
+    "issues.stale_camera_blueprint.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update the X-Sense camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
     }
   },
   "ko": {
@@ -429,6 +829,22 @@
     "issues.not_imported_devices.fix_flow.step.confirm.description": {
       "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
       "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    },
+    "issues.stale_camera_blueprint.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update the X-Sense camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
     }
   },
   "lt": {
@@ -443,6 +859,22 @@
     "issues.not_imported_devices.fix_flow.step.confirm.description": {
       "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
       "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    },
+    "issues.stale_camera_blueprint.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update the X-Sense camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
     }
   },
   "lv": {
@@ -457,6 +889,22 @@
     "issues.not_imported_devices.fix_flow.step.confirm.description": {
       "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
       "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    },
+    "issues.stale_camera_blueprint.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update the X-Sense camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
     }
   },
   "pt-BR": {
@@ -471,6 +919,22 @@
     "issues.not_imported_devices.fix_flow.step.confirm.description": {
       "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
       "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    },
+    "issues.stale_camera_blueprint.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update the X-Sense camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
     }
   },
   "pt": {
@@ -485,6 +949,22 @@
     "issues.not_imported_devices.fix_flow.step.confirm.description": {
       "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
       "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    },
+    "issues.stale_camera_blueprint.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update the X-Sense camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
     }
   },
   "ru": {
@@ -499,6 +979,22 @@
     "issues.not_imported_devices.fix_flow.step.confirm.description": {
       "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
       "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    },
+    "issues.stale_camera_blueprint.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update the X-Sense camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
     }
   },
   "sk": {
@@ -513,6 +1009,22 @@
     "issues.not_imported_devices.fix_flow.step.confirm.description": {
       "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
       "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    },
+    "issues.stale_camera_blueprint.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update the X-Sense camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
     }
   },
   "th": {
@@ -527,6 +1039,22 @@
     "issues.not_imported_devices.fix_flow.step.confirm.description": {
       "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
       "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    },
+    "issues.stale_camera_blueprint.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update the X-Sense camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
     }
   },
   "uk": {
@@ -541,6 +1069,22 @@
     "issues.not_imported_devices.fix_flow.step.confirm.description": {
       "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
       "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    },
+    "issues.stale_camera_blueprint.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update the X-Sense camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
     }
   },
   "vi": {
@@ -555,6 +1099,22 @@
     "issues.not_imported_devices.fix_flow.step.confirm.description": {
       "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
       "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    },
+    "issues.stale_camera_blueprint.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update the X-Sense camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
     }
   },
   "zh-CN": {
@@ -569,6 +1129,22 @@
     "issues.not_imported_devices.fix_flow.step.confirm.description": {
       "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
       "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    },
+    "issues.stale_camera_blueprint.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update the X-Sense camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
     }
   },
   "zh-TW": {
@@ -583,6 +1159,22 @@
     "issues.not_imported_devices.fix_flow.step.confirm.description": {
       "reason": "1.8.0 not_imported_devices repair strings; native translation pending review",
       "text": "{count} device(s) belong to X-Sense homes you are no longer importing. They do not receive updates:\n\n{devices}\n\nSelect **Submit** to permanently delete these devices and their entities from Home Assistant. Automations, scripts, and dashboards that reference them are not updated automatically."
+    },
+    "issues.stale_camera_blueprint.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update the X-Sense camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.title": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "Update camera notification blueprint"
+    },
+    "issues.stale_camera_blueprint.fix_flow.step.confirm.description": {
+      "reason": "1.8.0 stale_camera_blueprint repair strings; native translation pending review",
+      "text": "{count} imported X-Sense camera notification blueprint(s) are out of date:\n\n{files}\n\nSelect **Submit** to replace them with the blueprint bundled in the installed X-Sense integration. Any local changes you made to these files will be lost. Nothing is downloaded from GitHub, and nothing changes until you submit."
     }
   }
 }

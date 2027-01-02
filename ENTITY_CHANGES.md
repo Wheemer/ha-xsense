@@ -10,6 +10,47 @@ This file tracks user-visible entity changes that may affect dashboards, automat
 
 ## Recent Changes
 
+### 1.8.0
+
+Stable release including the 1.7.19 pre-release line below. **No existing
+entity IDs are renamed or removed by this release**; the changes below add
+entities, attributes, and repair flows, or change availability/access.
+
+- **Multi-home import:** accounts with more than one X-Sense home choose which
+  homes to import during setup, and can change the selection later under
+  **Configure → Homes**. Deselected homes stop updating. If devices from a
+  deselected home are still in the Home Assistant registry, a fixable repair
+  lists them so you can choose to remove them; nothing is deleted until you
+  confirm in the repair flow.
+- **SBS50/SBS0A hubs** expose the alarm panel, intrusion state, and night
+  schedules aligned with the app, with SBS0A second-generation behavior kept
+  distinct from SBS50. **SBS10** SOS uses the app's `sosdown` path.
+- **Local Home Assistant MQTT** follows the official
+  `supportsHaOrFirmware` / `DeviceCapability.ha` capability gates and covers
+  all paired hub children on SBS50 and SBS0A (cameras and hubs excluded), so
+  local entities may appear for paired children that previously had none.
+- **XR0A** house `mainpage` MQTT rollup sensors are added alongside the
+  existing environmental history, long-term statistics, and radon entities.
+- **Button entities** expose an `xsense_control_unavailable_reason` attribute
+  while unavailable, explaining why the control cannot be used right now.
+- **Stale camera notification blueprints** are no longer updated
+  automatically from GitHub. When an imported copy is out of date, a fixable
+  repair asks for confirmation before replacing it with the blueprint bundled
+  in the installed integration version; locally modified blueprints are not
+  overwritten without that confirmation.
+- **Recording playback and thumbnails** require a Home Assistant admin user,
+  or a user with read access to the corresponding camera entity. The
+  recordings panel itself remains admin-only.
+
+### 1.7.19 (pre-release line)
+
+- Multi-home setup and **Configure → Homes** selection (1.7.19-1, fixed for
+  existing entries in 1.7.19-2). Legacy entries without stored home IDs
+  continue to import every home on the account.
+- Local HA MQTT capability gates aligned with the app, all paired SBS50/SBS0A
+  hub children supported, and SBS0A broker/discovery nodes added (1.7.19-3).
+- SBS10 SOS, SBS50/SBS0A intrusion/alarm panel/night schedules (1.7.19-3).
+
 ### 1.7.18
 
 - Cloud temperature, humidity, dew point, VPD, CO and radon measurements become

@@ -307,7 +307,11 @@ def test_active_support_and_blueprint_sources_use_fork():
     assert manifest["documentation"] == "https://github.com/Wheemer/ha-xsense"
     assert manifest["issue_tracker"] == "https://github.com/Wheemer/ha-xsense/issues"
     assert "https://github.com/Wheemer/ha-xsense/security/advisories/new" in (root / "SECURITY.md").read_text()
-    assert repairs.CAMERA_BLUEPRINT_REMOTE_URL.startswith("https://raw.githubusercontent.com/Wheemer/ha-xsense/main/")
+    # Blueprints are never fetched from a mutable remote branch.
+    assert not hasattr(repairs, "CAMERA_BLUEPRINT_REMOTE_URL")
+    assert "raw.githubusercontent.com" not in (
+        root / "custom_components/xsense/repairs.py"
+    ).read_text()
     for path in [*root.glob("blueprints/automation/xsense/*.yaml"), *root.glob("custom_components/xsense/blueprints/*.yaml")]:
         assert "source_url: https://github.com/Wheemer/ha-xsense/blob/main/" in path.read_text()
     for path in root.glob("readme/README_*.md"):

@@ -1760,154 +1760,13 @@ def test_keypad_blueprints_are_not_treated_as_stale_camera_blueprints(tmp_path):
     assert repairs._stale_camera_blueprint_files(blueprint_dir.parent) == []
 
 
-def test_keypad_blueprints_are_not_replaced_by_camera_blueprint_maintenance(
-    tmp_path, monkeypatch
-):
-    blueprint_dir = tmp_path / "blueprints" / "automation" / "xsense"
-    blueprint_dir.mkdir(parents=True)
-
-    keypad_paths = {}
-    for filename in ("keypad_code_action.yaml", "keypad_code_router.yaml"):
-        source = Path("blueprints/automation/xsense") / filename
-        target = blueprint_dir / filename
-        contents = source.read_text(encoding="utf-8")
-        target.write_text(contents, encoding="utf-8")
-        keypad_paths[filename] = contents
-
+def _blueprint_maintenance_hass(tmp_path, monkeypatch):
+    """Fake hass capturing stale-blueprint repair issue create/delete."""
     async def async_add_executor_job(func, *args):
         return func(*args)
 
     reload_calls = []
-
-    class Services:
-        def has_service(self, domain, service):
-            return (domain, service) == ("automation", "reload")
-
-        async def async_call(self, domain, service, **kwargs):
-            reload_calls.append((domain, service, kwargs))
-
-    hass = SimpleNamespace(
-        config=SimpleNamespace(path=lambda *parts: str(tmp_path.joinpath(*parts))),
-        async_add_executor_job=async_add_executor_job,
-        services=Services(),
-    )
-
-    asyncio.run(repairs.async_check_stale_camera_blueprints(hass))
-
-    for filename, original in keypad_paths.items():
-        assert blueprint_dir.joinpath(filename).read_text(encoding="utf-8") == original
-    assert reload_calls == []
-
-
-def test_stale_camera_blueprint_auto_updates_and_reloads_automations(
-    tmp_path, monkeypatch
-):
-    blueprint_dir = tmp_path / "blueprints" / "automation"
-    blueprint_dir.mkdir(parents=True)
-    blueprint_path = blueprint_dir / "old.yaml"
-    blueprint_path.write_text(
-        """
-blueprint:
-  name: X-Sense Camera Event
-variables:
-  xsense_event_type: "{{ xsense_event_data.get('event_type') }}"
-""",
-        encoding="utf-8",
-    )
-    async def async_add_executor_job(func, *args):
-        return func(*args)
-
-    reload_calls = []
-
-    class Services:
-        def has_service(self, domain, service):
-            return (domain, service) == ("automation", "reload")
-
-        async def async_call(self, domain, service, **kwargs):
-            reload_calls.append((domain, service, kwargs))
-
-    hass = SimpleNamespace(
-        config=SimpleNamespace(path=lambda *parts: str(tmp_path.joinpath(*parts))),
-        async_add_executor_job=async_add_executor_job,
-        services=Services(),
-    )
-    asyncio.run(repairs.async_check_stale_camera_blueprints(hass))
-
-    updated_text = blueprint_path.read_text(encoding="utf-8")
-    assert f"xsense_blueprint_version: {repairs.CAMERA_BLUEPRINT_VERSION}" in updated_text
-    assert "xsense_recording_cache_ready" in updated_text
-    assert reload_calls == [
-        ("automation", "reload", {"blocking": False}),
-    ]
-
-    reload_calls.clear()
-
-    asyncio.run(repairs.async_check_stale_camera_blueprints(hass))
-
-    assert reload_calls == []
-
-
-def test_camera_blueprint_remote_version_updates_current_import(tmp_path, monkeypatch):
-    blueprint_dir = tmp_path / "blueprints" / "automation" / "xsense"
-    blueprint_dir.mkdir(parents=True)
-    blueprint_path = blueprint_dir / "camera_ai_notification.yaml"
-    blueprint_path.write_text(
-        """
-blueprint:
-  name: X-Sense Camera Event
-triggers:
-  - trigger: event
-    event_type: xsense_camera_event
-variables:
-  xsense_blueprint_version: 10
-  xsense_has_trigger_data: "{{ trigger is defined and trigger.event is defined and trigger.event.data is mapping }}"
-  xsense_event_type: "{{ (xsense_event_data.get('event_type') if xsense_event_data is mapping else '') }}"
-  xsense_recording_media_url: "{{ state_attr(xsense_event_entity, 'recording_media_url') }}"
-  xsense_recording_cache_ready: "{{ (xsense_event_data.get('recording_cache_ready') if xsense_event_data is mapping else false) or false }}"
-  xsense_recording_tap_url: "{{ xsense_recording_url if xsense_recording_url == '/xsense-recordings' or xsense_recording_url[0:19] == '/xsense-recordings#' else '' }}"
-  xsense_notification_url: "{{ xsense_recording_tap_url or '/xsense-recordings' }}"
-  xsense_snapshot_url: "{{ state_attr(xsense_event_entity, 'snapshot_url') }}"
-actions:
-  - choose:
-      - conditions:
-          - condition: template
-            value_template: "{{ xsense_include_recording_link and xsense_recording_tap_url and xsense_recording_cache_ready }}"
-        sequence:
-          - data:
-              image: "{{ xsense_snapshot_url }}"
-      - conditions:
-          - condition: template
-            value_template: "{{ not xsense_include_recording_link and (xsense_event_data.get('recording_cache_ready') if xsense_event_data is mapping else false) != true }}"
-""",
-        encoding="utf-8",
-    )
-    remote_blueprint = (
-        Path("blueprints/automation/xsense/camera_ai_notification.yaml")
-        .read_text(encoding="utf-8")
-        .replace("xsense_blueprint_version: 10", "xsense_blueprint_version: 11")
-        + "\n# remote-only blueprint change\n"
-    )
-
-    async def async_add_executor_job(func, *args):
-        return func(*args)
-
-    reload_calls = []
-
-    class Response:
-        status = 200
-
-        async def __aenter__(self):
-            return self
-
-        async def __aexit__(self, exc_type, exc, tb):
-            return False
-
-        async def text(self):
-            return remote_blueprint
-
-    class Session:
-        def get(self, *args, **kwargs):
-            return Response()
+    issues = {"created": [], "deleted": []}
 
     class Services:
         def has_service(self, domain, service):
@@ -1922,17 +1781,129 @@ actions:
         data={},
         services=Services(),
     )
-    monkeypatch.setattr(repairs, "async_get_clientsession", lambda hass: Session())
+    monkeypatch.setattr(
+        repairs,
+        "_async_create_stale_blueprint_issue",
+        lambda hass, files: issues["created"].append(list(files)),
+    )
+    monkeypatch.setattr(
+        repairs,
+        "_async_delete_stale_blueprint_issue",
+        lambda hass: issues["deleted"].append(True),
+    )
+    return hass, reload_calls, issues
 
+
+def test_keypad_blueprints_are_not_replaced_by_camera_blueprint_maintenance(
+    tmp_path, monkeypatch
+):
+    blueprint_dir = tmp_path / "blueprints" / "automation" / "xsense"
+    blueprint_dir.mkdir(parents=True)
+
+    keypad_paths = {}
+    for filename in ("keypad_code_action.yaml", "keypad_code_router.yaml"):
+        source = Path("blueprints/automation/xsense") / filename
+        target = blueprint_dir / filename
+        contents = source.read_text(encoding="utf-8")
+        target.write_text(contents, encoding="utf-8")
+        keypad_paths[filename] = contents
+
+    hass, reload_calls, issues = _blueprint_maintenance_hass(tmp_path, monkeypatch)
     asyncio.run(repairs.async_check_stale_camera_blueprints(hass))
 
+    for filename, original in keypad_paths.items():
+        assert blueprint_dir.joinpath(filename).read_text(encoding="utf-8") == original
+    assert reload_calls == []
+    assert issues == {"created": [], "deleted": [True]}
+
+
+def test_stale_camera_blueprint_raises_repair_without_overwriting(
+    tmp_path, monkeypatch
+):
+    blueprint_dir = tmp_path / "blueprints" / "automation"
+    blueprint_dir.mkdir(parents=True)
+    blueprint_path = blueprint_dir / "old.yaml"
+    original = """
+blueprint:
+  name: X-Sense Camera Event
+variables:
+  xsense_event_type: "{{ xsense_event_data.get('event_type') }}"
+"""
+    blueprint_path.write_text(original, encoding="utf-8")
+
+    hass, reload_calls, issues = _blueprint_maintenance_hass(tmp_path, monkeypatch)
+    asyncio.run(repairs.async_check_stale_camera_blueprints(hass))
+
+    # Detection only: no silent overwrite, no automation reload, no fetch.
+    assert blueprint_path.read_text(encoding="utf-8") == original
+    assert reload_calls == []
+    assert issues == {"created": [["old.yaml"]], "deleted": []}
+    assert not hasattr(repairs, "CAMERA_BLUEPRINT_REMOTE_URL")
+
+
+def test_stale_camera_blueprint_repair_confirm_updates_and_reloads(
+    tmp_path, monkeypatch
+):
+    blueprint_dir = tmp_path / "blueprints" / "automation"
+    blueprint_dir.mkdir(parents=True)
+    blueprint_path = blueprint_dir / "old.yaml"
+    blueprint_path.write_text(
+        """
+blueprint:
+  name: X-Sense Camera Event
+variables:
+  xsense_event_type: "{{ xsense_event_data.get('event_type') }}"
+""",
+        encoding="utf-8",
+    )
+
+    hass, reload_calls, issues = _blueprint_maintenance_hass(tmp_path, monkeypatch)
+
+    async def confirm():
+        flow = await repairs.async_create_fix_flow(
+            hass,
+            repairs.STALE_CAMERA_BLUEPRINT_ISSUE_ID,
+            {"files": '["old.yaml"]'},
+        )
+        flow.hass = hass
+        form = await flow.async_step_confirm()
+        assert form["description_placeholders"]["count"] == "1"
+        # Showing the form must not change anything yet.
+        assert "xsense_blueprint_version" not in blueprint_path.read_text(
+            encoding="utf-8"
+        )
+        return await flow.async_step_confirm(user_input={})
+
+    asyncio.run(confirm())
+
     updated_text = blueprint_path.read_text(encoding="utf-8")
-    assert "xsense_blueprint_version: 11" in updated_text
-    assert "# remote-only blueprint change" in updated_text
+    assert f"xsense_blueprint_version: {repairs.CAMERA_BLUEPRINT_VERSION}" in updated_text
+    assert "xsense_recording_cache_ready" in updated_text
     assert reload_calls == [("automation", "reload", {"blocking": False})]
+    # After updating, the re-check clears the repair issue.
+    assert issues == {"created": [], "deleted": [True]}
 
 
-def test_stale_camera_blueprint_update_failure_is_logged_only(tmp_path, monkeypatch):
+def test_current_camera_blueprint_is_not_overwritten(tmp_path, monkeypatch):
+    blueprint_dir = tmp_path / "blueprints" / "automation" / "xsense"
+    blueprint_dir.mkdir(parents=True)
+    blueprint_path = blueprint_dir / "camera_ai_notification.yaml"
+    current = repairs._bundled_camera_blueprint_path().read_text(encoding="utf-8")
+    # A locally modified but current blueprint must be left alone.
+    modified = current + "\n# local customization\n"
+    blueprint_path.write_text(modified, encoding="utf-8")
+
+    hass, reload_calls, issues = _blueprint_maintenance_hass(tmp_path, monkeypatch)
+    asyncio.run(repairs.async_check_stale_camera_blueprints(hass))
+
+    assert blueprint_path.read_text(encoding="utf-8") == modified
+    assert reload_calls == []
+    assert issues == {"created": [], "deleted": [True]}
+
+
+def test_stale_camera_blueprint_check_survives_missing_bundled_copy(
+    tmp_path, monkeypatch
+):
     blueprint_dir = tmp_path / "blueprints" / "automation"
     blueprint_dir.mkdir(parents=True)
     (blueprint_dir / "old.yaml").write_text(
@@ -1945,20 +1916,15 @@ variables:
         encoding="utf-8",
     )
     missing_blueprint = tmp_path / "missing.yaml"
-
-    async def async_add_executor_job(func, *args):
-        return func(*args)
-
-    hass = SimpleNamespace(
-        config=SimpleNamespace(path=lambda *parts: str(tmp_path.joinpath(*parts))),
-        async_add_executor_job=async_add_executor_job,
-    )
+    hass, reload_calls, issues = _blueprint_maintenance_hass(tmp_path, monkeypatch)
     monkeypatch.setattr(repairs, "_bundled_camera_blueprint_path", lambda: missing_blueprint)
     asyncio.run(repairs.async_check_stale_camera_blueprints(hass))
 
     assert "xsense_blueprint_version" not in (blueprint_dir / "old.yaml").read_text(
         encoding="utf-8"
     )
+    assert issues == {"created": [["old.yaml"]], "deleted": []}
+    assert reload_calls == []
 
 
 def test_recordings_panel_registration_adds_sidebar_panel(monkeypatch):

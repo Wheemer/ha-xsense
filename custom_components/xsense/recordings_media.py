@@ -35,7 +35,7 @@ from homeassistant.helpers.event import async_call_later, async_track_time_inter
 from homeassistant.helpers.storage import Store
 from homeassistant.helpers.service import async_register_admin_service
 
-from .recordings_url import async_recording_get
+from .recordings_url import async_recording_get, recording_url_syntax_allowed
 from .cache_ownership import (
     CacheIdentityConflict,
     OwnershipError,
@@ -91,6 +91,8 @@ from .recordings_io import (
 MIME_TYPE = "video/mp4"
 HLS_MIME_TYPE = "application/vnd.apple.mpegurl"
 RECORDING_RESOURCE_MAX_BYTES = 64 * 1024 * 1024
+SNAPSHOT_OUTPUT_MAX_BYTES = 16 * 1024 * 1024
+SNAPSHOT_DOWNLOAD_TIMEOUT_SECONDS = 25
 
 
 async def _async_read_cache_resource(response) -> bytes:
@@ -457,15 +459,31 @@ async def async_cache_recording_playback(
 async def async_extract_camera_event_snapshot(
     hass: HomeAssistant, playback: dict[str, Any]
 ) -> bytes | None:
-    """Extract one high-quality still from the APK-provided event recording."""
+    """Extract one high-quality still from the APK-provided event recording.
+
+    The upstream URL is never handed to FFmpeg: media is first downloaded
+    through the validated recording session (public destinations only,
+    redirects revalidated, size capped) into a temporary directory, and
+    FFmpeg only ever opens that local file.
+    """
     video_url = _preferred_recording_video_url(playback, "HD")
     if not video_url:
         return None
+    directory: Path | None = None
     try:
+        async with asyncio.timeout(SNAPSHOT_DOWNLOAD_TIMEOUT_SECONDS):
+            directory = Path(
+                await async_recording_job(
+                    hass, tempfile.mkdtemp, "xsense-snapshot-"
+                )
+            )
+            local_input = await _async_download_snapshot_input(
+                hass, video_url, directory
+            )
         result = await async_recording_job(
             hass,
             _extract_camera_event_snapshot,
-            video_url,
+            local_input,
         )
     except Exception as exc:  # noqa: BLE001
         LOGGER.debug(
@@ -473,6 +491,14 @@ async def async_extract_camera_event_snapshot(
             {"error_type": type(exc).__name__},
         )
         return None
+    finally:
+        if directory is not None:
+            try:
+                await async_recording_job(
+                    hass, shutil.rmtree, directory, True
+                )
+            except Exception:  # noqa: BLE001 - temp cleanup is best effort.
+                LOGGER.debug("X-Sense snapshot temp cleanup failed")
     image = result.get("image")
     LOGGER.debug(
         "X-Sense camera event snapshot extraction: %s",
@@ -487,6 +513,103 @@ async def async_extract_camera_event_snapshot(
     )
     return image if isinstance(image, bytes) and image else None
 
+
+async def _async_download_snapshot_resource(
+    hass: HomeAssistant, url: str
+) -> tuple[bytes, str]:
+    """Download one snapshot resource through the validated session."""
+    if not recording_url_syntax_allowed(url):
+        raise RuntimeError("X-Sense media URL is not allowed")
+    session = async_get_clientsession(hass)
+    async with async_recording_get(hass, session, url) as response:
+        response.raise_for_status()
+        payload = await _async_read_cache_resource(response)
+        final_url = str(getattr(response, "url", "") or url)
+    return payload, final_url
+
+
+async def _async_write_snapshot_file(
+    hass: HomeAssistant, path: Path, payload: bytes
+) -> None:
+    executor = getattr(hass, "async_add_executor_job", None)
+    if callable(executor):
+        await executor(_write_cache_file, path, payload)
+    else:
+        _write_cache_file(path, payload)
+
+
+async def _async_download_snapshot_input(
+    hass: HomeAssistant, url: str, directory: Path, *, depth: int = 0
+) -> Path:
+    """Download direct media, or the first HLS segment, to a local file."""
+    if depth > 3:
+        raise RuntimeError("X-Sense snapshot playlist nested too deeply")
+    payload, final_url = await _async_download_snapshot_resource(hass, url)
+    if not payload.lstrip().startswith(b"#EXTM3U"):
+        suffix = _hls_uri_suffix(final_url, ".mp4")
+        if suffix.lower() in {".m3u8", ".m3u"}:
+            suffix = ".mp4"
+        path = directory / f"snapshot{suffix}"
+        await _async_write_snapshot_file(hass, path, payload)
+        return path
+
+    lines = payload.decode("utf-8", errors="replace").splitlines()
+    # Master playlist: follow the highest-bandwidth variant, still validated.
+    variants: list[tuple[int, str]] = []
+    pending_bandwidth: int | None = None
+    for line in lines:
+        stripped = line.strip()
+        if stripped.startswith("#EXT-X-STREAM-INF"):
+            match = re.search(r"BANDWIDTH=(\d+)", stripped)
+            pending_bandwidth = int(match.group(1)) if match else 0
+        elif stripped and not stripped.startswith("#") and pending_bandwidth is not None:
+            variants.append((pending_bandwidth, urljoin(final_url, stripped)))
+            pending_bandwidth = None
+    if variants:
+        variants.sort(key=lambda item: item[0], reverse=True)
+        return await _async_download_snapshot_input(
+            hass, variants[0][1], directory, depth=depth + 1
+        )
+
+    # Media playlist: keep only the first segment (plus its key/init map),
+    # rewritten to local files so FFmpeg never resolves a remote URI.
+    header: list[str] = ["#EXTM3U"]
+    segment_url = ""
+    for line in lines:
+        stripped = line.strip()
+        if stripped.startswith(("#EXT-X-TARGETDURATION", "#EXT-X-MEDIA-SEQUENCE")):
+            header.append(stripped)
+        elif stripped.startswith(("#EXT-X-KEY", "#EXT-X-MAP")) and "URI=" in stripped:
+            uri = _hls_attribute_uri(stripped)
+            if not uri:
+                continue
+            kind = "key" if stripped.startswith("#EXT-X-KEY") else "map"
+            name = f"snapshot-{kind}{_hls_uri_suffix(uri, '.bin')}"
+            part, _ = await _async_download_snapshot_resource(
+                hass, urljoin(final_url, uri)
+            )
+            await _async_write_snapshot_file(hass, directory / name, part)
+            header.append(stripped.replace(f'URI="{uri}"', f'URI="{name}"'))
+        elif stripped.startswith("#EXTINF"):
+            header.append(stripped)
+        elif stripped and not stripped.startswith("#"):
+            segment_url = urljoin(final_url, stripped)
+            break
+    if not segment_url:
+        raise RuntimeError("X-Sense snapshot playlist has no segment")
+    segment, segment_final_url = await _async_download_snapshot_resource(
+        hass, segment_url
+    )
+    if segment.lstrip().startswith(b"#EXTM3U"):
+        return await _async_download_snapshot_input(
+            hass, segment_final_url, directory, depth=depth + 1
+        )
+    segment_name = f"snapshot-segment{_hls_uri_suffix(segment_final_url, '.ts')}"
+    await _async_write_snapshot_file(hass, directory / segment_name, segment)
+    playlist_path = directory / "snapshot.m3u8"
+    playlist = "\n".join([*header, segment_name, "#EXT-X-ENDLIST", ""])
+    await _async_write_snapshot_file(hass, playlist_path, playlist.encode())
+    return playlist_path
 
 async def async_cache_recent_recording_media(
     hass: HomeAssistant,
@@ -2853,19 +2976,25 @@ def _write_cache_file(path: Path, payload: bytes) -> None:
     temp_path.replace(path)
 
 
-def _extract_camera_event_snapshot(video_url: str) -> dict[str, Any]:
-    """Extract the first complete video frame without retaining the recording."""
+def _extract_camera_event_snapshot(local_input: Path) -> dict[str, Any]:
+    """Extract the first complete frame from a downloaded local file.
+
+    Only local inputs are accepted, FFmpeg is restricted to the file/crypto
+    protocols (crypto is needed for AES-128 HLS segments), and its output is
+    written to a file and size-capped instead of being captured unbounded.
+    """
     ffmpeg = shutil.which(recording_ffmpeg_binary())
     if not ffmpeg:
         return {"reason": "ffmpeg_unavailable"}
-    # Let ffmpeg select the highest-resolution video variant from HLS masters.
     command = [
         ffmpeg,
         "-hide_banner",
         "-loglevel",
         "error",
+        "-protocol_whitelist",
+        "file,crypto",
         "-i",
-        video_url,
+        str(local_input),
         "-an",
         "-frames:v",
         "1",
@@ -2878,17 +3007,23 @@ def _extract_camera_event_snapshot(video_url: str) -> dict[str, Any]:
         "pipe:1",
     ]
     try:
-        result = subprocess.run(
-            command,
-            capture_output=True,
-            check=False,
-            timeout=10,
-        )
+        with tempfile.TemporaryFile() as output:
+            result = subprocess.run(
+                command,
+                stdout=output,
+                stderr=subprocess.DEVNULL,
+                check=False,
+                timeout=10,
+            )
+            if result.returncode != 0:
+                return {"reason": "ffmpeg_failed", "returncode": result.returncode}
+            output.seek(0, os.SEEK_END)
+            if output.tell() > SNAPSHOT_OUTPUT_MAX_BYTES:
+                return {"reason": "snapshot_too_large", "returncode": result.returncode}
+            output.seek(0)
+            image = output.read(SNAPSHOT_OUTPUT_MAX_BYTES)
     except (OSError, subprocess.SubprocessError):
         return {"reason": "ffmpeg_failed"}
-    if result.returncode != 0:
-        return {"reason": "ffmpeg_failed", "returncode": result.returncode}
-    image = bytes(result.stdout or b"")
     dimensions = _jpeg_dimensions(image)
     if dimensions is None:
         return {"reason": "invalid_jpeg", "returncode": result.returncode}

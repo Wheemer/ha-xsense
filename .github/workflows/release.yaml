@@ -7,43 +7,89 @@ on:
     tags:
       - "v*.*.*"
   workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing release tag to build and publish (for example v1.8.0)"
+        required: true
+        type: string
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
+  tests:
+    name: Tests
+    uses: ./.github/workflows/tests.yaml
+    permissions:
+      contents: read
+
+  validate:
+    name: Validate
+    uses: ./.github/workflows/validate.yaml
+    permissions:
+      contents: read
+
   release:
     name: Build and Release
+    needs:
+      - tests
+      - validate
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout Code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.tag || github.ref }}
 
-      - name: Create GitHub Release
+      - name: Verify tag and build release asset
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
         shell: bash
         run: |
-          tag="${GITHUB_REF_NAME}"
-          notes_file=".github/release-notes/${tag}.md"
-          version_notes_file=".github/release-notes/${tag#v}.md"
-          title="${tag}"
+          tag="${RELEASE_TAG}"
 
           if [[ ! "$tag" =~ ^v[0-9]+[.][0-9]+[.][0-9]+(-[0-9]+|[.][0-9]+)?$ ]]; then
             echo "Release tags must use vX.Y.Z, vX.Y.Z-N, or vX.Y.Z.N format."
             exit 1
           fi
 
-          create_args=(--verify-tag --title "$title")
-          edit_args=(--title "$title" --draft=false)
           version="${tag#v}"
-
           manifest_version="$(jq -r '.version' custom_components/xsense/manifest.json)"
           if [[ "$manifest_version" != "$version" ]]; then
             echo "Manifest version ${manifest_version} does not match tag version ${version}."
             exit 1
           fi
+
+          python3 scripts/build-release-zip.py
+          python3 - <<'PY'
+          from zipfile import ZipFile
+
+          with ZipFile("dist/xsense.zip") as archive:
+              bad_file = archive.testzip()
+              if bad_file is not None:
+                  raise SystemExit(f"Release asset is corrupt: {bad_file}")
+              if "manifest.json" not in archive.namelist():
+                  raise SystemExit("Release asset does not contain manifest.json")
+          PY
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+        shell: bash
+        run: |
+          tag="${RELEASE_TAG}"
+          notes_file=".github/release-notes/${tag}.md"
+          version_notes_file=".github/release-notes/${tag#v}.md"
+          title="${tag}"
+
+          create_args=(--verify-tag --draft --title "$title")
+          edit_args=(--title "$title" --draft=false)
+          version="${tag#v}"
 
           if [[ "$version" == *-* || "$version" =~ ^[0-9]+[.][0-9]+[.][0-9]+[.][0-9]+$ ]]; then
             create_args+=(--prerelease --latest=false)
@@ -58,6 +104,8 @@ jobs:
           fi
 
           if gh release view "$tag" >/dev/null 2>&1; then
+            # Replace the asset before updating/publishing the release.
+            gh release upload "$tag" dist/xsense.zip --clobber
             args=("${edit_args[@]}")
             if [[ -f "$notes_file" ]]; then
               args+=(--notes-file "$notes_file")
@@ -65,9 +113,10 @@ jobs:
             gh release edit "$tag" "${args[@]}"
           elif [[ -f "$notes_file" ]]; then
             gh release create "$tag" "${create_args[@]}" --notes-file "$notes_file"
+            gh release upload "$tag" dist/xsense.zip --clobber
+            gh release edit "$tag" "${edit_args[@]}"
           else
             gh release create "$tag" "${create_args[@]}" --generate-notes
+            gh release upload "$tag" dist/xsense.zip --clobber
+            gh release edit "$tag" "${edit_args[@]}"
           fi
-
-          python3 scripts/build-release-zip.py
-          gh release upload "$tag" dist/xsense.zip --clobber

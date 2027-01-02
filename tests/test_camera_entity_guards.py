@@ -6344,12 +6344,13 @@ def test_camera_event_snapshot_extraction_uses_best_video_only_ffmpeg(monkeypatc
 
     def run(command, **kwargs):
         calls.append((command, kwargs))
-        return SimpleNamespace(returncode=0, stdout=jpeg, stderr=b"")
+        kwargs["stdout"].write(jpeg)
+        return SimpleNamespace(returncode=0)
 
     monkeypatch.setattr(media_source.subprocess, "run", run)
 
     result = media_source._extract_camera_event_snapshot(
-        "https://example.invalid/event-hd.m3u8"
+        Path("/tmp/xsense-snapshot-test/snapshot.m3u8")
     )
 
     assert result == {
@@ -6359,11 +6360,17 @@ def test_camera_event_snapshot_extraction_uses_best_video_only_ffmpeg(monkeypatc
         "returncode": 0,
     }
     command, kwargs = calls[0]
-    assert command[command.index("-i") + 1] == "https://example.invalid/event-hd.m3u8"
+    # FFmpeg only ever opens the downloaded local file, never an upstream URL.
+    assert command[command.index("-i") + 1] == "/tmp/xsense-snapshot-test/snapshot.m3u8"
+    assert not any(value.startswith(("http://", "https://")) for value in command)
+    assert command[command.index("-protocol_whitelist") + 1] == "file,crypto"
     assert "-an" in command
     assert "-map" not in command
     assert "-ss" not in command
-    assert kwargs == {"capture_output": True, "check": False, "timeout": 10}
+    assert kwargs["check"] is False
+    assert kwargs["timeout"] == 10
+    assert kwargs["stderr"] is media_source.subprocess.DEVNULL
+    assert "capture_output" not in kwargs
 
 
 async def test_camera_image_waits_for_current_event_frame_before_thumbnail():
@@ -6417,12 +6424,18 @@ def test_camera_event_snapshot_prefers_hd_recording_candidate(monkeypatch):
     from custom_components.xsense import recordings_media as media_source
 
     extracted = []
+    downloaded = []
 
-    def extract(url):
-        extracted.append(url)
+    def extract(local_input):
+        extracted.append(local_input)
         return {"image": b"jpeg", "width": 1920, "height": 1080, "returncode": 0}
 
+    async def download(hass, url, directory, *, depth=0):
+        downloaded.append(url)
+        return Path(directory) / "snapshot.m3u8"
+
     monkeypatch.setattr(media_source, "_extract_camera_event_snapshot", extract)
+    monkeypatch.setattr(media_source, "_async_download_snapshot_input", download)
     hass = SimpleNamespace(
         async_add_executor_job=lambda func, *args: asyncio.to_thread(func, *args)
     )
@@ -6444,7 +6457,10 @@ def test_camera_event_snapshot_prefers_hd_recording_candidate(monkeypatch):
     )
 
     assert image == b"jpeg"
-    assert extracted == ["https://example.invalid/event-1080.m3u8"]
+    assert downloaded == ["https://example.invalid/event-1080.m3u8"]
+    assert len(extracted) == 1
+    assert extracted[0].name == "snapshot.m3u8"
+    assert not str(extracted[0]).startswith(("http://", "https://"))
 
 
 async def test_failed_webrtc_signal_start_is_removed_from_sessions(monkeypatch):

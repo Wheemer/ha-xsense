@@ -16,8 +16,10 @@ from urllib.parse import quote, urljoin, urlparse
 from aiohttp import ClientResponseError, web
 from homeassistant.components import http
 from homeassistant.components.http import require_admin
+from homeassistant.auth.permissions.const import POLICY_READ
 from homeassistant.components.http.auth import async_sign_path
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import Unauthorized
 from .recordings_url import async_get_recording_session as async_get_clientsession
 
 from .const import (
@@ -71,6 +73,25 @@ HLS_SEGMENT_TOKEN_TTL = RECORDING_PLAYBACK_SESSION_TTL_SECONDS
 PROXY_RESOURCE_MAX_BYTES = 64 * 1024 * 1024
 PROXY_RESOURCE_TIMEOUT_SECONDS = 60
 PROXY_RESOURCE_CONCURRENCY = 4
+
+
+def _require_recording_access(request: web.Request, clip: dict[str, Any]) -> None:
+    """Require admin, or read access to the clip's camera entity.
+
+    The recordings panel is admin-only, but playback/thumbnail URLs are also
+    shared through the media browser and event notifications, so non-admin
+    users keep access to recordings for cameras they may already view.
+    Anyone else (including a clip with no known camera entity) is denied.
+    """
+    user = request.get("hass_user") if hasattr(request, "get") else None
+    if user is not None and getattr(user, "is_admin", False):
+        return
+    entity_id = str(clip.get("camera_entity_id") or "")
+    permissions = getattr(user, "permissions", None)
+    check_entity = getattr(permissions, "check_entity", None)
+    if entity_id and callable(check_entity) and check_entity(entity_id, POLICY_READ):
+        return
+    raise Unauthorized()
 
 
 async def async_register_recordings_http_views(hass: HomeAssistant) -> None:
@@ -358,6 +379,7 @@ class XSenseRecordingsPanelPlaybackView(http.HomeAssistantView):
         if not serial:
             raise web.HTTPBadRequest(reason="Missing X-Sense camera serial")
         clip = await self._clip(entry_id, serial, start, end)
+        _require_recording_access(request, clip)
         started_at = monotonic()
         source = XSenseRecordingsMediaSource(self.hass)
         if not _recording_cache_retained(self.hass, entry_id):
@@ -546,6 +568,8 @@ class XSenseRecordingsPanelPlaybackView(http.HomeAssistantView):
         clip = source._find_clip(camera, start_int)
         if clip is None:
             raise web.HTTPNotFound(reason="X-Sense recording is not ready")
+        if not clip.get("camera_entity_id") and camera.get("entity_id"):
+            clip = {**clip, "camera_entity_id": camera["entity_id"]}
         clip_end = _clip_end_for_panel(clip, start_int)
         if clip_end != end_int:
             raise web.HTTPNotFound(reason="X-Sense recording time does not match")
@@ -644,6 +668,7 @@ class XSenseRecordingsPanelThumbnailView(http.HomeAssistantView):
         clip = await XSenseRecordingsPanelPlaybackView(
             self.hass
         )._clip(entry_id, serial, start, end)
+        _require_recording_access(request, clip)
         if not _recording_cache_retained(self.hass, entry_id):
             thumbnail_url = str(clip.get("thumbnail_url") or "")
             if not thumbnail_url.startswith(("http://", "https://")):
